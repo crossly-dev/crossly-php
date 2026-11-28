@@ -283,8 +283,8 @@ class GetVaultMarketGradingOrderResponseOrder implements ModelInterface, ArrayAc
         return self::$openAPIModelName;
     }
 
-    const STATUS_GRADING = 'grading';
     const STATUS_DRAFT = 'draft';
+    const STATUS_GRADING = 'grading';
     const STATUS_CANCELLED = 'cancelled';
     const STATUS_PAID = 'paid';
     const STATUS_RECEIVED = 'received';
@@ -300,8 +300,8 @@ class GetVaultMarketGradingOrderResponseOrder implements ModelInterface, ArrayAc
     public function getStatusAllowableValues()
     {
         return [
-            self::STATUS_GRADING,
             self::STATUS_DRAFT,
+            self::STATUS_GRADING,
             self::STATUS_CANCELLED,
             self::STATUS_PAID,
             self::STATUS_RECEIVED,

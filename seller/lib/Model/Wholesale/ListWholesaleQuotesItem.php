@@ -248,9 +248,9 @@ class ListWholesaleQuotesItem implements ModelInterface, ArrayAccess, \JsonSeria
         return self::$openAPIModelName;
     }
 
+    const STATUS_EXPIRED = 'expired';
     const STATUS_ACCEPTED = 'accepted';
     const STATUS_DECLINED = 'declined';
-    const STATUS_EXPIRED = 'expired';
     const STATUS_REQUESTED = 'requested';
     const STATUS_WITHDRAWN = 'withdrawn';
     const STATUS_ANSWERED = 'answered';
@@ -263,9 +263,9 @@ class ListWholesaleQuotesItem implements ModelInterface, ArrayAccess, \JsonSeria
     public function getStatusAllowableValues()
     {
         return [
+            self::STATUS_EXPIRED,
             self::STATUS_ACCEPTED,
             self::STATUS_DECLINED,
-            self::STATUS_EXPIRED,
             self::STATUS_REQUESTED,
             self::STATUS_WITHDRAWN,
             self::STATUS_ANSWERED,

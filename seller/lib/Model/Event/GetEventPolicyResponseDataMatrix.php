@@ -189,8 +189,8 @@ class GetEventPolicyResponseDataMatrix implements ModelInterface, ArrayAccess, \
     const EVENT_DELIVERED = 'delivered';
     const EVENT_PAYOUT_SENT = 'payout_sent';
     const EVENT_LISTING_ENDED = 'listing_ended';
-    const OWNERSHIP_IMPORTED = 'imported';
     const OWNERSHIP_CROSSLY = 'crossly';
+    const OWNERSHIP_IMPORTED = 'imported';
     const OWNERSHIP_OTHER_TOOL = 'other_tool';
     const OWNERSHIP_APP_MANAGED = 'app_managed';
     const OWNERSHIP_UNTRACKED = 'untracked';
@@ -225,8 +225,8 @@ class GetEventPolicyResponseDataMatrix implements ModelInterface, ArrayAccess, \
     public function getOwnershipAllowableValues()
     {
         return [
-            self::OWNERSHIP_IMPORTED,
             self::OWNERSHIP_CROSSLY,
+            self::OWNERSHIP_IMPORTED,
             self::OWNERSHIP_OTHER_TOOL,
             self::OWNERSHIP_APP_MANAGED,
             self::OWNERSHIP_UNTRACKED,

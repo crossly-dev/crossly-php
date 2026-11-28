@@ -64,16 +64,23 @@ class GetOrderShipmentResponseData implements ModelInterface, ArrayAccess, \Json
         'created_at' => '\DateTime',
         'user_id' => 'string',
         'source' => 'string',
+        'weight_oz' => 'string',
         'carrier' => 'string',
         'service' => 'string',
         'tracking_number' => 'string',
         'order_id' => 'string',
-        'label_cost_cents' => 'float',
+        'length_in' => 'string',
+        'width_in' => 'string',
+        'height_in' => 'string',
         'label_url' => 'string',
         'label_qr_url' => 'string',
+        'label_cost_cents' => 'float',
         'shippo_shipment_id' => 'string',
         'tracking_registered_at' => '\DateTime',
-        'voided_at' => '\DateTime'
+        'voided_at' => '\DateTime',
+        'preset_id' => 'string',
+        'label_printed_at' => '\DateTime',
+        'label_print_job_id' => 'string'
     ];
 
     /**
@@ -88,16 +95,23 @@ class GetOrderShipmentResponseData implements ModelInterface, ArrayAccess, \Json
         'created_at' => 'date-time',
         'user_id' => null,
         'source' => null,
+        'weight_oz' => null,
         'carrier' => null,
         'service' => null,
         'tracking_number' => null,
         'order_id' => null,
-        'label_cost_cents' => null,
+        'length_in' => null,
+        'width_in' => null,
+        'height_in' => null,
         'label_url' => null,
         'label_qr_url' => null,
+        'label_cost_cents' => null,
         'shippo_shipment_id' => null,
         'tracking_registered_at' => 'date-time',
-        'voided_at' => 'date-time'
+        'voided_at' => 'date-time',
+        'preset_id' => null,
+        'label_printed_at' => 'date-time',
+        'label_print_job_id' => null
     ];
 
     /**
@@ -131,16 +145,23 @@ class GetOrderShipmentResponseData implements ModelInterface, ArrayAccess, \Json
         'created_at' => 'createdAt',
         'user_id' => 'userId',
         'source' => 'source',
+        'weight_oz' => 'weightOz',
         'carrier' => 'carrier',
         'service' => 'service',
         'tracking_number' => 'trackingNumber',
         'order_id' => 'orderId',
-        'label_cost_cents' => 'labelCostCents',
+        'length_in' => 'lengthIn',
+        'width_in' => 'widthIn',
+        'height_in' => 'heightIn',
         'label_url' => 'labelUrl',
         'label_qr_url' => 'labelQrUrl',
+        'label_cost_cents' => 'labelCostCents',
         'shippo_shipment_id' => 'shippoShipmentId',
         'tracking_registered_at' => 'trackingRegisteredAt',
-        'voided_at' => 'voidedAt'
+        'voided_at' => 'voidedAt',
+        'preset_id' => 'presetId',
+        'label_printed_at' => 'labelPrintedAt',
+        'label_print_job_id' => 'labelPrintJobId'
     ];
 
     /**
@@ -153,16 +174,23 @@ class GetOrderShipmentResponseData implements ModelInterface, ArrayAccess, \Json
         'created_at' => 'setCreatedAt',
         'user_id' => 'setUserId',
         'source' => 'setSource',
+        'weight_oz' => 'setWeightOz',
         'carrier' => 'setCarrier',
         'service' => 'setService',
         'tracking_number' => 'setTrackingNumber',
         'order_id' => 'setOrderId',
-        'label_cost_cents' => 'setLabelCostCents',
+        'length_in' => 'setLengthIn',
+        'width_in' => 'setWidthIn',
+        'height_in' => 'setHeightIn',
         'label_url' => 'setLabelUrl',
         'label_qr_url' => 'setLabelQrUrl',
+        'label_cost_cents' => 'setLabelCostCents',
         'shippo_shipment_id' => 'setShippoShipmentId',
         'tracking_registered_at' => 'setTrackingRegisteredAt',
-        'voided_at' => 'setVoidedAt'
+        'voided_at' => 'setVoidedAt',
+        'preset_id' => 'setPresetId',
+        'label_printed_at' => 'setLabelPrintedAt',
+        'label_print_job_id' => 'setLabelPrintJobId'
     ];
 
     /**
@@ -175,16 +203,23 @@ class GetOrderShipmentResponseData implements ModelInterface, ArrayAccess, \Json
         'created_at' => 'getCreatedAt',
         'user_id' => 'getUserId',
         'source' => 'getSource',
+        'weight_oz' => 'getWeightOz',
         'carrier' => 'getCarrier',
         'service' => 'getService',
         'tracking_number' => 'getTrackingNumber',
         'order_id' => 'getOrderId',
-        'label_cost_cents' => 'getLabelCostCents',
+        'length_in' => 'getLengthIn',
+        'width_in' => 'getWidthIn',
+        'height_in' => 'getHeightIn',
         'label_url' => 'getLabelUrl',
         'label_qr_url' => 'getLabelQrUrl',
+        'label_cost_cents' => 'getLabelCostCents',
         'shippo_shipment_id' => 'getShippoShipmentId',
         'tracking_registered_at' => 'getTrackingRegisteredAt',
-        'voided_at' => 'getVoidedAt'
+        'voided_at' => 'getVoidedAt',
+        'preset_id' => 'getPresetId',
+        'label_printed_at' => 'getLabelPrintedAt',
+        'label_print_job_id' => 'getLabelPrintJobId'
     ];
 
     /**
@@ -248,16 +283,23 @@ class GetOrderShipmentResponseData implements ModelInterface, ArrayAccess, \Json
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['user_id'] = $data['user_id'] ?? null;
         $this->container['source'] = $data['source'] ?? null;
+        $this->container['weight_oz'] = $data['weight_oz'] ?? null;
         $this->container['carrier'] = $data['carrier'] ?? null;
         $this->container['service'] = $data['service'] ?? null;
         $this->container['tracking_number'] = $data['tracking_number'] ?? null;
         $this->container['order_id'] = $data['order_id'] ?? null;
-        $this->container['label_cost_cents'] = $data['label_cost_cents'] ?? null;
+        $this->container['length_in'] = $data['length_in'] ?? null;
+        $this->container['width_in'] = $data['width_in'] ?? null;
+        $this->container['height_in'] = $data['height_in'] ?? null;
         $this->container['label_url'] = $data['label_url'] ?? null;
         $this->container['label_qr_url'] = $data['label_qr_url'] ?? null;
+        $this->container['label_cost_cents'] = $data['label_cost_cents'] ?? null;
         $this->container['shippo_shipment_id'] = $data['shippo_shipment_id'] ?? null;
         $this->container['tracking_registered_at'] = $data['tracking_registered_at'] ?? null;
         $this->container['voided_at'] = $data['voided_at'] ?? null;
+        $this->container['preset_id'] = $data['preset_id'] ?? null;
+        $this->container['label_printed_at'] = $data['label_printed_at'] ?? null;
+        $this->container['label_print_job_id'] = $data['label_print_job_id'] ?? null;
     }
 
     /**
@@ -396,6 +438,30 @@ class GetOrderShipmentResponseData implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
+     * Gets weight_oz
+     *
+     * @return string|null
+     */
+    public function getWeightOz()
+    {
+        return $this->container['weight_oz'];
+    }
+
+    /**
+     * Sets weight_oz
+     *
+     * @param string|null $weight_oz weight_oz
+     *
+     * @return self
+     */
+    public function setWeightOz($weight_oz)
+    {
+        $this->container['weight_oz'] = $weight_oz;
+
+        return $this;
+    }
+
+    /**
      * Gets carrier
      *
      * @return string|null
@@ -492,25 +558,73 @@ class GetOrderShipmentResponseData implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
-     * Gets label_cost_cents
+     * Gets length_in
      *
-     * @return float|null
+     * @return string|null
      */
-    public function getLabelCostCents()
+    public function getLengthIn()
     {
-        return $this->container['label_cost_cents'];
+        return $this->container['length_in'];
     }
 
     /**
-     * Sets label_cost_cents
+     * Sets length_in
      *
-     * @param float|null $label_cost_cents label_cost_cents
+     * @param string|null $length_in length_in
      *
      * @return self
      */
-    public function setLabelCostCents($label_cost_cents)
+    public function setLengthIn($length_in)
     {
-        $this->container['label_cost_cents'] = $label_cost_cents;
+        $this->container['length_in'] = $length_in;
+
+        return $this;
+    }
+
+    /**
+     * Gets width_in
+     *
+     * @return string|null
+     */
+    public function getWidthIn()
+    {
+        return $this->container['width_in'];
+    }
+
+    /**
+     * Sets width_in
+     *
+     * @param string|null $width_in width_in
+     *
+     * @return self
+     */
+    public function setWidthIn($width_in)
+    {
+        $this->container['width_in'] = $width_in;
+
+        return $this;
+    }
+
+    /**
+     * Gets height_in
+     *
+     * @return string|null
+     */
+    public function getHeightIn()
+    {
+        return $this->container['height_in'];
+    }
+
+    /**
+     * Sets height_in
+     *
+     * @param string|null $height_in height_in
+     *
+     * @return self
+     */
+    public function setHeightIn($height_in)
+    {
+        $this->container['height_in'] = $height_in;
 
         return $this;
     }
@@ -559,6 +673,30 @@ class GetOrderShipmentResponseData implements ModelInterface, ArrayAccess, \Json
     public function setLabelQrUrl($label_qr_url)
     {
         $this->container['label_qr_url'] = $label_qr_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets label_cost_cents
+     *
+     * @return float|null
+     */
+    public function getLabelCostCents()
+    {
+        return $this->container['label_cost_cents'];
+    }
+
+    /**
+     * Sets label_cost_cents
+     *
+     * @param float|null $label_cost_cents label_cost_cents
+     *
+     * @return self
+     */
+    public function setLabelCostCents($label_cost_cents)
+    {
+        $this->container['label_cost_cents'] = $label_cost_cents;
 
         return $this;
     }
@@ -631,6 +769,78 @@ class GetOrderShipmentResponseData implements ModelInterface, ArrayAccess, \Json
     public function setVoidedAt($voided_at)
     {
         $this->container['voided_at'] = $voided_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets preset_id
+     *
+     * @return string|null
+     */
+    public function getPresetId()
+    {
+        return $this->container['preset_id'];
+    }
+
+    /**
+     * Sets preset_id
+     *
+     * @param string|null $preset_id preset_id
+     *
+     * @return self
+     */
+    public function setPresetId($preset_id)
+    {
+        $this->container['preset_id'] = $preset_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets label_printed_at
+     *
+     * @return \DateTime|null
+     */
+    public function getLabelPrintedAt()
+    {
+        return $this->container['label_printed_at'];
+    }
+
+    /**
+     * Sets label_printed_at
+     *
+     * @param \DateTime|null $label_printed_at label_printed_at
+     *
+     * @return self
+     */
+    public function setLabelPrintedAt($label_printed_at)
+    {
+        $this->container['label_printed_at'] = $label_printed_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets label_print_job_id
+     *
+     * @return string|null
+     */
+    public function getLabelPrintJobId()
+    {
+        return $this->container['label_print_job_id'];
+    }
+
+    /**
+     * Sets label_print_job_id
+     *
+     * @param string|null $label_print_job_id label_print_job_id
+     *
+     * @return self
+     */
+    public function setLabelPrintJobId($label_print_job_id)
+    {
+        $this->container['label_print_job_id'] = $label_print_job_id;
 
         return $this;
     }

@@ -120,14 +120,15 @@ class FieldRulesApi
      *
      * Create a per-channel field rule.
      *
+     * @param  \Crossly\Model\Field\CreateFieldRuleRequest $create_field_rule_request create_field_rule_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Field\ListFieldRulesItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createFieldRule()
+    public function createFieldRule($create_field_rule_request)
     {
-        list($response) = $this->createFieldRuleWithHttpInfo();
+        list($response) = $this->createFieldRuleWithHttpInfo($create_field_rule_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class FieldRulesApi
      *
      * Create a per-channel field rule.
      *
+     * @param  \Crossly\Model\Field\CreateFieldRuleRequest $create_field_rule_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Field\ListFieldRulesItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createFieldRuleWithHttpInfo()
+    public function createFieldRuleWithHttpInfo($create_field_rule_request)
     {
-        $request = $this->createFieldRuleRequest();
+        $request = $this->createFieldRuleRequest($create_field_rule_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class FieldRulesApi
      *
      * Create a per-channel field rule.
      *
+     * @param  \Crossly\Model\Field\CreateFieldRuleRequest $create_field_rule_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFieldRuleAsync()
+    public function createFieldRuleAsync($create_field_rule_request)
     {
-        return $this->createFieldRuleAsyncWithHttpInfo()
+        return $this->createFieldRuleAsyncWithHttpInfo($create_field_rule_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class FieldRulesApi
      *
      * Create a per-channel field rule.
      *
+     * @param  \Crossly\Model\Field\CreateFieldRuleRequest $create_field_rule_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFieldRuleAsyncWithHttpInfo()
+    public function createFieldRuleAsyncWithHttpInfo($create_field_rule_request)
     {
         $returnType = '\Crossly\Model\Field\ListFieldRulesItem';
-        $request = $this->createFieldRuleRequest();
+        $request = $this->createFieldRuleRequest($create_field_rule_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class FieldRulesApi
     /**
      * Create request for operation 'createFieldRule'
      *
+     * @param  \Crossly\Model\Field\CreateFieldRuleRequest $create_field_rule_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createFieldRuleRequest()
+    public function createFieldRuleRequest($create_field_rule_request)
     {
+        // verify the required parameter 'create_field_rule_request' is set
+        if ($create_field_rule_request === null || (is_array($create_field_rule_request) && count($create_field_rule_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_field_rule_request when calling createFieldRule'
+            );
+        }
 
         $resourcePath = '/v1/field-rules';
         $formParams = [];
@@ -437,12 +448,18 @@ class FieldRulesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_field_rule_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_field_rule_request));
+            } else {
+                $httpBody = $create_field_rule_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -496,14 +513,15 @@ class FieldRulesApi
      *
      * Preview field-rule output for a listing on one channel.
      *
+     * @param  \Crossly\Model\Field\CreateFieldRulePreviewRequest $create_field_rule_preview_request create_field_rule_preview_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Field\CreateFieldRulePreviewResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createFieldRulePreview()
+    public function createFieldRulePreview($create_field_rule_preview_request)
     {
-        list($response) = $this->createFieldRulePreviewWithHttpInfo();
+        list($response) = $this->createFieldRulePreviewWithHttpInfo($create_field_rule_preview_request);
         return $response;
     }
 
@@ -512,14 +530,15 @@ class FieldRulesApi
      *
      * Preview field-rule output for a listing on one channel.
      *
+     * @param  \Crossly\Model\Field\CreateFieldRulePreviewRequest $create_field_rule_preview_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Field\CreateFieldRulePreviewResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createFieldRulePreviewWithHttpInfo()
+    public function createFieldRulePreviewWithHttpInfo($create_field_rule_preview_request)
     {
-        $request = $this->createFieldRulePreviewRequest();
+        $request = $this->createFieldRulePreviewRequest($create_field_rule_preview_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -724,13 +743,14 @@ class FieldRulesApi
      *
      * Preview field-rule output for a listing on one channel.
      *
+     * @param  \Crossly\Model\Field\CreateFieldRulePreviewRequest $create_field_rule_preview_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFieldRulePreviewAsync()
+    public function createFieldRulePreviewAsync($create_field_rule_preview_request)
     {
-        return $this->createFieldRulePreviewAsyncWithHttpInfo()
+        return $this->createFieldRulePreviewAsyncWithHttpInfo($create_field_rule_preview_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -743,14 +763,15 @@ class FieldRulesApi
      *
      * Preview field-rule output for a listing on one channel.
      *
+     * @param  \Crossly\Model\Field\CreateFieldRulePreviewRequest $create_field_rule_preview_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFieldRulePreviewAsyncWithHttpInfo()
+    public function createFieldRulePreviewAsyncWithHttpInfo($create_field_rule_preview_request)
     {
         $returnType = '\Crossly\Model\Field\CreateFieldRulePreviewResponse';
-        $request = $this->createFieldRulePreviewRequest();
+        $request = $this->createFieldRulePreviewRequest($create_field_rule_preview_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -788,12 +809,19 @@ class FieldRulesApi
     /**
      * Create request for operation 'createFieldRulePreview'
      *
+     * @param  \Crossly\Model\Field\CreateFieldRulePreviewRequest $create_field_rule_preview_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createFieldRulePreviewRequest()
+    public function createFieldRulePreviewRequest($create_field_rule_preview_request)
     {
+        // verify the required parameter 'create_field_rule_preview_request' is set
+        if ($create_field_rule_preview_request === null || (is_array($create_field_rule_preview_request) && count($create_field_rule_preview_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_field_rule_preview_request when calling createFieldRulePreview'
+            );
+        }
 
         $resourcePath = '/v1/field-rules/preview';
         $formParams = [];
@@ -813,12 +841,18 @@ class FieldRulesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_field_rule_preview_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_field_rule_preview_request));
+            } else {
+                $httpBody = $create_field_rule_preview_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -872,14 +906,15 @@ class FieldRulesApi
      *
      * Set the run order of several field rules.
      *
+     * @param  \Crossly\Model\Field\CreateFieldRuleReorderRequest $create_field_rule_reorder_request create_field_rule_reorder_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\OkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createFieldRuleReorder()
+    public function createFieldRuleReorder($create_field_rule_reorder_request)
     {
-        list($response) = $this->createFieldRuleReorderWithHttpInfo();
+        list($response) = $this->createFieldRuleReorderWithHttpInfo($create_field_rule_reorder_request);
         return $response;
     }
 
@@ -888,14 +923,15 @@ class FieldRulesApi
      *
      * Set the run order of several field rules.
      *
+     * @param  \Crossly\Model\Field\CreateFieldRuleReorderRequest $create_field_rule_reorder_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\OkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createFieldRuleReorderWithHttpInfo()
+    public function createFieldRuleReorderWithHttpInfo($create_field_rule_reorder_request)
     {
-        $request = $this->createFieldRuleReorderRequest();
+        $request = $this->createFieldRuleReorderRequest($create_field_rule_reorder_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1100,13 +1136,14 @@ class FieldRulesApi
      *
      * Set the run order of several field rules.
      *
+     * @param  \Crossly\Model\Field\CreateFieldRuleReorderRequest $create_field_rule_reorder_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFieldRuleReorderAsync()
+    public function createFieldRuleReorderAsync($create_field_rule_reorder_request)
     {
-        return $this->createFieldRuleReorderAsyncWithHttpInfo()
+        return $this->createFieldRuleReorderAsyncWithHttpInfo($create_field_rule_reorder_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1119,14 +1156,15 @@ class FieldRulesApi
      *
      * Set the run order of several field rules.
      *
+     * @param  \Crossly\Model\Field\CreateFieldRuleReorderRequest $create_field_rule_reorder_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFieldRuleReorderAsyncWithHttpInfo()
+    public function createFieldRuleReorderAsyncWithHttpInfo($create_field_rule_reorder_request)
     {
         $returnType = '\Crossly\Model\Common\OkResponse';
-        $request = $this->createFieldRuleReorderRequest();
+        $request = $this->createFieldRuleReorderRequest($create_field_rule_reorder_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1164,12 +1202,19 @@ class FieldRulesApi
     /**
      * Create request for operation 'createFieldRuleReorder'
      *
+     * @param  \Crossly\Model\Field\CreateFieldRuleReorderRequest $create_field_rule_reorder_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createFieldRuleReorderRequest()
+    public function createFieldRuleReorderRequest($create_field_rule_reorder_request)
     {
+        // verify the required parameter 'create_field_rule_reorder_request' is set
+        if ($create_field_rule_reorder_request === null || (is_array($create_field_rule_reorder_request) && count($create_field_rule_reorder_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_field_rule_reorder_request when calling createFieldRuleReorder'
+            );
+        }
 
         $resourcePath = '/v1/field-rules/reorder';
         $formParams = [];
@@ -1189,12 +1234,18 @@ class FieldRulesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_field_rule_reorder_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_field_rule_reorder_request));
+            } else {
+                $httpBody = $create_field_rule_reorder_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2431,14 +2482,15 @@ class FieldRulesApi
      * Update a field rule.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Field\UpdateFieldRuleRequest $update_field_rule_request update_field_rule_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Field\ListFieldRulesItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateFieldRule($id)
+    public function updateFieldRule($id, $update_field_rule_request)
     {
-        list($response) = $this->updateFieldRuleWithHttpInfo($id);
+        list($response) = $this->updateFieldRuleWithHttpInfo($id, $update_field_rule_request);
         return $response;
     }
 
@@ -2448,14 +2500,15 @@ class FieldRulesApi
      * Update a field rule.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Field\UpdateFieldRuleRequest $update_field_rule_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Field\ListFieldRulesItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateFieldRuleWithHttpInfo($id)
+    public function updateFieldRuleWithHttpInfo($id, $update_field_rule_request)
     {
-        $request = $this->updateFieldRuleRequest($id);
+        $request = $this->updateFieldRuleRequest($id, $update_field_rule_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2661,13 +2714,14 @@ class FieldRulesApi
      * Update a field rule.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Field\UpdateFieldRuleRequest $update_field_rule_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateFieldRuleAsync($id)
+    public function updateFieldRuleAsync($id, $update_field_rule_request)
     {
-        return $this->updateFieldRuleAsyncWithHttpInfo($id)
+        return $this->updateFieldRuleAsyncWithHttpInfo($id, $update_field_rule_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2681,14 +2735,15 @@ class FieldRulesApi
      * Update a field rule.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Field\UpdateFieldRuleRequest $update_field_rule_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateFieldRuleAsyncWithHttpInfo($id)
+    public function updateFieldRuleAsyncWithHttpInfo($id, $update_field_rule_request)
     {
         $returnType = '\Crossly\Model\Field\ListFieldRulesItem';
-        $request = $this->updateFieldRuleRequest($id);
+        $request = $this->updateFieldRuleRequest($id, $update_field_rule_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2727,16 +2782,23 @@ class FieldRulesApi
      * Create request for operation 'updateFieldRule'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Field\UpdateFieldRuleRequest $update_field_rule_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateFieldRuleRequest($id)
+    public function updateFieldRuleRequest($id, $update_field_rule_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateFieldRule'
+            );
+        }
+        // verify the required parameter 'update_field_rule_request' is set
+        if ($update_field_rule_request === null || (is_array($update_field_rule_request) && count($update_field_rule_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_field_rule_request when calling updateFieldRule'
             );
         }
 
@@ -2766,12 +2828,18 @@ class FieldRulesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_field_rule_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_field_rule_request));
+            } else {
+                $httpBody = $update_field_rule_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

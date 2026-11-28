@@ -185,9 +185,9 @@ class UpdateStorefrontSettingResponseDataStorePoliciesShipping implements ModelI
 
     const LEVEL__DEFAULT = 'default';
     const LEVEL_OVERRIDE = 'override';
-    const LEVEL_STORE = 'store';
-    const LEVEL_LISTING = 'listing';
     const LEVEL_LEGACY = 'legacy';
+    const LEVEL_LISTING = 'listing';
+    const LEVEL_STORE = 'store';
     const LEVEL_SELLER_DEFAULT = 'seller_default';
 
     /**
@@ -200,9 +200,9 @@ class UpdateStorefrontSettingResponseDataStorePoliciesShipping implements ModelI
         return [
             self::LEVEL__DEFAULT,
             self::LEVEL_OVERRIDE,
-            self::LEVEL_STORE,
-            self::LEVEL_LISTING,
             self::LEVEL_LEGACY,
+            self::LEVEL_LISTING,
+            self::LEVEL_STORE,
             self::LEVEL_SELLER_DEFAULT,
         ];
     }

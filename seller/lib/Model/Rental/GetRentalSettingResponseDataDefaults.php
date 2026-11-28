@@ -97,6 +97,7 @@ class GetRentalSettingResponseDataDefaults implements ModelInterface, ArrayAcces
         'photos_out' => '\Crossly\Model\Rental\GetRentalSettingResponseDataDefaultsPhotosOut',
         'photos_arrival' => 'bool',
         'photos_return' => 'bool',
+        'photos_back' => '\Crossly\Model\Rental\GetRentalSettingResponseDataDefaultsPhotosBack',
         'checklist' => 'string[]',
         'extensions' => '\Crossly\Model\Rental\GetRentalSettingResponseDataDefaultsExtensions',
         'buyout' => '\Crossly\Model\Rental\GetRentalSettingResponseDataDefaultsBuyout',
@@ -150,6 +151,7 @@ class GetRentalSettingResponseDataDefaults implements ModelInterface, ArrayAcces
         'photos_out' => null,
         'photos_arrival' => null,
         'photos_return' => null,
+        'photos_back' => null,
         'checklist' => null,
         'extensions' => null,
         'buyout' => null,
@@ -222,6 +224,7 @@ class GetRentalSettingResponseDataDefaults implements ModelInterface, ArrayAcces
         'photos_out' => 'photosOut',
         'photos_arrival' => 'photosArrival',
         'photos_return' => 'photosReturn',
+        'photos_back' => 'photosBack',
         'checklist' => 'checklist',
         'extensions' => 'extensions',
         'buyout' => 'buyout',
@@ -273,6 +276,7 @@ class GetRentalSettingResponseDataDefaults implements ModelInterface, ArrayAcces
         'photos_out' => 'setPhotosOut',
         'photos_arrival' => 'setPhotosArrival',
         'photos_return' => 'setPhotosReturn',
+        'photos_back' => 'setPhotosBack',
         'checklist' => 'setChecklist',
         'extensions' => 'setExtensions',
         'buyout' => 'setBuyout',
@@ -324,6 +328,7 @@ class GetRentalSettingResponseDataDefaults implements ModelInterface, ArrayAcces
         'photos_out' => 'getPhotosOut',
         'photos_arrival' => 'getPhotosArrival',
         'photos_return' => 'getPhotosReturn',
+        'photos_back' => 'getPhotosBack',
         'checklist' => 'getChecklist',
         'extensions' => 'getExtensions',
         'buyout' => 'getBuyout',
@@ -380,8 +385,8 @@ class GetRentalSettingResponseDataDefaults implements ModelInterface, ArrayAcces
     const EARLY_RETURN_NONE = 'none';
     const SHIPPING_PAID_BY_SELLER = 'seller';
     const SHIPPING_PAID_BY_RENTER = 'renter';
-    const APPROVAL_APPROVAL = 'approval';
     const APPROVAL_INSTANT = 'instant';
+    const APPROVAL_APPROVAL = 'approval';
 
     /**
      * Gets allowable values of the enum
@@ -431,8 +436,8 @@ class GetRentalSettingResponseDataDefaults implements ModelInterface, ArrayAcces
     public function getApprovalAllowableValues()
     {
         return [
-            self::APPROVAL_APPROVAL,
             self::APPROVAL_INSTANT,
+            self::APPROVAL_APPROVAL,
         ];
     }
 
@@ -488,6 +493,7 @@ class GetRentalSettingResponseDataDefaults implements ModelInterface, ArrayAcces
         $this->container['photos_out'] = $data['photos_out'] ?? null;
         $this->container['photos_arrival'] = $data['photos_arrival'] ?? null;
         $this->container['photos_return'] = $data['photos_return'] ?? null;
+        $this->container['photos_back'] = $data['photos_back'] ?? null;
         $this->container['checklist'] = $data['checklist'] ?? null;
         $this->container['extensions'] = $data['extensions'] ?? null;
         $this->container['buyout'] = $data['buyout'] ?? null;
@@ -1480,6 +1486,30 @@ class GetRentalSettingResponseDataDefaults implements ModelInterface, ArrayAcces
     public function setPhotosReturn($photos_return)
     {
         $this->container['photos_return'] = $photos_return;
+
+        return $this;
+    }
+
+    /**
+     * Gets photos_back
+     *
+     * @return \Crossly\Model\Rental\GetRentalSettingResponseDataDefaultsPhotosBack|null
+     */
+    public function getPhotosBack()
+    {
+        return $this->container['photos_back'];
+    }
+
+    /**
+     * Sets photos_back
+     *
+     * @param \Crossly\Model\Rental\GetRentalSettingResponseDataDefaultsPhotosBack|null $photos_back photos_back
+     *
+     * @return self
+     */
+    public function setPhotosBack($photos_back)
+    {
+        $this->container['photos_back'] = $photos_back;
 
         return $this;
     }

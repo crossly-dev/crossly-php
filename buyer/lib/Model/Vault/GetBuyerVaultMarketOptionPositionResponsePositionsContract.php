@@ -242,8 +242,8 @@ class GetBuyerVaultMarketOptionPositionResponsePositionsContract implements Mode
     const TYPE_CALL = 'call';
     const CYCLE_MONTHLY = 'monthly';
     const CYCLE_WEEKLY = 'weekly';
-    const STATUS_OPEN = 'open';
     const STATUS_EXPIRED = 'expired';
+    const STATUS_OPEN = 'open';
     const STATUS_DELISTED = 'delisted';
     const STATUS_SETTLED = 'settled';
     const STATUS_FROZEN = 'frozen';
@@ -285,8 +285,8 @@ class GetBuyerVaultMarketOptionPositionResponsePositionsContract implements Mode
     public function getStatusAllowableValues()
     {
         return [
-            self::STATUS_OPEN,
             self::STATUS_EXPIRED,
+            self::STATUS_OPEN,
             self::STATUS_DELISTED,
             self::STATUS_SETTLED,
             self::STATUS_FROZEN,

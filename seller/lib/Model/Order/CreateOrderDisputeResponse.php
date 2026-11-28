@@ -60,7 +60,7 @@ class CreateOrderDisputeResponse implements ModelInterface, ArrayAccess, \JsonSe
       * @var string[]
       */
     protected static $openAPITypes = [
-        'error' => '\Crossly\Model\Order\CreateOrderDisputeResponseError'
+        'error' => '\Crossly\Model\Order\CreateOrderPackScanRequest'
     ];
 
     /**
@@ -212,7 +212,7 @@ class CreateOrderDisputeResponse implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets error
      *
-     * @return \Crossly\Model\Order\CreateOrderDisputeResponseError
+     * @return \Crossly\Model\Order\CreateOrderPackScanRequest
      */
     public function getError()
     {
@@ -222,7 +222,7 @@ class CreateOrderDisputeResponse implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets error
      *
-     * @param \Crossly\Model\Order\CreateOrderDisputeResponseError $error error
+     * @param \Crossly\Model\Order\CreateOrderPackScanRequest $error error
      *
      * @return self
      */

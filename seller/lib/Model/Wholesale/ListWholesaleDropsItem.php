@@ -67,8 +67,8 @@ class ListWholesaleDropsItem implements ModelInterface, ArrayAccess, \JsonSerial
         'description' => 'string',
         'status' => 'string',
         'released_at' => '\DateTime',
-        'published' => 'bool',
         'storefront_id' => 'string',
+        'published' => 'bool',
         'ends_at' => '\DateTime',
         'event_id' => 'string',
         'format' => 'string',
@@ -123,8 +123,8 @@ class ListWholesaleDropsItem implements ModelInterface, ArrayAccess, \JsonSerial
         'description' => null,
         'status' => null,
         'released_at' => 'date-time',
-        'published' => null,
         'storefront_id' => null,
+        'published' => null,
         'ends_at' => 'date-time',
         'event_id' => null,
         'format' => null,
@@ -198,8 +198,8 @@ class ListWholesaleDropsItem implements ModelInterface, ArrayAccess, \JsonSerial
         'description' => 'description',
         'status' => 'status',
         'released_at' => 'releasedAt',
-        'published' => 'published',
         'storefront_id' => 'storefrontId',
+        'published' => 'published',
         'ends_at' => 'endsAt',
         'event_id' => 'eventId',
         'format' => 'format',
@@ -252,8 +252,8 @@ class ListWholesaleDropsItem implements ModelInterface, ArrayAccess, \JsonSerial
         'description' => 'setDescription',
         'status' => 'setStatus',
         'released_at' => 'setReleasedAt',
-        'published' => 'setPublished',
         'storefront_id' => 'setStorefrontId',
+        'published' => 'setPublished',
         'ends_at' => 'setEndsAt',
         'event_id' => 'setEventId',
         'format' => 'setFormat',
@@ -306,8 +306,8 @@ class ListWholesaleDropsItem implements ModelInterface, ArrayAccess, \JsonSerial
         'description' => 'getDescription',
         'status' => 'getStatus',
         'released_at' => 'getReleasedAt',
-        'published' => 'getPublished',
         'storefront_id' => 'getStorefrontId',
+        'published' => 'getPublished',
         'ends_at' => 'getEndsAt',
         'event_id' => 'getEventId',
         'format' => 'getFormat',
@@ -411,8 +411,8 @@ class ListWholesaleDropsItem implements ModelInterface, ArrayAccess, \JsonSerial
         $this->container['description'] = $data['description'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
         $this->container['released_at'] = $data['released_at'] ?? null;
-        $this->container['published'] = $data['published'] ?? null;
         $this->container['storefront_id'] = $data['storefront_id'] ?? null;
+        $this->container['published'] = $data['published'] ?? null;
         $this->container['ends_at'] = $data['ends_at'] ?? null;
         $this->container['event_id'] = $data['event_id'] ?? null;
         $this->container['format'] = $data['format'] ?? null;
@@ -693,30 +693,6 @@ class ListWholesaleDropsItem implements ModelInterface, ArrayAccess, \JsonSerial
     }
 
     /**
-     * Gets published
-     *
-     * @return bool
-     */
-    public function getPublished()
-    {
-        return $this->container['published'];
-    }
-
-    /**
-     * Sets published
-     *
-     * @param bool $published published
-     *
-     * @return self
-     */
-    public function setPublished($published)
-    {
-        $this->container['published'] = $published;
-
-        return $this;
-    }
-
-    /**
      * Gets storefront_id
      *
      * @return string|null
@@ -736,6 +712,30 @@ class ListWholesaleDropsItem implements ModelInterface, ArrayAccess, \JsonSerial
     public function setStorefrontId($storefront_id)
     {
         $this->container['storefront_id'] = $storefront_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets published
+     *
+     * @return bool
+     */
+    public function getPublished()
+    {
+        return $this->container['published'];
+    }
+
+    /**
+     * Sets published
+     *
+     * @param bool $published published
+     *
+     * @return self
+     */
+    public function setPublished($published)
+    {
+        $this->container['published'] = $published;
 
         return $this;
     }

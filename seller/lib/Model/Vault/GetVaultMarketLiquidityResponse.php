@@ -231,8 +231,8 @@ class GetVaultMarketLiquidityResponse implements ModelInterface, ArrayAccess, \J
     const BUCKET_MID = 'mid';
     const BUCKET_LOW = 'low';
     const BUCKET_HIGH = 'high';
-    const PEER_GROUP_CATEGORY = 'category';
     const PEER_GROUP_ALL = 'all';
+    const PEER_GROUP_CATEGORY = 'category';
 
     /**
      * Gets allowable values of the enum
@@ -256,8 +256,8 @@ class GetVaultMarketLiquidityResponse implements ModelInterface, ArrayAccess, \J
     public function getPeerGroupAllowableValues()
     {
         return [
-            self::PEER_GROUP_CATEGORY,
             self::PEER_GROUP_ALL,
+            self::PEER_GROUP_CATEGORY,
         ];
     }
 

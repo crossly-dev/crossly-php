@@ -68,7 +68,8 @@ class ListWeb3StoreWalletsItem implements ModelInterface, ArrayAccess, \JsonSeri
         'linked_at' => 'string',
         'linked_by_user_id' => 'string',
         'is_default' => 'bool',
-        'auto_import' => 'bool'
+        'auto_import' => 'bool',
+        'marketplaces' => '\Crossly\Model\Web3\ListWeb3StoreWalletsItemMarketplacesItem[]'
     ];
 
     /**
@@ -87,7 +88,8 @@ class ListWeb3StoreWalletsItem implements ModelInterface, ArrayAccess, \JsonSeri
         'linked_at' => null,
         'linked_by_user_id' => null,
         'is_default' => null,
-        'auto_import' => null
+        'auto_import' => null,
+        'marketplaces' => null
     ];
 
     /**
@@ -125,7 +127,8 @@ class ListWeb3StoreWalletsItem implements ModelInterface, ArrayAccess, \JsonSeri
         'linked_at' => 'linkedAt',
         'linked_by_user_id' => 'linkedByUserId',
         'is_default' => 'isDefault',
-        'auto_import' => 'autoImport'
+        'auto_import' => 'autoImport',
+        'marketplaces' => 'marketplaces'
     ];
 
     /**
@@ -142,7 +145,8 @@ class ListWeb3StoreWalletsItem implements ModelInterface, ArrayAccess, \JsonSeri
         'linked_at' => 'setLinkedAt',
         'linked_by_user_id' => 'setLinkedByUserId',
         'is_default' => 'setIsDefault',
-        'auto_import' => 'setAutoImport'
+        'auto_import' => 'setAutoImport',
+        'marketplaces' => 'setMarketplaces'
     ];
 
     /**
@@ -159,7 +163,8 @@ class ListWeb3StoreWalletsItem implements ModelInterface, ArrayAccess, \JsonSeri
         'linked_at' => 'getLinkedAt',
         'linked_by_user_id' => 'getLinkedByUserId',
         'is_default' => 'getIsDefault',
-        'auto_import' => 'getAutoImport'
+        'auto_import' => 'getAutoImport',
+        'marketplaces' => 'getMarketplaces'
     ];
 
     /**
@@ -243,6 +248,7 @@ class ListWeb3StoreWalletsItem implements ModelInterface, ArrayAccess, \JsonSeri
         $this->container['linked_by_user_id'] = $data['linked_by_user_id'] ?? null;
         $this->container['is_default'] = $data['is_default'] ?? null;
         $this->container['auto_import'] = $data['auto_import'] ?? null;
+        $this->container['marketplaces'] = $data['marketplaces'] ?? null;
     }
 
     /**
@@ -280,6 +286,9 @@ class ListWeb3StoreWalletsItem implements ModelInterface, ArrayAccess, \JsonSeri
         }
         if ($this->container['auto_import'] === null) {
             $invalidProperties[] = "'auto_import' can't be null";
+        }
+        if ($this->container['marketplaces'] === null) {
+            $invalidProperties[] = "'marketplaces' can't be null";
         }
         return $invalidProperties;
     }
@@ -518,6 +527,30 @@ class ListWeb3StoreWalletsItem implements ModelInterface, ArrayAccess, \JsonSeri
     public function setAutoImport($auto_import)
     {
         $this->container['auto_import'] = $auto_import;
+
+        return $this;
+    }
+
+    /**
+     * Gets marketplaces
+     *
+     * @return \Crossly\Model\Web3\ListWeb3StoreWalletsItemMarketplacesItem[]
+     */
+    public function getMarketplaces()
+    {
+        return $this->container['marketplaces'];
+    }
+
+    /**
+     * Sets marketplaces
+     *
+     * @param \Crossly\Model\Web3\ListWeb3StoreWalletsItemMarketplacesItem[] $marketplaces 1197 (spec CN3): the NFT marketplaces this store lists from this wallet on (only its network's).
+     *
+     * @return self
+     */
+    public function setMarketplaces($marketplaces)
+    {
+        $this->container['marketplaces'] = $marketplaces;
 
         return $this;
     }

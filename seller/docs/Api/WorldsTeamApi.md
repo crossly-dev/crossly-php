@@ -201,7 +201,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceCollaborator()`
 
 ```php
-createWorldExperienceCollaborator($experience_id): \Crossly\Model\World\CreateWorldExperienceCollaboratorResponse
+createWorldExperienceCollaborator($experience_id, $create_world_experience_collaborator_request): \Crossly\Model\World\CreateWorldExperienceCollaboratorResponse
 ```
 
 Invite a Crossly handle with a role. Owner or admin; only the owner makes admins. Counts against the owner's plan cap.
@@ -224,9 +224,10 @@ $apiInstance = new Crossly\Api\WorldsTeamApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_collaborator_request = new \Crossly\Model\World\CreateWorldExperienceCollaboratorRequest(); // \Crossly\Model\World\CreateWorldExperienceCollaboratorRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceCollaborator($experience_id);
+    $result = $apiInstance->createWorldExperienceCollaborator($experience_id, $create_world_experience_collaborator_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsTeamApi->createWorldExperienceCollaborator: ', $e->getMessage(), PHP_EOL;
@@ -238,6 +239,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_collaborator_request** | **\Crossly\Model\World\CreateWorldExperienceCollaboratorRequest**|  | [optional]
 
 ### Return type
 
@@ -249,7 +251,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -258,7 +260,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperiencePlaceCollabOp()`
 
 ```php
-createWorldExperiencePlaceCollabOp($experience_id, $place_id): \Crossly\Model\World\CreateWorldExperiencePlaceCollabOpResponse
+createWorldExperiencePlaceCollabOp($experience_id, $place_id, $create_world_experience_place_collab_op_request): \Crossly\Model\World\CreateWorldExperiencePlaceCollabOpResponse
 ```
 
 Apply a batch of ops (insert, delete, move, prop, attr, name, tags, world) in server order. Each op is checked against your role; a retried batch id is answered, not re-applied.
@@ -282,9 +284,10 @@ $apiInstance = new Crossly\Api\WorldsTeamApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$create_world_experience_place_collab_op_request = new \Crossly\Model\World\CreateWorldExperiencePlaceCollabOpRequest(); // \Crossly\Model\World\CreateWorldExperiencePlaceCollabOpRequest
 
 try {
-    $result = $apiInstance->createWorldExperiencePlaceCollabOp($experience_id, $place_id);
+    $result = $apiInstance->createWorldExperiencePlaceCollabOp($experience_id, $place_id, $create_world_experience_place_collab_op_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsTeamApi->createWorldExperiencePlaceCollabOp: ', $e->getMessage(), PHP_EOL;
@@ -297,6 +300,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **create_world_experience_place_collab_op_request** | **\Crossly\Model\World\CreateWorldExperiencePlaceCollabOpRequest**|  | [optional]
 
 ### Return type
 
@@ -308,7 +312,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -376,7 +380,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperiencePlaceCollabScriptCommit()`
 
 ```php
-createWorldExperiencePlaceCollabScriptCommit($experience_id, $place_id, $node_id): \Crossly\Model\World\CreateWorldExperiencePlaceCollabScriptCommitResponse
+createWorldExperiencePlaceCollabScriptCommit($experience_id, $place_id, $node_id, $create_world_experience_place_collab_script_commit_request): \Crossly\Model\World\CreateWorldExperiencePlaceCollabScriptCommitResponse
 ```
 
 Commit your draft with a three-way merge. 409 merge_conflict carries the merged text with conflict blocks and the current source.
@@ -401,9 +405,10 @@ $apiInstance = new Crossly\Api\WorldsTeamApi(
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
 $node_id = 'node_id_example'; // string
+$create_world_experience_place_collab_script_commit_request = new \Crossly\Model\World\CreateWorldExperiencePlaceCollabScriptCommitRequest(); // \Crossly\Model\World\CreateWorldExperiencePlaceCollabScriptCommitRequest
 
 try {
-    $result = $apiInstance->createWorldExperiencePlaceCollabScriptCommit($experience_id, $place_id, $node_id);
+    $result = $apiInstance->createWorldExperiencePlaceCollabScriptCommit($experience_id, $place_id, $node_id, $create_world_experience_place_collab_script_commit_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsTeamApi->createWorldExperiencePlaceCollabScriptCommit: ', $e->getMessage(), PHP_EOL;
@@ -417,6 +422,7 @@ Name | Type | Description  | Notes
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
  **node_id** | **string**|  |
+ **create_world_experience_place_collab_script_commit_request** | **\Crossly\Model\World\CreateWorldExperiencePlaceCollabScriptCommitRequest**|  | [optional]
 
 ### Return type
 
@@ -428,7 +434,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -616,7 +622,7 @@ Name | Type | Description  | Notes
 ## `getWorldExperiencePlaceCollabOp()`
 
 ```php
-getWorldExperiencePlaceCollabOp($experience_id, $place_id): \Crossly\Model\World\GetWorldExperiencePlaceCollabOpResponse
+getWorldExperiencePlaceCollabOp($experience_id, $place_id, $since): \Crossly\Model\World\GetWorldExperiencePlaceCollabOpResponse
 ```
 
 Ops after a sequence number, grouped by batch. 409 resync when they are no longer kept: reload the session.
@@ -640,9 +646,10 @@ $apiInstance = new Crossly\Api\WorldsTeamApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$since = 3.4; // float
 
 try {
-    $result = $apiInstance->getWorldExperiencePlaceCollabOp($experience_id, $place_id);
+    $result = $apiInstance->getWorldExperiencePlaceCollabOp($experience_id, $place_id, $since);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsTeamApi->getWorldExperiencePlaceCollabOp: ', $e->getMessage(), PHP_EOL;
@@ -655,6 +662,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **since** | **float**|  |
 
 ### Return type
 
@@ -843,7 +851,7 @@ This endpoint does not need any parameter.
 ## `listWorldExperienceActivity()`
 
 ```php
-listWorldExperienceActivity($experience_id): \Crossly\Model\World\ListWorldExperienceActivityResponse
+listWorldExperienceActivity($experience_id, $cursor, $limit, $place_id): \Crossly\Model\World\ListWorldExperienceActivityResponse
 ```
 
 Activity history, newest first: who changed what, when, from where (studio, api, mcp, cli); instance changes are revertible.
@@ -866,9 +874,12 @@ $apiInstance = new Crossly\Api\WorldsTeamApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$cursor = 'cursor_example'; // string
+$limit = 3.4; // float
+$place_id = 'place_id_example'; // string
 
 try {
-    $result = $apiInstance->listWorldExperienceActivity($experience_id);
+    $result = $apiInstance->listWorldExperienceActivity($experience_id, $cursor, $limit, $place_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsTeamApi->listWorldExperienceActivity: ', $e->getMessage(), PHP_EOL;
@@ -880,6 +891,9 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **cursor** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **place_id** | **string**|  | [optional]
 
 ### Return type
 
@@ -959,7 +973,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceCollaborator()`
 
 ```php
-updateWorldExperienceCollaborator($experience_id, $user_id): \Crossly\Model\World\CreateWorldExperienceCollaboratorResponse
+updateWorldExperienceCollaborator($experience_id, $user_id, $update_world_experience_collaborator_request): \Crossly\Model\World\CreateWorldExperienceCollaboratorResponse
 ```
 
 Change a collaborator's role.
@@ -983,9 +997,10 @@ $apiInstance = new Crossly\Api\WorldsTeamApi(
 );
 $experience_id = 'experience_id_example'; // string
 $user_id = 'user_id_example'; // string
+$update_world_experience_collaborator_request = new \Crossly\Model\World\UpdateWorldExperienceCollaboratorRequest(); // \Crossly\Model\World\UpdateWorldExperienceCollaboratorRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceCollaborator($experience_id, $user_id);
+    $result = $apiInstance->updateWorldExperienceCollaborator($experience_id, $user_id, $update_world_experience_collaborator_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsTeamApi->updateWorldExperienceCollaborator: ', $e->getMessage(), PHP_EOL;
@@ -998,6 +1013,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **user_id** | **string**|  |
+ **update_world_experience_collaborator_request** | **\Crossly\Model\World\UpdateWorldExperienceCollaboratorRequest**|  | [optional]
 
 ### Return type
 
@@ -1009,7 +1025,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1018,7 +1034,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperiencePlaceCollabScript()`
 
 ```php
-updateWorldExperiencePlaceCollabScript($experience_id, $place_id, $node_id): \Crossly\Model\World\UpdateWorldExperiencePlaceCollabScriptResponse
+updateWorldExperiencePlaceCollabScript($experience_id, $place_id, $node_id, $update_world_interactive_design_draft_request): \Crossly\Model\World\UpdateWorldExperiencePlaceCollabScriptResponse
 ```
 
 Save your own draft of a script (needs edit scripts).
@@ -1043,9 +1059,10 @@ $apiInstance = new Crossly\Api\WorldsTeamApi(
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
 $node_id = 'node_id_example'; // string
+$update_world_interactive_design_draft_request = new \Crossly\Model\World\UpdateWorldInteractiveDesignDraftRequest(); // \Crossly\Model\World\UpdateWorldInteractiveDesignDraftRequest
 
 try {
-    $result = $apiInstance->updateWorldExperiencePlaceCollabScript($experience_id, $place_id, $node_id);
+    $result = $apiInstance->updateWorldExperiencePlaceCollabScript($experience_id, $place_id, $node_id, $update_world_interactive_design_draft_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsTeamApi->updateWorldExperiencePlaceCollabScript: ', $e->getMessage(), PHP_EOL;
@@ -1059,6 +1076,7 @@ Name | Type | Description  | Notes
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
  **node_id** | **string**|  |
+ **update_world_interactive_design_draft_request** | **\Crossly\Model\World\UpdateWorldInteractiveDesignDraftRequest**|  | [optional]
 
 ### Return type
 
@@ -1070,7 +1088,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1079,7 +1097,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceSplit()`
 
 ```php
-updateWorldExperienceSplit($experience_id): \Crossly\Model\World\GetWorldExperienceSplitResponse
+updateWorldExperienceSplit($experience_id, $update_world_experience_split_request): \Crossly\Model\World\GetWorldExperienceSplitResponse
 ```
 
 Owner only: split the creator share (70% of net) in basis points summing to 10000. Takes effect the 1st of next month; every party is notified. The 70% total never changes.
@@ -1102,9 +1120,10 @@ $apiInstance = new Crossly\Api\WorldsTeamApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$update_world_experience_split_request = new \Crossly\Model\World\UpdateWorldExperienceSplitRequest(); // \Crossly\Model\World\UpdateWorldExperienceSplitRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceSplit($experience_id);
+    $result = $apiInstance->updateWorldExperienceSplit($experience_id, $update_world_experience_split_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsTeamApi->updateWorldExperienceSplit: ', $e->getMessage(), PHP_EOL;
@@ -1116,6 +1135,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **update_world_experience_split_request** | **\Crossly\Model\World\UpdateWorldExperienceSplitRequest**|  | [optional]
 
 ### Return type
 
@@ -1127,7 +1147,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

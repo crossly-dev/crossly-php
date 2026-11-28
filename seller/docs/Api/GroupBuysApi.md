@@ -18,7 +18,7 @@ Method | HTTP request | Description
 ## `createGroupBuy()`
 
 ```php
-createGroupBuy(): \Crossly\Model\Breaks\CreateBreakResponse
+createGroupBuy($create_group_buy_request): \Crossly\Model\Breaks\CreateBreakResponse
 ```
 
 Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
@@ -40,9 +40,10 @@ $apiInstance = new Crossly\Api\GroupBuysApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_group_buy_request = new \Crossly\Model\Group\CreateGroupBuyRequest(); // \Crossly\Model\Group\CreateGroupBuyRequest
 
 try {
-    $result = $apiInstance->createGroupBuy();
+    $result = $apiInstance->createGroupBuy($create_group_buy_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling GroupBuysApi->createGroupBuy: ', $e->getMessage(), PHP_EOL;
@@ -51,7 +52,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_group_buy_request** | **\Crossly\Model\Group\CreateGroupBuyRequest**|  |
 
 ### Return type
 
@@ -63,7 +66,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -186,7 +189,7 @@ Name | Type | Description  | Notes
 ## `createGroupBuyExtend()`
 
 ```php
-createGroupBuyExtend($id): \Crossly\Model\Group\CreateGroupBuyExtendResponse
+createGroupBuyExtend($id, $create_group_buy_extend_request): \Crossly\Model\Group\CreateGroupBuyExtendResponse
 ```
 
 Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
@@ -209,9 +212,10 @@ $apiInstance = new Crossly\Api\GroupBuysApi(
     $config
 );
 $id = 'id_example'; // string
+$create_group_buy_extend_request = new \Crossly\Model\Group\CreateGroupBuyExtendRequest(); // \Crossly\Model\Group\CreateGroupBuyExtendRequest
 
 try {
-    $result = $apiInstance->createGroupBuyExtend($id);
+    $result = $apiInstance->createGroupBuyExtend($id, $create_group_buy_extend_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling GroupBuysApi->createGroupBuyExtend: ', $e->getMessage(), PHP_EOL;
@@ -223,6 +227,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_group_buy_extend_request** | **\Crossly\Model\Group\CreateGroupBuyExtendRequest**|  | [optional]
 
 ### Return type
 
@@ -234,7 +239,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -243,7 +248,7 @@ Name | Type | Description  | Notes
 ## `createGroupBuyMessage()`
 
 ```php
-createGroupBuyMessage($id): \Crossly\Model\Group\CreateGroupBuyMessageResponse
+createGroupBuyMessage($id, $create_group_buy_message_request): \Crossly\Model\Group\CreateGroupBuyMessageResponse
 ```
 
 Send a notification to every buyer committed to the group buy.
@@ -266,9 +271,10 @@ $apiInstance = new Crossly\Api\GroupBuysApi(
     $config
 );
 $id = 'id_example'; // string
+$create_group_buy_message_request = new \Crossly\Model\Group\CreateGroupBuyMessageRequest(); // \Crossly\Model\Group\CreateGroupBuyMessageRequest
 
 try {
-    $result = $apiInstance->createGroupBuyMessage($id);
+    $result = $apiInstance->createGroupBuyMessage($id, $create_group_buy_message_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling GroupBuysApi->createGroupBuyMessage: ', $e->getMessage(), PHP_EOL;
@@ -280,6 +286,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_group_buy_message_request** | **\Crossly\Model\Group\CreateGroupBuyMessageRequest**|  | [optional]
 
 ### Return type
 
@@ -291,7 +298,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -468,7 +475,7 @@ This endpoint does not need any parameter.
 ## `updateGroupBuy()`
 
 ```php
-updateGroupBuy($id): \Crossly\Model\Group\UpdateGroupBuyResponse
+updateGroupBuy($id, $update_group_buy_request): \Crossly\Model\Group\UpdateGroupBuyResponse
 ```
 
 Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
@@ -491,9 +498,10 @@ $apiInstance = new Crossly\Api\GroupBuysApi(
     $config
 );
 $id = 'id_example'; // string
+$update_group_buy_request = new \Crossly\Model\Group\UpdateGroupBuyRequest(); // \Crossly\Model\Group\UpdateGroupBuyRequest
 
 try {
-    $result = $apiInstance->updateGroupBuy($id);
+    $result = $apiInstance->updateGroupBuy($id, $update_group_buy_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling GroupBuysApi->updateGroupBuy: ', $e->getMessage(), PHP_EOL;
@@ -505,6 +513,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_group_buy_request** | **\Crossly\Model\Group\UpdateGroupBuyRequest**|  | [optional]
 
 ### Return type
 
@@ -516,7 +525,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

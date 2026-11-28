@@ -67,7 +67,9 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'user_id' => 'string',
         'status' => 'string',
         'notes' => 'string',
+        'storefront_id' => 'string',
         'source' => 'string',
+        'images' => 'string[]',
         'sku' => 'string',
         'quantity' => 'float',
         'quantity_available' => 'float',
@@ -86,7 +88,6 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'size_system' => 'string',
         'color' => 'string[]',
         'default_title' => 'string',
-        'images' => 'string[]',
         'video_url' => 'string',
         'provenance_receipt_id' => 'string',
         'tags' => 'string[]',
@@ -113,7 +114,9 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'dimension_lin' => 'string',
         'dimension_win' => 'string',
         'dimension_hin' => 'string',
+        'parcel_source' => 'string',
         'allowance_app_id' => 'string',
+        'assignee_member_id' => 'string',
         'category' => '\Crossly\Model\Common\MainSub'
     ];
 
@@ -132,7 +135,9 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'user_id' => null,
         'status' => null,
         'notes' => null,
+        'storefront_id' => null,
         'source' => null,
+        'images' => null,
         'sku' => null,
         'quantity' => null,
         'quantity_available' => null,
@@ -151,7 +156,6 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'size_system' => null,
         'color' => null,
         'default_title' => null,
-        'images' => null,
         'video_url' => null,
         'provenance_receipt_id' => null,
         'tags' => null,
@@ -178,7 +182,9 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'dimension_lin' => null,
         'dimension_win' => null,
         'dimension_hin' => null,
+        'parcel_source' => null,
         'allowance_app_id' => null,
+        'assignee_member_id' => null,
         'category' => null
     ];
 
@@ -216,7 +222,9 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'user_id' => 'userId',
         'status' => 'status',
         'notes' => 'notes',
+        'storefront_id' => 'storefrontId',
         'source' => 'source',
+        'images' => 'images',
         'sku' => 'sku',
         'quantity' => 'quantity',
         'quantity_available' => 'quantityAvailable',
@@ -235,7 +243,6 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'size_system' => 'sizeSystem',
         'color' => 'color',
         'default_title' => 'defaultTitle',
-        'images' => 'images',
         'video_url' => 'videoUrl',
         'provenance_receipt_id' => 'provenanceReceiptId',
         'tags' => 'tags',
@@ -262,7 +269,9 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'dimension_lin' => 'dimensionLIn',
         'dimension_win' => 'dimensionWIn',
         'dimension_hin' => 'dimensionHIn',
+        'parcel_source' => 'parcelSource',
         'allowance_app_id' => 'allowanceAppId',
+        'assignee_member_id' => 'assigneeMemberId',
         'category' => 'category'
     ];
 
@@ -279,7 +288,9 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'user_id' => 'setUserId',
         'status' => 'setStatus',
         'notes' => 'setNotes',
+        'storefront_id' => 'setStorefrontId',
         'source' => 'setSource',
+        'images' => 'setImages',
         'sku' => 'setSku',
         'quantity' => 'setQuantity',
         'quantity_available' => 'setQuantityAvailable',
@@ -298,7 +309,6 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'size_system' => 'setSizeSystem',
         'color' => 'setColor',
         'default_title' => 'setDefaultTitle',
-        'images' => 'setImages',
         'video_url' => 'setVideoUrl',
         'provenance_receipt_id' => 'setProvenanceReceiptId',
         'tags' => 'setTags',
@@ -325,7 +335,9 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'dimension_lin' => 'setDimensionLin',
         'dimension_win' => 'setDimensionWin',
         'dimension_hin' => 'setDimensionHin',
+        'parcel_source' => 'setParcelSource',
         'allowance_app_id' => 'setAllowanceAppId',
+        'assignee_member_id' => 'setAssigneeMemberId',
         'category' => 'setCategory'
     ];
 
@@ -342,7 +354,9 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'user_id' => 'getUserId',
         'status' => 'getStatus',
         'notes' => 'getNotes',
+        'storefront_id' => 'getStorefrontId',
         'source' => 'getSource',
+        'images' => 'getImages',
         'sku' => 'getSku',
         'quantity' => 'getQuantity',
         'quantity_available' => 'getQuantityAvailable',
@@ -361,7 +375,6 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'size_system' => 'getSizeSystem',
         'color' => 'getColor',
         'default_title' => 'getDefaultTitle',
-        'images' => 'getImages',
         'video_url' => 'getVideoUrl',
         'provenance_receipt_id' => 'getProvenanceReceiptId',
         'tags' => 'getTags',
@@ -388,7 +401,9 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         'dimension_lin' => 'getDimensionLin',
         'dimension_win' => 'getDimensionWin',
         'dimension_hin' => 'getDimensionHin',
+        'parcel_source' => 'getParcelSource',
         'allowance_app_id' => 'getAllowanceAppId',
+        'assignee_member_id' => 'getAssigneeMemberId',
         'category' => 'getCategory'
     ];
 
@@ -473,7 +488,9 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->container['user_id'] = $data['user_id'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
         $this->container['notes'] = $data['notes'] ?? null;
+        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
         $this->container['source'] = $data['source'] ?? null;
+        $this->container['images'] = $data['images'] ?? null;
         $this->container['sku'] = $data['sku'] ?? null;
         $this->container['quantity'] = $data['quantity'] ?? null;
         $this->container['quantity_available'] = $data['quantity_available'] ?? null;
@@ -492,7 +509,6 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->container['size_system'] = $data['size_system'] ?? null;
         $this->container['color'] = $data['color'] ?? null;
         $this->container['default_title'] = $data['default_title'] ?? null;
-        $this->container['images'] = $data['images'] ?? null;
         $this->container['video_url'] = $data['video_url'] ?? null;
         $this->container['provenance_receipt_id'] = $data['provenance_receipt_id'] ?? null;
         $this->container['tags'] = $data['tags'] ?? null;
@@ -519,7 +535,9 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->container['dimension_lin'] = $data['dimension_lin'] ?? null;
         $this->container['dimension_win'] = $data['dimension_win'] ?? null;
         $this->container['dimension_hin'] = $data['dimension_hin'] ?? null;
+        $this->container['parcel_source'] = $data['parcel_source'] ?? null;
         $this->container['allowance_app_id'] = $data['allowance_app_id'] ?? null;
+        $this->container['assignee_member_id'] = $data['assignee_member_id'] ?? null;
         $this->container['category'] = $data['category'] ?? null;
     }
 
@@ -550,6 +568,9 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         if ($this->container['source'] === null) {
             $invalidProperties[] = "'source' can't be null";
         }
+        if ($this->container['images'] === null) {
+            $invalidProperties[] = "'images' can't be null";
+        }
         if ($this->container['quantity'] === null) {
             $invalidProperties[] = "'quantity' can't be null";
         }
@@ -570,9 +591,6 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
         }
         if ($this->container['default_title'] === null) {
             $invalidProperties[] = "'default_title' can't be null";
-        }
-        if ($this->container['images'] === null) {
-            $invalidProperties[] = "'images' can't be null";
         }
         if ($this->container['tags'] === null) {
             $invalidProperties[] = "'tags' can't be null";
@@ -779,6 +797,30 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
     }
 
     /**
+     * Gets storefront_id
+     *
+     * @return string|null
+     */
+    public function getStorefrontId()
+    {
+        return $this->container['storefront_id'];
+    }
+
+    /**
+     * Sets storefront_id
+     *
+     * @param string|null $storefront_id storefront_id
+     *
+     * @return self
+     */
+    public function setStorefrontId($storefront_id)
+    {
+        $this->container['storefront_id'] = $storefront_id;
+
+        return $this;
+    }
+
+    /**
      * Gets source
      *
      * @return string
@@ -798,6 +840,30 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
     public function setSource($source)
     {
         $this->container['source'] = $source;
+
+        return $this;
+    }
+
+    /**
+     * Gets images
+     *
+     * @return string[]
+     */
+    public function getImages()
+    {
+        return $this->container['images'];
+    }
+
+    /**
+     * Sets images
+     *
+     * @param string[] $images images
+     *
+     * @return self
+     */
+    public function setImages($images)
+    {
+        $this->container['images'] = $images;
 
         return $this;
     }
@@ -1230,30 +1296,6 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
     public function setDefaultTitle($default_title)
     {
         $this->container['default_title'] = $default_title;
-
-        return $this;
-    }
-
-    /**
-     * Gets images
-     *
-     * @return string[]
-     */
-    public function getImages()
-    {
-        return $this->container['images'];
-    }
-
-    /**
-     * Sets images
-     *
-     * @param string[] $images images
-     *
-     * @return self
-     */
-    public function setImages($images)
-    {
-        $this->container['images'] = $images;
 
         return $this;
     }
@@ -1893,6 +1935,30 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
     }
 
     /**
+     * Gets parcel_source
+     *
+     * @return string|null
+     */
+    public function getParcelSource()
+    {
+        return $this->container['parcel_source'];
+    }
+
+    /**
+     * Sets parcel_source
+     *
+     * @param string|null $parcel_source parcel_source
+     *
+     * @return self
+     */
+    public function setParcelSource($parcel_source)
+    {
+        $this->container['parcel_source'] = $parcel_source;
+
+        return $this;
+    }
+
+    /**
      * Gets allowance_app_id
      *
      * @return string|null
@@ -1912,6 +1978,30 @@ class ListInventoryItem implements ModelInterface, ArrayAccess, \JsonSerializabl
     public function setAllowanceAppId($allowance_app_id)
     {
         $this->container['allowance_app_id'] = $allowance_app_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets assignee_member_id
+     *
+     * @return string|null
+     */
+    public function getAssigneeMemberId()
+    {
+        return $this->container['assignee_member_id'];
+    }
+
+    /**
+     * Sets assignee_member_id
+     *
+     * @param string|null $assignee_member_id assignee_member_id
+     *
+     * @return self
+     */
+    public function setAssigneeMemberId($assignee_member_id)
+    {
+        $this->container['assignee_member_id'] = $assignee_member_id;
 
         return $this;
     }

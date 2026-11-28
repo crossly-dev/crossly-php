@@ -60,7 +60,7 @@ class DeleteDaoProposalResponse implements ModelInterface, ArrayAccess, \JsonSer
       * @var string[]
       */
     protected static $openAPITypes = [
-        'data' => '\Crossly\Model\Dao\DeleteDaoProposalResponseData'
+        'data' => '\Crossly\Model\Common\WithdrawnObject'
     ];
 
     /**
@@ -212,7 +212,7 @@ class DeleteDaoProposalResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets data
      *
-     * @return \Crossly\Model\Dao\DeleteDaoProposalResponseData
+     * @return \Crossly\Model\Common\WithdrawnObject
      */
     public function getData()
     {
@@ -222,7 +222,7 @@ class DeleteDaoProposalResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets data
      *
-     * @param \Crossly\Model\Dao\DeleteDaoProposalResponseData $data data
+     * @param \Crossly\Model\Common\WithdrawnObject $data data
      *
      * @return self
      */

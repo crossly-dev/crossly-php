@@ -14,7 +14,7 @@ Method | HTTP request | Description
 ## `createBuyerMonitor()`
 
 ```php
-createBuyerMonitor(): \Crossly\Buyer\Model\Common\ListBuyerMonitorsItem
+createBuyerMonitor($create_buyer_monitor_request): \Crossly\Buyer\Model\Monitor\ListBuyerMonitorsItem
 ```
 
 Watch a search, and be told when it matches.
@@ -38,9 +38,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerMonitorsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_buyer_monitor_request = new \Crossly\Buyer\Model\Monitor\CreateBuyerMonitorRequest(); // \Crossly\Buyer\Model\Monitor\CreateBuyerMonitorRequest
 
 try {
-    $result = $apiInstance->createBuyerMonitor();
+    $result = $apiInstance->createBuyerMonitor($create_buyer_monitor_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerMonitorsApi->createBuyerMonitor: ', $e->getMessage(), PHP_EOL;
@@ -49,11 +50,13 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_monitor_request** | **\Crossly\Buyer\Model\Monitor\CreateBuyerMonitorRequest**|  |
 
 ### Return type
 
-**\Crossly\Buyer\Model\Common\ListBuyerMonitorsItem**
+**\Crossly\Buyer\Model\Monitor\ListBuyerMonitorsItem**
 
 ### Authorization
 
@@ -61,7 +64,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -126,7 +129,7 @@ void (empty response body)
 ## `listBuyerMonitorMatches()`
 
 ```php
-listBuyerMonitorMatches($id): \Crossly\Buyer\Model\Common\ListBuyerMonitorMatchesResponse
+listBuyerMonitorMatches($id): \Crossly\Buyer\Model\Monitor\ListBuyerMonitorMatchesResponse
 ```
 
 What this monitor has matched.
@@ -168,7 +171,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Buyer\Model\Common\ListBuyerMonitorMatchesResponse**
+**\Crossly\Buyer\Model\Monitor\ListBuyerMonitorMatchesResponse**
 
 ### Authorization
 
@@ -185,7 +188,7 @@ Name | Type | Description  | Notes
 ## `listBuyerMonitors()`
 
 ```php
-listBuyerMonitors(): \Crossly\Buyer\Model\Common\ListBuyerMonitorsResponse
+listBuyerMonitors(): \Crossly\Buyer\Model\Monitor\ListBuyerMonitorsResponse
 ```
 
 Your monitors.
@@ -222,7 +225,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**\Crossly\Buyer\Model\Common\ListBuyerMonitorsResponse**
+**\Crossly\Buyer\Model\Monitor\ListBuyerMonitorsResponse**
 
 ### Authorization
 
@@ -239,7 +242,7 @@ This endpoint does not need any parameter.
 ## `updateBuyerMonitor()`
 
 ```php
-updateBuyerMonitor($id): \Crossly\Buyer\Model\Common\ListBuyerMonitorsItem
+updateBuyerMonitor($id, $update_buyer_monitor_request): \Crossly\Buyer\Model\Monitor\ListBuyerMonitorsItem
 ```
 
 Pause, resume or rename a monitor.
@@ -262,9 +265,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerMonitorsApi(
     $config
 );
 $id = 'id_example'; // string
+$update_buyer_monitor_request = new \Crossly\Buyer\Model\Monitor\UpdateBuyerMonitorRequest(); // \Crossly\Buyer\Model\Monitor\UpdateBuyerMonitorRequest
 
 try {
-    $result = $apiInstance->updateBuyerMonitor($id);
+    $result = $apiInstance->updateBuyerMonitor($id, $update_buyer_monitor_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerMonitorsApi->updateBuyerMonitor: ', $e->getMessage(), PHP_EOL;
@@ -276,10 +280,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_buyer_monitor_request** | **\Crossly\Buyer\Model\Monitor\UpdateBuyerMonitorRequest**|  | [optional]
 
 ### Return type
 
-**\Crossly\Buyer\Model\Common\ListBuyerMonitorsItem**
+**\Crossly\Buyer\Model\Monitor\ListBuyerMonitorsItem**
 
 ### Authorization
 
@@ -287,7 +292,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

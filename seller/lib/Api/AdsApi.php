@@ -120,14 +120,15 @@ class AdsApi
      *
      * Launch an offsite campaign for an item.
      *
+     * @param  \Crossly\Model\Ad\CreateAdOffsiteCampaignRequest $create_ad_offsite_campaign_request create_ad_offsite_campaign_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Ad\CreateAdOffsiteCampaignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createAdOffsiteCampaign()
+    public function createAdOffsiteCampaign($create_ad_offsite_campaign_request)
     {
-        list($response) = $this->createAdOffsiteCampaignWithHttpInfo();
+        list($response) = $this->createAdOffsiteCampaignWithHttpInfo($create_ad_offsite_campaign_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class AdsApi
      *
      * Launch an offsite campaign for an item.
      *
+     * @param  \Crossly\Model\Ad\CreateAdOffsiteCampaignRequest $create_ad_offsite_campaign_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Ad\CreateAdOffsiteCampaignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createAdOffsiteCampaignWithHttpInfo()
+    public function createAdOffsiteCampaignWithHttpInfo($create_ad_offsite_campaign_request)
     {
-        $request = $this->createAdOffsiteCampaignRequest();
+        $request = $this->createAdOffsiteCampaignRequest($create_ad_offsite_campaign_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class AdsApi
      *
      * Launch an offsite campaign for an item.
      *
+     * @param  \Crossly\Model\Ad\CreateAdOffsiteCampaignRequest $create_ad_offsite_campaign_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAdOffsiteCampaignAsync()
+    public function createAdOffsiteCampaignAsync($create_ad_offsite_campaign_request)
     {
-        return $this->createAdOffsiteCampaignAsyncWithHttpInfo()
+        return $this->createAdOffsiteCampaignAsyncWithHttpInfo($create_ad_offsite_campaign_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class AdsApi
      *
      * Launch an offsite campaign for an item.
      *
+     * @param  \Crossly\Model\Ad\CreateAdOffsiteCampaignRequest $create_ad_offsite_campaign_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAdOffsiteCampaignAsyncWithHttpInfo()
+    public function createAdOffsiteCampaignAsyncWithHttpInfo($create_ad_offsite_campaign_request)
     {
         $returnType = '\Crossly\Model\Ad\CreateAdOffsiteCampaignResponse';
-        $request = $this->createAdOffsiteCampaignRequest();
+        $request = $this->createAdOffsiteCampaignRequest($create_ad_offsite_campaign_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class AdsApi
     /**
      * Create request for operation 'createAdOffsiteCampaign'
      *
+     * @param  \Crossly\Model\Ad\CreateAdOffsiteCampaignRequest $create_ad_offsite_campaign_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createAdOffsiteCampaignRequest()
+    public function createAdOffsiteCampaignRequest($create_ad_offsite_campaign_request)
     {
+        // verify the required parameter 'create_ad_offsite_campaign_request' is set
+        if ($create_ad_offsite_campaign_request === null || (is_array($create_ad_offsite_campaign_request) && count($create_ad_offsite_campaign_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_ad_offsite_campaign_request when calling createAdOffsiteCampaign'
+            );
+        }
 
         $resourcePath = '/v1/ads/offsite/campaigns';
         $formParams = [];
@@ -437,12 +448,18 @@ class AdsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_ad_offsite_campaign_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_ad_offsite_campaign_request));
+            } else {
+                $httpBody = $create_ad_offsite_campaign_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -872,14 +889,15 @@ class AdsApi
      *
      * Add listings to a campaign by master listing id: each listing&#39;s live row on &#x60;platform&#x60; joins campaignId (a Crossly campaign uuid, or the marketplace&#39;s campaign id). A listing not live there is its own failed result.
      *
+     * @param  \Crossly\Model\Listing\CreateListingAdBulkAddRequest $create_listing_ad_bulk_add_request create_listing_ad_bulk_add_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Listing\CreateListingAdBulkAddResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createListingAdBulkAdd()
+    public function createListingAdBulkAdd($create_listing_ad_bulk_add_request)
     {
-        list($response) = $this->createListingAdBulkAddWithHttpInfo();
+        list($response) = $this->createListingAdBulkAddWithHttpInfo($create_listing_ad_bulk_add_request);
         return $response;
     }
 
@@ -888,14 +906,15 @@ class AdsApi
      *
      * Add listings to a campaign by master listing id: each listing&#39;s live row on &#x60;platform&#x60; joins campaignId (a Crossly campaign uuid, or the marketplace&#39;s campaign id). A listing not live there is its own failed result.
      *
+     * @param  \Crossly\Model\Listing\CreateListingAdBulkAddRequest $create_listing_ad_bulk_add_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Listing\CreateListingAdBulkAddResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createListingAdBulkAddWithHttpInfo()
+    public function createListingAdBulkAddWithHttpInfo($create_listing_ad_bulk_add_request)
     {
-        $request = $this->createListingAdBulkAddRequest();
+        $request = $this->createListingAdBulkAddRequest($create_listing_ad_bulk_add_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1100,13 +1119,14 @@ class AdsApi
      *
      * Add listings to a campaign by master listing id: each listing&#39;s live row on &#x60;platform&#x60; joins campaignId (a Crossly campaign uuid, or the marketplace&#39;s campaign id). A listing not live there is its own failed result.
      *
+     * @param  \Crossly\Model\Listing\CreateListingAdBulkAddRequest $create_listing_ad_bulk_add_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingAdBulkAddAsync()
+    public function createListingAdBulkAddAsync($create_listing_ad_bulk_add_request)
     {
-        return $this->createListingAdBulkAddAsyncWithHttpInfo()
+        return $this->createListingAdBulkAddAsyncWithHttpInfo($create_listing_ad_bulk_add_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1119,14 +1139,15 @@ class AdsApi
      *
      * Add listings to a campaign by master listing id: each listing&#39;s live row on &#x60;platform&#x60; joins campaignId (a Crossly campaign uuid, or the marketplace&#39;s campaign id). A listing not live there is its own failed result.
      *
+     * @param  \Crossly\Model\Listing\CreateListingAdBulkAddRequest $create_listing_ad_bulk_add_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingAdBulkAddAsyncWithHttpInfo()
+    public function createListingAdBulkAddAsyncWithHttpInfo($create_listing_ad_bulk_add_request)
     {
         $returnType = '\Crossly\Model\Listing\CreateListingAdBulkAddResponse';
-        $request = $this->createListingAdBulkAddRequest();
+        $request = $this->createListingAdBulkAddRequest($create_listing_ad_bulk_add_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1164,12 +1185,19 @@ class AdsApi
     /**
      * Create request for operation 'createListingAdBulkAdd'
      *
+     * @param  \Crossly\Model\Listing\CreateListingAdBulkAddRequest $create_listing_ad_bulk_add_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createListingAdBulkAddRequest()
+    public function createListingAdBulkAddRequest($create_listing_ad_bulk_add_request)
     {
+        // verify the required parameter 'create_listing_ad_bulk_add_request' is set
+        if ($create_listing_ad_bulk_add_request === null || (is_array($create_listing_ad_bulk_add_request) && count($create_listing_ad_bulk_add_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_listing_ad_bulk_add_request when calling createListingAdBulkAdd'
+            );
+        }
 
         $resourcePath = '/v1/listing-ads/bulk-add';
         $formParams = [];
@@ -1189,12 +1217,18 @@ class AdsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_ad_bulk_add_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_ad_bulk_add_request));
+            } else {
+                $httpBody = $create_listing_ad_bulk_add_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1249,14 +1283,15 @@ class AdsApi
      * Create a campaign on the marketplace: program (promoted_listing_rate &#x3D; eBay General, a % of the sale; cpc_campaign &#x3D; eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
      *
      * @param  string $platform platform (required)
+     * @param  \Crossly\Model\Listing\CreateListingAdCampaignRequest $create_listing_ad_campaign_request create_listing_ad_campaign_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Listing\CreateListingAdCampaignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createListingAdCampaign($platform)
+    public function createListingAdCampaign($platform, $create_listing_ad_campaign_request)
     {
-        list($response) = $this->createListingAdCampaignWithHttpInfo($platform);
+        list($response) = $this->createListingAdCampaignWithHttpInfo($platform, $create_listing_ad_campaign_request);
         return $response;
     }
 
@@ -1266,14 +1301,15 @@ class AdsApi
      * Create a campaign on the marketplace: program (promoted_listing_rate &#x3D; eBay General, a % of the sale; cpc_campaign &#x3D; eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
      *
      * @param  string $platform (required)
+     * @param  \Crossly\Model\Listing\CreateListingAdCampaignRequest $create_listing_ad_campaign_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Listing\CreateListingAdCampaignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createListingAdCampaignWithHttpInfo($platform)
+    public function createListingAdCampaignWithHttpInfo($platform, $create_listing_ad_campaign_request)
     {
-        $request = $this->createListingAdCampaignRequest($platform);
+        $request = $this->createListingAdCampaignRequest($platform, $create_listing_ad_campaign_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1479,13 +1515,14 @@ class AdsApi
      * Create a campaign on the marketplace: program (promoted_listing_rate &#x3D; eBay General, a % of the sale; cpc_campaign &#x3D; eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
      *
      * @param  string $platform (required)
+     * @param  \Crossly\Model\Listing\CreateListingAdCampaignRequest $create_listing_ad_campaign_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingAdCampaignAsync($platform)
+    public function createListingAdCampaignAsync($platform, $create_listing_ad_campaign_request)
     {
-        return $this->createListingAdCampaignAsyncWithHttpInfo($platform)
+        return $this->createListingAdCampaignAsyncWithHttpInfo($platform, $create_listing_ad_campaign_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1499,14 +1536,15 @@ class AdsApi
      * Create a campaign on the marketplace: program (promoted_listing_rate &#x3D; eBay General, a % of the sale; cpc_campaign &#x3D; eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
      *
      * @param  string $platform (required)
+     * @param  \Crossly\Model\Listing\CreateListingAdCampaignRequest $create_listing_ad_campaign_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingAdCampaignAsyncWithHttpInfo($platform)
+    public function createListingAdCampaignAsyncWithHttpInfo($platform, $create_listing_ad_campaign_request)
     {
         $returnType = '\Crossly\Model\Listing\CreateListingAdCampaignResponse';
-        $request = $this->createListingAdCampaignRequest($platform);
+        $request = $this->createListingAdCampaignRequest($platform, $create_listing_ad_campaign_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1545,16 +1583,23 @@ class AdsApi
      * Create request for operation 'createListingAdCampaign'
      *
      * @param  string $platform (required)
+     * @param  \Crossly\Model\Listing\CreateListingAdCampaignRequest $create_listing_ad_campaign_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createListingAdCampaignRequest($platform)
+    public function createListingAdCampaignRequest($platform, $create_listing_ad_campaign_request)
     {
         // verify the required parameter 'platform' is set
         if ($platform === null || (is_array($platform) && count($platform) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $platform when calling createListingAdCampaign'
+            );
+        }
+        // verify the required parameter 'create_listing_ad_campaign_request' is set
+        if ($create_listing_ad_campaign_request === null || (is_array($create_listing_ad_campaign_request) && count($create_listing_ad_campaign_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_listing_ad_campaign_request when calling createListingAdCampaign'
             );
         }
 
@@ -1584,12 +1629,18 @@ class AdsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_ad_campaign_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_ad_campaign_request));
+            } else {
+                $httpBody = $create_listing_ad_campaign_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1645,14 +1696,15 @@ class AdsApi
      *
      * @param  string $platform platform (required)
      * @param  string $campaign_id campaign_id (required)
+     * @param  \Crossly\Model\Listing\CreateListingAdCampaignListingRequest $create_listing_ad_campaign_listing_request create_listing_ad_campaign_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Listing\CreateListingAdCampaignListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createListingAdCampaignListing($platform, $campaign_id)
+    public function createListingAdCampaignListing($platform, $campaign_id, $create_listing_ad_campaign_listing_request)
     {
-        list($response) = $this->createListingAdCampaignListingWithHttpInfo($platform, $campaign_id);
+        list($response) = $this->createListingAdCampaignListingWithHttpInfo($platform, $campaign_id, $create_listing_ad_campaign_listing_request);
         return $response;
     }
 
@@ -1663,14 +1715,15 @@ class AdsApi
      *
      * @param  string $platform (required)
      * @param  string $campaign_id (required)
+     * @param  \Crossly\Model\Listing\CreateListingAdCampaignListingRequest $create_listing_ad_campaign_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Listing\CreateListingAdCampaignListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createListingAdCampaignListingWithHttpInfo($platform, $campaign_id)
+    public function createListingAdCampaignListingWithHttpInfo($platform, $campaign_id, $create_listing_ad_campaign_listing_request)
     {
-        $request = $this->createListingAdCampaignListingRequest($platform, $campaign_id);
+        $request = $this->createListingAdCampaignListingRequest($platform, $campaign_id, $create_listing_ad_campaign_listing_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1877,13 +1930,14 @@ class AdsApi
      *
      * @param  string $platform (required)
      * @param  string $campaign_id (required)
+     * @param  \Crossly\Model\Listing\CreateListingAdCampaignListingRequest $create_listing_ad_campaign_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingAdCampaignListingAsync($platform, $campaign_id)
+    public function createListingAdCampaignListingAsync($platform, $campaign_id, $create_listing_ad_campaign_listing_request)
     {
-        return $this->createListingAdCampaignListingAsyncWithHttpInfo($platform, $campaign_id)
+        return $this->createListingAdCampaignListingAsyncWithHttpInfo($platform, $campaign_id, $create_listing_ad_campaign_listing_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1898,14 +1952,15 @@ class AdsApi
      *
      * @param  string $platform (required)
      * @param  string $campaign_id (required)
+     * @param  \Crossly\Model\Listing\CreateListingAdCampaignListingRequest $create_listing_ad_campaign_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingAdCampaignListingAsyncWithHttpInfo($platform, $campaign_id)
+    public function createListingAdCampaignListingAsyncWithHttpInfo($platform, $campaign_id, $create_listing_ad_campaign_listing_request)
     {
         $returnType = '\Crossly\Model\Listing\CreateListingAdCampaignListingResponse';
-        $request = $this->createListingAdCampaignListingRequest($platform, $campaign_id);
+        $request = $this->createListingAdCampaignListingRequest($platform, $campaign_id, $create_listing_ad_campaign_listing_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1945,11 +2000,12 @@ class AdsApi
      *
      * @param  string $platform (required)
      * @param  string $campaign_id (required)
+     * @param  \Crossly\Model\Listing\CreateListingAdCampaignListingRequest $create_listing_ad_campaign_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createListingAdCampaignListingRequest($platform, $campaign_id)
+    public function createListingAdCampaignListingRequest($platform, $campaign_id, $create_listing_ad_campaign_listing_request)
     {
         // verify the required parameter 'platform' is set
         if ($platform === null || (is_array($platform) && count($platform) === 0)) {
@@ -1961,6 +2017,12 @@ class AdsApi
         if ($campaign_id === null || (is_array($campaign_id) && count($campaign_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $campaign_id when calling createListingAdCampaignListing'
+            );
+        }
+        // verify the required parameter 'create_listing_ad_campaign_listing_request' is set
+        if ($create_listing_ad_campaign_listing_request === null || (is_array($create_listing_ad_campaign_listing_request) && count($create_listing_ad_campaign_listing_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_listing_ad_campaign_listing_request when calling createListingAdCampaignListing'
             );
         }
 
@@ -1998,12 +2060,18 @@ class AdsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_ad_campaign_listing_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_ad_campaign_listing_request));
+            } else {
+                $httpBody = $create_listing_ad_campaign_listing_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2059,14 +2127,15 @@ class AdsApi
      *
      * @param  string $platform platform (required)
      * @param  string $campaign_id campaign_id (required)
+     * @param  \Crossly\Model\Live\UpdateLiveStreamLineupRequest $update_live_stream_lineup_request update_live_stream_lineup_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Listing\CreateListingAdCampaignListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createListingAdCampaignListingRemove($platform, $campaign_id)
+    public function createListingAdCampaignListingRemove($platform, $campaign_id, $update_live_stream_lineup_request)
     {
-        list($response) = $this->createListingAdCampaignListingRemoveWithHttpInfo($platform, $campaign_id);
+        list($response) = $this->createListingAdCampaignListingRemoveWithHttpInfo($platform, $campaign_id, $update_live_stream_lineup_request);
         return $response;
     }
 
@@ -2077,14 +2146,15 @@ class AdsApi
      *
      * @param  string $platform (required)
      * @param  string $campaign_id (required)
+     * @param  \Crossly\Model\Live\UpdateLiveStreamLineupRequest $update_live_stream_lineup_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Listing\CreateListingAdCampaignListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createListingAdCampaignListingRemoveWithHttpInfo($platform, $campaign_id)
+    public function createListingAdCampaignListingRemoveWithHttpInfo($platform, $campaign_id, $update_live_stream_lineup_request)
     {
-        $request = $this->createListingAdCampaignListingRemoveRequest($platform, $campaign_id);
+        $request = $this->createListingAdCampaignListingRemoveRequest($platform, $campaign_id, $update_live_stream_lineup_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2291,13 +2361,14 @@ class AdsApi
      *
      * @param  string $platform (required)
      * @param  string $campaign_id (required)
+     * @param  \Crossly\Model\Live\UpdateLiveStreamLineupRequest $update_live_stream_lineup_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingAdCampaignListingRemoveAsync($platform, $campaign_id)
+    public function createListingAdCampaignListingRemoveAsync($platform, $campaign_id, $update_live_stream_lineup_request)
     {
-        return $this->createListingAdCampaignListingRemoveAsyncWithHttpInfo($platform, $campaign_id)
+        return $this->createListingAdCampaignListingRemoveAsyncWithHttpInfo($platform, $campaign_id, $update_live_stream_lineup_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2312,14 +2383,15 @@ class AdsApi
      *
      * @param  string $platform (required)
      * @param  string $campaign_id (required)
+     * @param  \Crossly\Model\Live\UpdateLiveStreamLineupRequest $update_live_stream_lineup_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingAdCampaignListingRemoveAsyncWithHttpInfo($platform, $campaign_id)
+    public function createListingAdCampaignListingRemoveAsyncWithHttpInfo($platform, $campaign_id, $update_live_stream_lineup_request)
     {
         $returnType = '\Crossly\Model\Listing\CreateListingAdCampaignListingResponse';
-        $request = $this->createListingAdCampaignListingRemoveRequest($platform, $campaign_id);
+        $request = $this->createListingAdCampaignListingRemoveRequest($platform, $campaign_id, $update_live_stream_lineup_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2359,11 +2431,12 @@ class AdsApi
      *
      * @param  string $platform (required)
      * @param  string $campaign_id (required)
+     * @param  \Crossly\Model\Live\UpdateLiveStreamLineupRequest $update_live_stream_lineup_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createListingAdCampaignListingRemoveRequest($platform, $campaign_id)
+    public function createListingAdCampaignListingRemoveRequest($platform, $campaign_id, $update_live_stream_lineup_request)
     {
         // verify the required parameter 'platform' is set
         if ($platform === null || (is_array($platform) && count($platform) === 0)) {
@@ -2375,6 +2448,12 @@ class AdsApi
         if ($campaign_id === null || (is_array($campaign_id) && count($campaign_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $campaign_id when calling createListingAdCampaignListingRemove'
+            );
+        }
+        // verify the required parameter 'update_live_stream_lineup_request' is set
+        if ($update_live_stream_lineup_request === null || (is_array($update_live_stream_lineup_request) && count($update_live_stream_lineup_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_live_stream_lineup_request when calling createListingAdCampaignListingRemove'
             );
         }
 
@@ -2412,12 +2491,18 @@ class AdsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_live_stream_lineup_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_live_stream_lineup_request));
+            } else {
+                $httpBody = $update_live_stream_lineup_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2471,14 +2556,15 @@ class AdsApi
      *
      * A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
      *
+     * @param  \Crossly\Model\Sponsored\CreateSponsoredAdBillingTopupLinkRequest $create_sponsored_ad_billing_topup_link_request create_sponsored_ad_billing_topup_link_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Sponsored\CreateSponsoredAdBillingTopupLinkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSponsoredAdBillingTopupLink()
+    public function createSponsoredAdBillingTopupLink($create_sponsored_ad_billing_topup_link_request)
     {
-        list($response) = $this->createSponsoredAdBillingTopupLinkWithHttpInfo();
+        list($response) = $this->createSponsoredAdBillingTopupLinkWithHttpInfo($create_sponsored_ad_billing_topup_link_request);
         return $response;
     }
 
@@ -2487,14 +2573,15 @@ class AdsApi
      *
      * A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
      *
+     * @param  \Crossly\Model\Sponsored\CreateSponsoredAdBillingTopupLinkRequest $create_sponsored_ad_billing_topup_link_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Sponsored\CreateSponsoredAdBillingTopupLinkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSponsoredAdBillingTopupLinkWithHttpInfo()
+    public function createSponsoredAdBillingTopupLinkWithHttpInfo($create_sponsored_ad_billing_topup_link_request)
     {
-        $request = $this->createSponsoredAdBillingTopupLinkRequest();
+        $request = $this->createSponsoredAdBillingTopupLinkRequest($create_sponsored_ad_billing_topup_link_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2699,13 +2786,14 @@ class AdsApi
      *
      * A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
      *
+     * @param  \Crossly\Model\Sponsored\CreateSponsoredAdBillingTopupLinkRequest $create_sponsored_ad_billing_topup_link_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSponsoredAdBillingTopupLinkAsync()
+    public function createSponsoredAdBillingTopupLinkAsync($create_sponsored_ad_billing_topup_link_request)
     {
-        return $this->createSponsoredAdBillingTopupLinkAsyncWithHttpInfo()
+        return $this->createSponsoredAdBillingTopupLinkAsyncWithHttpInfo($create_sponsored_ad_billing_topup_link_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2718,14 +2806,15 @@ class AdsApi
      *
      * A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
      *
+     * @param  \Crossly\Model\Sponsored\CreateSponsoredAdBillingTopupLinkRequest $create_sponsored_ad_billing_topup_link_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSponsoredAdBillingTopupLinkAsyncWithHttpInfo()
+    public function createSponsoredAdBillingTopupLinkAsyncWithHttpInfo($create_sponsored_ad_billing_topup_link_request)
     {
         $returnType = '\Crossly\Model\Sponsored\CreateSponsoredAdBillingTopupLinkResponse';
-        $request = $this->createSponsoredAdBillingTopupLinkRequest();
+        $request = $this->createSponsoredAdBillingTopupLinkRequest($create_sponsored_ad_billing_topup_link_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2763,12 +2852,19 @@ class AdsApi
     /**
      * Create request for operation 'createSponsoredAdBillingTopupLink'
      *
+     * @param  \Crossly\Model\Sponsored\CreateSponsoredAdBillingTopupLinkRequest $create_sponsored_ad_billing_topup_link_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSponsoredAdBillingTopupLinkRequest()
+    public function createSponsoredAdBillingTopupLinkRequest($create_sponsored_ad_billing_topup_link_request)
     {
+        // verify the required parameter 'create_sponsored_ad_billing_topup_link_request' is set
+        if ($create_sponsored_ad_billing_topup_link_request === null || (is_array($create_sponsored_ad_billing_topup_link_request) && count($create_sponsored_ad_billing_topup_link_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_sponsored_ad_billing_topup_link_request when calling createSponsoredAdBillingTopupLink'
+            );
+        }
 
         $resourcePath = '/v1/sponsored-ads/billing/topup-link';
         $formParams = [];
@@ -2788,12 +2884,18 @@ class AdsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_sponsored_ad_billing_topup_link_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_sponsored_ad_billing_topup_link_request));
+            } else {
+                $httpBody = $create_sponsored_ad_billing_topup_link_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2847,14 +2949,15 @@ class AdsApi
      *
      * Stop boosting listings in bulk.
      *
+     * @param  \Crossly\Model\Live\UpdateLiveStreamLineupRequest $update_live_stream_lineup_request update_live_stream_lineup_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Sponsored\CreateSponsoredAdBoostRemoveResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSponsoredAdBoostRemove()
+    public function createSponsoredAdBoostRemove($update_live_stream_lineup_request)
     {
-        list($response) = $this->createSponsoredAdBoostRemoveWithHttpInfo();
+        list($response) = $this->createSponsoredAdBoostRemoveWithHttpInfo($update_live_stream_lineup_request);
         return $response;
     }
 
@@ -2863,14 +2966,15 @@ class AdsApi
      *
      * Stop boosting listings in bulk.
      *
+     * @param  \Crossly\Model\Live\UpdateLiveStreamLineupRequest $update_live_stream_lineup_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Sponsored\CreateSponsoredAdBoostRemoveResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSponsoredAdBoostRemoveWithHttpInfo()
+    public function createSponsoredAdBoostRemoveWithHttpInfo($update_live_stream_lineup_request)
     {
-        $request = $this->createSponsoredAdBoostRemoveRequest();
+        $request = $this->createSponsoredAdBoostRemoveRequest($update_live_stream_lineup_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3075,13 +3179,14 @@ class AdsApi
      *
      * Stop boosting listings in bulk.
      *
+     * @param  \Crossly\Model\Live\UpdateLiveStreamLineupRequest $update_live_stream_lineup_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSponsoredAdBoostRemoveAsync()
+    public function createSponsoredAdBoostRemoveAsync($update_live_stream_lineup_request)
     {
-        return $this->createSponsoredAdBoostRemoveAsyncWithHttpInfo()
+        return $this->createSponsoredAdBoostRemoveAsyncWithHttpInfo($update_live_stream_lineup_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3094,14 +3199,15 @@ class AdsApi
      *
      * Stop boosting listings in bulk.
      *
+     * @param  \Crossly\Model\Live\UpdateLiveStreamLineupRequest $update_live_stream_lineup_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSponsoredAdBoostRemoveAsyncWithHttpInfo()
+    public function createSponsoredAdBoostRemoveAsyncWithHttpInfo($update_live_stream_lineup_request)
     {
         $returnType = '\Crossly\Model\Sponsored\CreateSponsoredAdBoostRemoveResponse';
-        $request = $this->createSponsoredAdBoostRemoveRequest();
+        $request = $this->createSponsoredAdBoostRemoveRequest($update_live_stream_lineup_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3139,12 +3245,19 @@ class AdsApi
     /**
      * Create request for operation 'createSponsoredAdBoostRemove'
      *
+     * @param  \Crossly\Model\Live\UpdateLiveStreamLineupRequest $update_live_stream_lineup_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSponsoredAdBoostRemoveRequest()
+    public function createSponsoredAdBoostRemoveRequest($update_live_stream_lineup_request)
     {
+        // verify the required parameter 'update_live_stream_lineup_request' is set
+        if ($update_live_stream_lineup_request === null || (is_array($update_live_stream_lineup_request) && count($update_live_stream_lineup_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_live_stream_lineup_request when calling createSponsoredAdBoostRemove'
+            );
+        }
 
         $resourcePath = '/v1/sponsored-ads/boosts/remove';
         $formParams = [];
@@ -3164,12 +3277,18 @@ class AdsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_live_stream_lineup_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_live_stream_lineup_request));
+            } else {
+                $httpBody = $update_live_stream_lineup_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4765,14 +4884,16 @@ class AdsApi
      *
      * Whether an item can run offsite, and why not.
      *
+     * @param  string $network network (required)
+     * @param  string $category category (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Ad\GetAdOffsiteEligibilityResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getAdOffsiteEligibility()
+    public function getAdOffsiteEligibility($network, $category)
     {
-        list($response) = $this->getAdOffsiteEligibilityWithHttpInfo();
+        list($response) = $this->getAdOffsiteEligibilityWithHttpInfo($network, $category);
         return $response;
     }
 
@@ -4781,14 +4902,16 @@ class AdsApi
      *
      * Whether an item can run offsite, and why not.
      *
+     * @param  string $network (required)
+     * @param  string $category (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Ad\GetAdOffsiteEligibilityResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getAdOffsiteEligibilityWithHttpInfo()
+    public function getAdOffsiteEligibilityWithHttpInfo($network, $category)
     {
-        $request = $this->getAdOffsiteEligibilityRequest();
+        $request = $this->getAdOffsiteEligibilityRequest($network, $category);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4993,13 +5116,15 @@ class AdsApi
      *
      * Whether an item can run offsite, and why not.
      *
+     * @param  string $network (required)
+     * @param  string $category (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getAdOffsiteEligibilityAsync()
+    public function getAdOffsiteEligibilityAsync($network, $category)
     {
-        return $this->getAdOffsiteEligibilityAsyncWithHttpInfo()
+        return $this->getAdOffsiteEligibilityAsyncWithHttpInfo($network, $category)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5012,14 +5137,16 @@ class AdsApi
      *
      * Whether an item can run offsite, and why not.
      *
+     * @param  string $network (required)
+     * @param  string $category (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getAdOffsiteEligibilityAsyncWithHttpInfo()
+    public function getAdOffsiteEligibilityAsyncWithHttpInfo($network, $category)
     {
         $returnType = '\Crossly\Model\Ad\GetAdOffsiteEligibilityResponse';
-        $request = $this->getAdOffsiteEligibilityRequest();
+        $request = $this->getAdOffsiteEligibilityRequest($network, $category);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5057,12 +5184,26 @@ class AdsApi
     /**
      * Create request for operation 'getAdOffsiteEligibility'
      *
+     * @param  string $network (required)
+     * @param  string $category (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getAdOffsiteEligibilityRequest()
+    public function getAdOffsiteEligibilityRequest($network, $category)
     {
+        // verify the required parameter 'network' is set
+        if ($network === null || (is_array($network) && count($network) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $network when calling getAdOffsiteEligibility'
+            );
+        }
+        // verify the required parameter 'category' is set
+        if ($category === null || (is_array($category) && count($category) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $category when calling getAdOffsiteEligibility'
+            );
+        }
 
         $resourcePath = '/v1/ads/offsite/eligibility';
         $formParams = [];
@@ -5071,6 +5212,28 @@ class AdsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($network !== null) {
+            if('form' === 'form' && is_array($network)) {
+                foreach($network as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['network'] = $network;
+            }
+        }
+        // query params
+        if ($category !== null) {
+            if('form' === 'form' && is_array($category)) {
+                foreach($category as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['category'] = $category;
+            }
+        }
 
 
 
@@ -5912,14 +6075,15 @@ class AdsApi
      *
      * What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh&#x3D;true re-reads the balance.
      *
+     * @param  string $refresh refresh (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Sponsored\GetSponsoredAdBillingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getSponsoredAdBilling()
+    public function getSponsoredAdBilling($refresh = null)
     {
-        list($response) = $this->getSponsoredAdBillingWithHttpInfo();
+        list($response) = $this->getSponsoredAdBillingWithHttpInfo($refresh);
         return $response;
     }
 
@@ -5928,14 +6092,15 @@ class AdsApi
      *
      * What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh&#x3D;true re-reads the balance.
      *
+     * @param  string $refresh (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Sponsored\GetSponsoredAdBillingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getSponsoredAdBillingWithHttpInfo()
+    public function getSponsoredAdBillingWithHttpInfo($refresh = null)
     {
-        $request = $this->getSponsoredAdBillingRequest();
+        $request = $this->getSponsoredAdBillingRequest($refresh);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6140,13 +6305,14 @@ class AdsApi
      *
      * What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh&#x3D;true re-reads the balance.
      *
+     * @param  string $refresh (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getSponsoredAdBillingAsync()
+    public function getSponsoredAdBillingAsync($refresh = null)
     {
-        return $this->getSponsoredAdBillingAsyncWithHttpInfo()
+        return $this->getSponsoredAdBillingAsyncWithHttpInfo($refresh)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6159,14 +6325,15 @@ class AdsApi
      *
      * What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh&#x3D;true re-reads the balance.
      *
+     * @param  string $refresh (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getSponsoredAdBillingAsyncWithHttpInfo()
+    public function getSponsoredAdBillingAsyncWithHttpInfo($refresh = null)
     {
         $returnType = '\Crossly\Model\Sponsored\GetSponsoredAdBillingResponse';
-        $request = $this->getSponsoredAdBillingRequest();
+        $request = $this->getSponsoredAdBillingRequest($refresh);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6204,11 +6371,12 @@ class AdsApi
     /**
      * Create request for operation 'getSponsoredAdBilling'
      *
+     * @param  string $refresh (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getSponsoredAdBillingRequest()
+    public function getSponsoredAdBillingRequest($refresh = null)
     {
 
         $resourcePath = '/v1/sponsored-ads/billing';
@@ -6218,6 +6386,17 @@ class AdsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($refresh !== null) {
+            if('form' === 'form' && is_array($refresh)) {
+                foreach($refresh as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['refresh'] = $refresh;
+            }
+        }
 
 
 
@@ -7474,14 +7653,16 @@ class AdsApi
      * One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has &#x60;catalogs&#x60;: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS.
      *
      * @param  string $id id (required)
+     * @param  string $from from (optional)
+     * @param  string $to to (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\SponsoredAdCampaignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getSponsoredAdCampaign($id)
+    public function getSponsoredAdCampaign($id, $from = null, $to = null)
     {
-        list($response) = $this->getSponsoredAdCampaignWithHttpInfo($id);
+        list($response) = $this->getSponsoredAdCampaignWithHttpInfo($id, $from, $to);
         return $response;
     }
 
@@ -7491,14 +7672,16 @@ class AdsApi
      * One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has &#x60;catalogs&#x60;: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS.
      *
      * @param  string $id (required)
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\SponsoredAdCampaignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getSponsoredAdCampaignWithHttpInfo($id)
+    public function getSponsoredAdCampaignWithHttpInfo($id, $from = null, $to = null)
     {
-        $request = $this->getSponsoredAdCampaignRequest($id);
+        $request = $this->getSponsoredAdCampaignRequest($id, $from, $to);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7704,13 +7887,15 @@ class AdsApi
      * One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has &#x60;catalogs&#x60;: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS.
      *
      * @param  string $id (required)
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getSponsoredAdCampaignAsync($id)
+    public function getSponsoredAdCampaignAsync($id, $from = null, $to = null)
     {
-        return $this->getSponsoredAdCampaignAsyncWithHttpInfo($id)
+        return $this->getSponsoredAdCampaignAsyncWithHttpInfo($id, $from, $to)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7724,14 +7909,16 @@ class AdsApi
      * One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has &#x60;catalogs&#x60;: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS.
      *
      * @param  string $id (required)
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getSponsoredAdCampaignAsyncWithHttpInfo($id)
+    public function getSponsoredAdCampaignAsyncWithHttpInfo($id, $from = null, $to = null)
     {
         $returnType = '\Crossly\Model\Common\SponsoredAdCampaignResponse';
-        $request = $this->getSponsoredAdCampaignRequest($id);
+        $request = $this->getSponsoredAdCampaignRequest($id, $from, $to);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7770,11 +7957,13 @@ class AdsApi
      * Create request for operation 'getSponsoredAdCampaign'
      *
      * @param  string $id (required)
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getSponsoredAdCampaignRequest($id)
+    public function getSponsoredAdCampaignRequest($id, $from = null, $to = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -7790,6 +7979,28 @@ class AdsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($from !== null) {
+            if('form' === 'form' && is_array($from)) {
+                foreach($from as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['from'] = $from;
+            }
+        }
+        // query params
+        if ($to !== null) {
+            if('form' === 'form' && is_array($to)) {
+                foreach($to as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['to'] = $to;
+            }
+        }
 
 
         // path params
@@ -7868,14 +8079,15 @@ class AdsApi
      *
      * What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh&#x3D;true re-reads CBX.
      *
+     * @param  string $refresh refresh (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Sponsored\GetSponsoredAdFundResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getSponsoredAdFund()
+    public function getSponsoredAdFund($refresh = null)
     {
-        list($response) = $this->getSponsoredAdFundWithHttpInfo();
+        list($response) = $this->getSponsoredAdFundWithHttpInfo($refresh);
         return $response;
     }
 
@@ -7884,14 +8096,15 @@ class AdsApi
      *
      * What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh&#x3D;true re-reads CBX.
      *
+     * @param  string $refresh (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Sponsored\GetSponsoredAdFundResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getSponsoredAdFundWithHttpInfo()
+    public function getSponsoredAdFundWithHttpInfo($refresh = null)
     {
-        $request = $this->getSponsoredAdFundRequest();
+        $request = $this->getSponsoredAdFundRequest($refresh);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8096,13 +8309,14 @@ class AdsApi
      *
      * What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh&#x3D;true re-reads CBX.
      *
+     * @param  string $refresh (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getSponsoredAdFundAsync()
+    public function getSponsoredAdFundAsync($refresh = null)
     {
-        return $this->getSponsoredAdFundAsyncWithHttpInfo()
+        return $this->getSponsoredAdFundAsyncWithHttpInfo($refresh)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8115,14 +8329,15 @@ class AdsApi
      *
      * What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh&#x3D;true re-reads CBX.
      *
+     * @param  string $refresh (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getSponsoredAdFundAsyncWithHttpInfo()
+    public function getSponsoredAdFundAsyncWithHttpInfo($refresh = null)
     {
         $returnType = '\Crossly\Model\Sponsored\GetSponsoredAdFundResponse';
-        $request = $this->getSponsoredAdFundRequest();
+        $request = $this->getSponsoredAdFundRequest($refresh);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8160,11 +8375,12 @@ class AdsApi
     /**
      * Create request for operation 'getSponsoredAdFund'
      *
+     * @param  string $refresh (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getSponsoredAdFundRequest()
+    public function getSponsoredAdFundRequest($refresh = null)
     {
 
         $resourcePath = '/v1/sponsored-ads/funds';
@@ -8174,6 +8390,17 @@ class AdsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($refresh !== null) {
+            if('form' === 'form' && is_array($refresh)) {
+                foreach($refresh as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['refresh'] = $refresh;
+            }
+        }
 
 
 
@@ -8244,14 +8471,16 @@ class AdsApi
      *
      * Sponsored report for a range: totals (spend, impressions, clicks, CTR, average CPC, attributed orders and revenue, ROAS), a zero-filled daily series, per-campaign rows (targetType listings | wholesale_catalog) and &#x60;catalogs&#x60;, one row per boosted catalog. Listing orders are Crossly purchases of the advertised listing within 7 days of a click by the same buyer; catalog orders are trade orders with that seller within 7 days of a catalog click by the same buyer. Catalog impressions count once per viewer per day.
      *
+     * @param  string $from from (optional)
+     * @param  string $to to (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Sponsored\GetSponsoredAdReportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getSponsoredAdReport()
+    public function getSponsoredAdReport($from = null, $to = null)
     {
-        list($response) = $this->getSponsoredAdReportWithHttpInfo();
+        list($response) = $this->getSponsoredAdReportWithHttpInfo($from, $to);
         return $response;
     }
 
@@ -8260,14 +8489,16 @@ class AdsApi
      *
      * Sponsored report for a range: totals (spend, impressions, clicks, CTR, average CPC, attributed orders and revenue, ROAS), a zero-filled daily series, per-campaign rows (targetType listings | wholesale_catalog) and &#x60;catalogs&#x60;, one row per boosted catalog. Listing orders are Crossly purchases of the advertised listing within 7 days of a click by the same buyer; catalog orders are trade orders with that seller within 7 days of a catalog click by the same buyer. Catalog impressions count once per viewer per day.
      *
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Sponsored\GetSponsoredAdReportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getSponsoredAdReportWithHttpInfo()
+    public function getSponsoredAdReportWithHttpInfo($from = null, $to = null)
     {
-        $request = $this->getSponsoredAdReportRequest();
+        $request = $this->getSponsoredAdReportRequest($from, $to);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8472,13 +8703,15 @@ class AdsApi
      *
      * Sponsored report for a range: totals (spend, impressions, clicks, CTR, average CPC, attributed orders and revenue, ROAS), a zero-filled daily series, per-campaign rows (targetType listings | wholesale_catalog) and &#x60;catalogs&#x60;, one row per boosted catalog. Listing orders are Crossly purchases of the advertised listing within 7 days of a click by the same buyer; catalog orders are trade orders with that seller within 7 days of a catalog click by the same buyer. Catalog impressions count once per viewer per day.
      *
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getSponsoredAdReportAsync()
+    public function getSponsoredAdReportAsync($from = null, $to = null)
     {
-        return $this->getSponsoredAdReportAsyncWithHttpInfo()
+        return $this->getSponsoredAdReportAsyncWithHttpInfo($from, $to)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8491,14 +8724,16 @@ class AdsApi
      *
      * Sponsored report for a range: totals (spend, impressions, clicks, CTR, average CPC, attributed orders and revenue, ROAS), a zero-filled daily series, per-campaign rows (targetType listings | wholesale_catalog) and &#x60;catalogs&#x60;, one row per boosted catalog. Listing orders are Crossly purchases of the advertised listing within 7 days of a click by the same buyer; catalog orders are trade orders with that seller within 7 days of a catalog click by the same buyer. Catalog impressions count once per viewer per day.
      *
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getSponsoredAdReportAsyncWithHttpInfo()
+    public function getSponsoredAdReportAsyncWithHttpInfo($from = null, $to = null)
     {
         $returnType = '\Crossly\Model\Sponsored\GetSponsoredAdReportResponse';
-        $request = $this->getSponsoredAdReportRequest();
+        $request = $this->getSponsoredAdReportRequest($from, $to);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8536,11 +8771,13 @@ class AdsApi
     /**
      * Create request for operation 'getSponsoredAdReport'
      *
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getSponsoredAdReportRequest()
+    public function getSponsoredAdReportRequest($from = null, $to = null)
     {
 
         $resourcePath = '/v1/sponsored-ads/report';
@@ -8550,6 +8787,28 @@ class AdsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($from !== null) {
+            if('form' === 'form' && is_array($from)) {
+                foreach($from as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['from'] = $from;
+            }
+        }
+        // query params
+        if ($to !== null) {
+            if('form' === 'form' && is_array($to)) {
+                foreach($to as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['to'] = $to;
+            }
+        }
 
 
 
@@ -8997,14 +9256,15 @@ class AdsApi
      * Your ad campaigns on one marketplace (cached up to 15 minutes; refresh&#x3D;true asks the marketplace now).
      *
      * @param  string $platform platform (required)
+     * @param  string $refresh refresh (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Listing\ListListingAdCampaignsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listListingAdCampaigns($platform)
+    public function listListingAdCampaigns($platform, $refresh = null)
     {
-        list($response) = $this->listListingAdCampaignsWithHttpInfo($platform);
+        list($response) = $this->listListingAdCampaignsWithHttpInfo($platform, $refresh);
         return $response;
     }
 
@@ -9014,14 +9274,15 @@ class AdsApi
      * Your ad campaigns on one marketplace (cached up to 15 minutes; refresh&#x3D;true asks the marketplace now).
      *
      * @param  string $platform (required)
+     * @param  string $refresh (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Listing\ListListingAdCampaignsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listListingAdCampaignsWithHttpInfo($platform)
+    public function listListingAdCampaignsWithHttpInfo($platform, $refresh = null)
     {
-        $request = $this->listListingAdCampaignsRequest($platform);
+        $request = $this->listListingAdCampaignsRequest($platform, $refresh);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9227,13 +9488,14 @@ class AdsApi
      * Your ad campaigns on one marketplace (cached up to 15 minutes; refresh&#x3D;true asks the marketplace now).
      *
      * @param  string $platform (required)
+     * @param  string $refresh (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listListingAdCampaignsAsync($platform)
+    public function listListingAdCampaignsAsync($platform, $refresh = null)
     {
-        return $this->listListingAdCampaignsAsyncWithHttpInfo($platform)
+        return $this->listListingAdCampaignsAsyncWithHttpInfo($platform, $refresh)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9247,14 +9509,15 @@ class AdsApi
      * Your ad campaigns on one marketplace (cached up to 15 minutes; refresh&#x3D;true asks the marketplace now).
      *
      * @param  string $platform (required)
+     * @param  string $refresh (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listListingAdCampaignsAsyncWithHttpInfo($platform)
+    public function listListingAdCampaignsAsyncWithHttpInfo($platform, $refresh = null)
     {
         $returnType = '\Crossly\Model\Listing\ListListingAdCampaignsResponse';
-        $request = $this->listListingAdCampaignsRequest($platform);
+        $request = $this->listListingAdCampaignsRequest($platform, $refresh);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9293,11 +9556,12 @@ class AdsApi
      * Create request for operation 'listListingAdCampaigns'
      *
      * @param  string $platform (required)
+     * @param  string $refresh (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listListingAdCampaignsRequest($platform)
+    public function listListingAdCampaignsRequest($platform, $refresh = null)
     {
         // verify the required parameter 'platform' is set
         if ($platform === null || (is_array($platform) && count($platform) === 0)) {
@@ -9313,6 +9577,17 @@ class AdsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($refresh !== null) {
+            if('form' === 'form' && is_array($refresh)) {
+                foreach($refresh as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['refresh'] = $refresh;
+            }
+        }
 
 
         // path params
@@ -9767,14 +10042,17 @@ class AdsApi
      *
      * Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
      *
+     * @param  string $kind kind (optional)
+     * @param  string $before before (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Sponsored\ListSponsoredAdBillingHistoryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listSponsoredAdBillingHistory()
+    public function listSponsoredAdBillingHistory($kind = null, $before = null, $limit = null)
     {
-        list($response) = $this->listSponsoredAdBillingHistoryWithHttpInfo();
+        list($response) = $this->listSponsoredAdBillingHistoryWithHttpInfo($kind, $before, $limit);
         return $response;
     }
 
@@ -9783,14 +10061,17 @@ class AdsApi
      *
      * Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
      *
+     * @param  string $kind (optional)
+     * @param  string $before (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Sponsored\ListSponsoredAdBillingHistoryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listSponsoredAdBillingHistoryWithHttpInfo()
+    public function listSponsoredAdBillingHistoryWithHttpInfo($kind = null, $before = null, $limit = null)
     {
-        $request = $this->listSponsoredAdBillingHistoryRequest();
+        $request = $this->listSponsoredAdBillingHistoryRequest($kind, $before, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9995,13 +10276,16 @@ class AdsApi
      *
      * Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
      *
+     * @param  string $kind (optional)
+     * @param  string $before (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listSponsoredAdBillingHistoryAsync()
+    public function listSponsoredAdBillingHistoryAsync($kind = null, $before = null, $limit = null)
     {
-        return $this->listSponsoredAdBillingHistoryAsyncWithHttpInfo()
+        return $this->listSponsoredAdBillingHistoryAsyncWithHttpInfo($kind, $before, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10014,14 +10298,17 @@ class AdsApi
      *
      * Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
      *
+     * @param  string $kind (optional)
+     * @param  string $before (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listSponsoredAdBillingHistoryAsyncWithHttpInfo()
+    public function listSponsoredAdBillingHistoryAsyncWithHttpInfo($kind = null, $before = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Sponsored\ListSponsoredAdBillingHistoryResponse';
-        $request = $this->listSponsoredAdBillingHistoryRequest();
+        $request = $this->listSponsoredAdBillingHistoryRequest($kind, $before, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -10059,11 +10346,14 @@ class AdsApi
     /**
      * Create request for operation 'listSponsoredAdBillingHistory'
      *
+     * @param  string $kind (optional)
+     * @param  string $before (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listSponsoredAdBillingHistoryRequest()
+    public function listSponsoredAdBillingHistoryRequest($kind = null, $before = null, $limit = null)
     {
 
         $resourcePath = '/v1/sponsored-ads/billing/history';
@@ -10073,6 +10363,39 @@ class AdsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($kind !== null) {
+            if('form' === 'form' && is_array($kind)) {
+                foreach($kind as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['kind'] = $kind;
+            }
+        }
+        // query params
+        if ($before !== null) {
+            if('form' === 'form' && is_array($before)) {
+                foreach($before as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['before'] = $before;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -10895,14 +11218,16 @@ class AdsApi
      *
      * Your Sponsored Listings campaigns with status, pacing (spent today, daily cap reached), budgets, bids, placements and stats for the range (from/to, YYYY-MM-DD; default last 30 days).
      *
+     * @param  string $from from (optional)
+     * @param  string $to to (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Sponsored\ListSponsoredAdCampaignsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listSponsoredAdCampaigns()
+    public function listSponsoredAdCampaigns($from = null, $to = null)
     {
-        list($response) = $this->listSponsoredAdCampaignsWithHttpInfo();
+        list($response) = $this->listSponsoredAdCampaignsWithHttpInfo($from, $to);
         return $response;
     }
 
@@ -10911,14 +11236,16 @@ class AdsApi
      *
      * Your Sponsored Listings campaigns with status, pacing (spent today, daily cap reached), budgets, bids, placements and stats for the range (from/to, YYYY-MM-DD; default last 30 days).
      *
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Sponsored\ListSponsoredAdCampaignsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listSponsoredAdCampaignsWithHttpInfo()
+    public function listSponsoredAdCampaignsWithHttpInfo($from = null, $to = null)
     {
-        $request = $this->listSponsoredAdCampaignsRequest();
+        $request = $this->listSponsoredAdCampaignsRequest($from, $to);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11123,13 +11450,15 @@ class AdsApi
      *
      * Your Sponsored Listings campaigns with status, pacing (spent today, daily cap reached), budgets, bids, placements and stats for the range (from/to, YYYY-MM-DD; default last 30 days).
      *
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listSponsoredAdCampaignsAsync()
+    public function listSponsoredAdCampaignsAsync($from = null, $to = null)
     {
-        return $this->listSponsoredAdCampaignsAsyncWithHttpInfo()
+        return $this->listSponsoredAdCampaignsAsyncWithHttpInfo($from, $to)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11142,14 +11471,16 @@ class AdsApi
      *
      * Your Sponsored Listings campaigns with status, pacing (spent today, daily cap reached), budgets, bids, placements and stats for the range (from/to, YYYY-MM-DD; default last 30 days).
      *
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listSponsoredAdCampaignsAsyncWithHttpInfo()
+    public function listSponsoredAdCampaignsAsyncWithHttpInfo($from = null, $to = null)
     {
         $returnType = '\Crossly\Model\Sponsored\ListSponsoredAdCampaignsResponse';
-        $request = $this->listSponsoredAdCampaignsRequest();
+        $request = $this->listSponsoredAdCampaignsRequest($from, $to);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11187,11 +11518,13 @@ class AdsApi
     /**
      * Create request for operation 'listSponsoredAdCampaigns'
      *
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listSponsoredAdCampaignsRequest()
+    public function listSponsoredAdCampaignsRequest($from = null, $to = null)
     {
 
         $resourcePath = '/v1/sponsored-ads/campaigns';
@@ -11201,6 +11534,28 @@ class AdsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($from !== null) {
+            if('form' === 'form' && is_array($from)) {
+                foreach($from as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['from'] = $from;
+            }
+        }
+        // query params
+        if ($to !== null) {
+            if('form' === 'form' && is_array($to)) {
+                foreach($to as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['to'] = $to;
+            }
+        }
 
 
 
@@ -11271,14 +11626,16 @@ class AdsApi
      *
      * Per-listing ad performance across campaigns for a range, plus suggestions: live listings with views but few sales that are not sponsored yet, with a suggested bid.
      *
+     * @param  string $from from (optional)
+     * @param  string $to to (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Sponsored\ListSponsoredAdListingsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listSponsoredAdListings()
+    public function listSponsoredAdListings($from = null, $to = null)
     {
-        list($response) = $this->listSponsoredAdListingsWithHttpInfo();
+        list($response) = $this->listSponsoredAdListingsWithHttpInfo($from, $to);
         return $response;
     }
 
@@ -11287,14 +11644,16 @@ class AdsApi
      *
      * Per-listing ad performance across campaigns for a range, plus suggestions: live listings with views but few sales that are not sponsored yet, with a suggested bid.
      *
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Sponsored\ListSponsoredAdListingsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listSponsoredAdListingsWithHttpInfo()
+    public function listSponsoredAdListingsWithHttpInfo($from = null, $to = null)
     {
-        $request = $this->listSponsoredAdListingsRequest();
+        $request = $this->listSponsoredAdListingsRequest($from, $to);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11499,13 +11858,15 @@ class AdsApi
      *
      * Per-listing ad performance across campaigns for a range, plus suggestions: live listings with views but few sales that are not sponsored yet, with a suggested bid.
      *
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listSponsoredAdListingsAsync()
+    public function listSponsoredAdListingsAsync($from = null, $to = null)
     {
-        return $this->listSponsoredAdListingsAsyncWithHttpInfo()
+        return $this->listSponsoredAdListingsAsyncWithHttpInfo($from, $to)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11518,14 +11879,16 @@ class AdsApi
      *
      * Per-listing ad performance across campaigns for a range, plus suggestions: live listings with views but few sales that are not sponsored yet, with a suggested bid.
      *
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listSponsoredAdListingsAsyncWithHttpInfo()
+    public function listSponsoredAdListingsAsyncWithHttpInfo($from = null, $to = null)
     {
         $returnType = '\Crossly\Model\Sponsored\ListSponsoredAdListingsResponse';
-        $request = $this->listSponsoredAdListingsRequest();
+        $request = $this->listSponsoredAdListingsRequest($from, $to);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11563,11 +11926,13 @@ class AdsApi
     /**
      * Create request for operation 'listSponsoredAdListings'
      *
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listSponsoredAdListingsRequest()
+    public function listSponsoredAdListingsRequest($from = null, $to = null)
     {
 
         $resourcePath = '/v1/sponsored-ads/listings';
@@ -11577,6 +11942,28 @@ class AdsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($from !== null) {
+            if('form' === 'form' && is_array($from)) {
+                foreach($from as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['from'] = $from;
+            }
+        }
+        // query params
+        if ($to !== null) {
+            if('form' === 'form' && is_array($to)) {
+                foreach($to as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['to'] = $to;
+            }
+        }
 
 
 
@@ -11647,14 +12034,15 @@ class AdsApi
      *
      * Turn offsite ads on or off. Yours alone to set.
      *
+     * @param  \Crossly\Model\Ad\UpdateAdOffsiteRequest $update_ad_offsite_request update_ad_offsite_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Ad\UpdateAdOffsiteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateAdOffsite()
+    public function updateAdOffsite($update_ad_offsite_request)
     {
-        list($response) = $this->updateAdOffsiteWithHttpInfo();
+        list($response) = $this->updateAdOffsiteWithHttpInfo($update_ad_offsite_request);
         return $response;
     }
 
@@ -11663,14 +12051,15 @@ class AdsApi
      *
      * Turn offsite ads on or off. Yours alone to set.
      *
+     * @param  \Crossly\Model\Ad\UpdateAdOffsiteRequest $update_ad_offsite_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Ad\UpdateAdOffsiteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateAdOffsiteWithHttpInfo()
+    public function updateAdOffsiteWithHttpInfo($update_ad_offsite_request)
     {
-        $request = $this->updateAdOffsiteRequest();
+        $request = $this->updateAdOffsiteRequest($update_ad_offsite_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11875,13 +12264,14 @@ class AdsApi
      *
      * Turn offsite ads on or off. Yours alone to set.
      *
+     * @param  \Crossly\Model\Ad\UpdateAdOffsiteRequest $update_ad_offsite_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateAdOffsiteAsync()
+    public function updateAdOffsiteAsync($update_ad_offsite_request)
     {
-        return $this->updateAdOffsiteAsyncWithHttpInfo()
+        return $this->updateAdOffsiteAsyncWithHttpInfo($update_ad_offsite_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11894,14 +12284,15 @@ class AdsApi
      *
      * Turn offsite ads on or off. Yours alone to set.
      *
+     * @param  \Crossly\Model\Ad\UpdateAdOffsiteRequest $update_ad_offsite_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateAdOffsiteAsyncWithHttpInfo()
+    public function updateAdOffsiteAsyncWithHttpInfo($update_ad_offsite_request)
     {
         $returnType = '\Crossly\Model\Ad\UpdateAdOffsiteResponse';
-        $request = $this->updateAdOffsiteRequest();
+        $request = $this->updateAdOffsiteRequest($update_ad_offsite_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11939,12 +12330,19 @@ class AdsApi
     /**
      * Create request for operation 'updateAdOffsite'
      *
+     * @param  \Crossly\Model\Ad\UpdateAdOffsiteRequest $update_ad_offsite_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateAdOffsiteRequest()
+    public function updateAdOffsiteRequest($update_ad_offsite_request)
     {
+        // verify the required parameter 'update_ad_offsite_request' is set
+        if ($update_ad_offsite_request === null || (is_array($update_ad_offsite_request) && count($update_ad_offsite_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_ad_offsite_request when calling updateAdOffsite'
+            );
+        }
 
         $resourcePath = '/v1/ads/offsite';
         $formParams = [];
@@ -11964,12 +12362,18 @@ class AdsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_ad_offsite_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_ad_offsite_request));
+            } else {
+                $httpBody = $update_ad_offsite_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -12025,14 +12429,15 @@ class AdsApi
      *
      * @param  string $platform platform (required)
      * @param  string $campaign_id campaign_id (required)
+     * @param  \Crossly\Model\Listing\UpdateListingAdCampaignRequest $update_listing_ad_campaign_request update_listing_ad_campaign_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Listing\CreateListingAdCampaignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateListingAdCampaign($platform, $campaign_id)
+    public function updateListingAdCampaign($platform, $campaign_id, $update_listing_ad_campaign_request)
     {
-        list($response) = $this->updateListingAdCampaignWithHttpInfo($platform, $campaign_id);
+        list($response) = $this->updateListingAdCampaignWithHttpInfo($platform, $campaign_id, $update_listing_ad_campaign_request);
         return $response;
     }
 
@@ -12043,14 +12448,15 @@ class AdsApi
      *
      * @param  string $platform (required)
      * @param  string $campaign_id (required)
+     * @param  \Crossly\Model\Listing\UpdateListingAdCampaignRequest $update_listing_ad_campaign_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Listing\CreateListingAdCampaignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateListingAdCampaignWithHttpInfo($platform, $campaign_id)
+    public function updateListingAdCampaignWithHttpInfo($platform, $campaign_id, $update_listing_ad_campaign_request)
     {
-        $request = $this->updateListingAdCampaignRequest($platform, $campaign_id);
+        $request = $this->updateListingAdCampaignRequest($platform, $campaign_id, $update_listing_ad_campaign_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -12257,13 +12663,14 @@ class AdsApi
      *
      * @param  string $platform (required)
      * @param  string $campaign_id (required)
+     * @param  \Crossly\Model\Listing\UpdateListingAdCampaignRequest $update_listing_ad_campaign_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateListingAdCampaignAsync($platform, $campaign_id)
+    public function updateListingAdCampaignAsync($platform, $campaign_id, $update_listing_ad_campaign_request)
     {
-        return $this->updateListingAdCampaignAsyncWithHttpInfo($platform, $campaign_id)
+        return $this->updateListingAdCampaignAsyncWithHttpInfo($platform, $campaign_id, $update_listing_ad_campaign_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -12278,14 +12685,15 @@ class AdsApi
      *
      * @param  string $platform (required)
      * @param  string $campaign_id (required)
+     * @param  \Crossly\Model\Listing\UpdateListingAdCampaignRequest $update_listing_ad_campaign_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateListingAdCampaignAsyncWithHttpInfo($platform, $campaign_id)
+    public function updateListingAdCampaignAsyncWithHttpInfo($platform, $campaign_id, $update_listing_ad_campaign_request)
     {
         $returnType = '\Crossly\Model\Listing\CreateListingAdCampaignResponse';
-        $request = $this->updateListingAdCampaignRequest($platform, $campaign_id);
+        $request = $this->updateListingAdCampaignRequest($platform, $campaign_id, $update_listing_ad_campaign_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -12325,11 +12733,12 @@ class AdsApi
      *
      * @param  string $platform (required)
      * @param  string $campaign_id (required)
+     * @param  \Crossly\Model\Listing\UpdateListingAdCampaignRequest $update_listing_ad_campaign_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateListingAdCampaignRequest($platform, $campaign_id)
+    public function updateListingAdCampaignRequest($platform, $campaign_id, $update_listing_ad_campaign_request)
     {
         // verify the required parameter 'platform' is set
         if ($platform === null || (is_array($platform) && count($platform) === 0)) {
@@ -12341,6 +12750,12 @@ class AdsApi
         if ($campaign_id === null || (is_array($campaign_id) && count($campaign_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $campaign_id when calling updateListingAdCampaign'
+            );
+        }
+        // verify the required parameter 'update_listing_ad_campaign_request' is set
+        if ($update_listing_ad_campaign_request === null || (is_array($update_listing_ad_campaign_request) && count($update_listing_ad_campaign_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_listing_ad_campaign_request when calling updateListingAdCampaign'
             );
         }
 
@@ -12378,12 +12793,18 @@ class AdsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_listing_ad_campaign_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_listing_ad_campaign_request));
+            } else {
+                $httpBody = $update_listing_ad_campaign_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -12439,14 +12860,15 @@ class AdsApi
      *
      * @param  string $platform platform (required)
      * @param  string $platform_listing_id platform_listing_id (required)
+     * @param  \Crossly\Model\Listing\UpdateListingAdListingRateRequest $update_listing_ad_listing_rate_request update_listing_ad_listing_rate_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Listing\UpdateListingAdListingRateResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateListingAdListingRate($platform, $platform_listing_id)
+    public function updateListingAdListingRate($platform, $platform_listing_id, $update_listing_ad_listing_rate_request)
     {
-        list($response) = $this->updateListingAdListingRateWithHttpInfo($platform, $platform_listing_id);
+        list($response) = $this->updateListingAdListingRateWithHttpInfo($platform, $platform_listing_id, $update_listing_ad_listing_rate_request);
         return $response;
     }
 
@@ -12457,14 +12879,15 @@ class AdsApi
      *
      * @param  string $platform (required)
      * @param  string $platform_listing_id (required)
+     * @param  \Crossly\Model\Listing\UpdateListingAdListingRateRequest $update_listing_ad_listing_rate_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Listing\UpdateListingAdListingRateResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateListingAdListingRateWithHttpInfo($platform, $platform_listing_id)
+    public function updateListingAdListingRateWithHttpInfo($platform, $platform_listing_id, $update_listing_ad_listing_rate_request)
     {
-        $request = $this->updateListingAdListingRateRequest($platform, $platform_listing_id);
+        $request = $this->updateListingAdListingRateRequest($platform, $platform_listing_id, $update_listing_ad_listing_rate_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -12671,13 +13094,14 @@ class AdsApi
      *
      * @param  string $platform (required)
      * @param  string $platform_listing_id (required)
+     * @param  \Crossly\Model\Listing\UpdateListingAdListingRateRequest $update_listing_ad_listing_rate_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateListingAdListingRateAsync($platform, $platform_listing_id)
+    public function updateListingAdListingRateAsync($platform, $platform_listing_id, $update_listing_ad_listing_rate_request)
     {
-        return $this->updateListingAdListingRateAsyncWithHttpInfo($platform, $platform_listing_id)
+        return $this->updateListingAdListingRateAsyncWithHttpInfo($platform, $platform_listing_id, $update_listing_ad_listing_rate_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -12692,14 +13116,15 @@ class AdsApi
      *
      * @param  string $platform (required)
      * @param  string $platform_listing_id (required)
+     * @param  \Crossly\Model\Listing\UpdateListingAdListingRateRequest $update_listing_ad_listing_rate_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateListingAdListingRateAsyncWithHttpInfo($platform, $platform_listing_id)
+    public function updateListingAdListingRateAsyncWithHttpInfo($platform, $platform_listing_id, $update_listing_ad_listing_rate_request)
     {
         $returnType = '\Crossly\Model\Listing\UpdateListingAdListingRateResponse';
-        $request = $this->updateListingAdListingRateRequest($platform, $platform_listing_id);
+        $request = $this->updateListingAdListingRateRequest($platform, $platform_listing_id, $update_listing_ad_listing_rate_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -12739,11 +13164,12 @@ class AdsApi
      *
      * @param  string $platform (required)
      * @param  string $platform_listing_id (required)
+     * @param  \Crossly\Model\Listing\UpdateListingAdListingRateRequest $update_listing_ad_listing_rate_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateListingAdListingRateRequest($platform, $platform_listing_id)
+    public function updateListingAdListingRateRequest($platform, $platform_listing_id, $update_listing_ad_listing_rate_request)
     {
         // verify the required parameter 'platform' is set
         if ($platform === null || (is_array($platform) && count($platform) === 0)) {
@@ -12755,6 +13181,12 @@ class AdsApi
         if ($platform_listing_id === null || (is_array($platform_listing_id) && count($platform_listing_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $platform_listing_id when calling updateListingAdListingRate'
+            );
+        }
+        // verify the required parameter 'update_listing_ad_listing_rate_request' is set
+        if ($update_listing_ad_listing_rate_request === null || (is_array($update_listing_ad_listing_rate_request) && count($update_listing_ad_listing_rate_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_listing_ad_listing_rate_request when calling updateListingAdListingRate'
             );
         }
 
@@ -12792,12 +13224,18 @@ class AdsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_listing_ad_listing_rate_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_listing_ad_listing_rate_request));
+            } else {
+                $httpBody = $update_listing_ad_listing_rate_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -12851,14 +13289,15 @@ class AdsApi
      *
      * Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
      *
+     * @param  \Crossly\Model\Sponsored\UpdateSponsoredAdBillingAutoTopupRequest $update_sponsored_ad_billing_auto_topup_request update_sponsored_ad_billing_auto_topup_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\SponsoredAdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateSponsoredAdBillingAutoTopup()
+    public function updateSponsoredAdBillingAutoTopup($update_sponsored_ad_billing_auto_topup_request)
     {
-        list($response) = $this->updateSponsoredAdBillingAutoTopupWithHttpInfo();
+        list($response) = $this->updateSponsoredAdBillingAutoTopupWithHttpInfo($update_sponsored_ad_billing_auto_topup_request);
         return $response;
     }
 
@@ -12867,14 +13306,15 @@ class AdsApi
      *
      * Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
      *
+     * @param  \Crossly\Model\Sponsored\UpdateSponsoredAdBillingAutoTopupRequest $update_sponsored_ad_billing_auto_topup_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\SponsoredAdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateSponsoredAdBillingAutoTopupWithHttpInfo()
+    public function updateSponsoredAdBillingAutoTopupWithHttpInfo($update_sponsored_ad_billing_auto_topup_request)
     {
-        $request = $this->updateSponsoredAdBillingAutoTopupRequest();
+        $request = $this->updateSponsoredAdBillingAutoTopupRequest($update_sponsored_ad_billing_auto_topup_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -13079,13 +13519,14 @@ class AdsApi
      *
      * Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
      *
+     * @param  \Crossly\Model\Sponsored\UpdateSponsoredAdBillingAutoTopupRequest $update_sponsored_ad_billing_auto_topup_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSponsoredAdBillingAutoTopupAsync()
+    public function updateSponsoredAdBillingAutoTopupAsync($update_sponsored_ad_billing_auto_topup_request)
     {
-        return $this->updateSponsoredAdBillingAutoTopupAsyncWithHttpInfo()
+        return $this->updateSponsoredAdBillingAutoTopupAsyncWithHttpInfo($update_sponsored_ad_billing_auto_topup_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -13098,14 +13539,15 @@ class AdsApi
      *
      * Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
      *
+     * @param  \Crossly\Model\Sponsored\UpdateSponsoredAdBillingAutoTopupRequest $update_sponsored_ad_billing_auto_topup_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSponsoredAdBillingAutoTopupAsyncWithHttpInfo()
+    public function updateSponsoredAdBillingAutoTopupAsyncWithHttpInfo($update_sponsored_ad_billing_auto_topup_request)
     {
         $returnType = '\Crossly\Model\Common\SponsoredAdResponse';
-        $request = $this->updateSponsoredAdBillingAutoTopupRequest();
+        $request = $this->updateSponsoredAdBillingAutoTopupRequest($update_sponsored_ad_billing_auto_topup_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -13143,12 +13585,19 @@ class AdsApi
     /**
      * Create request for operation 'updateSponsoredAdBillingAutoTopup'
      *
+     * @param  \Crossly\Model\Sponsored\UpdateSponsoredAdBillingAutoTopupRequest $update_sponsored_ad_billing_auto_topup_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateSponsoredAdBillingAutoTopupRequest()
+    public function updateSponsoredAdBillingAutoTopupRequest($update_sponsored_ad_billing_auto_topup_request)
     {
+        // verify the required parameter 'update_sponsored_ad_billing_auto_topup_request' is set
+        if ($update_sponsored_ad_billing_auto_topup_request === null || (is_array($update_sponsored_ad_billing_auto_topup_request) && count($update_sponsored_ad_billing_auto_topup_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_sponsored_ad_billing_auto_topup_request when calling updateSponsoredAdBillingAutoTopup'
+            );
+        }
 
         $resourcePath = '/v1/sponsored-ads/billing/auto-topup';
         $formParams = [];
@@ -13168,12 +13617,18 @@ class AdsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_sponsored_ad_billing_auto_topup_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_sponsored_ad_billing_auto_topup_request));
+            } else {
+                $httpBody = $update_sponsored_ad_billing_auto_topup_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -13227,14 +13682,15 @@ class AdsApi
      *
      * Boost listings in bulk (platformListingIds, upliftBps 100–2000 &#x3D; 1–20%), or change their rate. Your own live Crossly listings only.
      *
+     * @param  \Crossly\Model\Sponsored\UpdateSponsoredAdBoostRequest $update_sponsored_ad_boost_request update_sponsored_ad_boost_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Sponsored\UpdateSponsoredAdBoostResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateSponsoredAdBoost()
+    public function updateSponsoredAdBoost($update_sponsored_ad_boost_request)
     {
-        list($response) = $this->updateSponsoredAdBoostWithHttpInfo();
+        list($response) = $this->updateSponsoredAdBoostWithHttpInfo($update_sponsored_ad_boost_request);
         return $response;
     }
 
@@ -13243,14 +13699,15 @@ class AdsApi
      *
      * Boost listings in bulk (platformListingIds, upliftBps 100–2000 &#x3D; 1–20%), or change their rate. Your own live Crossly listings only.
      *
+     * @param  \Crossly\Model\Sponsored\UpdateSponsoredAdBoostRequest $update_sponsored_ad_boost_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Sponsored\UpdateSponsoredAdBoostResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateSponsoredAdBoostWithHttpInfo()
+    public function updateSponsoredAdBoostWithHttpInfo($update_sponsored_ad_boost_request)
     {
-        $request = $this->updateSponsoredAdBoostRequest();
+        $request = $this->updateSponsoredAdBoostRequest($update_sponsored_ad_boost_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -13455,13 +13912,14 @@ class AdsApi
      *
      * Boost listings in bulk (platformListingIds, upliftBps 100–2000 &#x3D; 1–20%), or change their rate. Your own live Crossly listings only.
      *
+     * @param  \Crossly\Model\Sponsored\UpdateSponsoredAdBoostRequest $update_sponsored_ad_boost_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSponsoredAdBoostAsync()
+    public function updateSponsoredAdBoostAsync($update_sponsored_ad_boost_request)
     {
-        return $this->updateSponsoredAdBoostAsyncWithHttpInfo()
+        return $this->updateSponsoredAdBoostAsyncWithHttpInfo($update_sponsored_ad_boost_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -13474,14 +13932,15 @@ class AdsApi
      *
      * Boost listings in bulk (platformListingIds, upliftBps 100–2000 &#x3D; 1–20%), or change their rate. Your own live Crossly listings only.
      *
+     * @param  \Crossly\Model\Sponsored\UpdateSponsoredAdBoostRequest $update_sponsored_ad_boost_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSponsoredAdBoostAsyncWithHttpInfo()
+    public function updateSponsoredAdBoostAsyncWithHttpInfo($update_sponsored_ad_boost_request)
     {
         $returnType = '\Crossly\Model\Sponsored\UpdateSponsoredAdBoostResponse';
-        $request = $this->updateSponsoredAdBoostRequest();
+        $request = $this->updateSponsoredAdBoostRequest($update_sponsored_ad_boost_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -13519,12 +13978,19 @@ class AdsApi
     /**
      * Create request for operation 'updateSponsoredAdBoost'
      *
+     * @param  \Crossly\Model\Sponsored\UpdateSponsoredAdBoostRequest $update_sponsored_ad_boost_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateSponsoredAdBoostRequest()
+    public function updateSponsoredAdBoostRequest($update_sponsored_ad_boost_request)
     {
+        // verify the required parameter 'update_sponsored_ad_boost_request' is set
+        if ($update_sponsored_ad_boost_request === null || (is_array($update_sponsored_ad_boost_request) && count($update_sponsored_ad_boost_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_sponsored_ad_boost_request when calling updateSponsoredAdBoost'
+            );
+        }
 
         $resourcePath = '/v1/sponsored-ads/boosts';
         $formParams = [];
@@ -13544,12 +14010,18 @@ class AdsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_sponsored_ad_boost_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_sponsored_ad_boost_request));
+            } else {
+                $httpBody = $update_sponsored_ad_boost_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

@@ -60,7 +60,7 @@ class CreateTcgStarterResponse implements ModelInterface, ArrayAccess, \JsonSeri
       * @var string[]
       */
     protected static $openAPITypes = [
-        'data' => '\Crossly\Model\Tcg\CreateTcgStarterResponseData'
+        'data' => '\Crossly\Model\Common\DeckIdRequest'
     ];
 
     /**
@@ -212,7 +212,7 @@ class CreateTcgStarterResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets data
      *
-     * @return \Crossly\Model\Tcg\CreateTcgStarterResponseData
+     * @return \Crossly\Model\Common\DeckIdRequest
      */
     public function getData()
     {
@@ -222,7 +222,7 @@ class CreateTcgStarterResponse implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets data
      *
-     * @param \Crossly\Model\Tcg\CreateTcgStarterResponseData $data data
+     * @param \Crossly\Model\Common\DeckIdRequest $data data
      *
      * @return self
      */

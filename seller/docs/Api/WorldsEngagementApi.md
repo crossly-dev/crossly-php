@@ -25,7 +25,7 @@ Method | HTTP request | Description
 ## `createWorldExperienceExperienceEvent()`
 
 ```php
-createWorldExperienceExperienceEvent($experience_id): \Crossly\Model\Common\WorldExperienceExperienceEventResponse
+createWorldExperienceExperienceEvent($experience_id, $create_world_experience_experience_event_request): \Crossly\Model\Common\WorldExperienceExperienceEventResponse
 ```
 
 Schedule an Experience Event shown on the game's card: title, description, start/end (5 min–14 days, ≤ 180 days ahead), thumbnail, place. With liveEventId it follows that live-ops event's schedule.
@@ -48,9 +48,10 @@ $apiInstance = new Crossly\Api\WorldsEngagementApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_experience_event_request = new \Crossly\Model\World\CreateWorldExperienceExperienceEventRequest(); // \Crossly\Model\World\CreateWorldExperienceExperienceEventRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceExperienceEvent($experience_id);
+    $result = $apiInstance->createWorldExperienceExperienceEvent($experience_id, $create_world_experience_experience_event_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsEngagementApi->createWorldExperienceExperienceEvent: ', $e->getMessage(), PHP_EOL;
@@ -62,6 +63,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_experience_event_request** | **\Crossly\Model\World\CreateWorldExperienceExperienceEventRequest**|  | [optional]
 
 ### Return type
 
@@ -73,7 +75,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -141,7 +143,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceExperienceEventRsvp()`
 
 ```php
-createWorldExperienceExperienceEventRsvp($experience_id, $event_id): \Crossly\Model\Common\WorldExperienceExperienceEventResponse
+createWorldExperienceExperienceEventRsvp($experience_id, $event_id, $create_world_experience_experience_event_rsvp_request): \Crossly\Model\Common\WorldExperienceExperienceEventResponse
 ```
 
 RSVP (going: true) or take it back. remind: true also turns the experience's notifications on, so the 15-minute reminder can reach you.
@@ -165,9 +167,10 @@ $apiInstance = new Crossly\Api\WorldsEngagementApi(
 );
 $experience_id = 'experience_id_example'; // string
 $event_id = 'event_id_example'; // string
+$create_world_experience_experience_event_rsvp_request = new \Crossly\Model\World\CreateWorldExperienceExperienceEventRsvpRequest(); // \Crossly\Model\World\CreateWorldExperienceExperienceEventRsvpRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceExperienceEventRsvp($experience_id, $event_id);
+    $result = $apiInstance->createWorldExperienceExperienceEventRsvp($experience_id, $event_id, $create_world_experience_experience_event_rsvp_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsEngagementApi->createWorldExperienceExperienceEventRsvp: ', $e->getMessage(), PHP_EOL;
@@ -180,6 +183,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **event_id** | **string**|  |
+ **create_world_experience_experience_event_rsvp_request** | **\Crossly\Model\World\CreateWorldExperienceExperienceEventRsvpRequest**|  | [optional]
 
 ### Return type
 
@@ -191,7 +195,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -200,7 +204,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceNotification()`
 
 ```php
-createWorldExperienceNotification($experience_id): \Crossly\Model\World\CreateWorldExperienceNotificationResponse
+createWorldExperienceNotification($experience_id, $create_world_experience_notification_request): \Crossly\Model\World\CreateWorldExperienceNotificationResponse
 ```
 
 Send an approved template to one player (sub) or up to 100 (subs). Only players who turned notifications on, 13+, not banned, at most 2 a day per player and outside their quiet hours receive it; every other send is logged as suppressed with its reason.
@@ -223,9 +227,10 @@ $apiInstance = new Crossly\Api\WorldsEngagementApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_notification_request = new \Crossly\Model\World\CreateWorldExperienceNotificationRequest(); // \Crossly\Model\World\CreateWorldExperienceNotificationRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceNotification($experience_id);
+    $result = $apiInstance->createWorldExperienceNotification($experience_id, $create_world_experience_notification_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsEngagementApi->createWorldExperienceNotification: ', $e->getMessage(), PHP_EOL;
@@ -237,6 +242,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_notification_request** | **\Crossly\Model\World\CreateWorldExperienceNotificationRequest**|  | [optional]
 
 ### Return type
 
@@ -248,7 +254,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -373,7 +379,7 @@ Name | Type | Description  | Notes
 ## `getWorldExperienceNotificationReport()`
 
 ```php
-getWorldExperienceNotificationReport($experience_id): \Crossly\Model\World\GetWorldExperienceNotificationReportResponse
+getWorldExperienceNotificationReport($experience_id, $days): \Crossly\Model\World\GetWorldExperienceNotificationReportResponse
 ```
 
 Sends over the last N days (default 7, max 90): delivered, suppressed by reason, per template, and how many players turned notifications on.
@@ -396,9 +402,10 @@ $apiInstance = new Crossly\Api\WorldsEngagementApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$days = 3.4; // float
 
 try {
-    $result = $apiInstance->getWorldExperienceNotificationReport($experience_id);
+    $result = $apiInstance->getWorldExperienceNotificationReport($experience_id, $days);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsEngagementApi->getWorldExperienceNotificationReport: ', $e->getMessage(), PHP_EOL;
@@ -410,6 +417,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **days** | **float**|  | [optional]
 
 ### Return type
 
@@ -430,7 +438,7 @@ Name | Type | Description  | Notes
 ## `listWorldExperienceEventUpcoming()`
 
 ```php
-listWorldExperienceEventUpcoming(): \Crossly\Model\World\ListWorldExperienceEventUpcomingResponse
+listWorldExperienceEventUpcoming($limit): \Crossly\Model\World\ListWorldExperienceEventUpcomingResponse
 ```
 
 Events across public experiences in the next 7 days (and live now), soonest first — the Carnival Plaza's \"Coming up\" board.
@@ -452,9 +460,10 @@ $apiInstance = new Crossly\Api\WorldsEngagementApi(
     new GuzzleHttp\Client(),
     $config
 );
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listWorldExperienceEventUpcoming();
+    $result = $apiInstance->listWorldExperienceEventUpcoming($limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsEngagementApi->listWorldExperienceEventUpcoming: ', $e->getMessage(), PHP_EOL;
@@ -463,7 +472,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -763,7 +774,7 @@ This endpoint does not need any parameter.
 ## `updateWorldExperienceExperienceEvent()`
 
 ```php
-updateWorldExperienceExperienceEvent($experience_id, $event_id): \Crossly\Model\Common\WorldExperienceExperienceEventResponse
+updateWorldExperienceExperienceEvent($experience_id, $event_id, $update_world_experience_experience_event_request): \Crossly\Model\Common\WorldExperienceExperienceEventResponse
 ```
 
 Change an event. A started event keeps its start; a new start time earns RSVPs a new reminder.
@@ -787,9 +798,10 @@ $apiInstance = new Crossly\Api\WorldsEngagementApi(
 );
 $experience_id = 'experience_id_example'; // string
 $event_id = 'event_id_example'; // string
+$update_world_experience_experience_event_request = new \Crossly\Model\World\UpdateWorldExperienceExperienceEventRequest(); // \Crossly\Model\World\UpdateWorldExperienceExperienceEventRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceExperienceEvent($experience_id, $event_id);
+    $result = $apiInstance->updateWorldExperienceExperienceEvent($experience_id, $event_id, $update_world_experience_experience_event_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsEngagementApi->updateWorldExperienceExperienceEvent: ', $e->getMessage(), PHP_EOL;
@@ -802,6 +814,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **event_id** | **string**|  |
+ **update_world_experience_experience_event_request** | **\Crossly\Model\World\UpdateWorldExperienceExperienceEventRequest**|  | [optional]
 
 ### Return type
 
@@ -813,7 +826,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -822,7 +835,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceNotificationOptIn()`
 
 ```php
-updateWorldExperienceNotificationOptIn($experience_id): \Crossly\Model\World\GetWorldExperienceNotificationOptInResponse
+updateWorldExperienceNotificationOptIn($experience_id, $update_world_experience_notification_opt_in_request): \Crossly\Model\World\GetWorldExperienceNotificationOptInResponse
 ```
 
 Turn this experience's notifications on or off for you. timeZone (IANA) keeps them out of your night.
@@ -845,9 +858,10 @@ $apiInstance = new Crossly\Api\WorldsEngagementApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$update_world_experience_notification_opt_in_request = new \Crossly\Model\World\UpdateWorldExperienceNotificationOptInRequest(); // \Crossly\Model\World\UpdateWorldExperienceNotificationOptInRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceNotificationOptIn($experience_id);
+    $result = $apiInstance->updateWorldExperienceNotificationOptIn($experience_id, $update_world_experience_notification_opt_in_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsEngagementApi->updateWorldExperienceNotificationOptIn: ', $e->getMessage(), PHP_EOL;
@@ -859,6 +873,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **update_world_experience_notification_opt_in_request** | **\Crossly\Model\World\UpdateWorldExperienceNotificationOptInRequest**|  | [optional]
 
 ### Return type
 
@@ -870,7 +885,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -879,7 +894,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceNotificationTemplate()`
 
 ```php
-updateWorldExperienceNotificationTemplate($experience_id, $key): \Crossly\Model\World\UpdateWorldExperienceNotificationTemplateResponse
+updateWorldExperienceNotificationTemplate($experience_id, $key, $create_group_buy_message_request): \Crossly\Model\World\UpdateWorldExperienceNotificationTemplateResponse
 ```
 
 Create or reword a template. Clean words with no link are approved at once; anything the text filter flags, or any link, waits for Crossly review (24 h). Rewording re-reviews.
@@ -903,9 +918,10 @@ $apiInstance = new Crossly\Api\WorldsEngagementApi(
 );
 $experience_id = 'experience_id_example'; // string
 $key = 'key_example'; // string
+$create_group_buy_message_request = new \Crossly\Model\Group\CreateGroupBuyMessageRequest(); // \Crossly\Model\Group\CreateGroupBuyMessageRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceNotificationTemplate($experience_id, $key);
+    $result = $apiInstance->updateWorldExperienceNotificationTemplate($experience_id, $key, $create_group_buy_message_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsEngagementApi->updateWorldExperienceNotificationTemplate: ', $e->getMessage(), PHP_EOL;
@@ -918,6 +934,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **key** | **string**|  |
+ **create_group_buy_message_request** | **\Crossly\Model\Group\CreateGroupBuyMessageRequest**|  | [optional]
 
 ### Return type
 
@@ -929,7 +946,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

@@ -29,7 +29,7 @@ Method | HTTP request | Description
 ## `createBuyerIdentify()`
 
 ```php
-createBuyerIdentify(): \Crossly\Buyer\Model\Common\CreateBuyerIdentifyResponse
+createBuyerIdentify($create_buyer_identify_request): \Crossly\Buyer\Model\Common\CreateBuyerIdentifyResponse
 ```
 
 Identify a held object and return a HUD-ready answer.
@@ -53,9 +53,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerCatalogApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_buyer_identify_request = new \Crossly\Buyer\Model\Common\CreateBuyerIdentifyRequest(); // \Crossly\Buyer\Model\Common\CreateBuyerIdentifyRequest
 
 try {
-    $result = $apiInstance->createBuyerIdentify();
+    $result = $apiInstance->createBuyerIdentify($create_buyer_identify_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerCatalogApi->createBuyerIdentify: ', $e->getMessage(), PHP_EOL;
@@ -64,7 +65,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_identify_request** | **\Crossly\Buyer\Model\Common\CreateBuyerIdentifyRequest**|  |
 
 ### Return type
 
@@ -76,7 +79,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -85,7 +88,7 @@ This endpoint does not need any parameter.
 ## `createBuyerLockon()`
 
 ```php
-createBuyerLockon(): \Crossly\Buyer\Model\Lockon\CreateBuyerLockonResponse
+createBuyerLockon($create_buyer_lockon_request): \Crossly\Buyer\Model\Lockon\CreateBuyerLockonResponse
 ```
 
 Lock on to an object the buyer is holding.
@@ -109,9 +112,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerCatalogApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_buyer_lockon_request = new \Crossly\Buyer\Model\Lockon\CreateBuyerLockonRequest(); // \Crossly\Buyer\Model\Lockon\CreateBuyerLockonRequest
 
 try {
-    $result = $apiInstance->createBuyerLockon();
+    $result = $apiInstance->createBuyerLockon($create_buyer_lockon_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerCatalogApi->createBuyerLockon: ', $e->getMessage(), PHP_EOL;
@@ -120,7 +124,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_lockon_request** | **\Crossly\Buyer\Model\Lockon\CreateBuyerLockonRequest**|  |
 
 ### Return type
 
@@ -132,7 +138,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -141,7 +147,7 @@ This endpoint does not need any parameter.
 ## `createBuyerLockonConfirm()`
 
 ```php
-createBuyerLockonConfirm($id): \Crossly\Buyer\Model\Lockon\CreateBuyerLockonConfirmResponse
+createBuyerLockonConfirm($id, $create_buyer_lockon_confirm_request): \Crossly\Buyer\Model\Lockon\CreateBuyerLockonConfirmResponse
 ```
 
 The buyer picked one of the candidates.
@@ -166,9 +172,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerCatalogApi(
     $config
 );
 $id = 'id_example'; // string
+$create_buyer_lockon_confirm_request = new \Crossly\Buyer\Model\Lockon\CreateBuyerLockonConfirmRequest(); // \Crossly\Buyer\Model\Lockon\CreateBuyerLockonConfirmRequest
 
 try {
-    $result = $apiInstance->createBuyerLockonConfirm($id);
+    $result = $apiInstance->createBuyerLockonConfirm($id, $create_buyer_lockon_confirm_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerCatalogApi->createBuyerLockonConfirm: ', $e->getMessage(), PHP_EOL;
@@ -180,6 +187,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_buyer_lockon_confirm_request** | **\Crossly\Buyer\Model\Lockon\CreateBuyerLockonConfirmRequest**|  |
 
 ### Return type
 
@@ -191,7 +199,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -200,7 +208,7 @@ Name | Type | Description  | Notes
 ## `createBuyerLockonObserve()`
 
 ```php
-createBuyerLockonObserve($id): \Crossly\Buyer\Model\Lockon\CreateBuyerLockonConfirmResponse
+createBuyerLockonObserve($id, $create_buyer_lockon_observe_request): \Crossly\Buyer\Model\Lockon\CreateBuyerLockonConfirmResponse
 ```
 
 Add what this frame revealed, and get the current best answer.
@@ -225,9 +233,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerCatalogApi(
     $config
 );
 $id = 'id_example'; // string
+$create_buyer_lockon_observe_request = new \Crossly\Buyer\Model\Lockon\CreateBuyerLockonObserveRequest(); // \Crossly\Buyer\Model\Lockon\CreateBuyerLockonObserveRequest
 
 try {
-    $result = $apiInstance->createBuyerLockonObserve($id);
+    $result = $apiInstance->createBuyerLockonObserve($id, $create_buyer_lockon_observe_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerCatalogApi->createBuyerLockonObserve: ', $e->getMessage(), PHP_EOL;
@@ -239,6 +248,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_buyer_lockon_observe_request** | **\Crossly\Buyer\Model\Lockon\CreateBuyerLockonObserveRequest**|  | [optional]
 
 ### Return type
 
@@ -250,7 +260,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -259,7 +269,7 @@ Name | Type | Description  | Notes
 ## `createBuyerScan()`
 
 ```php
-createBuyerScan(): \Crossly\Buyer\Model\Scan\CreateBuyerScanResponse
+createBuyerScan($create_buyer_scan_request): \Crossly\Buyer\Model\Scan\CreateBuyerScanResponse
 ```
 
 Identify a physical item and find the cheapest place to buy it.
@@ -283,9 +293,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerCatalogApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_buyer_scan_request = new \Crossly\Buyer\Model\Scan\CreateBuyerScanRequest(); // \Crossly\Buyer\Model\Scan\CreateBuyerScanRequest
 
 try {
-    $result = $apiInstance->createBuyerScan();
+    $result = $apiInstance->createBuyerScan($create_buyer_scan_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerCatalogApi->createBuyerScan: ', $e->getMessage(), PHP_EOL;
@@ -294,7 +305,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_scan_request** | **\Crossly\Buyer\Model\Scan\CreateBuyerScanRequest**|  |
 
 ### Return type
 
@@ -306,7 +319,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -315,7 +328,7 @@ This endpoint does not need any parameter.
 ## `createBuyerScanSession()`
 
 ```php
-createBuyerScanSession(): \Crossly\Buyer\Model\Scan\CreateBuyerScanSessionResponse
+createBuyerScanSession($create_buyer_scan_session_request): \Crossly\Buyer\Model\Scan\CreateBuyerScanSessionResponse
 ```
 
 Open a Live Shop session.
@@ -339,9 +352,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerCatalogApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_buyer_scan_session_request = new \Crossly\Buyer\Model\Scan\CreateBuyerScanSessionRequest(); // \Crossly\Buyer\Model\Scan\CreateBuyerScanSessionRequest
 
 try {
-    $result = $apiInstance->createBuyerScanSession();
+    $result = $apiInstance->createBuyerScanSession($create_buyer_scan_session_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerCatalogApi->createBuyerScanSession: ', $e->getMessage(), PHP_EOL;
@@ -350,7 +364,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_scan_session_request** | **\Crossly\Buyer\Model\Scan\CreateBuyerScanSessionRequest**|  | [optional]
 
 ### Return type
 
@@ -362,7 +378,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -428,7 +444,7 @@ Name | Type | Description  | Notes
 ## `getBuyerAnywhere()`
 
 ```php
-getBuyerAnywhere(): \Crossly\Buyer\Model\Common\GetBuyerAnywhereResponse
+getBuyerAnywhere($ns, $value, $page_price_cents, $currency): \Crossly\Buyer\Model\Common\GetBuyerAnywhereResponse
 ```
 
 Cheapest source for an item — Crossly first, then other retailers.
@@ -452,9 +468,13 @@ $apiInstance = new Crossly\Buyer\Api\BuyerCatalogApi(
     new GuzzleHttp\Client(),
     $config
 );
+$ns = 'ns_example'; // string | An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \"cheaper elsewhere\" is a claim about a different product.  The ALLOW-LIST, not a free string. `compare.ts` explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue's provenance. Reusing the same list here keeps the two from drifting.
+$value = 'value_example'; // string
+$page_price_cents = 3.4; // float | What the buyer is looking at, so \"cheaper\" means cheaper than THAT.
+$currency = 'currency_example'; // string
 
 try {
-    $result = $apiInstance->getBuyerAnywhere();
+    $result = $apiInstance->getBuyerAnywhere($ns, $value, $page_price_cents, $currency);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerCatalogApi->getBuyerAnywhere: ', $e->getMessage(), PHP_EOL;
@@ -463,7 +483,12 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **ns** | **string**| An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. |
+ **value** | **string**|  |
+ **page_price_cents** | **float**| What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT. | [optional]
+ **currency** | **string**|  | [optional]
 
 ### Return type
 
@@ -903,7 +928,7 @@ Name | Type | Description  | Notes
 ## `listBuyerCatalogBrowse()`
 
 ```php
-listBuyerCatalogBrowse($q, $format, $returns, $sold, $size, $color, $ships_to, $sort, $min_price_cents, $max_price_cents, $page, $limit): \Crossly\Buyer\Model\Catalog\ListBuyerCatalogBrowseResponse
+listBuyerCatalogBrowse($q, $format, $returns, $sold, $size, $color, $ships_to, $sort, $min_price_cents, $max_price_cents, $page, $limit, $brand, $condition, $category, $subcategory, $free_shipping, $local_pickup, $deals, $state, $zip): \Crossly\Buyer\Model\Catalog\ListBuyerCatalogBrowseResponse
 ```
 
 Browse the way the shop does — buying format, returns, size, color, sold items, Best Match.
@@ -939,9 +964,18 @@ $min_price_cents = 56; // int | Lowest price, in cents.
 $max_price_cents = 56; // int | Highest price, in cents.
 $page = 1; // int | 1-indexed page.
 $limit = 24; // int | Rows per page.
+$brand = 'brand_example'; // string
+$condition = 'condition_example'; // string
+$category = 'category_example'; // string
+$subcategory = 'subcategory_example'; // string
+$free_shipping = 'free_shipping_example'; // string
+$local_pickup = 'local_pickup_example'; // string
+$deals = 'deals_example'; // string
+$state = 'state_example'; // string
+$zip = 'zip_example'; // string
 
 try {
-    $result = $apiInstance->listBuyerCatalogBrowse($q, $format, $returns, $sold, $size, $color, $ships_to, $sort, $min_price_cents, $max_price_cents, $page, $limit);
+    $result = $apiInstance->listBuyerCatalogBrowse($q, $format, $returns, $sold, $size, $color, $ships_to, $sort, $min_price_cents, $max_price_cents, $page, $limit, $brand, $condition, $category, $subcategory, $free_shipping, $local_pickup, $deals, $state, $zip);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerCatalogApi->listBuyerCatalogBrowse: ', $e->getMessage(), PHP_EOL;
@@ -964,6 +998,15 @@ Name | Type | Description  | Notes
  **max_price_cents** | **int**| Highest price, in cents. | [optional]
  **page** | **int**| 1-indexed page. | [optional] [default to 1]
  **limit** | **int**| Rows per page. | [optional] [default to 24]
+ **brand** | **string**|  | [optional]
+ **condition** | **string**|  | [optional]
+ **category** | **string**|  | [optional]
+ **subcategory** | **string**|  | [optional]
+ **free_shipping** | **string**|  | [optional]
+ **local_pickup** | **string**|  | [optional]
+ **deals** | **string**|  | [optional]
+ **state** | **string**|  | [optional]
+ **zip** | **string**|  | [optional]
 
 ### Return type
 
@@ -1043,7 +1086,7 @@ Name | Type | Description  | Notes
 ## `listBuyerCatalogSearch()`
 
 ```php
-listBuyerCatalogSearch(): \Crossly\Buyer\Model\Catalog\ListBuyerCatalogSearchResponse
+listBuyerCatalogSearch($q, $brand, $category, $condition, $seller, $min_price_cents, $max_price_cents, $listed_after, $in_stock_only, $sort, $limit, $cursor): \Crossly\Buyer\Model\Catalog\ListBuyerCatalogSearchResponse
 ```
 
 Search the Crossly catalogue.
@@ -1067,9 +1110,21 @@ $apiInstance = new Crossly\Buyer\Api\BuyerCatalogApi(
     new GuzzleHttp\Client(),
     $config
 );
+$q = 'q_example'; // string
+$brand = 'brand_example'; // string
+$category = 'category_example'; // string
+$condition = 'condition_example'; // string
+$seller = 'seller_example'; // string
+$min_price_cents = 3.4; // float
+$max_price_cents = 3.4; // float
+$listed_after = 'listed_after_example'; // string
+$in_stock_only = 'in_stock_only_example'; // string
+$sort = 'sort_example'; // string
+$limit = 3.4; // float
+$cursor = 'cursor_example'; // string
 
 try {
-    $result = $apiInstance->listBuyerCatalogSearch();
+    $result = $apiInstance->listBuyerCatalogSearch($q, $brand, $category, $condition, $seller, $min_price_cents, $max_price_cents, $listed_after, $in_stock_only, $sort, $limit, $cursor);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerCatalogApi->listBuyerCatalogSearch: ', $e->getMessage(), PHP_EOL;
@@ -1078,7 +1133,20 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string**|  | [optional]
+ **brand** | **string**|  | [optional]
+ **category** | **string**|  | [optional]
+ **condition** | **string**|  | [optional]
+ **seller** | **string**|  | [optional]
+ **min_price_cents** | **float**|  | [optional]
+ **max_price_cents** | **float**|  | [optional]
+ **listed_after** | **string**|  | [optional]
+ **in_stock_only** | **string**|  | [optional]
+ **sort** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **cursor** | **string**|  | [optional]
 
 ### Return type
 

@@ -60,6 +60,7 @@ class ListRentalOffersItem implements ModelInterface, ArrayAccess, \JsonSerializ
       * @var string[]
       */
     protected static $openAPITypes = [
+        'policy' => '\Crossly\Model\Rental\GetRentalPolicyResponseData',
         'slug' => 'string',
         'listing_id' => 'string',
         'title' => 'string',
@@ -67,9 +68,9 @@ class ListRentalOffersItem implements ModelInterface, ArrayAccess, \JsonSerializ
         'created_at' => 'string',
         'updated_at' => 'string',
         'active' => 'bool',
+        'storefront_id' => 'string',
         'quantity' => 'float',
         'platform_listing_id' => 'string',
-        'storefront_id' => 'string',
         'options' => 'array<string,mixed>',
         'seller_user_id' => 'string',
         'deposit_cents' => 'float',
@@ -92,6 +93,7 @@ class ListRentalOffersItem implements ModelInterface, ArrayAccess, \JsonSerializ
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'policy' => null,
         'slug' => null,
         'listing_id' => null,
         'title' => null,
@@ -99,9 +101,9 @@ class ListRentalOffersItem implements ModelInterface, ArrayAccess, \JsonSerializ
         'created_at' => null,
         'updated_at' => null,
         'active' => null,
+        'storefront_id' => null,
         'quantity' => null,
         'platform_listing_id' => null,
-        'storefront_id' => null,
         'options' => null,
         'seller_user_id' => null,
         'deposit_cents' => null,
@@ -143,6 +145,7 @@ class ListRentalOffersItem implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $attributeMap = [
+        'policy' => 'policy',
         'slug' => 'slug',
         'listing_id' => 'listingId',
         'title' => 'title',
@@ -150,9 +153,9 @@ class ListRentalOffersItem implements ModelInterface, ArrayAccess, \JsonSerializ
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt',
         'active' => 'active',
+        'storefront_id' => 'storefrontId',
         'quantity' => 'quantity',
         'platform_listing_id' => 'platformListingId',
-        'storefront_id' => 'storefrontId',
         'options' => 'options',
         'seller_user_id' => 'sellerUserId',
         'deposit_cents' => 'depositCents',
@@ -173,6 +176,7 @@ class ListRentalOffersItem implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $setters = [
+        'policy' => 'setPolicy',
         'slug' => 'setSlug',
         'listing_id' => 'setListingId',
         'title' => 'setTitle',
@@ -180,9 +184,9 @@ class ListRentalOffersItem implements ModelInterface, ArrayAccess, \JsonSerializ
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt',
         'active' => 'setActive',
+        'storefront_id' => 'setStorefrontId',
         'quantity' => 'setQuantity',
         'platform_listing_id' => 'setPlatformListingId',
-        'storefront_id' => 'setStorefrontId',
         'options' => 'setOptions',
         'seller_user_id' => 'setSellerUserId',
         'deposit_cents' => 'setDepositCents',
@@ -203,6 +207,7 @@ class ListRentalOffersItem implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $getters = [
+        'policy' => 'getPolicy',
         'slug' => 'getSlug',
         'listing_id' => 'getListingId',
         'title' => 'getTitle',
@@ -210,9 +215,9 @@ class ListRentalOffersItem implements ModelInterface, ArrayAccess, \JsonSerializ
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt',
         'active' => 'getActive',
+        'storefront_id' => 'getStorefrontId',
         'quantity' => 'getQuantity',
         'platform_listing_id' => 'getPlatformListingId',
-        'storefront_id' => 'getStorefrontId',
         'options' => 'getOptions',
         'seller_user_id' => 'getSellerUserId',
         'deposit_cents' => 'getDepositCents',
@@ -284,6 +289,7 @@ class ListRentalOffersItem implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     public function __construct(array $data = null)
     {
+        $this->container['policy'] = $data['policy'] ?? null;
         $this->container['slug'] = $data['slug'] ?? null;
         $this->container['listing_id'] = $data['listing_id'] ?? null;
         $this->container['title'] = $data['title'] ?? null;
@@ -291,9 +297,9 @@ class ListRentalOffersItem implements ModelInterface, ArrayAccess, \JsonSerializ
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['updated_at'] = $data['updated_at'] ?? null;
         $this->container['active'] = $data['active'] ?? null;
+        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
         $this->container['quantity'] = $data['quantity'] ?? null;
         $this->container['platform_listing_id'] = $data['platform_listing_id'] ?? null;
-        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
         $this->container['options'] = $data['options'] ?? null;
         $this->container['seller_user_id'] = $data['seller_user_id'] ?? null;
         $this->container['deposit_cents'] = $data['deposit_cents'] ?? null;
@@ -388,6 +394,30 @@ class ListRentalOffersItem implements ModelInterface, ArrayAccess, \JsonSerializ
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets policy
+     *
+     * @return \Crossly\Model\Rental\GetRentalPolicyResponseData|null
+     */
+    public function getPolicy()
+    {
+        return $this->container['policy'];
+    }
+
+    /**
+     * Sets policy
+     *
+     * @param \Crossly\Model\Rental\GetRentalPolicyResponseData|null $policy policy
+     *
+     * @return self
+     */
+    public function setPolicy($policy)
+    {
+        $this->container['policy'] = $policy;
+
+        return $this;
+    }
 
     /**
      * Gets slug
@@ -558,6 +588,30 @@ class ListRentalOffersItem implements ModelInterface, ArrayAccess, \JsonSerializ
     }
 
     /**
+     * Gets storefront_id
+     *
+     * @return string|null
+     */
+    public function getStorefrontId()
+    {
+        return $this->container['storefront_id'];
+    }
+
+    /**
+     * Sets storefront_id
+     *
+     * @param string|null $storefront_id storefront_id
+     *
+     * @return self
+     */
+    public function setStorefrontId($storefront_id)
+    {
+        $this->container['storefront_id'] = $storefront_id;
+
+        return $this;
+    }
+
+    /**
      * Gets quantity
      *
      * @return float
@@ -601,30 +655,6 @@ class ListRentalOffersItem implements ModelInterface, ArrayAccess, \JsonSerializ
     public function setPlatformListingId($platform_listing_id)
     {
         $this->container['platform_listing_id'] = $platform_listing_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets storefront_id
-     *
-     * @return string|null
-     */
-    public function getStorefrontId()
-    {
-        return $this->container['storefront_id'];
-    }
-
-    /**
-     * Sets storefront_id
-     *
-     * @param string|null $storefront_id storefront_id
-     *
-     * @return self
-     */
-    public function setStorefrontId($storefront_id)
-    {
-        $this->container['storefront_id'] = $storefront_id;
 
         return $this;
     }

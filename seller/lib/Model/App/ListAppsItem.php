@@ -89,7 +89,7 @@ class ListAppsItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'support_url' => 'string',
         'privacy_url' => 'string',
         'terms_url' => 'string',
-        'docs_links' => '\Crossly\Model\App\ListAppsItemDocsLinks[]',
+        'docs_links' => '\Crossly\Model\Common\LabelUrl[]',
         'install_count' => 'float',
         'listed_at' => 'string',
         'profile_path' => 'string'
@@ -1169,7 +1169,7 @@ class ListAppsItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets docs_links
      *
-     * @return \Crossly\Model\App\ListAppsItemDocsLinks[]
+     * @return \Crossly\Model\Common\LabelUrl[]
      */
     public function getDocsLinks()
     {
@@ -1179,7 +1179,7 @@ class ListAppsItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets docs_links
      *
-     * @param \Crossly\Model\App\ListAppsItemDocsLinks[] $docs_links docs_links
+     * @param \Crossly\Model\Common\LabelUrl[] $docs_links docs_links
      *
      * @return self
      */

@@ -13,7 +13,7 @@ Method | HTTP request | Description
 ## `getWorldExperienceAd()`
 
 ```php
-getWorldExperienceAd($experience_id): \Crossly\Model\World\GetWorldExperienceAdResponse
+getWorldExperienceAd($experience_id, $slots): \Crossly\Model\World\GetWorldExperienceAdResponse
 ```
 
 The ads for a game's in-world ad surfaces (parts tagged CrosslyAdSurface), for the token's owner: Sponsored Listings labelled \"Ad\", served only to signed-in adults where the game's creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
@@ -36,9 +36,10 @@ $apiInstance = new Crossly\Api\WorldsAdsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$slots = 3.4; // float
 
 try {
-    $result = $apiInstance->getWorldExperienceAd($experience_id);
+    $result = $apiInstance->getWorldExperienceAd($experience_id, $slots);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsAdsApi->getWorldExperienceAd: ', $e->getMessage(), PHP_EOL;
@@ -50,6 +51,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **slots** | **float**|  | [optional]
 
 ### Return type
 
@@ -70,7 +72,7 @@ Name | Type | Description  | Notes
 ## `getWorldExperienceAdReport()`
 
 ```php
-getWorldExperienceAdReport($experience_id): \Crossly\Model\World\GetWorldExperienceAdReportResponse
+getWorldExperienceAdReport($experience_id, $days): \Crossly\Model\World\GetWorldExperienceAdReportResponse
 ```
 
 In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
@@ -93,9 +95,10 @@ $apiInstance = new Crossly\Api\WorldsAdsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$days = 3.4; // float
 
 try {
-    $result = $apiInstance->getWorldExperienceAdReport($experience_id);
+    $result = $apiInstance->getWorldExperienceAdReport($experience_id, $days);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsAdsApi->getWorldExperienceAdReport: ', $e->getMessage(), PHP_EOL;
@@ -107,6 +110,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **days** | **float**|  | [optional]
 
 ### Return type
 
@@ -184,7 +188,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceAdSetting()`
 
 ```php
-updateWorldExperienceAdSetting($experience_id): \Crossly\Model\World\GetWorldExperienceAdSettingResponse
+updateWorldExperienceAdSetting($experience_id, $enabled_request): \Crossly\Model\World\GetWorldExperienceAdSettingResponse
 ```
 
 Turn in-game ads on or off for this game. Ads fill the game's ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
@@ -207,9 +211,10 @@ $apiInstance = new Crossly\Api\WorldsAdsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$enabled_request = new \Crossly\Model\Common\EnabledRequest(); // \Crossly\Model\Common\EnabledRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceAdSetting($experience_id);
+    $result = $apiInstance->updateWorldExperienceAdSetting($experience_id, $enabled_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsAdsApi->updateWorldExperienceAdSetting: ', $e->getMessage(), PHP_EOL;
@@ -221,6 +226,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **enabled_request** | **\Crossly\Model\Common\EnabledRequest**|  | [optional]
 
 ### Return type
 
@@ -232,7 +238,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

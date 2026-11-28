@@ -36,7 +36,7 @@ use \Crossly\ObjectSerializer;
  * IdName2 Class Doc Comment
  *
  * @category Class
- * @description The owner&#39;s crew, when they are in one (crew-only needs it).
+ * @description The store that owns the app and is paid what it earns (spec DV1). Null &#x3D; held until a store is chosen.
  * @package  Crossly
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

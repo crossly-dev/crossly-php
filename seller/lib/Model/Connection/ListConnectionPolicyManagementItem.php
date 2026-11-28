@@ -201,9 +201,9 @@ class ListConnectionPolicyManagementItem implements ModelInterface, ArrayAccess,
     const PLATFORM_EBAY = 'ebay';
     const PLATFORM_ETSY = 'etsy';
     const PLATFORM_SHOPIFY = 'shopify';
+    const PLATFORM_GOOGLE_SHOPPING = 'google_shopping';
     const PLATFORM_ALLEGRO = 'allegro';
     const PLATFORM_TRADEME = 'trademe';
-    const PLATFORM_GOOGLE_SHOPPING = 'google_shopping';
     const INELIGIBLE_REASON_EBAY_NON_US = 'ebay_non_us';
     const INELIGIBLE_REASON_INACTIVE = 'inactive';
 
@@ -218,9 +218,9 @@ class ListConnectionPolicyManagementItem implements ModelInterface, ArrayAccess,
             self::PLATFORM_EBAY,
             self::PLATFORM_ETSY,
             self::PLATFORM_SHOPIFY,
+            self::PLATFORM_GOOGLE_SHOPPING,
             self::PLATFORM_ALLEGRO,
             self::PLATFORM_TRADEME,
-            self::PLATFORM_GOOGLE_SHOPPING,
         ];
     }
 

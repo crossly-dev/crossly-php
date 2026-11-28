@@ -116,18 +116,1185 @@ class CreatorStudioApi
     }
 
     /**
+     * Operation createCreatorCardGame
+     *
+     * Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Common\CreatorCardGameResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function createCreatorCardGame()
+    {
+        list($response) = $this->createCreatorCardGameWithHttpInfo();
+        return $response;
+    }
+
+    /**
+     * Operation createCreatorCardGameWithHttpInfo
+     *
+     * Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Common\CreatorCardGameResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createCreatorCardGameWithHttpInfo()
+    {
+        $request = $this->createCreatorCardGameRequest();
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Common\CreatorCardGameResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\CreatorCardGameResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Common\CreatorCardGameResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\CreatorCardGameResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createCreatorCardGameAsync
+     *
+     * Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createCreatorCardGameAsync()
+    {
+        return $this->createCreatorCardGameAsyncWithHttpInfo()
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createCreatorCardGameAsyncWithHttpInfo
+     *
+     * Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createCreatorCardGameAsyncWithHttpInfo()
+    {
+        $returnType = '\Crossly\Model\Common\CreatorCardGameResponse';
+        $request = $this->createCreatorCardGameRequest();
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createCreatorCardGame'
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createCreatorCardGameRequest()
+    {
+
+        $resourcePath = '/v1/creator/cards/games';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation createCreatorCardGameCheck
+     *
+     * The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+     *
+     * @param  string $id id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Common\CreatorCardGameResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function createCreatorCardGameCheck($id)
+    {
+        list($response) = $this->createCreatorCardGameCheckWithHttpInfo($id);
+        return $response;
+    }
+
+    /**
+     * Operation createCreatorCardGameCheckWithHttpInfo
+     *
+     * The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Common\CreatorCardGameResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createCreatorCardGameCheckWithHttpInfo($id)
+    {
+        $request = $this->createCreatorCardGameCheckRequest($id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Common\CreatorCardGameResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\CreatorCardGameResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Common\CreatorCardGameResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\CreatorCardGameResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createCreatorCardGameCheckAsync
+     *
+     * The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createCreatorCardGameCheckAsync($id)
+    {
+        return $this->createCreatorCardGameCheckAsyncWithHttpInfo($id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createCreatorCardGameCheckAsyncWithHttpInfo
+     *
+     * The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createCreatorCardGameCheckAsyncWithHttpInfo($id)
+    {
+        $returnType = '\Crossly\Model\Common\CreatorCardGameResponse';
+        $request = $this->createCreatorCardGameCheckRequest($id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createCreatorCardGameCheck'
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createCreatorCardGameCheckRequest($id)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling createCreatorCardGameCheck'
+            );
+        }
+
+        $resourcePath = '/v1/creator/cards/games/{id}/check';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation createCreatorCardGamePublish
+     *
+     * Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+     *
+     * @param  string $id id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Creator\CreateCreatorCardGamePublishResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function createCreatorCardGamePublish($id)
+    {
+        list($response) = $this->createCreatorCardGamePublishWithHttpInfo($id);
+        return $response;
+    }
+
+    /**
+     * Operation createCreatorCardGamePublishWithHttpInfo
+     *
+     * Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Creator\CreateCreatorCardGamePublishResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createCreatorCardGamePublishWithHttpInfo($id)
+    {
+        $request = $this->createCreatorCardGamePublishRequest($id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Creator\CreateCreatorCardGamePublishResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Creator\CreateCreatorCardGamePublishResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Creator\CreateCreatorCardGamePublishResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Creator\CreateCreatorCardGamePublishResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createCreatorCardGamePublishAsync
+     *
+     * Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createCreatorCardGamePublishAsync($id)
+    {
+        return $this->createCreatorCardGamePublishAsyncWithHttpInfo($id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createCreatorCardGamePublishAsyncWithHttpInfo
+     *
+     * Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createCreatorCardGamePublishAsyncWithHttpInfo($id)
+    {
+        $returnType = '\Crossly\Model\Creator\CreateCreatorCardGamePublishResponse';
+        $request = $this->createCreatorCardGamePublishRequest($id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createCreatorCardGamePublish'
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createCreatorCardGamePublishRequest($id)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling createCreatorCardGamePublish'
+            );
+        }
+
+        $resourcePath = '/v1/creator/cards/games/{id}/publish';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation createCreatorCardSet
      *
      * Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorCardSetRequest $create_creator_card_set_request create_creator_card_set_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\CreatorCardSetResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCreatorCardSet()
+    public function createCreatorCardSet($create_creator_card_set_request = null)
     {
-        list($response) = $this->createCreatorCardSetWithHttpInfo();
+        list($response) = $this->createCreatorCardSetWithHttpInfo($create_creator_card_set_request);
         return $response;
     }
 
@@ -136,14 +1303,15 @@ class CreatorStudioApi
      *
      * Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorCardSetRequest $create_creator_card_set_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\CreatorCardSetResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCreatorCardSetWithHttpInfo()
+    public function createCreatorCardSetWithHttpInfo($create_creator_card_set_request = null)
     {
-        $request = $this->createCreatorCardSetRequest();
+        $request = $this->createCreatorCardSetRequest($create_creator_card_set_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +1516,14 @@ class CreatorStudioApi
      *
      * Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorCardSetRequest $create_creator_card_set_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorCardSetAsync()
+    public function createCreatorCardSetAsync($create_creator_card_set_request = null)
     {
-        return $this->createCreatorCardSetAsyncWithHttpInfo()
+        return $this->createCreatorCardSetAsyncWithHttpInfo($create_creator_card_set_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +1536,15 @@ class CreatorStudioApi
      *
      * Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorCardSetRequest $create_creator_card_set_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorCardSetAsyncWithHttpInfo()
+    public function createCreatorCardSetAsyncWithHttpInfo($create_creator_card_set_request = null)
     {
         $returnType = '\Crossly\Model\Common\CreatorCardSetResponse';
-        $request = $this->createCreatorCardSetRequest();
+        $request = $this->createCreatorCardSetRequest($create_creator_card_set_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,11 +1582,12 @@ class CreatorStudioApi
     /**
      * Create request for operation 'createCreatorCardSet'
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorCardSetRequest $create_creator_card_set_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCreatorCardSetRequest()
+    public function createCreatorCardSetRequest($create_creator_card_set_request = null)
     {
 
         $resourcePath = '/v1/creator/cards/sets';
@@ -437,12 +1608,18 @@ class CreatorStudioApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_creator_card_set_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_creator_card_set_request));
+            } else {
+                $httpBody = $create_creator_card_set_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -498,14 +1675,15 @@ class CreatorStudioApi
      *
      * @param  string $id id (required)
      * @param  string $slug slug (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorCardSetArtRequest $create_creator_card_set_art_request create_creator_card_set_art_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\CreatorCardSetResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCreatorCardSetArt($id, $slug)
+    public function createCreatorCardSetArt($id, $slug, $create_creator_card_set_art_request = null)
     {
-        list($response) = $this->createCreatorCardSetArtWithHttpInfo($id, $slug);
+        list($response) = $this->createCreatorCardSetArtWithHttpInfo($id, $slug, $create_creator_card_set_art_request);
         return $response;
     }
 
@@ -516,14 +1694,15 @@ class CreatorStudioApi
      *
      * @param  string $id (required)
      * @param  string $slug (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorCardSetArtRequest $create_creator_card_set_art_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\CreatorCardSetResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCreatorCardSetArtWithHttpInfo($id, $slug)
+    public function createCreatorCardSetArtWithHttpInfo($id, $slug, $create_creator_card_set_art_request = null)
     {
-        $request = $this->createCreatorCardSetArtRequest($id, $slug);
+        $request = $this->createCreatorCardSetArtRequest($id, $slug, $create_creator_card_set_art_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -730,13 +1909,14 @@ class CreatorStudioApi
      *
      * @param  string $id (required)
      * @param  string $slug (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorCardSetArtRequest $create_creator_card_set_art_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorCardSetArtAsync($id, $slug)
+    public function createCreatorCardSetArtAsync($id, $slug, $create_creator_card_set_art_request = null)
     {
-        return $this->createCreatorCardSetArtAsyncWithHttpInfo($id, $slug)
+        return $this->createCreatorCardSetArtAsyncWithHttpInfo($id, $slug, $create_creator_card_set_art_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -751,14 +1931,15 @@ class CreatorStudioApi
      *
      * @param  string $id (required)
      * @param  string $slug (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorCardSetArtRequest $create_creator_card_set_art_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorCardSetArtAsyncWithHttpInfo($id, $slug)
+    public function createCreatorCardSetArtAsyncWithHttpInfo($id, $slug, $create_creator_card_set_art_request = null)
     {
         $returnType = '\Crossly\Model\Common\CreatorCardSetResponse';
-        $request = $this->createCreatorCardSetArtRequest($id, $slug);
+        $request = $this->createCreatorCardSetArtRequest($id, $slug, $create_creator_card_set_art_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -798,11 +1979,12 @@ class CreatorStudioApi
      *
      * @param  string $id (required)
      * @param  string $slug (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorCardSetArtRequest $create_creator_card_set_art_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCreatorCardSetArtRequest($id, $slug)
+    public function createCreatorCardSetArtRequest($id, $slug, $create_creator_card_set_art_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -851,12 +2033,18 @@ class CreatorStudioApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_creator_card_set_art_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_creator_card_set_art_request));
+            } else {
+                $httpBody = $create_creator_card_set_art_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1702,14 +2890,15 @@ class CreatorStudioApi
      *
      * @param  string $format format (required)
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorCreationSubmitRequest $create_creator_creation_submit_request create_creator_creation_submit_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Creator\CreateCreatorCreationSubmitResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCreatorCreationSubmit($format, $id)
+    public function createCreatorCreationSubmit($format, $id, $create_creator_creation_submit_request = null)
     {
-        list($response) = $this->createCreatorCreationSubmitWithHttpInfo($format, $id);
+        list($response) = $this->createCreatorCreationSubmitWithHttpInfo($format, $id, $create_creator_creation_submit_request);
         return $response;
     }
 
@@ -1720,14 +2909,15 @@ class CreatorStudioApi
      *
      * @param  string $format (required)
      * @param  string $id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorCreationSubmitRequest $create_creator_creation_submit_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Creator\CreateCreatorCreationSubmitResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCreatorCreationSubmitWithHttpInfo($format, $id)
+    public function createCreatorCreationSubmitWithHttpInfo($format, $id, $create_creator_creation_submit_request = null)
     {
-        $request = $this->createCreatorCreationSubmitRequest($format, $id);
+        $request = $this->createCreatorCreationSubmitRequest($format, $id, $create_creator_creation_submit_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1934,13 +3124,14 @@ class CreatorStudioApi
      *
      * @param  string $format (required)
      * @param  string $id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorCreationSubmitRequest $create_creator_creation_submit_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorCreationSubmitAsync($format, $id)
+    public function createCreatorCreationSubmitAsync($format, $id, $create_creator_creation_submit_request = null)
     {
-        return $this->createCreatorCreationSubmitAsyncWithHttpInfo($format, $id)
+        return $this->createCreatorCreationSubmitAsyncWithHttpInfo($format, $id, $create_creator_creation_submit_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1955,14 +3146,15 @@ class CreatorStudioApi
      *
      * @param  string $format (required)
      * @param  string $id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorCreationSubmitRequest $create_creator_creation_submit_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorCreationSubmitAsyncWithHttpInfo($format, $id)
+    public function createCreatorCreationSubmitAsyncWithHttpInfo($format, $id, $create_creator_creation_submit_request = null)
     {
         $returnType = '\Crossly\Model\Creator\CreateCreatorCreationSubmitResponse';
-        $request = $this->createCreatorCreationSubmitRequest($format, $id);
+        $request = $this->createCreatorCreationSubmitRequest($format, $id, $create_creator_creation_submit_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2002,11 +3194,12 @@ class CreatorStudioApi
      *
      * @param  string $format (required)
      * @param  string $id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorCreationSubmitRequest $create_creator_creation_submit_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCreatorCreationSubmitRequest($format, $id)
+    public function createCreatorCreationSubmitRequest($format, $id, $create_creator_creation_submit_request = null)
     {
         // verify the required parameter 'format' is set
         if ($format === null || (is_array($format) && count($format) === 0)) {
@@ -2055,12 +3248,18 @@ class CreatorStudioApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_creator_creation_submit_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_creator_creation_submit_request));
+            } else {
+                $httpBody = $create_creator_creation_submit_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2114,14 +3313,15 @@ class CreatorStudioApi
      *
      * Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorImportRequest $create_creator_import_request create_creator_import_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Creator\GetCreatorImportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCreatorImport()
+    public function createCreatorImport($create_creator_import_request = null)
     {
-        list($response) = $this->createCreatorImportWithHttpInfo();
+        list($response) = $this->createCreatorImportWithHttpInfo($create_creator_import_request);
         return $response;
     }
 
@@ -2130,14 +3330,15 @@ class CreatorStudioApi
      *
      * Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorImportRequest $create_creator_import_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Creator\GetCreatorImportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCreatorImportWithHttpInfo()
+    public function createCreatorImportWithHttpInfo($create_creator_import_request = null)
     {
-        $request = $this->createCreatorImportRequest();
+        $request = $this->createCreatorImportRequest($create_creator_import_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2342,13 +3543,14 @@ class CreatorStudioApi
      *
      * Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorImportRequest $create_creator_import_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorImportAsync()
+    public function createCreatorImportAsync($create_creator_import_request = null)
     {
-        return $this->createCreatorImportAsyncWithHttpInfo()
+        return $this->createCreatorImportAsyncWithHttpInfo($create_creator_import_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2361,14 +3563,15 @@ class CreatorStudioApi
      *
      * Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorImportRequest $create_creator_import_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorImportAsyncWithHttpInfo()
+    public function createCreatorImportAsyncWithHttpInfo($create_creator_import_request = null)
     {
         $returnType = '\Crossly\Model\Creator\GetCreatorImportResponse';
-        $request = $this->createCreatorImportRequest();
+        $request = $this->createCreatorImportRequest($create_creator_import_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2406,11 +3609,12 @@ class CreatorStudioApi
     /**
      * Create request for operation 'createCreatorImport'
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorImportRequest $create_creator_import_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCreatorImportRequest()
+    public function createCreatorImportRequest($create_creator_import_request = null)
     {
 
         $resourcePath = '/v1/creator/imports';
@@ -2431,12 +3635,18 @@ class CreatorStudioApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_creator_import_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_creator_import_request));
+            } else {
+                $httpBody = $create_creator_import_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2885,14 +4095,15 @@ class CreatorStudioApi
      *
      * Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorItemModelRequest $create_creator_item_model_request create_creator_item_model_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\CreatorItemModelResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCreatorItemModel()
+    public function createCreatorItemModel($create_creator_item_model_request = null)
     {
-        list($response) = $this->createCreatorItemModelWithHttpInfo();
+        list($response) = $this->createCreatorItemModelWithHttpInfo($create_creator_item_model_request);
         return $response;
     }
 
@@ -2901,14 +4112,15 @@ class CreatorStudioApi
      *
      * Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorItemModelRequest $create_creator_item_model_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\CreatorItemModelResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCreatorItemModelWithHttpInfo()
+    public function createCreatorItemModelWithHttpInfo($create_creator_item_model_request = null)
     {
-        $request = $this->createCreatorItemModelRequest();
+        $request = $this->createCreatorItemModelRequest($create_creator_item_model_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3113,13 +4325,14 @@ class CreatorStudioApi
      *
      * Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorItemModelRequest $create_creator_item_model_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorItemModelAsync()
+    public function createCreatorItemModelAsync($create_creator_item_model_request = null)
     {
-        return $this->createCreatorItemModelAsyncWithHttpInfo()
+        return $this->createCreatorItemModelAsyncWithHttpInfo($create_creator_item_model_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3132,14 +4345,15 @@ class CreatorStudioApi
      *
      * Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorItemModelRequest $create_creator_item_model_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorItemModelAsyncWithHttpInfo()
+    public function createCreatorItemModelAsyncWithHttpInfo($create_creator_item_model_request = null)
     {
         $returnType = '\Crossly\Model\Common\CreatorItemModelResponse';
-        $request = $this->createCreatorItemModelRequest();
+        $request = $this->createCreatorItemModelRequest($create_creator_item_model_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3177,11 +4391,12 @@ class CreatorStudioApi
     /**
      * Create request for operation 'createCreatorItemModel'
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorItemModelRequest $create_creator_item_model_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCreatorItemModelRequest()
+    public function createCreatorItemModelRequest($create_creator_item_model_request = null)
     {
 
         $resourcePath = '/v1/creator/items/models';
@@ -3202,12 +4417,18 @@ class CreatorStudioApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_creator_item_model_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_creator_item_model_request));
+            } else {
+                $httpBody = $create_creator_item_model_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3261,14 +4482,15 @@ class CreatorStudioApi
      *
      * The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorItemModelCheckRequest $create_creator_item_model_check_request create_creator_item_model_check_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Creator\CreateCreatorItemModelCheckResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCreatorItemModelCheck()
+    public function createCreatorItemModelCheck($create_creator_item_model_check_request = null)
     {
-        list($response) = $this->createCreatorItemModelCheckWithHttpInfo();
+        list($response) = $this->createCreatorItemModelCheckWithHttpInfo($create_creator_item_model_check_request);
         return $response;
     }
 
@@ -3277,14 +4499,15 @@ class CreatorStudioApi
      *
      * The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorItemModelCheckRequest $create_creator_item_model_check_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Creator\CreateCreatorItemModelCheckResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCreatorItemModelCheckWithHttpInfo()
+    public function createCreatorItemModelCheckWithHttpInfo($create_creator_item_model_check_request = null)
     {
-        $request = $this->createCreatorItemModelCheckRequest();
+        $request = $this->createCreatorItemModelCheckRequest($create_creator_item_model_check_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3489,13 +4712,14 @@ class CreatorStudioApi
      *
      * The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorItemModelCheckRequest $create_creator_item_model_check_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorItemModelCheckAsync()
+    public function createCreatorItemModelCheckAsync($create_creator_item_model_check_request = null)
     {
-        return $this->createCreatorItemModelCheckAsyncWithHttpInfo()
+        return $this->createCreatorItemModelCheckAsyncWithHttpInfo($create_creator_item_model_check_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3508,14 +4732,15 @@ class CreatorStudioApi
      *
      * The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorItemModelCheckRequest $create_creator_item_model_check_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorItemModelCheckAsyncWithHttpInfo()
+    public function createCreatorItemModelCheckAsyncWithHttpInfo($create_creator_item_model_check_request = null)
     {
         $returnType = '\Crossly\Model\Creator\CreateCreatorItemModelCheckResponse';
-        $request = $this->createCreatorItemModelCheckRequest();
+        $request = $this->createCreatorItemModelCheckRequest($create_creator_item_model_check_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3553,11 +4778,12 @@ class CreatorStudioApi
     /**
      * Create request for operation 'createCreatorItemModelCheck'
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorItemModelCheckRequest $create_creator_item_model_check_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCreatorItemModelCheckRequest()
+    public function createCreatorItemModelCheckRequest($create_creator_item_model_check_request = null)
     {
 
         $resourcePath = '/v1/creator/items/models/check';
@@ -3578,12 +4804,18 @@ class CreatorStudioApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_creator_item_model_check_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_creator_item_model_check_request));
+            } else {
+                $httpBody = $create_creator_item_model_check_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4032,14 +5264,15 @@ class CreatorStudioApi
      *
      * Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorCardSetArtRequest $create_creator_card_set_art_request create_creator_card_set_art_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Creator\CreateCreatorItemPreviewResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCreatorItemPreview()
+    public function createCreatorItemPreview($create_creator_card_set_art_request = null)
     {
-        list($response) = $this->createCreatorItemPreviewWithHttpInfo();
+        list($response) = $this->createCreatorItemPreviewWithHttpInfo($create_creator_card_set_art_request);
         return $response;
     }
 
@@ -4048,14 +5281,15 @@ class CreatorStudioApi
      *
      * Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorCardSetArtRequest $create_creator_card_set_art_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Creator\CreateCreatorItemPreviewResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCreatorItemPreviewWithHttpInfo()
+    public function createCreatorItemPreviewWithHttpInfo($create_creator_card_set_art_request = null)
     {
-        $request = $this->createCreatorItemPreviewRequest();
+        $request = $this->createCreatorItemPreviewRequest($create_creator_card_set_art_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4260,13 +5494,14 @@ class CreatorStudioApi
      *
      * Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorCardSetArtRequest $create_creator_card_set_art_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorItemPreviewAsync()
+    public function createCreatorItemPreviewAsync($create_creator_card_set_art_request = null)
     {
-        return $this->createCreatorItemPreviewAsyncWithHttpInfo()
+        return $this->createCreatorItemPreviewAsyncWithHttpInfo($create_creator_card_set_art_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4279,14 +5514,15 @@ class CreatorStudioApi
      *
      * Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorCardSetArtRequest $create_creator_card_set_art_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorItemPreviewAsyncWithHttpInfo()
+    public function createCreatorItemPreviewAsyncWithHttpInfo($create_creator_card_set_art_request = null)
     {
         $returnType = '\Crossly\Model\Creator\CreateCreatorItemPreviewResponse';
-        $request = $this->createCreatorItemPreviewRequest();
+        $request = $this->createCreatorItemPreviewRequest($create_creator_card_set_art_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4324,11 +5560,12 @@ class CreatorStudioApi
     /**
      * Create request for operation 'createCreatorItemPreview'
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorCardSetArtRequest $create_creator_card_set_art_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCreatorItemPreviewRequest()
+    public function createCreatorItemPreviewRequest($create_creator_card_set_art_request = null)
     {
 
         $resourcePath = '/v1/creator/items/previews';
@@ -4349,12 +5586,18 @@ class CreatorStudioApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_creator_card_set_art_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_creator_card_set_art_request));
+            } else {
+                $httpBody = $create_creator_card_set_art_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4408,14 +5651,15 @@ class CreatorStudioApi
      *
      * Start a wearable from a template: slug, name, colourways (panel -&gt; #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorItemWearableRequest $create_creator_item_wearable_request create_creator_item_wearable_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\CreatorItemWearableResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCreatorItemWearable()
+    public function createCreatorItemWearable($create_creator_item_wearable_request = null)
     {
-        list($response) = $this->createCreatorItemWearableWithHttpInfo();
+        list($response) = $this->createCreatorItemWearableWithHttpInfo($create_creator_item_wearable_request);
         return $response;
     }
 
@@ -4424,14 +5668,15 @@ class CreatorStudioApi
      *
      * Start a wearable from a template: slug, name, colourways (panel -&gt; #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorItemWearableRequest $create_creator_item_wearable_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\CreatorItemWearableResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCreatorItemWearableWithHttpInfo()
+    public function createCreatorItemWearableWithHttpInfo($create_creator_item_wearable_request = null)
     {
-        $request = $this->createCreatorItemWearableRequest();
+        $request = $this->createCreatorItemWearableRequest($create_creator_item_wearable_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4636,13 +5881,14 @@ class CreatorStudioApi
      *
      * Start a wearable from a template: slug, name, colourways (panel -&gt; #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorItemWearableRequest $create_creator_item_wearable_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorItemWearableAsync()
+    public function createCreatorItemWearableAsync($create_creator_item_wearable_request = null)
     {
-        return $this->createCreatorItemWearableAsyncWithHttpInfo()
+        return $this->createCreatorItemWearableAsyncWithHttpInfo($create_creator_item_wearable_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4655,14 +5901,15 @@ class CreatorStudioApi
      *
      * Start a wearable from a template: slug, name, colourways (panel -&gt; #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorItemWearableRequest $create_creator_item_wearable_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorItemWearableAsyncWithHttpInfo()
+    public function createCreatorItemWearableAsyncWithHttpInfo($create_creator_item_wearable_request = null)
     {
         $returnType = '\Crossly\Model\Common\CreatorItemWearableResponse';
-        $request = $this->createCreatorItemWearableRequest();
+        $request = $this->createCreatorItemWearableRequest($create_creator_item_wearable_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4700,11 +5947,12 @@ class CreatorStudioApi
     /**
      * Create request for operation 'createCreatorItemWearable'
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorItemWearableRequest $create_creator_item_wearable_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCreatorItemWearableRequest()
+    public function createCreatorItemWearableRequest($create_creator_item_wearable_request = null)
     {
 
         $resourcePath = '/v1/creator/items/wearables';
@@ -4725,12 +5973,18 @@ class CreatorStudioApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_creator_item_wearable_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_creator_item_wearable_request));
+            } else {
+                $httpBody = $create_creator_item_wearable_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4785,14 +6039,15 @@ class CreatorStudioApi
      * Submit a wearable whose checks pass: each colourway becomes a COSM design (inactive) filed for review. Needs an https preview image (POST /v1/creator/items/previews).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorItemWearableSubmitRequest $create_creator_item_wearable_submit_request create_creator_item_wearable_submit_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\CreatorItemWearableResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCreatorItemWearableSubmit($id)
+    public function createCreatorItemWearableSubmit($id, $create_creator_item_wearable_submit_request = null)
     {
-        list($response) = $this->createCreatorItemWearableSubmitWithHttpInfo($id);
+        list($response) = $this->createCreatorItemWearableSubmitWithHttpInfo($id, $create_creator_item_wearable_submit_request);
         return $response;
     }
 
@@ -4802,14 +6057,15 @@ class CreatorStudioApi
      * Submit a wearable whose checks pass: each colourway becomes a COSM design (inactive) filed for review. Needs an https preview image (POST /v1/creator/items/previews).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorItemWearableSubmitRequest $create_creator_item_wearable_submit_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\CreatorItemWearableResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCreatorItemWearableSubmitWithHttpInfo($id)
+    public function createCreatorItemWearableSubmitWithHttpInfo($id, $create_creator_item_wearable_submit_request = null)
     {
-        $request = $this->createCreatorItemWearableSubmitRequest($id);
+        $request = $this->createCreatorItemWearableSubmitRequest($id, $create_creator_item_wearable_submit_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5015,13 +6271,14 @@ class CreatorStudioApi
      * Submit a wearable whose checks pass: each colourway becomes a COSM design (inactive) filed for review. Needs an https preview image (POST /v1/creator/items/previews).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorItemWearableSubmitRequest $create_creator_item_wearable_submit_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorItemWearableSubmitAsync($id)
+    public function createCreatorItemWearableSubmitAsync($id, $create_creator_item_wearable_submit_request = null)
     {
-        return $this->createCreatorItemWearableSubmitAsyncWithHttpInfo($id)
+        return $this->createCreatorItemWearableSubmitAsyncWithHttpInfo($id, $create_creator_item_wearable_submit_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5035,14 +6292,15 @@ class CreatorStudioApi
      * Submit a wearable whose checks pass: each colourway becomes a COSM design (inactive) filed for review. Needs an https preview image (POST /v1/creator/items/previews).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorItemWearableSubmitRequest $create_creator_item_wearable_submit_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorItemWearableSubmitAsyncWithHttpInfo($id)
+    public function createCreatorItemWearableSubmitAsyncWithHttpInfo($id, $create_creator_item_wearable_submit_request = null)
     {
         $returnType = '\Crossly\Model\Common\CreatorItemWearableResponse';
-        $request = $this->createCreatorItemWearableSubmitRequest($id);
+        $request = $this->createCreatorItemWearableSubmitRequest($id, $create_creator_item_wearable_submit_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5081,11 +6339,12 @@ class CreatorStudioApi
      * Create request for operation 'createCreatorItemWearableSubmit'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorItemWearableSubmitRequest $create_creator_item_wearable_submit_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCreatorItemWearableSubmitRequest($id)
+    public function createCreatorItemWearableSubmitRequest($id, $create_creator_item_wearable_submit_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -5120,12 +6379,18 @@ class CreatorStudioApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_creator_item_wearable_submit_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_creator_item_wearable_submit_request));
+            } else {
+                $httpBody = $create_creator_item_wearable_submit_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -5180,14 +6445,15 @@ class CreatorStudioApi
      * Hide a buyer review from your public page (it is kept, and its rating still counts).
      *
      * @param  string $review_id review_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest2 $reason_request2 reason_request2 (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\CreatorReviewResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCreatorReviewHide($review_id)
+    public function createCreatorReviewHide($review_id, $reason_request2 = null)
     {
-        list($response) = $this->createCreatorReviewHideWithHttpInfo($review_id);
+        list($response) = $this->createCreatorReviewHideWithHttpInfo($review_id, $reason_request2);
         return $response;
     }
 
@@ -5197,14 +6463,15 @@ class CreatorStudioApi
      * Hide a buyer review from your public page (it is kept, and its rating still counts).
      *
      * @param  string $review_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest2 $reason_request2 (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\CreatorReviewResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCreatorReviewHideWithHttpInfo($review_id)
+    public function createCreatorReviewHideWithHttpInfo($review_id, $reason_request2 = null)
     {
-        $request = $this->createCreatorReviewHideRequest($review_id);
+        $request = $this->createCreatorReviewHideRequest($review_id, $reason_request2);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5410,13 +6677,14 @@ class CreatorStudioApi
      * Hide a buyer review from your public page (it is kept, and its rating still counts).
      *
      * @param  string $review_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest2 $reason_request2 (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorReviewHideAsync($review_id)
+    public function createCreatorReviewHideAsync($review_id, $reason_request2 = null)
     {
-        return $this->createCreatorReviewHideAsyncWithHttpInfo($review_id)
+        return $this->createCreatorReviewHideAsyncWithHttpInfo($review_id, $reason_request2)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5430,14 +6698,15 @@ class CreatorStudioApi
      * Hide a buyer review from your public page (it is kept, and its rating still counts).
      *
      * @param  string $review_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest2 $reason_request2 (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorReviewHideAsyncWithHttpInfo($review_id)
+    public function createCreatorReviewHideAsyncWithHttpInfo($review_id, $reason_request2 = null)
     {
         $returnType = '\Crossly\Model\Common\CreatorReviewResponse';
-        $request = $this->createCreatorReviewHideRequest($review_id);
+        $request = $this->createCreatorReviewHideRequest($review_id, $reason_request2);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5476,11 +6745,12 @@ class CreatorStudioApi
      * Create request for operation 'createCreatorReviewHide'
      *
      * @param  string $review_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest2 $reason_request2 (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCreatorReviewHideRequest($review_id)
+    public function createCreatorReviewHideRequest($review_id, $reason_request2 = null)
     {
         // verify the required parameter 'review_id' is set
         if ($review_id === null || (is_array($review_id) && count($review_id) === 0)) {
@@ -5515,12 +6785,18 @@ class CreatorStudioApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($reason_request2)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($reason_request2));
+            } else {
+                $httpBody = $reason_request2;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -5575,14 +6851,15 @@ class CreatorStudioApi
      * Reply to a buyer review of your creation (or change your reply).
      *
      * @param  string $review_id review_id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorReviewReplyRequest $create_creator_review_reply_request create_creator_review_reply_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\CreatorReviewResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCreatorReviewReply($review_id)
+    public function createCreatorReviewReply($review_id, $create_creator_review_reply_request = null)
     {
-        list($response) = $this->createCreatorReviewReplyWithHttpInfo($review_id);
+        list($response) = $this->createCreatorReviewReplyWithHttpInfo($review_id, $create_creator_review_reply_request);
         return $response;
     }
 
@@ -5592,14 +6869,15 @@ class CreatorStudioApi
      * Reply to a buyer review of your creation (or change your reply).
      *
      * @param  string $review_id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorReviewReplyRequest $create_creator_review_reply_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\CreatorReviewResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCreatorReviewReplyWithHttpInfo($review_id)
+    public function createCreatorReviewReplyWithHttpInfo($review_id, $create_creator_review_reply_request = null)
     {
-        $request = $this->createCreatorReviewReplyRequest($review_id);
+        $request = $this->createCreatorReviewReplyRequest($review_id, $create_creator_review_reply_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5805,13 +7083,14 @@ class CreatorStudioApi
      * Reply to a buyer review of your creation (or change your reply).
      *
      * @param  string $review_id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorReviewReplyRequest $create_creator_review_reply_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorReviewReplyAsync($review_id)
+    public function createCreatorReviewReplyAsync($review_id, $create_creator_review_reply_request = null)
     {
-        return $this->createCreatorReviewReplyAsyncWithHttpInfo($review_id)
+        return $this->createCreatorReviewReplyAsyncWithHttpInfo($review_id, $create_creator_review_reply_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5825,14 +7104,15 @@ class CreatorStudioApi
      * Reply to a buyer review of your creation (or change your reply).
      *
      * @param  string $review_id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorReviewReplyRequest $create_creator_review_reply_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorReviewReplyAsyncWithHttpInfo($review_id)
+    public function createCreatorReviewReplyAsyncWithHttpInfo($review_id, $create_creator_review_reply_request = null)
     {
         $returnType = '\Crossly\Model\Common\CreatorReviewResponse';
-        $request = $this->createCreatorReviewReplyRequest($review_id);
+        $request = $this->createCreatorReviewReplyRequest($review_id, $create_creator_review_reply_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5871,11 +7151,12 @@ class CreatorStudioApi
      * Create request for operation 'createCreatorReviewReply'
      *
      * @param  string $review_id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorReviewReplyRequest $create_creator_review_reply_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCreatorReviewReplyRequest($review_id)
+    public function createCreatorReviewReplyRequest($review_id, $create_creator_review_reply_request = null)
     {
         // verify the required parameter 'review_id' is set
         if ($review_id === null || (is_array($review_id) && count($review_id) === 0)) {
@@ -5910,12 +7191,18 @@ class CreatorStudioApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_creator_review_reply_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_creator_review_reply_request));
+            } else {
+                $httpBody = $create_creator_review_reply_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -5970,14 +7257,15 @@ class CreatorStudioApi
      * Report a buyer review to Crossly (abuse, spam, not a real buyer).
      *
      * @param  string $review_id review_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request reason_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\CreatorReviewResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCreatorReviewReport($review_id)
+    public function createCreatorReviewReport($review_id, $reason_request = null)
     {
-        list($response) = $this->createCreatorReviewReportWithHttpInfo($review_id);
+        list($response) = $this->createCreatorReviewReportWithHttpInfo($review_id, $reason_request);
         return $response;
     }
 
@@ -5987,14 +7275,15 @@ class CreatorStudioApi
      * Report a buyer review to Crossly (abuse, spam, not a real buyer).
      *
      * @param  string $review_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\CreatorReviewResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCreatorReviewReportWithHttpInfo($review_id)
+    public function createCreatorReviewReportWithHttpInfo($review_id, $reason_request = null)
     {
-        $request = $this->createCreatorReviewReportRequest($review_id);
+        $request = $this->createCreatorReviewReportRequest($review_id, $reason_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6200,13 +7489,14 @@ class CreatorStudioApi
      * Report a buyer review to Crossly (abuse, spam, not a real buyer).
      *
      * @param  string $review_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorReviewReportAsync($review_id)
+    public function createCreatorReviewReportAsync($review_id, $reason_request = null)
     {
-        return $this->createCreatorReviewReportAsyncWithHttpInfo($review_id)
+        return $this->createCreatorReviewReportAsyncWithHttpInfo($review_id, $reason_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6220,14 +7510,15 @@ class CreatorStudioApi
      * Report a buyer review to Crossly (abuse, spam, not a real buyer).
      *
      * @param  string $review_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorReviewReportAsyncWithHttpInfo($review_id)
+    public function createCreatorReviewReportAsyncWithHttpInfo($review_id, $reason_request = null)
     {
         $returnType = '\Crossly\Model\Common\CreatorReviewResponse';
-        $request = $this->createCreatorReviewReportRequest($review_id);
+        $request = $this->createCreatorReviewReportRequest($review_id, $reason_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6266,11 +7557,12 @@ class CreatorStudioApi
      * Create request for operation 'createCreatorReviewReport'
      *
      * @param  string $review_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCreatorReviewReportRequest($review_id)
+    public function createCreatorReviewReportRequest($review_id, $reason_request = null)
     {
         // verify the required parameter 'review_id' is set
         if ($review_id === null || (is_array($review_id) && count($review_id) === 0)) {
@@ -6305,12 +7597,18 @@ class CreatorStudioApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($reason_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($reason_request));
+            } else {
+                $httpBody = $reason_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -6748,6 +8046,284 @@ class CreatorStudioApi
         $query = \GuzzleHttp\Psr7\Query::build($queryParams);
         return new Request(
             'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation deleteCreatorCardGame
+     *
+     * Delete a composed card game that was never published.
+     *
+     * @param  string $id id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return void
+     */
+    public function deleteCreatorCardGame($id)
+    {
+        $this->deleteCreatorCardGameWithHttpInfo($id);
+    }
+
+    /**
+     * Operation deleteCreatorCardGameWithHttpInfo
+     *
+     * Delete a composed card game that was never published.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of null, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function deleteCreatorCardGameWithHttpInfo($id)
+    {
+        $request = $this->deleteCreatorCardGameRequest($id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return [null, $statusCode, $response->getHeaders()];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation deleteCreatorCardGameAsync
+     *
+     * Delete a composed card game that was never published.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function deleteCreatorCardGameAsync($id)
+    {
+        return $this->deleteCreatorCardGameAsyncWithHttpInfo($id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation deleteCreatorCardGameAsyncWithHttpInfo
+     *
+     * Delete a composed card game that was never published.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function deleteCreatorCardGameAsyncWithHttpInfo($id)
+    {
+        $returnType = '';
+        $request = $this->deleteCreatorCardGameRequest($id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    return [null, $response->getStatusCode(), $response->getHeaders()];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'deleteCreatorCardGame'
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function deleteCreatorCardGameRequest($id)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling deleteCreatorCardGame'
+            );
+        }
+
+        $resourcePath = '/v1/creator/cards/games/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'DELETE',
             $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -7582,6 +9158,401 @@ class CreatorStudioApi
         $query = \GuzzleHttp\Psr7\Query::build($queryParams);
         return new Request(
             'DELETE',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getCreatorCardGame
+     *
+     * One composed card game with its check: issues by field and conformance problems.
+     *
+     * @param  string $id id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Common\CreatorCardGameResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function getCreatorCardGame($id)
+    {
+        list($response) = $this->getCreatorCardGameWithHttpInfo($id);
+        return $response;
+    }
+
+    /**
+     * Operation getCreatorCardGameWithHttpInfo
+     *
+     * One composed card game with its check: issues by field and conformance problems.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Common\CreatorCardGameResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getCreatorCardGameWithHttpInfo($id)
+    {
+        $request = $this->getCreatorCardGameRequest($id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Common\CreatorCardGameResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\CreatorCardGameResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Common\CreatorCardGameResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\CreatorCardGameResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getCreatorCardGameAsync
+     *
+     * One composed card game with its check: issues by field and conformance problems.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getCreatorCardGameAsync($id)
+    {
+        return $this->getCreatorCardGameAsyncWithHttpInfo($id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getCreatorCardGameAsyncWithHttpInfo
+     *
+     * One composed card game with its check: issues by field and conformance problems.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getCreatorCardGameAsyncWithHttpInfo($id)
+    {
+        $returnType = '\Crossly\Model\Common\CreatorCardGameResponse';
+        $request = $this->getCreatorCardGameRequest($id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getCreatorCardGame'
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getCreatorCardGameRequest($id)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling getCreatorCardGame'
+            );
+        }
+
+        $resourcePath = '/v1/creator/cards/games/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
             $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -13980,6 +15951,382 @@ class CreatorStudioApi
     }
 
     /**
+     * Operation listCreatorCardGames
+     *
+     * Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Creator\ListCreatorCardGamesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function listCreatorCardGames()
+    {
+        list($response) = $this->listCreatorCardGamesWithHttpInfo();
+        return $response;
+    }
+
+    /**
+     * Operation listCreatorCardGamesWithHttpInfo
+     *
+     * Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Creator\ListCreatorCardGamesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listCreatorCardGamesWithHttpInfo()
+    {
+        $request = $this->listCreatorCardGamesRequest();
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Creator\ListCreatorCardGamesResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Creator\ListCreatorCardGamesResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Creator\ListCreatorCardGamesResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Creator\ListCreatorCardGamesResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listCreatorCardGamesAsync
+     *
+     * Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listCreatorCardGamesAsync()
+    {
+        return $this->listCreatorCardGamesAsyncWithHttpInfo()
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listCreatorCardGamesAsyncWithHttpInfo
+     *
+     * Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listCreatorCardGamesAsyncWithHttpInfo()
+    {
+        $returnType = '\Crossly\Model\Creator\ListCreatorCardGamesResponse';
+        $request = $this->listCreatorCardGamesRequest();
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listCreatorCardGames'
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listCreatorCardGamesRequest()
+    {
+
+        $resourcePath = '/v1/creator/cards/games';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation listCreatorCardSets
      *
      * Your card set drafts, each with its road from COSM to print: live on COSM, the mint threshold (collectors, packs opened, resales) and the print-run cost against what NFT sales have banked.
@@ -14362,14 +16709,16 @@ class CreatorStudioApi
      *
      * @param  string $format format (required)
      * @param  string $id id (required)
+     * @param  string $cursor cursor (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Creator\ListCreatorCreationReviewsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listCreatorCreationReviews($format, $id)
+    public function listCreatorCreationReviews($format, $id, $cursor = null, $limit = null)
     {
-        list($response) = $this->listCreatorCreationReviewsWithHttpInfo($format, $id);
+        list($response) = $this->listCreatorCreationReviewsWithHttpInfo($format, $id, $cursor, $limit);
         return $response;
     }
 
@@ -14380,14 +16729,16 @@ class CreatorStudioApi
      *
      * @param  string $format (required)
      * @param  string $id (required)
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Creator\ListCreatorCreationReviewsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listCreatorCreationReviewsWithHttpInfo($format, $id)
+    public function listCreatorCreationReviewsWithHttpInfo($format, $id, $cursor = null, $limit = null)
     {
-        $request = $this->listCreatorCreationReviewsRequest($format, $id);
+        $request = $this->listCreatorCreationReviewsRequest($format, $id, $cursor, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -14594,13 +16945,15 @@ class CreatorStudioApi
      *
      * @param  string $format (required)
      * @param  string $id (required)
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCreatorCreationReviewsAsync($format, $id)
+    public function listCreatorCreationReviewsAsync($format, $id, $cursor = null, $limit = null)
     {
-        return $this->listCreatorCreationReviewsAsyncWithHttpInfo($format, $id)
+        return $this->listCreatorCreationReviewsAsyncWithHttpInfo($format, $id, $cursor, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -14615,14 +16968,16 @@ class CreatorStudioApi
      *
      * @param  string $format (required)
      * @param  string $id (required)
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCreatorCreationReviewsAsyncWithHttpInfo($format, $id)
+    public function listCreatorCreationReviewsAsyncWithHttpInfo($format, $id, $cursor = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Creator\ListCreatorCreationReviewsResponse';
-        $request = $this->listCreatorCreationReviewsRequest($format, $id);
+        $request = $this->listCreatorCreationReviewsRequest($format, $id, $cursor, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -14662,11 +17017,13 @@ class CreatorStudioApi
      *
      * @param  string $format (required)
      * @param  string $id (required)
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listCreatorCreationReviewsRequest($format, $id)
+    public function listCreatorCreationReviewsRequest($format, $id, $cursor = null, $limit = null)
     {
         // verify the required parameter 'format' is set
         if ($format === null || (is_array($format) && count($format) === 0)) {
@@ -14688,6 +17045,28 @@ class CreatorStudioApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($cursor !== null) {
+            if('form' === 'form' && is_array($cursor)) {
+                foreach($cursor as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['cursor'] = $cursor;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
         // path params
@@ -14774,14 +17153,19 @@ class CreatorStudioApi
      *
      * Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
      *
+     * @param  string $kind kind (optional)
+     * @param  string $format format (optional)
+     * @param  string $status status (optional)
+     * @param  string $collection collection (optional)
+     * @param  string $q q (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Creator\ListCreatorCreationsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listCreatorCreations()
+    public function listCreatorCreations($kind = null, $format = null, $status = null, $collection = null, $q = null)
     {
-        list($response) = $this->listCreatorCreationsWithHttpInfo();
+        list($response) = $this->listCreatorCreationsWithHttpInfo($kind, $format, $status, $collection, $q);
         return $response;
     }
 
@@ -14790,14 +17174,19 @@ class CreatorStudioApi
      *
      * Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
      *
+     * @param  string $kind (optional)
+     * @param  string $format (optional)
+     * @param  string $status (optional)
+     * @param  string $collection (optional)
+     * @param  string $q (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Creator\ListCreatorCreationsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listCreatorCreationsWithHttpInfo()
+    public function listCreatorCreationsWithHttpInfo($kind = null, $format = null, $status = null, $collection = null, $q = null)
     {
-        $request = $this->listCreatorCreationsRequest();
+        $request = $this->listCreatorCreationsRequest($kind, $format, $status, $collection, $q);
 
         try {
             $options = $this->createHttpClientOption();
@@ -15002,13 +17391,18 @@ class CreatorStudioApi
      *
      * Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
      *
+     * @param  string $kind (optional)
+     * @param  string $format (optional)
+     * @param  string $status (optional)
+     * @param  string $collection (optional)
+     * @param  string $q (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCreatorCreationsAsync()
+    public function listCreatorCreationsAsync($kind = null, $format = null, $status = null, $collection = null, $q = null)
     {
-        return $this->listCreatorCreationsAsyncWithHttpInfo()
+        return $this->listCreatorCreationsAsyncWithHttpInfo($kind, $format, $status, $collection, $q)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -15021,14 +17415,19 @@ class CreatorStudioApi
      *
      * Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
      *
+     * @param  string $kind (optional)
+     * @param  string $format (optional)
+     * @param  string $status (optional)
+     * @param  string $collection (optional)
+     * @param  string $q (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCreatorCreationsAsyncWithHttpInfo()
+    public function listCreatorCreationsAsyncWithHttpInfo($kind = null, $format = null, $status = null, $collection = null, $q = null)
     {
         $returnType = '\Crossly\Model\Creator\ListCreatorCreationsResponse';
-        $request = $this->listCreatorCreationsRequest();
+        $request = $this->listCreatorCreationsRequest($kind, $format, $status, $collection, $q);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -15066,11 +17465,16 @@ class CreatorStudioApi
     /**
      * Create request for operation 'listCreatorCreations'
      *
+     * @param  string $kind (optional)
+     * @param  string $format (optional)
+     * @param  string $status (optional)
+     * @param  string $collection (optional)
+     * @param  string $q (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listCreatorCreationsRequest()
+    public function listCreatorCreationsRequest($kind = null, $format = null, $status = null, $collection = null, $q = null)
     {
 
         $resourcePath = '/v1/creator/creations';
@@ -15080,6 +17484,61 @@ class CreatorStudioApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($kind !== null) {
+            if('form' === 'form' && is_array($kind)) {
+                foreach($kind as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['kind'] = $kind;
+            }
+        }
+        // query params
+        if ($format !== null) {
+            if('form' === 'form' && is_array($format)) {
+                foreach($format as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['format'] = $format;
+            }
+        }
+        // query params
+        if ($status !== null) {
+            if('form' === 'form' && is_array($status)) {
+                foreach($status as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['status'] = $status;
+            }
+        }
+        // query params
+        if ($collection !== null) {
+            if('form' === 'form' && is_array($collection)) {
+                foreach($collection as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['collection'] = $collection;
+            }
+        }
+        // query params
+        if ($q !== null) {
+            if('form' === 'form' && is_array($q)) {
+                foreach($q as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['q'] = $q;
+            }
+        }
 
 
 
@@ -17752,6 +20211,401 @@ class CreatorStudioApi
     }
 
     /**
+     * Operation updateCreatorCardGame
+     *
+     * Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+     *
+     * @param  string $id id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Common\CreatorCardGameResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function updateCreatorCardGame($id)
+    {
+        list($response) = $this->updateCreatorCardGameWithHttpInfo($id);
+        return $response;
+    }
+
+    /**
+     * Operation updateCreatorCardGameWithHttpInfo
+     *
+     * Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Common\CreatorCardGameResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateCreatorCardGameWithHttpInfo($id)
+    {
+        $request = $this->updateCreatorCardGameRequest($id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Common\CreatorCardGameResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\CreatorCardGameResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Common\CreatorCardGameResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\CreatorCardGameResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateCreatorCardGameAsync
+     *
+     * Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateCreatorCardGameAsync($id)
+    {
+        return $this->updateCreatorCardGameAsyncWithHttpInfo($id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateCreatorCardGameAsyncWithHttpInfo
+     *
+     * Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateCreatorCardGameAsyncWithHttpInfo($id)
+    {
+        $returnType = '\Crossly\Model\Common\CreatorCardGameResponse';
+        $request = $this->updateCreatorCardGameRequest($id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateCreatorCardGame'
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateCreatorCardGameRequest($id)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling updateCreatorCardGame'
+            );
+        }
+
+        $resourcePath = '/v1/creator/cards/games/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'PUT',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation updateCreatorCardSet
      *
      * Save the whole draft: cards (name, type, rarity, rules text, flavour, power/draw/guard), COSM prices and supply, frame colours, print plan. Every word goes through the text filter. Art is merged: a card without &#x60;art&#x60; (or with art as read) keeps its stored art, &#x60;art: null&#x60; clears it; only the art upload sets art. Answers the check.
@@ -18547,14 +21401,15 @@ class CreatorStudioApi
      * Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Creator\UpdateCreatorItemWearableRequest $update_creator_item_wearable_request update_creator_item_wearable_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\CreatorItemWearableResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateCreatorItemWearable($id)
+    public function updateCreatorItemWearable($id, $update_creator_item_wearable_request = null)
     {
-        list($response) = $this->updateCreatorItemWearableWithHttpInfo($id);
+        list($response) = $this->updateCreatorItemWearableWithHttpInfo($id, $update_creator_item_wearable_request);
         return $response;
     }
 
@@ -18564,14 +21419,15 @@ class CreatorStudioApi
      * Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Creator\UpdateCreatorItemWearableRequest $update_creator_item_wearable_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\CreatorItemWearableResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateCreatorItemWearableWithHttpInfo($id)
+    public function updateCreatorItemWearableWithHttpInfo($id, $update_creator_item_wearable_request = null)
     {
-        $request = $this->updateCreatorItemWearableRequest($id);
+        $request = $this->updateCreatorItemWearableRequest($id, $update_creator_item_wearable_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -18777,13 +21633,14 @@ class CreatorStudioApi
      * Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Creator\UpdateCreatorItemWearableRequest $update_creator_item_wearable_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateCreatorItemWearableAsync($id)
+    public function updateCreatorItemWearableAsync($id, $update_creator_item_wearable_request = null)
     {
-        return $this->updateCreatorItemWearableAsyncWithHttpInfo($id)
+        return $this->updateCreatorItemWearableAsyncWithHttpInfo($id, $update_creator_item_wearable_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -18797,14 +21654,15 @@ class CreatorStudioApi
      * Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Creator\UpdateCreatorItemWearableRequest $update_creator_item_wearable_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateCreatorItemWearableAsyncWithHttpInfo($id)
+    public function updateCreatorItemWearableAsyncWithHttpInfo($id, $update_creator_item_wearable_request = null)
     {
         $returnType = '\Crossly\Model\Common\CreatorItemWearableResponse';
-        $request = $this->updateCreatorItemWearableRequest($id);
+        $request = $this->updateCreatorItemWearableRequest($id, $update_creator_item_wearable_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -18843,11 +21701,12 @@ class CreatorStudioApi
      * Create request for operation 'updateCreatorItemWearable'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Creator\UpdateCreatorItemWearableRequest $update_creator_item_wearable_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateCreatorItemWearableRequest($id)
+    public function updateCreatorItemWearableRequest($id, $update_creator_item_wearable_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -18882,12 +21741,18 @@ class CreatorStudioApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_creator_item_wearable_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_creator_item_wearable_request));
+            } else {
+                $httpBody = $update_creator_item_wearable_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

@@ -64,6 +64,7 @@ class CreateRentalExtensionDecideResponseData implements ModelInterface, ArrayAc
         'rental_id' => 'string',
         'days' => 'float',
         'cents' => 'float',
+        'free_days' => 'float',
         'status' => 'string',
         'stripe_payment_intent_id' => 'string',
         'created_at' => '\DateTime',
@@ -82,6 +83,7 @@ class CreateRentalExtensionDecideResponseData implements ModelInterface, ArrayAc
         'rental_id' => null,
         'days' => null,
         'cents' => null,
+        'free_days' => null,
         'status' => null,
         'stripe_payment_intent_id' => null,
         'created_at' => 'date-time',
@@ -119,6 +121,7 @@ class CreateRentalExtensionDecideResponseData implements ModelInterface, ArrayAc
         'rental_id' => 'rentalId',
         'days' => 'days',
         'cents' => 'cents',
+        'free_days' => 'freeDays',
         'status' => 'status',
         'stripe_payment_intent_id' => 'stripePaymentIntentId',
         'created_at' => 'createdAt',
@@ -135,6 +138,7 @@ class CreateRentalExtensionDecideResponseData implements ModelInterface, ArrayAc
         'rental_id' => 'setRentalId',
         'days' => 'setDays',
         'cents' => 'setCents',
+        'free_days' => 'setFreeDays',
         'status' => 'setStatus',
         'stripe_payment_intent_id' => 'setStripePaymentIntentId',
         'created_at' => 'setCreatedAt',
@@ -151,6 +155,7 @@ class CreateRentalExtensionDecideResponseData implements ModelInterface, ArrayAc
         'rental_id' => 'getRentalId',
         'days' => 'getDays',
         'cents' => 'getCents',
+        'free_days' => 'getFreeDays',
         'status' => 'getStatus',
         'stripe_payment_intent_id' => 'getStripePaymentIntentId',
         'created_at' => 'getCreatedAt',
@@ -218,6 +223,7 @@ class CreateRentalExtensionDecideResponseData implements ModelInterface, ArrayAc
         $this->container['rental_id'] = $data['rental_id'] ?? null;
         $this->container['days'] = $data['days'] ?? null;
         $this->container['cents'] = $data['cents'] ?? null;
+        $this->container['free_days'] = $data['free_days'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
         $this->container['stripe_payment_intent_id'] = $data['stripe_payment_intent_id'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
@@ -358,6 +364,30 @@ class CreateRentalExtensionDecideResponseData implements ModelInterface, ArrayAc
     public function setCents($cents)
     {
         $this->container['cents'] = $cents;
+
+        return $this;
+    }
+
+    /**
+     * Gets free_days
+     *
+     * @return float|null
+     */
+    public function getFreeDays()
+    {
+        return $this->container['free_days'];
+    }
+
+    /**
+     * Sets free_days
+     *
+     * @param float|null $free_days Days of it a loyalty perk gave free (rental_free_extension; `cents` is for the rest). Migration 1521.
+     *
+     * @return self
+     */
+    public function setFreeDays($free_days)
+    {
+        $this->container['free_days'] = $free_days;
 
         return $this;
     }

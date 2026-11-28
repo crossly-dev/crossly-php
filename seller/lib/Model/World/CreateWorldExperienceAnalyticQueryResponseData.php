@@ -60,7 +60,7 @@ class CreateWorldExperienceAnalyticQueryResponseData implements ModelInterface, 
       * @var string[]
       */
     protected static $openAPITypes = [
-        'range' => '\Crossly\Model\Common\FromTo2',
+        'range' => '\Crossly\Model\Listing\CreateListingTagRenameRequest',
         'name' => 'string',
         'agg' => 'string',
         'interval' => 'string',
@@ -282,7 +282,7 @@ class CreateWorldExperienceAnalyticQueryResponseData implements ModelInterface, 
     /**
      * Gets range
      *
-     * @return \Crossly\Model\Common\FromTo2
+     * @return \Crossly\Model\Listing\CreateListingTagRenameRequest
      */
     public function getRange()
     {
@@ -292,7 +292,7 @@ class CreateWorldExperienceAnalyticQueryResponseData implements ModelInterface, 
     /**
      * Sets range
      *
-     * @param \Crossly\Model\Common\FromTo2 $range range
+     * @param \Crossly\Model\Listing\CreateListingTagRenameRequest $range range
      *
      * @return self
      */

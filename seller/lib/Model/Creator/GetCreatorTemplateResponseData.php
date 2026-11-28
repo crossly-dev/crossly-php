@@ -173,6 +173,7 @@ class GetCreatorTemplateResponseData implements ModelInterface, ArrayAccess, \Js
     const FORMAT_MODEL = 'model';
     const FORMAT_DECOR = 'decor';
     const FORMAT_INTERACTIVE = 'interactive';
+    const FORMAT_CARD_GAME = 'card_game';
 
     /**
      * Gets allowable values of the enum
@@ -187,6 +188,7 @@ class GetCreatorTemplateResponseData implements ModelInterface, ArrayAccess, \Js
             self::FORMAT_MODEL,
             self::FORMAT_DECOR,
             self::FORMAT_INTERACTIVE,
+            self::FORMAT_CARD_GAME,
         ];
     }
 

@@ -238,8 +238,8 @@ class ListDeveloperAppConformanceRunsItem implements ModelInterface, ArrayAccess
         return self::$openAPIModelName;
     }
 
-    const PHASE_FAILED = 'failed';
     const PHASE_EXPIRED = 'expired';
+    const PHASE_FAILED = 'failed';
     const PHASE_REPORT = 'report';
     const PHASE_WAITING = 'waiting';
     const PHASE_POLICY = 'policy';
@@ -259,8 +259,8 @@ class ListDeveloperAppConformanceRunsItem implements ModelInterface, ArrayAccess
     public function getPhaseAllowableValues()
     {
         return [
-            self::PHASE_FAILED,
             self::PHASE_EXPIRED,
+            self::PHASE_FAILED,
             self::PHASE_REPORT,
             self::PHASE_WAITING,
             self::PHASE_POLICY,

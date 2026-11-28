@@ -46,15 +46,15 @@ class CreateBrandingDropPublishResponseDataConfigAccessModesItem
      */
     const _PUBLIC = 'public';
 
+    const FOLLOWERS = 'followers';
+
     const LOYALTY_TIER = 'loyalty_tier';
 
-    const FOLLOWERS = 'followers';
+    const WHOLESALE_BUYERS = 'wholesale_buyers';
 
     const TOKEN_HOLDERS = 'token_holders';
 
     const INVITE = 'invite';
-
-    const WHOLESALE_BUYERS = 'wholesale_buyers';
 
     const VERIFIED_BUYERS = 'verified_buyers';
 
@@ -66,11 +66,11 @@ class CreateBrandingDropPublishResponseDataConfigAccessModesItem
     {
         return [
             self::_PUBLIC,
-            self::LOYALTY_TIER,
             self::FOLLOWERS,
+            self::LOYALTY_TIER,
+            self::WHOLESALE_BUYERS,
             self::TOKEN_HOLDERS,
             self::INVITE,
-            self::WHOLESALE_BUYERS,
             self::VERIFIED_BUYERS
         ];
     }

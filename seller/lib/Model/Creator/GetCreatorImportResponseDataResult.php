@@ -60,9 +60,9 @@ class GetCreatorImportResponseDataResult implements ModelInterface, ArrayAccess,
       * @var string[]
       */
     protected static $openAPITypes = [
+        'ok' => 'bool',
         'format' => 'string',
         'issues' => '\Crossly\Model\Creator\GetCreatorImportResponseDataResultIssues[]',
-        'ok' => 'bool',
         'preview' => '\Crossly\Model\Creator\GetCreatorImportResponseDataResultPreview[]'
     ];
 
@@ -74,9 +74,9 @@ class GetCreatorImportResponseDataResult implements ModelInterface, ArrayAccess,
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'ok' => null,
         'format' => null,
         'issues' => null,
-        'ok' => null,
         'preview' => null
     ];
 
@@ -107,9 +107,9 @@ class GetCreatorImportResponseDataResult implements ModelInterface, ArrayAccess,
      * @var string[]
      */
     protected static $attributeMap = [
+        'ok' => 'ok',
         'format' => 'format',
         'issues' => 'issues',
-        'ok' => 'ok',
         'preview' => 'preview'
     ];
 
@@ -119,9 +119,9 @@ class GetCreatorImportResponseDataResult implements ModelInterface, ArrayAccess,
      * @var string[]
      */
     protected static $setters = [
+        'ok' => 'setOk',
         'format' => 'setFormat',
         'issues' => 'setIssues',
-        'ok' => 'setOk',
         'preview' => 'setPreview'
     ];
 
@@ -131,9 +131,9 @@ class GetCreatorImportResponseDataResult implements ModelInterface, ArrayAccess,
      * @var string[]
      */
     protected static $getters = [
+        'ok' => 'getOk',
         'format' => 'getFormat',
         'issues' => 'getIssues',
-        'ok' => 'getOk',
         'preview' => 'getPreview'
     ];
 
@@ -183,6 +183,7 @@ class GetCreatorImportResponseDataResult implements ModelInterface, ArrayAccess,
     const FORMAT_MODEL = 'model';
     const FORMAT_DECOR = 'decor';
     const FORMAT_INTERACTIVE = 'interactive';
+    const FORMAT_CARD_GAME = 'card_game';
 
     /**
      * Gets allowable values of the enum
@@ -197,6 +198,7 @@ class GetCreatorImportResponseDataResult implements ModelInterface, ArrayAccess,
             self::FORMAT_MODEL,
             self::FORMAT_DECOR,
             self::FORMAT_INTERACTIVE,
+            self::FORMAT_CARD_GAME,
         ];
     }
 
@@ -215,9 +217,9 @@ class GetCreatorImportResponseDataResult implements ModelInterface, ArrayAccess,
      */
     public function __construct(array $data = null)
     {
+        $this->container['ok'] = $data['ok'] ?? null;
         $this->container['format'] = $data['format'] ?? null;
         $this->container['issues'] = $data['issues'] ?? null;
-        $this->container['ok'] = $data['ok'] ?? null;
         $this->container['preview'] = $data['preview'] ?? null;
     }
 
@@ -230,6 +232,9 @@ class GetCreatorImportResponseDataResult implements ModelInterface, ArrayAccess,
     {
         $invalidProperties = [];
 
+        if ($this->container['ok'] === null) {
+            $invalidProperties[] = "'ok' can't be null";
+        }
         $allowedValues = $this->getFormatAllowableValues();
         if (!is_null($this->container['format']) && !in_array($this->container['format'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -241,9 +246,6 @@ class GetCreatorImportResponseDataResult implements ModelInterface, ArrayAccess,
 
         if ($this->container['issues'] === null) {
             $invalidProperties[] = "'issues' can't be null";
-        }
-        if ($this->container['ok'] === null) {
-            $invalidProperties[] = "'ok' can't be null";
         }
         if ($this->container['preview'] === null) {
             $invalidProperties[] = "'preview' can't be null";
@@ -262,6 +264,30 @@ class GetCreatorImportResponseDataResult implements ModelInterface, ArrayAccess,
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets ok
+     *
+     * @return bool
+     */
+    public function getOk()
+    {
+        return $this->container['ok'];
+    }
+
+    /**
+     * Sets ok
+     *
+     * @param bool $ok ok
+     *
+     * @return self
+     */
+    public function setOk($ok)
+    {
+        $this->container['ok'] = $ok;
+
+        return $this;
+    }
 
     /**
      * Gets format
@@ -317,30 +343,6 @@ class GetCreatorImportResponseDataResult implements ModelInterface, ArrayAccess,
     public function setIssues($issues)
     {
         $this->container['issues'] = $issues;
-
-        return $this;
-    }
-
-    /**
-     * Gets ok
-     *
-     * @return bool
-     */
-    public function getOk()
-    {
-        return $this->container['ok'];
-    }
-
-    /**
-     * Sets ok
-     *
-     * @param bool $ok ok
-     *
-     * @return self
-     */
-    public function setOk($ok)
-    {
-        $this->container['ok'] = $ok;
 
         return $this;
     }

@@ -6,9 +6,9 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createRestockPromptDismiss()**](RestockPromptsApi.md#createRestockPromptDismiss) | **POST** /v1/restock-prompts/{id}/dismiss | Dismiss a pending restock prompt.
 [**createRestockPromptRepublish()**](RestockPromptsApi.md#createRestockPromptRepublish) | **POST** /v1/restock-prompts/{id}/republish | Republish a restock prompt to platforms.
-[**getRestockPromptSetting()**](RestockPromptsApi.md#getRestockPromptSetting) | **GET** /v1/restock-prompts/settings | Whether restocked items are republished automatically.
+[**getRestockPromptSetting()**](RestockPromptsApi.md#getRestockPromptSetting) | **GET** /v1/restock-prompts/settings | Deprecated: whether every platform account of the store republishes restocked items automatically.
 [**listRestockPrompts()**](RestockPromptsApi.md#listRestockPrompts) | **GET** /v1/restock-prompts | List pending restock prompts.
-[**updateRestockPromptSetting()**](RestockPromptsApi.md#updateRestockPromptSetting) | **PUT** /v1/restock-prompts/settings | Turn automatic republish of restocked items on or off.
+[**updateRestockPromptSetting()**](RestockPromptsApi.md#updateRestockPromptSetting) | **PUT** /v1/restock-prompts/settings | Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
 
 
 ## `createRestockPromptDismiss()`
@@ -71,7 +71,7 @@ Name | Type | Description  | Notes
 ## `createRestockPromptRepublish()`
 
 ```php
-createRestockPromptRepublish($id): \Crossly\Model\Common\CreateRestockPromptRepublishResponse
+createRestockPromptRepublish($id, $create_restock_prompt_republish_request): \Crossly\Model\Common\CreateRestockPromptRepublishResponse
 ```
 
 Republish a restock prompt to platforms.
@@ -94,9 +94,10 @@ $apiInstance = new Crossly\Api\RestockPromptsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_restock_prompt_republish_request = new \Crossly\Model\Common\CreateRestockPromptRepublishRequest(); // \Crossly\Model\Common\CreateRestockPromptRepublishRequest
 
 try {
-    $result = $apiInstance->createRestockPromptRepublish($id);
+    $result = $apiInstance->createRestockPromptRepublish($id, $create_restock_prompt_republish_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling RestockPromptsApi->createRestockPromptRepublish: ', $e->getMessage(), PHP_EOL;
@@ -108,6 +109,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_restock_prompt_republish_request** | **\Crossly\Model\Common\CreateRestockPromptRepublishRequest**|  |
 
 ### Return type
 
@@ -119,7 +121,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -131,9 +133,9 @@ Name | Type | Description  | Notes
 getRestockPromptSetting(): \Crossly\Model\Common\GetRestockPromptSettingResponse
 ```
 
-Whether restocked items are republished automatically.
+Deprecated: whether every platform account of the store republishes restocked items automatically.
 
-autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically.
+autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically. The setting is per platform account now (GET /api/v1/channel-accounts/:accountId/settings → restock.autoRepublish); this reads true only while every account of the store has it on. Removed next release.
 
 ### Example
 
@@ -241,7 +243,7 @@ This endpoint does not need any parameter.
 updateRestockPromptSetting($get_restock_prompt_setting_response): \Crossly\Model\Common\GetRestockPromptSettingResponse
 ```
 
-Turn automatic republish of restocked items on or off.
+Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
 
 ### Example
 

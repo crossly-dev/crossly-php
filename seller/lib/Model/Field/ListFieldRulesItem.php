@@ -67,9 +67,9 @@ class ListFieldRulesItem implements ModelInterface, ArrayAccess, \JsonSerializab
         'user_id' => 'string',
         'platform' => 'string',
         'account_slot' => 'float',
+        'enabled' => 'bool',
         'position' => 'float',
         'target' => 'string',
-        'enabled' => 'bool',
         'target_key' => 'string',
         'stop_after' => 'bool'
     ];
@@ -89,9 +89,9 @@ class ListFieldRulesItem implements ModelInterface, ArrayAccess, \JsonSerializab
         'user_id' => null,
         'platform' => null,
         'account_slot' => null,
+        'enabled' => null,
         'position' => null,
         'target' => null,
-        'enabled' => null,
         'target_key' => null,
         'stop_after' => null
     ];
@@ -130,9 +130,9 @@ class ListFieldRulesItem implements ModelInterface, ArrayAccess, \JsonSerializab
         'user_id' => 'userId',
         'platform' => 'platform',
         'account_slot' => 'accountSlot',
+        'enabled' => 'enabled',
         'position' => 'position',
         'target' => 'target',
-        'enabled' => 'enabled',
         'target_key' => 'targetKey',
         'stop_after' => 'stopAfter'
     ];
@@ -150,9 +150,9 @@ class ListFieldRulesItem implements ModelInterface, ArrayAccess, \JsonSerializab
         'user_id' => 'setUserId',
         'platform' => 'setPlatform',
         'account_slot' => 'setAccountSlot',
+        'enabled' => 'setEnabled',
         'position' => 'setPosition',
         'target' => 'setTarget',
-        'enabled' => 'setEnabled',
         'target_key' => 'setTargetKey',
         'stop_after' => 'setStopAfter'
     ];
@@ -170,9 +170,9 @@ class ListFieldRulesItem implements ModelInterface, ArrayAccess, \JsonSerializab
         'user_id' => 'getUserId',
         'platform' => 'getPlatform',
         'account_slot' => 'getAccountSlot',
+        'enabled' => 'getEnabled',
         'position' => 'getPosition',
         'target' => 'getTarget',
-        'enabled' => 'getEnabled',
         'target_key' => 'getTargetKey',
         'stop_after' => 'getStopAfter'
     ];
@@ -241,9 +241,9 @@ class ListFieldRulesItem implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->container['user_id'] = $data['user_id'] ?? null;
         $this->container['platform'] = $data['platform'] ?? null;
         $this->container['account_slot'] = $data['account_slot'] ?? null;
+        $this->container['enabled'] = $data['enabled'] ?? null;
         $this->container['position'] = $data['position'] ?? null;
         $this->container['target'] = $data['target'] ?? null;
-        $this->container['enabled'] = $data['enabled'] ?? null;
         $this->container['target_key'] = $data['target_key'] ?? null;
         $this->container['stop_after'] = $data['stop_after'] ?? null;
     }
@@ -275,14 +275,14 @@ class ListFieldRulesItem implements ModelInterface, ArrayAccess, \JsonSerializab
         if ($this->container['platform'] === null) {
             $invalidProperties[] = "'platform' can't be null";
         }
+        if ($this->container['enabled'] === null) {
+            $invalidProperties[] = "'enabled' can't be null";
+        }
         if ($this->container['position'] === null) {
             $invalidProperties[] = "'position' can't be null";
         }
         if ($this->container['target'] === null) {
             $invalidProperties[] = "'target' can't be null";
-        }
-        if ($this->container['enabled'] === null) {
-            $invalidProperties[] = "'enabled' can't be null";
         }
         if ($this->container['stop_after'] === null) {
             $invalidProperties[] = "'stop_after' can't be null";
@@ -471,6 +471,30 @@ class ListFieldRulesItem implements ModelInterface, ArrayAccess, \JsonSerializab
     }
 
     /**
+     * Gets enabled
+     *
+     * @return bool
+     */
+    public function getEnabled()
+    {
+        return $this->container['enabled'];
+    }
+
+    /**
+     * Sets enabled
+     *
+     * @param bool $enabled enabled
+     *
+     * @return self
+     */
+    public function setEnabled($enabled)
+    {
+        $this->container['enabled'] = $enabled;
+
+        return $this;
+    }
+
+    /**
      * Gets position
      *
      * @return float
@@ -514,30 +538,6 @@ class ListFieldRulesItem implements ModelInterface, ArrayAccess, \JsonSerializab
     public function setTarget($target)
     {
         $this->container['target'] = $target;
-
-        return $this;
-    }
-
-    /**
-     * Gets enabled
-     *
-     * @return bool
-     */
-    public function getEnabled()
-    {
-        return $this->container['enabled'];
-    }
-
-    /**
-     * Sets enabled
-     *
-     * @param bool $enabled enabled
-     *
-     * @return self
-     */
-    public function setEnabled($enabled)
-    {
-        $this->container['enabled'] = $enabled;
 
         return $this;
     }

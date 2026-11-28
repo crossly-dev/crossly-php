@@ -183,8 +183,8 @@ class GetStallBookingCounterResponse implements ModelInterface, ArrayAccess, \Js
         return self::$openAPIModelName;
     }
 
-    const BOOTH_KIND_BOOTH = 'booth';
     const BOOTH_KIND_CART = 'cart';
+    const BOOTH_KIND_BOOTH = 'booth';
     const BOOTH_KIND_PAVILION = 'pavilion';
 
     /**
@@ -195,8 +195,8 @@ class GetStallBookingCounterResponse implements ModelInterface, ArrayAccess, \Js
     public function getBoothKindAllowableValues()
     {
         return [
-            self::BOOTH_KIND_BOOTH,
             self::BOOTH_KIND_CART,
+            self::BOOTH_KIND_BOOTH,
             self::BOOTH_KIND_PAVILION,
         ];
     }

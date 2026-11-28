@@ -60,7 +60,8 @@ class CreatePlatformAccountHistoryImportRequest implements ModelInterface, Array
       * @var string[]
       */
     protected static $openAPITypes = [
-        'days' => 'int'
+        'days' => 'int',
+        'account_id' => 'string'
     ];
 
     /**
@@ -71,7 +72,8 @@ class CreatePlatformAccountHistoryImportRequest implements ModelInterface, Array
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'days' => null
+        'days' => null,
+        'account_id' => 'uuid'
     ];
 
     /**
@@ -101,7 +103,8 @@ class CreatePlatformAccountHistoryImportRequest implements ModelInterface, Array
      * @var string[]
      */
     protected static $attributeMap = [
-        'days' => 'days'
+        'days' => 'days',
+        'account_id' => 'accountId'
     ];
 
     /**
@@ -110,7 +113,8 @@ class CreatePlatformAccountHistoryImportRequest implements ModelInterface, Array
      * @var string[]
      */
     protected static $setters = [
-        'days' => 'setDays'
+        'days' => 'setDays',
+        'account_id' => 'setAccountId'
     ];
 
     /**
@@ -119,7 +123,8 @@ class CreatePlatformAccountHistoryImportRequest implements ModelInterface, Array
      * @var string[]
      */
     protected static $getters = [
-        'days' => 'getDays'
+        'days' => 'getDays',
+        'account_id' => 'getAccountId'
     ];
 
     /**
@@ -180,6 +185,7 @@ class CreatePlatformAccountHistoryImportRequest implements ModelInterface, Array
     public function __construct(array $data = null)
     {
         $this->container['days'] = $data['days'] ?? null;
+        $this->container['account_id'] = $data['account_id'] ?? null;
     }
 
     /**
@@ -229,6 +235,30 @@ class CreatePlatformAccountHistoryImportRequest implements ModelInterface, Array
     public function setDays($days)
     {
         $this->container['days'] = $days;
+
+        return $this;
+    }
+
+    /**
+     * Gets account_id
+     *
+     * @return string|null
+     */
+    public function getAccountId()
+    {
+        return $this->container['account_id'];
+    }
+
+    /**
+     * Sets account_id
+     *
+     * @param string|null $account_id The platform account to save it on (GET /api/v1/connections). Omitted = every pending account.
+     *
+     * @return self
+     */
+    public function setAccountId($account_id)
+    {
+        $this->container['account_id'] = $account_id;
 
         return $this;
     }

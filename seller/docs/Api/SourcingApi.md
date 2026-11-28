@@ -13,7 +13,7 @@ Method | HTTP request | Description
 ## `createSourcingReceipt()`
 
 ```php
-createSourcingReceipt(): \Crossly\Model\Sourcing\CreateSourcingReceiptResponse
+createSourcingReceipt($create_sourcing_receipt_request): \Crossly\Model\Sourcing\CreateSourcingReceiptResponse
 ```
 
 Append a parsed receipt to the sourcing ledger.
@@ -35,9 +35,10 @@ $apiInstance = new Crossly\Api\SourcingApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_sourcing_receipt_request = new \Crossly\Model\Sourcing\CreateSourcingReceiptRequest(); // \Crossly\Model\Sourcing\CreateSourcingReceiptRequest
 
 try {
-    $result = $apiInstance->createSourcingReceipt();
+    $result = $apiInstance->createSourcingReceipt($create_sourcing_receipt_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SourcingApi->createSourcingReceipt: ', $e->getMessage(), PHP_EOL;
@@ -46,7 +47,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_sourcing_receipt_request** | **\Crossly\Model\Sourcing\CreateSourcingReceiptRequest**|  |
 
 ### Return type
 
@@ -58,7 +61,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

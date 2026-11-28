@@ -173,8 +173,8 @@ class CreateWorldGamePackageVersionSubmitResponseData implements ModelInterface,
         return self::$openAPIModelName;
     }
 
-    const STATE_PENDING = 'pending';
     const STATE_DRAFT = 'draft';
+    const STATE_PENDING = 'pending';
     const STATE_CANCELLED = 'cancelled';
     const STATE_REJECTED = 'rejected';
     const STATE_APPROVED = 'approved';
@@ -188,8 +188,8 @@ class CreateWorldGamePackageVersionSubmitResponseData implements ModelInterface,
     public function getStateAllowableValues()
     {
         return [
-            self::STATE_PENDING,
             self::STATE_DRAFT,
+            self::STATE_PENDING,
             self::STATE_CANCELLED,
             self::STATE_REJECTED,
             self::STATE_APPROVED,

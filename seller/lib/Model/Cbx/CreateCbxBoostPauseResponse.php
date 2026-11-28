@@ -60,7 +60,7 @@ class CreateCbxBoostPauseResponse implements ModelInterface, ArrayAccess, \JsonS
       * @var string[]
       */
     protected static $openAPITypes = [
-        'data' => '\Crossly\Model\Cbx\CreateCbxBoostPauseResponseData'
+        'data' => '\Crossly\Model\Discount\CreateDiscountCodePauseAllRequest'
     ];
 
     /**
@@ -212,7 +212,7 @@ class CreateCbxBoostPauseResponse implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets data
      *
-     * @return \Crossly\Model\Cbx\CreateCbxBoostPauseResponseData
+     * @return \Crossly\Model\Discount\CreateDiscountCodePauseAllRequest
      */
     public function getData()
     {
@@ -222,7 +222,7 @@ class CreateCbxBoostPauseResponse implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets data
      *
-     * @param \Crossly\Model\Cbx\CreateCbxBoostPauseResponseData $data data
+     * @param \Crossly\Model\Discount\CreateDiscountCodePauseAllRequest $data data
      *
      * @return self
      */

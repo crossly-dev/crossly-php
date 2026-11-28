@@ -63,7 +63,9 @@ class CreateBuyerRentalExtensionResponseData implements ModelInterface, ArrayAcc
         'extension_id' => 'string',
         'status' => 'string',
         'cents' => 'float',
-        'client_secret' => 'mixed'
+        'free_days' => 'float',
+        'client_secret' => 'mixed',
+        'note' => 'string'
     ];
 
     /**
@@ -77,7 +79,9 @@ class CreateBuyerRentalExtensionResponseData implements ModelInterface, ArrayAcc
         'extension_id' => null,
         'status' => null,
         'cents' => null,
-        'client_secret' => null
+        'free_days' => null,
+        'client_secret' => null,
+        'note' => null
     ];
 
     /**
@@ -110,7 +114,9 @@ class CreateBuyerRentalExtensionResponseData implements ModelInterface, ArrayAcc
         'extension_id' => 'extensionId',
         'status' => 'status',
         'cents' => 'cents',
-        'client_secret' => 'clientSecret'
+        'free_days' => 'freeDays',
+        'client_secret' => 'clientSecret',
+        'note' => 'note'
     ];
 
     /**
@@ -122,7 +128,9 @@ class CreateBuyerRentalExtensionResponseData implements ModelInterface, ArrayAcc
         'extension_id' => 'setExtensionId',
         'status' => 'setStatus',
         'cents' => 'setCents',
-        'client_secret' => 'setClientSecret'
+        'free_days' => 'setFreeDays',
+        'client_secret' => 'setClientSecret',
+        'note' => 'setNote'
     ];
 
     /**
@@ -134,7 +142,9 @@ class CreateBuyerRentalExtensionResponseData implements ModelInterface, ArrayAcc
         'extension_id' => 'getExtensionId',
         'status' => 'getStatus',
         'cents' => 'getCents',
-        'client_secret' => 'getClientSecret'
+        'free_days' => 'getFreeDays',
+        'client_secret' => 'getClientSecret',
+        'note' => 'getNote'
     ];
 
     /**
@@ -197,7 +207,9 @@ class CreateBuyerRentalExtensionResponseData implements ModelInterface, ArrayAcc
         $this->container['extension_id'] = $data['extension_id'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
         $this->container['cents'] = $data['cents'] ?? null;
+        $this->container['free_days'] = $data['free_days'] ?? null;
         $this->container['client_secret'] = $data['client_secret'] ?? null;
+        $this->container['note'] = $data['note'] ?? null;
     }
 
     /**
@@ -217,6 +229,9 @@ class CreateBuyerRentalExtensionResponseData implements ModelInterface, ArrayAcc
         }
         if ($this->container['cents'] === null) {
             $invalidProperties[] = "'cents' can't be null";
+        }
+        if ($this->container['free_days'] === null) {
+            $invalidProperties[] = "'free_days' can't be null";
         }
         return $invalidProperties;
     }
@@ -306,6 +321,30 @@ class CreateBuyerRentalExtensionResponseData implements ModelInterface, ArrayAcc
     }
 
     /**
+     * Gets free_days
+     *
+     * @return float
+     */
+    public function getFreeDays()
+    {
+        return $this->container['free_days'];
+    }
+
+    /**
+     * Sets free_days
+     *
+     * @param float $free_days free_days
+     *
+     * @return self
+     */
+    public function setFreeDays($free_days)
+    {
+        $this->container['free_days'] = $free_days;
+
+        return $this;
+    }
+
+    /**
      * Gets client_secret
      *
      * @return mixed|null
@@ -325,6 +364,30 @@ class CreateBuyerRentalExtensionResponseData implements ModelInterface, ArrayAcc
     public function setClientSecret($client_secret)
     {
         $this->container['client_secret'] = $client_secret;
+
+        return $this;
+    }
+
+    /**
+     * Gets note
+     *
+     * @return string|null
+     */
+    public function getNote()
+    {
+        return $this->container['note'];
+    }
+
+    /**
+     * Sets note
+     *
+     * @param string|null $note note
+     *
+     * @return self
+     */
+    public function setNote($note)
+    {
+        $this->container['note'] = $note;
 
         return $this;
     }

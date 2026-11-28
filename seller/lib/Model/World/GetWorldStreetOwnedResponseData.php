@@ -64,6 +64,7 @@ class GetWorldStreetOwnedResponseData implements ModelInterface, ArrayAccess, \J
         'id' => 'string',
         'slug' => 'string',
         'name' => 'string',
+        'store' => '\Crossly\Model\Common\IdName2',
         'admission' => 'string',
         'theme' => 'string',
         'themes' => '\Crossly\Model\World\GetWorldStreetOwnedResponseDataThemes[]',
@@ -87,6 +88,7 @@ class GetWorldStreetOwnedResponseData implements ModelInterface, ArrayAccess, \J
         'id' => null,
         'slug' => null,
         'name' => null,
+        'store' => null,
         'admission' => null,
         'theme' => null,
         'themes' => null,
@@ -129,6 +131,7 @@ class GetWorldStreetOwnedResponseData implements ModelInterface, ArrayAccess, \J
         'id' => 'id',
         'slug' => 'slug',
         'name' => 'name',
+        'store' => 'store',
         'admission' => 'admission',
         'theme' => 'theme',
         'themes' => 'themes',
@@ -150,6 +153,7 @@ class GetWorldStreetOwnedResponseData implements ModelInterface, ArrayAccess, \J
         'id' => 'setId',
         'slug' => 'setSlug',
         'name' => 'setName',
+        'store' => 'setStore',
         'admission' => 'setAdmission',
         'theme' => 'setTheme',
         'themes' => 'setThemes',
@@ -171,6 +175,7 @@ class GetWorldStreetOwnedResponseData implements ModelInterface, ArrayAccess, \J
         'id' => 'getId',
         'slug' => 'getSlug',
         'name' => 'getName',
+        'store' => 'getStore',
         'admission' => 'getAdmission',
         'theme' => 'getTheme',
         'themes' => 'getThemes',
@@ -262,6 +267,7 @@ class GetWorldStreetOwnedResponseData implements ModelInterface, ArrayAccess, \J
         $this->container['id'] = $data['id'] ?? null;
         $this->container['slug'] = $data['slug'] ?? null;
         $this->container['name'] = $data['name'] ?? null;
+        $this->container['store'] = $data['store'] ?? null;
         $this->container['admission'] = $data['admission'] ?? null;
         $this->container['theme'] = $data['theme'] ?? null;
         $this->container['themes'] = $data['themes'] ?? null;
@@ -431,6 +437,30 @@ class GetWorldStreetOwnedResponseData implements ModelInterface, ArrayAccess, \J
     public function setName($name)
     {
         $this->container['name'] = $name;
+
+        return $this;
+    }
+
+    /**
+     * Gets store
+     *
+     * @return \Crossly\Model\Common\IdName2|null
+     */
+    public function getStore()
+    {
+        return $this->container['store'];
+    }
+
+    /**
+     * Sets store
+     *
+     * @param \Crossly\Model\Common\IdName2|null $store store
+     *
+     * @return self
+     */
+    public function setStore($store)
+    {
+        $this->container['store'] = $store;
 
         return $this;
     }

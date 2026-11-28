@@ -119,6 +119,7 @@ Class | Method | HTTP request | Description
 *BuyerApi* | [**createBuyerListingSplit**](docs/Api/BuyerApi.md#createbuyerlistingsplit) | **POST** /v1/buyer/listings/{slug}/split | Split a purchase: one pay link per person; nobody is charged until all have paid.
 *BuyerApi* | [**createBuyerListingSubscribe**](docs/Api/BuyerApi.md#createbuyerlistingsubscribe) | **POST** /v1/buyer/listings/{slug}/subscribe | Subscribe &amp; save: a standing order charged to your saved card every interval. Checked against this key’s spending controls; send an Idempotency-Key.
 *BuyerApi* | [**createBuyerListingTryOn**](docs/Api/BuyerApi.md#createbuyerlistingtryon) | **POST** /v1/buyer/listings/{slug}/try-on | Render an AI try-on of this listing on the buyer’s own photo (base64 &#x60;photo&#x60;, or &#x60;reuseLastPhoto&#x60;). &#x60;confirmSelfAdult&#x60; must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
+*BuyerApi* | [**createBuyerLoyaltyRewardRedeem**](docs/Api/BuyerApi.md#createbuyerloyaltyrewardredeem) | **POST** /v1/buyer/loyalty/{clubId}/rewards/{rewardId}/redeem | Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
 *BuyerApi* | [**createBuyerMarketBid**](docs/Api/BuyerApi.md#createbuyermarketbid) | **POST** /v1/buyer/market/bids | Place a fixed-price market bid. SPENDS MONEY: it fills against the lowest ask at or under your price and charges your saved card (plus the fast-ship premium when fastShip is set and it fills from vault stock). deliverTo vault keeps it in your Crossly vault; gradeWith sends a raw card to a Grading run first. Checked against this key’s spending controls; send an Idempotency-Key.
 *BuyerApi* | [**createBuyerMarketWatch**](docs/Api/BuyerApi.md#createbuyermarketwatch) | **POST** /v1/buyer/market/watches | Watch a market variant: alert at or below a price, or on any drop.
 *BuyerApi* | [**createBuyerOffer**](docs/Api/BuyerApi.md#createbuyeroffer) | **POST** /v1/buyer/offers | Offer a price on a listing.
@@ -209,7 +210,7 @@ Class | Method | HTTP request | Description
 *BuyerApi* | [**getBuyerCase**](docs/Api/BuyerApi.md#getbuyercase) | **GET** /v1/buyer/cases/{id} | One case — its state, the message thread, and the return parcel if there is one.
 *BuyerApi* | [**getBuyerCatalogListingMySize**](docs/Api/BuyerApi.md#getbuyercataloglistingmysize) | **GET** /v1/buyer/catalog/listings/{slug}/my-size | This item against your size: the size you keep in this kind of item (and in this brand), whether this one is your size, smaller or larger, a warning if this brand and size ran small or large on you before, and how other buyers say the brand runs. null for an unsized item.
 *BuyerApi* | [**getBuyerCatalogListingPrice**](docs/Api/BuyerApi.md#getbuyercataloglistingprice) | **GET** /v1/buyer/catalog/listings/{slug}/price | The price today. When the seller has the same item live on another marketplace for less, this IS that price (&#x60;priceMatch&#x60; says where from), and &#x60;lowestAnywhere&#x60; lists the marketplaces it is guaranteed not to be cheaper on. &#x60;priceCheck&#x60; rates it against real sales of the same catalog item in the same condition over the last 180 days (great / good / fair / high, with the median and middle-half range in cents); null until there are 3+ sales from 2+ sellers.
-*BuyerApi* | [**getBuyerCatalogListingRental**](docs/Api/BuyerApi.md#getbuyercataloglistingrental) | **GET** /v1/buyer/catalog/listings/{slug}/rental | Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+*BuyerApi* | [**getBuyerCatalogListingRental**](docs/Api/BuyerApi.md#getbuyercataloglistingrental) | **GET** /v1/buyer/catalog/listings/{slug}/rental | Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and &#x60;policy&#x60;: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
 *BuyerApi* | [**getBuyerCheckoutUsdc**](docs/Api/BuyerApi.md#getbuyercheckoutusdc) | **GET** /v1/buyer/checkout/usdc | Whether Crossly takes USDC (Stripe stablecoin payments: Solana, Ethereum, Base, Polygon), and its per-order limit. Paying needs the buyer’s wallet, so it happens in the browser checkout, never unattended.
 *BuyerApi* | [**getBuyerCollectionOffer**](docs/Api/BuyerApi.md#getbuyercollectionoffer) | **GET** /v1/buyer/collection/{id}/offer | What an item in your collection would fetch now: the top open bid on the market for the same variant, condition and grade, and Crossly’s instant offer in store credit when that is switched on (a quote valid for a limited time).
 *BuyerApi* | [**getBuyerCollectionSet**](docs/Api/BuyerApi.md#getbuyercollectionset) | **GET** /v1/buyer/collection/sets/{category}/{brand}/{model} | One set: every piece (owned or missing, with its lowest ask on the market), what completing it would cost now, and the leaderboard of collectors who opted in, with your rank.
@@ -219,7 +220,9 @@ Class | Method | HTTP request | Description
 *BuyerApi* | [**getBuyerEvent**](docs/Api/BuyerApi.md#getbuyerevent) | **GET** /v1/buyer/events/{slug} | A seller event: schedule, location, host, linked listings, live show, promo code, RSVP counts and your own RSVP.
 *BuyerApi* | [**getBuyerFitVocabulary**](docs/Api/BuyerApi.md#getbuyerfitvocabulary) | **GET** /v1/buyer/fit/vocabulary | Garment kinds and the measurements each takes.
 *BuyerApi* | [**getBuyerGiftFinderOption**](docs/Api/BuyerApi.md#getbuyergiftfinderoption) | **GET** /v1/buyer/gift-finder/options | The gift finder’s questions: recipients, interests, budgets.
+*BuyerApi* | [**getBuyerGroupBuyShareLink**](docs/Api/BuyerApi.md#getbuyergroupbuysharelink) | **GET** /v1/buyer/group-buys/{id}/share-link | Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
 *BuyerApi* | [**getBuyerHome**](docs/Api/BuyerApi.md#getbuyerhome) | **GET** /v1/buyer/home | Your home in Crossly World (made on first read).
+*BuyerApi* | [**getBuyerHomePet**](docs/Api/BuyerApi.md#getbuyerhomepet) | **GET** /v1/buyer/home/pets | Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
 *BuyerApi* | [**getBuyerHomePlaceable**](docs/Api/BuyerApi.md#getbuyerhomeplaceable) | **GET** /v1/buyer/home/placeable | What you could place in your home: your items and delivered furniture.
 *BuyerApi* | [**getBuyerImpact**](docs/Api/BuyerApi.md#getbuyerimpact) | **GET** /v1/buyer/impact | The sourced footprint your secondhand purchases avoided.
 *BuyerApi* | [**getBuyerLayaway**](docs/Api/BuyerApi.md#getbuyerlayaway) | **GET** /v1/buyer/layaways/{id} | One layaway and its schedule.
@@ -234,6 +237,7 @@ Class | Method | HTTP request | Description
 *BuyerApi* | [**getBuyerListingSubscribeOffer**](docs/Api/BuyerApi.md#getbuyerlistingsubscribeoffer) | **GET** /v1/buyer/listings/{slug}/subscribe-offer | The subscribe &amp; save discount and intervals on a listing; null when the seller has none.
 *BuyerApi* | [**getBuyerListingTryOn**](docs/Api/BuyerApi.md#getbuyerlistingtryon) | **GET** /v1/buyer/listings/{slug}/try-on | Whether an AI try-on is offered for this listing (a wearable with a photo) and whether the image model is configured.
 *BuyerApi* | [**getBuyerLiveStreamAuction**](docs/Api/BuyerApi.md#getbuyerlivestreamauction) | **GET** /v1/buyer/live-streams/{id}/auction | The auction running on a live stream right now, if any. Bid on it by its &#x60;slug&#x60; at POST /v1/buyer/auctions/:slug/bids.
+*BuyerApi* | [**getBuyerLoyaltyReward**](docs/Api/BuyerApi.md#getbuyerloyaltyreward) | **GET** /v1/buyer/loyalty/{clubId}/rewards | A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
 *BuyerApi* | [**getBuyerMarketPurchaseOption**](docs/Api/BuyerApi.md#getbuyermarketpurchaseoption) | **GET** /v1/buyer/market/purchase-options | Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
 *BuyerApi* | [**getBuyerOrderEligibility**](docs/Api/BuyerApi.md#getbuyerordereligibility) | **GET** /v1/buyer/orders/{id}/eligibility | What you can do with one order right now — cancel, confirm receipt, report not received, leave feedback.
 *BuyerApi* | [**getBuyerOrderExport**](docs/Api/BuyerApi.md#getbuyerorderexport) | **GET** /v1/buyer/orders/export | Your order history as CSV text (up to 5,000 orders).
@@ -320,6 +324,7 @@ Class | Method | HTTP request | Description
 *BuyerApi* | [**listBuyerLiveShipments**](docs/Api/BuyerApi.md#listbuyerliveshipments) | **GET** /v1/buyer/live-shipments | Your one-box-per-show shipments: every order won in a show ships together, and postage is charged once (the rest refunded when it ships).
 *BuyerApi* | [**listBuyerLiveStreamLineup**](docs/Api/BuyerApi.md#listbuyerlivestreamlineup) | **GET** /v1/buyer/live-streams/{id}/lineup | What a live show will sell, in order: each item, its price, and whether it is still available.
 *BuyerApi* | [**listBuyerLoyalty**](docs/Api/BuyerApi.md#listbuyerloyalty) | **GET** /v1/buyer/loyalty | Your loyalty clubs: the tier you hold, progress and how to reach the next tier, the typed perks you hold now, and your history.
+*BuyerApi* | [**listBuyerLoyaltyPoints**](docs/Api/BuyerApi.md#listbuyerloyaltypoints) | **GET** /v1/buyer/loyalty/{clubId}/points | Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
 *BuyerApi* | [**listBuyerMarketBids**](docs/Api/BuyerApi.md#listbuyermarketbids) | **GET** /v1/buyer/market/bids | Your resting market bids.
 *BuyerApi* | [**listBuyerMarketWatches**](docs/Api/BuyerApi.md#listbuyermarketwatches) | **GET** /v1/buyer/market/watches | Market variants you watch, with the price you are waiting for.
 *BuyerApi* | [**listBuyerOffers**](docs/Api/BuyerApi.md#listbuyeroffers) | **GET** /v1/buyer/offers | Offers you have made, newest first (last 100).
@@ -384,6 +389,7 @@ Class | Method | HTTP request | Description
 *BuyerApi* | [**updateBuyerHome**](docs/Api/BuyerApi.md#updatebuyerhome) | **PATCH** /v1/buyer/home | Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
 *BuyerApi* | [**updateBuyerHomeBuilder**](docs/Api/BuyerApi.md#updatebuyerhomebuilder) | **PUT** /v1/buyer/home/builders | Set your co-builders (friends only, at most 4).
 *BuyerApi* | [**updateBuyerHomeLayout**](docs/Api/BuyerApi.md#updatebuyerhomelayout) | **PUT** /v1/buyer/home/layout | Arrange your home: the whole layout, checked against what you own.
+*BuyerApi* | [**updateBuyerHomePetActive**](docs/Api/BuyerApi.md#updatebuyerhomepetactive) | **PUT** /v1/buyer/home/pets/active | Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
 *BuyerApi* | [**updateBuyerHunt**](docs/Api/BuyerApi.md#updatebuyerhunt) | **PATCH** /v1/buyer/hunts/{id} | Pause, resume or stop a hunt.
 *BuyerApi* | [**updateBuyerPaymentMethodDefault**](docs/Api/BuyerApi.md#updatebuyerpaymentmethoddefault) | **PUT** /v1/buyer/payment-methods/{id}/default | Make one of your saved cards the default.
 *BuyerApi* | [**updateBuyerPurchaseStory**](docs/Api/BuyerApi.md#updatebuyerpurchasestory) | **PUT** /v1/buyer/purchases/{id}/story | Write your owner story (280 characters); it travels with the item if you resell it.
@@ -489,6 +495,7 @@ Class | Method | HTTP request | Description
 - CreateBuyerActivityResponseDataMatch
 - CreateBuyerActivityResponseDataMatchCatalog
 - CreateBuyerActivityResponseDataMatchOffer
+- CreateBuyerAgentSessionActRequest
 - CreateBuyerAgentSessionActResponse
 - CreateBuyerAgentSessionActResponseLinks
 - CreateBuyerAgentSessionActResponseNavigate
@@ -497,9 +504,11 @@ Class | Method | HTTP request | Description
 - CreateBuyerAgentSessionActResponseQuoteLayaway
 - CreateBuyerAgentSessionActResponseQuotePriceCheck
 - CreateBuyerAgentSessionActResponseQuoteProtectionPlans
+- CreateBuyerAgentSessionReactRequest
 - CreateBuyerAgentSessionResponse
 - CreateBuyerAgentSessionResponseBrief
 - CreateBuyerAgentSessionResponseBriefPending
+- CreateBuyerAgentSessionTurnRequest
 - CreateBuyerAgentSessionTurnResponse
 - CreateBuyerAgentSessionTurnResponseAction
 - CreateBuyerAgentSessionTurnResponseActionQuote
@@ -513,6 +522,8 @@ Class | Method | HTTP request | Description
 - CreateBuyerAuctionRetractRequest
 - CreateBuyerAuctionRetractResponse
 - CreateBuyerAuctionRetractResponseData
+- CreateBuyerBoardItemRequest
+- CreateBuyerBoardRequest
 - CreateBuyerBoardResponse
 - CreateBuyerBoardResponseData
 - CreateBuyerBreakSpotHoldResponse
@@ -520,11 +531,13 @@ Class | Method | HTTP request | Description
 - CreateBuyerCartItemRequest
 - CreateBuyerCartItemResponse
 - CreateBuyerCartItemResponseData
+- CreateBuyerCartOptimizerRequest
 - CreateBuyerCartOptimizerResponse
 - CreateBuyerCartOptimizerResponseData
 - CreateBuyerCartOptimizerResponseDataLines
 - CreateBuyerCartOptimizerResponseDataLinesLine
 - CreateBuyerCartOptimizerResponseDataLinesPick
+- CreateBuyerCartQuoteRequest
 - CreateBuyerCartQuoteResponse
 - CreateBuyerCartQuoteResponseData
 - CreateBuyerCartQuoteResponseMeta
@@ -537,11 +550,19 @@ Class | Method | HTTP request | Description
 - CreateBuyerCatalogListingRentalQuoteResponseDataCancellation
 - CreateBuyerCatalogListingRentalQuoteResponseDataCancellationTiers
 - CreateBuyerCatalogListingRentalQuoteResponseDataLines
+- CreateBuyerCatalogListingRentalRequest
+- CreateBuyerCatalogListingRentalRequestShipTo
 - CreateBuyerCatalogListingRentalResponse
 - CreateBuyerCatalogListingRentalResponseData
 - CreateBuyerCatalogListingRentalResponseDataQuote
+- CreateBuyerCatalogListingVideoRequestRequest
 - CreateBuyerCatalogListingVideoRequestResponse
 - CreateBuyerCatalogListingVideoRequestResponseData
+- CreateBuyerCheckoutRequest
+- CreateBuyerCheckoutRequestGift
+- CreateBuyerCheckoutRequestPickupPoint
+- CreateBuyerCheckoutRequestPickupPointAddress
+- CreateBuyerCheckoutRequestShipTo
 - CreateBuyerCheckoutResponse
 - CreateBuyerCompanyApprovalResponse
 - CreateBuyerCompanyApprovalResponseData
@@ -549,6 +570,7 @@ Class | Method | HTTP request | Description
 - CreateBuyerConversationJoinResponseData
 - CreateBuyerDropJoinResponse
 - CreateBuyerDropJoinResponseMe
+- CreateBuyerEventRsvpRequest
 - CreateBuyerEventRsvpResponse
 - CreateBuyerEventRsvpResponseData
 - CreateBuyerFeedbackItem
@@ -566,12 +588,16 @@ Class | Method | HTTP request | Description
 - CreateBuyerGiftCardResponseData
 - CreateBuyerGroupBuyJoinResponse
 - CreateBuyerGroupBuyJoinResponseData
+- CreateBuyerIdentifyRequest
 - CreateBuyerIdentifyResponse
 - CreateBuyerIdentifyResponseVisualMatches
+- CreateBuyerLayawayPayRequest
 - CreateBuyerListingSplitResponse
 - CreateBuyerListingSplitResponseData
 - CreateBuyerListingSplitResponseDataShares
+- CreateBuyerListingTryOnRequest
 - CreateBuyerListingTryOnResponse
+- CreateBuyerLockonConfirmRequest
 - CreateBuyerLockonConfirmResponse
 - CreateBuyerLockonConfirmResponseAlternates
 - CreateBuyerLockonConfirmResponseCandidates
@@ -584,9 +610,16 @@ Class | Method | HTTP request | Description
 - CreateBuyerLockonConfirmResponseHudFacts
 - CreateBuyerLockonConfirmResponseIdentifier
 - CreateBuyerLockonConfirmResponseOffsite
+- CreateBuyerLockonObserveRequest
+- CreateBuyerLockonObserveRequestAttributes
+- CreateBuyerLockonRequest
 - CreateBuyerLockonResponse
+- CreateBuyerLoyaltyRewardRedeemResponse
+- CreateBuyerLoyaltyRewardRedeemResponseData
 - CreateBuyerMarketBidResponse
 - CreateBuyerMarketBidResponseData
+- CreateBuyerMonitorRequest
+- CreateBuyerMonitorRequestQuery
 - CreateBuyerOfferRequest
 - CreateBuyerOfferRespondRequest
 - CreateBuyerOfferRespondResponse
@@ -603,27 +636,38 @@ Class | Method | HTTP request | Description
 - CreateBuyerOrderReceivedResponseData
 - CreateBuyerOrderTipResponse
 - CreateBuyerOrderTipResponseData
+- CreateBuyerPackFairnessRotateRequest
+- CreateBuyerPackOpenRequest
 - CreateBuyerPackOpenResponse
 - CreateBuyerPackOpenResponseData
 - CreateBuyerPackOpeningSellBackResponse
 - CreateBuyerPackOpeningSellBackResponseData
+- CreateBuyerPassportClaimRequest
 - CreateBuyerProtectionPlanCancelResponse
 - CreateBuyerProtectionPlanCancelResponseData
+- CreateBuyerPurchaseFitRequest
+- CreateBuyerRegistryGiftThankedRequest
 - CreateBuyerRegistryGiftThankedResponse
 - CreateBuyerRegistryGiftThankedResponseData
+- CreateBuyerRegistryRequest
 - CreateBuyerRegistryResponse
 - CreateBuyerRegistryResponseData
+- CreateBuyerRentalArrivalPhotoRequest
 - CreateBuyerRentalBuyoutResponse
 - CreateBuyerRentalBuyoutResponseData
+- CreateBuyerRentalClaimResponseRequest
 - CreateBuyerRentalExtensionPayResponse
 - CreateBuyerRentalExtensionPayResponseData
+- CreateBuyerRentalExtensionRequest
 - CreateBuyerRentalExtensionResponse
 - CreateBuyerRentalExtensionResponseData
 - CreateBuyerRentalIdentityStartResponse
 - CreateBuyerRentalIdentityStartResponseData
+- CreateBuyerRentalReturnShippedRequest
+- CreateBuyerScanRequest
 - CreateBuyerScanResponse
-- CreateBuyerScanResponseIdentifier
 - CreateBuyerScanSessionEndResponse
+- CreateBuyerScanSessionRequest
 - CreateBuyerScanSessionResponse
 - CreateBuyerSellerClubJoinResponse
 - CreateBuyerSellerClubJoinResponseData
@@ -638,8 +682,10 @@ Class | Method | HTTP request | Description
 - CreateBuyerTotalRequestRequest
 - CreateBuyerTotalRequestResponse
 - CreateBuyerTotalRequestResponseData
+- CreateBuyerVaultListRequest
 - CreateBuyerVaultListResponse
 - CreateBuyerVaultListResponseData
+- CreateBuyerVaultWithdrawRequest
 - CreateBuyerVaultWithdrawResponse
 - CreateBuyerVaultWithdrawResponseData
 - CreateBuyerWholesaleCatalogApplyResponse
@@ -718,9 +764,12 @@ Class | Method | HTTP request | Description
 - GetBuyerCatalogListingRentalResponseDataOptionsLastMinute
 - GetBuyerCatalogListingRentalResponseDataOptionsLateEscalation
 - GetBuyerCatalogListingRentalResponseDataOptionsLengthDiscounts
+- GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack
 - GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut
 - GetBuyerCatalogListingRentalResponseDataOptionsPickup
 - GetBuyerCatalogListingRentalResponseDataOptionsSeasonal
+- GetBuyerCatalogListingRentalResponseDataPolicy
+- GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos
 - GetBuyerCatalogListingResponse
 - GetBuyerCatalogListingResponseDescriptionBlocksItem
 - GetBuyerCatalogListingResponseTokenGate
@@ -765,6 +814,12 @@ Class | Method | HTTP request | Description
 - GetBuyerGiftFinderOptionResponseData
 - GetBuyerGiftFinderOptionResponseDataBudgets
 - GetBuyerGiftFinderOptionResponseDataRecipients
+- GetBuyerGroupBuyShareLinkResponse
+- GetBuyerGroupBuyShareLinkResponseData
+- GetBuyerGroupBuyShareLinkResponseDataNext
+- GetBuyerHomePetResponse
+- GetBuyerHomePetResponseData
+- GetBuyerHomePetResponseDataPets
 - GetBuyerHomePlaceableResponse
 - GetBuyerHomePlaceableResponseData
 - GetBuyerHomePlaceableResponseDataItems
@@ -799,6 +854,10 @@ Class | Method | HTTP request | Description
 - GetBuyerListingTryOnResponseData
 - GetBuyerLiveStreamAuctionResponse
 - GetBuyerLiveStreamAuctionResponseData
+- GetBuyerLoyaltyRewardResponse
+- GetBuyerLoyaltyRewardResponseData
+- GetBuyerLoyaltyRewardResponseDataItems
+- GetBuyerLoyaltyRewardResponseDataRedeemed
 - GetBuyerMarketPurchaseOptionResponse
 - GetBuyerMarketPurchaseOptionResponseData
 - GetBuyerMarketPurchaseOptionResponseDataGradingRuns
@@ -1083,6 +1142,8 @@ Class | Method | HTTP request | Description
 - ListBuyerLiveStreamLineupItem
 - ListBuyerLiveStreamLineupResponse
 - ListBuyerLoyaltyItem
+- ListBuyerLoyaltyPointsItem
+- ListBuyerLoyaltyPointsResponse
 - ListBuyerLoyaltyResponse
 - ListBuyerMonitorMatchesItem
 - ListBuyerMonitorMatchesResponse
@@ -1188,14 +1249,29 @@ Class | Method | HTTP request | Description
 - ListBuyerWishlistMembersResponse
 - ListBuyerWishlistsItem
 - ListBuyerWishlistsResponse
+- NsValue
 - Pagination
+- UpdateBuyerBoardLayoutRequest
+- UpdateBuyerBoardLayoutRequestItems
+- UpdateBuyerBoardRequest
+- UpdateBuyerCheckoutControlRequest
+- UpdateBuyerCollectionSetLeaderboardRequest
 - UpdateBuyerCollectionSetLeaderboardResponse
 - UpdateBuyerCollectionSetLeaderboardResponseData
 - UpdateBuyerCreationReviewRequest
 - UpdateBuyerCreationReviewResponse
 - UpdateBuyerFeedbackRequest
+- UpdateBuyerHomeBuilderRequest
+- UpdateBuyerHomeLayoutRequest
+- UpdateBuyerHomePetActiveRequest
+- UpdateBuyerHomePetActiveResponse
+- UpdateBuyerHomePetActiveResponseData
+- UpdateBuyerHomeRequest
+- UpdateBuyerHomeRequestDecor
+- UpdateBuyerMonitorRequest
 - UpdateBuyerPaymentMethodDefaultResponse
 - UpdateBuyerPaymentMethodDefaultResponseData
+- UpdateBuyerRegistryItemRequest
 - UpdateBuyerRegistryItemResponse
 - UpdateBuyerRegistryItemResponseData
 - UpdateBuyerWholesaleCartPoResponse
@@ -1229,7 +1305,7 @@ vendor/bin/phpunit
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
 - API version: `1.0.0`
-    - Package version: `0.2.0`
+    - Package version: `0.3.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`
 
 ## Where things are

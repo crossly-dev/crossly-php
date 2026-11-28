@@ -218,9 +218,9 @@ class StorefrontResponse3DataDraftThemeProductCard implements ModelInterface, Ar
         return self::$openAPIModelName;
     }
 
+    const STYLE_MINIMAL = 'minimal';
     const STYLE_STANDARD = 'standard';
     const STYLE_OVERLAY = 'overlay';
-    const STYLE_MINIMAL = 'minimal';
     const STYLE_BORDERED = 'bordered';
     const STYLE_POLAROID = 'polaroid';
     const IMAGE_RATIO__11 = '1:1';
@@ -245,9 +245,9 @@ class StorefrontResponse3DataDraftThemeProductCard implements ModelInterface, Ar
     public function getStyleAllowableValues()
     {
         return [
+            self::STYLE_MINIMAL,
             self::STYLE_STANDARD,
             self::STYLE_OVERLAY,
-            self::STYLE_MINIMAL,
             self::STYLE_BORDERED,
             self::STYLE_POLAROID,
         ];

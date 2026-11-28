@@ -121,14 +121,15 @@ class COSMApi
      * Record a signature for a commitment anchored BY HAND.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmAttestationAnchorRequest $create_cosm_attestation_anchor_request create_cosm_attestation_anchor_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\CreateCosmAttestationAnchorResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCosmAttestationAnchor($id)
+    public function createCosmAttestationAnchor($id, $create_cosm_attestation_anchor_request)
     {
-        list($response) = $this->createCosmAttestationAnchorWithHttpInfo($id);
+        list($response) = $this->createCosmAttestationAnchorWithHttpInfo($id, $create_cosm_attestation_anchor_request);
         return $response;
     }
 
@@ -138,14 +139,15 @@ class COSMApi
      * Record a signature for a commitment anchored BY HAND.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmAttestationAnchorRequest $create_cosm_attestation_anchor_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\CreateCosmAttestationAnchorResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCosmAttestationAnchorWithHttpInfo($id)
+    public function createCosmAttestationAnchorWithHttpInfo($id, $create_cosm_attestation_anchor_request)
     {
-        $request = $this->createCosmAttestationAnchorRequest($id);
+        $request = $this->createCosmAttestationAnchorRequest($id, $create_cosm_attestation_anchor_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -351,13 +353,14 @@ class COSMApi
      * Record a signature for a commitment anchored BY HAND.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmAttestationAnchorRequest $create_cosm_attestation_anchor_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmAttestationAnchorAsync($id)
+    public function createCosmAttestationAnchorAsync($id, $create_cosm_attestation_anchor_request)
     {
-        return $this->createCosmAttestationAnchorAsyncWithHttpInfo($id)
+        return $this->createCosmAttestationAnchorAsyncWithHttpInfo($id, $create_cosm_attestation_anchor_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -371,14 +374,15 @@ class COSMApi
      * Record a signature for a commitment anchored BY HAND.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmAttestationAnchorRequest $create_cosm_attestation_anchor_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmAttestationAnchorAsyncWithHttpInfo($id)
+    public function createCosmAttestationAnchorAsyncWithHttpInfo($id, $create_cosm_attestation_anchor_request)
     {
         $returnType = '\Crossly\Model\Cosm\CreateCosmAttestationAnchorResponse';
-        $request = $this->createCosmAttestationAnchorRequest($id);
+        $request = $this->createCosmAttestationAnchorRequest($id, $create_cosm_attestation_anchor_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -417,16 +421,23 @@ class COSMApi
      * Create request for operation 'createCosmAttestationAnchor'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmAttestationAnchorRequest $create_cosm_attestation_anchor_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCosmAttestationAnchorRequest($id)
+    public function createCosmAttestationAnchorRequest($id, $create_cosm_attestation_anchor_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createCosmAttestationAnchor'
+            );
+        }
+        // verify the required parameter 'create_cosm_attestation_anchor_request' is set
+        if ($create_cosm_attestation_anchor_request === null || (is_array($create_cosm_attestation_anchor_request) && count($create_cosm_attestation_anchor_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cosm_attestation_anchor_request when calling createCosmAttestationAnchor'
             );
         }
 
@@ -456,12 +467,18 @@ class COSMApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cosm_attestation_anchor_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cosm_attestation_anchor_request));
+            } else {
+                $httpBody = $create_cosm_attestation_anchor_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -515,14 +532,15 @@ class COSMApi
      *
      * List an owned cosmetic for COSM.
      *
+     * @param  \Crossly\Model\Cosm\CreateCosmAuctionRequest $create_cosm_auction_request create_cosm_auction_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\CreateCosmAuctionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCosmAuction()
+    public function createCosmAuction($create_cosm_auction_request)
     {
-        list($response) = $this->createCosmAuctionWithHttpInfo();
+        list($response) = $this->createCosmAuctionWithHttpInfo($create_cosm_auction_request);
         return $response;
     }
 
@@ -531,14 +549,15 @@ class COSMApi
      *
      * List an owned cosmetic for COSM.
      *
+     * @param  \Crossly\Model\Cosm\CreateCosmAuctionRequest $create_cosm_auction_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\CreateCosmAuctionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCosmAuctionWithHttpInfo()
+    public function createCosmAuctionWithHttpInfo($create_cosm_auction_request)
     {
-        $request = $this->createCosmAuctionRequest();
+        $request = $this->createCosmAuctionRequest($create_cosm_auction_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -743,13 +762,14 @@ class COSMApi
      *
      * List an owned cosmetic for COSM.
      *
+     * @param  \Crossly\Model\Cosm\CreateCosmAuctionRequest $create_cosm_auction_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmAuctionAsync()
+    public function createCosmAuctionAsync($create_cosm_auction_request)
     {
-        return $this->createCosmAuctionAsyncWithHttpInfo()
+        return $this->createCosmAuctionAsyncWithHttpInfo($create_cosm_auction_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -762,14 +782,15 @@ class COSMApi
      *
      * List an owned cosmetic for COSM.
      *
+     * @param  \Crossly\Model\Cosm\CreateCosmAuctionRequest $create_cosm_auction_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmAuctionAsyncWithHttpInfo()
+    public function createCosmAuctionAsyncWithHttpInfo($create_cosm_auction_request)
     {
         $returnType = '\Crossly\Model\Cosm\CreateCosmAuctionResponse';
-        $request = $this->createCosmAuctionRequest();
+        $request = $this->createCosmAuctionRequest($create_cosm_auction_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -807,12 +828,19 @@ class COSMApi
     /**
      * Create request for operation 'createCosmAuction'
      *
+     * @param  \Crossly\Model\Cosm\CreateCosmAuctionRequest $create_cosm_auction_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCosmAuctionRequest()
+    public function createCosmAuctionRequest($create_cosm_auction_request)
     {
+        // verify the required parameter 'create_cosm_auction_request' is set
+        if ($create_cosm_auction_request === null || (is_array($create_cosm_auction_request) && count($create_cosm_auction_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cosm_auction_request when calling createCosmAuction'
+            );
+        }
 
         $resourcePath = '/v1/cosm/auction';
         $formParams = [];
@@ -832,12 +860,18 @@ class COSMApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cosm_auction_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cosm_auction_request));
+            } else {
+                $httpBody = $create_cosm_auction_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -892,14 +926,15 @@ class COSMApi
      * Buy an open listing.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request subject_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\CreateCosmFusionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCosmAuctionBuy($id)
+    public function createCosmAuctionBuy($id, $subject_id_request)
     {
-        list($response) = $this->createCosmAuctionBuyWithHttpInfo($id);
+        list($response) = $this->createCosmAuctionBuyWithHttpInfo($id, $subject_id_request);
         return $response;
     }
 
@@ -909,14 +944,15 @@ class COSMApi
      * Buy an open listing.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\CreateCosmFusionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCosmAuctionBuyWithHttpInfo($id)
+    public function createCosmAuctionBuyWithHttpInfo($id, $subject_id_request)
     {
-        $request = $this->createCosmAuctionBuyRequest($id);
+        $request = $this->createCosmAuctionBuyRequest($id, $subject_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1122,13 +1158,14 @@ class COSMApi
      * Buy an open listing.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmAuctionBuyAsync($id)
+    public function createCosmAuctionBuyAsync($id, $subject_id_request)
     {
-        return $this->createCosmAuctionBuyAsyncWithHttpInfo($id)
+        return $this->createCosmAuctionBuyAsyncWithHttpInfo($id, $subject_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1142,14 +1179,15 @@ class COSMApi
      * Buy an open listing.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmAuctionBuyAsyncWithHttpInfo($id)
+    public function createCosmAuctionBuyAsyncWithHttpInfo($id, $subject_id_request)
     {
         $returnType = '\Crossly\Model\Cosm\CreateCosmFusionResponse';
-        $request = $this->createCosmAuctionBuyRequest($id);
+        $request = $this->createCosmAuctionBuyRequest($id, $subject_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1188,16 +1226,23 @@ class COSMApi
      * Create request for operation 'createCosmAuctionBuy'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCosmAuctionBuyRequest($id)
+    public function createCosmAuctionBuyRequest($id, $subject_id_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createCosmAuctionBuy'
+            );
+        }
+        // verify the required parameter 'subject_id_request' is set
+        if ($subject_id_request === null || (is_array($subject_id_request) && count($subject_id_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $subject_id_request when calling createCosmAuctionBuy'
             );
         }
 
@@ -1227,12 +1272,18 @@ class COSMApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($subject_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($subject_id_request));
+            } else {
+                $httpBody = $subject_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1287,14 +1338,15 @@ class COSMApi
      * Buy an earned-tier cosmetic. The COSM is DESTROYED.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request subject_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\CreateCosmCosmeticBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCosmCosmeticBuy($id)
+    public function createCosmCosmeticBuy($id, $subject_id_request)
     {
-        list($response) = $this->createCosmCosmeticBuyWithHttpInfo($id);
+        list($response) = $this->createCosmCosmeticBuyWithHttpInfo($id, $subject_id_request);
         return $response;
     }
 
@@ -1304,14 +1356,15 @@ class COSMApi
      * Buy an earned-tier cosmetic. The COSM is DESTROYED.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\CreateCosmCosmeticBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCosmCosmeticBuyWithHttpInfo($id)
+    public function createCosmCosmeticBuyWithHttpInfo($id, $subject_id_request)
     {
-        $request = $this->createCosmCosmeticBuyRequest($id);
+        $request = $this->createCosmCosmeticBuyRequest($id, $subject_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1517,13 +1570,14 @@ class COSMApi
      * Buy an earned-tier cosmetic. The COSM is DESTROYED.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmCosmeticBuyAsync($id)
+    public function createCosmCosmeticBuyAsync($id, $subject_id_request)
     {
-        return $this->createCosmCosmeticBuyAsyncWithHttpInfo($id)
+        return $this->createCosmCosmeticBuyAsyncWithHttpInfo($id, $subject_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1537,14 +1591,15 @@ class COSMApi
      * Buy an earned-tier cosmetic. The COSM is DESTROYED.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmCosmeticBuyAsyncWithHttpInfo($id)
+    public function createCosmCosmeticBuyAsyncWithHttpInfo($id, $subject_id_request)
     {
         $returnType = '\Crossly\Model\Cosm\CreateCosmCosmeticBuyResponse';
-        $request = $this->createCosmCosmeticBuyRequest($id);
+        $request = $this->createCosmCosmeticBuyRequest($id, $subject_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1583,16 +1638,23 @@ class COSMApi
      * Create request for operation 'createCosmCosmeticBuy'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCosmCosmeticBuyRequest($id)
+    public function createCosmCosmeticBuyRequest($id, $subject_id_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createCosmCosmeticBuy'
+            );
+        }
+        // verify the required parameter 'subject_id_request' is set
+        if ($subject_id_request === null || (is_array($subject_id_request) && count($subject_id_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $subject_id_request when calling createCosmCosmeticBuy'
             );
         }
 
@@ -1622,12 +1684,18 @@ class COSMApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($subject_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($subject_id_request));
+            } else {
+                $httpBody = $subject_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1682,14 +1750,15 @@ class COSMApi
      * Buy a dollar-priced cosmetic, paying in CBX.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmCosmeticBuyCbxRequest $create_cosm_cosmetic_buy_cbx_request create_cosm_cosmetic_buy_cbx_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\CreateCosmCosmeticBuyCbxResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCosmCosmeticBuyCbx($id)
+    public function createCosmCosmeticBuyCbx($id, $create_cosm_cosmetic_buy_cbx_request)
     {
-        list($response) = $this->createCosmCosmeticBuyCbxWithHttpInfo($id);
+        list($response) = $this->createCosmCosmeticBuyCbxWithHttpInfo($id, $create_cosm_cosmetic_buy_cbx_request);
         return $response;
     }
 
@@ -1699,14 +1768,15 @@ class COSMApi
      * Buy a dollar-priced cosmetic, paying in CBX.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmCosmeticBuyCbxRequest $create_cosm_cosmetic_buy_cbx_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\CreateCosmCosmeticBuyCbxResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCosmCosmeticBuyCbxWithHttpInfo($id)
+    public function createCosmCosmeticBuyCbxWithHttpInfo($id, $create_cosm_cosmetic_buy_cbx_request)
     {
-        $request = $this->createCosmCosmeticBuyCbxRequest($id);
+        $request = $this->createCosmCosmeticBuyCbxRequest($id, $create_cosm_cosmetic_buy_cbx_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1912,13 +1982,14 @@ class COSMApi
      * Buy a dollar-priced cosmetic, paying in CBX.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmCosmeticBuyCbxRequest $create_cosm_cosmetic_buy_cbx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmCosmeticBuyCbxAsync($id)
+    public function createCosmCosmeticBuyCbxAsync($id, $create_cosm_cosmetic_buy_cbx_request)
     {
-        return $this->createCosmCosmeticBuyCbxAsyncWithHttpInfo($id)
+        return $this->createCosmCosmeticBuyCbxAsyncWithHttpInfo($id, $create_cosm_cosmetic_buy_cbx_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1932,14 +2003,15 @@ class COSMApi
      * Buy a dollar-priced cosmetic, paying in CBX.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmCosmeticBuyCbxRequest $create_cosm_cosmetic_buy_cbx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmCosmeticBuyCbxAsyncWithHttpInfo($id)
+    public function createCosmCosmeticBuyCbxAsyncWithHttpInfo($id, $create_cosm_cosmetic_buy_cbx_request)
     {
         $returnType = '\Crossly\Model\Cosm\CreateCosmCosmeticBuyCbxResponse';
-        $request = $this->createCosmCosmeticBuyCbxRequest($id);
+        $request = $this->createCosmCosmeticBuyCbxRequest($id, $create_cosm_cosmetic_buy_cbx_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1978,16 +2050,23 @@ class COSMApi
      * Create request for operation 'createCosmCosmeticBuyCbx'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmCosmeticBuyCbxRequest $create_cosm_cosmetic_buy_cbx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCosmCosmeticBuyCbxRequest($id)
+    public function createCosmCosmeticBuyCbxRequest($id, $create_cosm_cosmetic_buy_cbx_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createCosmCosmeticBuyCbx'
+            );
+        }
+        // verify the required parameter 'create_cosm_cosmetic_buy_cbx_request' is set
+        if ($create_cosm_cosmetic_buy_cbx_request === null || (is_array($create_cosm_cosmetic_buy_cbx_request) && count($create_cosm_cosmetic_buy_cbx_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cosm_cosmetic_buy_cbx_request when calling createCosmCosmeticBuyCbx'
             );
         }
 
@@ -2017,12 +2096,18 @@ class COSMApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cosm_cosmetic_buy_cbx_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cosm_cosmetic_buy_cbx_request));
+            } else {
+                $httpBody = $create_cosm_cosmetic_buy_cbx_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2077,14 +2162,15 @@ class COSMApi
      * Claim a stake-exclusive cosmetic once tenure qualifies.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request subject_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\CreateCosmCosmeticClaimResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCosmCosmeticClaim($id)
+    public function createCosmCosmeticClaim($id, $subject_id_request)
     {
-        list($response) = $this->createCosmCosmeticClaimWithHttpInfo($id);
+        list($response) = $this->createCosmCosmeticClaimWithHttpInfo($id, $subject_id_request);
         return $response;
     }
 
@@ -2094,14 +2180,15 @@ class COSMApi
      * Claim a stake-exclusive cosmetic once tenure qualifies.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\CreateCosmCosmeticClaimResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCosmCosmeticClaimWithHttpInfo($id)
+    public function createCosmCosmeticClaimWithHttpInfo($id, $subject_id_request)
     {
-        $request = $this->createCosmCosmeticClaimRequest($id);
+        $request = $this->createCosmCosmeticClaimRequest($id, $subject_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2307,13 +2394,14 @@ class COSMApi
      * Claim a stake-exclusive cosmetic once tenure qualifies.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmCosmeticClaimAsync($id)
+    public function createCosmCosmeticClaimAsync($id, $subject_id_request)
     {
-        return $this->createCosmCosmeticClaimAsyncWithHttpInfo($id)
+        return $this->createCosmCosmeticClaimAsyncWithHttpInfo($id, $subject_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2327,14 +2415,15 @@ class COSMApi
      * Claim a stake-exclusive cosmetic once tenure qualifies.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmCosmeticClaimAsyncWithHttpInfo($id)
+    public function createCosmCosmeticClaimAsyncWithHttpInfo($id, $subject_id_request)
     {
         $returnType = '\Crossly\Model\Cosm\CreateCosmCosmeticClaimResponse';
-        $request = $this->createCosmCosmeticClaimRequest($id);
+        $request = $this->createCosmCosmeticClaimRequest($id, $subject_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2373,16 +2462,23 @@ class COSMApi
      * Create request for operation 'createCosmCosmeticClaim'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCosmCosmeticClaimRequest($id)
+    public function createCosmCosmeticClaimRequest($id, $subject_id_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createCosmCosmeticClaim'
+            );
+        }
+        // verify the required parameter 'subject_id_request' is set
+        if ($subject_id_request === null || (is_array($subject_id_request) && count($subject_id_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $subject_id_request when calling createCosmCosmeticClaim'
             );
         }
 
@@ -2412,12 +2508,18 @@ class COSMApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($subject_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($subject_id_request));
+            } else {
+                $httpBody = $subject_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2472,14 +2574,15 @@ class COSMApi
      * Fuse two cosmetics plus COSM into a rarer one.
      *
      * @param  string $recipe_id recipe_id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request subject_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\CreateCosmFusionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCosmFusion($recipe_id)
+    public function createCosmFusion($recipe_id, $subject_id_request)
     {
-        list($response) = $this->createCosmFusionWithHttpInfo($recipe_id);
+        list($response) = $this->createCosmFusionWithHttpInfo($recipe_id, $subject_id_request);
         return $response;
     }
 
@@ -2489,14 +2592,15 @@ class COSMApi
      * Fuse two cosmetics plus COSM into a rarer one.
      *
      * @param  string $recipe_id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\CreateCosmFusionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCosmFusionWithHttpInfo($recipe_id)
+    public function createCosmFusionWithHttpInfo($recipe_id, $subject_id_request)
     {
-        $request = $this->createCosmFusionRequest($recipe_id);
+        $request = $this->createCosmFusionRequest($recipe_id, $subject_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2702,13 +2806,14 @@ class COSMApi
      * Fuse two cosmetics plus COSM into a rarer one.
      *
      * @param  string $recipe_id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmFusionAsync($recipe_id)
+    public function createCosmFusionAsync($recipe_id, $subject_id_request)
     {
-        return $this->createCosmFusionAsyncWithHttpInfo($recipe_id)
+        return $this->createCosmFusionAsyncWithHttpInfo($recipe_id, $subject_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2722,14 +2827,15 @@ class COSMApi
      * Fuse two cosmetics plus COSM into a rarer one.
      *
      * @param  string $recipe_id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmFusionAsyncWithHttpInfo($recipe_id)
+    public function createCosmFusionAsyncWithHttpInfo($recipe_id, $subject_id_request)
     {
         $returnType = '\Crossly\Model\Cosm\CreateCosmFusionResponse';
-        $request = $this->createCosmFusionRequest($recipe_id);
+        $request = $this->createCosmFusionRequest($recipe_id, $subject_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2768,16 +2874,23 @@ class COSMApi
      * Create request for operation 'createCosmFusion'
      *
      * @param  string $recipe_id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCosmFusionRequest($recipe_id)
+    public function createCosmFusionRequest($recipe_id, $subject_id_request)
     {
         // verify the required parameter 'recipe_id' is set
         if ($recipe_id === null || (is_array($recipe_id) && count($recipe_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $recipe_id when calling createCosmFusion'
+            );
+        }
+        // verify the required parameter 'subject_id_request' is set
+        if ($subject_id_request === null || (is_array($subject_id_request) && count($subject_id_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $subject_id_request when calling createCosmFusion'
             );
         }
 
@@ -2807,12 +2920,18 @@ class COSMApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($subject_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($subject_id_request));
+            } else {
+                $httpBody = $subject_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2866,14 +2985,15 @@ class COSMApi
      *
      * Claim a vanity handle, burning COSM.
      *
+     * @param  \Crossly\Model\Cosm\CreateCosmHandleRequest $create_cosm_handle_request create_cosm_handle_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\CreateCosmHandleResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCosmHandle()
+    public function createCosmHandle($create_cosm_handle_request)
     {
-        list($response) = $this->createCosmHandleWithHttpInfo();
+        list($response) = $this->createCosmHandleWithHttpInfo($create_cosm_handle_request);
         return $response;
     }
 
@@ -2882,14 +3002,15 @@ class COSMApi
      *
      * Claim a vanity handle, burning COSM.
      *
+     * @param  \Crossly\Model\Cosm\CreateCosmHandleRequest $create_cosm_handle_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\CreateCosmHandleResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCosmHandleWithHttpInfo()
+    public function createCosmHandleWithHttpInfo($create_cosm_handle_request)
     {
-        $request = $this->createCosmHandleRequest();
+        $request = $this->createCosmHandleRequest($create_cosm_handle_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3094,13 +3215,14 @@ class COSMApi
      *
      * Claim a vanity handle, burning COSM.
      *
+     * @param  \Crossly\Model\Cosm\CreateCosmHandleRequest $create_cosm_handle_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmHandleAsync()
+    public function createCosmHandleAsync($create_cosm_handle_request)
     {
-        return $this->createCosmHandleAsyncWithHttpInfo()
+        return $this->createCosmHandleAsyncWithHttpInfo($create_cosm_handle_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3113,14 +3235,15 @@ class COSMApi
      *
      * Claim a vanity handle, burning COSM.
      *
+     * @param  \Crossly\Model\Cosm\CreateCosmHandleRequest $create_cosm_handle_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmHandleAsyncWithHttpInfo()
+    public function createCosmHandleAsyncWithHttpInfo($create_cosm_handle_request)
     {
         $returnType = '\Crossly\Model\Cosm\CreateCosmHandleResponse';
-        $request = $this->createCosmHandleRequest();
+        $request = $this->createCosmHandleRequest($create_cosm_handle_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3158,12 +3281,19 @@ class COSMApi
     /**
      * Create request for operation 'createCosmHandle'
      *
+     * @param  \Crossly\Model\Cosm\CreateCosmHandleRequest $create_cosm_handle_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCosmHandleRequest()
+    public function createCosmHandleRequest($create_cosm_handle_request)
     {
+        // verify the required parameter 'create_cosm_handle_request' is set
+        if ($create_cosm_handle_request === null || (is_array($create_cosm_handle_request) && count($create_cosm_handle_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cosm_handle_request when calling createCosmHandle'
+            );
+        }
 
         $resourcePath = '/v1/cosm/handles';
         $formParams = [];
@@ -3183,12 +3313,18 @@ class COSMApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cosm_handle_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cosm_handle_request));
+            } else {
+                $httpBody = $create_cosm_handle_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3242,14 +3378,15 @@ class COSMApi
      *
      * Request a withdrawal to your own proven wallet. REFUSES today.
      *
+     * @param  \Crossly\Model\Cosm\CreateCosmWithdrawalRequest $create_cosm_withdrawal_request create_cosm_withdrawal_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\CreateCosmWithdrawalResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCosmWithdrawal()
+    public function createCosmWithdrawal($create_cosm_withdrawal_request)
     {
-        list($response) = $this->createCosmWithdrawalWithHttpInfo();
+        list($response) = $this->createCosmWithdrawalWithHttpInfo($create_cosm_withdrawal_request);
         return $response;
     }
 
@@ -3258,14 +3395,15 @@ class COSMApi
      *
      * Request a withdrawal to your own proven wallet. REFUSES today.
      *
+     * @param  \Crossly\Model\Cosm\CreateCosmWithdrawalRequest $create_cosm_withdrawal_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\CreateCosmWithdrawalResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCosmWithdrawalWithHttpInfo()
+    public function createCosmWithdrawalWithHttpInfo($create_cosm_withdrawal_request)
     {
-        $request = $this->createCosmWithdrawalRequest();
+        $request = $this->createCosmWithdrawalRequest($create_cosm_withdrawal_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3470,13 +3608,14 @@ class COSMApi
      *
      * Request a withdrawal to your own proven wallet. REFUSES today.
      *
+     * @param  \Crossly\Model\Cosm\CreateCosmWithdrawalRequest $create_cosm_withdrawal_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmWithdrawalAsync()
+    public function createCosmWithdrawalAsync($create_cosm_withdrawal_request)
     {
-        return $this->createCosmWithdrawalAsyncWithHttpInfo()
+        return $this->createCosmWithdrawalAsyncWithHttpInfo($create_cosm_withdrawal_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3489,14 +3628,15 @@ class COSMApi
      *
      * Request a withdrawal to your own proven wallet. REFUSES today.
      *
+     * @param  \Crossly\Model\Cosm\CreateCosmWithdrawalRequest $create_cosm_withdrawal_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmWithdrawalAsyncWithHttpInfo()
+    public function createCosmWithdrawalAsyncWithHttpInfo($create_cosm_withdrawal_request)
     {
         $returnType = '\Crossly\Model\Cosm\CreateCosmWithdrawalResponse';
-        $request = $this->createCosmWithdrawalRequest();
+        $request = $this->createCosmWithdrawalRequest($create_cosm_withdrawal_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3534,12 +3674,19 @@ class COSMApi
     /**
      * Create request for operation 'createCosmWithdrawal'
      *
+     * @param  \Crossly\Model\Cosm\CreateCosmWithdrawalRequest $create_cosm_withdrawal_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCosmWithdrawalRequest()
+    public function createCosmWithdrawalRequest($create_cosm_withdrawal_request)
     {
+        // verify the required parameter 'create_cosm_withdrawal_request' is set
+        if ($create_cosm_withdrawal_request === null || (is_array($create_cosm_withdrawal_request) && count($create_cosm_withdrawal_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cosm_withdrawal_request when calling createCosmWithdrawal'
+            );
+        }
 
         $resourcePath = '/v1/cosm/withdrawals';
         $formParams = [];
@@ -3559,12 +3706,18 @@ class COSMApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cosm_withdrawal_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cosm_withdrawal_request));
+            } else {
+                $httpBody = $create_cosm_withdrawal_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3618,14 +3771,15 @@ class COSMApi
      *
      * Release a handle. NOTHING IS REFUNDED.
      *
+     * @param  \Crossly\Model\Cosm\DeleteCosmHandleRequest $delete_cosm_handle_request delete_cosm_handle_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\DeleteCosmHandleResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function deleteCosmHandle()
+    public function deleteCosmHandle($delete_cosm_handle_request = null)
     {
-        list($response) = $this->deleteCosmHandleWithHttpInfo();
+        list($response) = $this->deleteCosmHandleWithHttpInfo($delete_cosm_handle_request);
         return $response;
     }
 
@@ -3634,14 +3788,15 @@ class COSMApi
      *
      * Release a handle. NOTHING IS REFUNDED.
      *
+     * @param  \Crossly\Model\Cosm\DeleteCosmHandleRequest $delete_cosm_handle_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\DeleteCosmHandleResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function deleteCosmHandleWithHttpInfo()
+    public function deleteCosmHandleWithHttpInfo($delete_cosm_handle_request = null)
     {
-        $request = $this->deleteCosmHandleRequest();
+        $request = $this->deleteCosmHandleRequest($delete_cosm_handle_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3846,13 +4001,14 @@ class COSMApi
      *
      * Release a handle. NOTHING IS REFUNDED.
      *
+     * @param  \Crossly\Model\Cosm\DeleteCosmHandleRequest $delete_cosm_handle_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteCosmHandleAsync()
+    public function deleteCosmHandleAsync($delete_cosm_handle_request = null)
     {
-        return $this->deleteCosmHandleAsyncWithHttpInfo()
+        return $this->deleteCosmHandleAsyncWithHttpInfo($delete_cosm_handle_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3865,14 +4021,15 @@ class COSMApi
      *
      * Release a handle. NOTHING IS REFUNDED.
      *
+     * @param  \Crossly\Model\Cosm\DeleteCosmHandleRequest $delete_cosm_handle_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteCosmHandleAsyncWithHttpInfo()
+    public function deleteCosmHandleAsyncWithHttpInfo($delete_cosm_handle_request = null)
     {
         $returnType = '\Crossly\Model\Cosm\DeleteCosmHandleResponse';
-        $request = $this->deleteCosmHandleRequest();
+        $request = $this->deleteCosmHandleRequest($delete_cosm_handle_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3910,11 +4067,12 @@ class COSMApi
     /**
      * Create request for operation 'deleteCosmHandle'
      *
+     * @param  \Crossly\Model\Cosm\DeleteCosmHandleRequest $delete_cosm_handle_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function deleteCosmHandleRequest()
+    public function deleteCosmHandleRequest($delete_cosm_handle_request = null)
     {
 
         $resourcePath = '/v1/cosm/handles';
@@ -3935,12 +4093,18 @@ class COSMApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($delete_cosm_handle_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($delete_cosm_handle_request));
+            } else {
+                $httpBody = $delete_cosm_handle_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3995,14 +4159,15 @@ class COSMApi
      * Stop repricing. The current ask stays where it is.
      *
      * @param  string $listing_id listing_id (required)
+     * @param  \Crossly\Model\Cosm\DeleteCosmPegRequest $delete_cosm_peg_request delete_cosm_peg_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\DeleteCosmPegResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function deleteCosmPeg($listing_id)
+    public function deleteCosmPeg($listing_id, $delete_cosm_peg_request = null)
     {
-        list($response) = $this->deleteCosmPegWithHttpInfo($listing_id);
+        list($response) = $this->deleteCosmPegWithHttpInfo($listing_id, $delete_cosm_peg_request);
         return $response;
     }
 
@@ -4012,14 +4177,15 @@ class COSMApi
      * Stop repricing. The current ask stays where it is.
      *
      * @param  string $listing_id (required)
+     * @param  \Crossly\Model\Cosm\DeleteCosmPegRequest $delete_cosm_peg_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\DeleteCosmPegResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function deleteCosmPegWithHttpInfo($listing_id)
+    public function deleteCosmPegWithHttpInfo($listing_id, $delete_cosm_peg_request = null)
     {
-        $request = $this->deleteCosmPegRequest($listing_id);
+        $request = $this->deleteCosmPegRequest($listing_id, $delete_cosm_peg_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4225,13 +4391,14 @@ class COSMApi
      * Stop repricing. The current ask stays where it is.
      *
      * @param  string $listing_id (required)
+     * @param  \Crossly\Model\Cosm\DeleteCosmPegRequest $delete_cosm_peg_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteCosmPegAsync($listing_id)
+    public function deleteCosmPegAsync($listing_id, $delete_cosm_peg_request = null)
     {
-        return $this->deleteCosmPegAsyncWithHttpInfo($listing_id)
+        return $this->deleteCosmPegAsyncWithHttpInfo($listing_id, $delete_cosm_peg_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4245,14 +4412,15 @@ class COSMApi
      * Stop repricing. The current ask stays where it is.
      *
      * @param  string $listing_id (required)
+     * @param  \Crossly\Model\Cosm\DeleteCosmPegRequest $delete_cosm_peg_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteCosmPegAsyncWithHttpInfo($listing_id)
+    public function deleteCosmPegAsyncWithHttpInfo($listing_id, $delete_cosm_peg_request = null)
     {
         $returnType = '\Crossly\Model\Cosm\DeleteCosmPegResponse';
-        $request = $this->deleteCosmPegRequest($listing_id);
+        $request = $this->deleteCosmPegRequest($listing_id, $delete_cosm_peg_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4291,11 +4459,12 @@ class COSMApi
      * Create request for operation 'deleteCosmPeg'
      *
      * @param  string $listing_id (required)
+     * @param  \Crossly\Model\Cosm\DeleteCosmPegRequest $delete_cosm_peg_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function deleteCosmPegRequest($listing_id)
+    public function deleteCosmPegRequest($listing_id, $delete_cosm_peg_request = null)
     {
         // verify the required parameter 'listing_id' is set
         if ($listing_id === null || (is_array($listing_id) && count($listing_id) === 0)) {
@@ -4330,12 +4499,18 @@ class COSMApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($delete_cosm_peg_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($delete_cosm_peg_request));
+            } else {
+                $httpBody = $delete_cosm_peg_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4390,14 +4565,15 @@ class COSMApi
      * A Merkle inclusion proof for one subject, against a published root.
      *
      * @param  string $id id (required)
+     * @param  string $subject_id subject_id (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\GetCosmAttestationProofResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getCosmAttestationProof($id)
+    public function getCosmAttestationProof($id, $subject_id)
     {
-        list($response) = $this->getCosmAttestationProofWithHttpInfo($id);
+        list($response) = $this->getCosmAttestationProofWithHttpInfo($id, $subject_id);
         return $response;
     }
 
@@ -4407,14 +4583,15 @@ class COSMApi
      * A Merkle inclusion proof for one subject, against a published root.
      *
      * @param  string $id (required)
+     * @param  string $subject_id (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\GetCosmAttestationProofResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getCosmAttestationProofWithHttpInfo($id)
+    public function getCosmAttestationProofWithHttpInfo($id, $subject_id)
     {
-        $request = $this->getCosmAttestationProofRequest($id);
+        $request = $this->getCosmAttestationProofRequest($id, $subject_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4620,13 +4797,14 @@ class COSMApi
      * A Merkle inclusion proof for one subject, against a published root.
      *
      * @param  string $id (required)
+     * @param  string $subject_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getCosmAttestationProofAsync($id)
+    public function getCosmAttestationProofAsync($id, $subject_id)
     {
-        return $this->getCosmAttestationProofAsyncWithHttpInfo($id)
+        return $this->getCosmAttestationProofAsyncWithHttpInfo($id, $subject_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4640,14 +4818,15 @@ class COSMApi
      * A Merkle inclusion proof for one subject, against a published root.
      *
      * @param  string $id (required)
+     * @param  string $subject_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getCosmAttestationProofAsyncWithHttpInfo($id)
+    public function getCosmAttestationProofAsyncWithHttpInfo($id, $subject_id)
     {
         $returnType = '\Crossly\Model\Cosm\GetCosmAttestationProofResponse';
-        $request = $this->getCosmAttestationProofRequest($id);
+        $request = $this->getCosmAttestationProofRequest($id, $subject_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4686,16 +4865,23 @@ class COSMApi
      * Create request for operation 'getCosmAttestationProof'
      *
      * @param  string $id (required)
+     * @param  string $subject_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getCosmAttestationProofRequest($id)
+    public function getCosmAttestationProofRequest($id, $subject_id)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling getCosmAttestationProof'
+            );
+        }
+        // verify the required parameter 'subject_id' is set
+        if ($subject_id === null || (is_array($subject_id) && count($subject_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $subject_id when calling getCosmAttestationProof'
             );
         }
 
@@ -4706,6 +4892,17 @@ class COSMApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($subject_id !== null) {
+            if('form' === 'form' && is_array($subject_id)) {
+                foreach($subject_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['subjectId'] = $subject_id;
+            }
+        }
 
 
         // path params
@@ -5160,14 +5357,15 @@ class COSMApi
      *
      * A subject&#39;s COSM balance and the earn rate in force.
      *
+     * @param  string $subject_id subject_id (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\GetCosmBalanceResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getCosmBalance()
+    public function getCosmBalance($subject_id)
     {
-        list($response) = $this->getCosmBalanceWithHttpInfo();
+        list($response) = $this->getCosmBalanceWithHttpInfo($subject_id);
         return $response;
     }
 
@@ -5176,14 +5374,15 @@ class COSMApi
      *
      * A subject&#39;s COSM balance and the earn rate in force.
      *
+     * @param  string $subject_id (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\GetCosmBalanceResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getCosmBalanceWithHttpInfo()
+    public function getCosmBalanceWithHttpInfo($subject_id)
     {
-        $request = $this->getCosmBalanceRequest();
+        $request = $this->getCosmBalanceRequest($subject_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5388,13 +5587,14 @@ class COSMApi
      *
      * A subject&#39;s COSM balance and the earn rate in force.
      *
+     * @param  string $subject_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getCosmBalanceAsync()
+    public function getCosmBalanceAsync($subject_id)
     {
-        return $this->getCosmBalanceAsyncWithHttpInfo()
+        return $this->getCosmBalanceAsyncWithHttpInfo($subject_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5407,14 +5607,15 @@ class COSMApi
      *
      * A subject&#39;s COSM balance and the earn rate in force.
      *
+     * @param  string $subject_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getCosmBalanceAsyncWithHttpInfo()
+    public function getCosmBalanceAsyncWithHttpInfo($subject_id)
     {
         $returnType = '\Crossly\Model\Cosm\GetCosmBalanceResponse';
-        $request = $this->getCosmBalanceRequest();
+        $request = $this->getCosmBalanceRequest($subject_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5452,12 +5653,19 @@ class COSMApi
     /**
      * Create request for operation 'getCosmBalance'
      *
+     * @param  string $subject_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getCosmBalanceRequest()
+    public function getCosmBalanceRequest($subject_id)
     {
+        // verify the required parameter 'subject_id' is set
+        if ($subject_id === null || (is_array($subject_id) && count($subject_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $subject_id when calling getCosmBalance'
+            );
+        }
 
         $resourcePath = '/v1/cosm/balance';
         $formParams = [];
@@ -5466,6 +5674,17 @@ class COSMApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($subject_id !== null) {
+            if('form' === 'form' && is_array($subject_id)) {
+                foreach($subject_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['subjectId'] = $subject_id;
+            }
+        }
 
 
 
@@ -5536,14 +5755,15 @@ class COSMApi
      *
      * What one shop-employee conversation will cost, in COSM.
      *
+     * @param  float $total_cents total_cents (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\GetCosmEmployeeFeeQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getCosmEmployeeFeeQuote()
+    public function getCosmEmployeeFeeQuote($total_cents)
     {
-        list($response) = $this->getCosmEmployeeFeeQuoteWithHttpInfo();
+        list($response) = $this->getCosmEmployeeFeeQuoteWithHttpInfo($total_cents);
         return $response;
     }
 
@@ -5552,14 +5772,15 @@ class COSMApi
      *
      * What one shop-employee conversation will cost, in COSM.
      *
+     * @param  float $total_cents (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\GetCosmEmployeeFeeQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getCosmEmployeeFeeQuoteWithHttpInfo()
+    public function getCosmEmployeeFeeQuoteWithHttpInfo($total_cents)
     {
-        $request = $this->getCosmEmployeeFeeQuoteRequest();
+        $request = $this->getCosmEmployeeFeeQuoteRequest($total_cents);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5764,13 +5985,14 @@ class COSMApi
      *
      * What one shop-employee conversation will cost, in COSM.
      *
+     * @param  float $total_cents (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getCosmEmployeeFeeQuoteAsync()
+    public function getCosmEmployeeFeeQuoteAsync($total_cents)
     {
-        return $this->getCosmEmployeeFeeQuoteAsyncWithHttpInfo()
+        return $this->getCosmEmployeeFeeQuoteAsyncWithHttpInfo($total_cents)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5783,14 +6005,15 @@ class COSMApi
      *
      * What one shop-employee conversation will cost, in COSM.
      *
+     * @param  float $total_cents (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getCosmEmployeeFeeQuoteAsyncWithHttpInfo()
+    public function getCosmEmployeeFeeQuoteAsyncWithHttpInfo($total_cents)
     {
         $returnType = '\Crossly\Model\Cosm\GetCosmEmployeeFeeQuoteResponse';
-        $request = $this->getCosmEmployeeFeeQuoteRequest();
+        $request = $this->getCosmEmployeeFeeQuoteRequest($total_cents);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5828,12 +6051,19 @@ class COSMApi
     /**
      * Create request for operation 'getCosmEmployeeFeeQuote'
      *
+     * @param  float $total_cents (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getCosmEmployeeFeeQuoteRequest()
+    public function getCosmEmployeeFeeQuoteRequest($total_cents)
     {
+        // verify the required parameter 'total_cents' is set
+        if ($total_cents === null || (is_array($total_cents) && count($total_cents) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $total_cents when calling getCosmEmployeeFeeQuote'
+            );
+        }
 
         $resourcePath = '/v1/cosm/employee/fee-quote';
         $formParams = [];
@@ -5842,6 +6072,17 @@ class COSMApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($total_cents !== null) {
+            if('form' === 'form' && is_array($total_cents)) {
+                foreach($total_cents as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['totalCents'] = $total_cents;
+            }
+        }
 
 
 
@@ -6307,14 +6548,15 @@ class COSMApi
      *
      * How long a subject has held a stake continuously, in days.
      *
+     * @param  string $subject_id subject_id (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\GetCosmStakeTenureResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getCosmStakeTenure()
+    public function getCosmStakeTenure($subject_id)
     {
-        list($response) = $this->getCosmStakeTenureWithHttpInfo();
+        list($response) = $this->getCosmStakeTenureWithHttpInfo($subject_id);
         return $response;
     }
 
@@ -6323,14 +6565,15 @@ class COSMApi
      *
      * How long a subject has held a stake continuously, in days.
      *
+     * @param  string $subject_id (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\GetCosmStakeTenureResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getCosmStakeTenureWithHttpInfo()
+    public function getCosmStakeTenureWithHttpInfo($subject_id)
     {
-        $request = $this->getCosmStakeTenureRequest();
+        $request = $this->getCosmStakeTenureRequest($subject_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6535,13 +6778,14 @@ class COSMApi
      *
      * How long a subject has held a stake continuously, in days.
      *
+     * @param  string $subject_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getCosmStakeTenureAsync()
+    public function getCosmStakeTenureAsync($subject_id)
     {
-        return $this->getCosmStakeTenureAsyncWithHttpInfo()
+        return $this->getCosmStakeTenureAsyncWithHttpInfo($subject_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6554,14 +6798,15 @@ class COSMApi
      *
      * How long a subject has held a stake continuously, in days.
      *
+     * @param  string $subject_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getCosmStakeTenureAsyncWithHttpInfo()
+    public function getCosmStakeTenureAsyncWithHttpInfo($subject_id)
     {
         $returnType = '\Crossly\Model\Cosm\GetCosmStakeTenureResponse';
-        $request = $this->getCosmStakeTenureRequest();
+        $request = $this->getCosmStakeTenureRequest($subject_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6599,12 +6844,19 @@ class COSMApi
     /**
      * Create request for operation 'getCosmStakeTenure'
      *
+     * @param  string $subject_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getCosmStakeTenureRequest()
+    public function getCosmStakeTenureRequest($subject_id)
     {
+        // verify the required parameter 'subject_id' is set
+        if ($subject_id === null || (is_array($subject_id) && count($subject_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $subject_id when calling getCosmStakeTenure'
+            );
+        }
 
         $resourcePath = '/v1/cosm/stake-tenure';
         $formParams = [];
@@ -6613,6 +6865,17 @@ class COSMApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($subject_id !== null) {
+            if('form' === 'form' && is_array($subject_id)) {
+                foreach($subject_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['subjectId'] = $subject_id;
+            }
+        }
 
 
 
@@ -7059,14 +7322,16 @@ class COSMApi
      *
      * Published Merkle commitments. What you can check instead of trusting us.
      *
+     * @param  string $kind kind (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\ListCosmAttestationsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listCosmAttestations()
+    public function listCosmAttestations($kind = null, $limit = null)
     {
-        list($response) = $this->listCosmAttestationsWithHttpInfo();
+        list($response) = $this->listCosmAttestationsWithHttpInfo($kind, $limit);
         return $response;
     }
 
@@ -7075,14 +7340,16 @@ class COSMApi
      *
      * Published Merkle commitments. What you can check instead of trusting us.
      *
+     * @param  string $kind (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\ListCosmAttestationsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listCosmAttestationsWithHttpInfo()
+    public function listCosmAttestationsWithHttpInfo($kind = null, $limit = null)
     {
-        $request = $this->listCosmAttestationsRequest();
+        $request = $this->listCosmAttestationsRequest($kind, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7287,13 +7554,15 @@ class COSMApi
      *
      * Published Merkle commitments. What you can check instead of trusting us.
      *
+     * @param  string $kind (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCosmAttestationsAsync()
+    public function listCosmAttestationsAsync($kind = null, $limit = null)
     {
-        return $this->listCosmAttestationsAsyncWithHttpInfo()
+        return $this->listCosmAttestationsAsyncWithHttpInfo($kind, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7306,14 +7575,16 @@ class COSMApi
      *
      * Published Merkle commitments. What you can check instead of trusting us.
      *
+     * @param  string $kind (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCosmAttestationsAsyncWithHttpInfo()
+    public function listCosmAttestationsAsyncWithHttpInfo($kind = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Cosm\ListCosmAttestationsResponse';
-        $request = $this->listCosmAttestationsRequest();
+        $request = $this->listCosmAttestationsRequest($kind, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7351,11 +7622,13 @@ class COSMApi
     /**
      * Create request for operation 'listCosmAttestations'
      *
+     * @param  string $kind (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listCosmAttestationsRequest()
+    public function listCosmAttestationsRequest($kind = null, $limit = null)
     {
 
         $resourcePath = '/v1/cosm/attestations';
@@ -7365,6 +7638,28 @@ class COSMApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($kind !== null) {
+            if('form' === 'form' && is_array($kind)) {
+                foreach($kind as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['kind'] = $kind;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -7435,14 +7730,15 @@ class COSMApi
      *
      * Open auction listings, priced in COSM.
      *
+     * @param  string $cosmetic_id cosmetic_id (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\ListCosmAuctionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listCosmAuction()
+    public function listCosmAuction($cosmetic_id = null)
     {
-        list($response) = $this->listCosmAuctionWithHttpInfo();
+        list($response) = $this->listCosmAuctionWithHttpInfo($cosmetic_id);
         return $response;
     }
 
@@ -7451,14 +7747,15 @@ class COSMApi
      *
      * Open auction listings, priced in COSM.
      *
+     * @param  string $cosmetic_id (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\ListCosmAuctionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listCosmAuctionWithHttpInfo()
+    public function listCosmAuctionWithHttpInfo($cosmetic_id = null)
     {
-        $request = $this->listCosmAuctionRequest();
+        $request = $this->listCosmAuctionRequest($cosmetic_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7663,13 +7960,14 @@ class COSMApi
      *
      * Open auction listings, priced in COSM.
      *
+     * @param  string $cosmetic_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCosmAuctionAsync()
+    public function listCosmAuctionAsync($cosmetic_id = null)
     {
-        return $this->listCosmAuctionAsyncWithHttpInfo()
+        return $this->listCosmAuctionAsyncWithHttpInfo($cosmetic_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7682,14 +7980,15 @@ class COSMApi
      *
      * Open auction listings, priced in COSM.
      *
+     * @param  string $cosmetic_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCosmAuctionAsyncWithHttpInfo()
+    public function listCosmAuctionAsyncWithHttpInfo($cosmetic_id = null)
     {
         $returnType = '\Crossly\Model\Cosm\ListCosmAuctionResponse';
-        $request = $this->listCosmAuctionRequest();
+        $request = $this->listCosmAuctionRequest($cosmetic_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7727,11 +8026,12 @@ class COSMApi
     /**
      * Create request for operation 'listCosmAuction'
      *
+     * @param  string $cosmetic_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listCosmAuctionRequest()
+    public function listCosmAuctionRequest($cosmetic_id = null)
     {
 
         $resourcePath = '/v1/cosm/auction';
@@ -7741,6 +8041,17 @@ class COSMApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($cosmetic_id !== null) {
+            if('form' === 'form' && is_array($cosmetic_id)) {
+                foreach($cosmetic_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['cosmeticId'] = $cosmetic_id;
+            }
+        }
 
 
 
@@ -7811,14 +8122,16 @@ class COSMApi
      *
      * The cosmetics catalogue.
      *
+     * @param  string $tier tier (optional)
+     * @param  string $slot slot (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\ListCosmCosmeticsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listCosmCosmetics()
+    public function listCosmCosmetics($tier = null, $slot = null)
     {
-        list($response) = $this->listCosmCosmeticsWithHttpInfo();
+        list($response) = $this->listCosmCosmeticsWithHttpInfo($tier, $slot);
         return $response;
     }
 
@@ -7827,14 +8140,16 @@ class COSMApi
      *
      * The cosmetics catalogue.
      *
+     * @param  string $tier (optional)
+     * @param  string $slot (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\ListCosmCosmeticsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listCosmCosmeticsWithHttpInfo()
+    public function listCosmCosmeticsWithHttpInfo($tier = null, $slot = null)
     {
-        $request = $this->listCosmCosmeticsRequest();
+        $request = $this->listCosmCosmeticsRequest($tier, $slot);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8039,13 +8354,15 @@ class COSMApi
      *
      * The cosmetics catalogue.
      *
+     * @param  string $tier (optional)
+     * @param  string $slot (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCosmCosmeticsAsync()
+    public function listCosmCosmeticsAsync($tier = null, $slot = null)
     {
-        return $this->listCosmCosmeticsAsyncWithHttpInfo()
+        return $this->listCosmCosmeticsAsyncWithHttpInfo($tier, $slot)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8058,14 +8375,16 @@ class COSMApi
      *
      * The cosmetics catalogue.
      *
+     * @param  string $tier (optional)
+     * @param  string $slot (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCosmCosmeticsAsyncWithHttpInfo()
+    public function listCosmCosmeticsAsyncWithHttpInfo($tier = null, $slot = null)
     {
         $returnType = '\Crossly\Model\Cosm\ListCosmCosmeticsResponse';
-        $request = $this->listCosmCosmeticsRequest();
+        $request = $this->listCosmCosmeticsRequest($tier, $slot);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8103,11 +8422,13 @@ class COSMApi
     /**
      * Create request for operation 'listCosmCosmetics'
      *
+     * @param  string $tier (optional)
+     * @param  string $slot (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listCosmCosmeticsRequest()
+    public function listCosmCosmeticsRequest($tier = null, $slot = null)
     {
 
         $resourcePath = '/v1/cosm/cosmetics';
@@ -8117,6 +8438,28 @@ class COSMApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($tier !== null) {
+            if('form' === 'form' && is_array($tier)) {
+                foreach($tier as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['tier'] = $tier;
+            }
+        }
+        // query params
+        if ($slot !== null) {
+            if('form' === 'form' && is_array($slot)) {
+                foreach($slot as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['slot'] = $slot;
+            }
+        }
 
 
 
@@ -8563,14 +8906,15 @@ class COSMApi
      *
      * Cosmetics a subject holds.
      *
+     * @param  string $subject_id subject_id (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\ListCosmInventoryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listCosmInventory()
+    public function listCosmInventory($subject_id)
     {
-        list($response) = $this->listCosmInventoryWithHttpInfo();
+        list($response) = $this->listCosmInventoryWithHttpInfo($subject_id);
         return $response;
     }
 
@@ -8579,14 +8923,15 @@ class COSMApi
      *
      * Cosmetics a subject holds.
      *
+     * @param  string $subject_id (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\ListCosmInventoryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listCosmInventoryWithHttpInfo()
+    public function listCosmInventoryWithHttpInfo($subject_id)
     {
-        $request = $this->listCosmInventoryRequest();
+        $request = $this->listCosmInventoryRequest($subject_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8791,13 +9136,14 @@ class COSMApi
      *
      * Cosmetics a subject holds.
      *
+     * @param  string $subject_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCosmInventoryAsync()
+    public function listCosmInventoryAsync($subject_id)
     {
-        return $this->listCosmInventoryAsyncWithHttpInfo()
+        return $this->listCosmInventoryAsyncWithHttpInfo($subject_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8810,14 +9156,15 @@ class COSMApi
      *
      * Cosmetics a subject holds.
      *
+     * @param  string $subject_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCosmInventoryAsyncWithHttpInfo()
+    public function listCosmInventoryAsyncWithHttpInfo($subject_id)
     {
         $returnType = '\Crossly\Model\Cosm\ListCosmInventoryResponse';
-        $request = $this->listCosmInventoryRequest();
+        $request = $this->listCosmInventoryRequest($subject_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8855,12 +9202,19 @@ class COSMApi
     /**
      * Create request for operation 'listCosmInventory'
      *
+     * @param  string $subject_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listCosmInventoryRequest()
+    public function listCosmInventoryRequest($subject_id)
     {
+        // verify the required parameter 'subject_id' is set
+        if ($subject_id === null || (is_array($subject_id) && count($subject_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $subject_id when calling listCosmInventory'
+            );
+        }
 
         $resourcePath = '/v1/cosm/inventory';
         $formParams = [];
@@ -8869,6 +9223,17 @@ class COSMApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($subject_id !== null) {
+            if('form' === 'form' && is_array($subject_id)) {
+                foreach($subject_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['subjectId'] = $subject_id;
+            }
+        }
 
 
 
@@ -8939,14 +9304,15 @@ class COSMApi
      *
      * CBX-pegged listings and why each last moved.
      *
+     * @param  string $seller_user_id seller_user_id (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\ListCosmPegsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listCosmPegs()
+    public function listCosmPegs($seller_user_id)
     {
-        list($response) = $this->listCosmPegsWithHttpInfo();
+        list($response) = $this->listCosmPegsWithHttpInfo($seller_user_id);
         return $response;
     }
 
@@ -8955,14 +9321,15 @@ class COSMApi
      *
      * CBX-pegged listings and why each last moved.
      *
+     * @param  string $seller_user_id (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\ListCosmPegsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listCosmPegsWithHttpInfo()
+    public function listCosmPegsWithHttpInfo($seller_user_id)
     {
-        $request = $this->listCosmPegsRequest();
+        $request = $this->listCosmPegsRequest($seller_user_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9167,13 +9534,14 @@ class COSMApi
      *
      * CBX-pegged listings and why each last moved.
      *
+     * @param  string $seller_user_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCosmPegsAsync()
+    public function listCosmPegsAsync($seller_user_id)
     {
-        return $this->listCosmPegsAsyncWithHttpInfo()
+        return $this->listCosmPegsAsyncWithHttpInfo($seller_user_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9186,14 +9554,15 @@ class COSMApi
      *
      * CBX-pegged listings and why each last moved.
      *
+     * @param  string $seller_user_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCosmPegsAsyncWithHttpInfo()
+    public function listCosmPegsAsyncWithHttpInfo($seller_user_id)
     {
         $returnType = '\Crossly\Model\Cosm\ListCosmPegsResponse';
-        $request = $this->listCosmPegsRequest();
+        $request = $this->listCosmPegsRequest($seller_user_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9231,12 +9600,19 @@ class COSMApi
     /**
      * Create request for operation 'listCosmPegs'
      *
+     * @param  string $seller_user_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listCosmPegsRequest()
+    public function listCosmPegsRequest($seller_user_id)
     {
+        // verify the required parameter 'seller_user_id' is set
+        if ($seller_user_id === null || (is_array($seller_user_id) && count($seller_user_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $seller_user_id when calling listCosmPegs'
+            );
+        }
 
         $resourcePath = '/v1/cosm/pegs';
         $formParams = [];
@@ -9245,6 +9621,17 @@ class COSMApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($seller_user_id !== null) {
+            if('form' === 'form' && is_array($seller_user_id)) {
+                foreach($seller_user_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['sellerUserId'] = $seller_user_id;
+            }
+        }
 
 
 
@@ -10067,14 +10454,15 @@ class COSMApi
      *
      * Which spatial cosmetic values this subject may apply.
      *
+     * @param  string $subject_id subject_id (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\ListCosmUnlocksResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listCosmUnlocks()
+    public function listCosmUnlocks($subject_id)
     {
-        list($response) = $this->listCosmUnlocksWithHttpInfo();
+        list($response) = $this->listCosmUnlocksWithHttpInfo($subject_id);
         return $response;
     }
 
@@ -10083,14 +10471,15 @@ class COSMApi
      *
      * Which spatial cosmetic values this subject may apply.
      *
+     * @param  string $subject_id (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\ListCosmUnlocksResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listCosmUnlocksWithHttpInfo()
+    public function listCosmUnlocksWithHttpInfo($subject_id)
     {
-        $request = $this->listCosmUnlocksRequest();
+        $request = $this->listCosmUnlocksRequest($subject_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10295,13 +10684,14 @@ class COSMApi
      *
      * Which spatial cosmetic values this subject may apply.
      *
+     * @param  string $subject_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCosmUnlocksAsync()
+    public function listCosmUnlocksAsync($subject_id)
     {
-        return $this->listCosmUnlocksAsyncWithHttpInfo()
+        return $this->listCosmUnlocksAsyncWithHttpInfo($subject_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10314,14 +10704,15 @@ class COSMApi
      *
      * Which spatial cosmetic values this subject may apply.
      *
+     * @param  string $subject_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCosmUnlocksAsyncWithHttpInfo()
+    public function listCosmUnlocksAsyncWithHttpInfo($subject_id)
     {
         $returnType = '\Crossly\Model\Cosm\ListCosmUnlocksResponse';
-        $request = $this->listCosmUnlocksRequest();
+        $request = $this->listCosmUnlocksRequest($subject_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -10359,12 +10750,19 @@ class COSMApi
     /**
      * Create request for operation 'listCosmUnlocks'
      *
+     * @param  string $subject_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listCosmUnlocksRequest()
+    public function listCosmUnlocksRequest($subject_id)
     {
+        // verify the required parameter 'subject_id' is set
+        if ($subject_id === null || (is_array($subject_id) && count($subject_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $subject_id when calling listCosmUnlocks'
+            );
+        }
 
         $resourcePath = '/v1/cosm/unlocks';
         $formParams = [];
@@ -10373,6 +10771,17 @@ class COSMApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($subject_id !== null) {
+            if('form' === 'form' && is_array($subject_id)) {
+                foreach($subject_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['subjectId'] = $subject_id;
+            }
+        }
 
 
 
@@ -10443,14 +10852,15 @@ class COSMApi
      *
      * Withdrawal history, and whether withdrawals are open at all.
      *
+     * @param  string $subject_id subject_id (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\ListCosmWithdrawalsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listCosmWithdrawals()
+    public function listCosmWithdrawals($subject_id)
     {
-        list($response) = $this->listCosmWithdrawalsWithHttpInfo();
+        list($response) = $this->listCosmWithdrawalsWithHttpInfo($subject_id);
         return $response;
     }
 
@@ -10459,14 +10869,15 @@ class COSMApi
      *
      * Withdrawal history, and whether withdrawals are open at all.
      *
+     * @param  string $subject_id (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\ListCosmWithdrawalsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listCosmWithdrawalsWithHttpInfo()
+    public function listCosmWithdrawalsWithHttpInfo($subject_id)
     {
-        $request = $this->listCosmWithdrawalsRequest();
+        $request = $this->listCosmWithdrawalsRequest($subject_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10671,13 +11082,14 @@ class COSMApi
      *
      * Withdrawal history, and whether withdrawals are open at all.
      *
+     * @param  string $subject_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCosmWithdrawalsAsync()
+    public function listCosmWithdrawalsAsync($subject_id)
     {
-        return $this->listCosmWithdrawalsAsyncWithHttpInfo()
+        return $this->listCosmWithdrawalsAsyncWithHttpInfo($subject_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10690,14 +11102,15 @@ class COSMApi
      *
      * Withdrawal history, and whether withdrawals are open at all.
      *
+     * @param  string $subject_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCosmWithdrawalsAsyncWithHttpInfo()
+    public function listCosmWithdrawalsAsyncWithHttpInfo($subject_id)
     {
         $returnType = '\Crossly\Model\Cosm\ListCosmWithdrawalsResponse';
-        $request = $this->listCosmWithdrawalsRequest();
+        $request = $this->listCosmWithdrawalsRequest($subject_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -10735,12 +11148,19 @@ class COSMApi
     /**
      * Create request for operation 'listCosmWithdrawals'
      *
+     * @param  string $subject_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listCosmWithdrawalsRequest()
+    public function listCosmWithdrawalsRequest($subject_id)
     {
+        // verify the required parameter 'subject_id' is set
+        if ($subject_id === null || (is_array($subject_id) && count($subject_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $subject_id when calling listCosmWithdrawals'
+            );
+        }
 
         $resourcePath = '/v1/cosm/withdrawals';
         $formParams = [];
@@ -10749,6 +11169,17 @@ class COSMApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($subject_id !== null) {
+            if('form' === 'form' && is_array($subject_id)) {
+                foreach($subject_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['subjectId'] = $subject_id;
+            }
+        }
 
 
 
@@ -10820,14 +11251,15 @@ class COSMApi
      * Set (or clear) what a cosmetic unlocks spatially.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Cosm\UpdateCosmCosmeticUnlockRequest $update_cosm_cosmetic_unlock_request update_cosm_cosmetic_unlock_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\UpdateCosmCosmeticUnlockResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateCosmCosmeticUnlock($id)
+    public function updateCosmCosmeticUnlock($id, $update_cosm_cosmetic_unlock_request)
     {
-        list($response) = $this->updateCosmCosmeticUnlockWithHttpInfo($id);
+        list($response) = $this->updateCosmCosmeticUnlockWithHttpInfo($id, $update_cosm_cosmetic_unlock_request);
         return $response;
     }
 
@@ -10837,14 +11269,15 @@ class COSMApi
      * Set (or clear) what a cosmetic unlocks spatially.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Cosm\UpdateCosmCosmeticUnlockRequest $update_cosm_cosmetic_unlock_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\UpdateCosmCosmeticUnlockResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateCosmCosmeticUnlockWithHttpInfo($id)
+    public function updateCosmCosmeticUnlockWithHttpInfo($id, $update_cosm_cosmetic_unlock_request)
     {
-        $request = $this->updateCosmCosmeticUnlockRequest($id);
+        $request = $this->updateCosmCosmeticUnlockRequest($id, $update_cosm_cosmetic_unlock_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11050,13 +11483,14 @@ class COSMApi
      * Set (or clear) what a cosmetic unlocks spatially.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Cosm\UpdateCosmCosmeticUnlockRequest $update_cosm_cosmetic_unlock_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateCosmCosmeticUnlockAsync($id)
+    public function updateCosmCosmeticUnlockAsync($id, $update_cosm_cosmetic_unlock_request)
     {
-        return $this->updateCosmCosmeticUnlockAsyncWithHttpInfo($id)
+        return $this->updateCosmCosmeticUnlockAsyncWithHttpInfo($id, $update_cosm_cosmetic_unlock_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11070,14 +11504,15 @@ class COSMApi
      * Set (or clear) what a cosmetic unlocks spatially.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Cosm\UpdateCosmCosmeticUnlockRequest $update_cosm_cosmetic_unlock_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateCosmCosmeticUnlockAsyncWithHttpInfo($id)
+    public function updateCosmCosmeticUnlockAsyncWithHttpInfo($id, $update_cosm_cosmetic_unlock_request)
     {
         $returnType = '\Crossly\Model\Cosm\UpdateCosmCosmeticUnlockResponse';
-        $request = $this->updateCosmCosmeticUnlockRequest($id);
+        $request = $this->updateCosmCosmeticUnlockRequest($id, $update_cosm_cosmetic_unlock_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11116,16 +11551,23 @@ class COSMApi
      * Create request for operation 'updateCosmCosmeticUnlock'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Cosm\UpdateCosmCosmeticUnlockRequest $update_cosm_cosmetic_unlock_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateCosmCosmeticUnlockRequest($id)
+    public function updateCosmCosmeticUnlockRequest($id, $update_cosm_cosmetic_unlock_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateCosmCosmeticUnlock'
+            );
+        }
+        // verify the required parameter 'update_cosm_cosmetic_unlock_request' is set
+        if ($update_cosm_cosmetic_unlock_request === null || (is_array($update_cosm_cosmetic_unlock_request) && count($update_cosm_cosmetic_unlock_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_cosm_cosmetic_unlock_request when calling updateCosmCosmeticUnlock'
             );
         }
 
@@ -11155,12 +11597,18 @@ class COSMApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_cosm_cosmetic_unlock_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_cosm_cosmetic_unlock_request));
+            } else {
+                $httpBody = $update_cosm_cosmetic_unlock_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -11214,14 +11662,15 @@ class COSMApi
      *
      * Set or update a CBX price peg. OFF unless you turn it on.
      *
+     * @param  \Crossly\Model\Cosm\UpdateCosmPegRequest $update_cosm_peg_request update_cosm_peg_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\UpdateCosmPegResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateCosmPeg()
+    public function updateCosmPeg($update_cosm_peg_request)
     {
-        list($response) = $this->updateCosmPegWithHttpInfo();
+        list($response) = $this->updateCosmPegWithHttpInfo($update_cosm_peg_request);
         return $response;
     }
 
@@ -11230,14 +11679,15 @@ class COSMApi
      *
      * Set or update a CBX price peg. OFF unless you turn it on.
      *
+     * @param  \Crossly\Model\Cosm\UpdateCosmPegRequest $update_cosm_peg_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\UpdateCosmPegResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateCosmPegWithHttpInfo()
+    public function updateCosmPegWithHttpInfo($update_cosm_peg_request)
     {
-        $request = $this->updateCosmPegRequest();
+        $request = $this->updateCosmPegRequest($update_cosm_peg_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11442,13 +11892,14 @@ class COSMApi
      *
      * Set or update a CBX price peg. OFF unless you turn it on.
      *
+     * @param  \Crossly\Model\Cosm\UpdateCosmPegRequest $update_cosm_peg_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateCosmPegAsync()
+    public function updateCosmPegAsync($update_cosm_peg_request)
     {
-        return $this->updateCosmPegAsyncWithHttpInfo()
+        return $this->updateCosmPegAsyncWithHttpInfo($update_cosm_peg_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11461,14 +11912,15 @@ class COSMApi
      *
      * Set or update a CBX price peg. OFF unless you turn it on.
      *
+     * @param  \Crossly\Model\Cosm\UpdateCosmPegRequest $update_cosm_peg_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateCosmPegAsyncWithHttpInfo()
+    public function updateCosmPegAsyncWithHttpInfo($update_cosm_peg_request)
     {
         $returnType = '\Crossly\Model\Cosm\UpdateCosmPegResponse';
-        $request = $this->updateCosmPegRequest();
+        $request = $this->updateCosmPegRequest($update_cosm_peg_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11506,12 +11958,19 @@ class COSMApi
     /**
      * Create request for operation 'updateCosmPeg'
      *
+     * @param  \Crossly\Model\Cosm\UpdateCosmPegRequest $update_cosm_peg_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateCosmPegRequest()
+    public function updateCosmPegRequest($update_cosm_peg_request)
     {
+        // verify the required parameter 'update_cosm_peg_request' is set
+        if ($update_cosm_peg_request === null || (is_array($update_cosm_peg_request) && count($update_cosm_peg_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_cosm_peg_request when calling updateCosmPeg'
+            );
+        }
 
         $resourcePath = '/v1/cosm/pegs';
         $formParams = [];
@@ -11531,12 +11990,18 @@ class COSMApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_cosm_peg_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_cosm_peg_request));
+            } else {
+                $httpBody = $update_cosm_peg_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

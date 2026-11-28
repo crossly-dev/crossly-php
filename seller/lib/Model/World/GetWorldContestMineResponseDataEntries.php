@@ -63,8 +63,8 @@ class GetWorldContestMineResponseDataEntries implements ModelInterface, ArrayAcc
         'id' => 'string',
         'created_at' => '\DateTime',
         'user_id' => 'string',
-        'stripe_payment_intent_id' => 'string',
         'attempts' => 'float',
+        'stripe_payment_intent_id' => 'string',
         'contest_id' => 'string',
         'best_score' => 'float',
         'best_at' => '\DateTime',
@@ -82,8 +82,8 @@ class GetWorldContestMineResponseDataEntries implements ModelInterface, ArrayAcc
         'id' => null,
         'created_at' => 'date-time',
         'user_id' => null,
-        'stripe_payment_intent_id' => null,
         'attempts' => null,
+        'stripe_payment_intent_id' => null,
         'contest_id' => null,
         'best_score' => null,
         'best_at' => 'date-time',
@@ -120,8 +120,8 @@ class GetWorldContestMineResponseDataEntries implements ModelInterface, ArrayAcc
         'id' => 'id',
         'created_at' => 'createdAt',
         'user_id' => 'userId',
-        'stripe_payment_intent_id' => 'stripePaymentIntentId',
         'attempts' => 'attempts',
+        'stripe_payment_intent_id' => 'stripePaymentIntentId',
         'contest_id' => 'contestId',
         'best_score' => 'bestScore',
         'best_at' => 'bestAt',
@@ -137,8 +137,8 @@ class GetWorldContestMineResponseDataEntries implements ModelInterface, ArrayAcc
         'id' => 'setId',
         'created_at' => 'setCreatedAt',
         'user_id' => 'setUserId',
-        'stripe_payment_intent_id' => 'setStripePaymentIntentId',
         'attempts' => 'setAttempts',
+        'stripe_payment_intent_id' => 'setStripePaymentIntentId',
         'contest_id' => 'setContestId',
         'best_score' => 'setBestScore',
         'best_at' => 'setBestAt',
@@ -154,8 +154,8 @@ class GetWorldContestMineResponseDataEntries implements ModelInterface, ArrayAcc
         'id' => 'getId',
         'created_at' => 'getCreatedAt',
         'user_id' => 'getUserId',
-        'stripe_payment_intent_id' => 'getStripePaymentIntentId',
         'attempts' => 'getAttempts',
+        'stripe_payment_intent_id' => 'getStripePaymentIntentId',
         'contest_id' => 'getContestId',
         'best_score' => 'getBestScore',
         'best_at' => 'getBestAt',
@@ -243,8 +243,8 @@ class GetWorldContestMineResponseDataEntries implements ModelInterface, ArrayAcc
         $this->container['id'] = $data['id'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['user_id'] = $data['user_id'] ?? null;
-        $this->container['stripe_payment_intent_id'] = $data['stripe_payment_intent_id'] ?? null;
         $this->container['attempts'] = $data['attempts'] ?? null;
+        $this->container['stripe_payment_intent_id'] = $data['stripe_payment_intent_id'] ?? null;
         $this->container['contest_id'] = $data['contest_id'] ?? null;
         $this->container['best_score'] = $data['best_score'] ?? null;
         $this->container['best_at'] = $data['best_at'] ?? null;
@@ -375,30 +375,6 @@ class GetWorldContestMineResponseDataEntries implements ModelInterface, ArrayAcc
     }
 
     /**
-     * Gets stripe_payment_intent_id
-     *
-     * @return string|null
-     */
-    public function getStripePaymentIntentId()
-    {
-        return $this->container['stripe_payment_intent_id'];
-    }
-
-    /**
-     * Sets stripe_payment_intent_id
-     *
-     * @param string|null $stripe_payment_intent_id stripe_payment_intent_id
-     *
-     * @return self
-     */
-    public function setStripePaymentIntentId($stripe_payment_intent_id)
-    {
-        $this->container['stripe_payment_intent_id'] = $stripe_payment_intent_id;
-
-        return $this;
-    }
-
-    /**
      * Gets attempts
      *
      * @return float
@@ -418,6 +394,30 @@ class GetWorldContestMineResponseDataEntries implements ModelInterface, ArrayAcc
     public function setAttempts($attempts)
     {
         $this->container['attempts'] = $attempts;
+
+        return $this;
+    }
+
+    /**
+     * Gets stripe_payment_intent_id
+     *
+     * @return string|null
+     */
+    public function getStripePaymentIntentId()
+    {
+        return $this->container['stripe_payment_intent_id'];
+    }
+
+    /**
+     * Sets stripe_payment_intent_id
+     *
+     * @param string|null $stripe_payment_intent_id stripe_payment_intent_id
+     *
+     * @return self
+     */
+    public function setStripePaymentIntentId($stripe_payment_intent_id)
+    {
+        $this->container['stripe_payment_intent_id'] = $stripe_payment_intent_id;
 
         return $this;
     }

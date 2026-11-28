@@ -31,7 +31,7 @@ Method | HTTP request | Description
 ## `createWorldExperienceAssetMesh()`
 
 ```php
-createWorldExperienceAssetMesh($experience_id): \Crossly\Model\World\CreateWorldExperienceAssetMeshResponse
+createWorldExperienceAssetMesh($experience_id, $create_world_experience_asset_mesh_request): \Crossly\Model\World\CreateWorldExperienceAssetMeshResponse
 ```
 
 Import a .glb (base64) as a MeshPart: safety parse + budgets, stored on the Crossly CDN, a phone LOD over 5k triangles, collision Box or convex Hull. Returns the asset and the MeshPart node; with placeId it is inserted into that place through its co-editing session.
@@ -54,9 +54,10 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_asset_mesh_request = new \Crossly\Model\World\CreateWorldExperienceAssetMeshRequest(); // \Crossly\Model\World\CreateWorldExperienceAssetMeshRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceAssetMesh($experience_id);
+    $result = $apiInstance->createWorldExperienceAssetMesh($experience_id, $create_world_experience_asset_mesh_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->createWorldExperienceAssetMesh: ', $e->getMessage(), PHP_EOL;
@@ -68,6 +69,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_asset_mesh_request** | **\Crossly\Model\World\CreateWorldExperienceAssetMeshRequest**|  | [optional]
 
 ### Return type
 
@@ -79,7 +81,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -88,7 +90,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceAssetMeshCheck()`
 
 ```php
-createWorldExperienceAssetMeshCheck($experience_id): \Crossly\Model\World\CreateWorldExperienceAssetMeshCheckResponse
+createWorldExperienceAssetMeshCheck($experience_id, $create_world_experience_asset_mesh_check_request): \Crossly\Model\World\CreateWorldExperienceAssetMeshCheckResponse
 ```
 
 Check a .glb (base64) for import without storing it: the budget report per device, plain-English errors with a fix list, whether a phone LOD will be made, mesh bounds and hull points.
@@ -111,9 +113,10 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_asset_mesh_check_request = new \Crossly\Model\World\CreateWorldExperienceAssetMeshCheckRequest(); // \Crossly\Model\World\CreateWorldExperienceAssetMeshCheckRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceAssetMeshCheck($experience_id);
+    $result = $apiInstance->createWorldExperienceAssetMeshCheck($experience_id, $create_world_experience_asset_mesh_check_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->createWorldExperienceAssetMeshCheck: ', $e->getMessage(), PHP_EOL;
@@ -125,6 +128,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_asset_mesh_check_request** | **\Crossly\Model\World\CreateWorldExperienceAssetMeshCheckRequest**|  | [optional]
 
 ### Return type
 
@@ -136,7 +140,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -145,7 +149,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperiencePlaceAssistant()`
 
 ```php
-createWorldExperiencePlaceAssistant($experience_id, $place_id): \Crossly\Model\World\CreateWorldExperiencePlaceAssistantResponse
+createWorldExperiencePlaceAssistant($experience_id, $place_id, $create_world_experience_place_assistant_request): \Crossly\Model\World\CreateWorldExperiencePlaceAssistantResponse
 ```
 
 Ask the Studio Assistant (mode explain | edit | build): returns an explanation and a proposed change set (scripts, inserts, edits) checked against your role and linted. Nothing is applied.
@@ -169,9 +173,10 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$create_world_experience_place_assistant_request = new \Crossly\Model\World\CreateWorldExperiencePlaceAssistantRequest(); // \Crossly\Model\World\CreateWorldExperiencePlaceAssistantRequest
 
 try {
-    $result = $apiInstance->createWorldExperiencePlaceAssistant($experience_id, $place_id);
+    $result = $apiInstance->createWorldExperiencePlaceAssistant($experience_id, $place_id, $create_world_experience_place_assistant_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->createWorldExperiencePlaceAssistant: ', $e->getMessage(), PHP_EOL;
@@ -184,6 +189,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **create_world_experience_place_assistant_request** | **\Crossly\Model\World\CreateWorldExperiencePlaceAssistantRequest**|  | [optional]
 
 ### Return type
 
@@ -195,7 +201,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -204,7 +210,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperiencePlaceAssistantApply()`
 
 ```php
-createWorldExperiencePlaceAssistantApply($experience_id, $place_id): \Crossly\Model\World\CreateWorldExperiencePlaceAssistantApplyResponse
+createWorldExperiencePlaceAssistantApply($experience_id, $place_id, $create_world_experience_place_assistant_apply_request): \Crossly\Model\World\CreateWorldExperiencePlaceAssistantApplyResponse
 ```
 
 Apply accepted Assistant changes to the place as one co-editing batch (activity via assistant, revertible). Re-checked against the place as it is now.
@@ -228,9 +234,10 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$create_world_experience_place_assistant_apply_request = new \Crossly\Model\World\CreateWorldExperiencePlaceAssistantApplyRequest(); // \Crossly\Model\World\CreateWorldExperiencePlaceAssistantApplyRequest
 
 try {
-    $result = $apiInstance->createWorldExperiencePlaceAssistantApply($experience_id, $place_id);
+    $result = $apiInstance->createWorldExperiencePlaceAssistantApply($experience_id, $place_id, $create_world_experience_place_assistant_apply_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->createWorldExperiencePlaceAssistantApply: ', $e->getMessage(), PHP_EOL;
@@ -243,6 +250,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **create_world_experience_place_assistant_apply_request** | **\Crossly\Model\World\CreateWorldExperiencePlaceAssistantApplyRequest**|  | [optional]
 
 ### Return type
 
@@ -254,7 +262,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -263,7 +271,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperiencePlaceStudioEdit()`
 
 ```php
-createWorldExperiencePlaceStudioEdit($experience_id, $place_id): \Crossly\Model\World\CreateWorldExperiencePlaceStudioEditResponse
+createWorldExperiencePlaceStudioEdit($experience_id, $place_id, $create_world_experience_place_studio_edit_request): \Crossly\Model\World\CreateWorldExperiencePlaceStudioEditResponse
 ```
 
 Apply set / insert / move / delete steps by path as ONE batch through Team Create (live in every open Studio, one revertible activity entry). All-or-nothing: any bad step refuses the batch with every problem listed.
@@ -287,9 +295,10 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$create_world_experience_place_studio_edit_request = new \Crossly\Model\World\CreateWorldExperiencePlaceStudioEditRequest(); // \Crossly\Model\World\CreateWorldExperiencePlaceStudioEditRequest
 
 try {
-    $result = $apiInstance->createWorldExperiencePlaceStudioEdit($experience_id, $place_id);
+    $result = $apiInstance->createWorldExperiencePlaceStudioEdit($experience_id, $place_id, $create_world_experience_place_studio_edit_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->createWorldExperiencePlaceStudioEdit: ', $e->getMessage(), PHP_EOL;
@@ -302,6 +311,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **create_world_experience_place_studio_edit_request** | **\Crossly\Model\World\CreateWorldExperiencePlaceStudioEditRequest**|  | [optional]
 
 ### Return type
 
@@ -313,7 +323,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -322,7 +332,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperiencePlaceStudioInsertAsset()`
 
 ```php
-createWorldExperiencePlaceStudioInsertAsset($experience_id, $place_id): \Crossly\Model\World\CreateWorldExperiencePlaceStudioInsertAssetResponse
+createWorldExperiencePlaceStudioInsertAsset($experience_id, $place_id, $create_world_experience_place_studio_insert_asset_request): \Crossly\Model\World\CreateWorldExperiencePlaceStudioInsertAssetResponse
 ```
 
 Insert a Toolbox asset under a path (default Workspace; ServerScripts for scripts). Paid assets need the experience owner's licence.
@@ -346,9 +356,10 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$create_world_experience_place_studio_insert_asset_request = new \Crossly\Model\World\CreateWorldExperiencePlaceStudioInsertAssetRequest(); // \Crossly\Model\World\CreateWorldExperiencePlaceStudioInsertAssetRequest
 
 try {
-    $result = $apiInstance->createWorldExperiencePlaceStudioInsertAsset($experience_id, $place_id);
+    $result = $apiInstance->createWorldExperiencePlaceStudioInsertAsset($experience_id, $place_id, $create_world_experience_place_studio_insert_asset_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->createWorldExperiencePlaceStudioInsertAsset: ', $e->getMessage(), PHP_EOL;
@@ -361,6 +372,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **create_world_experience_place_studio_insert_asset_request** | **\Crossly\Model\World\CreateWorldExperiencePlaceStudioInsertAssetRequest**|  | [optional]
 
 ### Return type
 
@@ -372,7 +384,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -499,7 +511,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperiencePlaceStudioPublish()`
 
 ```php
-createWorldExperiencePlaceStudioPublish($experience_id, $place_id): \Crossly\Model\World\CreateWorldExperiencePlaceStudioPublishResponse
+createWorldExperiencePlaceStudioPublish($experience_id, $place_id, $create_world_experience_place_studio_publish_request): \Crossly\Model\World\CreateWorldExperiencePlaceStudioPublishResponse
 ```
 
 Prepare a publish from the live session: checks, details, rating answers, access. Never submits and never acknowledges the money review — the person does (or submit_worlds_publish).
@@ -523,9 +535,10 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$create_world_experience_place_studio_publish_request = new \Crossly\Model\World\CreateWorldExperiencePlaceStudioPublishRequest(); // \Crossly\Model\World\CreateWorldExperiencePlaceStudioPublishRequest
 
 try {
-    $result = $apiInstance->createWorldExperiencePlaceStudioPublish($experience_id, $place_id);
+    $result = $apiInstance->createWorldExperiencePlaceStudioPublish($experience_id, $place_id, $create_world_experience_place_studio_publish_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->createWorldExperiencePlaceStudioPublish: ', $e->getMessage(), PHP_EOL;
@@ -538,6 +551,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **create_world_experience_place_studio_publish_request** | **\Crossly\Model\World\CreateWorldExperiencePlaceStudioPublishRequest**|  | [optional]
 
 ### Return type
 
@@ -549,7 +563,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -558,7 +572,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperiencePlaceStudioScriptCommit()`
 
 ```php
-createWorldExperiencePlaceStudioScriptCommit($experience_id, $place_id): \Crossly\Model\World\CreateWorldExperiencePlaceStudioScriptCommitResponse
+createWorldExperiencePlaceStudioScriptCommit($experience_id, $place_id, $create_world_experience_place_studio_script_commit_request): \Crossly\Model\World\CreateWorldExperiencePlaceStudioScriptCommitResponse
 ```
 
 Commit your draft with a three-way merge onto the script as it is now (collaborators' edits kept). 409 merge_conflict carries merged text with conflict blocks and theirs.
@@ -582,9 +596,10 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$create_world_experience_place_studio_script_commit_request = new \Crossly\Model\World\CreateWorldExperiencePlaceStudioScriptCommitRequest(); // \Crossly\Model\World\CreateWorldExperiencePlaceStudioScriptCommitRequest
 
 try {
-    $result = $apiInstance->createWorldExperiencePlaceStudioScriptCommit($experience_id, $place_id);
+    $result = $apiInstance->createWorldExperiencePlaceStudioScriptCommit($experience_id, $place_id, $create_world_experience_place_studio_script_commit_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->createWorldExperiencePlaceStudioScriptCommit: ', $e->getMessage(), PHP_EOL;
@@ -597,6 +612,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **create_world_experience_place_studio_script_commit_request** | **\Crossly\Model\World\CreateWorldExperiencePlaceStudioScriptCommitRequest**|  | [optional]
 
 ### Return type
 
@@ -608,7 +624,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -617,7 +633,7 @@ Name | Type | Description  | Notes
 ## `deleteWorldExperiencePlaceStudioScript()`
 
 ```php
-deleteWorldExperiencePlaceStudioScript($experience_id, $place_id): \Crossly\Model\World\DeleteWorldExperiencePlaceCollabScriptResponse
+deleteWorldExperiencePlaceStudioScript($experience_id, $place_id, $path): \Crossly\Model\World\DeleteWorldExperiencePlaceCollabScriptResponse
 ```
 
 Discard your draft of a script.
@@ -641,9 +657,10 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$path = 'path_example'; // string
 
 try {
-    $result = $apiInstance->deleteWorldExperiencePlaceStudioScript($experience_id, $place_id);
+    $result = $apiInstance->deleteWorldExperiencePlaceStudioScript($experience_id, $place_id, $path);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->deleteWorldExperiencePlaceStudioScript: ', $e->getMessage(), PHP_EOL;
@@ -656,6 +673,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **path** | **string**|  |
 
 ### Return type
 
@@ -730,7 +748,7 @@ This endpoint does not need any parameter.
 ## `getWorldExperiencePlaceStudioFind()`
 
 ```php
-getWorldExperiencePlaceStudioFind($experience_id, $place_id): \Crossly\Model\World\GetWorldExperiencePlaceStudioFindResponse
+getWorldExperiencePlaceStudioFind($experience_id, $place_id, $name, $class, $tag, $limit): \Crossly\Model\World\GetWorldExperiencePlaceStudioFindResponse
 ```
 
 Find instances by name (contains), exact class and/or tag.
@@ -754,9 +772,13 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$name = 'name_example'; // string
+$class = 'class_example'; // string
+$tag = 'tag_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->getWorldExperiencePlaceStudioFind($experience_id, $place_id);
+    $result = $apiInstance->getWorldExperiencePlaceStudioFind($experience_id, $place_id, $name, $class, $tag, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->getWorldExperiencePlaceStudioFind: ', $e->getMessage(), PHP_EOL;
@@ -769,6 +791,10 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **name** | **string**|  | [optional]
+ **class** | **string**|  | [optional]
+ **tag** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -789,7 +815,7 @@ Name | Type | Description  | Notes
 ## `getWorldExperiencePlaceStudioInstance()`
 
 ```php
-getWorldExperiencePlaceStudioInstance($experience_id, $place_id): \Crossly\Model\World\GetWorldExperiencePlaceStudioInstanceResponse
+getWorldExperiencePlaceStudioInstance($experience_id, $place_id, $path, $id): \Crossly\Model\World\GetWorldExperiencePlaceStudioInstanceResponse
 ```
 
 One instance by path (or session id): class, properties, attributes, tags, children. Script source is read with …/studio/script.
@@ -813,9 +839,11 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$path = 'path_example'; // string
+$id = 'id_example'; // string
 
 try {
-    $result = $apiInstance->getWorldExperiencePlaceStudioInstance($experience_id, $place_id);
+    $result = $apiInstance->getWorldExperiencePlaceStudioInstance($experience_id, $place_id, $path, $id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->getWorldExperiencePlaceStudioInstance: ', $e->getMessage(), PHP_EOL;
@@ -828,6 +856,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **path** | **string**|  | [optional]
+ **id** | **string**|  | [optional]
 
 ### Return type
 
@@ -848,7 +878,7 @@ Name | Type | Description  | Notes
 ## `getWorldExperiencePlaceStudioOutput()`
 
 ```php
-getWorldExperiencePlaceStudioOutput($experience_id, $place_id): \Crossly\Model\World\GetWorldExperiencePlaceStudioOutputResponse
+getWorldExperiencePlaceStudioOutput($experience_id, $place_id, $since, $server_id, $level, $scope, $limit): \Crossly\Model\World\GetWorldExperiencePlaceStudioOutputResponse
 ```
 
 Server Output (print, warnings, errors) after a cursor: every line of cloud tests, errors of live servers (scope=all). Kept 24 hours.
@@ -872,9 +902,14 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$since = 3.4; // float
+$server_id = 'server_id_example'; // string
+$level = 'level_example'; // string
+$scope = 'scope_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->getWorldExperiencePlaceStudioOutput($experience_id, $place_id);
+    $result = $apiInstance->getWorldExperiencePlaceStudioOutput($experience_id, $place_id, $since, $server_id, $level, $scope, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->getWorldExperiencePlaceStudioOutput: ', $e->getMessage(), PHP_EOL;
@@ -887,6 +922,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **since** | **float**|  | [optional]
+ **server_id** | **string**|  | [optional]
+ **level** | **string**|  | [optional]
+ **scope** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -966,7 +1006,7 @@ Name | Type | Description  | Notes
 ## `getWorldExperiencePlaceStudioScript()`
 
 ```php
-getWorldExperiencePlaceStudioScript($experience_id, $place_id): \Crossly\Model\World\GetWorldExperiencePlaceStudioScriptResponse
+getWorldExperiencePlaceStudioScript($experience_id, $place_id, $path): \Crossly\Model\World\GetWorldExperiencePlaceStudioScriptResponse
 ```
 
 A script's current source, your draft of it (if any, with whether someone committed since) and the lint of each.
@@ -990,9 +1030,10 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$path = 'path_example'; // string
 
 try {
-    $result = $apiInstance->getWorldExperiencePlaceStudioScript($experience_id, $place_id);
+    $result = $apiInstance->getWorldExperiencePlaceStudioScript($experience_id, $place_id, $path);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->getWorldExperiencePlaceStudioScript: ', $e->getMessage(), PHP_EOL;
@@ -1005,6 +1046,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **path** | **string**|  |
 
 ### Return type
 
@@ -1025,7 +1067,7 @@ Name | Type | Description  | Notes
 ## `getWorldExperiencePlaceStudioSnapshot()`
 
 ```php
-getWorldExperiencePlaceStudioSnapshot($experience_id, $place_id): \Crossly\Model\World\GetWorldExperiencePlaceStudioSnapshotResponse
+getWorldExperiencePlaceStudioSnapshot($experience_id, $place_id, $path, $view, $labels): \Crossly\Model\World\GetWorldExperiencePlaceStudioSnapshotResponse
 ```
 
 A plan (top) or front drawing of the parts under a path as SVG, with bounds, spawns and unanchored parts that will fall.
@@ -1049,9 +1091,12 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$path = 'path_example'; // string
+$view = 'view_example'; // string
+$labels = 'labels_example'; // string
 
 try {
-    $result = $apiInstance->getWorldExperiencePlaceStudioSnapshot($experience_id, $place_id);
+    $result = $apiInstance->getWorldExperiencePlaceStudioSnapshot($experience_id, $place_id, $path, $view, $labels);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->getWorldExperiencePlaceStudioSnapshot: ', $e->getMessage(), PHP_EOL;
@@ -1064,6 +1109,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **path** | **string**|  | [optional]
+ **view** | **string**|  | [optional]
+ **labels** | **string**|  | [optional]
 
 ### Return type
 
@@ -1084,7 +1132,7 @@ Name | Type | Description  | Notes
 ## `getWorldExperiencePlaceStudioTree()`
 
 ```php
-getWorldExperiencePlaceStudioTree($experience_id, $place_id): \Crossly\Model\World\GetWorldExperiencePlaceStudioTreeResponse
+getWorldExperiencePlaceStudioTree($experience_id, $place_id, $path, $depth): \Crossly\Model\World\GetWorldExperiencePlaceStudioTreeResponse
 ```
 
 The live instance tree (what every open Studio shows) by dotted path, depth levels down (default 3, max 12).
@@ -1108,9 +1156,11 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$path = 'path_example'; // string
+$depth = 3.4; // float
 
 try {
-    $result = $apiInstance->getWorldExperiencePlaceStudioTree($experience_id, $place_id);
+    $result = $apiInstance->getWorldExperiencePlaceStudioTree($experience_id, $place_id, $path, $depth);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->getWorldExperiencePlaceStudioTree: ', $e->getMessage(), PHP_EOL;
@@ -1123,6 +1173,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **path** | **string**|  | [optional]
+ **depth** | **float**|  | [optional]
 
 ### Return type
 
@@ -1143,7 +1195,7 @@ Name | Type | Description  | Notes
 ## `getWorldStudioClass()`
 
 ```php
-getWorldStudioClass(): \Crossly\Model\World\GetWorldStudioClassResponse
+getWorldStudioClass($name): \Crossly\Model\World\GetWorldStudioClassResponse
 ```
 
 The engine's class table: insertable classes, services, and for ?name= one class with every property, its type, default and the exact JSON a place (and a studio edit) takes.
@@ -1165,9 +1217,10 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
     new GuzzleHttp\Client(),
     $config
 );
+$name = 'name_example'; // string
 
 try {
-    $result = $apiInstance->getWorldStudioClass();
+    $result = $apiInstance->getWorldStudioClass($name);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->getWorldStudioClass: ', $e->getMessage(), PHP_EOL;
@@ -1176,7 +1229,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **name** | **string**|  | [optional]
 
 ### Return type
 
@@ -1197,7 +1252,7 @@ This endpoint does not need any parameter.
 ## `listWorldExperienceAssets()`
 
 ```php
-listWorldExperienceAssets($experience_id): \Crossly\Model\World\ListWorldExperienceAssetsResponse
+listWorldExperienceAssets($experience_id, $limit): \Crossly\Model\World\ListWorldExperienceAssetsResponse
 ```
 
 Meshes imported into this experience, newest first: paths, phone LOD, bounds, hull size, budget report, moderation (pending until a reviewed publish uses them) and a URL you can load now.
@@ -1220,9 +1275,10 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listWorldExperienceAssets($experience_id);
+    $result = $apiInstance->listWorldExperienceAssets($experience_id, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->listWorldExperienceAssets: ', $e->getMessage(), PHP_EOL;
@@ -1234,6 +1290,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -1254,7 +1311,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperiencePlaceStudioScript()`
 
 ```php
-updateWorldExperiencePlaceStudioScript($experience_id, $place_id): \Crossly\Model\World\UpdateWorldExperiencePlaceStudioScriptResponse
+updateWorldExperiencePlaceStudioScript($experience_id, $place_id, $update_world_experience_place_studio_script_request): \Crossly\Model\World\UpdateWorldExperiencePlaceStudioScriptResponse
 ```
 
 Save your draft of a script (the place does not change until you commit). Returns lint and the diff from the current source.
@@ -1278,9 +1335,10 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$update_world_experience_place_studio_script_request = new \Crossly\Model\World\UpdateWorldExperiencePlaceStudioScriptRequest(); // \Crossly\Model\World\UpdateWorldExperiencePlaceStudioScriptRequest
 
 try {
-    $result = $apiInstance->updateWorldExperiencePlaceStudioScript($experience_id, $place_id);
+    $result = $apiInstance->updateWorldExperiencePlaceStudioScript($experience_id, $place_id, $update_world_experience_place_studio_script_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->updateWorldExperiencePlaceStudioScript: ', $e->getMessage(), PHP_EOL;
@@ -1293,6 +1351,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **update_world_experience_place_studio_script_request** | **\Crossly\Model\World\UpdateWorldExperiencePlaceStudioScriptRequest**|  | [optional]
 
 ### Return type
 
@@ -1304,7 +1363,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

@@ -194,16 +194,16 @@ class GetStorefrontResponseDataTheme implements ModelInterface, ArrayAccess, \Js
     }
 
     const FONT_SYSTEM = 'system';
+    const FONT_ROUNDED = 'rounded';
     const FONT_DISPLAY = 'display';
     const FONT_MONO = 'mono';
     const FONT_SERIF = 'serif';
-    const FONT_ROUNDED = 'rounded';
     const DENSITY_COMPACT = 'compact';
     const DENSITY_COMFORTABLE = 'comfortable';
     const DENSITY_SPACIOUS = 'spacious';
     const BUTTON_STYLE_SQUARE = 'square';
-    const BUTTON_STYLE_ROUNDED = 'rounded';
     const BUTTON_STYLE_PILL = 'pill';
+    const BUTTON_STYLE_ROUNDED = 'rounded';
 
     /**
      * Gets allowable values of the enum
@@ -214,10 +214,10 @@ class GetStorefrontResponseDataTheme implements ModelInterface, ArrayAccess, \Js
     {
         return [
             self::FONT_SYSTEM,
+            self::FONT_ROUNDED,
             self::FONT_DISPLAY,
             self::FONT_MONO,
             self::FONT_SERIF,
-            self::FONT_ROUNDED,
         ];
     }
 
@@ -244,8 +244,8 @@ class GetStorefrontResponseDataTheme implements ModelInterface, ArrayAccess, \Js
     {
         return [
             self::BUTTON_STYLE_SQUARE,
-            self::BUTTON_STYLE_ROUNDED,
             self::BUTTON_STYLE_PILL,
+            self::BUTTON_STYLE_ROUNDED,
         ];
     }
 

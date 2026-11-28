@@ -515,14 +515,15 @@ class ReturnsApi
      *
      * Open a return record on an order (rejects if another open return exists).
      *
+     * @param  \Crossly\Model\Common\OrderIdReasonRequest $order_id_reason_request order_id_reason_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Returns\GetReturnResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createReturn()
+    public function createReturn($order_id_reason_request)
     {
-        list($response) = $this->createReturnWithHttpInfo();
+        list($response) = $this->createReturnWithHttpInfo($order_id_reason_request);
         return $response;
     }
 
@@ -531,14 +532,15 @@ class ReturnsApi
      *
      * Open a return record on an order (rejects if another open return exists).
      *
+     * @param  \Crossly\Model\Common\OrderIdReasonRequest $order_id_reason_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Returns\GetReturnResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createReturnWithHttpInfo()
+    public function createReturnWithHttpInfo($order_id_reason_request)
     {
-        $request = $this->createReturnRequest();
+        $request = $this->createReturnRequest($order_id_reason_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -743,13 +745,14 @@ class ReturnsApi
      *
      * Open a return record on an order (rejects if another open return exists).
      *
+     * @param  \Crossly\Model\Common\OrderIdReasonRequest $order_id_reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createReturnAsync()
+    public function createReturnAsync($order_id_reason_request)
     {
-        return $this->createReturnAsyncWithHttpInfo()
+        return $this->createReturnAsyncWithHttpInfo($order_id_reason_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -762,14 +765,15 @@ class ReturnsApi
      *
      * Open a return record on an order (rejects if another open return exists).
      *
+     * @param  \Crossly\Model\Common\OrderIdReasonRequest $order_id_reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createReturnAsyncWithHttpInfo()
+    public function createReturnAsyncWithHttpInfo($order_id_reason_request)
     {
         $returnType = '\Crossly\Model\Returns\GetReturnResponse';
-        $request = $this->createReturnRequest();
+        $request = $this->createReturnRequest($order_id_reason_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -807,12 +811,19 @@ class ReturnsApi
     /**
      * Create request for operation 'createReturn'
      *
+     * @param  \Crossly\Model\Common\OrderIdReasonRequest $order_id_reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createReturnRequest()
+    public function createReturnRequest($order_id_reason_request)
     {
+        // verify the required parameter 'order_id_reason_request' is set
+        if ($order_id_reason_request === null || (is_array($order_id_reason_request) && count($order_id_reason_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $order_id_reason_request when calling createReturn'
+            );
+        }
 
         $resourcePath = '/v1/returns';
         $formParams = [];
@@ -832,12 +843,18 @@ class ReturnsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($order_id_reason_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($order_id_reason_request));
+            } else {
+                $httpBody = $order_id_reason_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -892,14 +909,15 @@ class ReturnsApi
      * Accept a Crossly-marketplace return request: a prepaid return label to your return address (the buyer has 14 days to ship), a return record linked to it, and optionally a refund now (refund: { amount? } in dollars; needs orders:refund). Without one, the rest is refunded when the return is delivered. Safe to repeat. Crossposted orders: not_supported_on_platform.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Returns\CreateReturnAcceptRequest $create_return_accept_request create_return_accept_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Returns\CreateReturnAcceptResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createReturnAccept($id)
+    public function createReturnAccept($id, $create_return_accept_request = null)
     {
-        list($response) = $this->createReturnAcceptWithHttpInfo($id);
+        list($response) = $this->createReturnAcceptWithHttpInfo($id, $create_return_accept_request);
         return $response;
     }
 
@@ -909,14 +927,15 @@ class ReturnsApi
      * Accept a Crossly-marketplace return request: a prepaid return label to your return address (the buyer has 14 days to ship), a return record linked to it, and optionally a refund now (refund: { amount? } in dollars; needs orders:refund). Without one, the rest is refunded when the return is delivered. Safe to repeat. Crossposted orders: not_supported_on_platform.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Returns\CreateReturnAcceptRequest $create_return_accept_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Returns\CreateReturnAcceptResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createReturnAcceptWithHttpInfo($id)
+    public function createReturnAcceptWithHttpInfo($id, $create_return_accept_request = null)
     {
-        $request = $this->createReturnAcceptRequest($id);
+        $request = $this->createReturnAcceptRequest($id, $create_return_accept_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1122,13 +1141,14 @@ class ReturnsApi
      * Accept a Crossly-marketplace return request: a prepaid return label to your return address (the buyer has 14 days to ship), a return record linked to it, and optionally a refund now (refund: { amount? } in dollars; needs orders:refund). Without one, the rest is refunded when the return is delivered. Safe to repeat. Crossposted orders: not_supported_on_platform.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Returns\CreateReturnAcceptRequest $create_return_accept_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createReturnAcceptAsync($id)
+    public function createReturnAcceptAsync($id, $create_return_accept_request = null)
     {
-        return $this->createReturnAcceptAsyncWithHttpInfo($id)
+        return $this->createReturnAcceptAsyncWithHttpInfo($id, $create_return_accept_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1142,14 +1162,15 @@ class ReturnsApi
      * Accept a Crossly-marketplace return request: a prepaid return label to your return address (the buyer has 14 days to ship), a return record linked to it, and optionally a refund now (refund: { amount? } in dollars; needs orders:refund). Without one, the rest is refunded when the return is delivered. Safe to repeat. Crossposted orders: not_supported_on_platform.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Returns\CreateReturnAcceptRequest $create_return_accept_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createReturnAcceptAsyncWithHttpInfo($id)
+    public function createReturnAcceptAsyncWithHttpInfo($id, $create_return_accept_request = null)
     {
         $returnType = '\Crossly\Model\Returns\CreateReturnAcceptResponse';
-        $request = $this->createReturnAcceptRequest($id);
+        $request = $this->createReturnAcceptRequest($id, $create_return_accept_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1188,11 +1209,12 @@ class ReturnsApi
      * Create request for operation 'createReturnAccept'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Returns\CreateReturnAcceptRequest $create_return_accept_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createReturnAcceptRequest($id)
+    public function createReturnAcceptRequest($id, $create_return_accept_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -1227,12 +1249,18 @@ class ReturnsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_return_accept_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_return_accept_request));
+            } else {
+                $httpBody = $create_return_accept_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2093,14 +2121,15 @@ class ReturnsApi
      *
      * Returns Crossly buyers opened under your return policy or try at home; filter by orderId.
      *
+     * @param  string $order_id order_id (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Policy\ListPolicyReturnsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listPolicyReturns()
+    public function listPolicyReturns($order_id = null)
     {
-        list($response) = $this->listPolicyReturnsWithHttpInfo();
+        list($response) = $this->listPolicyReturnsWithHttpInfo($order_id);
         return $response;
     }
 
@@ -2109,14 +2138,15 @@ class ReturnsApi
      *
      * Returns Crossly buyers opened under your return policy or try at home; filter by orderId.
      *
+     * @param  string $order_id (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Policy\ListPolicyReturnsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listPolicyReturnsWithHttpInfo()
+    public function listPolicyReturnsWithHttpInfo($order_id = null)
     {
-        $request = $this->listPolicyReturnsRequest();
+        $request = $this->listPolicyReturnsRequest($order_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2321,13 +2351,14 @@ class ReturnsApi
      *
      * Returns Crossly buyers opened under your return policy or try at home; filter by orderId.
      *
+     * @param  string $order_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listPolicyReturnsAsync()
+    public function listPolicyReturnsAsync($order_id = null)
     {
-        return $this->listPolicyReturnsAsyncWithHttpInfo()
+        return $this->listPolicyReturnsAsyncWithHttpInfo($order_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2340,14 +2371,15 @@ class ReturnsApi
      *
      * Returns Crossly buyers opened under your return policy or try at home; filter by orderId.
      *
+     * @param  string $order_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listPolicyReturnsAsyncWithHttpInfo()
+    public function listPolicyReturnsAsyncWithHttpInfo($order_id = null)
     {
         $returnType = '\Crossly\Model\Policy\ListPolicyReturnsResponse';
-        $request = $this->listPolicyReturnsRequest();
+        $request = $this->listPolicyReturnsRequest($order_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2385,11 +2417,12 @@ class ReturnsApi
     /**
      * Create request for operation 'listPolicyReturns'
      *
+     * @param  string $order_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listPolicyReturnsRequest()
+    public function listPolicyReturnsRequest($order_id = null)
     {
 
         $resourcePath = '/v1/policy-returns';
@@ -2399,6 +2432,17 @@ class ReturnsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($order_id !== null) {
+            if('form' === 'form' && is_array($order_id)) {
+                foreach($order_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['orderId'] = $order_id;
+            }
+        }
 
 
 
@@ -2469,14 +2513,15 @@ class ReturnsApi
      *
      * List returns. Default: your return records (the physical-return workflow), status&#x3D;open|closed|&lt;exact&gt;. source&#x3D;request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
      *
+     * @param  string $assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Returns\ListReturnsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listReturns()
+    public function listReturns($assignee = null)
     {
-        list($response) = $this->listReturnsWithHttpInfo();
+        list($response) = $this->listReturnsWithHttpInfo($assignee);
         return $response;
     }
 
@@ -2485,14 +2530,15 @@ class ReturnsApi
      *
      * List returns. Default: your return records (the physical-return workflow), status&#x3D;open|closed|&lt;exact&gt;. source&#x3D;request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
      *
+     * @param  string $assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Returns\ListReturnsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listReturnsWithHttpInfo()
+    public function listReturnsWithHttpInfo($assignee = null)
     {
-        $request = $this->listReturnsRequest();
+        $request = $this->listReturnsRequest($assignee);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2697,13 +2743,14 @@ class ReturnsApi
      *
      * List returns. Default: your return records (the physical-return workflow), status&#x3D;open|closed|&lt;exact&gt;. source&#x3D;request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
      *
+     * @param  string $assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listReturnsAsync()
+    public function listReturnsAsync($assignee = null)
     {
-        return $this->listReturnsAsyncWithHttpInfo()
+        return $this->listReturnsAsyncWithHttpInfo($assignee)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2716,14 +2763,15 @@ class ReturnsApi
      *
      * List returns. Default: your return records (the physical-return workflow), status&#x3D;open|closed|&lt;exact&gt;. source&#x3D;request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
      *
+     * @param  string $assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listReturnsAsyncWithHttpInfo()
+    public function listReturnsAsyncWithHttpInfo($assignee = null)
     {
         $returnType = '\Crossly\Model\Returns\ListReturnsResponse';
-        $request = $this->listReturnsRequest();
+        $request = $this->listReturnsRequest($assignee);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2761,11 +2809,12 @@ class ReturnsApi
     /**
      * Create request for operation 'listReturns'
      *
+     * @param  string $assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listReturnsRequest()
+    public function listReturnsRequest($assignee = null)
     {
 
         $resourcePath = '/v1/returns';
@@ -2775,6 +2824,17 @@ class ReturnsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($assignee !== null) {
+            if('form' === 'form' && is_array($assignee)) {
+                foreach($assignee as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['assignee'] = $assignee;
+            }
+        }
 
 
 
@@ -2846,14 +2906,15 @@ class ReturnsApi
      * Transition return status (received/inspected/restocked) and bump inventory on restock.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Returns\UpdateReturnRequest $update_return_request update_return_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Returns\GetReturnResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateReturn($id)
+    public function updateReturn($id, $update_return_request)
     {
-        list($response) = $this->updateReturnWithHttpInfo($id);
+        list($response) = $this->updateReturnWithHttpInfo($id, $update_return_request);
         return $response;
     }
 
@@ -2863,14 +2924,15 @@ class ReturnsApi
      * Transition return status (received/inspected/restocked) and bump inventory on restock.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Returns\UpdateReturnRequest $update_return_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Returns\GetReturnResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateReturnWithHttpInfo($id)
+    public function updateReturnWithHttpInfo($id, $update_return_request)
     {
-        $request = $this->updateReturnRequest($id);
+        $request = $this->updateReturnRequest($id, $update_return_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3076,13 +3138,14 @@ class ReturnsApi
      * Transition return status (received/inspected/restocked) and bump inventory on restock.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Returns\UpdateReturnRequest $update_return_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateReturnAsync($id)
+    public function updateReturnAsync($id, $update_return_request)
     {
-        return $this->updateReturnAsyncWithHttpInfo($id)
+        return $this->updateReturnAsyncWithHttpInfo($id, $update_return_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3096,14 +3159,15 @@ class ReturnsApi
      * Transition return status (received/inspected/restocked) and bump inventory on restock.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Returns\UpdateReturnRequest $update_return_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateReturnAsyncWithHttpInfo($id)
+    public function updateReturnAsyncWithHttpInfo($id, $update_return_request)
     {
         $returnType = '\Crossly\Model\Returns\GetReturnResponse';
-        $request = $this->updateReturnRequest($id);
+        $request = $this->updateReturnRequest($id, $update_return_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3142,11 +3206,12 @@ class ReturnsApi
      * Create request for operation 'updateReturn'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Returns\UpdateReturnRequest $update_return_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateReturnRequest($id)
+    public function updateReturnRequest($id, $update_return_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -3154,8 +3219,791 @@ class ReturnsApi
                 'Missing the required parameter $id when calling updateReturn'
             );
         }
+        // verify the required parameter 'update_return_request' is set
+        if ($update_return_request === null || (is_array($update_return_request) && count($update_return_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_return_request when calling updateReturn'
+            );
+        }
 
         $resourcePath = '/v1/returns/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($update_return_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_return_request));
+            } else {
+                $httpBody = $update_return_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'PATCH',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateReturnAssignee
+     *
+     * Assign many returns to a teammate, round robin across several, or unassign them (null).
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Order\UpdateOrderAssigneeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function updateReturnAssignee()
+    {
+        list($response) = $this->updateReturnAssigneeWithHttpInfo();
+        return $response;
+    }
+
+    /**
+     * Operation updateReturnAssigneeWithHttpInfo
+     *
+     * Assign many returns to a teammate, round robin across several, or unassign them (null).
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Order\UpdateOrderAssigneeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateReturnAssigneeWithHttpInfo()
+    {
+        $request = $this->updateReturnAssigneeRequest();
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Order\UpdateOrderAssigneeResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Order\UpdateOrderAssigneeResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Order\UpdateOrderAssigneeResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Order\UpdateOrderAssigneeResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateReturnAssigneeAsync
+     *
+     * Assign many returns to a teammate, round robin across several, or unassign them (null).
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateReturnAssigneeAsync()
+    {
+        return $this->updateReturnAssigneeAsyncWithHttpInfo()
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateReturnAssigneeAsyncWithHttpInfo
+     *
+     * Assign many returns to a teammate, round robin across several, or unassign them (null).
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateReturnAssigneeAsyncWithHttpInfo()
+    {
+        $returnType = '\Crossly\Model\Order\UpdateOrderAssigneeResponse';
+        $request = $this->updateReturnAssigneeRequest();
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateReturnAssignee'
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateReturnAssigneeRequest()
+    {
+
+        $resourcePath = '/v1/returns/assignee';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'PATCH',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateReturnAssigneeById
+     *
+     * Assign one return to a teammate, or unassign it (null).
+     *
+     * @param  string $id id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Order\UpdateOrderAssigneeByIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function updateReturnAssigneeById($id)
+    {
+        list($response) = $this->updateReturnAssigneeByIdWithHttpInfo($id);
+        return $response;
+    }
+
+    /**
+     * Operation updateReturnAssigneeByIdWithHttpInfo
+     *
+     * Assign one return to a teammate, or unassign it (null).
+     *
+     * @param  string $id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Order\UpdateOrderAssigneeByIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateReturnAssigneeByIdWithHttpInfo($id)
+    {
+        $request = $this->updateReturnAssigneeByIdRequest($id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Order\UpdateOrderAssigneeByIdResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Order\UpdateOrderAssigneeByIdResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Order\UpdateOrderAssigneeByIdResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Order\UpdateOrderAssigneeByIdResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateReturnAssigneeByIdAsync
+     *
+     * Assign one return to a teammate, or unassign it (null).
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateReturnAssigneeByIdAsync($id)
+    {
+        return $this->updateReturnAssigneeByIdAsyncWithHttpInfo($id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateReturnAssigneeByIdAsyncWithHttpInfo
+     *
+     * Assign one return to a teammate, or unassign it (null).
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateReturnAssigneeByIdAsyncWithHttpInfo($id)
+    {
+        $returnType = '\Crossly\Model\Order\UpdateOrderAssigneeByIdResponse';
+        $request = $this->updateReturnAssigneeByIdRequest($id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateReturnAssigneeById'
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateReturnAssigneeByIdRequest($id)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling updateReturnAssigneeById'
+            );
+        }
+
+        $resourcePath = '/v1/returns/{id}/assignee';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];

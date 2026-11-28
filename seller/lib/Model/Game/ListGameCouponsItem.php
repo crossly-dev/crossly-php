@@ -193,8 +193,8 @@ class ListGameCouponsItem implements ModelInterface, ArrayAccess, \JsonSerializa
         return self::$openAPIModelName;
     }
 
-    const STATUS_LIVE = 'live';
     const STATUS_EXPIRED = 'expired';
+    const STATUS_LIVE = 'live';
     const STATUS_REDEEMED = 'redeemed';
 
     /**
@@ -205,8 +205,8 @@ class ListGameCouponsItem implements ModelInterface, ArrayAccess, \JsonSerializa
     public function getStatusAllowableValues()
     {
         return [
-            self::STATUS_LIVE,
             self::STATUS_EXPIRED,
+            self::STATUS_LIVE,
             self::STATUS_REDEEMED,
         ];
     }

@@ -120,14 +120,15 @@ class InboxApi
      *
      * AI reply suggestion for a conversation.
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxAiSuggestRequest $create_inbox_ai_suggest_request create_inbox_ai_suggest_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inbox\CreateInboxAiSuggestResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createInboxAiSuggest()
+    public function createInboxAiSuggest($create_inbox_ai_suggest_request)
     {
-        list($response) = $this->createInboxAiSuggestWithHttpInfo();
+        list($response) = $this->createInboxAiSuggestWithHttpInfo($create_inbox_ai_suggest_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class InboxApi
      *
      * AI reply suggestion for a conversation.
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxAiSuggestRequest $create_inbox_ai_suggest_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inbox\CreateInboxAiSuggestResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createInboxAiSuggestWithHttpInfo()
+    public function createInboxAiSuggestWithHttpInfo($create_inbox_ai_suggest_request)
     {
-        $request = $this->createInboxAiSuggestRequest();
+        $request = $this->createInboxAiSuggestRequest($create_inbox_ai_suggest_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class InboxApi
      *
      * AI reply suggestion for a conversation.
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxAiSuggestRequest $create_inbox_ai_suggest_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInboxAiSuggestAsync()
+    public function createInboxAiSuggestAsync($create_inbox_ai_suggest_request)
     {
-        return $this->createInboxAiSuggestAsyncWithHttpInfo()
+        return $this->createInboxAiSuggestAsyncWithHttpInfo($create_inbox_ai_suggest_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class InboxApi
      *
      * AI reply suggestion for a conversation.
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxAiSuggestRequest $create_inbox_ai_suggest_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInboxAiSuggestAsyncWithHttpInfo()
+    public function createInboxAiSuggestAsyncWithHttpInfo($create_inbox_ai_suggest_request)
     {
         $returnType = '\Crossly\Model\Inbox\CreateInboxAiSuggestResponse';
-        $request = $this->createInboxAiSuggestRequest();
+        $request = $this->createInboxAiSuggestRequest($create_inbox_ai_suggest_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class InboxApi
     /**
      * Create request for operation 'createInboxAiSuggest'
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxAiSuggestRequest $create_inbox_ai_suggest_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createInboxAiSuggestRequest()
+    public function createInboxAiSuggestRequest($create_inbox_ai_suggest_request)
     {
+        // verify the required parameter 'create_inbox_ai_suggest_request' is set
+        if ($create_inbox_ai_suggest_request === null || (is_array($create_inbox_ai_suggest_request) && count($create_inbox_ai_suggest_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_inbox_ai_suggest_request when calling createInboxAiSuggest'
+            );
+        }
 
         $resourcePath = '/v1/inbox/ai-suggest';
         $formParams = [];
@@ -437,12 +448,18 @@ class InboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_inbox_ai_suggest_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_inbox_ai_suggest_request));
+            } else {
+                $httpBody = $create_inbox_ai_suggest_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -496,14 +513,15 @@ class InboxApi
      *
      * Create a canned response (added to the end of the list).
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxCannedResponseRequest $create_inbox_canned_response_request create_inbox_canned_response_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inbox\CreateInboxCannedResponseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createInboxCannedResponse()
+    public function createInboxCannedResponse($create_inbox_canned_response_request)
     {
-        list($response) = $this->createInboxCannedResponseWithHttpInfo();
+        list($response) = $this->createInboxCannedResponseWithHttpInfo($create_inbox_canned_response_request);
         return $response;
     }
 
@@ -512,14 +530,15 @@ class InboxApi
      *
      * Create a canned response (added to the end of the list).
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxCannedResponseRequest $create_inbox_canned_response_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inbox\CreateInboxCannedResponseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createInboxCannedResponseWithHttpInfo()
+    public function createInboxCannedResponseWithHttpInfo($create_inbox_canned_response_request)
     {
-        $request = $this->createInboxCannedResponseRequest();
+        $request = $this->createInboxCannedResponseRequest($create_inbox_canned_response_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -724,13 +743,14 @@ class InboxApi
      *
      * Create a canned response (added to the end of the list).
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxCannedResponseRequest $create_inbox_canned_response_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInboxCannedResponseAsync()
+    public function createInboxCannedResponseAsync($create_inbox_canned_response_request)
     {
-        return $this->createInboxCannedResponseAsyncWithHttpInfo()
+        return $this->createInboxCannedResponseAsyncWithHttpInfo($create_inbox_canned_response_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -743,14 +763,15 @@ class InboxApi
      *
      * Create a canned response (added to the end of the list).
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxCannedResponseRequest $create_inbox_canned_response_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInboxCannedResponseAsyncWithHttpInfo()
+    public function createInboxCannedResponseAsyncWithHttpInfo($create_inbox_canned_response_request)
     {
         $returnType = '\Crossly\Model\Inbox\CreateInboxCannedResponseResponse';
-        $request = $this->createInboxCannedResponseRequest();
+        $request = $this->createInboxCannedResponseRequest($create_inbox_canned_response_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -788,12 +809,19 @@ class InboxApi
     /**
      * Create request for operation 'createInboxCannedResponse'
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxCannedResponseRequest $create_inbox_canned_response_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createInboxCannedResponseRequest()
+    public function createInboxCannedResponseRequest($create_inbox_canned_response_request)
     {
+        // verify the required parameter 'create_inbox_canned_response_request' is set
+        if ($create_inbox_canned_response_request === null || (is_array($create_inbox_canned_response_request) && count($create_inbox_canned_response_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_inbox_canned_response_request when calling createInboxCannedResponse'
+            );
+        }
 
         $resourcePath = '/v1/inbox/canned-responses';
         $formParams = [];
@@ -813,12 +841,18 @@ class InboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_inbox_canned_response_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_inbox_canned_response_request));
+            } else {
+                $httpBody = $create_inbox_canned_response_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -872,14 +906,15 @@ class InboxApi
      *
      * Bulk mark read / mark unread / soft-delete conversations.
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxConversationBulkRequest $create_inbox_conversation_bulk_request create_inbox_conversation_bulk_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inbox\CreateInboxConversationBulkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createInboxConversationBulk()
+    public function createInboxConversationBulk($create_inbox_conversation_bulk_request)
     {
-        list($response) = $this->createInboxConversationBulkWithHttpInfo();
+        list($response) = $this->createInboxConversationBulkWithHttpInfo($create_inbox_conversation_bulk_request);
         return $response;
     }
 
@@ -888,14 +923,15 @@ class InboxApi
      *
      * Bulk mark read / mark unread / soft-delete conversations.
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxConversationBulkRequest $create_inbox_conversation_bulk_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inbox\CreateInboxConversationBulkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createInboxConversationBulkWithHttpInfo()
+    public function createInboxConversationBulkWithHttpInfo($create_inbox_conversation_bulk_request)
     {
-        $request = $this->createInboxConversationBulkRequest();
+        $request = $this->createInboxConversationBulkRequest($create_inbox_conversation_bulk_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1100,13 +1136,14 @@ class InboxApi
      *
      * Bulk mark read / mark unread / soft-delete conversations.
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxConversationBulkRequest $create_inbox_conversation_bulk_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInboxConversationBulkAsync()
+    public function createInboxConversationBulkAsync($create_inbox_conversation_bulk_request)
     {
-        return $this->createInboxConversationBulkAsyncWithHttpInfo()
+        return $this->createInboxConversationBulkAsyncWithHttpInfo($create_inbox_conversation_bulk_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1119,14 +1156,15 @@ class InboxApi
      *
      * Bulk mark read / mark unread / soft-delete conversations.
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxConversationBulkRequest $create_inbox_conversation_bulk_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInboxConversationBulkAsyncWithHttpInfo()
+    public function createInboxConversationBulkAsyncWithHttpInfo($create_inbox_conversation_bulk_request)
     {
         $returnType = '\Crossly\Model\Inbox\CreateInboxConversationBulkResponse';
-        $request = $this->createInboxConversationBulkRequest();
+        $request = $this->createInboxConversationBulkRequest($create_inbox_conversation_bulk_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1164,12 +1202,19 @@ class InboxApi
     /**
      * Create request for operation 'createInboxConversationBulk'
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxConversationBulkRequest $create_inbox_conversation_bulk_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createInboxConversationBulkRequest()
+    public function createInboxConversationBulkRequest($create_inbox_conversation_bulk_request)
     {
+        // verify the required parameter 'create_inbox_conversation_bulk_request' is set
+        if ($create_inbox_conversation_bulk_request === null || (is_array($create_inbox_conversation_bulk_request) && count($create_inbox_conversation_bulk_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_inbox_conversation_bulk_request when calling createInboxConversationBulk'
+            );
+        }
 
         $resourcePath = '/v1/inbox/conversations/bulk';
         $formParams = [];
@@ -1189,12 +1234,18 @@ class InboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_inbox_conversation_bulk_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_inbox_conversation_bulk_request));
+            } else {
+                $httpBody = $create_inbox_conversation_bulk_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1248,14 +1299,15 @@ class InboxApi
      *
      * AI reply suggestion for multiple conversations — draft or send.
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxConversationBulkAiRespondRequest $create_inbox_conversation_bulk_ai_respond_request create_inbox_conversation_bulk_ai_respond_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inbox\CreateInboxConversationBulkAiRespondResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createInboxConversationBulkAiRespond()
+    public function createInboxConversationBulkAiRespond($create_inbox_conversation_bulk_ai_respond_request)
     {
-        list($response) = $this->createInboxConversationBulkAiRespondWithHttpInfo();
+        list($response) = $this->createInboxConversationBulkAiRespondWithHttpInfo($create_inbox_conversation_bulk_ai_respond_request);
         return $response;
     }
 
@@ -1264,14 +1316,15 @@ class InboxApi
      *
      * AI reply suggestion for multiple conversations — draft or send.
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxConversationBulkAiRespondRequest $create_inbox_conversation_bulk_ai_respond_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inbox\CreateInboxConversationBulkAiRespondResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createInboxConversationBulkAiRespondWithHttpInfo()
+    public function createInboxConversationBulkAiRespondWithHttpInfo($create_inbox_conversation_bulk_ai_respond_request)
     {
-        $request = $this->createInboxConversationBulkAiRespondRequest();
+        $request = $this->createInboxConversationBulkAiRespondRequest($create_inbox_conversation_bulk_ai_respond_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1476,13 +1529,14 @@ class InboxApi
      *
      * AI reply suggestion for multiple conversations — draft or send.
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxConversationBulkAiRespondRequest $create_inbox_conversation_bulk_ai_respond_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInboxConversationBulkAiRespondAsync()
+    public function createInboxConversationBulkAiRespondAsync($create_inbox_conversation_bulk_ai_respond_request)
     {
-        return $this->createInboxConversationBulkAiRespondAsyncWithHttpInfo()
+        return $this->createInboxConversationBulkAiRespondAsyncWithHttpInfo($create_inbox_conversation_bulk_ai_respond_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1495,14 +1549,15 @@ class InboxApi
      *
      * AI reply suggestion for multiple conversations — draft or send.
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxConversationBulkAiRespondRequest $create_inbox_conversation_bulk_ai_respond_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInboxConversationBulkAiRespondAsyncWithHttpInfo()
+    public function createInboxConversationBulkAiRespondAsyncWithHttpInfo($create_inbox_conversation_bulk_ai_respond_request)
     {
         $returnType = '\Crossly\Model\Inbox\CreateInboxConversationBulkAiRespondResponse';
-        $request = $this->createInboxConversationBulkAiRespondRequest();
+        $request = $this->createInboxConversationBulkAiRespondRequest($create_inbox_conversation_bulk_ai_respond_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1540,12 +1595,19 @@ class InboxApi
     /**
      * Create request for operation 'createInboxConversationBulkAiRespond'
      *
+     * @param  \Crossly\Model\Inbox\CreateInboxConversationBulkAiRespondRequest $create_inbox_conversation_bulk_ai_respond_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createInboxConversationBulkAiRespondRequest()
+    public function createInboxConversationBulkAiRespondRequest($create_inbox_conversation_bulk_ai_respond_request)
     {
+        // verify the required parameter 'create_inbox_conversation_bulk_ai_respond_request' is set
+        if ($create_inbox_conversation_bulk_ai_respond_request === null || (is_array($create_inbox_conversation_bulk_ai_respond_request) && count($create_inbox_conversation_bulk_ai_respond_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_inbox_conversation_bulk_ai_respond_request when calling createInboxConversationBulkAiRespond'
+            );
+        }
 
         $resourcePath = '/v1/inbox/conversations/bulk-ai-respond';
         $formParams = [];
@@ -1565,12 +1627,18 @@ class InboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_inbox_conversation_bulk_ai_respond_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_inbox_conversation_bulk_ai_respond_request));
+            } else {
+                $httpBody = $create_inbox_conversation_bulk_ai_respond_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1625,14 +1693,15 @@ class InboxApi
      * Accept / counter / decline an active offer on a conversation.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Inbox\CreateInboxConversationOfferActionRequest $create_inbox_conversation_offer_action_request create_inbox_conversation_offer_action_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inbox\UpdateInboxConversationResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createInboxConversationOfferAction($id)
+    public function createInboxConversationOfferAction($id, $create_inbox_conversation_offer_action_request)
     {
-        list($response) = $this->createInboxConversationOfferActionWithHttpInfo($id);
+        list($response) = $this->createInboxConversationOfferActionWithHttpInfo($id, $create_inbox_conversation_offer_action_request);
         return $response;
     }
 
@@ -1642,14 +1711,15 @@ class InboxApi
      * Accept / counter / decline an active offer on a conversation.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inbox\CreateInboxConversationOfferActionRequest $create_inbox_conversation_offer_action_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inbox\UpdateInboxConversationResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createInboxConversationOfferActionWithHttpInfo($id)
+    public function createInboxConversationOfferActionWithHttpInfo($id, $create_inbox_conversation_offer_action_request)
     {
-        $request = $this->createInboxConversationOfferActionRequest($id);
+        $request = $this->createInboxConversationOfferActionRequest($id, $create_inbox_conversation_offer_action_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1855,13 +1925,14 @@ class InboxApi
      * Accept / counter / decline an active offer on a conversation.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inbox\CreateInboxConversationOfferActionRequest $create_inbox_conversation_offer_action_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInboxConversationOfferActionAsync($id)
+    public function createInboxConversationOfferActionAsync($id, $create_inbox_conversation_offer_action_request)
     {
-        return $this->createInboxConversationOfferActionAsyncWithHttpInfo($id)
+        return $this->createInboxConversationOfferActionAsyncWithHttpInfo($id, $create_inbox_conversation_offer_action_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1875,14 +1946,15 @@ class InboxApi
      * Accept / counter / decline an active offer on a conversation.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inbox\CreateInboxConversationOfferActionRequest $create_inbox_conversation_offer_action_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInboxConversationOfferActionAsyncWithHttpInfo($id)
+    public function createInboxConversationOfferActionAsyncWithHttpInfo($id, $create_inbox_conversation_offer_action_request)
     {
         $returnType = '\Crossly\Model\Inbox\UpdateInboxConversationResponse';
-        $request = $this->createInboxConversationOfferActionRequest($id);
+        $request = $this->createInboxConversationOfferActionRequest($id, $create_inbox_conversation_offer_action_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1921,16 +1993,23 @@ class InboxApi
      * Create request for operation 'createInboxConversationOfferAction'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inbox\CreateInboxConversationOfferActionRequest $create_inbox_conversation_offer_action_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createInboxConversationOfferActionRequest($id)
+    public function createInboxConversationOfferActionRequest($id, $create_inbox_conversation_offer_action_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createInboxConversationOfferAction'
+            );
+        }
+        // verify the required parameter 'create_inbox_conversation_offer_action_request' is set
+        if ($create_inbox_conversation_offer_action_request === null || (is_array($create_inbox_conversation_offer_action_request) && count($create_inbox_conversation_offer_action_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_inbox_conversation_offer_action_request when calling createInboxConversationOfferAction'
             );
         }
 
@@ -1960,12 +2039,18 @@ class InboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_inbox_conversation_offer_action_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_inbox_conversation_offer_action_request));
+            } else {
+                $httpBody = $create_inbox_conversation_offer_action_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2415,14 +2500,15 @@ class InboxApi
      * Accept, counter, or decline an offer on a conversation.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Inbox\CreateInboxOfferRequest $create_inbox_offer_request create_inbox_offer_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inbox\CreateInboxOfferResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createInboxOffer($id)
+    public function createInboxOffer($id, $create_inbox_offer_request)
     {
-        list($response) = $this->createInboxOfferWithHttpInfo($id);
+        list($response) = $this->createInboxOfferWithHttpInfo($id, $create_inbox_offer_request);
         return $response;
     }
 
@@ -2432,14 +2518,15 @@ class InboxApi
      * Accept, counter, or decline an offer on a conversation.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inbox\CreateInboxOfferRequest $create_inbox_offer_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inbox\CreateInboxOfferResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createInboxOfferWithHttpInfo($id)
+    public function createInboxOfferWithHttpInfo($id, $create_inbox_offer_request)
     {
-        $request = $this->createInboxOfferRequest($id);
+        $request = $this->createInboxOfferRequest($id, $create_inbox_offer_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2645,13 +2732,14 @@ class InboxApi
      * Accept, counter, or decline an offer on a conversation.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inbox\CreateInboxOfferRequest $create_inbox_offer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInboxOfferAsync($id)
+    public function createInboxOfferAsync($id, $create_inbox_offer_request)
     {
-        return $this->createInboxOfferAsyncWithHttpInfo($id)
+        return $this->createInboxOfferAsyncWithHttpInfo($id, $create_inbox_offer_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2665,14 +2753,15 @@ class InboxApi
      * Accept, counter, or decline an offer on a conversation.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inbox\CreateInboxOfferRequest $create_inbox_offer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInboxOfferAsyncWithHttpInfo($id)
+    public function createInboxOfferAsyncWithHttpInfo($id, $create_inbox_offer_request)
     {
         $returnType = '\Crossly\Model\Inbox\CreateInboxOfferResponse';
-        $request = $this->createInboxOfferRequest($id);
+        $request = $this->createInboxOfferRequest($id, $create_inbox_offer_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2711,16 +2800,23 @@ class InboxApi
      * Create request for operation 'createInboxOffer'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inbox\CreateInboxOfferRequest $create_inbox_offer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createInboxOfferRequest($id)
+    public function createInboxOfferRequest($id, $create_inbox_offer_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createInboxOffer'
+            );
+        }
+        // verify the required parameter 'create_inbox_offer_request' is set
+        if ($create_inbox_offer_request === null || (is_array($create_inbox_offer_request) && count($create_inbox_offer_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_inbox_offer_request when calling createInboxOffer'
             );
         }
 
@@ -2750,12 +2846,18 @@ class InboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_inbox_offer_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_inbox_offer_request));
+            } else {
+                $httpBody = $create_inbox_offer_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2810,14 +2912,15 @@ class InboxApi
      * Send a reply to a conversation thread.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\BodyRequest $body_request body_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inbox\CreateInboxReplyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createInboxReply($id)
+    public function createInboxReply($id, $body_request)
     {
-        list($response) = $this->createInboxReplyWithHttpInfo($id);
+        list($response) = $this->createInboxReplyWithHttpInfo($id, $body_request);
         return $response;
     }
 
@@ -2827,14 +2930,15 @@ class InboxApi
      * Send a reply to a conversation thread.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\BodyRequest $body_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inbox\CreateInboxReplyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createInboxReplyWithHttpInfo($id)
+    public function createInboxReplyWithHttpInfo($id, $body_request)
     {
-        $request = $this->createInboxReplyRequest($id);
+        $request = $this->createInboxReplyRequest($id, $body_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3040,13 +3144,14 @@ class InboxApi
      * Send a reply to a conversation thread.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\BodyRequest $body_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInboxReplyAsync($id)
+    public function createInboxReplyAsync($id, $body_request)
     {
-        return $this->createInboxReplyAsyncWithHttpInfo($id)
+        return $this->createInboxReplyAsyncWithHttpInfo($id, $body_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3060,14 +3165,15 @@ class InboxApi
      * Send a reply to a conversation thread.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\BodyRequest $body_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInboxReplyAsyncWithHttpInfo($id)
+    public function createInboxReplyAsyncWithHttpInfo($id, $body_request)
     {
         $returnType = '\Crossly\Model\Inbox\CreateInboxReplyResponse';
-        $request = $this->createInboxReplyRequest($id);
+        $request = $this->createInboxReplyRequest($id, $body_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3106,16 +3212,23 @@ class InboxApi
      * Create request for operation 'createInboxReply'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\BodyRequest $body_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createInboxReplyRequest($id)
+    public function createInboxReplyRequest($id, $body_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createInboxReply'
+            );
+        }
+        // verify the required parameter 'body_request' is set
+        if ($body_request === null || (is_array($body_request) && count($body_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $body_request when calling createInboxReply'
             );
         }
 
@@ -3145,12 +3258,18 @@ class InboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($body_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($body_request));
+            } else {
+                $httpBody = $body_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3617,14 +3736,15 @@ class InboxApi
      * Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Video\CreateVideoRequestAnswerRequest $create_video_request_answer_request create_video_request_answer_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Video\CreateVideoRequestAnswerResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVideoRequestAnswer($id)
+    public function createVideoRequestAnswer($id, $create_video_request_answer_request)
     {
-        list($response) = $this->createVideoRequestAnswerWithHttpInfo($id);
+        list($response) = $this->createVideoRequestAnswerWithHttpInfo($id, $create_video_request_answer_request);
         return $response;
     }
 
@@ -3634,14 +3754,15 @@ class InboxApi
      * Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Video\CreateVideoRequestAnswerRequest $create_video_request_answer_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Video\CreateVideoRequestAnswerResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVideoRequestAnswerWithHttpInfo($id)
+    public function createVideoRequestAnswerWithHttpInfo($id, $create_video_request_answer_request)
     {
-        $request = $this->createVideoRequestAnswerRequest($id);
+        $request = $this->createVideoRequestAnswerRequest($id, $create_video_request_answer_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3847,13 +3968,14 @@ class InboxApi
      * Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Video\CreateVideoRequestAnswerRequest $create_video_request_answer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVideoRequestAnswerAsync($id)
+    public function createVideoRequestAnswerAsync($id, $create_video_request_answer_request)
     {
-        return $this->createVideoRequestAnswerAsyncWithHttpInfo($id)
+        return $this->createVideoRequestAnswerAsyncWithHttpInfo($id, $create_video_request_answer_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3867,14 +3989,15 @@ class InboxApi
      * Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Video\CreateVideoRequestAnswerRequest $create_video_request_answer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVideoRequestAnswerAsyncWithHttpInfo($id)
+    public function createVideoRequestAnswerAsyncWithHttpInfo($id, $create_video_request_answer_request)
     {
         $returnType = '\Crossly\Model\Video\CreateVideoRequestAnswerResponse';
-        $request = $this->createVideoRequestAnswerRequest($id);
+        $request = $this->createVideoRequestAnswerRequest($id, $create_video_request_answer_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3913,16 +4036,23 @@ class InboxApi
      * Create request for operation 'createVideoRequestAnswer'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Video\CreateVideoRequestAnswerRequest $create_video_request_answer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVideoRequestAnswerRequest($id)
+    public function createVideoRequestAnswerRequest($id, $create_video_request_answer_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVideoRequestAnswer'
+            );
+        }
+        // verify the required parameter 'create_video_request_answer_request' is set
+        if ($create_video_request_answer_request === null || (is_array($create_video_request_answer_request) && count($create_video_request_answer_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_video_request_answer_request when calling createVideoRequestAnswer'
             );
         }
 
@@ -3952,12 +4082,18 @@ class InboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_video_request_answer_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_video_request_answer_request));
+            } else {
+                $httpBody = $create_video_request_answer_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4012,14 +4148,15 @@ class InboxApi
      * Decline a video request, with an optional note to the buyer.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Video\CreateVideoRequestDeclineRequest $create_video_request_decline_request create_video_request_decline_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Video\CreateVideoRequestAnswerResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVideoRequestDecline($id)
+    public function createVideoRequestDecline($id, $create_video_request_decline_request = null)
     {
-        list($response) = $this->createVideoRequestDeclineWithHttpInfo($id);
+        list($response) = $this->createVideoRequestDeclineWithHttpInfo($id, $create_video_request_decline_request);
         return $response;
     }
 
@@ -4029,14 +4166,15 @@ class InboxApi
      * Decline a video request, with an optional note to the buyer.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Video\CreateVideoRequestDeclineRequest $create_video_request_decline_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Video\CreateVideoRequestAnswerResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVideoRequestDeclineWithHttpInfo($id)
+    public function createVideoRequestDeclineWithHttpInfo($id, $create_video_request_decline_request = null)
     {
-        $request = $this->createVideoRequestDeclineRequest($id);
+        $request = $this->createVideoRequestDeclineRequest($id, $create_video_request_decline_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4242,13 +4380,14 @@ class InboxApi
      * Decline a video request, with an optional note to the buyer.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Video\CreateVideoRequestDeclineRequest $create_video_request_decline_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVideoRequestDeclineAsync($id)
+    public function createVideoRequestDeclineAsync($id, $create_video_request_decline_request = null)
     {
-        return $this->createVideoRequestDeclineAsyncWithHttpInfo($id)
+        return $this->createVideoRequestDeclineAsyncWithHttpInfo($id, $create_video_request_decline_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4262,14 +4401,15 @@ class InboxApi
      * Decline a video request, with an optional note to the buyer.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Video\CreateVideoRequestDeclineRequest $create_video_request_decline_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVideoRequestDeclineAsyncWithHttpInfo($id)
+    public function createVideoRequestDeclineAsyncWithHttpInfo($id, $create_video_request_decline_request = null)
     {
         $returnType = '\Crossly\Model\Video\CreateVideoRequestAnswerResponse';
-        $request = $this->createVideoRequestDeclineRequest($id);
+        $request = $this->createVideoRequestDeclineRequest($id, $create_video_request_decline_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4308,11 +4448,12 @@ class InboxApi
      * Create request for operation 'createVideoRequestDecline'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Video\CreateVideoRequestDeclineRequest $create_video_request_decline_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVideoRequestDeclineRequest($id)
+    public function createVideoRequestDeclineRequest($id, $create_video_request_decline_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -4347,12 +4488,18 @@ class InboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_video_request_decline_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_video_request_decline_request));
+            } else {
+                $httpBody = $create_video_request_decline_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4406,14 +4553,15 @@ class InboxApi
      *
      * A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingInvoiceFileRequest $create_funding_invoice_file_request create_funding_invoice_file_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Video\CreateVideoRequestUploadUrlResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVideoRequestUploadUrl()
+    public function createVideoRequestUploadUrl($create_funding_invoice_file_request)
     {
-        list($response) = $this->createVideoRequestUploadUrlWithHttpInfo();
+        list($response) = $this->createVideoRequestUploadUrlWithHttpInfo($create_funding_invoice_file_request);
         return $response;
     }
 
@@ -4422,14 +4570,15 @@ class InboxApi
      *
      * A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingInvoiceFileRequest $create_funding_invoice_file_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Video\CreateVideoRequestUploadUrlResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVideoRequestUploadUrlWithHttpInfo()
+    public function createVideoRequestUploadUrlWithHttpInfo($create_funding_invoice_file_request)
     {
-        $request = $this->createVideoRequestUploadUrlRequest();
+        $request = $this->createVideoRequestUploadUrlRequest($create_funding_invoice_file_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4634,13 +4783,14 @@ class InboxApi
      *
      * A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingInvoiceFileRequest $create_funding_invoice_file_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVideoRequestUploadUrlAsync()
+    public function createVideoRequestUploadUrlAsync($create_funding_invoice_file_request)
     {
-        return $this->createVideoRequestUploadUrlAsyncWithHttpInfo()
+        return $this->createVideoRequestUploadUrlAsyncWithHttpInfo($create_funding_invoice_file_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4653,14 +4803,15 @@ class InboxApi
      *
      * A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingInvoiceFileRequest $create_funding_invoice_file_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVideoRequestUploadUrlAsyncWithHttpInfo()
+    public function createVideoRequestUploadUrlAsyncWithHttpInfo($create_funding_invoice_file_request)
     {
         $returnType = '\Crossly\Model\Video\CreateVideoRequestUploadUrlResponse';
-        $request = $this->createVideoRequestUploadUrlRequest();
+        $request = $this->createVideoRequestUploadUrlRequest($create_funding_invoice_file_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4698,12 +4849,19 @@ class InboxApi
     /**
      * Create request for operation 'createVideoRequestUploadUrl'
      *
+     * @param  \Crossly\Model\Funding\CreateFundingInvoiceFileRequest $create_funding_invoice_file_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVideoRequestUploadUrlRequest()
+    public function createVideoRequestUploadUrlRequest($create_funding_invoice_file_request)
     {
+        // verify the required parameter 'create_funding_invoice_file_request' is set
+        if ($create_funding_invoice_file_request === null || (is_array($create_funding_invoice_file_request) && count($create_funding_invoice_file_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_funding_invoice_file_request when calling createVideoRequestUploadUrl'
+            );
+        }
 
         $resourcePath = '/v1/video-requests/upload-url';
         $formParams = [];
@@ -4723,12 +4881,18 @@ class InboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_funding_invoice_file_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_funding_invoice_file_request));
+            } else {
+                $httpBody = $create_funding_invoice_file_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -7413,14 +7577,15 @@ class InboxApi
      *
      * Buyers asking for a video of your items. status: open (default), answered, declined or all.
      *
+     * @param  string $status status (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Video\ListVideoRequestsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listVideoRequests()
+    public function listVideoRequests($status = null)
     {
-        list($response) = $this->listVideoRequestsWithHttpInfo();
+        list($response) = $this->listVideoRequestsWithHttpInfo($status);
         return $response;
     }
 
@@ -7429,14 +7594,15 @@ class InboxApi
      *
      * Buyers asking for a video of your items. status: open (default), answered, declined or all.
      *
+     * @param  string $status (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Video\ListVideoRequestsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listVideoRequestsWithHttpInfo()
+    public function listVideoRequestsWithHttpInfo($status = null)
     {
-        $request = $this->listVideoRequestsRequest();
+        $request = $this->listVideoRequestsRequest($status);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7641,13 +7807,14 @@ class InboxApi
      *
      * Buyers asking for a video of your items. status: open (default), answered, declined or all.
      *
+     * @param  string $status (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listVideoRequestsAsync()
+    public function listVideoRequestsAsync($status = null)
     {
-        return $this->listVideoRequestsAsyncWithHttpInfo()
+        return $this->listVideoRequestsAsyncWithHttpInfo($status)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7660,14 +7827,15 @@ class InboxApi
      *
      * Buyers asking for a video of your items. status: open (default), answered, declined or all.
      *
+     * @param  string $status (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listVideoRequestsAsyncWithHttpInfo()
+    public function listVideoRequestsAsyncWithHttpInfo($status = null)
     {
         $returnType = '\Crossly\Model\Video\ListVideoRequestsResponse';
-        $request = $this->listVideoRequestsRequest();
+        $request = $this->listVideoRequestsRequest($status);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7705,11 +7873,12 @@ class InboxApi
     /**
      * Create request for operation 'listVideoRequests'
      *
+     * @param  string $status (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listVideoRequestsRequest()
+    public function listVideoRequestsRequest($status = null)
     {
 
         $resourcePath = '/v1/video-requests';
@@ -7719,6 +7888,17 @@ class InboxApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($status !== null) {
+            if('form' === 'form' && is_array($status)) {
+                foreach($status as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['status'] = $status;
+            }
+        }
 
 
 
@@ -7790,14 +7970,15 @@ class InboxApi
      * Update a canned response.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Inbox\UpdateInboxCannedResponseRequest $update_inbox_canned_response_request update_inbox_canned_response_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inbox\CreateInboxCannedResponseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateInboxCannedResponse($id)
+    public function updateInboxCannedResponse($id, $update_inbox_canned_response_request)
     {
-        list($response) = $this->updateInboxCannedResponseWithHttpInfo($id);
+        list($response) = $this->updateInboxCannedResponseWithHttpInfo($id, $update_inbox_canned_response_request);
         return $response;
     }
 
@@ -7807,14 +7988,15 @@ class InboxApi
      * Update a canned response.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inbox\UpdateInboxCannedResponseRequest $update_inbox_canned_response_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inbox\CreateInboxCannedResponseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateInboxCannedResponseWithHttpInfo($id)
+    public function updateInboxCannedResponseWithHttpInfo($id, $update_inbox_canned_response_request)
     {
-        $request = $this->updateInboxCannedResponseRequest($id);
+        $request = $this->updateInboxCannedResponseRequest($id, $update_inbox_canned_response_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8020,13 +8202,14 @@ class InboxApi
      * Update a canned response.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inbox\UpdateInboxCannedResponseRequest $update_inbox_canned_response_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateInboxCannedResponseAsync($id)
+    public function updateInboxCannedResponseAsync($id, $update_inbox_canned_response_request)
     {
-        return $this->updateInboxCannedResponseAsyncWithHttpInfo($id)
+        return $this->updateInboxCannedResponseAsyncWithHttpInfo($id, $update_inbox_canned_response_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8040,14 +8223,15 @@ class InboxApi
      * Update a canned response.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inbox\UpdateInboxCannedResponseRequest $update_inbox_canned_response_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateInboxCannedResponseAsyncWithHttpInfo($id)
+    public function updateInboxCannedResponseAsyncWithHttpInfo($id, $update_inbox_canned_response_request)
     {
         $returnType = '\Crossly\Model\Inbox\CreateInboxCannedResponseResponse';
-        $request = $this->updateInboxCannedResponseRequest($id);
+        $request = $this->updateInboxCannedResponseRequest($id, $update_inbox_canned_response_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8086,16 +8270,23 @@ class InboxApi
      * Create request for operation 'updateInboxCannedResponse'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inbox\UpdateInboxCannedResponseRequest $update_inbox_canned_response_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateInboxCannedResponseRequest($id)
+    public function updateInboxCannedResponseRequest($id, $update_inbox_canned_response_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateInboxCannedResponse'
+            );
+        }
+        // verify the required parameter 'update_inbox_canned_response_request' is set
+        if ($update_inbox_canned_response_request === null || (is_array($update_inbox_canned_response_request) && count($update_inbox_canned_response_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_inbox_canned_response_request when calling updateInboxCannedResponse'
             );
         }
 
@@ -8125,12 +8316,18 @@ class InboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_inbox_canned_response_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_inbox_canned_response_request));
+            } else {
+                $httpBody = $update_inbox_canned_response_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -8578,14 +8775,15 @@ class InboxApi
      * Mark read / change status / close conversation.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Inbox\UpdateInboxConversationRequest $update_inbox_conversation_request update_inbox_conversation_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inbox\UpdateInboxConversationResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateInboxConversation($id)
+    public function updateInboxConversation($id, $update_inbox_conversation_request)
     {
-        list($response) = $this->updateInboxConversationWithHttpInfo($id);
+        list($response) = $this->updateInboxConversationWithHttpInfo($id, $update_inbox_conversation_request);
         return $response;
     }
 
@@ -8595,14 +8793,15 @@ class InboxApi
      * Mark read / change status / close conversation.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inbox\UpdateInboxConversationRequest $update_inbox_conversation_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inbox\UpdateInboxConversationResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateInboxConversationWithHttpInfo($id)
+    public function updateInboxConversationWithHttpInfo($id, $update_inbox_conversation_request)
     {
-        $request = $this->updateInboxConversationRequest($id);
+        $request = $this->updateInboxConversationRequest($id, $update_inbox_conversation_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8808,13 +9007,14 @@ class InboxApi
      * Mark read / change status / close conversation.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inbox\UpdateInboxConversationRequest $update_inbox_conversation_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateInboxConversationAsync($id)
+    public function updateInboxConversationAsync($id, $update_inbox_conversation_request)
     {
-        return $this->updateInboxConversationAsyncWithHttpInfo($id)
+        return $this->updateInboxConversationAsyncWithHttpInfo($id, $update_inbox_conversation_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8828,14 +9028,15 @@ class InboxApi
      * Mark read / change status / close conversation.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inbox\UpdateInboxConversationRequest $update_inbox_conversation_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateInboxConversationAsyncWithHttpInfo($id)
+    public function updateInboxConversationAsyncWithHttpInfo($id, $update_inbox_conversation_request)
     {
         $returnType = '\Crossly\Model\Inbox\UpdateInboxConversationResponse';
-        $request = $this->updateInboxConversationRequest($id);
+        $request = $this->updateInboxConversationRequest($id, $update_inbox_conversation_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8874,16 +9075,23 @@ class InboxApi
      * Create request for operation 'updateInboxConversation'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inbox\UpdateInboxConversationRequest $update_inbox_conversation_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateInboxConversationRequest($id)
+    public function updateInboxConversationRequest($id, $update_inbox_conversation_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateInboxConversation'
+            );
+        }
+        // verify the required parameter 'update_inbox_conversation_request' is set
+        if ($update_inbox_conversation_request === null || (is_array($update_inbox_conversation_request) && count($update_inbox_conversation_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_inbox_conversation_request when calling updateInboxConversation'
             );
         }
 
@@ -8913,12 +9121,18 @@ class InboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_inbox_conversation_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_inbox_conversation_request));
+            } else {
+                $httpBody = $update_inbox_conversation_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

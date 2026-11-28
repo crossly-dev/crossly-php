@@ -203,8 +203,8 @@ class GetVaultMarketOptionContractBookResponse implements ModelInterface, ArrayA
         return self::$openAPIModelName;
     }
 
-    const STATUS_OPEN = 'open';
     const STATUS_EXPIRED = 'expired';
+    const STATUS_OPEN = 'open';
     const STATUS_DELISTED = 'delisted';
     const STATUS_SETTLED = 'settled';
     const STATUS_FROZEN = 'frozen';
@@ -217,8 +217,8 @@ class GetVaultMarketOptionContractBookResponse implements ModelInterface, ArrayA
     public function getStatusAllowableValues()
     {
         return [
-            self::STATUS_OPEN,
             self::STATUS_EXPIRED,
+            self::STATUS_OPEN,
             self::STATUS_DELISTED,
             self::STATUS_SETTLED,
             self::STATUS_FROZEN,

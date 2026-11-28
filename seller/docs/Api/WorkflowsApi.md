@@ -220,7 +220,7 @@ Name | Type | Description  | Notes
 ## `createWorkflowChain()`
 
 ```php
-createWorkflowChain(): \Crossly\Model\Common\IdResponse
+createWorkflowChain($create_workflow_chain_request): \Crossly\Model\Common\IdResponse
 ```
 
 Create a multi-step workflow chain.
@@ -244,9 +244,10 @@ $apiInstance = new Crossly\Api\WorkflowsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_workflow_chain_request = new \Crossly\Model\Workflow\CreateWorkflowChainRequest(); // \Crossly\Model\Workflow\CreateWorkflowChainRequest
 
 try {
-    $result = $apiInstance->createWorkflowChain();
+    $result = $apiInstance->createWorkflowChain($create_workflow_chain_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorkflowsApi->createWorkflowChain: ', $e->getMessage(), PHP_EOL;
@@ -255,7 +256,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_workflow_chain_request** | **\Crossly\Model\Workflow\CreateWorkflowChainRequest**|  |
 
 ### Return type
 
@@ -267,7 +270,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -567,7 +570,7 @@ Name | Type | Description  | Notes
 ## `createWorkflowImport()`
 
 ```php
-createWorkflowImport($request_body): \Crossly\Model\Workflow\CreateWorkflowImportResponse
+createWorkflowImport($create_workflow_import_request): \Crossly\Model\Workflow\CreateWorkflowImportResponse
 ```
 
 Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
@@ -589,10 +592,10 @@ $apiInstance = new Crossly\Api\WorkflowsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$request_body = NULL; // array<string,mixed>
+$create_workflow_import_request = new \Crossly\Model\Workflow\CreateWorkflowImportRequest(); // \Crossly\Model\Workflow\CreateWorkflowImportRequest
 
 try {
-    $result = $apiInstance->createWorkflowImport($request_body);
+    $result = $apiInstance->createWorkflowImport($create_workflow_import_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorkflowsApi->createWorkflowImport: ', $e->getMessage(), PHP_EOL;
@@ -603,7 +606,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **request_body** | **array<string,mixed>**|  |
+ **create_workflow_import_request** | **\Crossly\Model\Workflow\CreateWorkflowImportRequest**|  | [optional]
 
 ### Return type
 
@@ -1086,7 +1089,7 @@ Name | Type | Description  | Notes
 ## `createWorkflowVersionRestore()`
 
 ```php
-createWorkflowVersionRestore($id, $v): \Crossly\Model\Common\WorkflowResponse
+createWorkflowVersionRestore($id, $v, $create_workflow_version_restore_request): \Crossly\Model\Common\WorkflowResponse
 ```
 
 Restore an earlier version's graph as a new version. Pass version (the current one you read) to refuse the restore when someone saved meanwhile (409). Body optional: { version?: integer }.
@@ -1110,9 +1113,10 @@ $apiInstance = new Crossly\Api\WorkflowsApi(
 );
 $id = 'id_example'; // string | Workflow id.
 $v = 56; // int | The version number to restore.
+$create_workflow_version_restore_request = new \Crossly\Model\Workflow\CreateWorkflowVersionRestoreRequest(); // \Crossly\Model\Workflow\CreateWorkflowVersionRestoreRequest
 
 try {
-    $result = $apiInstance->createWorkflowVersionRestore($id, $v);
+    $result = $apiInstance->createWorkflowVersionRestore($id, $v, $create_workflow_version_restore_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorkflowsApi->createWorkflowVersionRestore: ', $e->getMessage(), PHP_EOL;
@@ -1125,6 +1129,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**| Workflow id. |
  **v** | **int**| The version number to restore. |
+ **create_workflow_version_restore_request** | **\Crossly\Model\Workflow\CreateWorkflowVersionRestoreRequest**|  | [optional]
 
 ### Return type
 
@@ -1136,7 +1141,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2218,7 +2223,7 @@ Name | Type | Description  | Notes
 ## `updateWorkflowChain()`
 
 ```php
-updateWorkflowChain($id): \Crossly\Model\Common\OkResponse
+updateWorkflowChain($id, $create_workflow_chain_request): \Crossly\Model\Common\OkResponse
 ```
 
 Replace a workflow chain wholesale.
@@ -2243,9 +2248,10 @@ $apiInstance = new Crossly\Api\WorkflowsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_workflow_chain_request = new \Crossly\Model\Workflow\CreateWorkflowChainRequest(); // \Crossly\Model\Workflow\CreateWorkflowChainRequest
 
 try {
-    $result = $apiInstance->updateWorkflowChain($id);
+    $result = $apiInstance->updateWorkflowChain($id, $create_workflow_chain_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorkflowsApi->updateWorkflowChain: ', $e->getMessage(), PHP_EOL;
@@ -2257,6 +2263,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_workflow_chain_request** | **\Crossly\Model\Workflow\CreateWorkflowChainRequest**|  |
 
 ### Return type
 
@@ -2268,7 +2275,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

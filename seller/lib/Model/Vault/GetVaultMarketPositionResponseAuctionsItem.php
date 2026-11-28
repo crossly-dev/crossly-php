@@ -62,10 +62,10 @@ class GetVaultMarketPositionResponseAuctionsItem implements ModelInterface, Arra
     protected static $openAPITypes = [
         'id' => 'string',
         'status' => 'string',
+        'kind' => 'string',
         'ends_at' => '\DateTime',
         'reason' => 'string',
         'started_at' => '\DateTime',
-        'kind' => 'string',
         'price_cents' => 'mixed',
         'trade_id' => 'string',
         'bid_id' => 'string',
@@ -87,10 +87,10 @@ class GetVaultMarketPositionResponseAuctionsItem implements ModelInterface, Arra
     protected static $openAPIFormats = [
         'id' => null,
         'status' => null,
+        'kind' => null,
         'ends_at' => 'date-time',
         'reason' => null,
         'started_at' => 'date-time',
-        'kind' => null,
         'price_cents' => null,
         'trade_id' => null,
         'bid_id' => null,
@@ -131,10 +131,10 @@ class GetVaultMarketPositionResponseAuctionsItem implements ModelInterface, Arra
     protected static $attributeMap = [
         'id' => 'id',
         'status' => 'status',
+        'kind' => 'kind',
         'ends_at' => 'endsAt',
         'reason' => 'reason',
         'started_at' => 'startedAt',
-        'kind' => 'kind',
         'price_cents' => 'priceCents',
         'trade_id' => 'tradeId',
         'bid_id' => 'bidId',
@@ -154,10 +154,10 @@ class GetVaultMarketPositionResponseAuctionsItem implements ModelInterface, Arra
     protected static $setters = [
         'id' => 'setId',
         'status' => 'setStatus',
+        'kind' => 'setKind',
         'ends_at' => 'setEndsAt',
         'reason' => 'setReason',
         'started_at' => 'setStartedAt',
-        'kind' => 'setKind',
         'price_cents' => 'setPriceCents',
         'trade_id' => 'setTradeId',
         'bid_id' => 'setBidId',
@@ -177,10 +177,10 @@ class GetVaultMarketPositionResponseAuctionsItem implements ModelInterface, Arra
     protected static $getters = [
         'id' => 'getId',
         'status' => 'getStatus',
+        'kind' => 'getKind',
         'ends_at' => 'getEndsAt',
         'reason' => 'getReason',
         'started_at' => 'getStartedAt',
-        'kind' => 'getKind',
         'price_cents' => 'getPriceCents',
         'trade_id' => 'getTradeId',
         'bid_id' => 'getBidId',
@@ -266,10 +266,10 @@ class GetVaultMarketPositionResponseAuctionsItem implements ModelInterface, Arra
     {
         $this->container['id'] = $data['id'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
+        $this->container['kind'] = $data['kind'] ?? null;
         $this->container['ends_at'] = $data['ends_at'] ?? null;
         $this->container['reason'] = $data['reason'] ?? null;
         $this->container['started_at'] = $data['started_at'] ?? null;
-        $this->container['kind'] = $data['kind'] ?? null;
         $this->container['price_cents'] = $data['price_cents'] ?? null;
         $this->container['trade_id'] = $data['trade_id'] ?? null;
         $this->container['bid_id'] = $data['bid_id'] ?? null;
@@ -296,15 +296,6 @@ class GetVaultMarketPositionResponseAuctionsItem implements ModelInterface, Arra
         if ($this->container['status'] === null) {
             $invalidProperties[] = "'status' can't be null";
         }
-        if ($this->container['ends_at'] === null) {
-            $invalidProperties[] = "'ends_at' can't be null";
-        }
-        if ($this->container['reason'] === null) {
-            $invalidProperties[] = "'reason' can't be null";
-        }
-        if ($this->container['started_at'] === null) {
-            $invalidProperties[] = "'started_at' can't be null";
-        }
         if ($this->container['kind'] === null) {
             $invalidProperties[] = "'kind' can't be null";
         }
@@ -317,6 +308,15 @@ class GetVaultMarketPositionResponseAuctionsItem implements ModelInterface, Arra
             );
         }
 
+        if ($this->container['ends_at'] === null) {
+            $invalidProperties[] = "'ends_at' can't be null";
+        }
+        if ($this->container['reason'] === null) {
+            $invalidProperties[] = "'reason' can't be null";
+        }
+        if ($this->container['started_at'] === null) {
+            $invalidProperties[] = "'started_at' can't be null";
+        }
         if ($this->container['price_cents'] === null) {
             $invalidProperties[] = "'price_cents' can't be null";
         }
@@ -390,6 +390,40 @@ class GetVaultMarketPositionResponseAuctionsItem implements ModelInterface, Arra
     }
 
     /**
+     * Gets kind
+     *
+     * @return string
+     */
+    public function getKind()
+    {
+        return $this->container['kind'];
+    }
+
+    /**
+     * Sets kind
+     *
+     * @param string $kind kind
+     *
+     * @return self
+     */
+    public function setKind($kind)
+    {
+        $allowedValues = $this->getKindAllowableValues();
+        if (!in_array($kind, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'kind', must be one of '%s'",
+                    $kind,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['kind'] = $kind;
+
+        return $this;
+    }
+
+    /**
      * Gets ends_at
      *
      * @return \DateTime
@@ -457,40 +491,6 @@ class GetVaultMarketPositionResponseAuctionsItem implements ModelInterface, Arra
     public function setStartedAt($started_at)
     {
         $this->container['started_at'] = $started_at;
-
-        return $this;
-    }
-
-    /**
-     * Gets kind
-     *
-     * @return string
-     */
-    public function getKind()
-    {
-        return $this->container['kind'];
-    }
-
-    /**
-     * Sets kind
-     *
-     * @param string $kind kind
-     *
-     * @return self
-     */
-    public function setKind($kind)
-    {
-        $allowedValues = $this->getKindAllowableValues();
-        if (!in_array($kind, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'kind', must be one of '%s'",
-                    $kind,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
-        $this->container['kind'] = $kind;
 
         return $this;
     }

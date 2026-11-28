@@ -83,7 +83,8 @@ class CreateLoyaltyTierResponseDataPerksItem implements ModelInterface, ArrayAcc
         'minutes' => 'float',
         'item_id' => 'string',
         'event_id' => 'string',
-        'bonus_bps' => 'float'
+        'bonus_bps' => 'float',
+        'days' => 'float'
     ];
 
     /**
@@ -117,7 +118,8 @@ class CreateLoyaltyTierResponseDataPerksItem implements ModelInterface, ArrayAcc
         'minutes' => null,
         'item_id' => null,
         'event_id' => null,
-        'bonus_bps' => null
+        'bonus_bps' => null,
+        'days' => null
     ];
 
     /**
@@ -170,7 +172,8 @@ class CreateLoyaltyTierResponseDataPerksItem implements ModelInterface, ArrayAcc
         'minutes' => 'minutes',
         'item_id' => 'itemId',
         'event_id' => 'eventId',
-        'bonus_bps' => 'bonusBps'
+        'bonus_bps' => 'bonusBps',
+        'days' => 'days'
     ];
 
     /**
@@ -202,7 +205,8 @@ class CreateLoyaltyTierResponseDataPerksItem implements ModelInterface, ArrayAcc
         'minutes' => 'setMinutes',
         'item_id' => 'setItemId',
         'event_id' => 'setEventId',
-        'bonus_bps' => 'setBonusBps'
+        'bonus_bps' => 'setBonusBps',
+        'days' => 'setDays'
     ];
 
     /**
@@ -234,7 +238,8 @@ class CreateLoyaltyTierResponseDataPerksItem implements ModelInterface, ArrayAcc
         'minutes' => 'getMinutes',
         'item_id' => 'getItemId',
         'event_id' => 'getEventId',
-        'bonus_bps' => 'getBonusBps'
+        'bonus_bps' => 'getBonusBps',
+        'days' => 'getDays'
     ];
 
     /**
@@ -333,6 +338,7 @@ class CreateLoyaltyTierResponseDataPerksItem implements ModelInterface, ArrayAcc
         $this->container['item_id'] = $data['item_id'] ?? null;
         $this->container['event_id'] = $data['event_id'] ?? null;
         $this->container['bonus_bps'] = $data['bonus_bps'] ?? null;
+        $this->container['days'] = $data['days'] ?? null;
     }
 
     /**
@@ -956,6 +962,30 @@ class CreateLoyaltyTierResponseDataPerksItem implements ModelInterface, ArrayAcc
     public function setBonusBps($bonus_bps)
     {
         $this->container['bonus_bps'] = $bonus_bps;
+
+        return $this;
+    }
+
+    /**
+     * Gets days
+     *
+     * @return float|null
+     */
+    public function getDays()
+    {
+        return $this->container['days'];
+    }
+
+    /**
+     * Sets days
+     *
+     * @param float|null $days days
+     *
+     * @return self
+     */
+    public function setDays($days)
+    {
+        $this->container['days'] = $days;
 
         return $this;
     }

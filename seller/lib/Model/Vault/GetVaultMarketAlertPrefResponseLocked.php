@@ -168,10 +168,11 @@ class GetVaultMarketAlertPrefResponseLocked implements ModelInterface, ArrayAcce
         return self::$openAPIModelName;
     }
 
+    const KIND_FILL = 'fill';
     const KIND_ACCOUNT = 'account';
     const KIND_PRICE = 'price';
-    const KIND_FILL = 'fill';
     const KIND_AUCTION = 'auction';
+    const KIND_FOLLOW = 'follow';
     const KIND_PREDICTION = 'prediction';
     const KIND_OPTION_EXPIRY = 'option_expiry';
     const KIND_MARGIN_CALL = 'margin_call';
@@ -180,7 +181,6 @@ class GetVaultMarketAlertPrefResponseLocked implements ModelInterface, ArrayAcce
     const KIND_MARKET_OPEN = 'market_open';
     const KIND_RECEIPT_TOKEN = 'receipt_token';
     const KIND_SET_GOAL = 'set_goal';
-    const KIND_FOLLOW = 'follow';
     const KIND_SHARE_OFFERING = 'share_offering';
     const KIND_SHARE_VOTE = 'share_vote';
     const KIND_OPTION_SETTLEMENT = 'option_settlement';
@@ -194,10 +194,11 @@ class GetVaultMarketAlertPrefResponseLocked implements ModelInterface, ArrayAcce
     public function getKindAllowableValues()
     {
         return [
+            self::KIND_FILL,
             self::KIND_ACCOUNT,
             self::KIND_PRICE,
-            self::KIND_FILL,
             self::KIND_AUCTION,
+            self::KIND_FOLLOW,
             self::KIND_PREDICTION,
             self::KIND_OPTION_EXPIRY,
             self::KIND_MARGIN_CALL,
@@ -206,7 +207,6 @@ class GetVaultMarketAlertPrefResponseLocked implements ModelInterface, ArrayAcce
             self::KIND_MARKET_OPEN,
             self::KIND_RECEIPT_TOKEN,
             self::KIND_SET_GOAL,
-            self::KIND_FOLLOW,
             self::KIND_SHARE_OFFERING,
             self::KIND_SHARE_VOTE,
             self::KIND_OPTION_SETTLEMENT,

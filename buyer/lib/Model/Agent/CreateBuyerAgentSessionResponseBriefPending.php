@@ -189,8 +189,8 @@ class CreateBuyerAgentSessionResponseBriefPending implements ModelInterface, Arr
         return self::$openAPIModelName;
     }
 
-    const KIND__RETURN = 'return';
     const KIND_CANCEL = 'cancel';
+    const KIND__RETURN = 'return';
     const KIND_DISPUTE = 'dispute';
 
     /**
@@ -201,8 +201,8 @@ class CreateBuyerAgentSessionResponseBriefPending implements ModelInterface, Arr
     public function getKindAllowableValues()
     {
         return [
-            self::KIND__RETURN,
             self::KIND_CANCEL,
+            self::KIND__RETURN,
             self::KIND_DISPUTE,
         ];
     }

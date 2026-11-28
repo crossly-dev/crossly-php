@@ -170,10 +170,10 @@ class GetStorefrontProfileResponseDataProfileBlocks implements ModelInterface, A
 
     const KIND_EVENTS = 'events';
     const KIND_SHELVES = 'shelves';
+    const KIND_ABOUT = 'about';
     const KIND_REVIEWS = 'reviews';
     const KIND_CLUB = 'club';
     const KIND_POLICIES = 'policies';
-    const KIND_ABOUT = 'about';
     const KIND_LOOKBOOKS = 'lookbooks';
     const KIND_HIGHLIGHTS = 'highlights';
     const KIND_CATALOGS = 'catalogs';
@@ -188,10 +188,10 @@ class GetStorefrontProfileResponseDataProfileBlocks implements ModelInterface, A
         return [
             self::KIND_EVENTS,
             self::KIND_SHELVES,
+            self::KIND_ABOUT,
             self::KIND_REVIEWS,
             self::KIND_CLUB,
             self::KIND_POLICIES,
-            self::KIND_ABOUT,
             self::KIND_LOOKBOOKS,
             self::KIND_HIGHLIGHTS,
             self::KIND_CATALOGS,

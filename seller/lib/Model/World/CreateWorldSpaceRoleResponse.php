@@ -60,7 +60,7 @@ class CreateWorldSpaceRoleResponse implements ModelInterface, ArrayAccess, \Json
       * @var string[]
       */
     protected static $openAPITypes = [
-        'data' => '\Crossly\Model\World\CreateWorldSpaceRoleResponseData'
+        'data' => '\Crossly\Model\World\CreateWorldSpaceRoleRequest'
     ];
 
     /**
@@ -212,7 +212,7 @@ class CreateWorldSpaceRoleResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Gets data
      *
-     * @return \Crossly\Model\World\CreateWorldSpaceRoleResponseData
+     * @return \Crossly\Model\World\CreateWorldSpaceRoleRequest
      */
     public function getData()
     {
@@ -222,7 +222,7 @@ class CreateWorldSpaceRoleResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets data
      *
-     * @param \Crossly\Model\World\CreateWorldSpaceRoleResponseData $data data
+     * @param \Crossly\Model\World\CreateWorldSpaceRoleRequest $data data
      *
      * @return self
      */

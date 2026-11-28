@@ -174,32 +174,32 @@ class StorefrontResponse3DataDraftThemeFonts implements ModelInterface, ArrayAcc
     }
 
     const HEADING_INTER = 'inter';
-    const HEADING_PLAYFAIR = 'playfair';
-    const HEADING_CORMORANT = 'cormorant';
-    const HEADING_SPACE_GROTESK = 'space-grotesk';
-    const HEADING_ARCHIVO_BLACK = 'archivo-black';
     const HEADING_DM_SANS = 'dm-sans';
     const HEADING_MANROPE = 'manrope';
     const HEADING_POPPINS = 'poppins';
     const HEADING_MONTSERRAT = 'montserrat';
     const HEADING_WORK_SANS = 'work-sans';
+    const HEADING_SPACE_GROTESK = 'space-grotesk';
+    const HEADING_PLAYFAIR = 'playfair';
+    const HEADING_CORMORANT = 'cormorant';
     const HEADING_FRAUNCES = 'fraunces';
     const HEADING_LIBRE_BASKERVILLE = 'libre-baskerville';
     const HEADING_BEBAS_NEUE = 'bebas-neue';
+    const HEADING_ARCHIVO_BLACK = 'archivo-black';
     const HEADING_JETBRAINS_MONO = 'jetbrains-mono';
     const BODY_INTER = 'inter';
-    const BODY_PLAYFAIR = 'playfair';
-    const BODY_CORMORANT = 'cormorant';
-    const BODY_SPACE_GROTESK = 'space-grotesk';
-    const BODY_ARCHIVO_BLACK = 'archivo-black';
     const BODY_DM_SANS = 'dm-sans';
     const BODY_MANROPE = 'manrope';
     const BODY_POPPINS = 'poppins';
     const BODY_MONTSERRAT = 'montserrat';
     const BODY_WORK_SANS = 'work-sans';
+    const BODY_SPACE_GROTESK = 'space-grotesk';
+    const BODY_PLAYFAIR = 'playfair';
+    const BODY_CORMORANT = 'cormorant';
     const BODY_FRAUNCES = 'fraunces';
     const BODY_LIBRE_BASKERVILLE = 'libre-baskerville';
     const BODY_BEBAS_NEUE = 'bebas-neue';
+    const BODY_ARCHIVO_BLACK = 'archivo-black';
     const BODY_JETBRAINS_MONO = 'jetbrains-mono';
 
     /**
@@ -211,18 +211,18 @@ class StorefrontResponse3DataDraftThemeFonts implements ModelInterface, ArrayAcc
     {
         return [
             self::HEADING_INTER,
-            self::HEADING_PLAYFAIR,
-            self::HEADING_CORMORANT,
-            self::HEADING_SPACE_GROTESK,
-            self::HEADING_ARCHIVO_BLACK,
             self::HEADING_DM_SANS,
             self::HEADING_MANROPE,
             self::HEADING_POPPINS,
             self::HEADING_MONTSERRAT,
             self::HEADING_WORK_SANS,
+            self::HEADING_SPACE_GROTESK,
+            self::HEADING_PLAYFAIR,
+            self::HEADING_CORMORANT,
             self::HEADING_FRAUNCES,
             self::HEADING_LIBRE_BASKERVILLE,
             self::HEADING_BEBAS_NEUE,
+            self::HEADING_ARCHIVO_BLACK,
             self::HEADING_JETBRAINS_MONO,
         ];
     }
@@ -236,18 +236,18 @@ class StorefrontResponse3DataDraftThemeFonts implements ModelInterface, ArrayAcc
     {
         return [
             self::BODY_INTER,
-            self::BODY_PLAYFAIR,
-            self::BODY_CORMORANT,
-            self::BODY_SPACE_GROTESK,
-            self::BODY_ARCHIVO_BLACK,
             self::BODY_DM_SANS,
             self::BODY_MANROPE,
             self::BODY_POPPINS,
             self::BODY_MONTSERRAT,
             self::BODY_WORK_SANS,
+            self::BODY_SPACE_GROTESK,
+            self::BODY_PLAYFAIR,
+            self::BODY_CORMORANT,
             self::BODY_FRAUNCES,
             self::BODY_LIBRE_BASKERVILLE,
             self::BODY_BEBAS_NEUE,
+            self::BODY_ARCHIVO_BLACK,
             self::BODY_JETBRAINS_MONO,
         ];
     }

@@ -516,14 +516,15 @@ class RestockPromptsApi
      * Republish a restock prompt to platforms.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\CreateRestockPromptRepublishRequest $create_restock_prompt_republish_request create_restock_prompt_republish_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\CreateRestockPromptRepublishResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createRestockPromptRepublish($id)
+    public function createRestockPromptRepublish($id, $create_restock_prompt_republish_request)
     {
-        list($response) = $this->createRestockPromptRepublishWithHttpInfo($id);
+        list($response) = $this->createRestockPromptRepublishWithHttpInfo($id, $create_restock_prompt_republish_request);
         return $response;
     }
 
@@ -533,14 +534,15 @@ class RestockPromptsApi
      * Republish a restock prompt to platforms.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\CreateRestockPromptRepublishRequest $create_restock_prompt_republish_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\CreateRestockPromptRepublishResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createRestockPromptRepublishWithHttpInfo($id)
+    public function createRestockPromptRepublishWithHttpInfo($id, $create_restock_prompt_republish_request)
     {
-        $request = $this->createRestockPromptRepublishRequest($id);
+        $request = $this->createRestockPromptRepublishRequest($id, $create_restock_prompt_republish_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -746,13 +748,14 @@ class RestockPromptsApi
      * Republish a restock prompt to platforms.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\CreateRestockPromptRepublishRequest $create_restock_prompt_republish_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createRestockPromptRepublishAsync($id)
+    public function createRestockPromptRepublishAsync($id, $create_restock_prompt_republish_request)
     {
-        return $this->createRestockPromptRepublishAsyncWithHttpInfo($id)
+        return $this->createRestockPromptRepublishAsyncWithHttpInfo($id, $create_restock_prompt_republish_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -766,14 +769,15 @@ class RestockPromptsApi
      * Republish a restock prompt to platforms.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\CreateRestockPromptRepublishRequest $create_restock_prompt_republish_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createRestockPromptRepublishAsyncWithHttpInfo($id)
+    public function createRestockPromptRepublishAsyncWithHttpInfo($id, $create_restock_prompt_republish_request)
     {
         $returnType = '\Crossly\Model\Common\CreateRestockPromptRepublishResponse';
-        $request = $this->createRestockPromptRepublishRequest($id);
+        $request = $this->createRestockPromptRepublishRequest($id, $create_restock_prompt_republish_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -812,16 +816,23 @@ class RestockPromptsApi
      * Create request for operation 'createRestockPromptRepublish'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\CreateRestockPromptRepublishRequest $create_restock_prompt_republish_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createRestockPromptRepublishRequest($id)
+    public function createRestockPromptRepublishRequest($id, $create_restock_prompt_republish_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createRestockPromptRepublish'
+            );
+        }
+        // verify the required parameter 'create_restock_prompt_republish_request' is set
+        if ($create_restock_prompt_republish_request === null || (is_array($create_restock_prompt_republish_request) && count($create_restock_prompt_republish_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_restock_prompt_republish_request when calling createRestockPromptRepublish'
             );
         }
 
@@ -851,12 +862,18 @@ class RestockPromptsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_restock_prompt_republish_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_restock_prompt_republish_request));
+            } else {
+                $httpBody = $create_restock_prompt_republish_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -908,12 +925,13 @@ class RestockPromptsApi
     /**
      * Operation getRestockPromptSetting
      *
-     * Whether restocked items are republished automatically.
+     * Deprecated: whether every platform account of the store republishes restocked items automatically.
      *
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\GetRestockPromptSettingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     * @deprecated
      */
     public function getRestockPromptSetting()
     {
@@ -924,12 +942,13 @@ class RestockPromptsApi
     /**
      * Operation getRestockPromptSettingWithHttpInfo
      *
-     * Whether restocked items are republished automatically.
+     * Deprecated: whether every platform account of the store republishes restocked items automatically.
      *
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\GetRestockPromptSettingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function getRestockPromptSettingWithHttpInfo()
     {
@@ -1136,11 +1155,12 @@ class RestockPromptsApi
     /**
      * Operation getRestockPromptSettingAsync
      *
-     * Whether restocked items are republished automatically.
+     * Deprecated: whether every platform account of the store republishes restocked items automatically.
      *
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function getRestockPromptSettingAsync()
     {
@@ -1155,11 +1175,12 @@ class RestockPromptsApi
     /**
      * Operation getRestockPromptSettingAsyncWithHttpInfo
      *
-     * Whether restocked items are republished automatically.
+     * Deprecated: whether every platform account of the store republishes restocked items automatically.
      *
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function getRestockPromptSettingAsyncWithHttpInfo()
     {
@@ -1205,6 +1226,7 @@ class RestockPromptsApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function getRestockPromptSettingRequest()
     {
@@ -1660,13 +1682,14 @@ class RestockPromptsApi
     /**
      * Operation updateRestockPromptSetting
      *
-     * Turn automatic republish of restocked items on or off.
+     * Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
      *
      * @param  \Crossly\Model\Common\GetRestockPromptSettingResponse $get_restock_prompt_setting_response get_restock_prompt_setting_response (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\GetRestockPromptSettingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     * @deprecated
      */
     public function updateRestockPromptSetting($get_restock_prompt_setting_response)
     {
@@ -1677,13 +1700,14 @@ class RestockPromptsApi
     /**
      * Operation updateRestockPromptSettingWithHttpInfo
      *
-     * Turn automatic republish of restocked items on or off.
+     * Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
      *
      * @param  \Crossly\Model\Common\GetRestockPromptSettingResponse $get_restock_prompt_setting_response (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\GetRestockPromptSettingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @deprecated
      */
     public function updateRestockPromptSettingWithHttpInfo($get_restock_prompt_setting_response)
     {
@@ -1890,12 +1914,13 @@ class RestockPromptsApi
     /**
      * Operation updateRestockPromptSettingAsync
      *
-     * Turn automatic republish of restocked items on or off.
+     * Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
      *
      * @param  \Crossly\Model\Common\GetRestockPromptSettingResponse $get_restock_prompt_setting_response (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function updateRestockPromptSettingAsync($get_restock_prompt_setting_response)
     {
@@ -1910,12 +1935,13 @@ class RestockPromptsApi
     /**
      * Operation updateRestockPromptSettingAsyncWithHttpInfo
      *
-     * Turn automatic republish of restocked items on or off.
+     * Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
      *
      * @param  \Crossly\Model\Common\GetRestockPromptSettingResponse $get_restock_prompt_setting_response (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
+     * @deprecated
      */
     public function updateRestockPromptSettingAsyncWithHttpInfo($get_restock_prompt_setting_response)
     {
@@ -1962,6 +1988,7 @@ class RestockPromptsApi
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
+     * @deprecated
      */
     public function updateRestockPromptSettingRequest($get_restock_prompt_setting_response)
     {

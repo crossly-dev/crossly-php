@@ -321,7 +321,7 @@ class CreatePlatformAccountRefreshStatusResponseResults implements ModelInterfac
     /**
      * Sets checked
      *
-     * @param bool $checked checked
+     * @param bool $checked A probe ran and the platform answered (false: no healthcheck action, archived, or the call never got through).
      *
      * @return self
      */

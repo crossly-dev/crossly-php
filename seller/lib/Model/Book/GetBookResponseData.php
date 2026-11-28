@@ -64,7 +64,7 @@ class GetBookResponseData implements ModelInterface, ArrayAccess, \JsonSerializa
         'first_sale_year' => 'float',
         'period' => 'string',
         'range' => '\Crossly\Model\Book\GetBookExpenseResponseDataRange',
-        'prev_range' => '\Crossly\Model\Common\FromTo2',
+        'prev_range' => '\Crossly\Model\Listing\CreateListingTagRenameRequest',
         'kpis' => '\Crossly\Model\Book\GetBookResponseDataKpis',
         'pnl' => '\Crossly\Model\Book\GetBookResponseDataPnl',
         'monthly' => '\Crossly\Model\Book\GetBookResponseDataMonthly[]',
@@ -497,7 +497,7 @@ class GetBookResponseData implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets prev_range
      *
-     * @return \Crossly\Model\Common\FromTo2
+     * @return \Crossly\Model\Listing\CreateListingTagRenameRequest
      */
     public function getPrevRange()
     {
@@ -507,7 +507,7 @@ class GetBookResponseData implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets prev_range
      *
-     * @param \Crossly\Model\Common\FromTo2 $prev_range prev_range
+     * @param \Crossly\Model\Listing\CreateListingTagRenameRequest $prev_range prev_range
      *
      * @return self
      */

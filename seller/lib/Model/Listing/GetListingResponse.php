@@ -71,7 +71,10 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'user_id' => 'string',
         'description' => 'string',
         'status' => 'string',
+        'currency' => 'string',
+        'storefront_id' => 'string',
         'source' => 'string',
+        'images' => 'string[]',
         'sku' => 'string',
         'quantity' => 'float',
         'quantity_available' => 'float',
@@ -85,7 +88,6 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'item_type' => 'string',
         'size_system' => 'string',
         'color' => 'string[]',
-        'images' => 'string[]',
         'video_url' => 'string',
         'tags' => 'string[]',
         'grade_key' => 'string',
@@ -97,10 +99,10 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'dimension_lin' => 'string',
         'dimension_win' => 'string',
         'dimension_hin' => 'string',
+        'assignee_member_id' => 'string',
         'title' => 'string',
         'description_html' => 'string',
         'price' => 'string',
-        'currency' => 'string',
         'ai_media_urls' => 'string[]',
         'ai_media_declared' => 'bool',
         'ai_media_detected_urls' => 'string[]',
@@ -147,7 +149,10 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'user_id' => null,
         'description' => null,
         'status' => null,
+        'currency' => null,
+        'storefront_id' => null,
         'source' => null,
+        'images' => null,
         'sku' => null,
         'quantity' => null,
         'quantity_available' => null,
@@ -161,7 +166,6 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'item_type' => null,
         'size_system' => null,
         'color' => null,
-        'images' => null,
         'video_url' => null,
         'tags' => null,
         'grade_key' => null,
@@ -173,10 +177,10 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'dimension_lin' => null,
         'dimension_win' => null,
         'dimension_hin' => null,
+        'assignee_member_id' => null,
         'title' => null,
         'description_html' => null,
         'price' => null,
-        'currency' => null,
         'ai_media_urls' => null,
         'ai_media_declared' => null,
         'ai_media_detected_urls' => null,
@@ -242,7 +246,10 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'user_id' => 'userId',
         'description' => 'description',
         'status' => 'status',
+        'currency' => 'currency',
+        'storefront_id' => 'storefrontId',
         'source' => 'source',
+        'images' => 'images',
         'sku' => 'sku',
         'quantity' => 'quantity',
         'quantity_available' => 'quantityAvailable',
@@ -256,7 +263,6 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'item_type' => 'itemType',
         'size_system' => 'sizeSystem',
         'color' => 'color',
-        'images' => 'images',
         'video_url' => 'videoUrl',
         'tags' => 'tags',
         'grade_key' => 'gradeKey',
@@ -268,10 +274,10 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'dimension_lin' => 'dimensionLIn',
         'dimension_win' => 'dimensionWIn',
         'dimension_hin' => 'dimensionHIn',
+        'assignee_member_id' => 'assigneeMemberId',
         'title' => 'title',
         'description_html' => 'descriptionHtml',
         'price' => 'price',
-        'currency' => 'currency',
         'ai_media_urls' => 'aiMediaUrls',
         'ai_media_declared' => 'aiMediaDeclared',
         'ai_media_detected_urls' => 'aiMediaDetectedUrls',
@@ -316,7 +322,10 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'user_id' => 'setUserId',
         'description' => 'setDescription',
         'status' => 'setStatus',
+        'currency' => 'setCurrency',
+        'storefront_id' => 'setStorefrontId',
         'source' => 'setSource',
+        'images' => 'setImages',
         'sku' => 'setSku',
         'quantity' => 'setQuantity',
         'quantity_available' => 'setQuantityAvailable',
@@ -330,7 +339,6 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'item_type' => 'setItemType',
         'size_system' => 'setSizeSystem',
         'color' => 'setColor',
-        'images' => 'setImages',
         'video_url' => 'setVideoUrl',
         'tags' => 'setTags',
         'grade_key' => 'setGradeKey',
@@ -342,10 +350,10 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'dimension_lin' => 'setDimensionLin',
         'dimension_win' => 'setDimensionWin',
         'dimension_hin' => 'setDimensionHin',
+        'assignee_member_id' => 'setAssigneeMemberId',
         'title' => 'setTitle',
         'description_html' => 'setDescriptionHtml',
         'price' => 'setPrice',
-        'currency' => 'setCurrency',
         'ai_media_urls' => 'setAiMediaUrls',
         'ai_media_declared' => 'setAiMediaDeclared',
         'ai_media_detected_urls' => 'setAiMediaDetectedUrls',
@@ -390,7 +398,10 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'user_id' => 'getUserId',
         'description' => 'getDescription',
         'status' => 'getStatus',
+        'currency' => 'getCurrency',
+        'storefront_id' => 'getStorefrontId',
         'source' => 'getSource',
+        'images' => 'getImages',
         'sku' => 'getSku',
         'quantity' => 'getQuantity',
         'quantity_available' => 'getQuantityAvailable',
@@ -404,7 +415,6 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'item_type' => 'getItemType',
         'size_system' => 'getSizeSystem',
         'color' => 'getColor',
-        'images' => 'getImages',
         'video_url' => 'getVideoUrl',
         'tags' => 'getTags',
         'grade_key' => 'getGradeKey',
@@ -416,10 +426,10 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'dimension_lin' => 'getDimensionLin',
         'dimension_win' => 'getDimensionWin',
         'dimension_hin' => 'getDimensionHin',
+        'assignee_member_id' => 'getAssigneeMemberId',
         'title' => 'getTitle',
         'description_html' => 'getDescriptionHtml',
         'price' => 'getPrice',
-        'currency' => 'getCurrency',
         'ai_media_urls' => 'getAiMediaUrls',
         'ai_media_declared' => 'getAiMediaDeclared',
         'ai_media_detected_urls' => 'getAiMediaDetectedUrls',
@@ -532,7 +542,10 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->container['user_id'] = $data['user_id'] ?? null;
         $this->container['description'] = $data['description'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
+        $this->container['currency'] = $data['currency'] ?? null;
+        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
         $this->container['source'] = $data['source'] ?? null;
+        $this->container['images'] = $data['images'] ?? null;
         $this->container['sku'] = $data['sku'] ?? null;
         $this->container['quantity'] = $data['quantity'] ?? null;
         $this->container['quantity_available'] = $data['quantity_available'] ?? null;
@@ -546,7 +559,6 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->container['item_type'] = $data['item_type'] ?? null;
         $this->container['size_system'] = $data['size_system'] ?? null;
         $this->container['color'] = $data['color'] ?? null;
-        $this->container['images'] = $data['images'] ?? null;
         $this->container['video_url'] = $data['video_url'] ?? null;
         $this->container['tags'] = $data['tags'] ?? null;
         $this->container['grade_key'] = $data['grade_key'] ?? null;
@@ -558,10 +570,10 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->container['dimension_lin'] = $data['dimension_lin'] ?? null;
         $this->container['dimension_win'] = $data['dimension_win'] ?? null;
         $this->container['dimension_hin'] = $data['dimension_hin'] ?? null;
+        $this->container['assignee_member_id'] = $data['assignee_member_id'] ?? null;
         $this->container['title'] = $data['title'] ?? null;
         $this->container['description_html'] = $data['description_html'] ?? null;
         $this->container['price'] = $data['price'] ?? null;
-        $this->container['currency'] = $data['currency'] ?? null;
         $this->container['ai_media_urls'] = $data['ai_media_urls'] ?? null;
         $this->container['ai_media_declared'] = $data['ai_media_declared'] ?? null;
         $this->container['ai_media_detected_urls'] = $data['ai_media_detected_urls'] ?? null;
@@ -962,6 +974,54 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     }
 
     /**
+     * Gets currency
+     *
+     * @return string|null
+     */
+    public function getCurrency()
+    {
+        return $this->container['currency'];
+    }
+
+    /**
+     * Sets currency
+     *
+     * @param string|null $currency currency
+     *
+     * @return self
+     */
+    public function setCurrency($currency)
+    {
+        $this->container['currency'] = $currency;
+
+        return $this;
+    }
+
+    /**
+     * Gets storefront_id
+     *
+     * @return string|null
+     */
+    public function getStorefrontId()
+    {
+        return $this->container['storefront_id'];
+    }
+
+    /**
+     * Sets storefront_id
+     *
+     * @param string|null $storefront_id storefront_id
+     *
+     * @return self
+     */
+    public function setStorefrontId($storefront_id)
+    {
+        $this->container['storefront_id'] = $storefront_id;
+
+        return $this;
+    }
+
+    /**
      * Gets source
      *
      * @return string
@@ -981,6 +1041,30 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     public function setSource($source)
     {
         $this->container['source'] = $source;
+
+        return $this;
+    }
+
+    /**
+     * Gets images
+     *
+     * @return string[]|null
+     */
+    public function getImages()
+    {
+        return $this->container['images'];
+    }
+
+    /**
+     * Sets images
+     *
+     * @param string[]|null $images images
+     *
+     * @return self
+     */
+    public function setImages($images)
+    {
+        $this->container['images'] = $images;
 
         return $this;
     }
@@ -1298,30 +1382,6 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     }
 
     /**
-     * Gets images
-     *
-     * @return string[]|null
-     */
-    public function getImages()
-    {
-        return $this->container['images'];
-    }
-
-    /**
-     * Sets images
-     *
-     * @param string[]|null $images images
-     *
-     * @return self
-     */
-    public function setImages($images)
-    {
-        $this->container['images'] = $images;
-
-        return $this;
-    }
-
-    /**
      * Gets video_url
      *
      * @return string|null
@@ -1586,6 +1646,30 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     }
 
     /**
+     * Gets assignee_member_id
+     *
+     * @return string|null
+     */
+    public function getAssigneeMemberId()
+    {
+        return $this->container['assignee_member_id'];
+    }
+
+    /**
+     * Sets assignee_member_id
+     *
+     * @param string|null $assignee_member_id assignee_member_id
+     *
+     * @return self
+     */
+    public function setAssigneeMemberId($assignee_member_id)
+    {
+        $this->container['assignee_member_id'] = $assignee_member_id;
+
+        return $this;
+    }
+
+    /**
      * Gets title
      *
      * @return string|null
@@ -1653,30 +1737,6 @@ class GetListingResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     public function setPrice($price)
     {
         $this->container['price'] = $price;
-
-        return $this;
-    }
-
-    /**
-     * Gets currency
-     *
-     * @return string|null
-     */
-    public function getCurrency()
-    {
-        return $this->container['currency'];
-    }
-
-    /**
-     * Sets currency
-     *
-     * @param string|null $currency currency
-     *
-     * @return self
-     */
-    public function setCurrency($currency)
-    {
-        $this->container['currency'] = $currency;
 
         return $this;
     }

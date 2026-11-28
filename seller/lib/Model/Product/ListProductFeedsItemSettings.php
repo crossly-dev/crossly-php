@@ -61,7 +61,18 @@ class ListProductFeedsItemSettings implements ModelInterface, ArrayAccess, \Json
       */
     protected static $openAPITypes = [
         'fallback_brand' => 'string',
-        'id_prefix' => 'string'
+        'id_prefix' => 'string',
+        'field_map' => 'array<string,mixed>',
+        'default_google_category' => 'string',
+        'columns' => 'string[]',
+        'currency' => 'string',
+        'target_country' => 'string',
+        'language' => 'string',
+        'shipping' => '\Crossly\Model\Product\ListProductFeedsItemSettingsShipping[]',
+        'images' => '\Crossly\Model\Product\ListProductFeedsItemSettingsImages',
+        'utm' => '\Crossly\Model\Product\ListProductFeedsItemSettingsUtm',
+        'refresh' => '\Crossly\Model\Product\ListProductFeedsItemSettingsRefresh',
+        'rotation_grace_hours' => 'float'
     ];
 
     /**
@@ -73,7 +84,18 @@ class ListProductFeedsItemSettings implements ModelInterface, ArrayAccess, \Json
       */
     protected static $openAPIFormats = [
         'fallback_brand' => null,
-        'id_prefix' => null
+        'id_prefix' => null,
+        'field_map' => null,
+        'default_google_category' => null,
+        'columns' => null,
+        'currency' => null,
+        'target_country' => null,
+        'language' => null,
+        'shipping' => null,
+        'images' => null,
+        'utm' => null,
+        'refresh' => null,
+        'rotation_grace_hours' => null
     ];
 
     /**
@@ -104,7 +126,18 @@ class ListProductFeedsItemSettings implements ModelInterface, ArrayAccess, \Json
      */
     protected static $attributeMap = [
         'fallback_brand' => 'fallbackBrand',
-        'id_prefix' => 'idPrefix'
+        'id_prefix' => 'idPrefix',
+        'field_map' => 'fieldMap',
+        'default_google_category' => 'defaultGoogleCategory',
+        'columns' => 'columns',
+        'currency' => 'currency',
+        'target_country' => 'targetCountry',
+        'language' => 'language',
+        'shipping' => 'shipping',
+        'images' => 'images',
+        'utm' => 'utm',
+        'refresh' => 'refresh',
+        'rotation_grace_hours' => 'rotationGraceHours'
     ];
 
     /**
@@ -114,7 +147,18 @@ class ListProductFeedsItemSettings implements ModelInterface, ArrayAccess, \Json
      */
     protected static $setters = [
         'fallback_brand' => 'setFallbackBrand',
-        'id_prefix' => 'setIdPrefix'
+        'id_prefix' => 'setIdPrefix',
+        'field_map' => 'setFieldMap',
+        'default_google_category' => 'setDefaultGoogleCategory',
+        'columns' => 'setColumns',
+        'currency' => 'setCurrency',
+        'target_country' => 'setTargetCountry',
+        'language' => 'setLanguage',
+        'shipping' => 'setShipping',
+        'images' => 'setImages',
+        'utm' => 'setUtm',
+        'refresh' => 'setRefresh',
+        'rotation_grace_hours' => 'setRotationGraceHours'
     ];
 
     /**
@@ -124,7 +168,18 @@ class ListProductFeedsItemSettings implements ModelInterface, ArrayAccess, \Json
      */
     protected static $getters = [
         'fallback_brand' => 'getFallbackBrand',
-        'id_prefix' => 'getIdPrefix'
+        'id_prefix' => 'getIdPrefix',
+        'field_map' => 'getFieldMap',
+        'default_google_category' => 'getDefaultGoogleCategory',
+        'columns' => 'getColumns',
+        'currency' => 'getCurrency',
+        'target_country' => 'getTargetCountry',
+        'language' => 'getLanguage',
+        'shipping' => 'getShipping',
+        'images' => 'getImages',
+        'utm' => 'getUtm',
+        'refresh' => 'getRefresh',
+        'rotation_grace_hours' => 'getRotationGraceHours'
     ];
 
     /**
@@ -186,6 +241,17 @@ class ListProductFeedsItemSettings implements ModelInterface, ArrayAccess, \Json
     {
         $this->container['fallback_brand'] = $data['fallback_brand'] ?? null;
         $this->container['id_prefix'] = $data['id_prefix'] ?? null;
+        $this->container['field_map'] = $data['field_map'] ?? null;
+        $this->container['default_google_category'] = $data['default_google_category'] ?? null;
+        $this->container['columns'] = $data['columns'] ?? null;
+        $this->container['currency'] = $data['currency'] ?? null;
+        $this->container['target_country'] = $data['target_country'] ?? null;
+        $this->container['language'] = $data['language'] ?? null;
+        $this->container['shipping'] = $data['shipping'] ?? null;
+        $this->container['images'] = $data['images'] ?? null;
+        $this->container['utm'] = $data['utm'] ?? null;
+        $this->container['refresh'] = $data['refresh'] ?? null;
+        $this->container['rotation_grace_hours'] = $data['rotation_grace_hours'] ?? null;
     }
 
     /**
@@ -256,6 +322,270 @@ class ListProductFeedsItemSettings implements ModelInterface, ArrayAccess, \Json
     public function setIdPrefix($id_prefix)
     {
         $this->container['id_prefix'] = $id_prefix;
+
+        return $this;
+    }
+
+    /**
+     * Gets field_map
+     *
+     * @return array<string,mixed>|null
+     */
+    public function getFieldMap()
+    {
+        return $this->container['field_map'];
+    }
+
+    /**
+     * Sets field_map
+     *
+     * @param array<string,mixed>|null $field_map Per output column: where its value comes from (absent column = Crossly's own mapping).
+     *
+     * @return self
+     */
+    public function setFieldMap($field_map)
+    {
+        $this->container['field_map'] = $field_map;
+
+        return $this;
+    }
+
+    /**
+     * Gets default_google_category
+     *
+     * @return string|null
+     */
+    public function getDefaultGoogleCategory()
+    {
+        return $this->container['default_google_category'];
+    }
+
+    /**
+     * Sets default_google_category
+     *
+     * @param string|null $default_google_category Google product category id sent when none can be derived from the listing's category.
+     *
+     * @return self
+     */
+    public function setDefaultGoogleCategory($default_google_category)
+    {
+        $this->container['default_google_category'] = $default_google_category;
+
+        return $this;
+    }
+
+    /**
+     * Gets columns
+     *
+     * @return string[]|null
+     */
+    public function getColumns()
+    {
+        return $this->container['columns'];
+    }
+
+    /**
+     * Sets columns
+     *
+     * @param string[]|null $columns Generic CSV / JSON / RSS feeds: which columns, in order (absent = all).
+     *
+     * @return self
+     */
+    public function setColumns($columns)
+    {
+        $this->container['columns'] = $columns;
+
+        return $this;
+    }
+
+    /**
+     * Gets currency
+     *
+     * @return string|null
+     */
+    public function getCurrency()
+    {
+        return $this->container['currency'];
+    }
+
+    /**
+     * Sets currency
+     *
+     * @param string|null $currency ISO 4217 currency the prices are sent in (converted at the daily rate). Absent = USD, no conversion.
+     *
+     * @return self
+     */
+    public function setCurrency($currency)
+    {
+        $this->container['currency'] = $currency;
+
+        return $this;
+    }
+
+    /**
+     * Gets target_country
+     *
+     * @return string|null
+     */
+    public function getTargetCountry()
+    {
+        return $this->container['target_country'];
+    }
+
+    /**
+     * Sets target_country
+     *
+     * @param string|null $target_country ISO 3166-1 alpha-2 country the feed targets (shipping rows default to it).
+     *
+     * @return self
+     */
+    public function setTargetCountry($target_country)
+    {
+        $this->container['target_country'] = $target_country;
+
+        return $this;
+    }
+
+    /**
+     * Gets language
+     *
+     * @return string|null
+     */
+    public function getLanguage()
+    {
+        return $this->container['language'];
+    }
+
+    /**
+     * Sets language
+     *
+     * @param string|null $language BCP 47 language of the content (\"en\", \"en-GB\"); generic RSS/Atom/JSON carry it.
+     *
+     * @return self
+     */
+    public function setLanguage($language)
+    {
+        $this->container['language'] = $language;
+
+        return $this;
+    }
+
+    /**
+     * Gets shipping
+     *
+     * @return \Crossly\Model\Product\ListProductFeedsItemSettingsShipping[]|null
+     */
+    public function getShipping()
+    {
+        return $this->container['shipping'];
+    }
+
+    /**
+     * Sets shipping
+     *
+     * @param \Crossly\Model\Product\ListProductFeedsItemSettingsShipping[]|null $shipping Flat shipping rates to state per item.
+     *
+     * @return self
+     */
+    public function setShipping($shipping)
+    {
+        $this->container['shipping'] = $shipping;
+
+        return $this;
+    }
+
+    /**
+     * Gets images
+     *
+     * @return \Crossly\Model\Product\ListProductFeedsItemSettingsImages|null
+     */
+    public function getImages()
+    {
+        return $this->container['images'];
+    }
+
+    /**
+     * Sets images
+     *
+     * @param \Crossly\Model\Product\ListProductFeedsItemSettingsImages|null $images images
+     *
+     * @return self
+     */
+    public function setImages($images)
+    {
+        $this->container['images'] = $images;
+
+        return $this;
+    }
+
+    /**
+     * Gets utm
+     *
+     * @return \Crossly\Model\Product\ListProductFeedsItemSettingsUtm|null
+     */
+    public function getUtm()
+    {
+        return $this->container['utm'];
+    }
+
+    /**
+     * Sets utm
+     *
+     * @param \Crossly\Model\Product\ListProductFeedsItemSettingsUtm|null $utm utm
+     *
+     * @return self
+     */
+    public function setUtm($utm)
+    {
+        $this->container['utm'] = $utm;
+
+        return $this;
+    }
+
+    /**
+     * Gets refresh
+     *
+     * @return \Crossly\Model\Product\ListProductFeedsItemSettingsRefresh|null
+     */
+    public function getRefresh()
+    {
+        return $this->container['refresh'];
+    }
+
+    /**
+     * Sets refresh
+     *
+     * @param \Crossly\Model\Product\ListProductFeedsItemSettingsRefresh|null $refresh refresh
+     *
+     * @return self
+     */
+    public function setRefresh($refresh)
+    {
+        $this->container['refresh'] = $refresh;
+
+        return $this;
+    }
+
+    /**
+     * Gets rotation_grace_hours
+     *
+     * @return float|null
+     */
+    public function getRotationGraceHours()
+    {
+        return $this->container['rotation_grace_hours'];
+    }
+
+    /**
+     * Sets rotation_grace_hours
+     *
+     * @param float|null $rotation_grace_hours Rotation grace: how long the old URL keeps answering after a rotation, in hours (0 = dead at once).
+     *
+     * @return self
+     */
+    public function setRotationGraceHours($rotation_grace_hours)
+    {
+        $this->container['rotation_grace_hours'] = $rotation_grace_hours;
 
         return $this;
     }

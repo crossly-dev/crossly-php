@@ -121,14 +121,15 @@ class WorldsAdsApi
      * The ads for a game&#39;s in-world ad surfaces (parts tagged CrosslyAdSurface), for the token&#39;s owner: Sponsored Listings labelled \&quot;Ad\&quot;, served only to signed-in adults where the game&#39;s creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
      *
      * @param  string $experience_id experience_id (required)
+     * @param  float $slots slots (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\GetWorldExperienceAdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getWorldExperienceAd($experience_id)
+    public function getWorldExperienceAd($experience_id, $slots = null)
     {
-        list($response) = $this->getWorldExperienceAdWithHttpInfo($experience_id);
+        list($response) = $this->getWorldExperienceAdWithHttpInfo($experience_id, $slots);
         return $response;
     }
 
@@ -138,14 +139,15 @@ class WorldsAdsApi
      * The ads for a game&#39;s in-world ad surfaces (parts tagged CrosslyAdSurface), for the token&#39;s owner: Sponsored Listings labelled \&quot;Ad\&quot;, served only to signed-in adults where the game&#39;s creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
      *
      * @param  string $experience_id (required)
+     * @param  float $slots (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\GetWorldExperienceAdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getWorldExperienceAdWithHttpInfo($experience_id)
+    public function getWorldExperienceAdWithHttpInfo($experience_id, $slots = null)
     {
-        $request = $this->getWorldExperienceAdRequest($experience_id);
+        $request = $this->getWorldExperienceAdRequest($experience_id, $slots);
 
         try {
             $options = $this->createHttpClientOption();
@@ -351,13 +353,14 @@ class WorldsAdsApi
      * The ads for a game&#39;s in-world ad surfaces (parts tagged CrosslyAdSurface), for the token&#39;s owner: Sponsored Listings labelled \&quot;Ad\&quot;, served only to signed-in adults where the game&#39;s creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
      *
      * @param  string $experience_id (required)
+     * @param  float $slots (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWorldExperienceAdAsync($experience_id)
+    public function getWorldExperienceAdAsync($experience_id, $slots = null)
     {
-        return $this->getWorldExperienceAdAsyncWithHttpInfo($experience_id)
+        return $this->getWorldExperienceAdAsyncWithHttpInfo($experience_id, $slots)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -371,14 +374,15 @@ class WorldsAdsApi
      * The ads for a game&#39;s in-world ad surfaces (parts tagged CrosslyAdSurface), for the token&#39;s owner: Sponsored Listings labelled \&quot;Ad\&quot;, served only to signed-in adults where the game&#39;s creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
      *
      * @param  string $experience_id (required)
+     * @param  float $slots (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWorldExperienceAdAsyncWithHttpInfo($experience_id)
+    public function getWorldExperienceAdAsyncWithHttpInfo($experience_id, $slots = null)
     {
         $returnType = '\Crossly\Model\World\GetWorldExperienceAdResponse';
-        $request = $this->getWorldExperienceAdRequest($experience_id);
+        $request = $this->getWorldExperienceAdRequest($experience_id, $slots);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -417,11 +421,12 @@ class WorldsAdsApi
      * Create request for operation 'getWorldExperienceAd'
      *
      * @param  string $experience_id (required)
+     * @param  float $slots (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getWorldExperienceAdRequest($experience_id)
+    public function getWorldExperienceAdRequest($experience_id, $slots = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -437,6 +442,17 @@ class WorldsAdsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($slots !== null) {
+            if('form' === 'form' && is_array($slots)) {
+                foreach($slots as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['slots'] = $slots;
+            }
+        }
 
 
         // path params
@@ -516,14 +532,15 @@ class WorldsAdsApi
      * In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
      *
      * @param  string $experience_id experience_id (required)
+     * @param  float $days days (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\GetWorldExperienceAdReportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getWorldExperienceAdReport($experience_id)
+    public function getWorldExperienceAdReport($experience_id, $days = null)
     {
-        list($response) = $this->getWorldExperienceAdReportWithHttpInfo($experience_id);
+        list($response) = $this->getWorldExperienceAdReportWithHttpInfo($experience_id, $days);
         return $response;
     }
 
@@ -533,14 +550,15 @@ class WorldsAdsApi
      * In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
      *
      * @param  string $experience_id (required)
+     * @param  float $days (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\GetWorldExperienceAdReportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getWorldExperienceAdReportWithHttpInfo($experience_id)
+    public function getWorldExperienceAdReportWithHttpInfo($experience_id, $days = null)
     {
-        $request = $this->getWorldExperienceAdReportRequest($experience_id);
+        $request = $this->getWorldExperienceAdReportRequest($experience_id, $days);
 
         try {
             $options = $this->createHttpClientOption();
@@ -746,13 +764,14 @@ class WorldsAdsApi
      * In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
      *
      * @param  string $experience_id (required)
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWorldExperienceAdReportAsync($experience_id)
+    public function getWorldExperienceAdReportAsync($experience_id, $days = null)
     {
-        return $this->getWorldExperienceAdReportAsyncWithHttpInfo($experience_id)
+        return $this->getWorldExperienceAdReportAsyncWithHttpInfo($experience_id, $days)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -766,14 +785,15 @@ class WorldsAdsApi
      * In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
      *
      * @param  string $experience_id (required)
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWorldExperienceAdReportAsyncWithHttpInfo($experience_id)
+    public function getWorldExperienceAdReportAsyncWithHttpInfo($experience_id, $days = null)
     {
         $returnType = '\Crossly\Model\World\GetWorldExperienceAdReportResponse';
-        $request = $this->getWorldExperienceAdReportRequest($experience_id);
+        $request = $this->getWorldExperienceAdReportRequest($experience_id, $days);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -812,11 +832,12 @@ class WorldsAdsApi
      * Create request for operation 'getWorldExperienceAdReport'
      *
      * @param  string $experience_id (required)
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getWorldExperienceAdReportRequest($experience_id)
+    public function getWorldExperienceAdReportRequest($experience_id, $days = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -832,6 +853,17 @@ class WorldsAdsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($days !== null) {
+            if('form' === 'form' && is_array($days)) {
+                foreach($days as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['days'] = $days;
+            }
+        }
 
 
         // path params
@@ -1306,14 +1338,15 @@ class WorldsAdsApi
      * Turn in-game ads on or off for this game. Ads fill the game&#39;s ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
      *
      * @param  string $experience_id experience_id (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request enabled_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\GetWorldExperienceAdSettingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldExperienceAdSetting($experience_id)
+    public function updateWorldExperienceAdSetting($experience_id, $enabled_request = null)
     {
-        list($response) = $this->updateWorldExperienceAdSettingWithHttpInfo($experience_id);
+        list($response) = $this->updateWorldExperienceAdSettingWithHttpInfo($experience_id, $enabled_request);
         return $response;
     }
 
@@ -1323,14 +1356,15 @@ class WorldsAdsApi
      * Turn in-game ads on or off for this game. Ads fill the game&#39;s ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\GetWorldExperienceAdSettingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldExperienceAdSettingWithHttpInfo($experience_id)
+    public function updateWorldExperienceAdSettingWithHttpInfo($experience_id, $enabled_request = null)
     {
-        $request = $this->updateWorldExperienceAdSettingRequest($experience_id);
+        $request = $this->updateWorldExperienceAdSettingRequest($experience_id, $enabled_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1536,13 +1570,14 @@ class WorldsAdsApi
      * Turn in-game ads on or off for this game. Ads fill the game&#39;s ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceAdSettingAsync($experience_id)
+    public function updateWorldExperienceAdSettingAsync($experience_id, $enabled_request = null)
     {
-        return $this->updateWorldExperienceAdSettingAsyncWithHttpInfo($experience_id)
+        return $this->updateWorldExperienceAdSettingAsyncWithHttpInfo($experience_id, $enabled_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1556,14 +1591,15 @@ class WorldsAdsApi
      * Turn in-game ads on or off for this game. Ads fill the game&#39;s ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceAdSettingAsyncWithHttpInfo($experience_id)
+    public function updateWorldExperienceAdSettingAsyncWithHttpInfo($experience_id, $enabled_request = null)
     {
         $returnType = '\Crossly\Model\World\GetWorldExperienceAdSettingResponse';
-        $request = $this->updateWorldExperienceAdSettingRequest($experience_id);
+        $request = $this->updateWorldExperienceAdSettingRequest($experience_id, $enabled_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1602,11 +1638,12 @@ class WorldsAdsApi
      * Create request for operation 'updateWorldExperienceAdSetting'
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldExperienceAdSettingRequest($experience_id)
+    public function updateWorldExperienceAdSettingRequest($experience_id, $enabled_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -1641,12 +1678,18 @@ class WorldsAdsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($enabled_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($enabled_request));
+            } else {
+                $httpBody = $enabled_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

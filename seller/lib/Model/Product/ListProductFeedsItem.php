@@ -61,18 +61,23 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
       */
     protected static $openAPITypes = [
         'id' => 'string',
+        'storefront_id' => 'string',
         'channel' => 'string',
         'channel_label' => 'string',
+        'kind' => 'string',
         'name' => 'string',
         'format' => 'string',
         'formats' => '\Crossly\Model\Product\ListProductFeedsItemFormatsItem[]',
+        'format_labels' => '\Crossly\Model\Product\ListProductFeedsItemFormatLabels',
         'enabled' => 'bool',
         'url' => 'string',
-        'urls' => '\Crossly\Model\Product\ListProductFeedsItemUrls',
+        'urls' => '\Crossly\Model\Product\ListProductFeedsItemFormatLabels',
         'destination' => 'string',
+        'recommended_schedule' => 'string',
         'filters' => '\Crossly\Model\Product\ListProductFeedsItemFilters',
         'settings' => '\Crossly\Model\Product\ListProductFeedsItemSettings',
         'token_rotated_at' => 'string',
+        'previous_url_expires_at' => 'string',
         'last_fetched_at' => 'string',
         'last_fetched_by' => 'string',
         'fetch_count' => 'float',
@@ -91,18 +96,23 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
       */
     protected static $openAPIFormats = [
         'id' => null,
+        'storefront_id' => null,
         'channel' => null,
         'channel_label' => null,
+        'kind' => null,
         'name' => null,
         'format' => null,
         'formats' => null,
+        'format_labels' => null,
         'enabled' => null,
         'url' => null,
         'urls' => null,
         'destination' => null,
+        'recommended_schedule' => null,
         'filters' => null,
         'settings' => null,
         'token_rotated_at' => null,
+        'previous_url_expires_at' => null,
         'last_fetched_at' => null,
         'last_fetched_by' => null,
         'fetch_count' => null,
@@ -140,18 +150,23 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static $attributeMap = [
         'id' => 'id',
+        'storefront_id' => 'storefrontId',
         'channel' => 'channel',
         'channel_label' => 'channelLabel',
+        'kind' => 'kind',
         'name' => 'name',
         'format' => 'format',
         'formats' => 'formats',
+        'format_labels' => 'formatLabels',
         'enabled' => 'enabled',
         'url' => 'url',
         'urls' => 'urls',
         'destination' => 'destination',
+        'recommended_schedule' => 'recommendedSchedule',
         'filters' => 'filters',
         'settings' => 'settings',
         'token_rotated_at' => 'tokenRotatedAt',
+        'previous_url_expires_at' => 'previousUrlExpiresAt',
         'last_fetched_at' => 'lastFetchedAt',
         'last_fetched_by' => 'lastFetchedBy',
         'fetch_count' => 'fetchCount',
@@ -168,18 +183,23 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static $setters = [
         'id' => 'setId',
+        'storefront_id' => 'setStorefrontId',
         'channel' => 'setChannel',
         'channel_label' => 'setChannelLabel',
+        'kind' => 'setKind',
         'name' => 'setName',
         'format' => 'setFormat',
         'formats' => 'setFormats',
+        'format_labels' => 'setFormatLabels',
         'enabled' => 'setEnabled',
         'url' => 'setUrl',
         'urls' => 'setUrls',
         'destination' => 'setDestination',
+        'recommended_schedule' => 'setRecommendedSchedule',
         'filters' => 'setFilters',
         'settings' => 'setSettings',
         'token_rotated_at' => 'setTokenRotatedAt',
+        'previous_url_expires_at' => 'setPreviousUrlExpiresAt',
         'last_fetched_at' => 'setLastFetchedAt',
         'last_fetched_by' => 'setLastFetchedBy',
         'fetch_count' => 'setFetchCount',
@@ -196,18 +216,23 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     protected static $getters = [
         'id' => 'getId',
+        'storefront_id' => 'getStorefrontId',
         'channel' => 'getChannel',
         'channel_label' => 'getChannelLabel',
+        'kind' => 'getKind',
         'name' => 'getName',
         'format' => 'getFormat',
         'formats' => 'getFormats',
+        'format_labels' => 'getFormatLabels',
         'enabled' => 'getEnabled',
         'url' => 'getUrl',
         'urls' => 'getUrls',
         'destination' => 'getDestination',
+        'recommended_schedule' => 'getRecommendedSchedule',
         'filters' => 'getFilters',
         'settings' => 'getSettings',
         'token_rotated_at' => 'getTokenRotatedAt',
+        'previous_url_expires_at' => 'getPreviousUrlExpiresAt',
         'last_fetched_at' => 'getLastFetchedAt',
         'last_fetched_by' => 'getLastFetchedBy',
         'fetch_count' => 'getFetchCount',
@@ -258,12 +283,22 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
         return self::$openAPIModelName;
     }
 
+    const CHANNEL_JSON = 'json';
     const CHANNEL_GOOGLE = 'google';
-    const CHANNEL_META = 'meta';
     const CHANNEL_TIKTOK = 'tiktok';
+    const CHANNEL_META = 'meta';
+    const CHANNEL_PINTEREST = 'pinterest';
+    const CHANNEL_BING = 'bing';
+    const CHANNEL_SNAPCHAT = 'snapchat';
+    const CHANNEL_RSS = 'rss';
+    const CHANNEL_CSV = 'csv';
+    const KIND_MARKETPLACE = 'marketplace';
+    const KIND_GENERIC = 'generic';
+    const FORMAT_JSON = 'json';
+    const FORMAT_CSV = 'csv';
     const FORMAT_XML = 'xml';
     const FORMAT_TSV = 'tsv';
-    const FORMAT_CSV = 'csv';
+    const FORMAT_ATOM = 'atom';
 
     /**
      * Gets allowable values of the enum
@@ -273,9 +308,28 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
     public function getChannelAllowableValues()
     {
         return [
+            self::CHANNEL_JSON,
             self::CHANNEL_GOOGLE,
-            self::CHANNEL_META,
             self::CHANNEL_TIKTOK,
+            self::CHANNEL_META,
+            self::CHANNEL_PINTEREST,
+            self::CHANNEL_BING,
+            self::CHANNEL_SNAPCHAT,
+            self::CHANNEL_RSS,
+            self::CHANNEL_CSV,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getKindAllowableValues()
+    {
+        return [
+            self::KIND_MARKETPLACE,
+            self::KIND_GENERIC,
         ];
     }
 
@@ -287,9 +341,11 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
     public function getFormatAllowableValues()
     {
         return [
+            self::FORMAT_JSON,
+            self::FORMAT_CSV,
             self::FORMAT_XML,
             self::FORMAT_TSV,
-            self::FORMAT_CSV,
+            self::FORMAT_ATOM,
         ];
     }
 
@@ -309,18 +365,23 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
     public function __construct(array $data = null)
     {
         $this->container['id'] = $data['id'] ?? null;
+        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
         $this->container['channel'] = $data['channel'] ?? null;
         $this->container['channel_label'] = $data['channel_label'] ?? null;
+        $this->container['kind'] = $data['kind'] ?? null;
         $this->container['name'] = $data['name'] ?? null;
         $this->container['format'] = $data['format'] ?? null;
         $this->container['formats'] = $data['formats'] ?? null;
+        $this->container['format_labels'] = $data['format_labels'] ?? null;
         $this->container['enabled'] = $data['enabled'] ?? null;
         $this->container['url'] = $data['url'] ?? null;
         $this->container['urls'] = $data['urls'] ?? null;
         $this->container['destination'] = $data['destination'] ?? null;
+        $this->container['recommended_schedule'] = $data['recommended_schedule'] ?? null;
         $this->container['filters'] = $data['filters'] ?? null;
         $this->container['settings'] = $data['settings'] ?? null;
         $this->container['token_rotated_at'] = $data['token_rotated_at'] ?? null;
+        $this->container['previous_url_expires_at'] = $data['previous_url_expires_at'] ?? null;
         $this->container['last_fetched_at'] = $data['last_fetched_at'] ?? null;
         $this->container['last_fetched_by'] = $data['last_fetched_by'] ?? null;
         $this->container['fetch_count'] = $data['fetch_count'] ?? null;
@@ -357,6 +418,18 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
         if ($this->container['channel_label'] === null) {
             $invalidProperties[] = "'channel_label' can't be null";
         }
+        if ($this->container['kind'] === null) {
+            $invalidProperties[] = "'kind' can't be null";
+        }
+        $allowedValues = $this->getKindAllowableValues();
+        if (!is_null($this->container['kind']) && !in_array($this->container['kind'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'kind', must be one of '%s'",
+                $this->container['kind'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         if ($this->container['name'] === null) {
             $invalidProperties[] = "'name' can't be null";
         }
@@ -375,6 +448,9 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
         if ($this->container['formats'] === null) {
             $invalidProperties[] = "'formats' can't be null";
         }
+        if ($this->container['format_labels'] === null) {
+            $invalidProperties[] = "'format_labels' can't be null";
+        }
         if ($this->container['enabled'] === null) {
             $invalidProperties[] = "'enabled' can't be null";
         }
@@ -386,6 +462,9 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
         }
         if ($this->container['destination'] === null) {
             $invalidProperties[] = "'destination' can't be null";
+        }
+        if ($this->container['recommended_schedule'] === null) {
+            $invalidProperties[] = "'recommended_schedule' can't be null";
         }
         if ($this->container['filters'] === null) {
             $invalidProperties[] = "'filters' can't be null";
@@ -437,6 +516,30 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
     public function setId($id)
     {
         $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets storefront_id
+     *
+     * @return string|null
+     */
+    public function getStorefrontId()
+    {
+        return $this->container['storefront_id'];
+    }
+
+    /**
+     * Sets storefront_id
+     *
+     * @param string|null $storefront_id storefront_id
+     *
+     * @return self
+     */
+    public function setStorefrontId($storefront_id)
+    {
+        $this->container['storefront_id'] = $storefront_id;
 
         return $this;
     }
@@ -495,6 +598,40 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
     public function setChannelLabel($channel_label)
     {
         $this->container['channel_label'] = $channel_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets kind
+     *
+     * @return string
+     */
+    public function getKind()
+    {
+        return $this->container['kind'];
+    }
+
+    /**
+     * Sets kind
+     *
+     * @param string $kind kind
+     *
+     * @return self
+     */
+    public function setKind($kind)
+    {
+        $allowedValues = $this->getKindAllowableValues();
+        if (!in_array($kind, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'kind', must be one of '%s'",
+                    $kind,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['kind'] = $kind;
 
         return $this;
     }
@@ -582,6 +719,30 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
     }
 
     /**
+     * Gets format_labels
+     *
+     * @return \Crossly\Model\Product\ListProductFeedsItemFormatLabels
+     */
+    public function getFormatLabels()
+    {
+        return $this->container['format_labels'];
+    }
+
+    /**
+     * Sets format_labels
+     *
+     * @param \Crossly\Model\Product\ListProductFeedsItemFormatLabels $format_labels format_labels
+     *
+     * @return self
+     */
+    public function setFormatLabels($format_labels)
+    {
+        $this->container['format_labels'] = $format_labels;
+
+        return $this;
+    }
+
+    /**
      * Gets enabled
      *
      * @return bool
@@ -632,7 +793,7 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets urls
      *
-     * @return \Crossly\Model\Product\ListProductFeedsItemUrls
+     * @return \Crossly\Model\Product\ListProductFeedsItemFormatLabels
      */
     public function getUrls()
     {
@@ -642,7 +803,7 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets urls
      *
-     * @param \Crossly\Model\Product\ListProductFeedsItemUrls $urls urls
+     * @param \Crossly\Model\Product\ListProductFeedsItemFormatLabels $urls urls
      *
      * @return self
      */
@@ -673,6 +834,30 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
     public function setDestination($destination)
     {
         $this->container['destination'] = $destination;
+
+        return $this;
+    }
+
+    /**
+     * Gets recommended_schedule
+     *
+     * @return string
+     */
+    public function getRecommendedSchedule()
+    {
+        return $this->container['recommended_schedule'];
+    }
+
+    /**
+     * Sets recommended_schedule
+     *
+     * @param string $recommended_schedule recommended_schedule
+     *
+     * @return self
+     */
+    public function setRecommendedSchedule($recommended_schedule)
+    {
+        $this->container['recommended_schedule'] = $recommended_schedule;
 
         return $this;
     }
@@ -745,6 +930,30 @@ class ListProductFeedsItem implements ModelInterface, ArrayAccess, \JsonSerializ
     public function setTokenRotatedAt($token_rotated_at)
     {
         $this->container['token_rotated_at'] = $token_rotated_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets previous_url_expires_at
+     *
+     * @return string|null
+     */
+    public function getPreviousUrlExpiresAt()
+    {
+        return $this->container['previous_url_expires_at'];
+    }
+
+    /**
+     * Sets previous_url_expires_at
+     *
+     * @param string|null $previous_url_expires_at While the previous URL still answers (a rotation's grace window), its end.
+     *
+     * @return self
+     */
+    public function setPreviousUrlExpiresAt($previous_url_expires_at)
+    {
+        $this->container['previous_url_expires_at'] = $previous_url_expires_at;
 
         return $this;
     }

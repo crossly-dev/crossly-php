@@ -61,10 +61,10 @@ class ListNeighbourhoodsItemNextEvent implements ModelInterface, ArrayAccess, \J
       */
     protected static $openAPITypes = [
         'id' => 'string',
-        'title' => 'string',
         'live' => 'bool',
-        'ends_at' => 'string',
         'kind' => 'string',
+        'title' => 'string',
+        'ends_at' => 'string',
         'starts_at' => 'string'
     ];
 
@@ -77,10 +77,10 @@ class ListNeighbourhoodsItemNextEvent implements ModelInterface, ArrayAccess, \J
       */
     protected static $openAPIFormats = [
         'id' => null,
-        'title' => null,
         'live' => null,
-        'ends_at' => null,
         'kind' => null,
+        'title' => null,
+        'ends_at' => null,
         'starts_at' => null
     ];
 
@@ -112,10 +112,10 @@ class ListNeighbourhoodsItemNextEvent implements ModelInterface, ArrayAccess, \J
      */
     protected static $attributeMap = [
         'id' => 'id',
-        'title' => 'title',
         'live' => 'live',
-        'ends_at' => 'endsAt',
         'kind' => 'kind',
+        'title' => 'title',
+        'ends_at' => 'endsAt',
         'starts_at' => 'startsAt'
     ];
 
@@ -126,10 +126,10 @@ class ListNeighbourhoodsItemNextEvent implements ModelInterface, ArrayAccess, \J
      */
     protected static $setters = [
         'id' => 'setId',
-        'title' => 'setTitle',
         'live' => 'setLive',
-        'ends_at' => 'setEndsAt',
         'kind' => 'setKind',
+        'title' => 'setTitle',
+        'ends_at' => 'setEndsAt',
         'starts_at' => 'setStartsAt'
     ];
 
@@ -140,10 +140,10 @@ class ListNeighbourhoodsItemNextEvent implements ModelInterface, ArrayAccess, \J
      */
     protected static $getters = [
         'id' => 'getId',
-        'title' => 'getTitle',
         'live' => 'getLive',
-        'ends_at' => 'getEndsAt',
         'kind' => 'getKind',
+        'title' => 'getTitle',
+        'ends_at' => 'getEndsAt',
         'starts_at' => 'getStartsAt'
     ];
 
@@ -220,10 +220,10 @@ class ListNeighbourhoodsItemNextEvent implements ModelInterface, ArrayAccess, \J
     public function __construct(array $data = null)
     {
         $this->container['id'] = $data['id'] ?? null;
-        $this->container['title'] = $data['title'] ?? null;
         $this->container['live'] = $data['live'] ?? null;
-        $this->container['ends_at'] = $data['ends_at'] ?? null;
         $this->container['kind'] = $data['kind'] ?? null;
+        $this->container['title'] = $data['title'] ?? null;
+        $this->container['ends_at'] = $data['ends_at'] ?? null;
         $this->container['starts_at'] = $data['starts_at'] ?? null;
     }
 
@@ -239,14 +239,8 @@ class ListNeighbourhoodsItemNextEvent implements ModelInterface, ArrayAccess, \J
         if ($this->container['id'] === null) {
             $invalidProperties[] = "'id' can't be null";
         }
-        if ($this->container['title'] === null) {
-            $invalidProperties[] = "'title' can't be null";
-        }
         if ($this->container['live'] === null) {
             $invalidProperties[] = "'live' can't be null";
-        }
-        if ($this->container['ends_at'] === null) {
-            $invalidProperties[] = "'ends_at' can't be null";
         }
         if ($this->container['kind'] === null) {
             $invalidProperties[] = "'kind' can't be null";
@@ -260,6 +254,12 @@ class ListNeighbourhoodsItemNextEvent implements ModelInterface, ArrayAccess, \J
             );
         }
 
+        if ($this->container['title'] === null) {
+            $invalidProperties[] = "'title' can't be null";
+        }
+        if ($this->container['ends_at'] === null) {
+            $invalidProperties[] = "'ends_at' can't be null";
+        }
         if ($this->container['starts_at'] === null) {
             $invalidProperties[] = "'starts_at' can't be null";
         }
@@ -303,30 +303,6 @@ class ListNeighbourhoodsItemNextEvent implements ModelInterface, ArrayAccess, \J
     }
 
     /**
-     * Gets title
-     *
-     * @return string
-     */
-    public function getTitle()
-    {
-        return $this->container['title'];
-    }
-
-    /**
-     * Sets title
-     *
-     * @param string $title title
-     *
-     * @return self
-     */
-    public function setTitle($title)
-    {
-        $this->container['title'] = $title;
-
-        return $this;
-    }
-
-    /**
      * Gets live
      *
      * @return bool
@@ -346,30 +322,6 @@ class ListNeighbourhoodsItemNextEvent implements ModelInterface, ArrayAccess, \J
     public function setLive($live)
     {
         $this->container['live'] = $live;
-
-        return $this;
-    }
-
-    /**
-     * Gets ends_at
-     *
-     * @return string
-     */
-    public function getEndsAt()
-    {
-        return $this->container['ends_at'];
-    }
-
-    /**
-     * Sets ends_at
-     *
-     * @param string $ends_at ends_at
-     *
-     * @return self
-     */
-    public function setEndsAt($ends_at)
-    {
-        $this->container['ends_at'] = $ends_at;
 
         return $this;
     }
@@ -404,6 +356,54 @@ class ListNeighbourhoodsItemNextEvent implements ModelInterface, ArrayAccess, \J
             );
         }
         $this->container['kind'] = $kind;
+
+        return $this;
+    }
+
+    /**
+     * Gets title
+     *
+     * @return string
+     */
+    public function getTitle()
+    {
+        return $this->container['title'];
+    }
+
+    /**
+     * Sets title
+     *
+     * @param string $title title
+     *
+     * @return self
+     */
+    public function setTitle($title)
+    {
+        $this->container['title'] = $title;
+
+        return $this;
+    }
+
+    /**
+     * Gets ends_at
+     *
+     * @return string
+     */
+    public function getEndsAt()
+    {
+        return $this->container['ends_at'];
+    }
+
+    /**
+     * Sets ends_at
+     *
+     * @param string $ends_at ends_at
+     *
+     * @return self
+     */
+    public function setEndsAt($ends_at)
+    {
+        $this->container['ends_at'] = $ends_at;
 
         return $this;
     }

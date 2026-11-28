@@ -78,7 +78,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceRewardDefinition()`
 
 ```php
-createWorldExperienceRewardDefinition($experience_id): \Crossly\Model\World\CreateWorldExperienceRewardDefinitionResponse
+createWorldExperienceRewardDefinition($experience_id, $create_world_experience_reward_definition_request): \Crossly\Model\World\CreateWorldExperienceRewardDefinitionResponse
 ```
 
 Add a reward scripts can grant: pin, emote, decor, item (your own COSM design), cosm or cbx (with an amount).
@@ -101,9 +101,10 @@ $apiInstance = new Crossly\Api\WorldsRewardsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_reward_definition_request = new \Crossly\Model\World\CreateWorldExperienceRewardDefinitionRequest(); // \Crossly\Model\World\CreateWorldExperienceRewardDefinitionRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceRewardDefinition($experience_id);
+    $result = $apiInstance->createWorldExperienceRewardDefinition($experience_id, $create_world_experience_reward_definition_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsRewardsApi->createWorldExperienceRewardDefinition: ', $e->getMessage(), PHP_EOL;
@@ -115,6 +116,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_reward_definition_request** | **\Crossly\Model\World\CreateWorldExperienceRewardDefinitionRequest**|  | [optional]
 
 ### Return type
 
@@ -126,7 +128,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -135,7 +137,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceRewardDeposit()`
 
 ```php
-createWorldExperienceRewardDeposit($experience_id): \Crossly\Model\World\CreateWorldExperienceRewardDepositResponse
+createWorldExperienceRewardDeposit($experience_id, $create_world_experience_reward_deposit_request): \Crossly\Model\World\CreateWorldExperienceRewardDepositResponse
 ```
 
 Move available Crossly Carnival earnings into the pool ($1-$10,000). Owner only; idempotent on idempotencyKey.
@@ -158,9 +160,10 @@ $apiInstance = new Crossly\Api\WorldsRewardsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_reward_deposit_request = new \Crossly\Model\World\CreateWorldExperienceRewardDepositRequest(); // \Crossly\Model\World\CreateWorldExperienceRewardDepositRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceRewardDeposit($experience_id);
+    $result = $apiInstance->createWorldExperienceRewardDeposit($experience_id, $create_world_experience_reward_deposit_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsRewardsApi->createWorldExperienceRewardDeposit: ', $e->getMessage(), PHP_EOL;
@@ -172,6 +175,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_reward_deposit_request** | **\Crossly\Model\World\CreateWorldExperienceRewardDepositRequest**|  | [optional]
 
 ### Return type
 
@@ -183,7 +187,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -192,7 +196,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceRewardTopup()`
 
 ```php
-createWorldExperienceRewardTopup($experience_id): \Crossly\Model\World\CreateWorldExperienceRewardTopupResponse
+createWorldExperienceRewardTopup($experience_id, $create_funding_draw_quote_request): \Crossly\Model\World\CreateWorldExperienceRewardTopupResponse
 ```
 
 Open a card top-up ($5-$10,000 into the pool; the 2.9% + 30¢ card fee is added on top). Returns checkoutUrl, where the owner pays with Crossly checkout; the pool is credited once when the payment lands. Owner only.
@@ -215,9 +219,10 @@ $apiInstance = new Crossly\Api\WorldsRewardsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_funding_draw_quote_request = new \Crossly\Model\Funding\CreateFundingDrawQuoteRequest(); // \Crossly\Model\Funding\CreateFundingDrawQuoteRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceRewardTopup($experience_id);
+    $result = $apiInstance->createWorldExperienceRewardTopup($experience_id, $create_funding_draw_quote_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsRewardsApi->createWorldExperienceRewardTopup: ', $e->getMessage(), PHP_EOL;
@@ -229,6 +234,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_funding_draw_quote_request** | **\Crossly\Model\Funding\CreateFundingDrawQuoteRequest**|  | [optional]
 
 ### Return type
 
@@ -240,7 +246,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -420,7 +426,7 @@ Name | Type | Description  | Notes
 ## `listWorldExperienceRewardGrants()`
 
 ```php
-listWorldExperienceRewardGrants($experience_id): \Crossly\Model\World\ListWorldExperienceRewardGrantsResponse
+listWorldExperienceRewardGrants($experience_id, $cursor, $limit, $sub): \Crossly\Model\World\ListWorldExperienceRewardGrantsResponse
 ```
 
 Every grant, newest first: reward, player sub, amount, cost, status. Cursor-paged; ?sub= for one player.
@@ -443,9 +449,12 @@ $apiInstance = new Crossly\Api\WorldsRewardsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$cursor = 'cursor_example'; // string
+$limit = 3.4; // float
+$sub = 'sub_example'; // string
 
 try {
-    $result = $apiInstance->listWorldExperienceRewardGrants($experience_id);
+    $result = $apiInstance->listWorldExperienceRewardGrants($experience_id, $cursor, $limit, $sub);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsRewardsApi->listWorldExperienceRewardGrants: ', $e->getMessage(), PHP_EOL;
@@ -457,6 +466,9 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **cursor** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **sub** | **string**|  | [optional]
 
 ### Return type
 
@@ -477,7 +489,7 @@ Name | Type | Description  | Notes
 ## `listWorldExperienceRewardLedger()`
 
 ```php
-listWorldExperienceRewardLedger($experience_id): \Crossly\Model\World\ListWorldExperienceRewardLedgerResponse
+listWorldExperienceRewardLedger($experience_id, $cursor, $limit): \Crossly\Model\World\ListWorldExperienceRewardLedgerResponse
 ```
 
 The pool's own ledger: deposits, grant draw-downs, refunds. Cursor-paged.
@@ -500,9 +512,11 @@ $apiInstance = new Crossly\Api\WorldsRewardsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$cursor = 'cursor_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listWorldExperienceRewardLedger($experience_id);
+    $result = $apiInstance->listWorldExperienceRewardLedger($experience_id, $cursor, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsRewardsApi->listWorldExperienceRewardLedger: ', $e->getMessage(), PHP_EOL;
@@ -514,6 +528,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **cursor** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -591,7 +607,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceRewardDefinition()`
 
 ```php
-updateWorldExperienceRewardDefinition($experience_id, $reward_id): \Crossly\Model\World\CreateWorldExperienceRewardDefinitionResponse
+updateWorldExperienceRewardDefinition($experience_id, $reward_id, $update_world_experience_reward_definition_request): \Crossly\Model\World\CreateWorldExperienceRewardDefinitionResponse
 ```
 
 Edit a reward: name, description, image, amount, per-player daily cap, on/off. Key and kind never change.
@@ -615,9 +631,10 @@ $apiInstance = new Crossly\Api\WorldsRewardsApi(
 );
 $experience_id = 'experience_id_example'; // string
 $reward_id = 'reward_id_example'; // string
+$update_world_experience_reward_definition_request = new \Crossly\Model\World\UpdateWorldExperienceRewardDefinitionRequest(); // \Crossly\Model\World\UpdateWorldExperienceRewardDefinitionRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceRewardDefinition($experience_id, $reward_id);
+    $result = $apiInstance->updateWorldExperienceRewardDefinition($experience_id, $reward_id, $update_world_experience_reward_definition_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsRewardsApi->updateWorldExperienceRewardDefinition: ', $e->getMessage(), PHP_EOL;
@@ -630,6 +647,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **reward_id** | **string**|  |
+ **update_world_experience_reward_definition_request** | **\Crossly\Model\World\UpdateWorldExperienceRewardDefinitionRequest**|  | [optional]
 
 ### Return type
 
@@ -641,7 +659,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -650,7 +668,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceRewardPool()`
 
 ```php
-updateWorldExperienceRewardPool($experience_id): \Crossly\Model\World\UpdateWorldExperienceRewardPoolResponse
+updateWorldExperienceRewardPool($experience_id, $update_world_experience_reward_pool_request): \Crossly\Model\World\UpdateWorldExperienceRewardPoolResponse
 ```
 
 Set the pool's daily caps: total value per day, value and grant count per player per day.
@@ -673,9 +691,10 @@ $apiInstance = new Crossly\Api\WorldsRewardsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$update_world_experience_reward_pool_request = new \Crossly\Model\World\UpdateWorldExperienceRewardPoolRequest(); // \Crossly\Model\World\UpdateWorldExperienceRewardPoolRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceRewardPool($experience_id);
+    $result = $apiInstance->updateWorldExperienceRewardPool($experience_id, $update_world_experience_reward_pool_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsRewardsApi->updateWorldExperienceRewardPool: ', $e->getMessage(), PHP_EOL;
@@ -687,6 +706,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **update_world_experience_reward_pool_request** | **\Crossly\Model\World\UpdateWorldExperienceRewardPoolRequest**|  | [optional]
 
 ### Return type
 
@@ -698,7 +718,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

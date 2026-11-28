@@ -206,8 +206,8 @@ class GetEventPolicyResponseDataMatrixEffective implements ModelInterface, Array
     const REQUESTED_APPLY = 'apply';
     const REQUESTED_APPLY_AND_RESTOCK = 'apply_and_restock';
     const SCOPE__DEFAULT = 'default';
-    const SCOPE_PLATFORM = 'platform';
     const SCOPE_APP = 'app';
+    const SCOPE_PLATFORM = 'platform';
     const SCOPE__GLOBAL = 'global';
 
     /**
@@ -263,8 +263,8 @@ class GetEventPolicyResponseDataMatrixEffective implements ModelInterface, Array
     {
         return [
             self::SCOPE__DEFAULT,
-            self::SCOPE_PLATFORM,
             self::SCOPE_APP,
+            self::SCOPE_PLATFORM,
             self::SCOPE__GLOBAL,
         ];
     }

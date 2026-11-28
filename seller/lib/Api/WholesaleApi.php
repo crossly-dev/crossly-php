@@ -120,14 +120,15 @@ class WholesaleApi
      *
      * Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleBuyerInviteRequest $create_wholesale_buyer_invite_request create_wholesale_buyer_invite_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\CreateWholesaleBuyerInviteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWholesaleBuyerInvite()
+    public function createWholesaleBuyerInvite($create_wholesale_buyer_invite_request = null)
     {
-        list($response) = $this->createWholesaleBuyerInviteWithHttpInfo();
+        list($response) = $this->createWholesaleBuyerInviteWithHttpInfo($create_wholesale_buyer_invite_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class WholesaleApi
      *
      * Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleBuyerInviteRequest $create_wholesale_buyer_invite_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\CreateWholesaleBuyerInviteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWholesaleBuyerInviteWithHttpInfo()
+    public function createWholesaleBuyerInviteWithHttpInfo($create_wholesale_buyer_invite_request = null)
     {
-        $request = $this->createWholesaleBuyerInviteRequest();
+        $request = $this->createWholesaleBuyerInviteRequest($create_wholesale_buyer_invite_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class WholesaleApi
      *
      * Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleBuyerInviteRequest $create_wholesale_buyer_invite_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleBuyerInviteAsync()
+    public function createWholesaleBuyerInviteAsync($create_wholesale_buyer_invite_request = null)
     {
-        return $this->createWholesaleBuyerInviteAsyncWithHttpInfo()
+        return $this->createWholesaleBuyerInviteAsyncWithHttpInfo($create_wholesale_buyer_invite_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class WholesaleApi
      *
      * Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleBuyerInviteRequest $create_wholesale_buyer_invite_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleBuyerInviteAsyncWithHttpInfo()
+    public function createWholesaleBuyerInviteAsyncWithHttpInfo($create_wholesale_buyer_invite_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\CreateWholesaleBuyerInviteResponse';
-        $request = $this->createWholesaleBuyerInviteRequest();
+        $request = $this->createWholesaleBuyerInviteRequest($create_wholesale_buyer_invite_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,11 +416,12 @@ class WholesaleApi
     /**
      * Create request for operation 'createWholesaleBuyerInvite'
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleBuyerInviteRequest $create_wholesale_buyer_invite_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWholesaleBuyerInviteRequest()
+    public function createWholesaleBuyerInviteRequest($create_wholesale_buyer_invite_request = null)
     {
 
         $resourcePath = '/v1/wholesale/buyers/invite';
@@ -437,12 +442,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_wholesale_buyer_invite_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_wholesale_buyer_invite_request));
+            } else {
+                $httpBody = $create_wholesale_buyer_invite_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -496,14 +507,15 @@ class WholesaleApi
      *
      * Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleBuyerRemoveRequest $create_wholesale_buyer_remove_request create_wholesale_buyer_remove_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\CreateWholesaleBuyerRemoveResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWholesaleBuyerRemove()
+    public function createWholesaleBuyerRemove($create_wholesale_buyer_remove_request = null)
     {
-        list($response) = $this->createWholesaleBuyerRemoveWithHttpInfo();
+        list($response) = $this->createWholesaleBuyerRemoveWithHttpInfo($create_wholesale_buyer_remove_request);
         return $response;
     }
 
@@ -512,14 +524,15 @@ class WholesaleApi
      *
      * Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleBuyerRemoveRequest $create_wholesale_buyer_remove_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\CreateWholesaleBuyerRemoveResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWholesaleBuyerRemoveWithHttpInfo()
+    public function createWholesaleBuyerRemoveWithHttpInfo($create_wholesale_buyer_remove_request = null)
     {
-        $request = $this->createWholesaleBuyerRemoveRequest();
+        $request = $this->createWholesaleBuyerRemoveRequest($create_wholesale_buyer_remove_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -724,13 +737,14 @@ class WholesaleApi
      *
      * Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleBuyerRemoveRequest $create_wholesale_buyer_remove_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleBuyerRemoveAsync()
+    public function createWholesaleBuyerRemoveAsync($create_wholesale_buyer_remove_request = null)
     {
-        return $this->createWholesaleBuyerRemoveAsyncWithHttpInfo()
+        return $this->createWholesaleBuyerRemoveAsyncWithHttpInfo($create_wholesale_buyer_remove_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -743,14 +757,15 @@ class WholesaleApi
      *
      * Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleBuyerRemoveRequest $create_wholesale_buyer_remove_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleBuyerRemoveAsyncWithHttpInfo()
+    public function createWholesaleBuyerRemoveAsyncWithHttpInfo($create_wholesale_buyer_remove_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\CreateWholesaleBuyerRemoveResponse';
-        $request = $this->createWholesaleBuyerRemoveRequest();
+        $request = $this->createWholesaleBuyerRemoveRequest($create_wholesale_buyer_remove_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -788,11 +803,12 @@ class WholesaleApi
     /**
      * Create request for operation 'createWholesaleBuyerRemove'
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleBuyerRemoveRequest $create_wholesale_buyer_remove_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWholesaleBuyerRemoveRequest()
+    public function createWholesaleBuyerRemoveRequest($create_wholesale_buyer_remove_request = null)
     {
 
         $resourcePath = '/v1/wholesale/buyers/remove';
@@ -813,12 +829,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_wholesale_buyer_remove_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_wholesale_buyer_remove_request));
+            } else {
+                $httpBody = $create_wholesale_buyer_remove_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -872,14 +894,15 @@ class WholesaleApi
      *
      * Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \&quot;private\&quot; is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleCatalogRequest $create_wholesale_catalog_request create_wholesale_catalog_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\CreateWholesaleCatalogResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWholesaleCatalog()
+    public function createWholesaleCatalog($create_wholesale_catalog_request = null)
     {
-        list($response) = $this->createWholesaleCatalogWithHttpInfo();
+        list($response) = $this->createWholesaleCatalogWithHttpInfo($create_wholesale_catalog_request);
         return $response;
     }
 
@@ -888,14 +911,15 @@ class WholesaleApi
      *
      * Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \&quot;private\&quot; is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleCatalogRequest $create_wholesale_catalog_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\CreateWholesaleCatalogResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWholesaleCatalogWithHttpInfo()
+    public function createWholesaleCatalogWithHttpInfo($create_wholesale_catalog_request = null)
     {
-        $request = $this->createWholesaleCatalogRequest();
+        $request = $this->createWholesaleCatalogRequest($create_wholesale_catalog_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1100,13 +1124,14 @@ class WholesaleApi
      *
      * Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \&quot;private\&quot; is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleCatalogRequest $create_wholesale_catalog_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleCatalogAsync()
+    public function createWholesaleCatalogAsync($create_wholesale_catalog_request = null)
     {
-        return $this->createWholesaleCatalogAsyncWithHttpInfo()
+        return $this->createWholesaleCatalogAsyncWithHttpInfo($create_wholesale_catalog_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1119,14 +1144,15 @@ class WholesaleApi
      *
      * Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \&quot;private\&quot; is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleCatalogRequest $create_wholesale_catalog_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleCatalogAsyncWithHttpInfo()
+    public function createWholesaleCatalogAsyncWithHttpInfo($create_wholesale_catalog_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\CreateWholesaleCatalogResponse';
-        $request = $this->createWholesaleCatalogRequest();
+        $request = $this->createWholesaleCatalogRequest($create_wholesale_catalog_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1164,11 +1190,12 @@ class WholesaleApi
     /**
      * Create request for operation 'createWholesaleCatalog'
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleCatalogRequest $create_wholesale_catalog_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWholesaleCatalogRequest()
+    public function createWholesaleCatalogRequest($create_wholesale_catalog_request = null)
     {
 
         $resourcePath = '/v1/wholesale/catalogs';
@@ -1180,6 +1207,426 @@ class WholesaleApi
 
 
 
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($create_wholesale_catalog_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_wholesale_catalog_request));
+            } else {
+                $httpBody = $create_wholesale_catalog_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation createWholesaleCatalogAccessResend
+     *
+     * Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
+     *
+     * @param  string $id id (required)
+     * @param  string $grant_id grant_id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Wholesale\CreateWholesaleCatalogAccessResendResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function createWholesaleCatalogAccessResend($id, $grant_id)
+    {
+        list($response) = $this->createWholesaleCatalogAccessResendWithHttpInfo($id, $grant_id);
+        return $response;
+    }
+
+    /**
+     * Operation createWholesaleCatalogAccessResendWithHttpInfo
+     *
+     * Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
+     *
+     * @param  string $id (required)
+     * @param  string $grant_id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Wholesale\CreateWholesaleCatalogAccessResendResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createWholesaleCatalogAccessResendWithHttpInfo($id, $grant_id)
+    {
+        $request = $this->createWholesaleCatalogAccessResendRequest($id, $grant_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Wholesale\CreateWholesaleCatalogAccessResendResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Wholesale\CreateWholesaleCatalogAccessResendResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Wholesale\CreateWholesaleCatalogAccessResendResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Wholesale\CreateWholesaleCatalogAccessResendResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createWholesaleCatalogAccessResendAsync
+     *
+     * Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
+     *
+     * @param  string $id (required)
+     * @param  string $grant_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createWholesaleCatalogAccessResendAsync($id, $grant_id)
+    {
+        return $this->createWholesaleCatalogAccessResendAsyncWithHttpInfo($id, $grant_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createWholesaleCatalogAccessResendAsyncWithHttpInfo
+     *
+     * Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
+     *
+     * @param  string $id (required)
+     * @param  string $grant_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createWholesaleCatalogAccessResendAsyncWithHttpInfo($id, $grant_id)
+    {
+        $returnType = '\Crossly\Model\Wholesale\CreateWholesaleCatalogAccessResendResponse';
+        $request = $this->createWholesaleCatalogAccessResendRequest($id, $grant_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createWholesaleCatalogAccessResend'
+     *
+     * @param  string $id (required)
+     * @param  string $grant_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createWholesaleCatalogAccessResendRequest($id, $grant_id)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling createWholesaleCatalogAccessResend'
+            );
+        }
+        // verify the required parameter 'grant_id' is set
+        if ($grant_id === null || (is_array($grant_id) && count($grant_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $grant_id when calling createWholesaleCatalogAccessResend'
+            );
+        }
+
+        $resourcePath = '/v1/wholesale/catalogs/{id}/access/{grantId}/resend';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($grant_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'grantId' . '}',
+                ObjectSerializer::toPathValue($grant_id),
+                $resourcePath
+            );
+        }
 
 
         if ($multipart) {
@@ -1249,14 +1696,15 @@ class WholesaleApi
      * Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleCatalogItemRequest $create_wholesale_catalog_item_request create_wholesale_catalog_item_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\CreateWholesaleCatalogItemResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWholesaleCatalogItem($id)
+    public function createWholesaleCatalogItem($id, $create_wholesale_catalog_item_request = null)
     {
-        list($response) = $this->createWholesaleCatalogItemWithHttpInfo($id);
+        list($response) = $this->createWholesaleCatalogItemWithHttpInfo($id, $create_wholesale_catalog_item_request);
         return $response;
     }
 
@@ -1266,14 +1714,15 @@ class WholesaleApi
      * Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleCatalogItemRequest $create_wholesale_catalog_item_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\CreateWholesaleCatalogItemResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWholesaleCatalogItemWithHttpInfo($id)
+    public function createWholesaleCatalogItemWithHttpInfo($id, $create_wholesale_catalog_item_request = null)
     {
-        $request = $this->createWholesaleCatalogItemRequest($id);
+        $request = $this->createWholesaleCatalogItemRequest($id, $create_wholesale_catalog_item_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1479,13 +1928,14 @@ class WholesaleApi
      * Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleCatalogItemRequest $create_wholesale_catalog_item_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleCatalogItemAsync($id)
+    public function createWholesaleCatalogItemAsync($id, $create_wholesale_catalog_item_request = null)
     {
-        return $this->createWholesaleCatalogItemAsyncWithHttpInfo($id)
+        return $this->createWholesaleCatalogItemAsyncWithHttpInfo($id, $create_wholesale_catalog_item_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1499,14 +1949,15 @@ class WholesaleApi
      * Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleCatalogItemRequest $create_wholesale_catalog_item_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleCatalogItemAsyncWithHttpInfo($id)
+    public function createWholesaleCatalogItemAsyncWithHttpInfo($id, $create_wholesale_catalog_item_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\CreateWholesaleCatalogItemResponse';
-        $request = $this->createWholesaleCatalogItemRequest($id);
+        $request = $this->createWholesaleCatalogItemRequest($id, $create_wholesale_catalog_item_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1545,11 +1996,12 @@ class WholesaleApi
      * Create request for operation 'createWholesaleCatalogItem'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleCatalogItemRequest $create_wholesale_catalog_item_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWholesaleCatalogItemRequest($id)
+    public function createWholesaleCatalogItemRequest($id, $create_wholesale_catalog_item_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -1584,12 +2036,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_wholesale_catalog_item_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_wholesale_catalog_item_request));
+            } else {
+                $httpBody = $create_wholesale_catalog_item_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1643,14 +2101,15 @@ class WholesaleApi
      *
      * Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \&quot;scheduled\&quot;.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleDropRequest $create_wholesale_drop_request create_wholesale_drop_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\CreateWholesaleDropResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWholesaleDrop()
+    public function createWholesaleDrop($create_wholesale_drop_request = null)
     {
-        list($response) = $this->createWholesaleDropWithHttpInfo();
+        list($response) = $this->createWholesaleDropWithHttpInfo($create_wholesale_drop_request);
         return $response;
     }
 
@@ -1659,14 +2118,15 @@ class WholesaleApi
      *
      * Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \&quot;scheduled\&quot;.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleDropRequest $create_wholesale_drop_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\CreateWholesaleDropResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWholesaleDropWithHttpInfo()
+    public function createWholesaleDropWithHttpInfo($create_wholesale_drop_request = null)
     {
-        $request = $this->createWholesaleDropRequest();
+        $request = $this->createWholesaleDropRequest($create_wholesale_drop_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1871,13 +2331,14 @@ class WholesaleApi
      *
      * Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \&quot;scheduled\&quot;.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleDropRequest $create_wholesale_drop_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleDropAsync()
+    public function createWholesaleDropAsync($create_wholesale_drop_request = null)
     {
-        return $this->createWholesaleDropAsyncWithHttpInfo()
+        return $this->createWholesaleDropAsyncWithHttpInfo($create_wholesale_drop_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1890,14 +2351,15 @@ class WholesaleApi
      *
      * Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \&quot;scheduled\&quot;.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleDropRequest $create_wholesale_drop_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleDropAsyncWithHttpInfo()
+    public function createWholesaleDropAsyncWithHttpInfo($create_wholesale_drop_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\CreateWholesaleDropResponse';
-        $request = $this->createWholesaleDropRequest();
+        $request = $this->createWholesaleDropRequest($create_wholesale_drop_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1935,11 +2397,12 @@ class WholesaleApi
     /**
      * Create request for operation 'createWholesaleDrop'
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleDropRequest $create_wholesale_drop_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWholesaleDropRequest()
+    public function createWholesaleDropRequest($create_wholesale_drop_request = null)
     {
 
         $resourcePath = '/v1/wholesale/drops';
@@ -1960,12 +2423,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_wholesale_drop_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_wholesale_drop_request));
+            } else {
+                $httpBody = $create_wholesale_drop_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2415,14 +2884,15 @@ class WholesaleApi
      * Answer an open freight request with a figure in CENTS (and an optional note).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleFreightRequestAnswerRequest $create_wholesale_freight_request_answer_request create_wholesale_freight_request_answer_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\CreateWholesaleFreightRequestAnswerResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWholesaleFreightRequestAnswer($id)
+    public function createWholesaleFreightRequestAnswer($id, $create_wholesale_freight_request_answer_request = null)
     {
-        list($response) = $this->createWholesaleFreightRequestAnswerWithHttpInfo($id);
+        list($response) = $this->createWholesaleFreightRequestAnswerWithHttpInfo($id, $create_wholesale_freight_request_answer_request);
         return $response;
     }
 
@@ -2432,14 +2902,15 @@ class WholesaleApi
      * Answer an open freight request with a figure in CENTS (and an optional note).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleFreightRequestAnswerRequest $create_wholesale_freight_request_answer_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\CreateWholesaleFreightRequestAnswerResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWholesaleFreightRequestAnswerWithHttpInfo($id)
+    public function createWholesaleFreightRequestAnswerWithHttpInfo($id, $create_wholesale_freight_request_answer_request = null)
     {
-        $request = $this->createWholesaleFreightRequestAnswerRequest($id);
+        $request = $this->createWholesaleFreightRequestAnswerRequest($id, $create_wholesale_freight_request_answer_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2645,13 +3116,14 @@ class WholesaleApi
      * Answer an open freight request with a figure in CENTS (and an optional note).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleFreightRequestAnswerRequest $create_wholesale_freight_request_answer_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleFreightRequestAnswerAsync($id)
+    public function createWholesaleFreightRequestAnswerAsync($id, $create_wholesale_freight_request_answer_request = null)
     {
-        return $this->createWholesaleFreightRequestAnswerAsyncWithHttpInfo($id)
+        return $this->createWholesaleFreightRequestAnswerAsyncWithHttpInfo($id, $create_wholesale_freight_request_answer_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2665,14 +3137,15 @@ class WholesaleApi
      * Answer an open freight request with a figure in CENTS (and an optional note).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleFreightRequestAnswerRequest $create_wholesale_freight_request_answer_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleFreightRequestAnswerAsyncWithHttpInfo($id)
+    public function createWholesaleFreightRequestAnswerAsyncWithHttpInfo($id, $create_wholesale_freight_request_answer_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\CreateWholesaleFreightRequestAnswerResponse';
-        $request = $this->createWholesaleFreightRequestAnswerRequest($id);
+        $request = $this->createWholesaleFreightRequestAnswerRequest($id, $create_wholesale_freight_request_answer_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2711,11 +3184,12 @@ class WholesaleApi
      * Create request for operation 'createWholesaleFreightRequestAnswer'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleFreightRequestAnswerRequest $create_wholesale_freight_request_answer_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWholesaleFreightRequestAnswerRequest($id)
+    public function createWholesaleFreightRequestAnswerRequest($id, $create_wholesale_freight_request_answer_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -2750,12 +3224,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_wholesale_freight_request_answer_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_wholesale_freight_request_answer_request));
+            } else {
+                $httpBody = $create_wholesale_freight_request_answer_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2809,14 +3289,15 @@ class WholesaleApi
      *
      * Create a customer group with a discount in basis points (up to 9000). A buyer in several groups gets the best rate, never a stacked one.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleGroupRequest $create_wholesale_group_request create_wholesale_group_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\CreateWholesaleGroupResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWholesaleGroup()
+    public function createWholesaleGroup($create_wholesale_group_request = null)
     {
-        list($response) = $this->createWholesaleGroupWithHttpInfo();
+        list($response) = $this->createWholesaleGroupWithHttpInfo($create_wholesale_group_request);
         return $response;
     }
 
@@ -2825,14 +3306,15 @@ class WholesaleApi
      *
      * Create a customer group with a discount in basis points (up to 9000). A buyer in several groups gets the best rate, never a stacked one.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleGroupRequest $create_wholesale_group_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\CreateWholesaleGroupResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWholesaleGroupWithHttpInfo()
+    public function createWholesaleGroupWithHttpInfo($create_wholesale_group_request = null)
     {
-        $request = $this->createWholesaleGroupRequest();
+        $request = $this->createWholesaleGroupRequest($create_wholesale_group_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3037,13 +3519,14 @@ class WholesaleApi
      *
      * Create a customer group with a discount in basis points (up to 9000). A buyer in several groups gets the best rate, never a stacked one.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleGroupRequest $create_wholesale_group_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleGroupAsync()
+    public function createWholesaleGroupAsync($create_wholesale_group_request = null)
     {
-        return $this->createWholesaleGroupAsyncWithHttpInfo()
+        return $this->createWholesaleGroupAsyncWithHttpInfo($create_wholesale_group_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3056,14 +3539,15 @@ class WholesaleApi
      *
      * Create a customer group with a discount in basis points (up to 9000). A buyer in several groups gets the best rate, never a stacked one.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleGroupRequest $create_wholesale_group_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleGroupAsyncWithHttpInfo()
+    public function createWholesaleGroupAsyncWithHttpInfo($create_wholesale_group_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\CreateWholesaleGroupResponse';
-        $request = $this->createWholesaleGroupRequest();
+        $request = $this->createWholesaleGroupRequest($create_wholesale_group_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3101,11 +3585,12 @@ class WholesaleApi
     /**
      * Create request for operation 'createWholesaleGroup'
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleGroupRequest $create_wholesale_group_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWholesaleGroupRequest()
+    public function createWholesaleGroupRequest($create_wholesale_group_request = null)
     {
 
         $resourcePath = '/v1/wholesale/groups';
@@ -3126,12 +3611,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_wholesale_group_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_wholesale_group_request));
+            } else {
+                $httpBody = $create_wholesale_group_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3186,14 +3677,15 @@ class WholesaleApi
      * Add a buyer to a group by account id or by the email of an existing Crossly account.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleBuyerRemoveRequest $create_wholesale_buyer_remove_request create_wholesale_buyer_remove_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\CreateWholesaleGroupMemberResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWholesaleGroupMember($id)
+    public function createWholesaleGroupMember($id, $create_wholesale_buyer_remove_request = null)
     {
-        list($response) = $this->createWholesaleGroupMemberWithHttpInfo($id);
+        list($response) = $this->createWholesaleGroupMemberWithHttpInfo($id, $create_wholesale_buyer_remove_request);
         return $response;
     }
 
@@ -3203,14 +3695,15 @@ class WholesaleApi
      * Add a buyer to a group by account id or by the email of an existing Crossly account.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleBuyerRemoveRequest $create_wholesale_buyer_remove_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\CreateWholesaleGroupMemberResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWholesaleGroupMemberWithHttpInfo($id)
+    public function createWholesaleGroupMemberWithHttpInfo($id, $create_wholesale_buyer_remove_request = null)
     {
-        $request = $this->createWholesaleGroupMemberRequest($id);
+        $request = $this->createWholesaleGroupMemberRequest($id, $create_wholesale_buyer_remove_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3416,13 +3909,14 @@ class WholesaleApi
      * Add a buyer to a group by account id or by the email of an existing Crossly account.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleBuyerRemoveRequest $create_wholesale_buyer_remove_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleGroupMemberAsync($id)
+    public function createWholesaleGroupMemberAsync($id, $create_wholesale_buyer_remove_request = null)
     {
-        return $this->createWholesaleGroupMemberAsyncWithHttpInfo($id)
+        return $this->createWholesaleGroupMemberAsyncWithHttpInfo($id, $create_wholesale_buyer_remove_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3436,14 +3930,15 @@ class WholesaleApi
      * Add a buyer to a group by account id or by the email of an existing Crossly account.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleBuyerRemoveRequest $create_wholesale_buyer_remove_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleGroupMemberAsyncWithHttpInfo($id)
+    public function createWholesaleGroupMemberAsyncWithHttpInfo($id, $create_wholesale_buyer_remove_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\CreateWholesaleGroupMemberResponse';
-        $request = $this->createWholesaleGroupMemberRequest($id);
+        $request = $this->createWholesaleGroupMemberRequest($id, $create_wholesale_buyer_remove_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3482,11 +3977,12 @@ class WholesaleApi
      * Create request for operation 'createWholesaleGroupMember'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleBuyerRemoveRequest $create_wholesale_buyer_remove_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWholesaleGroupMemberRequest($id)
+    public function createWholesaleGroupMemberRequest($id, $create_wholesale_buyer_remove_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -3521,12 +4017,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_wholesale_buyer_remove_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_wholesale_buyer_remove_request));
+            } else {
+                $httpBody = $create_wholesale_buyer_remove_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3581,14 +4083,15 @@ class WholesaleApi
      * Issue a credit note on an on-account invoice (short shipment, damaged, pricing error, returned, goodwill, other): at most the balance due. Numbered &lt;invoice&gt;-CN&lt;n&gt;; settling the rest closes the invoice paid. Not a refund.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleInvoiceCreditNoteRequest $create_wholesale_invoice_credit_note_request create_wholesale_invoice_credit_note_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\CreateWholesaleInvoiceCreditNoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWholesaleInvoiceCreditNote($id)
+    public function createWholesaleInvoiceCreditNote($id, $create_wholesale_invoice_credit_note_request = null)
     {
-        list($response) = $this->createWholesaleInvoiceCreditNoteWithHttpInfo($id);
+        list($response) = $this->createWholesaleInvoiceCreditNoteWithHttpInfo($id, $create_wholesale_invoice_credit_note_request);
         return $response;
     }
 
@@ -3598,14 +4101,15 @@ class WholesaleApi
      * Issue a credit note on an on-account invoice (short shipment, damaged, pricing error, returned, goodwill, other): at most the balance due. Numbered &lt;invoice&gt;-CN&lt;n&gt;; settling the rest closes the invoice paid. Not a refund.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleInvoiceCreditNoteRequest $create_wholesale_invoice_credit_note_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\CreateWholesaleInvoiceCreditNoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWholesaleInvoiceCreditNoteWithHttpInfo($id)
+    public function createWholesaleInvoiceCreditNoteWithHttpInfo($id, $create_wholesale_invoice_credit_note_request = null)
     {
-        $request = $this->createWholesaleInvoiceCreditNoteRequest($id);
+        $request = $this->createWholesaleInvoiceCreditNoteRequest($id, $create_wholesale_invoice_credit_note_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3811,13 +4315,14 @@ class WholesaleApi
      * Issue a credit note on an on-account invoice (short shipment, damaged, pricing error, returned, goodwill, other): at most the balance due. Numbered &lt;invoice&gt;-CN&lt;n&gt;; settling the rest closes the invoice paid. Not a refund.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleInvoiceCreditNoteRequest $create_wholesale_invoice_credit_note_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleInvoiceCreditNoteAsync($id)
+    public function createWholesaleInvoiceCreditNoteAsync($id, $create_wholesale_invoice_credit_note_request = null)
     {
-        return $this->createWholesaleInvoiceCreditNoteAsyncWithHttpInfo($id)
+        return $this->createWholesaleInvoiceCreditNoteAsyncWithHttpInfo($id, $create_wholesale_invoice_credit_note_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3831,14 +4336,15 @@ class WholesaleApi
      * Issue a credit note on an on-account invoice (short shipment, damaged, pricing error, returned, goodwill, other): at most the balance due. Numbered &lt;invoice&gt;-CN&lt;n&gt;; settling the rest closes the invoice paid. Not a refund.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleInvoiceCreditNoteRequest $create_wholesale_invoice_credit_note_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleInvoiceCreditNoteAsyncWithHttpInfo($id)
+    public function createWholesaleInvoiceCreditNoteAsyncWithHttpInfo($id, $create_wholesale_invoice_credit_note_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\CreateWholesaleInvoiceCreditNoteResponse';
-        $request = $this->createWholesaleInvoiceCreditNoteRequest($id);
+        $request = $this->createWholesaleInvoiceCreditNoteRequest($id, $create_wholesale_invoice_credit_note_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3877,11 +4383,12 @@ class WholesaleApi
      * Create request for operation 'createWholesaleInvoiceCreditNote'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleInvoiceCreditNoteRequest $create_wholesale_invoice_credit_note_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWholesaleInvoiceCreditNoteRequest($id)
+    public function createWholesaleInvoiceCreditNoteRequest($id, $create_wholesale_invoice_credit_note_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -3916,12 +4423,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_wholesale_invoice_credit_note_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_wholesale_invoice_credit_note_request));
+            } else {
+                $httpBody = $create_wholesale_invoice_credit_note_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4371,14 +4884,15 @@ class WholesaleApi
      * Record a payment the buyer made to you directly: method ach | check | wire | card | other, a reference, and amountCents (omit for the whole balance). When the invoice is settled, Crossly&#39;s fee and the tax it remits are charged to your billing card.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleInvoiceMarkPaidRequest $create_wholesale_invoice_mark_paid_request create_wholesale_invoice_mark_paid_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WholesaleInvoiceResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWholesaleInvoiceMarkPaid($id)
+    public function createWholesaleInvoiceMarkPaid($id, $create_wholesale_invoice_mark_paid_request = null)
     {
-        list($response) = $this->createWholesaleInvoiceMarkPaidWithHttpInfo($id);
+        list($response) = $this->createWholesaleInvoiceMarkPaidWithHttpInfo($id, $create_wholesale_invoice_mark_paid_request);
         return $response;
     }
 
@@ -4388,14 +4902,15 @@ class WholesaleApi
      * Record a payment the buyer made to you directly: method ach | check | wire | card | other, a reference, and amountCents (omit for the whole balance). When the invoice is settled, Crossly&#39;s fee and the tax it remits are charged to your billing card.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleInvoiceMarkPaidRequest $create_wholesale_invoice_mark_paid_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WholesaleInvoiceResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWholesaleInvoiceMarkPaidWithHttpInfo($id)
+    public function createWholesaleInvoiceMarkPaidWithHttpInfo($id, $create_wholesale_invoice_mark_paid_request = null)
     {
-        $request = $this->createWholesaleInvoiceMarkPaidRequest($id);
+        $request = $this->createWholesaleInvoiceMarkPaidRequest($id, $create_wholesale_invoice_mark_paid_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4601,13 +5116,14 @@ class WholesaleApi
      * Record a payment the buyer made to you directly: method ach | check | wire | card | other, a reference, and amountCents (omit for the whole balance). When the invoice is settled, Crossly&#39;s fee and the tax it remits are charged to your billing card.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleInvoiceMarkPaidRequest $create_wholesale_invoice_mark_paid_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleInvoiceMarkPaidAsync($id)
+    public function createWholesaleInvoiceMarkPaidAsync($id, $create_wholesale_invoice_mark_paid_request = null)
     {
-        return $this->createWholesaleInvoiceMarkPaidAsyncWithHttpInfo($id)
+        return $this->createWholesaleInvoiceMarkPaidAsyncWithHttpInfo($id, $create_wholesale_invoice_mark_paid_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4621,14 +5137,15 @@ class WholesaleApi
      * Record a payment the buyer made to you directly: method ach | check | wire | card | other, a reference, and amountCents (omit for the whole balance). When the invoice is settled, Crossly&#39;s fee and the tax it remits are charged to your billing card.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleInvoiceMarkPaidRequest $create_wholesale_invoice_mark_paid_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleInvoiceMarkPaidAsyncWithHttpInfo($id)
+    public function createWholesaleInvoiceMarkPaidAsyncWithHttpInfo($id, $create_wholesale_invoice_mark_paid_request = null)
     {
         $returnType = '\Crossly\Model\Common\WholesaleInvoiceResponse';
-        $request = $this->createWholesaleInvoiceMarkPaidRequest($id);
+        $request = $this->createWholesaleInvoiceMarkPaidRequest($id, $create_wholesale_invoice_mark_paid_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4667,11 +5184,12 @@ class WholesaleApi
      * Create request for operation 'createWholesaleInvoiceMarkPaid'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleInvoiceMarkPaidRequest $create_wholesale_invoice_mark_paid_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWholesaleInvoiceMarkPaidRequest($id)
+    public function createWholesaleInvoiceMarkPaidRequest($id, $create_wholesale_invoice_mark_paid_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -4706,12 +5224,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_wholesale_invoice_mark_paid_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_wholesale_invoice_mark_paid_request));
+            } else {
+                $httpBody = $create_wholesale_invoice_mark_paid_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -5556,14 +6080,15 @@ class WholesaleApi
      * Write off what is left on an invoice (bad debt): it closes as written_off and stops counting against the buyer&#39;s credit.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\NoteRequest $note_request note_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WholesaleInvoiceResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWholesaleInvoiceWriteOff($id)
+    public function createWholesaleInvoiceWriteOff($id, $note_request = null)
     {
-        list($response) = $this->createWholesaleInvoiceWriteOffWithHttpInfo($id);
+        list($response) = $this->createWholesaleInvoiceWriteOffWithHttpInfo($id, $note_request);
         return $response;
     }
 
@@ -5573,14 +6098,15 @@ class WholesaleApi
      * Write off what is left on an invoice (bad debt): it closes as written_off and stops counting against the buyer&#39;s credit.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\NoteRequest $note_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WholesaleInvoiceResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWholesaleInvoiceWriteOffWithHttpInfo($id)
+    public function createWholesaleInvoiceWriteOffWithHttpInfo($id, $note_request = null)
     {
-        $request = $this->createWholesaleInvoiceWriteOffRequest($id);
+        $request = $this->createWholesaleInvoiceWriteOffRequest($id, $note_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5786,13 +6312,14 @@ class WholesaleApi
      * Write off what is left on an invoice (bad debt): it closes as written_off and stops counting against the buyer&#39;s credit.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\NoteRequest $note_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleInvoiceWriteOffAsync($id)
+    public function createWholesaleInvoiceWriteOffAsync($id, $note_request = null)
     {
-        return $this->createWholesaleInvoiceWriteOffAsyncWithHttpInfo($id)
+        return $this->createWholesaleInvoiceWriteOffAsyncWithHttpInfo($id, $note_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5806,14 +6333,15 @@ class WholesaleApi
      * Write off what is left on an invoice (bad debt): it closes as written_off and stops counting against the buyer&#39;s credit.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\NoteRequest $note_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleInvoiceWriteOffAsyncWithHttpInfo($id)
+    public function createWholesaleInvoiceWriteOffAsyncWithHttpInfo($id, $note_request = null)
     {
         $returnType = '\Crossly\Model\Common\WholesaleInvoiceResponse';
-        $request = $this->createWholesaleInvoiceWriteOffRequest($id);
+        $request = $this->createWholesaleInvoiceWriteOffRequest($id, $note_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5852,11 +6380,12 @@ class WholesaleApi
      * Create request for operation 'createWholesaleInvoiceWriteOff'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\NoteRequest $note_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWholesaleInvoiceWriteOffRequest($id)
+    public function createWholesaleInvoiceWriteOffRequest($id, $note_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -5891,12 +6420,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($note_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($note_request));
+            } else {
+                $httpBody = $note_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -5950,14 +6485,15 @@ class WholesaleApi
      *
      * Check a ships-from origin ({ postalCode, country, city?, region? }) with the shipping validator without saving it. 400 invalid_ships_from with the issues; 422 for an embargoed origin.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleProfileShipsFromValidateRequest $create_wholesale_profile_ships_from_validate_request create_wholesale_profile_ships_from_validate_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\CreateWholesaleProfileShipsFromValidateResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWholesaleProfileShipsFromValidate()
+    public function createWholesaleProfileShipsFromValidate($create_wholesale_profile_ships_from_validate_request = null)
     {
-        list($response) = $this->createWholesaleProfileShipsFromValidateWithHttpInfo();
+        list($response) = $this->createWholesaleProfileShipsFromValidateWithHttpInfo($create_wholesale_profile_ships_from_validate_request);
         return $response;
     }
 
@@ -5966,14 +6502,15 @@ class WholesaleApi
      *
      * Check a ships-from origin ({ postalCode, country, city?, region? }) with the shipping validator without saving it. 400 invalid_ships_from with the issues; 422 for an embargoed origin.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleProfileShipsFromValidateRequest $create_wholesale_profile_ships_from_validate_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\CreateWholesaleProfileShipsFromValidateResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWholesaleProfileShipsFromValidateWithHttpInfo()
+    public function createWholesaleProfileShipsFromValidateWithHttpInfo($create_wholesale_profile_ships_from_validate_request = null)
     {
-        $request = $this->createWholesaleProfileShipsFromValidateRequest();
+        $request = $this->createWholesaleProfileShipsFromValidateRequest($create_wholesale_profile_ships_from_validate_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6178,13 +6715,14 @@ class WholesaleApi
      *
      * Check a ships-from origin ({ postalCode, country, city?, region? }) with the shipping validator without saving it. 400 invalid_ships_from with the issues; 422 for an embargoed origin.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleProfileShipsFromValidateRequest $create_wholesale_profile_ships_from_validate_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleProfileShipsFromValidateAsync()
+    public function createWholesaleProfileShipsFromValidateAsync($create_wholesale_profile_ships_from_validate_request = null)
     {
-        return $this->createWholesaleProfileShipsFromValidateAsyncWithHttpInfo()
+        return $this->createWholesaleProfileShipsFromValidateAsyncWithHttpInfo($create_wholesale_profile_ships_from_validate_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6197,14 +6735,15 @@ class WholesaleApi
      *
      * Check a ships-from origin ({ postalCode, country, city?, region? }) with the shipping validator without saving it. 400 invalid_ships_from with the issues; 422 for an embargoed origin.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleProfileShipsFromValidateRequest $create_wholesale_profile_ships_from_validate_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleProfileShipsFromValidateAsyncWithHttpInfo()
+    public function createWholesaleProfileShipsFromValidateAsyncWithHttpInfo($create_wholesale_profile_ships_from_validate_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\CreateWholesaleProfileShipsFromValidateResponse';
-        $request = $this->createWholesaleProfileShipsFromValidateRequest();
+        $request = $this->createWholesaleProfileShipsFromValidateRequest($create_wholesale_profile_ships_from_validate_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6242,11 +6781,12 @@ class WholesaleApi
     /**
      * Create request for operation 'createWholesaleProfileShipsFromValidate'
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleProfileShipsFromValidateRequest $create_wholesale_profile_ships_from_validate_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWholesaleProfileShipsFromValidateRequest()
+    public function createWholesaleProfileShipsFromValidateRequest($create_wholesale_profile_ships_from_validate_request = null)
     {
 
         $resourcePath = '/v1/wholesale/profile/ships-from/validate';
@@ -6267,12 +6807,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_wholesale_profile_ships_from_validate_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_wholesale_profile_ships_from_validate_request));
+            } else {
+                $httpBody = $create_wholesale_profile_ships_from_validate_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -6327,14 +6873,15 @@ class WholesaleApi
      * Answer (or revise) a quote: a unit price in CENTS per item you quote, an expiresAt (ISO, at most 90 days out) and an optional note. Items left out are not quoted. The buyer is notified and can accept until expiry.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleQuoteAnswerRequest $create_wholesale_quote_answer_request create_wholesale_quote_answer_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WholesaleQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWholesaleQuoteAnswer($id)
+    public function createWholesaleQuoteAnswer($id, $create_wholesale_quote_answer_request = null)
     {
-        list($response) = $this->createWholesaleQuoteAnswerWithHttpInfo($id);
+        list($response) = $this->createWholesaleQuoteAnswerWithHttpInfo($id, $create_wholesale_quote_answer_request);
         return $response;
     }
 
@@ -6344,14 +6891,15 @@ class WholesaleApi
      * Answer (or revise) a quote: a unit price in CENTS per item you quote, an expiresAt (ISO, at most 90 days out) and an optional note. Items left out are not quoted. The buyer is notified and can accept until expiry.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleQuoteAnswerRequest $create_wholesale_quote_answer_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WholesaleQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWholesaleQuoteAnswerWithHttpInfo($id)
+    public function createWholesaleQuoteAnswerWithHttpInfo($id, $create_wholesale_quote_answer_request = null)
     {
-        $request = $this->createWholesaleQuoteAnswerRequest($id);
+        $request = $this->createWholesaleQuoteAnswerRequest($id, $create_wholesale_quote_answer_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6557,13 +7105,14 @@ class WholesaleApi
      * Answer (or revise) a quote: a unit price in CENTS per item you quote, an expiresAt (ISO, at most 90 days out) and an optional note. Items left out are not quoted. The buyer is notified and can accept until expiry.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleQuoteAnswerRequest $create_wholesale_quote_answer_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleQuoteAnswerAsync($id)
+    public function createWholesaleQuoteAnswerAsync($id, $create_wholesale_quote_answer_request = null)
     {
-        return $this->createWholesaleQuoteAnswerAsyncWithHttpInfo($id)
+        return $this->createWholesaleQuoteAnswerAsyncWithHttpInfo($id, $create_wholesale_quote_answer_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6577,14 +7126,15 @@ class WholesaleApi
      * Answer (or revise) a quote: a unit price in CENTS per item you quote, an expiresAt (ISO, at most 90 days out) and an optional note. Items left out are not quoted. The buyer is notified and can accept until expiry.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleQuoteAnswerRequest $create_wholesale_quote_answer_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleQuoteAnswerAsyncWithHttpInfo($id)
+    public function createWholesaleQuoteAnswerAsyncWithHttpInfo($id, $create_wholesale_quote_answer_request = null)
     {
         $returnType = '\Crossly\Model\Common\WholesaleQuoteResponse';
-        $request = $this->createWholesaleQuoteAnswerRequest($id);
+        $request = $this->createWholesaleQuoteAnswerRequest($id, $create_wholesale_quote_answer_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6623,11 +7173,12 @@ class WholesaleApi
      * Create request for operation 'createWholesaleQuoteAnswer'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleQuoteAnswerRequest $create_wholesale_quote_answer_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWholesaleQuoteAnswerRequest($id)
+    public function createWholesaleQuoteAnswerRequest($id, $create_wholesale_quote_answer_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -6662,12 +7213,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_wholesale_quote_answer_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_wholesale_quote_answer_request));
+            } else {
+                $httpBody = $create_wholesale_quote_answer_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -6722,14 +7279,15 @@ class WholesaleApi
      * Decline a quote request, with an optional reason the buyer sees.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest2 $reason_request2 reason_request2 (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WholesaleQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWholesaleQuoteDecline($id)
+    public function createWholesaleQuoteDecline($id, $reason_request2 = null)
     {
-        list($response) = $this->createWholesaleQuoteDeclineWithHttpInfo($id);
+        list($response) = $this->createWholesaleQuoteDeclineWithHttpInfo($id, $reason_request2);
         return $response;
     }
 
@@ -6739,14 +7297,15 @@ class WholesaleApi
      * Decline a quote request, with an optional reason the buyer sees.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest2 $reason_request2 (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WholesaleQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWholesaleQuoteDeclineWithHttpInfo($id)
+    public function createWholesaleQuoteDeclineWithHttpInfo($id, $reason_request2 = null)
     {
-        $request = $this->createWholesaleQuoteDeclineRequest($id);
+        $request = $this->createWholesaleQuoteDeclineRequest($id, $reason_request2);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6952,13 +7511,14 @@ class WholesaleApi
      * Decline a quote request, with an optional reason the buyer sees.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest2 $reason_request2 (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleQuoteDeclineAsync($id)
+    public function createWholesaleQuoteDeclineAsync($id, $reason_request2 = null)
     {
-        return $this->createWholesaleQuoteDeclineAsyncWithHttpInfo($id)
+        return $this->createWholesaleQuoteDeclineAsyncWithHttpInfo($id, $reason_request2)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6972,14 +7532,15 @@ class WholesaleApi
      * Decline a quote request, with an optional reason the buyer sees.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest2 $reason_request2 (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleQuoteDeclineAsyncWithHttpInfo($id)
+    public function createWholesaleQuoteDeclineAsyncWithHttpInfo($id, $reason_request2 = null)
     {
         $returnType = '\Crossly\Model\Common\WholesaleQuoteResponse';
-        $request = $this->createWholesaleQuoteDeclineRequest($id);
+        $request = $this->createWholesaleQuoteDeclineRequest($id, $reason_request2);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7018,11 +7579,12 @@ class WholesaleApi
      * Create request for operation 'createWholesaleQuoteDecline'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest2 $reason_request2 (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWholesaleQuoteDeclineRequest($id)
+    public function createWholesaleQuoteDeclineRequest($id, $reason_request2 = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -7057,12 +7619,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($reason_request2)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($reason_request2));
+            } else {
+                $httpBody = $reason_request2;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -7117,14 +7685,15 @@ class WholesaleApi
      * Approve (grants access to that catalog; optional groupId adds the buyer to a customer group) or decline (optional reason) an access request.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleRequestDecideRequest $create_wholesale_request_decide_request create_wholesale_request_decide_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\CreateWholesaleRequestDecideResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWholesaleRequestDecide($id)
+    public function createWholesaleRequestDecide($id, $create_wholesale_request_decide_request = null)
     {
-        list($response) = $this->createWholesaleRequestDecideWithHttpInfo($id);
+        list($response) = $this->createWholesaleRequestDecideWithHttpInfo($id, $create_wholesale_request_decide_request);
         return $response;
     }
 
@@ -7134,14 +7703,15 @@ class WholesaleApi
      * Approve (grants access to that catalog; optional groupId adds the buyer to a customer group) or decline (optional reason) an access request.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleRequestDecideRequest $create_wholesale_request_decide_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\CreateWholesaleRequestDecideResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWholesaleRequestDecideWithHttpInfo($id)
+    public function createWholesaleRequestDecideWithHttpInfo($id, $create_wholesale_request_decide_request = null)
     {
-        $request = $this->createWholesaleRequestDecideRequest($id);
+        $request = $this->createWholesaleRequestDecideRequest($id, $create_wholesale_request_decide_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7347,13 +7917,14 @@ class WholesaleApi
      * Approve (grants access to that catalog; optional groupId adds the buyer to a customer group) or decline (optional reason) an access request.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleRequestDecideRequest $create_wholesale_request_decide_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleRequestDecideAsync($id)
+    public function createWholesaleRequestDecideAsync($id, $create_wholesale_request_decide_request = null)
     {
-        return $this->createWholesaleRequestDecideAsyncWithHttpInfo($id)
+        return $this->createWholesaleRequestDecideAsyncWithHttpInfo($id, $create_wholesale_request_decide_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7367,14 +7938,15 @@ class WholesaleApi
      * Approve (grants access to that catalog; optional groupId adds the buyer to a customer group) or decline (optional reason) an access request.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleRequestDecideRequest $create_wholesale_request_decide_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleRequestDecideAsyncWithHttpInfo($id)
+    public function createWholesaleRequestDecideAsyncWithHttpInfo($id, $create_wholesale_request_decide_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\CreateWholesaleRequestDecideResponse';
-        $request = $this->createWholesaleRequestDecideRequest($id);
+        $request = $this->createWholesaleRequestDecideRequest($id, $create_wholesale_request_decide_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7413,11 +7985,12 @@ class WholesaleApi
      * Create request for operation 'createWholesaleRequestDecide'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleRequestDecideRequest $create_wholesale_request_decide_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWholesaleRequestDecideRequest($id)
+    public function createWholesaleRequestDecideRequest($id, $create_wholesale_request_decide_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -7452,12 +8025,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_wholesale_request_decide_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_wholesale_request_decide_request));
+            } else {
+                $httpBody = $create_wholesale_request_decide_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -7511,14 +8090,15 @@ class WholesaleApi
      *
      * One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing&#39;s own price. Returns how many were updated and which were skipped and why.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleTierBulkRequest $create_wholesale_tier_bulk_request create_wholesale_tier_bulk_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\CreateWholesaleTierBulkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWholesaleTierBulk()
+    public function createWholesaleTierBulk($create_wholesale_tier_bulk_request = null)
     {
-        list($response) = $this->createWholesaleTierBulkWithHttpInfo();
+        list($response) = $this->createWholesaleTierBulkWithHttpInfo($create_wholesale_tier_bulk_request);
         return $response;
     }
 
@@ -7527,14 +8107,15 @@ class WholesaleApi
      *
      * One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing&#39;s own price. Returns how many were updated and which were skipped and why.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleTierBulkRequest $create_wholesale_tier_bulk_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\CreateWholesaleTierBulkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWholesaleTierBulkWithHttpInfo()
+    public function createWholesaleTierBulkWithHttpInfo($create_wholesale_tier_bulk_request = null)
     {
-        $request = $this->createWholesaleTierBulkRequest();
+        $request = $this->createWholesaleTierBulkRequest($create_wholesale_tier_bulk_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7739,13 +8320,14 @@ class WholesaleApi
      *
      * One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing&#39;s own price. Returns how many were updated and which were skipped and why.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleTierBulkRequest $create_wholesale_tier_bulk_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleTierBulkAsync()
+    public function createWholesaleTierBulkAsync($create_wholesale_tier_bulk_request = null)
     {
-        return $this->createWholesaleTierBulkAsyncWithHttpInfo()
+        return $this->createWholesaleTierBulkAsyncWithHttpInfo($create_wholesale_tier_bulk_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7758,14 +8340,15 @@ class WholesaleApi
      *
      * One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing&#39;s own price. Returns how many were updated and which were skipped and why.
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleTierBulkRequest $create_wholesale_tier_bulk_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWholesaleTierBulkAsyncWithHttpInfo()
+    public function createWholesaleTierBulkAsyncWithHttpInfo($create_wholesale_tier_bulk_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\CreateWholesaleTierBulkResponse';
-        $request = $this->createWholesaleTierBulkRequest();
+        $request = $this->createWholesaleTierBulkRequest($create_wholesale_tier_bulk_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7803,11 +8386,12 @@ class WholesaleApi
     /**
      * Create request for operation 'createWholesaleTierBulk'
      *
+     * @param  \Crossly\Model\Wholesale\CreateWholesaleTierBulkRequest $create_wholesale_tier_bulk_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWholesaleTierBulkRequest()
+    public function createWholesaleTierBulkRequest($create_wholesale_tier_bulk_request = null)
     {
 
         $resourcePath = '/v1/wholesale/tiers/bulk';
@@ -7828,12 +8412,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_wholesale_tier_bulk_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_wholesale_tier_bulk_request));
+            } else {
+                $httpBody = $create_wholesale_tier_bulk_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -8606,6 +9196,420 @@ class WholesaleApi
             $resourcePath = str_replace(
                 '{' . 'id' . '}',
                 ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'DELETE',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation deleteWholesaleCatalogAccess
+     *
+     * Revoke one buyer&#39;s (or invited address&#39;s) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
+     *
+     * @param  string $id id (required)
+     * @param  string $grant_id grant_id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Wholesale\DeleteWholesaleCatalogAccessResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function deleteWholesaleCatalogAccess($id, $grant_id)
+    {
+        list($response) = $this->deleteWholesaleCatalogAccessWithHttpInfo($id, $grant_id);
+        return $response;
+    }
+
+    /**
+     * Operation deleteWholesaleCatalogAccessWithHttpInfo
+     *
+     * Revoke one buyer&#39;s (or invited address&#39;s) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
+     *
+     * @param  string $id (required)
+     * @param  string $grant_id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Wholesale\DeleteWholesaleCatalogAccessResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function deleteWholesaleCatalogAccessWithHttpInfo($id, $grant_id)
+    {
+        $request = $this->deleteWholesaleCatalogAccessRequest($id, $grant_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Wholesale\DeleteWholesaleCatalogAccessResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Wholesale\DeleteWholesaleCatalogAccessResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Wholesale\DeleteWholesaleCatalogAccessResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Wholesale\DeleteWholesaleCatalogAccessResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation deleteWholesaleCatalogAccessAsync
+     *
+     * Revoke one buyer&#39;s (or invited address&#39;s) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
+     *
+     * @param  string $id (required)
+     * @param  string $grant_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function deleteWholesaleCatalogAccessAsync($id, $grant_id)
+    {
+        return $this->deleteWholesaleCatalogAccessAsyncWithHttpInfo($id, $grant_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation deleteWholesaleCatalogAccessAsyncWithHttpInfo
+     *
+     * Revoke one buyer&#39;s (or invited address&#39;s) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
+     *
+     * @param  string $id (required)
+     * @param  string $grant_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function deleteWholesaleCatalogAccessAsyncWithHttpInfo($id, $grant_id)
+    {
+        $returnType = '\Crossly\Model\Wholesale\DeleteWholesaleCatalogAccessResponse';
+        $request = $this->deleteWholesaleCatalogAccessRequest($id, $grant_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'deleteWholesaleCatalogAccess'
+     *
+     * @param  string $id (required)
+     * @param  string $grant_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function deleteWholesaleCatalogAccessRequest($id, $grant_id)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling deleteWholesaleCatalogAccess'
+            );
+        }
+        // verify the required parameter 'grant_id' is set
+        if ($grant_id === null || (is_array($grant_id) && count($grant_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $grant_id when calling deleteWholesaleCatalogAccess'
+            );
+        }
+
+        $resourcePath = '/v1/wholesale/catalogs/{id}/access/{grantId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($grant_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'grantId' . '}',
+                ObjectSerializer::toPathValue($grant_id),
                 $resourcePath
             );
         }
@@ -13398,14 +14402,17 @@ class WholesaleApi
      *
      * The trade terms that apply to a catalog item (?catalogId&amp;platformListingId), a catalog (?catalogId) or the trade profile alone, each with its source (item, catalog, profile, default), plus the return, payment and shipping policies they resolve to.
      *
+     * @param  string $catalog_id catalog_id (optional)
+     * @param  string $platform_listing_id platform_listing_id (optional)
+     * @param  string $storefront_id storefront_id (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\GetWholesaleTermPreviewResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getWholesaleTermPreview()
+    public function getWholesaleTermPreview($catalog_id = null, $platform_listing_id = null, $storefront_id = null)
     {
-        list($response) = $this->getWholesaleTermPreviewWithHttpInfo();
+        list($response) = $this->getWholesaleTermPreviewWithHttpInfo($catalog_id, $platform_listing_id, $storefront_id);
         return $response;
     }
 
@@ -13414,14 +14421,17 @@ class WholesaleApi
      *
      * The trade terms that apply to a catalog item (?catalogId&amp;platformListingId), a catalog (?catalogId) or the trade profile alone, each with its source (item, catalog, profile, default), plus the return, payment and shipping policies they resolve to.
      *
+     * @param  string $catalog_id (optional)
+     * @param  string $platform_listing_id (optional)
+     * @param  string $storefront_id (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\GetWholesaleTermPreviewResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getWholesaleTermPreviewWithHttpInfo()
+    public function getWholesaleTermPreviewWithHttpInfo($catalog_id = null, $platform_listing_id = null, $storefront_id = null)
     {
-        $request = $this->getWholesaleTermPreviewRequest();
+        $request = $this->getWholesaleTermPreviewRequest($catalog_id, $platform_listing_id, $storefront_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -13626,13 +14636,16 @@ class WholesaleApi
      *
      * The trade terms that apply to a catalog item (?catalogId&amp;platformListingId), a catalog (?catalogId) or the trade profile alone, each with its source (item, catalog, profile, default), plus the return, payment and shipping policies they resolve to.
      *
+     * @param  string $catalog_id (optional)
+     * @param  string $platform_listing_id (optional)
+     * @param  string $storefront_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWholesaleTermPreviewAsync()
+    public function getWholesaleTermPreviewAsync($catalog_id = null, $platform_listing_id = null, $storefront_id = null)
     {
-        return $this->getWholesaleTermPreviewAsyncWithHttpInfo()
+        return $this->getWholesaleTermPreviewAsyncWithHttpInfo($catalog_id, $platform_listing_id, $storefront_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -13645,14 +14658,17 @@ class WholesaleApi
      *
      * The trade terms that apply to a catalog item (?catalogId&amp;platformListingId), a catalog (?catalogId) or the trade profile alone, each with its source (item, catalog, profile, default), plus the return, payment and shipping policies they resolve to.
      *
+     * @param  string $catalog_id (optional)
+     * @param  string $platform_listing_id (optional)
+     * @param  string $storefront_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWholesaleTermPreviewAsyncWithHttpInfo()
+    public function getWholesaleTermPreviewAsyncWithHttpInfo($catalog_id = null, $platform_listing_id = null, $storefront_id = null)
     {
         $returnType = '\Crossly\Model\Wholesale\GetWholesaleTermPreviewResponse';
-        $request = $this->getWholesaleTermPreviewRequest();
+        $request = $this->getWholesaleTermPreviewRequest($catalog_id, $platform_listing_id, $storefront_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -13690,11 +14706,14 @@ class WholesaleApi
     /**
      * Create request for operation 'getWholesaleTermPreview'
      *
+     * @param  string $catalog_id (optional)
+     * @param  string $platform_listing_id (optional)
+     * @param  string $storefront_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getWholesaleTermPreviewRequest()
+    public function getWholesaleTermPreviewRequest($catalog_id = null, $platform_listing_id = null, $storefront_id = null)
     {
 
         $resourcePath = '/v1/wholesale/terms/preview';
@@ -13704,6 +14723,39 @@ class WholesaleApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($catalog_id !== null) {
+            if('form' === 'form' && is_array($catalog_id)) {
+                foreach($catalog_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['catalogId'] = $catalog_id;
+            }
+        }
+        // query params
+        if ($platform_listing_id !== null) {
+            if('form' === 'form' && is_array($platform_listing_id)) {
+                foreach($platform_listing_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['platformListingId'] = $platform_listing_id;
+            }
+        }
+        // query params
+        if ($storefront_id !== null) {
+            if('form' === 'form' && is_array($storefront_id)) {
+                foreach($storefront_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['storefrontId'] = $storefront_id;
+            }
+        }
 
 
 
@@ -14921,14 +15973,15 @@ class WholesaleApi
      *
      * Your trade drops and pre-books: audience (trade &#x3D; your approved trade buyers, catalog &#x3D; whoever can open audienceCatalogId), kind (release | prebook), deposit, ship date, status, and for a pre-book its reservation totals (buyers, units, deposits taken, balances still to invoice).
      *
+     * @param  string $status status (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\ListWholesaleDropsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWholesaleDrops()
+    public function listWholesaleDrops($status = null)
     {
-        list($response) = $this->listWholesaleDropsWithHttpInfo();
+        list($response) = $this->listWholesaleDropsWithHttpInfo($status);
         return $response;
     }
 
@@ -14937,14 +15990,15 @@ class WholesaleApi
      *
      * Your trade drops and pre-books: audience (trade &#x3D; your approved trade buyers, catalog &#x3D; whoever can open audienceCatalogId), kind (release | prebook), deposit, ship date, status, and for a pre-book its reservation totals (buyers, units, deposits taken, balances still to invoice).
      *
+     * @param  string $status (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\ListWholesaleDropsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWholesaleDropsWithHttpInfo()
+    public function listWholesaleDropsWithHttpInfo($status = null)
     {
-        $request = $this->listWholesaleDropsRequest();
+        $request = $this->listWholesaleDropsRequest($status);
 
         try {
             $options = $this->createHttpClientOption();
@@ -15149,13 +16203,14 @@ class WholesaleApi
      *
      * Your trade drops and pre-books: audience (trade &#x3D; your approved trade buyers, catalog &#x3D; whoever can open audienceCatalogId), kind (release | prebook), deposit, ship date, status, and for a pre-book its reservation totals (buyers, units, deposits taken, balances still to invoice).
      *
+     * @param  string $status (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWholesaleDropsAsync()
+    public function listWholesaleDropsAsync($status = null)
     {
-        return $this->listWholesaleDropsAsyncWithHttpInfo()
+        return $this->listWholesaleDropsAsyncWithHttpInfo($status)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -15168,14 +16223,15 @@ class WholesaleApi
      *
      * Your trade drops and pre-books: audience (trade &#x3D; your approved trade buyers, catalog &#x3D; whoever can open audienceCatalogId), kind (release | prebook), deposit, ship date, status, and for a pre-book its reservation totals (buyers, units, deposits taken, balances still to invoice).
      *
+     * @param  string $status (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWholesaleDropsAsyncWithHttpInfo()
+    public function listWholesaleDropsAsyncWithHttpInfo($status = null)
     {
         $returnType = '\Crossly\Model\Wholesale\ListWholesaleDropsResponse';
-        $request = $this->listWholesaleDropsRequest();
+        $request = $this->listWholesaleDropsRequest($status);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -15213,11 +16269,12 @@ class WholesaleApi
     /**
      * Create request for operation 'listWholesaleDrops'
      *
+     * @param  string $status (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWholesaleDropsRequest()
+    public function listWholesaleDropsRequest($status = null)
     {
 
         $resourcePath = '/v1/wholesale/drops';
@@ -15227,6 +16284,17 @@ class WholesaleApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($status !== null) {
+            if('form' === 'form' && is_array($status)) {
+                foreach($status as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['status'] = $status;
+            }
+        }
 
 
 
@@ -16049,14 +17117,17 @@ class WholesaleApi
      *
      * On-account invoices, newest first, with balance due. ?status&#x3D;unpaid for open, partial and overdue together.
      *
+     * @param  string $status status (optional)
+     * @param  string $buyer_user_id buyer_user_id (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\ListWholesaleInvoicesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWholesaleInvoices()
+    public function listWholesaleInvoices($status = null, $buyer_user_id = null, $limit = null)
     {
-        list($response) = $this->listWholesaleInvoicesWithHttpInfo();
+        list($response) = $this->listWholesaleInvoicesWithHttpInfo($status, $buyer_user_id, $limit);
         return $response;
     }
 
@@ -16065,14 +17136,17 @@ class WholesaleApi
      *
      * On-account invoices, newest first, with balance due. ?status&#x3D;unpaid for open, partial and overdue together.
      *
+     * @param  string $status (optional)
+     * @param  string $buyer_user_id (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\ListWholesaleInvoicesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWholesaleInvoicesWithHttpInfo()
+    public function listWholesaleInvoicesWithHttpInfo($status = null, $buyer_user_id = null, $limit = null)
     {
-        $request = $this->listWholesaleInvoicesRequest();
+        $request = $this->listWholesaleInvoicesRequest($status, $buyer_user_id, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -16277,13 +17351,16 @@ class WholesaleApi
      *
      * On-account invoices, newest first, with balance due. ?status&#x3D;unpaid for open, partial and overdue together.
      *
+     * @param  string $status (optional)
+     * @param  string $buyer_user_id (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWholesaleInvoicesAsync()
+    public function listWholesaleInvoicesAsync($status = null, $buyer_user_id = null, $limit = null)
     {
-        return $this->listWholesaleInvoicesAsyncWithHttpInfo()
+        return $this->listWholesaleInvoicesAsyncWithHttpInfo($status, $buyer_user_id, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -16296,14 +17373,17 @@ class WholesaleApi
      *
      * On-account invoices, newest first, with balance due. ?status&#x3D;unpaid for open, partial and overdue together.
      *
+     * @param  string $status (optional)
+     * @param  string $buyer_user_id (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWholesaleInvoicesAsyncWithHttpInfo()
+    public function listWholesaleInvoicesAsyncWithHttpInfo($status = null, $buyer_user_id = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Wholesale\ListWholesaleInvoicesResponse';
-        $request = $this->listWholesaleInvoicesRequest();
+        $request = $this->listWholesaleInvoicesRequest($status, $buyer_user_id, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -16341,11 +17421,14 @@ class WholesaleApi
     /**
      * Create request for operation 'listWholesaleInvoices'
      *
+     * @param  string $status (optional)
+     * @param  string $buyer_user_id (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWholesaleInvoicesRequest()
+    public function listWholesaleInvoicesRequest($status = null, $buyer_user_id = null, $limit = null)
     {
 
         $resourcePath = '/v1/wholesale/invoices';
@@ -16355,6 +17438,39 @@ class WholesaleApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($status !== null) {
+            if('form' === 'form' && is_array($status)) {
+                foreach($status as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['status'] = $status;
+            }
+        }
+        // query params
+        if ($buyer_user_id !== null) {
+            if('form' === 'form' && is_array($buyer_user_id)) {
+                foreach($buyer_user_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['buyerUserId'] = $buyer_user_id;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -16801,14 +17917,15 @@ class WholesaleApi
      *
      * Quote requests (RFQ) from trade buyers: items with quantity and target price, your quoted prices and expiry. ?status&#x3D;open lists the ones waiting on you or the buyer.
      *
+     * @param  string $status status (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\ListWholesaleQuotesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWholesaleQuotes()
+    public function listWholesaleQuotes($status = null)
     {
-        list($response) = $this->listWholesaleQuotesWithHttpInfo();
+        list($response) = $this->listWholesaleQuotesWithHttpInfo($status);
         return $response;
     }
 
@@ -16817,14 +17934,15 @@ class WholesaleApi
      *
      * Quote requests (RFQ) from trade buyers: items with quantity and target price, your quoted prices and expiry. ?status&#x3D;open lists the ones waiting on you or the buyer.
      *
+     * @param  string $status (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\ListWholesaleQuotesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWholesaleQuotesWithHttpInfo()
+    public function listWholesaleQuotesWithHttpInfo($status = null)
     {
-        $request = $this->listWholesaleQuotesRequest();
+        $request = $this->listWholesaleQuotesRequest($status);
 
         try {
             $options = $this->createHttpClientOption();
@@ -17029,13 +18147,14 @@ class WholesaleApi
      *
      * Quote requests (RFQ) from trade buyers: items with quantity and target price, your quoted prices and expiry. ?status&#x3D;open lists the ones waiting on you or the buyer.
      *
+     * @param  string $status (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWholesaleQuotesAsync()
+    public function listWholesaleQuotesAsync($status = null)
     {
-        return $this->listWholesaleQuotesAsyncWithHttpInfo()
+        return $this->listWholesaleQuotesAsyncWithHttpInfo($status)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -17048,14 +18167,15 @@ class WholesaleApi
      *
      * Quote requests (RFQ) from trade buyers: items with quantity and target price, your quoted prices and expiry. ?status&#x3D;open lists the ones waiting on you or the buyer.
      *
+     * @param  string $status (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWholesaleQuotesAsyncWithHttpInfo()
+    public function listWholesaleQuotesAsyncWithHttpInfo($status = null)
     {
         $returnType = '\Crossly\Model\Wholesale\ListWholesaleQuotesResponse';
-        $request = $this->listWholesaleQuotesRequest();
+        $request = $this->listWholesaleQuotesRequest($status);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -17093,11 +18213,12 @@ class WholesaleApi
     /**
      * Create request for operation 'listWholesaleQuotes'
      *
+     * @param  string $status (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWholesaleQuotesRequest()
+    public function listWholesaleQuotesRequest($status = null)
     {
 
         $resourcePath = '/v1/wholesale/quotes';
@@ -17107,6 +18228,17 @@ class WholesaleApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($status !== null) {
+            if('form' === 'form' && is_array($status)) {
+                foreach($status as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['status'] = $status;
+            }
+        }
 
 
 
@@ -17930,14 +19062,15 @@ class WholesaleApi
      * Set a buyer&#39;s account terms: netDays (0-120) for paying on account, creditLimitCents (the most they may owe you at once; null &#x3D; no limit) and discountPercentBps (their negotiated rate).
      *
      * @param  string $buyer_user_id buyer_user_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleBuyerTermRequest $update_wholesale_buyer_term_request update_wholesale_buyer_term_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\UpdateWholesaleBuyerTermResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWholesaleBuyerTerm($buyer_user_id)
+    public function updateWholesaleBuyerTerm($buyer_user_id, $update_wholesale_buyer_term_request = null)
     {
-        list($response) = $this->updateWholesaleBuyerTermWithHttpInfo($buyer_user_id);
+        list($response) = $this->updateWholesaleBuyerTermWithHttpInfo($buyer_user_id, $update_wholesale_buyer_term_request);
         return $response;
     }
 
@@ -17947,14 +19080,15 @@ class WholesaleApi
      * Set a buyer&#39;s account terms: netDays (0-120) for paying on account, creditLimitCents (the most they may owe you at once; null &#x3D; no limit) and discountPercentBps (their negotiated rate).
      *
      * @param  string $buyer_user_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleBuyerTermRequest $update_wholesale_buyer_term_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\UpdateWholesaleBuyerTermResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWholesaleBuyerTermWithHttpInfo($buyer_user_id)
+    public function updateWholesaleBuyerTermWithHttpInfo($buyer_user_id, $update_wholesale_buyer_term_request = null)
     {
-        $request = $this->updateWholesaleBuyerTermRequest($buyer_user_id);
+        $request = $this->updateWholesaleBuyerTermRequest($buyer_user_id, $update_wholesale_buyer_term_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -18160,13 +19294,14 @@ class WholesaleApi
      * Set a buyer&#39;s account terms: netDays (0-120) for paying on account, creditLimitCents (the most they may owe you at once; null &#x3D; no limit) and discountPercentBps (their negotiated rate).
      *
      * @param  string $buyer_user_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleBuyerTermRequest $update_wholesale_buyer_term_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleBuyerTermAsync($buyer_user_id)
+    public function updateWholesaleBuyerTermAsync($buyer_user_id, $update_wholesale_buyer_term_request = null)
     {
-        return $this->updateWholesaleBuyerTermAsyncWithHttpInfo($buyer_user_id)
+        return $this->updateWholesaleBuyerTermAsyncWithHttpInfo($buyer_user_id, $update_wholesale_buyer_term_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -18180,14 +19315,15 @@ class WholesaleApi
      * Set a buyer&#39;s account terms: netDays (0-120) for paying on account, creditLimitCents (the most they may owe you at once; null &#x3D; no limit) and discountPercentBps (their negotiated rate).
      *
      * @param  string $buyer_user_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleBuyerTermRequest $update_wholesale_buyer_term_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleBuyerTermAsyncWithHttpInfo($buyer_user_id)
+    public function updateWholesaleBuyerTermAsyncWithHttpInfo($buyer_user_id, $update_wholesale_buyer_term_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\UpdateWholesaleBuyerTermResponse';
-        $request = $this->updateWholesaleBuyerTermRequest($buyer_user_id);
+        $request = $this->updateWholesaleBuyerTermRequest($buyer_user_id, $update_wholesale_buyer_term_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -18226,11 +19362,12 @@ class WholesaleApi
      * Create request for operation 'updateWholesaleBuyerTerm'
      *
      * @param  string $buyer_user_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleBuyerTermRequest $update_wholesale_buyer_term_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWholesaleBuyerTermRequest($buyer_user_id)
+    public function updateWholesaleBuyerTermRequest($buyer_user_id, $update_wholesale_buyer_term_request = null)
     {
         // verify the required parameter 'buyer_user_id' is set
         if ($buyer_user_id === null || (is_array($buyer_user_id) && count($buyer_user_id) === 0)) {
@@ -18265,12 +19402,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_wholesale_buyer_term_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_wholesale_buyer_term_request));
+            } else {
+                $httpBody = $update_wholesale_buyer_term_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -18325,14 +19468,15 @@ class WholesaleApi
      * Edit a catalog: name, slug, description, cover image, visibility, opening-order minimum, trade gate, directory listing, active.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleCatalogRequest $update_wholesale_catalog_request update_wholesale_catalog_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\CreateWholesaleCatalogResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWholesaleCatalog($id)
+    public function updateWholesaleCatalog($id, $update_wholesale_catalog_request = null)
     {
-        list($response) = $this->updateWholesaleCatalogWithHttpInfo($id);
+        list($response) = $this->updateWholesaleCatalogWithHttpInfo($id, $update_wholesale_catalog_request);
         return $response;
     }
 
@@ -18342,14 +19486,15 @@ class WholesaleApi
      * Edit a catalog: name, slug, description, cover image, visibility, opening-order minimum, trade gate, directory listing, active.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleCatalogRequest $update_wholesale_catalog_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\CreateWholesaleCatalogResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWholesaleCatalogWithHttpInfo($id)
+    public function updateWholesaleCatalogWithHttpInfo($id, $update_wholesale_catalog_request = null)
     {
-        $request = $this->updateWholesaleCatalogRequest($id);
+        $request = $this->updateWholesaleCatalogRequest($id, $update_wholesale_catalog_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -18555,13 +19700,14 @@ class WholesaleApi
      * Edit a catalog: name, slug, description, cover image, visibility, opening-order minimum, trade gate, directory listing, active.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleCatalogRequest $update_wholesale_catalog_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleCatalogAsync($id)
+    public function updateWholesaleCatalogAsync($id, $update_wholesale_catalog_request = null)
     {
-        return $this->updateWholesaleCatalogAsyncWithHttpInfo($id)
+        return $this->updateWholesaleCatalogAsyncWithHttpInfo($id, $update_wholesale_catalog_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -18575,14 +19721,15 @@ class WholesaleApi
      * Edit a catalog: name, slug, description, cover image, visibility, opening-order minimum, trade gate, directory listing, active.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleCatalogRequest $update_wholesale_catalog_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleCatalogAsyncWithHttpInfo($id)
+    public function updateWholesaleCatalogAsyncWithHttpInfo($id, $update_wholesale_catalog_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\CreateWholesaleCatalogResponse';
-        $request = $this->updateWholesaleCatalogRequest($id);
+        $request = $this->updateWholesaleCatalogRequest($id, $update_wholesale_catalog_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -18621,11 +19768,12 @@ class WholesaleApi
      * Create request for operation 'updateWholesaleCatalog'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleCatalogRequest $update_wholesale_catalog_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWholesaleCatalogRequest($id)
+    public function updateWholesaleCatalogRequest($id, $update_wholesale_catalog_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -18660,12 +19808,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_wholesale_catalog_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_wholesale_catalog_request));
+            } else {
+                $httpBody = $update_wholesale_catalog_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -18720,14 +19874,15 @@ class WholesaleApi
      * Change many catalog items at once: items[] sets each row (trade price, MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids); or platformListingIds + set applies the same values to each, set.pctOffRetailBps pricing each from its retail price.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleCatalogItemRequest $update_wholesale_catalog_item_request update_wholesale_catalog_item_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\UpdateWholesaleCatalogItemResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWholesaleCatalogItem($id)
+    public function updateWholesaleCatalogItem($id, $update_wholesale_catalog_item_request = null)
     {
-        list($response) = $this->updateWholesaleCatalogItemWithHttpInfo($id);
+        list($response) = $this->updateWholesaleCatalogItemWithHttpInfo($id, $update_wholesale_catalog_item_request);
         return $response;
     }
 
@@ -18737,14 +19892,15 @@ class WholesaleApi
      * Change many catalog items at once: items[] sets each row (trade price, MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids); or platformListingIds + set applies the same values to each, set.pctOffRetailBps pricing each from its retail price.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleCatalogItemRequest $update_wholesale_catalog_item_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\UpdateWholesaleCatalogItemResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWholesaleCatalogItemWithHttpInfo($id)
+    public function updateWholesaleCatalogItemWithHttpInfo($id, $update_wholesale_catalog_item_request = null)
     {
-        $request = $this->updateWholesaleCatalogItemRequest($id);
+        $request = $this->updateWholesaleCatalogItemRequest($id, $update_wholesale_catalog_item_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -18950,13 +20106,14 @@ class WholesaleApi
      * Change many catalog items at once: items[] sets each row (trade price, MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids); or platformListingIds + set applies the same values to each, set.pctOffRetailBps pricing each from its retail price.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleCatalogItemRequest $update_wholesale_catalog_item_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleCatalogItemAsync($id)
+    public function updateWholesaleCatalogItemAsync($id, $update_wholesale_catalog_item_request = null)
     {
-        return $this->updateWholesaleCatalogItemAsyncWithHttpInfo($id)
+        return $this->updateWholesaleCatalogItemAsyncWithHttpInfo($id, $update_wholesale_catalog_item_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -18970,14 +20127,15 @@ class WholesaleApi
      * Change many catalog items at once: items[] sets each row (trade price, MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids); or platformListingIds + set applies the same values to each, set.pctOffRetailBps pricing each from its retail price.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleCatalogItemRequest $update_wholesale_catalog_item_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleCatalogItemAsyncWithHttpInfo($id)
+    public function updateWholesaleCatalogItemAsyncWithHttpInfo($id, $update_wholesale_catalog_item_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\UpdateWholesaleCatalogItemResponse';
-        $request = $this->updateWholesaleCatalogItemRequest($id);
+        $request = $this->updateWholesaleCatalogItemRequest($id, $update_wholesale_catalog_item_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -19016,11 +20174,12 @@ class WholesaleApi
      * Create request for operation 'updateWholesaleCatalogItem'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleCatalogItemRequest $update_wholesale_catalog_item_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWholesaleCatalogItemRequest($id)
+    public function updateWholesaleCatalogItemRequest($id, $update_wholesale_catalog_item_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -19055,12 +20214,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_wholesale_catalog_item_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_wholesale_catalog_item_request));
+            } else {
+                $httpBody = $update_wholesale_catalog_item_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -19116,14 +20281,15 @@ class WholesaleApi
      *
      * @param  string $id id (required)
      * @param  string $platform_listing_id platform_listing_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleCatalogItemByPlatformListingIdRequest $update_wholesale_catalog_item_by_platform_listing_id_request update_wholesale_catalog_item_by_platform_listing_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Group\UpdateGroupBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWholesaleCatalogItemByPlatformListingId($id, $platform_listing_id)
+    public function updateWholesaleCatalogItemByPlatformListingId($id, $platform_listing_id, $update_wholesale_catalog_item_by_platform_listing_id_request = null)
     {
-        list($response) = $this->updateWholesaleCatalogItemByPlatformListingIdWithHttpInfo($id, $platform_listing_id);
+        list($response) = $this->updateWholesaleCatalogItemByPlatformListingIdWithHttpInfo($id, $platform_listing_id, $update_wholesale_catalog_item_by_platform_listing_id_request);
         return $response;
     }
 
@@ -19134,14 +20300,15 @@ class WholesaleApi
      *
      * @param  string $id (required)
      * @param  string $platform_listing_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleCatalogItemByPlatformListingIdRequest $update_wholesale_catalog_item_by_platform_listing_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Group\UpdateGroupBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWholesaleCatalogItemByPlatformListingIdWithHttpInfo($id, $platform_listing_id)
+    public function updateWholesaleCatalogItemByPlatformListingIdWithHttpInfo($id, $platform_listing_id, $update_wholesale_catalog_item_by_platform_listing_id_request = null)
     {
-        $request = $this->updateWholesaleCatalogItemByPlatformListingIdRequest($id, $platform_listing_id);
+        $request = $this->updateWholesaleCatalogItemByPlatformListingIdRequest($id, $platform_listing_id, $update_wholesale_catalog_item_by_platform_listing_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -19348,13 +20515,14 @@ class WholesaleApi
      *
      * @param  string $id (required)
      * @param  string $platform_listing_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleCatalogItemByPlatformListingIdRequest $update_wholesale_catalog_item_by_platform_listing_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleCatalogItemByPlatformListingIdAsync($id, $platform_listing_id)
+    public function updateWholesaleCatalogItemByPlatformListingIdAsync($id, $platform_listing_id, $update_wholesale_catalog_item_by_platform_listing_id_request = null)
     {
-        return $this->updateWholesaleCatalogItemByPlatformListingIdAsyncWithHttpInfo($id, $platform_listing_id)
+        return $this->updateWholesaleCatalogItemByPlatformListingIdAsyncWithHttpInfo($id, $platform_listing_id, $update_wholesale_catalog_item_by_platform_listing_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -19369,14 +20537,15 @@ class WholesaleApi
      *
      * @param  string $id (required)
      * @param  string $platform_listing_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleCatalogItemByPlatformListingIdRequest $update_wholesale_catalog_item_by_platform_listing_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleCatalogItemByPlatformListingIdAsyncWithHttpInfo($id, $platform_listing_id)
+    public function updateWholesaleCatalogItemByPlatformListingIdAsyncWithHttpInfo($id, $platform_listing_id, $update_wholesale_catalog_item_by_platform_listing_id_request = null)
     {
         $returnType = '\Crossly\Model\Group\UpdateGroupBuyResponse';
-        $request = $this->updateWholesaleCatalogItemByPlatformListingIdRequest($id, $platform_listing_id);
+        $request = $this->updateWholesaleCatalogItemByPlatformListingIdRequest($id, $platform_listing_id, $update_wholesale_catalog_item_by_platform_listing_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -19416,11 +20585,12 @@ class WholesaleApi
      *
      * @param  string $id (required)
      * @param  string $platform_listing_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleCatalogItemByPlatformListingIdRequest $update_wholesale_catalog_item_by_platform_listing_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWholesaleCatalogItemByPlatformListingIdRequest($id, $platform_listing_id)
+    public function updateWholesaleCatalogItemByPlatformListingIdRequest($id, $platform_listing_id, $update_wholesale_catalog_item_by_platform_listing_id_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -19469,12 +20639,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_wholesale_catalog_item_by_platform_listing_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_wholesale_catalog_item_by_platform_listing_id_request));
+            } else {
+                $httpBody = $update_wholesale_catalog_item_by_platform_listing_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -19529,14 +20705,15 @@ class WholesaleApi
      * Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Live\UpdateLiveStreamLineupRequest $update_live_stream_lineup_request update_live_stream_lineup_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\ListWholesaleCatalogItemsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWholesaleCatalogItemOrder($id)
+    public function updateWholesaleCatalogItemOrder($id, $update_live_stream_lineup_request = null)
     {
-        list($response) = $this->updateWholesaleCatalogItemOrderWithHttpInfo($id);
+        list($response) = $this->updateWholesaleCatalogItemOrderWithHttpInfo($id, $update_live_stream_lineup_request);
         return $response;
     }
 
@@ -19546,14 +20723,15 @@ class WholesaleApi
      * Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Live\UpdateLiveStreamLineupRequest $update_live_stream_lineup_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\ListWholesaleCatalogItemsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWholesaleCatalogItemOrderWithHttpInfo($id)
+    public function updateWholesaleCatalogItemOrderWithHttpInfo($id, $update_live_stream_lineup_request = null)
     {
-        $request = $this->updateWholesaleCatalogItemOrderRequest($id);
+        $request = $this->updateWholesaleCatalogItemOrderRequest($id, $update_live_stream_lineup_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -19759,13 +20937,14 @@ class WholesaleApi
      * Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Live\UpdateLiveStreamLineupRequest $update_live_stream_lineup_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleCatalogItemOrderAsync($id)
+    public function updateWholesaleCatalogItemOrderAsync($id, $update_live_stream_lineup_request = null)
     {
-        return $this->updateWholesaleCatalogItemOrderAsyncWithHttpInfo($id)
+        return $this->updateWholesaleCatalogItemOrderAsyncWithHttpInfo($id, $update_live_stream_lineup_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -19779,14 +20958,15 @@ class WholesaleApi
      * Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Live\UpdateLiveStreamLineupRequest $update_live_stream_lineup_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleCatalogItemOrderAsyncWithHttpInfo($id)
+    public function updateWholesaleCatalogItemOrderAsyncWithHttpInfo($id, $update_live_stream_lineup_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\ListWholesaleCatalogItemsResponse';
-        $request = $this->updateWholesaleCatalogItemOrderRequest($id);
+        $request = $this->updateWholesaleCatalogItemOrderRequest($id, $update_live_stream_lineup_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -19825,11 +21005,12 @@ class WholesaleApi
      * Create request for operation 'updateWholesaleCatalogItemOrder'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Live\UpdateLiveStreamLineupRequest $update_live_stream_lineup_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWholesaleCatalogItemOrderRequest($id)
+    public function updateWholesaleCatalogItemOrderRequest($id, $update_live_stream_lineup_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -19864,12 +21045,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_live_stream_lineup_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_live_stream_lineup_request));
+            } else {
+                $httpBody = $update_live_stream_lineup_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -19924,14 +21111,15 @@ class WholesaleApi
      * Edit a trade drop (any create field but kind), schedule it (status \&quot;scheduled\&quot;, with dropAt in the future) or cancel it. A live drop can only be cancelled or have endsAt / perCustomerLimit changed.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleDropRequest $update_wholesale_drop_request update_wholesale_drop_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\CreateWholesaleDropResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWholesaleDrop($id)
+    public function updateWholesaleDrop($id, $update_wholesale_drop_request = null)
     {
-        list($response) = $this->updateWholesaleDropWithHttpInfo($id);
+        list($response) = $this->updateWholesaleDropWithHttpInfo($id, $update_wholesale_drop_request);
         return $response;
     }
 
@@ -19941,14 +21129,15 @@ class WholesaleApi
      * Edit a trade drop (any create field but kind), schedule it (status \&quot;scheduled\&quot;, with dropAt in the future) or cancel it. A live drop can only be cancelled or have endsAt / perCustomerLimit changed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleDropRequest $update_wholesale_drop_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\CreateWholesaleDropResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWholesaleDropWithHttpInfo($id)
+    public function updateWholesaleDropWithHttpInfo($id, $update_wholesale_drop_request = null)
     {
-        $request = $this->updateWholesaleDropRequest($id);
+        $request = $this->updateWholesaleDropRequest($id, $update_wholesale_drop_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -20154,13 +21343,14 @@ class WholesaleApi
      * Edit a trade drop (any create field but kind), schedule it (status \&quot;scheduled\&quot;, with dropAt in the future) or cancel it. A live drop can only be cancelled or have endsAt / perCustomerLimit changed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleDropRequest $update_wholesale_drop_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleDropAsync($id)
+    public function updateWholesaleDropAsync($id, $update_wholesale_drop_request = null)
     {
-        return $this->updateWholesaleDropAsyncWithHttpInfo($id)
+        return $this->updateWholesaleDropAsyncWithHttpInfo($id, $update_wholesale_drop_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -20174,14 +21364,15 @@ class WholesaleApi
      * Edit a trade drop (any create field but kind), schedule it (status \&quot;scheduled\&quot;, with dropAt in the future) or cancel it. A live drop can only be cancelled or have endsAt / perCustomerLimit changed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleDropRequest $update_wholesale_drop_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleDropAsyncWithHttpInfo($id)
+    public function updateWholesaleDropAsyncWithHttpInfo($id, $update_wholesale_drop_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\CreateWholesaleDropResponse';
-        $request = $this->updateWholesaleDropRequest($id);
+        $request = $this->updateWholesaleDropRequest($id, $update_wholesale_drop_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -20220,11 +21411,12 @@ class WholesaleApi
      * Create request for operation 'updateWholesaleDrop'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleDropRequest $update_wholesale_drop_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWholesaleDropRequest($id)
+    public function updateWholesaleDropRequest($id, $update_wholesale_drop_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -20259,12 +21451,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_wholesale_drop_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_wholesale_drop_request));
+            } else {
+                $httpBody = $update_wholesale_drop_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -20319,14 +21517,15 @@ class WholesaleApi
      * Rename a group, change its discount, or pause it (active&#x3D;false).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleGroupRequest $update_wholesale_group_request update_wholesale_group_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\CreateWholesaleGroupResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWholesaleGroup($id)
+    public function updateWholesaleGroup($id, $update_wholesale_group_request = null)
     {
-        list($response) = $this->updateWholesaleGroupWithHttpInfo($id);
+        list($response) = $this->updateWholesaleGroupWithHttpInfo($id, $update_wholesale_group_request);
         return $response;
     }
 
@@ -20336,14 +21535,15 @@ class WholesaleApi
      * Rename a group, change its discount, or pause it (active&#x3D;false).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleGroupRequest $update_wholesale_group_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\CreateWholesaleGroupResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWholesaleGroupWithHttpInfo($id)
+    public function updateWholesaleGroupWithHttpInfo($id, $update_wholesale_group_request = null)
     {
-        $request = $this->updateWholesaleGroupRequest($id);
+        $request = $this->updateWholesaleGroupRequest($id, $update_wholesale_group_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -20549,13 +21749,14 @@ class WholesaleApi
      * Rename a group, change its discount, or pause it (active&#x3D;false).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleGroupRequest $update_wholesale_group_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleGroupAsync($id)
+    public function updateWholesaleGroupAsync($id, $update_wholesale_group_request = null)
     {
-        return $this->updateWholesaleGroupAsyncWithHttpInfo($id)
+        return $this->updateWholesaleGroupAsyncWithHttpInfo($id, $update_wholesale_group_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -20569,14 +21770,15 @@ class WholesaleApi
      * Rename a group, change its discount, or pause it (active&#x3D;false).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleGroupRequest $update_wholesale_group_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleGroupAsyncWithHttpInfo($id)
+    public function updateWholesaleGroupAsyncWithHttpInfo($id, $update_wholesale_group_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\CreateWholesaleGroupResponse';
-        $request = $this->updateWholesaleGroupRequest($id);
+        $request = $this->updateWholesaleGroupRequest($id, $update_wholesale_group_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -20615,11 +21817,12 @@ class WholesaleApi
      * Create request for operation 'updateWholesaleGroup'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleGroupRequest $update_wholesale_group_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWholesaleGroupRequest($id)
+    public function updateWholesaleGroupRequest($id, $update_wholesale_group_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -20654,12 +21857,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_wholesale_group_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_wholesale_group_request));
+            } else {
+                $httpBody = $update_wholesale_group_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -20714,14 +21923,15 @@ class WholesaleApi
      * Replace one listing&#39;s quantity breaks: [{ minQuantity ≥ 2, unitPriceCents }], each cheaper than the last and than the list price. An empty list removes them. Applies to every buyer at checkout.
      *
      * @param  string $platform_listing_id platform_listing_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleListingTierRequest $update_wholesale_listing_tier_request update_wholesale_listing_tier_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\UpdateWholesaleListingTierResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWholesaleListingTier($platform_listing_id)
+    public function updateWholesaleListingTier($platform_listing_id, $update_wholesale_listing_tier_request = null)
     {
-        list($response) = $this->updateWholesaleListingTierWithHttpInfo($platform_listing_id);
+        list($response) = $this->updateWholesaleListingTierWithHttpInfo($platform_listing_id, $update_wholesale_listing_tier_request);
         return $response;
     }
 
@@ -20731,14 +21941,15 @@ class WholesaleApi
      * Replace one listing&#39;s quantity breaks: [{ minQuantity ≥ 2, unitPriceCents }], each cheaper than the last and than the list price. An empty list removes them. Applies to every buyer at checkout.
      *
      * @param  string $platform_listing_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleListingTierRequest $update_wholesale_listing_tier_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\UpdateWholesaleListingTierResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWholesaleListingTierWithHttpInfo($platform_listing_id)
+    public function updateWholesaleListingTierWithHttpInfo($platform_listing_id, $update_wholesale_listing_tier_request = null)
     {
-        $request = $this->updateWholesaleListingTierRequest($platform_listing_id);
+        $request = $this->updateWholesaleListingTierRequest($platform_listing_id, $update_wholesale_listing_tier_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -20944,13 +22155,14 @@ class WholesaleApi
      * Replace one listing&#39;s quantity breaks: [{ minQuantity ≥ 2, unitPriceCents }], each cheaper than the last and than the list price. An empty list removes them. Applies to every buyer at checkout.
      *
      * @param  string $platform_listing_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleListingTierRequest $update_wholesale_listing_tier_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleListingTierAsync($platform_listing_id)
+    public function updateWholesaleListingTierAsync($platform_listing_id, $update_wholesale_listing_tier_request = null)
     {
-        return $this->updateWholesaleListingTierAsyncWithHttpInfo($platform_listing_id)
+        return $this->updateWholesaleListingTierAsyncWithHttpInfo($platform_listing_id, $update_wholesale_listing_tier_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -20964,14 +22176,15 @@ class WholesaleApi
      * Replace one listing&#39;s quantity breaks: [{ minQuantity ≥ 2, unitPriceCents }], each cheaper than the last and than the list price. An empty list removes them. Applies to every buyer at checkout.
      *
      * @param  string $platform_listing_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleListingTierRequest $update_wholesale_listing_tier_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleListingTierAsyncWithHttpInfo($platform_listing_id)
+    public function updateWholesaleListingTierAsyncWithHttpInfo($platform_listing_id, $update_wholesale_listing_tier_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\UpdateWholesaleListingTierResponse';
-        $request = $this->updateWholesaleListingTierRequest($platform_listing_id);
+        $request = $this->updateWholesaleListingTierRequest($platform_listing_id, $update_wholesale_listing_tier_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -21010,11 +22223,12 @@ class WholesaleApi
      * Create request for operation 'updateWholesaleListingTier'
      *
      * @param  string $platform_listing_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleListingTierRequest $update_wholesale_listing_tier_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWholesaleListingTierRequest($platform_listing_id)
+    public function updateWholesaleListingTierRequest($platform_listing_id, $update_wholesale_listing_tier_request = null)
     {
         // verify the required parameter 'platform_listing_id' is set
         if ($platform_listing_id === null || (is_array($platform_listing_id) && count($platform_listing_id) === 0)) {
@@ -21049,12 +22263,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_wholesale_listing_tier_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_wholesale_listing_tier_request));
+            } else {
+                $httpBody = $update_wholesale_listing_tier_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -21108,14 +22328,15 @@ class WholesaleApi
      *
      * Save a store&#39;s trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind.
      *
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleProfileRequest $update_wholesale_profile_request update_wholesale_profile_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\UpdateWholesaleProfileResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWholesaleProfile()
+    public function updateWholesaleProfile($update_wholesale_profile_request = null)
     {
-        list($response) = $this->updateWholesaleProfileWithHttpInfo();
+        list($response) = $this->updateWholesaleProfileWithHttpInfo($update_wholesale_profile_request);
         return $response;
     }
 
@@ -21124,14 +22345,15 @@ class WholesaleApi
      *
      * Save a store&#39;s trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind.
      *
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleProfileRequest $update_wholesale_profile_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\UpdateWholesaleProfileResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWholesaleProfileWithHttpInfo()
+    public function updateWholesaleProfileWithHttpInfo($update_wholesale_profile_request = null)
     {
-        $request = $this->updateWholesaleProfileRequest();
+        $request = $this->updateWholesaleProfileRequest($update_wholesale_profile_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -21336,13 +22558,14 @@ class WholesaleApi
      *
      * Save a store&#39;s trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind.
      *
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleProfileRequest $update_wholesale_profile_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleProfileAsync()
+    public function updateWholesaleProfileAsync($update_wholesale_profile_request = null)
     {
-        return $this->updateWholesaleProfileAsyncWithHttpInfo()
+        return $this->updateWholesaleProfileAsyncWithHttpInfo($update_wholesale_profile_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -21355,14 +22578,15 @@ class WholesaleApi
      *
      * Save a store&#39;s trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind.
      *
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleProfileRequest $update_wholesale_profile_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleProfileAsyncWithHttpInfo()
+    public function updateWholesaleProfileAsyncWithHttpInfo($update_wholesale_profile_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\UpdateWholesaleProfileResponse';
-        $request = $this->updateWholesaleProfileRequest();
+        $request = $this->updateWholesaleProfileRequest($update_wholesale_profile_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -21400,11 +22624,12 @@ class WholesaleApi
     /**
      * Create request for operation 'updateWholesaleProfile'
      *
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleProfileRequest $update_wholesale_profile_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWholesaleProfileRequest()
+    public function updateWholesaleProfileRequest($update_wholesale_profile_request = null)
     {
 
         $resourcePath = '/v1/wholesale/profile';
@@ -21425,12 +22650,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_wholesale_profile_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_wholesale_profile_request));
+            } else {
+                $httpBody = $update_wholesale_profile_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -21485,14 +22716,15 @@ class WholesaleApi
      * Reserve N units of an inventory item for wholesale: retail channels advertise the rest and come down when only the reserve is left. 0 clears it.
      *
      * @param  string $inventory_item_id inventory_item_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleReserveRequest $update_wholesale_reserve_request update_wholesale_reserve_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Wholesale\GetWholesaleReserveResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWholesaleReserve($inventory_item_id)
+    public function updateWholesaleReserve($inventory_item_id, $update_wholesale_reserve_request = null)
     {
-        list($response) = $this->updateWholesaleReserveWithHttpInfo($inventory_item_id);
+        list($response) = $this->updateWholesaleReserveWithHttpInfo($inventory_item_id, $update_wholesale_reserve_request);
         return $response;
     }
 
@@ -21502,14 +22734,15 @@ class WholesaleApi
      * Reserve N units of an inventory item for wholesale: retail channels advertise the rest and come down when only the reserve is left. 0 clears it.
      *
      * @param  string $inventory_item_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleReserveRequest $update_wholesale_reserve_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Wholesale\GetWholesaleReserveResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWholesaleReserveWithHttpInfo($inventory_item_id)
+    public function updateWholesaleReserveWithHttpInfo($inventory_item_id, $update_wholesale_reserve_request = null)
     {
-        $request = $this->updateWholesaleReserveRequest($inventory_item_id);
+        $request = $this->updateWholesaleReserveRequest($inventory_item_id, $update_wholesale_reserve_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -21715,13 +22948,14 @@ class WholesaleApi
      * Reserve N units of an inventory item for wholesale: retail channels advertise the rest and come down when only the reserve is left. 0 clears it.
      *
      * @param  string $inventory_item_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleReserveRequest $update_wholesale_reserve_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleReserveAsync($inventory_item_id)
+    public function updateWholesaleReserveAsync($inventory_item_id, $update_wholesale_reserve_request = null)
     {
-        return $this->updateWholesaleReserveAsyncWithHttpInfo($inventory_item_id)
+        return $this->updateWholesaleReserveAsyncWithHttpInfo($inventory_item_id, $update_wholesale_reserve_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -21735,14 +22969,15 @@ class WholesaleApi
      * Reserve N units of an inventory item for wholesale: retail channels advertise the rest and come down when only the reserve is left. 0 clears it.
      *
      * @param  string $inventory_item_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleReserveRequest $update_wholesale_reserve_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWholesaleReserveAsyncWithHttpInfo($inventory_item_id)
+    public function updateWholesaleReserveAsyncWithHttpInfo($inventory_item_id, $update_wholesale_reserve_request = null)
     {
         $returnType = '\Crossly\Model\Wholesale\GetWholesaleReserveResponse';
-        $request = $this->updateWholesaleReserveRequest($inventory_item_id);
+        $request = $this->updateWholesaleReserveRequest($inventory_item_id, $update_wholesale_reserve_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -21781,11 +23016,12 @@ class WholesaleApi
      * Create request for operation 'updateWholesaleReserve'
      *
      * @param  string $inventory_item_id (required)
+     * @param  \Crossly\Model\Wholesale\UpdateWholesaleReserveRequest $update_wholesale_reserve_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWholesaleReserveRequest($inventory_item_id)
+    public function updateWholesaleReserveRequest($inventory_item_id, $update_wholesale_reserve_request = null)
     {
         // verify the required parameter 'inventory_item_id' is set
         if ($inventory_item_id === null || (is_array($inventory_item_id) && count($inventory_item_id) === 0)) {
@@ -21820,12 +23056,18 @@ class WholesaleApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_wholesale_reserve_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_wholesale_reserve_request));
+            } else {
+                $httpBody = $update_wholesale_reserve_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

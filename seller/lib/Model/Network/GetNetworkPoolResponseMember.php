@@ -62,8 +62,8 @@ class GetNetworkPoolResponseMember implements ModelInterface, ArrayAccess, \Json
     protected static $openAPITypes = [
         'id' => 'string',
         'user_id' => 'string',
-        'platforms' => 'string',
         'joined_at' => '\DateTime',
+        'platforms' => 'string',
         'share_enabled' => 'bool',
         'follow_enabled' => 'bool',
         'like_enabled' => 'bool',
@@ -83,8 +83,8 @@ class GetNetworkPoolResponseMember implements ModelInterface, ArrayAccess, \Json
     protected static $openAPIFormats = [
         'id' => null,
         'user_id' => null,
-        'platforms' => null,
         'joined_at' => 'date-time',
+        'platforms' => null,
         'share_enabled' => null,
         'follow_enabled' => null,
         'like_enabled' => null,
@@ -123,8 +123,8 @@ class GetNetworkPoolResponseMember implements ModelInterface, ArrayAccess, \Json
     protected static $attributeMap = [
         'id' => 'id',
         'user_id' => 'userId',
-        'platforms' => 'platforms',
         'joined_at' => 'joinedAt',
+        'platforms' => 'platforms',
         'share_enabled' => 'shareEnabled',
         'follow_enabled' => 'followEnabled',
         'like_enabled' => 'likeEnabled',
@@ -142,8 +142,8 @@ class GetNetworkPoolResponseMember implements ModelInterface, ArrayAccess, \Json
     protected static $setters = [
         'id' => 'setId',
         'user_id' => 'setUserId',
-        'platforms' => 'setPlatforms',
         'joined_at' => 'setJoinedAt',
+        'platforms' => 'setPlatforms',
         'share_enabled' => 'setShareEnabled',
         'follow_enabled' => 'setFollowEnabled',
         'like_enabled' => 'setLikeEnabled',
@@ -161,8 +161,8 @@ class GetNetworkPoolResponseMember implements ModelInterface, ArrayAccess, \Json
     protected static $getters = [
         'id' => 'getId',
         'user_id' => 'getUserId',
-        'platforms' => 'getPlatforms',
         'joined_at' => 'getJoinedAt',
+        'platforms' => 'getPlatforms',
         'share_enabled' => 'getShareEnabled',
         'follow_enabled' => 'getFollowEnabled',
         'like_enabled' => 'getLikeEnabled',
@@ -231,8 +231,8 @@ class GetNetworkPoolResponseMember implements ModelInterface, ArrayAccess, \Json
     {
         $this->container['id'] = $data['id'] ?? null;
         $this->container['user_id'] = $data['user_id'] ?? null;
-        $this->container['platforms'] = $data['platforms'] ?? null;
         $this->container['joined_at'] = $data['joined_at'] ?? null;
+        $this->container['platforms'] = $data['platforms'] ?? null;
         $this->container['share_enabled'] = $data['share_enabled'] ?? null;
         $this->container['follow_enabled'] = $data['follow_enabled'] ?? null;
         $this->container['like_enabled'] = $data['like_enabled'] ?? null;
@@ -257,11 +257,11 @@ class GetNetworkPoolResponseMember implements ModelInterface, ArrayAccess, \Json
         if ($this->container['user_id'] === null) {
             $invalidProperties[] = "'user_id' can't be null";
         }
-        if ($this->container['platforms'] === null) {
-            $invalidProperties[] = "'platforms' can't be null";
-        }
         if ($this->container['joined_at'] === null) {
             $invalidProperties[] = "'joined_at' can't be null";
+        }
+        if ($this->container['platforms'] === null) {
+            $invalidProperties[] = "'platforms' can't be null";
         }
         if ($this->container['share_enabled'] === null) {
             $invalidProperties[] = "'share_enabled' can't be null";
@@ -342,30 +342,6 @@ class GetNetworkPoolResponseMember implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
-     * Gets platforms
-     *
-     * @return string
-     */
-    public function getPlatforms()
-    {
-        return $this->container['platforms'];
-    }
-
-    /**
-     * Sets platforms
-     *
-     * @param string $platforms platforms
-     *
-     * @return self
-     */
-    public function setPlatforms($platforms)
-    {
-        $this->container['platforms'] = $platforms;
-
-        return $this;
-    }
-
-    /**
      * Gets joined_at
      *
      * @return \DateTime
@@ -385,6 +361,30 @@ class GetNetworkPoolResponseMember implements ModelInterface, ArrayAccess, \Json
     public function setJoinedAt($joined_at)
     {
         $this->container['joined_at'] = $joined_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets platforms
+     *
+     * @return string
+     */
+    public function getPlatforms()
+    {
+        return $this->container['platforms'];
+    }
+
+    /**
+     * Sets platforms
+     *
+     * @param string $platforms platforms
+     *
+     * @return self
+     */
+    public function setPlatforms($platforms)
+    {
+        $this->container['platforms'] = $platforms;
 
         return $this;
     }

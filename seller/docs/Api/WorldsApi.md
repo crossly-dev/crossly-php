@@ -19,6 +19,7 @@ Method | HTTP request | Description
 [**createWorldExperienceExperimentStart()**](WorldsApi.md#createWorldExperienceExperimentStart) | **POST** /v1/worlds/experiences/{experienceId}/experiments/{experimentId}/start | Start: running servers begin assigning players by their per-experience id.
 [**createWorldExperienceExperimentStop()**](WorldsApi.md#createWorldExperienceExperimentStop) | **POST** /v1/worlds/experiences/{experienceId}/experiments/{experimentId}/stop | Stop: every player sees the base config again.
 [**createWorldExperienceJoin()**](WorldsApi.md#createWorldExperienceJoin) | **POST** /v1/worlds/experiences/{experienceId}/join | Join as the token&#39;s owner: a server and a 60-second single-use ticket for wss …/v1/realtime/worlds/{serverId}. 202 while a new server boots.
+[**createWorldExperienceLocalizationImport()**](WorldsApi.md#createWorldExperienceLocalizationImport) | **POST** /v1/worlds/experiences/{experienceId}/localization/import | Import a sheet: { csv } with a \&quot;key\&quot; column then one column per language code; rows @name and @description carry the game listing. { dryRun: true } previews (issues with line and column) without saving; an error refuses the whole import.
 [**createWorldExperienceModerationAppeal()**](WorldsApi.md#createWorldExperienceModerationAppeal) | **POST** /v1/worlds/experiences/{experienceId}/moderation/appeals | Appeal a moderation decision on your game within 6 months (183 days): { kind: action | game | version | asset, targetId (from GET …/moderation/appeals targets), reason (20-4000 characters), evidence?: up to 5 https links }. The older shape { actionId, statement } still appeals an action. One open appeal per decision; a different reviewer answers and you are notified.
 [**createWorldExperienceOpen()**](WorldsApi.md#createWorldExperienceOpen) | **POST** /v1/worlds/experiences/{experienceId}/open | Open the experience to players (needs a published start place).
 [**createWorldExperiencePlace()**](WorldsApi.md#createWorldExperiencePlace) | **POST** /v1/worlds/experiences/{experienceId}/places | Add a place (at most 10 per experience in P1).
@@ -50,6 +51,7 @@ Method | HTTP request | Description
 [**createWorldTransferRequestDecline()**](WorldsApi.md#createWorldTransferRequestDecline) | **POST** /v1/worlds/transfer-requests/{requestId}/decline | Decline a transfer asked of you; nothing changes.
 [**deleteWorldExperience()**](WorldsApi.md#deleteWorldExperience) | **DELETE** /v1/worlds/experiences/{experienceId} | Delete a game (a tombstone, restorable for 30 days). Body { confirmName } &#x3D; the game&#39;s name.
 [**deleteWorldExperienceBan()**](WorldsApi.md#deleteWorldExperienceBan) | **DELETE** /v1/worlds/experiences/{experienceId}/bans/{sub} | Lift your experience&#39;s ban on a player. Bans placed by Crossly safety are lifted only by appeal.
+[**deleteWorldExperienceLocalization()**](WorldsApi.md#deleteWorldExperienceLocalization) | **DELETE** /v1/worlds/experiences/{experienceId}/localization/{locale} | Remove one language (its name, description and strings).
 [**deleteWorldExperiencePlaytester()**](WorldsApi.md#deleteWorldExperiencePlaytester) | **DELETE** /v1/worlds/experiences/{experienceId}/playtesters/{userId} | Remove a playtester.
 [**deleteWorldParentalInvite()**](WorldsApi.md#deleteWorldParentalInvite) | **DELETE** /v1/worlds/parental/invite | Withdraw a pending parent invite.
 [**getWorldChart()**](WorldsApi.md#getWorldChart) | **GET** /v1/worlds/charts/{chart} | A chart: top-playing (players now), trending (this week vs last, retention-weighted), top-rated (Wilson lower bound of thumbs up, 10+ votes), new-rising, friends, most-favorited; ?genre&#x3D; cuts it to one genre. Organic only: nothing paid.
@@ -63,6 +65,8 @@ Method | HTTP request | Description
 [**getWorldExperienceChatSetting()**](WorldsApi.md#getWorldExperienceChatSetting) | **GET** /v1/worlds/experiences/{experienceId}/chat-settings | The game&#39;s text chat setting and filter level.
 [**getWorldExperienceConfig()**](WorldsApi.md#getWorldExperienceConfig) | **GET** /v1/worlds/experiences/{experienceId}/configs | The remote config document ({ values, rules }) and its version.
 [**getWorldExperienceExperiment()**](WorldsApi.md#getWorldExperienceExperiment) | **GET** /v1/worlds/experiences/{experienceId}/experiments/{experimentId} | Results per variant: n, mean, lift, fixed and always-valid 95% intervals, the verdict and a sample-size estimate.
+[**getWorldExperienceLocalization()**](WorldsApi.md#getWorldExperienceLocalization) | **GET** /v1/worlds/experiences/{experienceId}/localization | A game&#39;s translations: per language its name, description and in-game strings (key -&gt; text), the English source (the game&#39;s Details and string table) and what each language still misses.
+[**getWorldExperienceLocalizationExport()**](WorldsApi.md#getWorldExperienceLocalizationExport) | **GET** /v1/worlds/experiences/{experienceId}/localization/export | The game&#39;s translations as one CSV sheet (key, en, then each language; ?locales&#x3D;es,fr picks the columns).
 [**getWorldExperienceMaturity()**](WorldsApi.md#getWorldExperienceMaturity) | **GET** /v1/worlds/experiences/{experienceId}/maturity | The content maturity questionnaire: questions, answers, the published rating and any rating waiting for the next publish.
 [**getWorldExperienceModeration()**](WorldsApi.md#getWorldExperienceModeration) | **GET** /v1/worlds/experiences/{experienceId}/moderation | Moderation status of your experience: holds (unlisted / taken down), the latest review, the automated scan, strikes, trusted-lane status, open reports and live bans.
 [**getWorldExperienceModerationAppeal()**](WorldsApi.md#getWorldExperienceModerationAppeal) | **GET** /v1/worlds/experiences/{experienceId}/moderation/appeals | What you can appeal on your game and every appeal of it: data.targets (Crossly&#39;s actions, a moderation hold, rejected versions, blocked assets; each with appealableUntil and its latest appeal) and data.appeals (newest first: kind, status open | upheld | overturned, reason, evidence, the reviewer&#39;s note).
@@ -118,6 +122,7 @@ Method | HTTP request | Description
 [**updateWorldExperienceConfigValue()**](WorldsApi.md#updateWorldExperienceConfigValue) | **PATCH** /v1/worlds/experiences/{experienceId}/configs/values | Set and/or remove individual config keys.
 [**updateWorldExperienceEvent()**](WorldsApi.md#updateWorldExperienceEvent) | **PATCH** /v1/worlds/experiences/{experienceId}/events/{eventId} | Reschedule or change a scheduled event; a live event may only move its end.
 [**updateWorldExperienceExperiment()**](WorldsApi.md#updateWorldExperienceExperiment) | **PATCH** /v1/worlds/experiences/{experienceId}/experiments/{experimentId} | Edit a draft (a running experiment may only rename or reword).
+[**updateWorldExperienceLocalization()**](WorldsApi.md#updateWorldExperienceLocalization) | **PUT** /v1/worlds/experiences/{experienceId}/localization | Save languages: { locales: { es: { name, description, strings: { \&quot;shop.title\&quot;: \&quot;Tienda\&quot; } } } }. Each language sent replaces that language; the rest stay. English holds the source string table (its name and description are the Details).
 [**updateWorldExperienceMaturity()**](WorldsApi.md#updateWorldExperienceMaturity) | **PUT** /v1/worlds/experiences/{experienceId}/maturity | Answer the questionnaire: { answers }. A stricter rating applies now; a looser or first Mature rating waits for the next reviewed publish (takesEffect).
 [**updateWorldExperiencePlace()**](WorldsApi.md#updateWorldExperiencePlace) | **PATCH** /v1/worlds/experiences/{experienceId}/places/{placeId} | Place settings: name, max players (1-50), fill target, social slots, empty shutdown.
 [**updateWorldExperiencePlaceDraft()**](WorldsApi.md#updateWorldExperiencePlaceDraft) | **PUT** /v1/worlds/experiences/{experienceId}/places/{placeId}/draft | Save the draft. baseRevision is the revision you loaded (0 for none); a newer save elsewhere answers 409 draft_conflict.
@@ -134,7 +139,7 @@ Method | HTTP request | Description
 ## `createWorldExperience()`
 
 ```php
-createWorldExperience(): \Crossly\Model\World\CreateWorldExperienceResponse
+createWorldExperience($create_world_experience_request): \Crossly\Model\World\CreateWorldExperienceResponse
 ```
 
 Create an experience with a start place (no version yet). Counts against the plan's experience limit.
@@ -156,9 +161,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_world_experience_request = new \Crossly\Model\World\CreateWorldExperienceRequest(); // \Crossly\Model\World\CreateWorldExperienceRequest
 
 try {
-    $result = $apiInstance->createWorldExperience();
+    $result = $apiInstance->createWorldExperience($create_world_experience_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperience: ', $e->getMessage(), PHP_EOL;
@@ -167,7 +173,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_experience_request** | **\Crossly\Model\World\CreateWorldExperienceRequest**|  | [optional]
 
 ### Return type
 
@@ -179,7 +187,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -188,7 +196,7 @@ This endpoint does not need any parameter.
 ## `createWorldExperienceAccess()`
 
 ```php
-createWorldExperienceAccess($experience_id): \Crossly\Model\Common\WorldExperienceResponse
+createWorldExperienceAccess($experience_id, $create_world_experience_access_request): \Crossly\Model\Common\WorldExperienceResponse
 ```
 
 Who can play: private, friends, unlisted or public (public/unlisted need a reviewed publish).
@@ -211,9 +219,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_access_request = new \Crossly\Model\World\CreateWorldExperienceAccessRequest(); // \Crossly\Model\World\CreateWorldExperienceAccessRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceAccess($experience_id);
+    $result = $apiInstance->createWorldExperienceAccess($experience_id, $create_world_experience_access_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperienceAccess: ', $e->getMessage(), PHP_EOL;
@@ -225,6 +234,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_access_request** | **\Crossly\Model\World\CreateWorldExperienceAccessRequest**|  | [optional]
 
 ### Return type
 
@@ -236,7 +246,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -304,7 +314,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceAnalyticQuery()`
 
 ```php
-createWorldExperienceAnalyticQuery($experience_id): \Crossly\Model\World\CreateWorldExperienceAnalyticQueryResponse
+createWorldExperienceAnalyticQuery($experience_id, $create_world_experience_analytic_query_request): \Crossly\Model\World\CreateWorldExperienceAnalyticQueryResponse
 ```
 
 Query one custom event over ≤ 31 days: count, sum, avg or players, by day or hour, optionally grouped by a field. Groups under 50 players are suppressed.
@@ -327,9 +337,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_analytic_query_request = new \Crossly\Model\World\CreateWorldExperienceAnalyticQueryRequest(); // \Crossly\Model\World\CreateWorldExperienceAnalyticQueryRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceAnalyticQuery($experience_id);
+    $result = $apiInstance->createWorldExperienceAnalyticQuery($experience_id, $create_world_experience_analytic_query_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperienceAnalyticQuery: ', $e->getMessage(), PHP_EOL;
@@ -341,6 +352,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_analytic_query_request** | **\Crossly\Model\World\CreateWorldExperienceAnalyticQueryRequest**|  | [optional]
 
 ### Return type
 
@@ -352,7 +364,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -418,7 +430,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceBan()`
 
 ```php
-createWorldExperienceBan($experience_id): \Crossly\Model\World\GetWorldExperienceBanResponse
+createWorldExperienceBan($experience_id, $create_world_experience_ban_request): \Crossly\Model\World\GetWorldExperienceBanResponse
 ```
 
 Ban a player from your experience: { sub, duration (seconds, null = permanent), reason, displayReason?, applyToAlts? }. Enforced at join and on every running server.
@@ -441,9 +453,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_ban_request = new \Crossly\Model\World\CreateWorldExperienceBanRequest(); // \Crossly\Model\World\CreateWorldExperienceBanRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceBan($experience_id);
+    $result = $apiInstance->createWorldExperienceBan($experience_id, $create_world_experience_ban_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperienceBan: ', $e->getMessage(), PHP_EOL;
@@ -455,6 +468,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_ban_request** | **\Crossly\Model\World\CreateWorldExperienceBanRequest**|  | [optional]
 
 ### Return type
 
@@ -466,7 +480,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -532,7 +546,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceConfigRollback()`
 
 ```php
-createWorldExperienceConfigRollback($experience_id): \Crossly\Model\Common\WorldExperienceConfigResponse
+createWorldExperienceConfigRollback($experience_id, $create_world_experience_config_rollback_request): \Crossly\Model\Common\WorldExperienceConfigResponse
 ```
 
 Instant rollback: an earlier version becomes the newest one.
@@ -555,9 +569,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_config_rollback_request = new \Crossly\Model\World\CreateWorldExperienceConfigRollbackRequest(); // \Crossly\Model\World\CreateWorldExperienceConfigRollbackRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceConfigRollback($experience_id);
+    $result = $apiInstance->createWorldExperienceConfigRollback($experience_id, $create_world_experience_config_rollback_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperienceConfigRollback: ', $e->getMessage(), PHP_EOL;
@@ -569,6 +584,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_config_rollback_request** | **\Crossly\Model\World\CreateWorldExperienceConfigRollbackRequest**|  | [optional]
 
 ### Return type
 
@@ -580,7 +596,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -589,7 +605,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceEvent()`
 
 ```php
-createWorldExperienceEvent($experience_id): \Crossly\Model\Common\WorldExperienceEventResponse
+createWorldExperienceEvent($experience_id, $create_world_experience_event_request): \Crossly\Model\Common\WorldExperienceEventResponse
 ```
 
 Schedule a live event: start and end, config values while live, an optional Messaging topic the platform publishes to at start and end.
@@ -612,9 +628,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_event_request = new \Crossly\Model\World\CreateWorldExperienceEventRequest(); // \Crossly\Model\World\CreateWorldExperienceEventRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceEvent($experience_id);
+    $result = $apiInstance->createWorldExperienceEvent($experience_id, $create_world_experience_event_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperienceEvent: ', $e->getMessage(), PHP_EOL;
@@ -626,6 +643,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_event_request** | **\Crossly\Model\World\CreateWorldExperienceEventRequest**|  | [optional]
 
 ### Return type
 
@@ -637,7 +655,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -705,7 +723,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceExperiment()`
 
 ```php
-createWorldExperienceExperiment($experience_id): \Crossly\Model\Common\WorldExperienceExperimentResponse
+createWorldExperienceExperiment($experience_id, $create_world_experience_experiment_request): \Crossly\Model\Common\WorldExperienceExperimentResponse
 ```
 
 Create a draft experiment: 2–5 variants of config values with traffic weights (+ holdout = 100), targeting, a primary metric and guardrails, minimum 7 days.
@@ -728,9 +746,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_experiment_request = new \Crossly\Model\World\CreateWorldExperienceExperimentRequest(); // \Crossly\Model\World\CreateWorldExperienceExperimentRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceExperiment($experience_id);
+    $result = $apiInstance->createWorldExperienceExperiment($experience_id, $create_world_experience_experiment_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperienceExperiment: ', $e->getMessage(), PHP_EOL;
@@ -742,6 +761,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_experiment_request** | **\Crossly\Model\World\CreateWorldExperienceExperimentRequest**|  | [optional]
 
 ### Return type
 
@@ -753,7 +773,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -762,7 +782,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceExperimentShip()`
 
 ```php
-createWorldExperienceExperimentShip($experience_id, $experiment_id): \Crossly\Model\Common\WorldExperienceExperimentResponse
+createWorldExperienceExperimentShip($experience_id, $experiment_id, $create_world_experience_experiment_ship_request): \Crossly\Model\Common\WorldExperienceExperimentResponse
 ```
 
 Ship a variant: its values become the base config for everyone and the experiment ends.
@@ -786,9 +806,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
 );
 $experience_id = 'experience_id_example'; // string
 $experiment_id = 'experiment_id_example'; // string
+$create_world_experience_experiment_ship_request = new \Crossly\Model\World\CreateWorldExperienceExperimentShipRequest(); // \Crossly\Model\World\CreateWorldExperienceExperimentShipRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceExperimentShip($experience_id, $experiment_id);
+    $result = $apiInstance->createWorldExperienceExperimentShip($experience_id, $experiment_id, $create_world_experience_experiment_ship_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperienceExperimentShip: ', $e->getMessage(), PHP_EOL;
@@ -801,6 +822,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **experiment_id** | **string**|  |
+ **create_world_experience_experiment_ship_request** | **\Crossly\Model\World\CreateWorldExperienceExperimentShipRequest**|  | [optional]
 
 ### Return type
 
@@ -812,7 +834,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -880,7 +902,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceExperimentStop()`
 
 ```php
-createWorldExperienceExperimentStop($experience_id, $experiment_id): \Crossly\Model\Common\WorldExperienceExperimentResponse
+createWorldExperienceExperimentStop($experience_id, $experiment_id, $reason_request2): \Crossly\Model\Common\WorldExperienceExperimentResponse
 ```
 
 Stop: every player sees the base config again.
@@ -904,9 +926,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
 );
 $experience_id = 'experience_id_example'; // string
 $experiment_id = 'experiment_id_example'; // string
+$reason_request2 = new \Crossly\Model\Common\ReasonRequest2(); // \Crossly\Model\Common\ReasonRequest2
 
 try {
-    $result = $apiInstance->createWorldExperienceExperimentStop($experience_id, $experiment_id);
+    $result = $apiInstance->createWorldExperienceExperimentStop($experience_id, $experiment_id, $reason_request2);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperienceExperimentStop: ', $e->getMessage(), PHP_EOL;
@@ -919,6 +942,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **experiment_id** | **string**|  |
+ **reason_request2** | **\Crossly\Model\Common\ReasonRequest2**|  | [optional]
 
 ### Return type
 
@@ -930,7 +954,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -939,7 +963,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceJoin()`
 
 ```php
-createWorldExperienceJoin($experience_id): \Crossly\Model\World\CreateWorldExperienceJoinResponse
+createWorldExperienceJoin($experience_id, $create_world_experience_join_request): \Crossly\Model\World\CreateWorldExperienceJoinResponse
 ```
 
 Join as the token's owner: a server and a 60-second single-use ticket for wss …/v1/realtime/worlds/{serverId}. 202 while a new server boots.
@@ -962,9 +986,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_join_request = new \Crossly\Model\World\CreateWorldExperienceJoinRequest(); // \Crossly\Model\World\CreateWorldExperienceJoinRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceJoin($experience_id);
+    $result = $apiInstance->createWorldExperienceJoin($experience_id, $create_world_experience_join_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperienceJoin: ', $e->getMessage(), PHP_EOL;
@@ -976,6 +1001,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_join_request** | **\Crossly\Model\World\CreateWorldExperienceJoinRequest**|  | [optional]
 
 ### Return type
 
@@ -987,7 +1013,66 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createWorldExperienceLocalizationImport()`
+
+```php
+createWorldExperienceLocalizationImport($experience_id, $create_inventory_csv_import_request): \Crossly\Model\World\CreateWorldExperienceLocalizationImportResponse
+```
+
+Import a sheet: { csv } with a \"key\" column then one column per language code; rows @name and @description carry the game listing. { dryRun: true } previews (issues with line and column) without saving; an error refuses the whole import.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\WorldsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$experience_id = 'experience_id_example'; // string
+$create_inventory_csv_import_request = new \Crossly\Model\Inventory\CreateInventoryCsvImportRequest(); // \Crossly\Model\Inventory\CreateInventoryCsvImportRequest
+
+try {
+    $result = $apiInstance->createWorldExperienceLocalizationImport($experience_id, $create_inventory_csv_import_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WorldsApi->createWorldExperienceLocalizationImport: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experience_id** | **string**|  |
+ **create_inventory_csv_import_request** | **\Crossly\Model\Inventory\CreateInventoryCsvImportRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\World\CreateWorldExperienceLocalizationImportResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1110,7 +1195,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperiencePlace()`
 
 ```php
-createWorldExperiencePlace($experience_id): \Crossly\Model\Common\WorldExperiencePlaceResponse
+createWorldExperiencePlace($experience_id, $create_world_experience_place_request): \Crossly\Model\Common\WorldExperiencePlaceResponse
 ```
 
 Add a place (at most 10 per experience in P1).
@@ -1133,9 +1218,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_place_request = new \Crossly\Model\World\CreateWorldExperiencePlaceRequest(); // \Crossly\Model\World\CreateWorldExperiencePlaceRequest
 
 try {
-    $result = $apiInstance->createWorldExperiencePlace($experience_id);
+    $result = $apiInstance->createWorldExperiencePlace($experience_id, $create_world_experience_place_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperiencePlace: ', $e->getMessage(), PHP_EOL;
@@ -1147,6 +1233,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_place_request** | **\Crossly\Model\World\CreateWorldExperiencePlaceRequest**|  | [optional]
 
 ### Return type
 
@@ -1158,7 +1245,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1167,7 +1254,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperiencePlaceCheck()`
 
 ```php
-createWorldExperiencePlaceCheck($experience_id, $place_id): \Crossly\Model\World\CreateWorldExperiencePlaceCheckResponse
+createWorldExperiencePlaceCheck($experience_id, $place_id, $create_world_experience_place_check_request): \Crossly\Model\World\CreateWorldExperiencePlaceCheckResponse
 ```
 
 Run the publish checks (script lint, budgets, shop-object listings) on a project. Writes nothing.
@@ -1191,9 +1278,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$create_world_experience_place_check_request = new \Crossly\Model\World\CreateWorldExperiencePlaceCheckRequest(); // \Crossly\Model\World\CreateWorldExperiencePlaceCheckRequest
 
 try {
-    $result = $apiInstance->createWorldExperiencePlaceCheck($experience_id, $place_id);
+    $result = $apiInstance->createWorldExperiencePlaceCheck($experience_id, $place_id, $create_world_experience_place_check_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperiencePlaceCheck: ', $e->getMessage(), PHP_EOL;
@@ -1206,6 +1294,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **create_world_experience_place_check_request** | **\Crossly\Model\World\CreateWorldExperiencePlaceCheckRequest**|  | [optional]
 
 ### Return type
 
@@ -1217,7 +1306,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1226,7 +1315,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperiencePlacePublish()`
 
 ```php
-createWorldExperiencePlacePublish($experience_id, $place_id): \Crossly\Model\Common\WorldExperienceResponse2
+createWorldExperiencePlacePublish($experience_id, $place_id, $create_world_experience_place_publish_request): \Crossly\Model\Common\WorldExperienceResponse2
 ```
 
 Step 1: run checks and freeze a version (the saved draft, or an uploaded versionId). Blocking problems answer 400 with the list.
@@ -1250,9 +1339,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$create_world_experience_place_publish_request = new \Crossly\Model\World\CreateWorldExperiencePlacePublishRequest(); // \Crossly\Model\World\CreateWorldExperiencePlacePublishRequest
 
 try {
-    $result = $apiInstance->createWorldExperiencePlacePublish($experience_id, $place_id);
+    $result = $apiInstance->createWorldExperiencePlacePublish($experience_id, $place_id, $create_world_experience_place_publish_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperiencePlacePublish: ', $e->getMessage(), PHP_EOL;
@@ -1265,6 +1355,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **create_world_experience_place_publish_request** | **\Crossly\Model\World\CreateWorldExperiencePlacePublishRequest**|  | [optional]
 
 ### Return type
 
@@ -1276,7 +1367,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1403,7 +1494,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperiencePlaceVersion()`
 
 ```php
-createWorldExperiencePlaceVersion($experience_id, $place_id): \Crossly\Model\Common\WorldExperiencePlaceVersionResponse
+createWorldExperiencePlaceVersion($experience_id, $place_id, $create_world_experience_place_version_request): \Crossly\Model\Common\WorldExperiencePlaceVersionResponse
 ```
 
 Upload a version bundle (crossly-worlds-project/1). Not live until published.
@@ -1427,9 +1518,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$create_world_experience_place_version_request = new \Crossly\Model\World\CreateWorldExperiencePlaceVersionRequest(); // \Crossly\Model\World\CreateWorldExperiencePlaceVersionRequest
 
 try {
-    $result = $apiInstance->createWorldExperiencePlaceVersion($experience_id, $place_id);
+    $result = $apiInstance->createWorldExperiencePlaceVersion($experience_id, $place_id, $create_world_experience_place_version_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperiencePlaceVersion: ', $e->getMessage(), PHP_EOL;
@@ -1442,6 +1534,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **create_world_experience_place_version_request** | **\Crossly\Model\World\CreateWorldExperiencePlaceVersionRequest**|  | [optional]
 
 ### Return type
 
@@ -1453,7 +1546,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1584,7 +1677,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperiencePlaytester()`
 
 ```php
-createWorldExperiencePlaytester($experience_id): \Crossly\Model\World\CreateWorldExperiencePlaytesterResponse
+createWorldExperiencePlaytester($experience_id, $create_world_experience_playtester_request): \Crossly\Model\World\CreateWorldExperiencePlaytesterResponse
 ```
 
 Add a playtester by Crossly handle (max 200 per game).
@@ -1607,9 +1700,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_playtester_request = new \Crossly\Model\World\CreateWorldExperiencePlaytesterRequest(); // \Crossly\Model\World\CreateWorldExperiencePlaytesterRequest
 
 try {
-    $result = $apiInstance->createWorldExperiencePlaytester($experience_id);
+    $result = $apiInstance->createWorldExperiencePlaytester($experience_id, $create_world_experience_playtester_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperiencePlaytester: ', $e->getMessage(), PHP_EOL;
@@ -1621,6 +1715,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_playtester_request** | **\Crossly\Model\World\CreateWorldExperiencePlaytesterRequest**|  | [optional]
 
 ### Return type
 
@@ -1632,7 +1727,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1700,7 +1795,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperiencePublishHalt()`
 
 ```php
-createWorldExperiencePublishHalt($experience_id, $request_id): \Crossly\Model\Common\WorldExperienceResponse2
+createWorldExperiencePublishHalt($experience_id, $request_id, $reason_request2): \Crossly\Model\Common\WorldExperienceResponse2
 ```
 
 Stop a rollout: new joins go back to the current version.
@@ -1724,9 +1819,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
 );
 $experience_id = 'experience_id_example'; // string
 $request_id = 'request_id_example'; // string
+$reason_request2 = new \Crossly\Model\Common\ReasonRequest2(); // \Crossly\Model\Common\ReasonRequest2
 
 try {
-    $result = $apiInstance->createWorldExperiencePublishHalt($experience_id, $request_id);
+    $result = $apiInstance->createWorldExperiencePublishHalt($experience_id, $request_id, $reason_request2);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperiencePublishHalt: ', $e->getMessage(), PHP_EOL;
@@ -1739,6 +1835,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **request_id** | **string**|  |
+ **reason_request2** | **\Crossly\Model\Common\ReasonRequest2**|  | [optional]
 
 ### Return type
 
@@ -1750,7 +1847,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1759,7 +1856,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperiencePublishRollout()`
 
 ```php
-createWorldExperiencePublishRollout($experience_id, $request_id): \Crossly\Model\Common\WorldExperienceResponse2
+createWorldExperiencePublishRollout($experience_id, $request_id, $create_world_experience_publish_rollout_request): \Crossly\Model\Common\WorldExperienceResponse2
 ```
 
 Step 7: serve the approved version to percent (1–100) of new joins; 100 makes it current. Crash-heavy rollouts halt automatically.
@@ -1783,9 +1880,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
 );
 $experience_id = 'experience_id_example'; // string
 $request_id = 'request_id_example'; // string
+$create_world_experience_publish_rollout_request = new \Crossly\Model\World\CreateWorldExperiencePublishRolloutRequest(); // \Crossly\Model\World\CreateWorldExperiencePublishRolloutRequest
 
 try {
-    $result = $apiInstance->createWorldExperiencePublishRollout($experience_id, $request_id);
+    $result = $apiInstance->createWorldExperiencePublishRollout($experience_id, $request_id, $create_world_experience_publish_rollout_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperiencePublishRollout: ', $e->getMessage(), PHP_EOL;
@@ -1798,6 +1896,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **request_id** | **string**|  |
+ **create_world_experience_publish_rollout_request** | **\Crossly\Model\World\CreateWorldExperiencePublishRolloutRequest**|  | [optional]
 
 ### Return type
 
@@ -1809,7 +1908,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1877,7 +1976,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceReservedServer()`
 
 ```php
-createWorldExperienceReservedServer($experience_id): \Crossly\Model\World\CreateWorldExperienceReservedServerResponse
+createWorldExperienceReservedServer($experience_id, $create_world_experience_reserved_server_request): \Crossly\Model\World\CreateWorldExperienceReservedServerResponse
 ```
 
 An access code for a reserved server of a place (teleports, matches, tournaments). The code is shown once.
@@ -1900,9 +1999,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_reserved_server_request = new \Crossly\Model\World\CreateWorldExperienceReservedServerRequest(); // \Crossly\Model\World\CreateWorldExperienceReservedServerRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceReservedServer($experience_id);
+    $result = $apiInstance->createWorldExperienceReservedServer($experience_id, $create_world_experience_reserved_server_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperienceReservedServer: ', $e->getMessage(), PHP_EOL;
@@ -1914,6 +2014,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_reserved_server_request** | **\Crossly\Model\World\CreateWorldExperienceReservedServerRequest**|  | [optional]
 
 ### Return type
 
@@ -1925,7 +2026,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1991,7 +2092,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceServerShutdown()`
 
 ```php
-createWorldExperienceServerShutdown($experience_id): \Crossly\Model\World\CreateWorldExperienceServerShutdownResponse
+createWorldExperienceServerShutdown($experience_id, $create_world_experience_server_shutdown_request): \Crossly\Model\World\CreateWorldExperienceServerShutdownResponse
 ```
 
 Shut down servers: mode soft (default) teleports players to fresh servers of the current version first; hard stops now. scope all | outdated (only servers not on a served version).
@@ -2014,9 +2115,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_server_shutdown_request = new \Crossly\Model\World\CreateWorldExperienceServerShutdownRequest(); // \Crossly\Model\World\CreateWorldExperienceServerShutdownRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceServerShutdown($experience_id);
+    $result = $apiInstance->createWorldExperienceServerShutdown($experience_id, $create_world_experience_server_shutdown_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperienceServerShutdown: ', $e->getMessage(), PHP_EOL;
@@ -2028,6 +2130,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_server_shutdown_request** | **\Crossly\Model\World\CreateWorldExperienceServerShutdownRequest**|  | [optional]
 
 ### Return type
 
@@ -2039,7 +2142,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2048,7 +2151,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceTransferRequest()`
 
 ```php
-createWorldExperienceTransferRequest($experience_id): \Crossly\Model\Common\WorldResponse2
+createWorldExperienceTransferRequest($experience_id, $create_world_experience_transfer_request_request): \Crossly\Model\Common\WorldResponse2
 ```
 
 Ask another Crossly account (handle or email) to take over a 3D game you own. One waiting request per game; it expires after 14 days.
@@ -2071,9 +2174,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_transfer_request_request = new \Crossly\Model\World\CreateWorldExperienceTransferRequestRequest(); // \Crossly\Model\World\CreateWorldExperienceTransferRequestRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceTransferRequest($experience_id);
+    $result = $apiInstance->createWorldExperienceTransferRequest($experience_id, $create_world_experience_transfer_request_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldExperienceTransferRequest: ', $e->getMessage(), PHP_EOL;
@@ -2085,6 +2189,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_transfer_request_request** | **\Crossly\Model\World\CreateWorldExperienceTransferRequestRequest**|  | [optional]
 
 ### Return type
 
@@ -2096,7 +2201,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2105,7 +2210,7 @@ Name | Type | Description  | Notes
 ## `createWorldMatureVerify()`
 
 ```php
-createWorldMatureVerify(): \Crossly\Model\World\CreateWorldMatureVerifyResponse
+createWorldMatureVerify($create_world_mature_verify_request): \Crossly\Model\World\CreateWorldMatureVerifyResponse
 ```
 
 Start the ID check Mature needs (Stripe Identity: photo ID + selfie; the date of birth is read off the ID). Returns a hosted URL and client secret, or alreadyVerified.
@@ -2127,9 +2232,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_world_mature_verify_request = new \Crossly\Model\World\CreateWorldMatureVerifyRequest(); // \Crossly\Model\World\CreateWorldMatureVerifyRequest
 
 try {
-    $result = $apiInstance->createWorldMatureVerify();
+    $result = $apiInstance->createWorldMatureVerify($create_world_mature_verify_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldMatureVerify: ', $e->getMessage(), PHP_EOL;
@@ -2138,7 +2244,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_mature_verify_request** | **\Crossly\Model\World\CreateWorldMatureVerifyRequest**|  | [optional]
 
 ### Return type
 
@@ -2150,7 +2258,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2159,7 +2267,7 @@ This endpoint does not need any parameter.
 ## `createWorldParentalAccept()`
 
 ```php
-createWorldParentalAccept(): \Crossly\Model\Common\WorldParentalResponse
+createWorldParentalAccept($create_world_parental_accept_request): \Crossly\Model\Common\WorldParentalResponse
 ```
 
 Accept a child's invite as the parent: { code, pin }. The parent must be an ID-verified adult (18+ by the date of birth on the ID). The PIN protects every later change.
@@ -2181,9 +2289,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_world_parental_accept_request = new \Crossly\Model\World\CreateWorldParentalAcceptRequest(); // \Crossly\Model\World\CreateWorldParentalAcceptRequest
 
 try {
-    $result = $apiInstance->createWorldParentalAccept();
+    $result = $apiInstance->createWorldParentalAccept($create_world_parental_accept_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldParentalAccept: ', $e->getMessage(), PHP_EOL;
@@ -2192,7 +2301,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_parental_accept_request** | **\Crossly\Model\World\CreateWorldParentalAcceptRequest**|  | [optional]
 
 ### Return type
 
@@ -2204,7 +2315,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2213,7 +2324,7 @@ This endpoint does not need any parameter.
 ## `createWorldParentalChildrenPin()`
 
 ```php
-createWorldParentalChildrenPin($child_id): \Crossly\Model\World\CreateWorldParentalChildrenPinResponse
+createWorldParentalChildrenPin($child_id, $create_world_parental_children_pin_request): \Crossly\Model\World\CreateWorldParentalChildrenPinResponse
 ```
 
 Change the parent PIN: { pin, newPin } (4-8 digits). Five wrong PINs lock changes for 15 minutes.
@@ -2236,9 +2347,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $child_id = 'child_id_example'; // string
+$create_world_parental_children_pin_request = new \Crossly\Model\World\CreateWorldParentalChildrenPinRequest(); // \Crossly\Model\World\CreateWorldParentalChildrenPinRequest
 
 try {
-    $result = $apiInstance->createWorldParentalChildrenPin($child_id);
+    $result = $apiInstance->createWorldParentalChildrenPin($child_id, $create_world_parental_children_pin_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldParentalChildrenPin: ', $e->getMessage(), PHP_EOL;
@@ -2250,6 +2362,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **child_id** | **string**|  |
+ **create_world_parental_children_pin_request** | **\Crossly\Model\World\CreateWorldParentalChildrenPinRequest**|  | [optional]
 
 ### Return type
 
@@ -2261,7 +2374,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2270,7 +2383,7 @@ Name | Type | Description  | Notes
 ## `createWorldParentalChildrenUnlink()`
 
 ```php
-createWorldParentalChildrenUnlink($child_id): \Crossly\Model\World\CreateWorldParentalChildrenUnlinkResponse
+createWorldParentalChildrenUnlink($child_id, $create_world_parental_children_unlink_request): \Crossly\Model\World\CreateWorldParentalChildrenUnlinkResponse
 ```
 
 Remove the parent link (and its limits) with your PIN: { pin }.
@@ -2293,9 +2406,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $child_id = 'child_id_example'; // string
+$create_world_parental_children_unlink_request = new \Crossly\Model\World\CreateWorldParentalChildrenUnlinkRequest(); // \Crossly\Model\World\CreateWorldParentalChildrenUnlinkRequest
 
 try {
-    $result = $apiInstance->createWorldParentalChildrenUnlink($child_id);
+    $result = $apiInstance->createWorldParentalChildrenUnlink($child_id, $create_world_parental_children_unlink_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldParentalChildrenUnlink: ', $e->getMessage(), PHP_EOL;
@@ -2307,6 +2421,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **child_id** | **string**|  |
+ **create_world_parental_children_unlink_request** | **\Crossly\Model\World\CreateWorldParentalChildrenUnlinkRequest**|  | [optional]
 
 ### Return type
 
@@ -2318,7 +2433,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2381,7 +2496,7 @@ This endpoint does not need any parameter.
 ## `createWorldRatingCompute()`
 
 ```php
-createWorldRatingCompute(): \Crossly\Model\World\CreateWorldRatingComputeResponse
+createWorldRatingCompute($create_world_rating_compute_request): \Crossly\Model\World\CreateWorldRatingComputeResponse
 ```
 
 Rate a set of questionnaire answers exactly as publishing does: { answers } → rating (null when refused), reasons, content descriptors, interactive notices and refusals.
@@ -2403,9 +2518,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_world_rating_compute_request = new \Crossly\Model\World\CreateWorldRatingComputeRequest(); // \Crossly\Model\World\CreateWorldRatingComputeRequest
 
 try {
-    $result = $apiInstance->createWorldRatingCompute();
+    $result = $apiInstance->createWorldRatingCompute($create_world_rating_compute_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->createWorldRatingCompute: ', $e->getMessage(), PHP_EOL;
@@ -2414,7 +2530,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_rating_compute_request** | **\Crossly\Model\World\CreateWorldRatingComputeRequest**|  | [optional]
 
 ### Return type
 
@@ -2426,7 +2544,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2660,7 +2778,7 @@ Name | Type | Description  | Notes
 ## `deleteWorldExperience()`
 
 ```php
-deleteWorldExperience($experience_id): \Crossly\Model\World\DeleteWorldExperienceResponse
+deleteWorldExperience($experience_id, $delete_world_experience_request): \Crossly\Model\World\DeleteWorldExperienceResponse
 ```
 
 Delete a game (a tombstone, restorable for 30 days). Body { confirmName } = the game's name.
@@ -2683,9 +2801,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$delete_world_experience_request = new \Crossly\Model\World\DeleteWorldExperienceRequest(); // \Crossly\Model\World\DeleteWorldExperienceRequest
 
 try {
-    $result = $apiInstance->deleteWorldExperience($experience_id);
+    $result = $apiInstance->deleteWorldExperience($experience_id, $delete_world_experience_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->deleteWorldExperience: ', $e->getMessage(), PHP_EOL;
@@ -2697,6 +2816,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **delete_world_experience_request** | **\Crossly\Model\World\DeleteWorldExperienceRequest**|  | [optional]
 
 ### Return type
 
@@ -2708,7 +2828,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2760,6 +2880,65 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\World\DeleteWorldExperienceBanResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `deleteWorldExperienceLocalization()`
+
+```php
+deleteWorldExperienceLocalization($experience_id, $locale): \Crossly\Model\Common\WorldExperienceLocalizationResponse
+```
+
+Remove one language (its name, description and strings).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\WorldsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$experience_id = 'experience_id_example'; // string
+$locale = 'locale_example'; // string
+
+try {
+    $result = $apiInstance->deleteWorldExperienceLocalization($experience_id, $locale);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WorldsApi->deleteWorldExperienceLocalization: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experience_id** | **string**|  |
+ **locale** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Common\WorldExperienceLocalizationResponse**
 
 ### Authorization
 
@@ -2889,7 +3068,7 @@ This endpoint does not need any parameter.
 ## `getWorldChart()`
 
 ```php
-getWorldChart($chart): \Crossly\Model\World\GetWorldChartResponse
+getWorldChart($chart, $genre, $limit): \Crossly\Model\World\GetWorldChartResponse
 ```
 
 A chart: top-playing (players now), trending (this week vs last, retention-weighted), top-rated (Wilson lower bound of thumbs up, 10+ votes), new-rising, friends, most-favorited; ?genre= cuts it to one genre. Organic only: nothing paid.
@@ -2912,9 +3091,11 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $chart = 'chart_example'; // string
+$genre = 'genre_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->getWorldChart($chart);
+    $result = $apiInstance->getWorldChart($chart, $genre, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->getWorldChart: ', $e->getMessage(), PHP_EOL;
@@ -2926,6 +3107,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chart** | **string**|  |
+ **genre** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -3228,7 +3411,7 @@ Name | Type | Description  | Notes
 ## `getWorldExperienceAnalytic()`
 
 ```php
-getWorldExperienceAnalytic($experience_id, $report): \Crossly\Model\World\GetWorldExperienceAnalyticResponse
+getWorldExperienceAnalytic($experience_id, $report, $from, $to, $segment, $funnel, $currency): \Crossly\Model\World\GetWorldExperienceAnalyticResponse
 ```
 
 An analytics report: overview, engagement, retention, monetization, funnels, economy, performance, custom or costs (fleet CPU-minutes, egress, estimated cost). ?from=&to= (YYYY-MM-DD), retention ?segment=, funnels ?funnel=, economy ?currency=.
@@ -3252,9 +3435,14 @@ $apiInstance = new Crossly\Api\WorldsApi(
 );
 $experience_id = 'experience_id_example'; // string
 $report = 'report_example'; // string
+$from = 'from_example'; // string
+$to = 'to_example'; // string
+$segment = 'segment_example'; // string
+$funnel = 'funnel_example'; // string
+$currency = 'currency_example'; // string
 
 try {
-    $result = $apiInstance->getWorldExperienceAnalytic($experience_id, $report);
+    $result = $apiInstance->getWorldExperienceAnalytic($experience_id, $report, $from, $to, $segment, $funnel, $currency);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->getWorldExperienceAnalytic: ', $e->getMessage(), PHP_EOL;
@@ -3267,6 +3455,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **report** | **string**|  |
+ **from** | **string**|  | [optional]
+ **to** | **string**|  | [optional]
+ **segment** | **string**|  | [optional]
+ **funnel** | **string**|  | [optional]
+ **currency** | **string**|  | [optional]
 
 ### Return type
 
@@ -3503,6 +3696,122 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\World\GetWorldExperienceExperimentResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getWorldExperienceLocalization()`
+
+```php
+getWorldExperienceLocalization($experience_id): \Crossly\Model\Common\WorldExperienceLocalizationResponse
+```
+
+A game's translations: per language its name, description and in-game strings (key -> text), the English source (the game's Details and string table) and what each language still misses.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\WorldsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$experience_id = 'experience_id_example'; // string
+
+try {
+    $result = $apiInstance->getWorldExperienceLocalization($experience_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WorldsApi->getWorldExperienceLocalization: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experience_id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Common\WorldExperienceLocalizationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getWorldExperienceLocalizationExport()`
+
+```php
+getWorldExperienceLocalizationExport($experience_id, $locales): string
+```
+
+The game's translations as one CSV sheet (key, en, then each language; ?locales=es,fr picks the columns).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\WorldsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$experience_id = 'experience_id_example'; // string
+$locales = 'locales_example'; // string
+
+try {
+    $result = $apiInstance->getWorldExperienceLocalizationExport($experience_id, $locales);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WorldsApi->getWorldExperienceLocalizationExport: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experience_id** | **string**|  |
+ **locales** | **string**|  | [optional]
+
+### Return type
+
+**string**
 
 ### Authorization
 
@@ -4483,7 +4792,7 @@ This endpoint does not need any parameter.
 ## `getWorldParentalChildren()`
 
 ```php
-getWorldParentalChildren($child_id): \Crossly\Model\Common\WorldParentalResponse
+getWorldParentalChildren($child_id, $days): \Crossly\Model\Common\WorldParentalResponse
 ```
 
 One linked account with ?days= (1-90) of playtime per experience.
@@ -4506,9 +4815,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $child_id = 'child_id_example'; // string
+$days = 3.4; // float
 
 try {
-    $result = $apiInstance->getWorldParentalChildren($child_id);
+    $result = $apiInstance->getWorldParentalChildren($child_id, $days);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->getWorldParentalChildren: ', $e->getMessage(), PHP_EOL;
@@ -4520,6 +4830,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **child_id** | **string**|  |
+ **days** | **float**|  | [optional]
 
 ### Return type
 
@@ -4756,7 +5067,7 @@ This endpoint does not need any parameter.
 ## `getWorldSearch()`
 
 ```php
-getWorldSearch(): \Crossly\Model\World\GetWorldSearchResponse
+getWorldSearch($q, $genre, $rating, $device, $players, $min_thumbs, $live, $friends, $limit): \Crossly\Model\World\GetWorldSearchResponse
 ```
 
 Search experiences by title, creator, tags and genre (typo-tolerant, synonyms such as obby / obstacle). Filters: genre, rating (everyone keeps to Everyone), device, players (one server holds at least N), minThumbs (percent), live, friends. No results suggests a chart.
@@ -4778,9 +5089,18 @@ $apiInstance = new Crossly\Api\WorldsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$q = 'q_example'; // string
+$genre = 'genre_example'; // string
+$rating = 'rating_example'; // string
+$device = 'device_example'; // string
+$players = 3.4; // float
+$min_thumbs = 3.4; // float
+$live = 'live_example'; // string
+$friends = 'friends_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->getWorldSearch();
+    $result = $apiInstance->getWorldSearch($q, $genre, $rating, $device, $players, $min_thumbs, $live, $friends, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->getWorldSearch: ', $e->getMessage(), PHP_EOL;
@@ -4789,7 +5109,17 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string**|  | [optional]
+ **genre** | **string**|  | [optional]
+ **rating** | **string**|  | [optional]
+ **device** | **string**|  | [optional]
+ **players** | **float**|  | [optional]
+ **min_thumbs** | **float**|  | [optional]
+ **live** | **string**|  | [optional]
+ **friends** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -4978,7 +5308,7 @@ This endpoint does not need any parameter.
 ## `listWorldExperienceAlerts()`
 
 ```php
-listWorldExperienceAlerts($experience_id): \Crossly\Model\World\ListWorldExperienceAlertsResponse
+listWorldExperienceAlerts($experience_id, $limit, $cursor): \Crossly\Model\World\ListWorldExperienceAlertsResponse
 ```
 
 Alerts that fired, newest first.
@@ -5001,9 +5331,11 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$limit = 3.4; // float
+$cursor = 'cursor_example'; // string
 
 try {
-    $result = $apiInstance->listWorldExperienceAlerts($experience_id);
+    $result = $apiInstance->listWorldExperienceAlerts($experience_id, $limit, $cursor);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->listWorldExperienceAlerts: ', $e->getMessage(), PHP_EOL;
@@ -5015,6 +5347,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **limit** | **float**|  | [optional]
+ **cursor** | **string**|  | [optional]
 
 ### Return type
 
@@ -5035,7 +5369,7 @@ Name | Type | Description  | Notes
 ## `listWorldExperienceAudit()`
 
 ```php
-listWorldExperienceAudit($experience_id): \Crossly\Model\World\ListWorldExperienceAuditResponse
+listWorldExperienceAudit($experience_id, $limit, $cursor): \Crossly\Model\World\ListWorldExperienceAuditResponse
 ```
 
 The live-ops audit log: every config, experiment, event and alert change, who made it, when.
@@ -5058,9 +5392,11 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$limit = 3.4; // float
+$cursor = 'cursor_example'; // string
 
 try {
-    $result = $apiInstance->listWorldExperienceAudit($experience_id);
+    $result = $apiInstance->listWorldExperienceAudit($experience_id, $limit, $cursor);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->listWorldExperienceAudit: ', $e->getMessage(), PHP_EOL;
@@ -5072,6 +5408,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **limit** | **float**|  | [optional]
+ **cursor** | **string**|  | [optional]
 
 ### Return type
 
@@ -5092,7 +5430,7 @@ Name | Type | Description  | Notes
 ## `listWorldExperienceBans()`
 
 ```php
-listWorldExperienceBans($experience_id): \Crossly\Model\World\ListWorldExperienceBansResponse
+listWorldExperienceBans($experience_id, $cursor, $limit): \Crossly\Model\World\ListWorldExperienceBansResponse
 ```
 
 Players banned from your experience (by pairwise sub), oldest first (cursor).
@@ -5115,9 +5453,11 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$cursor = 'cursor_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listWorldExperienceBans($experience_id);
+    $result = $apiInstance->listWorldExperienceBans($experience_id, $cursor, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->listWorldExperienceBans: ', $e->getMessage(), PHP_EOL;
@@ -5129,6 +5469,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **cursor** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -5149,7 +5491,7 @@ Name | Type | Description  | Notes
 ## `listWorldExperienceConfigVersions()`
 
 ```php
-listWorldExperienceConfigVersions($experience_id): \Crossly\Model\World\ListWorldExperienceConfigVersionsResponse
+listWorldExperienceConfigVersions($experience_id, $limit, $cursor): \Crossly\Model\World\ListWorldExperienceConfigVersionsResponse
 ```
 
 Config history, newest first: who changed which keys, when.
@@ -5172,9 +5514,11 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$limit = 3.4; // float
+$cursor = 'cursor_example'; // string
 
 try {
-    $result = $apiInstance->listWorldExperienceConfigVersions($experience_id);
+    $result = $apiInstance->listWorldExperienceConfigVersions($experience_id, $limit, $cursor);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->listWorldExperienceConfigVersions: ', $e->getMessage(), PHP_EOL;
@@ -5186,6 +5530,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **limit** | **float**|  | [optional]
+ **cursor** | **string**|  | [optional]
 
 ### Return type
 
@@ -5206,7 +5552,7 @@ Name | Type | Description  | Notes
 ## `listWorldExperienceEvents()`
 
 ```php
-listWorldExperienceEvents($experience_id): \Crossly\Model\World\ListWorldExperienceEventsResponse
+listWorldExperienceEvents($experience_id, $include_ended): \Crossly\Model\World\ListWorldExperienceEventsResponse
 ```
 
 Scheduled and live events (?includeEnded=true for history).
@@ -5229,9 +5575,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$include_ended = 'include_ended_example'; // string
 
 try {
-    $result = $apiInstance->listWorldExperienceEvents($experience_id);
+    $result = $apiInstance->listWorldExperienceEvents($experience_id, $include_ended);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->listWorldExperienceEvents: ', $e->getMessage(), PHP_EOL;
@@ -5243,6 +5590,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **include_ended** | **string**|  | [optional]
 
 ### Return type
 
@@ -5320,7 +5668,7 @@ Name | Type | Description  | Notes
 ## `listWorldExperienceModerationReports()`
 
 ```php
-listWorldExperienceModerationReports($experience_id): \Crossly\Model\World\ListWorldExperienceModerationReportsResponse
+listWorldExperienceModerationReports($experience_id, $cursor, $limit): \Crossly\Model\World\ListWorldExperienceModerationReportsResponse
 ```
 
 Reports about your experience, newest first (cursor). Reporter identity, account ids and other players' words are removed.
@@ -5343,9 +5691,11 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$cursor = 'cursor_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listWorldExperienceModerationReports($experience_id);
+    $result = $apiInstance->listWorldExperienceModerationReports($experience_id, $cursor, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->listWorldExperienceModerationReports: ', $e->getMessage(), PHP_EOL;
@@ -5357,6 +5707,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **cursor** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -5666,7 +6018,7 @@ Name | Type | Description  | Notes
 ## `listWorldExperiences()`
 
 ```php
-listWorldExperiences(): \Crossly\Model\World\ListWorldExperiencesResponse
+listWorldExperiences($cursor, $limit): \Crossly\Model\World\ListWorldExperiencesResponse
 ```
 
 Your experiences, newest first; cursor-paged (?cursor=&limit=).
@@ -5688,9 +6040,11 @@ $apiInstance = new Crossly\Api\WorldsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$cursor = 'cursor_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listWorldExperiences();
+    $result = $apiInstance->listWorldExperiences($cursor, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->listWorldExperiences: ', $e->getMessage(), PHP_EOL;
@@ -5699,7 +6053,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -5774,7 +6131,7 @@ This endpoint does not need any parameter.
 ## `listWorldGameMine()`
 
 ```php
-listWorldGameMine(): \Crossly\Model\World\ListWorldGameMineResponse
+listWorldGameMine($q, $status, $engine, $genre, $template, $owner, $flag, $sort): \Crossly\Model\World\ListWorldGameMineResponse
 ```
 
 Every game you own or collaborate on, 3D worlds and Classic, filtered (?q&status&engine&genre&template&owner&flag&sort; sort=revenue = highest earning first). Each row carries revenueCents: your creator-ledger earnings from it in USD cents (null for Classic).
@@ -5796,9 +6153,17 @@ $apiInstance = new Crossly\Api\WorldsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$q = 'q_example'; // string
+$status = 'status_example'; // string
+$engine = 'engine_example'; // string
+$genre = 'genre_example'; // string
+$template = 'template_example'; // string
+$owner = 'owner_example'; // string
+$flag = 'flag_example'; // string
+$sort = 'sort_example'; // string
 
 try {
-    $result = $apiInstance->listWorldGameMine();
+    $result = $apiInstance->listWorldGameMine($q, $status, $engine, $genre, $template, $owner, $flag, $sort);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->listWorldGameMine: ', $e->getMessage(), PHP_EOL;
@@ -5807,7 +6172,16 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string**|  | [optional]
+ **status** | **string**|  | [optional]
+ **engine** | **string**|  | [optional]
+ **genre** | **string**|  | [optional]
+ **template** | **string**|  | [optional]
+ **owner** | **string**|  | [optional]
+ **flag** | **string**|  | [optional]
+ **sort** | **string**|  | [optional]
 
 ### Return type
 
@@ -5990,7 +6364,7 @@ This endpoint does not need any parameter.
 ## `listWorldShopListings()`
 
 ```php
-listWorldShopListings(): \Crossly\Model\World\ListWorldShopListingsResponse
+listWorldShopListings($q, $limit, $experience_id): \Crossly\Model\World\ListWorldShopListingsResponse
 ```
 
 Your live Crossly listings a game can show and sell (shop objects bind to their id).
@@ -6012,9 +6386,12 @@ $apiInstance = new Crossly\Api\WorldsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$q = 'q_example'; // string
+$limit = 3.4; // float
+$experience_id = 'experience_id_example'; // string
 
 try {
-    $result = $apiInstance->listWorldShopListings();
+    $result = $apiInstance->listWorldShopListings($q, $limit, $experience_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->listWorldShopListings: ', $e->getMessage(), PHP_EOL;
@@ -6023,7 +6400,11 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **experience_id** | **string**|  | [optional]
 
 ### Return type
 
@@ -6044,7 +6425,7 @@ This endpoint does not need any parameter.
 ## `listWorldTransferRequests()`
 
 ```php
-listWorldTransferRequests(): \Crossly\Model\World\ListWorldTransferRequestsResponse
+listWorldTransferRequests($direction, $status, $experience_id): \Crossly\Model\World\ListWorldTransferRequestsResponse
 ```
 
 Ownership transfer requests you were asked (incoming) or sent (outgoing), newest first (?direction&status&experienceId).
@@ -6066,9 +6447,12 @@ $apiInstance = new Crossly\Api\WorldsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$direction = 'direction_example'; // string
+$status = 'status_example'; // string
+$experience_id = 'experience_id_example'; // string
 
 try {
-    $result = $apiInstance->listWorldTransferRequests();
+    $result = $apiInstance->listWorldTransferRequests($direction, $status, $experience_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->listWorldTransferRequests: ', $e->getMessage(), PHP_EOL;
@@ -6077,7 +6461,11 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **direction** | **string**|  | [optional]
+ **status** | **string**|  | [optional]
+ **experience_id** | **string**|  | [optional]
 
 ### Return type
 
@@ -6152,7 +6540,7 @@ This endpoint does not need any parameter.
 ## `updateWorldExperience()`
 
 ```php
-updateWorldExperience($experience_id): \Crossly\Model\Common\WorldExperienceResponse
+updateWorldExperience($experience_id, $update_world_experience_request): \Crossly\Model\Common\WorldExperienceResponse
 ```
 
 Edit name, description, genre, rating or icon.
@@ -6175,9 +6563,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$update_world_experience_request = new \Crossly\Model\World\UpdateWorldExperienceRequest(); // \Crossly\Model\World\UpdateWorldExperienceRequest
 
 try {
-    $result = $apiInstance->updateWorldExperience($experience_id);
+    $result = $apiInstance->updateWorldExperience($experience_id, $update_world_experience_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldExperience: ', $e->getMessage(), PHP_EOL;
@@ -6189,6 +6578,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **update_world_experience_request** | **\Crossly\Model\World\UpdateWorldExperienceRequest**|  | [optional]
 
 ### Return type
 
@@ -6200,7 +6590,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6209,7 +6599,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceAccessLimit()`
 
 ```php
-updateWorldExperienceAccessLimit($experience_id): \Crossly\Model\World\GetWorldExperienceAccessLimitResponse
+updateWorldExperienceAccessLimit($experience_id, $update_world_experience_access_limit_request): \Crossly\Model\World\GetWorldExperienceAccessLimitResponse
 ```
 
 Limit who can play: { crewOnly } (only members of the owner's crew), { countryMode: all|allow|block, countries: ['US', ...] }. The owner and team are never limited.
@@ -6232,9 +6622,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$update_world_experience_access_limit_request = new \Crossly\Model\World\UpdateWorldExperienceAccessLimitRequest(); // \Crossly\Model\World\UpdateWorldExperienceAccessLimitRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceAccessLimit($experience_id);
+    $result = $apiInstance->updateWorldExperienceAccessLimit($experience_id, $update_world_experience_access_limit_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldExperienceAccessLimit: ', $e->getMessage(), PHP_EOL;
@@ -6246,6 +6637,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **update_world_experience_access_limit_request** | **\Crossly\Model\World\UpdateWorldExperienceAccessLimitRequest**|  | [optional]
 
 ### Return type
 
@@ -6257,7 +6649,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6266,7 +6658,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceAlertSetting()`
 
 ```php
-updateWorldExperienceAlertSetting($experience_id): \Crossly\Model\World\GetWorldExperienceAlertSettingResponse
+updateWorldExperienceAlertSetting($experience_id, $update_world_experience_alert_setting_request): \Crossly\Model\World\GetWorldExperienceAlertSettingResponse
 ```
 
 Change alert rules and quiet hours.
@@ -6289,9 +6681,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$update_world_experience_alert_setting_request = new \Crossly\Model\World\UpdateWorldExperienceAlertSettingRequest(); // \Crossly\Model\World\UpdateWorldExperienceAlertSettingRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceAlertSetting($experience_id);
+    $result = $apiInstance->updateWorldExperienceAlertSetting($experience_id, $update_world_experience_alert_setting_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldExperienceAlertSetting: ', $e->getMessage(), PHP_EOL;
@@ -6303,6 +6696,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **update_world_experience_alert_setting_request** | **\Crossly\Model\World\UpdateWorldExperienceAlertSettingRequest**|  | [optional]
 
 ### Return type
 
@@ -6314,7 +6708,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6323,7 +6717,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceChatSetting()`
 
 ```php
-updateWorldExperienceChatSetting($experience_id): \Crossly\Model\World\GetWorldExperienceChatSettingResponse
+updateWorldExperienceChatSetting($experience_id, $update_world_experience_chat_setting_request): \Crossly\Model\World\GetWorldExperienceChatSettingResponse
 ```
 
 Turn text chat off or use the strict filter for everyone (never looser than the platform).
@@ -6346,9 +6740,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$update_world_experience_chat_setting_request = new \Crossly\Model\World\UpdateWorldExperienceChatSettingRequest(); // \Crossly\Model\World\UpdateWorldExperienceChatSettingRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceChatSetting($experience_id);
+    $result = $apiInstance->updateWorldExperienceChatSetting($experience_id, $update_world_experience_chat_setting_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldExperienceChatSetting: ', $e->getMessage(), PHP_EOL;
@@ -6360,6 +6755,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **update_world_experience_chat_setting_request** | **\Crossly\Model\World\UpdateWorldExperienceChatSettingRequest**|  | [optional]
 
 ### Return type
 
@@ -6371,7 +6767,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6380,7 +6776,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceConfig()`
 
 ```php
-updateWorldExperienceConfig($experience_id): \Crossly\Model\Common\WorldExperienceConfigResponse
+updateWorldExperienceConfig($experience_id, $update_world_experience_config_request): \Crossly\Model\Common\WorldExperienceConfigResponse
 ```
 
 Save the whole config document. Running servers get it within seconds (ConfigService.Changed). baseVersion guards against overwriting a newer save (409).
@@ -6403,9 +6799,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$update_world_experience_config_request = new \Crossly\Model\World\UpdateWorldExperienceConfigRequest(); // \Crossly\Model\World\UpdateWorldExperienceConfigRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceConfig($experience_id);
+    $result = $apiInstance->updateWorldExperienceConfig($experience_id, $update_world_experience_config_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldExperienceConfig: ', $e->getMessage(), PHP_EOL;
@@ -6417,6 +6814,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **update_world_experience_config_request** | **\Crossly\Model\World\UpdateWorldExperienceConfigRequest**|  | [optional]
 
 ### Return type
 
@@ -6428,7 +6826,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6437,7 +6835,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceConfigValue()`
 
 ```php
-updateWorldExperienceConfigValue($experience_id): \Crossly\Model\Common\WorldExperienceConfigResponse
+updateWorldExperienceConfigValue($experience_id, $update_world_experience_config_value_request): \Crossly\Model\Common\WorldExperienceConfigResponse
 ```
 
 Set and/or remove individual config keys.
@@ -6460,9 +6858,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$update_world_experience_config_value_request = new \Crossly\Model\World\UpdateWorldExperienceConfigValueRequest(); // \Crossly\Model\World\UpdateWorldExperienceConfigValueRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceConfigValue($experience_id);
+    $result = $apiInstance->updateWorldExperienceConfigValue($experience_id, $update_world_experience_config_value_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldExperienceConfigValue: ', $e->getMessage(), PHP_EOL;
@@ -6474,6 +6873,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **update_world_experience_config_value_request** | **\Crossly\Model\World\UpdateWorldExperienceConfigValueRequest**|  | [optional]
 
 ### Return type
 
@@ -6485,7 +6885,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6494,7 +6894,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceEvent()`
 
 ```php
-updateWorldExperienceEvent($experience_id, $event_id): \Crossly\Model\Common\WorldExperienceEventResponse
+updateWorldExperienceEvent($experience_id, $event_id, $update_world_experience_event_request): \Crossly\Model\Common\WorldExperienceEventResponse
 ```
 
 Reschedule or change a scheduled event; a live event may only move its end.
@@ -6518,9 +6918,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
 );
 $experience_id = 'experience_id_example'; // string
 $event_id = 'event_id_example'; // string
+$update_world_experience_event_request = new \Crossly\Model\World\UpdateWorldExperienceEventRequest(); // \Crossly\Model\World\UpdateWorldExperienceEventRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceEvent($experience_id, $event_id);
+    $result = $apiInstance->updateWorldExperienceEvent($experience_id, $event_id, $update_world_experience_event_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldExperienceEvent: ', $e->getMessage(), PHP_EOL;
@@ -6533,6 +6934,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **event_id** | **string**|  |
+ **update_world_experience_event_request** | **\Crossly\Model\World\UpdateWorldExperienceEventRequest**|  | [optional]
 
 ### Return type
 
@@ -6544,7 +6946,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6553,7 +6955,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceExperiment()`
 
 ```php
-updateWorldExperienceExperiment($experience_id, $experiment_id): \Crossly\Model\Common\WorldExperienceExperimentResponse
+updateWorldExperienceExperiment($experience_id, $experiment_id, $update_world_experience_experiment_request): \Crossly\Model\Common\WorldExperienceExperimentResponse
 ```
 
 Edit a draft (a running experiment may only rename or reword).
@@ -6577,9 +6979,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
 );
 $experience_id = 'experience_id_example'; // string
 $experiment_id = 'experiment_id_example'; // string
+$update_world_experience_experiment_request = new \Crossly\Model\World\UpdateWorldExperienceExperimentRequest(); // \Crossly\Model\World\UpdateWorldExperienceExperimentRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceExperiment($experience_id, $experiment_id);
+    $result = $apiInstance->updateWorldExperienceExperiment($experience_id, $experiment_id, $update_world_experience_experiment_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldExperienceExperiment: ', $e->getMessage(), PHP_EOL;
@@ -6592,6 +6995,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **experiment_id** | **string**|  |
+ **update_world_experience_experiment_request** | **\Crossly\Model\World\UpdateWorldExperienceExperimentRequest**|  | [optional]
 
 ### Return type
 
@@ -6603,7 +7007,66 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateWorldExperienceLocalization()`
+
+```php
+updateWorldExperienceLocalization($experience_id, $update_world_experience_localization_request): \Crossly\Model\Common\WorldExperienceLocalizationResponse
+```
+
+Save languages: { locales: { es: { name, description, strings: { \"shop.title\": \"Tienda\" } } } }. Each language sent replaces that language; the rest stay. English holds the source string table (its name and description are the Details).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\WorldsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$experience_id = 'experience_id_example'; // string
+$update_world_experience_localization_request = new \Crossly\Model\World\UpdateWorldExperienceLocalizationRequest(); // \Crossly\Model\World\UpdateWorldExperienceLocalizationRequest
+
+try {
+    $result = $apiInstance->updateWorldExperienceLocalization($experience_id, $update_world_experience_localization_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WorldsApi->updateWorldExperienceLocalization: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experience_id** | **string**|  |
+ **update_world_experience_localization_request** | **\Crossly\Model\World\UpdateWorldExperienceLocalizationRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Common\WorldExperienceLocalizationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6612,7 +7075,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceMaturity()`
 
 ```php
-updateWorldExperienceMaturity($experience_id): \Crossly\Model\World\UpdateWorldExperienceMaturityResponse
+updateWorldExperienceMaturity($experience_id, $create_world_rating_compute_request): \Crossly\Model\World\UpdateWorldExperienceMaturityResponse
 ```
 
 Answer the questionnaire: { answers }. A stricter rating applies now; a looser or first Mature rating waits for the next reviewed publish (takesEffect).
@@ -6635,9 +7098,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_rating_compute_request = new \Crossly\Model\World\CreateWorldRatingComputeRequest(); // \Crossly\Model\World\CreateWorldRatingComputeRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceMaturity($experience_id);
+    $result = $apiInstance->updateWorldExperienceMaturity($experience_id, $create_world_rating_compute_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldExperienceMaturity: ', $e->getMessage(), PHP_EOL;
@@ -6649,6 +7113,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_rating_compute_request** | **\Crossly\Model\World\CreateWorldRatingComputeRequest**|  | [optional]
 
 ### Return type
 
@@ -6660,7 +7125,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6669,7 +7134,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperiencePlace()`
 
 ```php
-updateWorldExperiencePlace($experience_id, $place_id): \Crossly\Model\Common\WorldExperiencePlaceResponse
+updateWorldExperiencePlace($experience_id, $place_id, $create_world_experience_place_request): \Crossly\Model\Common\WorldExperiencePlaceResponse
 ```
 
 Place settings: name, max players (1-50), fill target, social slots, empty shutdown.
@@ -6693,9 +7158,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$create_world_experience_place_request = new \Crossly\Model\World\CreateWorldExperiencePlaceRequest(); // \Crossly\Model\World\CreateWorldExperiencePlaceRequest
 
 try {
-    $result = $apiInstance->updateWorldExperiencePlace($experience_id, $place_id);
+    $result = $apiInstance->updateWorldExperiencePlace($experience_id, $place_id, $create_world_experience_place_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldExperiencePlace: ', $e->getMessage(), PHP_EOL;
@@ -6708,6 +7174,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **create_world_experience_place_request** | **\Crossly\Model\World\CreateWorldExperiencePlaceRequest**|  | [optional]
 
 ### Return type
 
@@ -6719,7 +7186,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6728,7 +7195,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperiencePlaceDraft()`
 
 ```php
-updateWorldExperiencePlaceDraft($experience_id, $place_id): \Crossly\Model\World\GetWorldExperiencePlaceDraftResponse
+updateWorldExperiencePlaceDraft($experience_id, $place_id, $update_world_experience_place_draft_request): \Crossly\Model\World\GetWorldExperiencePlaceDraftResponse
 ```
 
 Save the draft. baseRevision is the revision you loaded (0 for none); a newer save elsewhere answers 409 draft_conflict.
@@ -6752,9 +7219,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$update_world_experience_place_draft_request = new \Crossly\Model\World\UpdateWorldExperiencePlaceDraftRequest(); // \Crossly\Model\World\UpdateWorldExperiencePlaceDraftRequest
 
 try {
-    $result = $apiInstance->updateWorldExperiencePlaceDraft($experience_id, $place_id);
+    $result = $apiInstance->updateWorldExperiencePlaceDraft($experience_id, $place_id, $update_world_experience_place_draft_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldExperiencePlaceDraft: ', $e->getMessage(), PHP_EOL;
@@ -6767,6 +7235,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **update_world_experience_place_draft_request** | **\Crossly\Model\World\UpdateWorldExperiencePlaceDraftRequest**|  | [optional]
 
 ### Return type
 
@@ -6778,7 +7247,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6787,7 +7256,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperiencePlaceVersionNote()`
 
 ```php
-updateWorldExperiencePlaceVersionNote($experience_id, $place_id, $version_id): \Crossly\Model\World\UpdateWorldExperiencePlaceVersionNoteResponse
+updateWorldExperiencePlaceVersionNote($experience_id, $place_id, $version_id, $update_world_experience_place_version_note_request): \Crossly\Model\World\UpdateWorldExperiencePlaceVersionNoteResponse
 ```
 
 Edit a release version's changelog (the game page's What's new): { notes } up to 2000 characters.
@@ -6812,9 +7281,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
 $version_id = 'version_id_example'; // string
+$update_world_experience_place_version_note_request = new \Crossly\Model\World\UpdateWorldExperiencePlaceVersionNoteRequest(); // \Crossly\Model\World\UpdateWorldExperiencePlaceVersionNoteRequest
 
 try {
-    $result = $apiInstance->updateWorldExperiencePlaceVersionNote($experience_id, $place_id, $version_id);
+    $result = $apiInstance->updateWorldExperiencePlaceVersionNote($experience_id, $place_id, $version_id, $update_world_experience_place_version_note_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldExperiencePlaceVersionNote: ', $e->getMessage(), PHP_EOL;
@@ -6828,6 +7298,7 @@ Name | Type | Description  | Notes
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
  **version_id** | **string**|  |
+ **update_world_experience_place_version_note_request** | **\Crossly\Model\World\UpdateWorldExperiencePlaceVersionNoteRequest**|  | [optional]
 
 ### Return type
 
@@ -6839,7 +7310,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6848,7 +7319,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperiencePublish()`
 
 ```php
-updateWorldExperiencePublish($experience_id, $request_id): \Crossly\Model\Common\WorldExperienceResponse2
+updateWorldExperiencePublish($experience_id, $request_id, $update_world_experience_publish_request): \Crossly\Model\Common\WorldExperienceResponse2
 ```
 
 Steps 2–5: details, rating questionnaire answers, access (private | friends | unlisted | public), money review acknowledgement.
@@ -6872,9 +7343,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
 );
 $experience_id = 'experience_id_example'; // string
 $request_id = 'request_id_example'; // string
+$update_world_experience_publish_request = new \Crossly\Model\World\UpdateWorldExperiencePublishRequest(); // \Crossly\Model\World\UpdateWorldExperiencePublishRequest
 
 try {
-    $result = $apiInstance->updateWorldExperiencePublish($experience_id, $request_id);
+    $result = $apiInstance->updateWorldExperiencePublish($experience_id, $request_id, $update_world_experience_publish_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldExperiencePublish: ', $e->getMessage(), PHP_EOL;
@@ -6887,6 +7359,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **request_id** | **string**|  |
+ **update_world_experience_publish_request** | **\Crossly\Model\World\UpdateWorldExperiencePublishRequest**|  | [optional]
 
 ### Return type
 
@@ -6898,7 +7371,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6907,7 +7380,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceShowcase()`
 
 ```php
-updateWorldExperienceShowcase($experience_id): \Crossly\Model\World\UpdateWorldExperienceShowcaseResponse
+updateWorldExperienceShowcase($experience_id, $update_brand_drop_listing_request): \Crossly\Model\World\UpdateWorldExperienceShowcaseResponse
 ```
 
 Set the showcased listings: { listingIds } (Crossly shop slugs of the owner's live listings, max 12, in order).
@@ -6930,9 +7403,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$update_brand_drop_listing_request = new \Crossly\Model\Brand\UpdateBrandDropListingRequest(); // \Crossly\Model\Brand\UpdateBrandDropListingRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceShowcase($experience_id);
+    $result = $apiInstance->updateWorldExperienceShowcase($experience_id, $update_brand_drop_listing_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldExperienceShowcase: ', $e->getMessage(), PHP_EOL;
@@ -6944,6 +7418,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **update_brand_drop_listing_request** | **\Crossly\Model\Brand\UpdateBrandDropListingRequest**|  | [optional]
 
 ### Return type
 
@@ -6955,7 +7430,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6964,7 +7439,7 @@ Name | Type | Description  | Notes
 ## `updateWorldFavorite()`
 
 ```php
-updateWorldFavorite(): \Crossly\Model\Common\WorldResponse3
+updateWorldFavorite($update_world_favorite_request): \Crossly\Model\Common\WorldResponse3
 ```
 
 Favourite or un-favourite an experience (idempotent).
@@ -6986,9 +7461,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_world_favorite_request = new \Crossly\Model\World\UpdateWorldFavoriteRequest(); // \Crossly\Model\World\UpdateWorldFavoriteRequest
 
 try {
-    $result = $apiInstance->updateWorldFavorite();
+    $result = $apiInstance->updateWorldFavorite($update_world_favorite_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldFavorite: ', $e->getMessage(), PHP_EOL;
@@ -6997,7 +7473,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_world_favorite_request** | **\Crossly\Model\World\UpdateWorldFavoriteRequest**|  | [optional]
 
 ### Return type
 
@@ -7009,7 +7487,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -7018,7 +7496,7 @@ This endpoint does not need any parameter.
 ## `updateWorldMature()`
 
 ```php
-updateWorldMature(): \Crossly\Model\World\GetWorldMatureResponse
+updateWorldMature($update_world_mature_request): \Crossly\Model\World\GetWorldMatureResponse
 ```
 
 Switch \"Show Mature experiences\" on or off: { showMature }. On is refused while a final step blocks (too young, region, parental controls, safety hold); it never skips the ID check.
@@ -7040,9 +7518,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_world_mature_request = new \Crossly\Model\World\UpdateWorldMatureRequest(); // \Crossly\Model\World\UpdateWorldMatureRequest
 
 try {
-    $result = $apiInstance->updateWorldMature();
+    $result = $apiInstance->updateWorldMature($update_world_mature_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldMature: ', $e->getMessage(), PHP_EOL;
@@ -7051,7 +7530,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_world_mature_request** | **\Crossly\Model\World\UpdateWorldMatureRequest**|  | [optional]
 
 ### Return type
 
@@ -7063,7 +7544,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -7072,7 +7553,7 @@ This endpoint does not need any parameter.
 ## `updateWorldMePref()`
 
 ```php
-updateWorldMePref(): \Crossly\Model\World\GetWorldMePrefResponse
+updateWorldMePref($update_world_me_pref_request): \Crossly\Model\World\GetWorldMePrefResponse
 ```
 
 Set your Crossly Carnival choices.
@@ -7094,9 +7575,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_world_me_pref_request = new \Crossly\Model\World\UpdateWorldMePrefRequest(); // \Crossly\Model\World\UpdateWorldMePrefRequest
 
 try {
-    $result = $apiInstance->updateWorldMePref();
+    $result = $apiInstance->updateWorldMePref($update_world_me_pref_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldMePref: ', $e->getMessage(), PHP_EOL;
@@ -7105,7 +7587,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_world_me_pref_request** | **\Crossly\Model\World\UpdateWorldMePrefRequest**|  | [optional]
 
 ### Return type
 
@@ -7117,7 +7601,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -7126,7 +7610,7 @@ This endpoint does not need any parameter.
 ## `updateWorldParentalChildren()`
 
 ```php
-updateWorldParentalChildren($child_id): \Crossly\Model\Common\WorldParentalResponse
+updateWorldParentalChildren($child_id, $update_world_parental_children_request): \Crossly\Model\Common\WorldParentalResponse
 ```
 
 Change a linked account's limits with your PIN: { pin, settings: { maxRating: everyone|teen, chat: on|friends|off, monthlySpendLimitCents (0 = no purchases, null = no limit) } }. Enforced server-side at join, chat, the purchase prompt and checkout.
@@ -7149,9 +7633,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $child_id = 'child_id_example'; // string
+$update_world_parental_children_request = new \Crossly\Model\World\UpdateWorldParentalChildrenRequest(); // \Crossly\Model\World\UpdateWorldParentalChildrenRequest
 
 try {
-    $result = $apiInstance->updateWorldParentalChildren($child_id);
+    $result = $apiInstance->updateWorldParentalChildren($child_id, $update_world_parental_children_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldParentalChildren: ', $e->getMessage(), PHP_EOL;
@@ -7163,6 +7648,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **child_id** | **string**|  |
+ **update_world_parental_children_request** | **\Crossly\Model\World\UpdateWorldParentalChildrenRequest**|  | [optional]
 
 ### Return type
 
@@ -7174,7 +7660,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -7183,7 +7669,7 @@ Name | Type | Description  | Notes
 ## `updateWorldVote()`
 
 ```php
-updateWorldVote(): \Crossly\Model\Common\WorldResponse3
+updateWorldVote($update_world_vote_request): \Crossly\Model\Common\WorldResponse3
 ```
 
 Thumbs up, down, or null to withdraw: one vote per player per experience, counted only after 10 minutes of play (403 vote_needs_playtime before). A light ranking signal.
@@ -7205,9 +7691,10 @@ $apiInstance = new Crossly\Api\WorldsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_world_vote_request = new \Crossly\Model\World\UpdateWorldVoteRequest(); // \Crossly\Model\World\UpdateWorldVoteRequest
 
 try {
-    $result = $apiInstance->updateWorldVote();
+    $result = $apiInstance->updateWorldVote($update_world_vote_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsApi->updateWorldVote: ', $e->getMessage(), PHP_EOL;
@@ -7216,7 +7703,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_world_vote_request** | **\Crossly\Model\World\UpdateWorldVoteRequest**|  | [optional]
 
 ### Return type
 
@@ -7228,7 +7717,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

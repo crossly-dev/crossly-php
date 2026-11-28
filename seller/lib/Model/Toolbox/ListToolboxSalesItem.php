@@ -193,9 +193,9 @@ class ListToolboxSalesItem implements ModelInterface, ArrayAccess, \JsonSerializ
         return self::$openAPIModelName;
     }
 
+    const STATUS_EXPIRED = 'expired';
     const STATUS_CANCELLED = 'cancelled';
     const STATUS_OPEN = 'open';
-    const STATUS_EXPIRED = 'expired';
     const STATUS_REFUNDED = 'refunded';
     const STATUS_PAID = 'paid';
     const STATUS_REVOKED = 'revoked';
@@ -209,9 +209,9 @@ class ListToolboxSalesItem implements ModelInterface, ArrayAccess, \JsonSerializ
     public function getStatusAllowableValues()
     {
         return [
+            self::STATUS_EXPIRED,
             self::STATUS_CANCELLED,
             self::STATUS_OPEN,
-            self::STATUS_EXPIRED,
             self::STATUS_REFUNDED,
             self::STATUS_PAID,
             self::STATUS_REVOKED,

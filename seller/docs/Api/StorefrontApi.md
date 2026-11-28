@@ -24,7 +24,7 @@ Method | HTTP request | Description
 [**getStorefront()**](StorefrontApi.md#getStorefront) | **GET** /v1/storefront | Your storefront design: banner, logo, tagline, bio, theme, SEO title and description, social links, and whether it is published.
 [**getStorefrontMerch()**](StorefrontApi.md#getStorefrontMerch) | **GET** /v1/storefront/merch | Your store&#39;s live listings by tag, category, condition and brand, with the price range: what product sources can select.
 [**getStorefrontProfile()**](StorefrontApi.md#getStorefrontProfile) | **GET** /v1/storefront/profile | Your shop profile (the Crossly Shop page): banner, logo, tagline, bio, accent, announcement, shelves, blocks and All items options.
-[**getStorefrontShipping()**](StorefrontApi.md#getStorefrontShipping) | **GET** /v1/storefront/shipping | Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
+[**getStorefrontShipping()**](StorefrontApi.md#getStorefrontShipping) | **GET** /v1/storefront/shipping | Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
 [**getStorefrontSite()**](StorefrontApi.md#getStorefrontSite) | **GET** /v1/storefront/site | Your store website: the draft design, what is live, when each changed, whether the site is switched on, and its custom domain.
 [**getStorefrontTradeSite()**](StorefrontApi.md#getStorefrontTradeSite) | **GET** /v1/storefront/trade-site | Your store&#39;s trade (wholesale) site at /site/:slug/trade: the draft, what is live, whether it is on and its gating (public | prices_private | approved_only).
 [**listStorefrontHighlights()**](StorefrontApi.md#listStorefrontHighlights) | **GET** /v1/storefront/highlights | Your store’s story highlights in display order, each with its saved stories (media, overlays, product tie-in, when posted). Empty highlights included.
@@ -38,7 +38,7 @@ Method | HTTP request | Description
 [**updateStorefrontProfile()**](StorefrontApi.md#updateStorefrontProfile) | **PUT** /v1/storefront/profile | Replace your shop profile (a complete ShopProfile). Saved straight away.
 [**updateStorefrontSection()**](StorefrontApi.md#updateStorefrontSection) | **PATCH** /v1/storefront/sections/{id} | Rename, show/hide, refill (listings shelves) or reconfigure a section.
 [**updateStorefrontSectionReorder()**](StorefrontApi.md#updateStorefrontSectionReorder) | **PUT** /v1/storefront/sections/reorder | Set the section order in one atomic call: every section id, top to bottom.
-[**updateStorefrontShipping()**](StorefrontApi.md#updateStorefrontShipping) | **PUT** /v1/storefront/shipping | Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
+[**updateStorefrontShipping()**](StorefrontApi.md#updateStorefrontShipping) | **PUT** /v1/storefront/shipping | Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
 [**updateStorefrontSiteDraft()**](StorefrontApi.md#updateStorefrontSiteDraft) | **PUT** /v1/storefront/site/draft | Save the website draft (a complete SiteDesign). Validated strictly (a bad field is a 400 naming its path) and sanitized; buyers see nothing until you publish.
 [**updateStorefrontSiteEnabled()**](StorefrontApi.md#updateStorefrontSiteEnabled) | **PUT** /v1/storefront/site/enabled | Switch the website on or off. On requires a publish first; off makes /site/:slug 404 and the custom domain show the shop profile.
 [**updateStorefrontTradeSiteDraft()**](StorefrontApi.md#updateStorefrontTradeSiteDraft) | **PUT** /v1/storefront/trade-site/draft | Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
@@ -49,7 +49,7 @@ Method | HTTP request | Description
 ## `createStorefrontHighlight()`
 
 ```php
-createStorefrontHighlight(): \Crossly\Model\Storefront\CreateStorefrontHighlightResponse
+createStorefrontHighlight($create_storefront_highlight_request): \Crossly\Model\Storefront\CreateStorefrontHighlightResponse
 ```
 
 Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store.
@@ -71,9 +71,10 @@ $apiInstance = new Crossly\Api\StorefrontApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_storefront_highlight_request = new \Crossly\Model\Storefront\CreateStorefrontHighlightRequest(); // \Crossly\Model\Storefront\CreateStorefrontHighlightRequest
 
 try {
-    $result = $apiInstance->createStorefrontHighlight();
+    $result = $apiInstance->createStorefrontHighlight($create_storefront_highlight_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontApi->createStorefrontHighlight: ', $e->getMessage(), PHP_EOL;
@@ -82,7 +83,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_storefront_highlight_request** | **\Crossly\Model\Storefront\CreateStorefrontHighlightRequest**|  | [optional]
 
 ### Return type
 
@@ -94,7 +97,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -103,7 +106,7 @@ This endpoint does not need any parameter.
 ## `createStorefrontHighlightItem()`
 
 ```php
-createStorefrontHighlightItem($id): \Crossly\Model\Common\StorefrontHighlightResponse
+createStorefrontHighlightItem($id, $create_storefront_highlight_item_request): \Crossly\Model\Common\StorefrontHighlightResponse
 ```
 
 Save stories into a highlight (appended in the order given). Each is copied, so it stays after the story expires. A story already in the highlight is skipped.
@@ -126,9 +129,10 @@ $apiInstance = new Crossly\Api\StorefrontApi(
     $config
 );
 $id = 'id_example'; // string
+$create_storefront_highlight_item_request = new \Crossly\Model\Storefront\CreateStorefrontHighlightItemRequest(); // \Crossly\Model\Storefront\CreateStorefrontHighlightItemRequest
 
 try {
-    $result = $apiInstance->createStorefrontHighlightItem($id);
+    $result = $apiInstance->createStorefrontHighlightItem($id, $create_storefront_highlight_item_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontApi->createStorefrontHighlightItem: ', $e->getMessage(), PHP_EOL;
@@ -140,6 +144,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_storefront_highlight_item_request** | **\Crossly\Model\Storefront\CreateStorefrontHighlightItemRequest**|  | [optional]
 
 ### Return type
 
@@ -151,7 +156,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -214,7 +219,7 @@ This endpoint does not need any parameter.
 ## `createStorefrontSection()`
 
 ```php
-createStorefrontSection(): \Crossly\Model\Common\StorefrontSectionResponse
+createStorefrontSection($create_storefront_section_request): \Crossly\Model\Common\StorefrontSectionResponse
 ```
 
 Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config.
@@ -236,9 +241,10 @@ $apiInstance = new Crossly\Api\StorefrontApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_storefront_section_request = new \Crossly\Model\Storefront\CreateStorefrontSectionRequest(); // \Crossly\Model\Storefront\CreateStorefrontSectionRequest
 
 try {
-    $result = $apiInstance->createStorefrontSection();
+    $result = $apiInstance->createStorefrontSection($create_storefront_section_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontApi->createStorefrontSection: ', $e->getMessage(), PHP_EOL;
@@ -247,7 +253,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_storefront_section_request** | **\Crossly\Model\Storefront\CreateStorefrontSectionRequest**|  | [optional]
 
 ### Return type
 
@@ -259,7 +267,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -595,7 +603,7 @@ Name | Type | Description  | Notes
 ## `createStorefrontTradeSitePublish()`
 
 ```php
-createStorefrontTradeSitePublish(): \Crossly\Model\Common\StorefrontResponse2
+createStorefrontTradeSitePublish($create_storefront_trade_site_publish_request): \Crossly\Model\Common\StorefrontResponse2
 ```
 
 Publish the trade site draft (a version is kept).
@@ -617,9 +625,10 @@ $apiInstance = new Crossly\Api\StorefrontApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_storefront_trade_site_publish_request = new \Crossly\Model\Storefront\CreateStorefrontTradeSitePublishRequest(); // \Crossly\Model\Storefront\CreateStorefrontTradeSitePublishRequest
 
 try {
-    $result = $apiInstance->createStorefrontTradeSitePublish();
+    $result = $apiInstance->createStorefrontTradeSitePublish($create_storefront_trade_site_publish_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontApi->createStorefrontTradeSitePublish: ', $e->getMessage(), PHP_EOL;
@@ -628,7 +637,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_storefront_trade_site_publish_request** | **\Crossly\Model\Storefront\CreateStorefrontTradeSitePublishRequest**|  | [optional]
 
 ### Return type
 
@@ -640,7 +651,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -649,7 +660,7 @@ This endpoint does not need any parameter.
 ## `createStorefrontTradeSiteResolve()`
 
 ```php
-createStorefrontTradeSiteResolve(): \Crossly\Model\Storefront\CreateStorefrontSiteResolveResponse
+createStorefrontTradeSiteResolve($create_storefront_trade_site_resolve_request): \Crossly\Model\Storefront\CreateStorefrontSiteResolveResponse
 ```
 
 The listings a ListingSource selects on your trade site: only items in your active wholesale catalogs (narrowed further by source.catalogIds), and how many match.
@@ -671,9 +682,10 @@ $apiInstance = new Crossly\Api\StorefrontApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_storefront_trade_site_resolve_request = new \Crossly\Model\Storefront\CreateStorefrontTradeSiteResolveRequest(); // \Crossly\Model\Storefront\CreateStorefrontTradeSiteResolveRequest
 
 try {
-    $result = $apiInstance->createStorefrontTradeSiteResolve();
+    $result = $apiInstance->createStorefrontTradeSiteResolve($create_storefront_trade_site_resolve_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontApi->createStorefrontTradeSiteResolve: ', $e->getMessage(), PHP_EOL;
@@ -682,7 +694,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_storefront_trade_site_resolve_request** | **\Crossly\Model\Storefront\CreateStorefrontTradeSiteResolveRequest**|  | [optional]
 
 ### Return type
 
@@ -694,7 +708,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -703,7 +717,7 @@ This endpoint does not need any parameter.
 ## `createStorefrontTradeSiteStarter()`
 
 ```php
-createStorefrontTradeSiteStarter(): \Crossly\Model\Common\StorefrontResponse2
+createStorefrontTradeSiteStarter($create_storefront_trade_site_starter_request): \Crossly\Model\Common\StorefrontResponse2
 ```
 
 Replace the trade site draft with a trade starter (trade_classic, trade_line_sheet, trade_brand_house, trade_apply_first). The current draft is kept as a version first.
@@ -725,9 +739,10 @@ $apiInstance = new Crossly\Api\StorefrontApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_storefront_trade_site_starter_request = new \Crossly\Model\Storefront\CreateStorefrontTradeSiteStarterRequest(); // \Crossly\Model\Storefront\CreateStorefrontTradeSiteStarterRequest
 
 try {
-    $result = $apiInstance->createStorefrontTradeSiteStarter();
+    $result = $apiInstance->createStorefrontTradeSiteStarter($create_storefront_trade_site_starter_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontApi->createStorefrontTradeSiteStarter: ', $e->getMessage(), PHP_EOL;
@@ -736,7 +751,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_storefront_trade_site_starter_request** | **\Crossly\Model\Storefront\CreateStorefrontTradeSiteStarterRequest**|  | [optional]
 
 ### Return type
 
@@ -748,7 +765,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1149,7 +1166,7 @@ This endpoint does not need any parameter.
 getStorefrontShipping(): \Crossly\Model\Storefront\GetStorefrontShippingResponse
 ```
 
-Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
+Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
 
 ### Example
 
@@ -1470,7 +1487,7 @@ This endpoint does not need any parameter.
 ## `listStorefrontStoryArchive()`
 
 ```php
-listStorefrontStoryArchive(): \Crossly\Model\Storefront\ListStorefrontStoryArchiveResponse
+listStorefrontStoryArchive($before, $limit): \Crossly\Model\Storefront\ListStorefrontStoryArchiveResponse
 ```
 
 Your stories, live and expired, newest first: what can be saved to a highlight. Paginated: pass before = meta.nextCursor of the previous page.
@@ -1492,9 +1509,11 @@ $apiInstance = new Crossly\Api\StorefrontApi(
     new GuzzleHttp\Client(),
     $config
 );
+$before = 'before_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listStorefrontStoryArchive();
+    $result = $apiInstance->listStorefrontStoryArchive($before, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontApi->listStorefrontStoryArchive: ', $e->getMessage(), PHP_EOL;
@@ -1503,7 +1522,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **before** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -1524,7 +1546,7 @@ This endpoint does not need any parameter.
 ## `updateStorefront()`
 
 ```php
-updateStorefront(): \Crossly\Model\Storefront\GetStorefrontResponse
+updateStorefront($update_storefront_request): \Crossly\Model\Storefront\GetStorefrontResponse
 ```
 
 Update your storefront design. Omitted fields are unchanged, null clears. published=false keeps the design as a draft and buyers see the standard storefront.
@@ -1546,9 +1568,10 @@ $apiInstance = new Crossly\Api\StorefrontApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_storefront_request = new \Crossly\Model\Storefront\UpdateStorefrontRequest(); // \Crossly\Model\Storefront\UpdateStorefrontRequest
 
 try {
-    $result = $apiInstance->updateStorefront();
+    $result = $apiInstance->updateStorefront($update_storefront_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontApi->updateStorefront: ', $e->getMessage(), PHP_EOL;
@@ -1557,7 +1580,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_storefront_request** | **\Crossly\Model\Storefront\UpdateStorefrontRequest**|  | [optional]
 
 ### Return type
 
@@ -1569,7 +1594,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1578,7 +1603,7 @@ This endpoint does not need any parameter.
 ## `updateStorefrontHighlight()`
 
 ```php
-updateStorefrontHighlight($id): \Crossly\Model\Common\StorefrontHighlightResponse
+updateStorefrontHighlight($id, $update_storefront_highlight_request): \Crossly\Model\Common\StorefrontHighlightResponse
 ```
 
 Rename a highlight or change its cover (coverUrl null = use the first story).
@@ -1601,9 +1626,10 @@ $apiInstance = new Crossly\Api\StorefrontApi(
     $config
 );
 $id = 'id_example'; // string
+$update_storefront_highlight_request = new \Crossly\Model\Storefront\UpdateStorefrontHighlightRequest(); // \Crossly\Model\Storefront\UpdateStorefrontHighlightRequest
 
 try {
-    $result = $apiInstance->updateStorefrontHighlight($id);
+    $result = $apiInstance->updateStorefrontHighlight($id, $update_storefront_highlight_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontApi->updateStorefrontHighlight: ', $e->getMessage(), PHP_EOL;
@@ -1615,6 +1641,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_storefront_highlight_request** | **\Crossly\Model\Storefront\UpdateStorefrontHighlightRequest**|  | [optional]
 
 ### Return type
 
@@ -1626,7 +1653,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1635,7 +1662,7 @@ Name | Type | Description  | Notes
 ## `updateStorefrontHighlightItemOrder()`
 
 ```php
-updateStorefrontHighlightItemOrder($id): \Crossly\Model\Common\StorefrontHighlightResponse
+updateStorefrontHighlightItemOrder($id, $create_listing_by_id_request): \Crossly\Model\Common\StorefrontHighlightResponse
 ```
 
 Set the order of a highlight’s saved stories: every item id, first to last.
@@ -1658,9 +1685,10 @@ $apiInstance = new Crossly\Api\StorefrontApi(
     $config
 );
 $id = 'id_example'; // string
+$create_listing_by_id_request = new \Crossly\Model\Listing\CreateListingByIdRequest(); // \Crossly\Model\Listing\CreateListingByIdRequest
 
 try {
-    $result = $apiInstance->updateStorefrontHighlightItemOrder($id);
+    $result = $apiInstance->updateStorefrontHighlightItemOrder($id, $create_listing_by_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontApi->updateStorefrontHighlightItemOrder: ', $e->getMessage(), PHP_EOL;
@@ -1672,6 +1700,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_listing_by_id_request** | **\Crossly\Model\Listing\CreateListingByIdRequest**|  | [optional]
 
 ### Return type
 
@@ -1683,7 +1712,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1692,7 +1721,7 @@ Name | Type | Description  | Notes
 ## `updateStorefrontHighlightOrder()`
 
 ```php
-updateStorefrontHighlightOrder(): \Crossly\Model\Storefront\ListStorefrontHighlightsResponse
+updateStorefrontHighlightOrder($create_listing_by_id_request): \Crossly\Model\Storefront\ListStorefrontHighlightsResponse
 ```
 
 Set the highlight order in one call: every highlight id, first to last.
@@ -1714,9 +1743,10 @@ $apiInstance = new Crossly\Api\StorefrontApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_by_id_request = new \Crossly\Model\Listing\CreateListingByIdRequest(); // \Crossly\Model\Listing\CreateListingByIdRequest
 
 try {
-    $result = $apiInstance->updateStorefrontHighlightOrder();
+    $result = $apiInstance->updateStorefrontHighlightOrder($create_listing_by_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontApi->updateStorefrontHighlightOrder: ', $e->getMessage(), PHP_EOL;
@@ -1725,7 +1755,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_by_id_request** | **\Crossly\Model\Listing\CreateListingByIdRequest**|  | [optional]
 
 ### Return type
 
@@ -1737,7 +1769,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1800,7 +1832,7 @@ This endpoint does not need any parameter.
 ## `updateStorefrontSection()`
 
 ```php
-updateStorefrontSection($id): \Crossly\Model\Common\StorefrontSectionResponse
+updateStorefrontSection($id, $update_storefront_section_request): \Crossly\Model\Common\StorefrontSectionResponse
 ```
 
 Rename, show/hide, refill (listings shelves) or reconfigure a section.
@@ -1823,9 +1855,10 @@ $apiInstance = new Crossly\Api\StorefrontApi(
     $config
 );
 $id = 'id_example'; // string
+$update_storefront_section_request = new \Crossly\Model\Storefront\UpdateStorefrontSectionRequest(); // \Crossly\Model\Storefront\UpdateStorefrontSectionRequest
 
 try {
-    $result = $apiInstance->updateStorefrontSection($id);
+    $result = $apiInstance->updateStorefrontSection($id, $update_storefront_section_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontApi->updateStorefrontSection: ', $e->getMessage(), PHP_EOL;
@@ -1837,6 +1870,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_storefront_section_request** | **\Crossly\Model\Storefront\UpdateStorefrontSectionRequest**|  | [optional]
 
 ### Return type
 
@@ -1848,7 +1882,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1857,7 +1891,7 @@ Name | Type | Description  | Notes
 ## `updateStorefrontSectionReorder()`
 
 ```php
-updateStorefrontSectionReorder(): \Crossly\Model\Common\StorefrontResponse4
+updateStorefrontSectionReorder($create_listing_by_id_request): \Crossly\Model\Common\StorefrontResponse4
 ```
 
 Set the section order in one atomic call: every section id, top to bottom.
@@ -1879,9 +1913,10 @@ $apiInstance = new Crossly\Api\StorefrontApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_by_id_request = new \Crossly\Model\Listing\CreateListingByIdRequest(); // \Crossly\Model\Listing\CreateListingByIdRequest
 
 try {
-    $result = $apiInstance->updateStorefrontSectionReorder();
+    $result = $apiInstance->updateStorefrontSectionReorder($create_listing_by_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontApi->updateStorefrontSectionReorder: ', $e->getMessage(), PHP_EOL;
@@ -1890,7 +1925,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_by_id_request** | **\Crossly\Model\Listing\CreateListingByIdRequest**|  |
 
 ### Return type
 
@@ -1902,7 +1939,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1911,10 +1948,10 @@ This endpoint does not need any parameter.
 ## `updateStorefrontShipping()`
 
 ```php
-updateStorefrontShipping(): \Crossly\Model\Storefront\GetStorefrontShippingResponse
+updateStorefrontShipping($update_storefront_shipping_request): \Crossly\Model\Storefront\GetStorefrontShippingResponse
 ```
 
-Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
+Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
 
 ### Example
 
@@ -1933,9 +1970,10 @@ $apiInstance = new Crossly\Api\StorefrontApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_storefront_shipping_request = new \Crossly\Model\Storefront\UpdateStorefrontShippingRequest(); // \Crossly\Model\Storefront\UpdateStorefrontShippingRequest
 
 try {
-    $result = $apiInstance->updateStorefrontShipping();
+    $result = $apiInstance->updateStorefrontShipping($update_storefront_shipping_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontApi->updateStorefrontShipping: ', $e->getMessage(), PHP_EOL;
@@ -1944,7 +1982,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_storefront_shipping_request** | **\Crossly\Model\Storefront\UpdateStorefrontShippingRequest**|  |
 
 ### Return type
 
@@ -1956,7 +1996,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2073,7 +2113,7 @@ This endpoint does not need any parameter.
 ## `updateStorefrontTradeSiteDraft()`
 
 ```php
-updateStorefrontTradeSiteDraft(): \Crossly\Model\Common\StorefrontResponse2
+updateStorefrontTradeSiteDraft($update_storefront_trade_site_draft_request): \Crossly\Model\Common\StorefrontResponse2
 ```
 
 Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
@@ -2095,9 +2135,10 @@ $apiInstance = new Crossly\Api\StorefrontApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_storefront_trade_site_draft_request = new \Crossly\Model\Storefront\UpdateStorefrontTradeSiteDraftRequest(); // \Crossly\Model\Storefront\UpdateStorefrontTradeSiteDraftRequest
 
 try {
-    $result = $apiInstance->updateStorefrontTradeSiteDraft();
+    $result = $apiInstance->updateStorefrontTradeSiteDraft($update_storefront_trade_site_draft_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontApi->updateStorefrontTradeSiteDraft: ', $e->getMessage(), PHP_EOL;
@@ -2106,7 +2147,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_storefront_trade_site_draft_request** | **\Crossly\Model\Storefront\UpdateStorefrontTradeSiteDraftRequest**|  | [optional]
 
 ### Return type
 
@@ -2118,7 +2161,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2127,7 +2170,7 @@ This endpoint does not need any parameter.
 ## `updateStorefrontTradeSiteEnabled()`
 
 ```php
-updateStorefrontTradeSiteEnabled(): \Crossly\Model\Common\StorefrontResponse3
+updateStorefrontTradeSiteEnabled($enabled_request): \Crossly\Model\Common\StorefrontResponse3
 ```
 
 Switch the trade site on (needs a publish first) or off.
@@ -2149,9 +2192,10 @@ $apiInstance = new Crossly\Api\StorefrontApi(
     new GuzzleHttp\Client(),
     $config
 );
+$enabled_request = new \Crossly\Model\Common\EnabledRequest(); // \Crossly\Model\Common\EnabledRequest
 
 try {
-    $result = $apiInstance->updateStorefrontTradeSiteEnabled();
+    $result = $apiInstance->updateStorefrontTradeSiteEnabled($enabled_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontApi->updateStorefrontTradeSiteEnabled: ', $e->getMessage(), PHP_EOL;
@@ -2160,7 +2204,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **enabled_request** | **\Crossly\Model\Common\EnabledRequest**|  | [optional]
 
 ### Return type
 
@@ -2172,7 +2218,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2181,7 +2227,7 @@ This endpoint does not need any parameter.
 ## `updateStorefrontTradeSiteGating()`
 
 ```php
-updateStorefrontTradeSiteGating(): \Crossly\Model\Common\StorefrontResponse3
+updateStorefrontTradeSiteGating($update_storefront_trade_site_gating_request): \Crossly\Model\Common\StorefrontResponse3
 ```
 
 Who sees the trade site: public (everyone, with prices), prices_private (everyone, prices for approved buyers) or approved_only (approved buyers; others get the apply page).
@@ -2203,9 +2249,10 @@ $apiInstance = new Crossly\Api\StorefrontApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_storefront_trade_site_gating_request = new \Crossly\Model\Storefront\UpdateStorefrontTradeSiteGatingRequest(); // \Crossly\Model\Storefront\UpdateStorefrontTradeSiteGatingRequest
 
 try {
-    $result = $apiInstance->updateStorefrontTradeSiteGating();
+    $result = $apiInstance->updateStorefrontTradeSiteGating($update_storefront_trade_site_gating_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontApi->updateStorefrontTradeSiteGating: ', $e->getMessage(), PHP_EOL;
@@ -2214,7 +2261,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_storefront_trade_site_gating_request** | **\Crossly\Model\Storefront\UpdateStorefrontTradeSiteGatingRequest**|  | [optional]
 
 ### Return type
 
@@ -2226,7 +2275,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

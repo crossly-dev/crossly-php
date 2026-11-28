@@ -72,6 +72,9 @@ class ListEmailProvidersItem implements ModelInterface, ArrayAccess, \JsonSerial
         'last_tested_at' => '\DateTime',
         'last_test_ok' => 'bool',
         'last_test_error' => 'string',
+        'storefront_id' => 'string',
+        'last_used_at' => '\DateTime',
+        'uses' => 'string[]',
         'created_at' => '\DateTime'
     ];
 
@@ -95,6 +98,9 @@ class ListEmailProvidersItem implements ModelInterface, ArrayAccess, \JsonSerial
         'last_tested_at' => 'date-time',
         'last_test_ok' => null,
         'last_test_error' => null,
+        'storefront_id' => null,
+        'last_used_at' => 'date-time',
+        'uses' => null,
         'created_at' => 'date-time'
     ];
 
@@ -137,6 +143,9 @@ class ListEmailProvidersItem implements ModelInterface, ArrayAccess, \JsonSerial
         'last_tested_at' => 'lastTestedAt',
         'last_test_ok' => 'lastTestOk',
         'last_test_error' => 'lastTestError',
+        'storefront_id' => 'storefrontId',
+        'last_used_at' => 'lastUsedAt',
+        'uses' => 'uses',
         'created_at' => 'createdAt'
     ];
 
@@ -158,6 +167,9 @@ class ListEmailProvidersItem implements ModelInterface, ArrayAccess, \JsonSerial
         'last_tested_at' => 'setLastTestedAt',
         'last_test_ok' => 'setLastTestOk',
         'last_test_error' => 'setLastTestError',
+        'storefront_id' => 'setStorefrontId',
+        'last_used_at' => 'setLastUsedAt',
+        'uses' => 'setUses',
         'created_at' => 'setCreatedAt'
     ];
 
@@ -179,6 +191,9 @@ class ListEmailProvidersItem implements ModelInterface, ArrayAccess, \JsonSerial
         'last_tested_at' => 'getLastTestedAt',
         'last_test_ok' => 'getLastTestOk',
         'last_test_error' => 'getLastTestError',
+        'storefront_id' => 'getStorefrontId',
+        'last_used_at' => 'getLastUsedAt',
+        'uses' => 'getUses',
         'created_at' => 'getCreatedAt'
     ];
 
@@ -251,6 +266,9 @@ class ListEmailProvidersItem implements ModelInterface, ArrayAccess, \JsonSerial
         $this->container['last_tested_at'] = $data['last_tested_at'] ?? null;
         $this->container['last_test_ok'] = $data['last_test_ok'] ?? null;
         $this->container['last_test_error'] = $data['last_test_error'] ?? null;
+        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
+        $this->container['last_used_at'] = $data['last_used_at'] ?? null;
+        $this->container['uses'] = $data['uses'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
     }
 
@@ -283,6 +301,9 @@ class ListEmailProvidersItem implements ModelInterface, ArrayAccess, \JsonSerial
         }
         if ($this->container['is_default'] === null) {
             $invalidProperties[] = "'is_default' can't be null";
+        }
+        if ($this->container['uses'] === null) {
+            $invalidProperties[] = "'uses' can't be null";
         }
         if ($this->container['created_at'] === null) {
             $invalidProperties[] = "'created_at' can't be null";
@@ -579,13 +600,85 @@ class ListEmailProvidersItem implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets last_test_error
      *
-     * @param string|null $last_test_error last_test_error
+     * @param string|null $last_test_error A sanitized line (spec SE4), never the provider's own text.
      *
      * @return self
      */
     public function setLastTestError($last_test_error)
     {
         $this->container['last_test_error'] = $last_test_error;
+
+        return $this;
+    }
+
+    /**
+     * Gets storefront_id
+     *
+     * @return string|null
+     */
+    public function getStorefrontId()
+    {
+        return $this->container['storefront_id'];
+    }
+
+    /**
+     * Sets storefront_id
+     *
+     * @param string|null $storefront_id storefront_id
+     *
+     * @return self
+     */
+    public function setStorefrontId($storefront_id)
+    {
+        $this->container['storefront_id'] = $storefront_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_used_at
+     *
+     * @return \DateTime|null
+     */
+    public function getLastUsedAt()
+    {
+        return $this->container['last_used_at'];
+    }
+
+    /**
+     * Sets last_used_at
+     *
+     * @param \DateTime|null $last_used_at last_used_at
+     *
+     * @return self
+     */
+    public function setLastUsedAt($last_used_at)
+    {
+        $this->container['last_used_at'] = $last_used_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets uses
+     *
+     * @return string[]
+     */
+    public function getUses()
+    {
+        return $this->container['uses'];
+    }
+
+    /**
+     * Sets uses
+     *
+     * @param string[] $uses What it sends (migration 1483; store-send.ts EMAIL_SENDER_USES): lookbooks, and on request invoices, receipts.
+     *
+     * @return self
+     */
+    public function setUses($uses)
+    {
+        $this->container['uses'] = $uses;
 
         return $this;
     }

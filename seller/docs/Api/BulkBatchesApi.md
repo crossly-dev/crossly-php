@@ -74,7 +74,7 @@ This endpoint does not need any parameter.
 ## `createBulkBatchIdentify()`
 
 ```php
-createBulkBatchIdentify($id): \Crossly\Model\Bulk\CreateBulkBatchIdentifyResponse
+createBulkBatchIdentify($id, $create_bulk_batch_identify_request): \Crossly\Model\Bulk\CreateBulkBatchIdentifyResponse
 ```
 
 Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
@@ -97,9 +97,10 @@ $apiInstance = new Crossly\Api\BulkBatchesApi(
     $config
 );
 $id = 'id_example'; // string
+$create_bulk_batch_identify_request = new \Crossly\Model\Bulk\CreateBulkBatchIdentifyRequest(); // \Crossly\Model\Bulk\CreateBulkBatchIdentifyRequest
 
 try {
-    $result = $apiInstance->createBulkBatchIdentify($id);
+    $result = $apiInstance->createBulkBatchIdentify($id, $create_bulk_batch_identify_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BulkBatchesApi->createBulkBatchIdentify: ', $e->getMessage(), PHP_EOL;
@@ -111,6 +112,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_bulk_batch_identify_request** | **\Crossly\Model\Bulk\CreateBulkBatchIdentifyRequest**|  | [optional]
 
 ### Return type
 
@@ -122,7 +124,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -131,7 +133,7 @@ Name | Type | Description  | Notes
 ## `createBulkBatchItem()`
 
 ```php
-createBulkBatchItem($id): \Crossly\Model\Bulk\CreateBulkBatchItemResponse
+createBulkBatchItem($id, $create_bulk_batch_item_request): \Crossly\Model\Bulk\CreateBulkBatchItemResponse
 ```
 
 Append one item (every photo of it, primary first).
@@ -154,9 +156,10 @@ $apiInstance = new Crossly\Api\BulkBatchesApi(
     $config
 );
 $id = 'id_example'; // string
+$create_bulk_batch_item_request = new \Crossly\Model\Bulk\CreateBulkBatchItemRequest(); // \Crossly\Model\Bulk\CreateBulkBatchItemRequest
 
 try {
-    $result = $apiInstance->createBulkBatchItem($id);
+    $result = $apiInstance->createBulkBatchItem($id, $create_bulk_batch_item_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BulkBatchesApi->createBulkBatchItem: ', $e->getMessage(), PHP_EOL;
@@ -168,6 +171,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_bulk_batch_item_request** | **\Crossly\Model\Bulk\CreateBulkBatchItemRequest**|  |
 
 ### Return type
 
@@ -179,7 +183,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -188,7 +192,7 @@ Name | Type | Description  | Notes
 ## `createBulkBatchItemBulk()`
 
 ```php
-createBulkBatchItemBulk($id): \Crossly\Model\Common\UpdatedResponse
+createBulkBatchItemBulk($id, $create_bulk_batch_item_bulk_request): \Crossly\Model\Common\UpdatedResponse
 ```
 
 Set price/quantity/condition/status on many items.
@@ -211,9 +215,10 @@ $apiInstance = new Crossly\Api\BulkBatchesApi(
     $config
 );
 $id = 'id_example'; // string
+$create_bulk_batch_item_bulk_request = new \Crossly\Model\Bulk\CreateBulkBatchItemBulkRequest(); // \Crossly\Model\Bulk\CreateBulkBatchItemBulkRequest
 
 try {
-    $result = $apiInstance->createBulkBatchItemBulk($id);
+    $result = $apiInstance->createBulkBatchItemBulk($id, $create_bulk_batch_item_bulk_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BulkBatchesApi->createBulkBatchItemBulk: ', $e->getMessage(), PHP_EOL;
@@ -225,6 +230,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_bulk_batch_item_bulk_request** | **\Crossly\Model\Bulk\CreateBulkBatchItemBulkRequest**|  |
 
 ### Return type
 
@@ -236,7 +242,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -245,7 +251,7 @@ Name | Type | Description  | Notes
 ## `createBulkBatchPublish()`
 
 ```php
-createBulkBatchPublish($id): \Crossly\Model\Bulk\CreateBulkBatchPublishResponse
+createBulkBatchPublish($id, $create_bulk_batch_publish_request): \Crossly\Model\Bulk\CreateBulkBatchPublishResponse
 ```
 
 Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
@@ -268,9 +274,10 @@ $apiInstance = new Crossly\Api\BulkBatchesApi(
     $config
 );
 $id = 'id_example'; // string
+$create_bulk_batch_publish_request = new \Crossly\Model\Bulk\CreateBulkBatchPublishRequest(); // \Crossly\Model\Bulk\CreateBulkBatchPublishRequest
 
 try {
-    $result = $apiInstance->createBulkBatchPublish($id);
+    $result = $apiInstance->createBulkBatchPublish($id, $create_bulk_batch_publish_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BulkBatchesApi->createBulkBatchPublish: ', $e->getMessage(), PHP_EOL;
@@ -282,6 +289,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_bulk_batch_publish_request** | **\Crossly\Model\Bulk\CreateBulkBatchPublishRequest**|  | [optional]
 
 ### Return type
 
@@ -293,7 +301,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -530,7 +538,7 @@ Name | Type | Description  | Notes
 ## `updateBulkBatch()`
 
 ```php
-updateBulkBatch($id): \Crossly\Model\Bulk\ListBulkBatchesItem
+updateBulkBatch($id, $update_bulk_batch_request): \Crossly\Model\Bulk\ListBulkBatchesItem
 ```
 
 Change batch settings, or set stage \"identify\" when capture is done.
@@ -553,9 +561,10 @@ $apiInstance = new Crossly\Api\BulkBatchesApi(
     $config
 );
 $id = 'id_example'; // string
+$update_bulk_batch_request = new \Crossly\Model\Bulk\UpdateBulkBatchRequest(); // \Crossly\Model\Bulk\UpdateBulkBatchRequest
 
 try {
-    $result = $apiInstance->updateBulkBatch($id);
+    $result = $apiInstance->updateBulkBatch($id, $update_bulk_batch_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BulkBatchesApi->updateBulkBatch: ', $e->getMessage(), PHP_EOL;
@@ -567,6 +576,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_bulk_batch_request** | **\Crossly\Model\Bulk\UpdateBulkBatchRequest**|  |
 
 ### Return type
 
@@ -578,7 +588,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -587,7 +597,7 @@ Name | Type | Description  | Notes
 ## `updateBulkBatchItem()`
 
 ```php
-updateBulkBatchItem($id): \Crossly\Model\Bulk\CreateBulkBatchItemResponse
+updateBulkBatchItem($id, $update_bulk_batch_item_request): \Crossly\Model\Bulk\CreateBulkBatchItemResponse
 ```
 
 Correct one item (match, title, price, photos…).
@@ -610,9 +620,10 @@ $apiInstance = new Crossly\Api\BulkBatchesApi(
     $config
 );
 $id = 'id_example'; // string
+$update_bulk_batch_item_request = new \Crossly\Model\Bulk\UpdateBulkBatchItemRequest(); // \Crossly\Model\Bulk\UpdateBulkBatchItemRequest
 
 try {
-    $result = $apiInstance->updateBulkBatchItem($id);
+    $result = $apiInstance->updateBulkBatchItem($id, $update_bulk_batch_item_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BulkBatchesApi->updateBulkBatchItem: ', $e->getMessage(), PHP_EOL;
@@ -624,6 +635,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_bulk_batch_item_request** | **\Crossly\Model\Bulk\UpdateBulkBatchItemRequest**|  |
 
 ### Return type
 
@@ -635,7 +647,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

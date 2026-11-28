@@ -120,14 +120,15 @@ class ProductSetsApi
      *
      * Create a product set (filters, explicit picks, or both).
      *
+     * @param  \Crossly\Model\Product\CreateProductSetRequest $create_product_set_request create_product_set_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Product\ListProductSetsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createProductSet()
+    public function createProductSet($create_product_set_request)
     {
-        list($response) = $this->createProductSetWithHttpInfo();
+        list($response) = $this->createProductSetWithHttpInfo($create_product_set_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class ProductSetsApi
      *
      * Create a product set (filters, explicit picks, or both).
      *
+     * @param  \Crossly\Model\Product\CreateProductSetRequest $create_product_set_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Product\ListProductSetsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createProductSetWithHttpInfo()
+    public function createProductSetWithHttpInfo($create_product_set_request)
     {
-        $request = $this->createProductSetRequest();
+        $request = $this->createProductSetRequest($create_product_set_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class ProductSetsApi
      *
      * Create a product set (filters, explicit picks, or both).
      *
+     * @param  \Crossly\Model\Product\CreateProductSetRequest $create_product_set_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductSetAsync()
+    public function createProductSetAsync($create_product_set_request)
     {
-        return $this->createProductSetAsyncWithHttpInfo()
+        return $this->createProductSetAsyncWithHttpInfo($create_product_set_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class ProductSetsApi
      *
      * Create a product set (filters, explicit picks, or both).
      *
+     * @param  \Crossly\Model\Product\CreateProductSetRequest $create_product_set_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductSetAsyncWithHttpInfo()
+    public function createProductSetAsyncWithHttpInfo($create_product_set_request)
     {
         $returnType = '\Crossly\Model\Product\ListProductSetsItem';
-        $request = $this->createProductSetRequest();
+        $request = $this->createProductSetRequest($create_product_set_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class ProductSetsApi
     /**
      * Create request for operation 'createProductSet'
      *
+     * @param  \Crossly\Model\Product\CreateProductSetRequest $create_product_set_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createProductSetRequest()
+    public function createProductSetRequest($create_product_set_request)
     {
+        // verify the required parameter 'create_product_set_request' is set
+        if ($create_product_set_request === null || (is_array($create_product_set_request) && count($create_product_set_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_product_set_request when calling createProductSet'
+            );
+        }
 
         $resourcePath = '/v1/product-sets';
         $formParams = [];
@@ -437,12 +448,18 @@ class ProductSetsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_product_set_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_product_set_request));
+            } else {
+                $httpBody = $create_product_set_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -497,14 +514,15 @@ class ProductSetsApi
      * Run a bulk action (delist / relist / check-status) against the set&#39;s current members.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Product\CreateProductSetBulkRequest $create_product_set_bulk_request create_product_set_bulk_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Product\CreateProductSetBulkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createProductSetBulk($id)
+    public function createProductSetBulk($id, $create_product_set_bulk_request)
     {
-        list($response) = $this->createProductSetBulkWithHttpInfo($id);
+        list($response) = $this->createProductSetBulkWithHttpInfo($id, $create_product_set_bulk_request);
         return $response;
     }
 
@@ -514,14 +532,15 @@ class ProductSetsApi
      * Run a bulk action (delist / relist / check-status) against the set&#39;s current members.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Product\CreateProductSetBulkRequest $create_product_set_bulk_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Product\CreateProductSetBulkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createProductSetBulkWithHttpInfo($id)
+    public function createProductSetBulkWithHttpInfo($id, $create_product_set_bulk_request)
     {
-        $request = $this->createProductSetBulkRequest($id);
+        $request = $this->createProductSetBulkRequest($id, $create_product_set_bulk_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -727,13 +746,14 @@ class ProductSetsApi
      * Run a bulk action (delist / relist / check-status) against the set&#39;s current members.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Product\CreateProductSetBulkRequest $create_product_set_bulk_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductSetBulkAsync($id)
+    public function createProductSetBulkAsync($id, $create_product_set_bulk_request)
     {
-        return $this->createProductSetBulkAsyncWithHttpInfo($id)
+        return $this->createProductSetBulkAsyncWithHttpInfo($id, $create_product_set_bulk_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -747,14 +767,15 @@ class ProductSetsApi
      * Run a bulk action (delist / relist / check-status) against the set&#39;s current members.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Product\CreateProductSetBulkRequest $create_product_set_bulk_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductSetBulkAsyncWithHttpInfo($id)
+    public function createProductSetBulkAsyncWithHttpInfo($id, $create_product_set_bulk_request)
     {
         $returnType = '\Crossly\Model\Product\CreateProductSetBulkResponse';
-        $request = $this->createProductSetBulkRequest($id);
+        $request = $this->createProductSetBulkRequest($id, $create_product_set_bulk_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -793,16 +814,23 @@ class ProductSetsApi
      * Create request for operation 'createProductSetBulk'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Product\CreateProductSetBulkRequest $create_product_set_bulk_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createProductSetBulkRequest($id)
+    public function createProductSetBulkRequest($id, $create_product_set_bulk_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createProductSetBulk'
+            );
+        }
+        // verify the required parameter 'create_product_set_bulk_request' is set
+        if ($create_product_set_bulk_request === null || (is_array($create_product_set_bulk_request) && count($create_product_set_bulk_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_product_set_bulk_request when calling createProductSetBulk'
             );
         }
 
@@ -832,12 +860,18 @@ class ProductSetsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_product_set_bulk_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_product_set_bulk_request));
+            } else {
+                $httpBody = $create_product_set_bulk_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -892,14 +926,15 @@ class ProductSetsApi
      * Add / exclude / remove explicit picks for a set.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Product\CreateProductSetMemberRequest $create_product_set_member_request create_product_set_member_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Product\ListProductSetsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createProductSetMember($id)
+    public function createProductSetMember($id, $create_product_set_member_request)
     {
-        list($response) = $this->createProductSetMemberWithHttpInfo($id);
+        list($response) = $this->createProductSetMemberWithHttpInfo($id, $create_product_set_member_request);
         return $response;
     }
 
@@ -909,14 +944,15 @@ class ProductSetsApi
      * Add / exclude / remove explicit picks for a set.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Product\CreateProductSetMemberRequest $create_product_set_member_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Product\ListProductSetsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createProductSetMemberWithHttpInfo($id)
+    public function createProductSetMemberWithHttpInfo($id, $create_product_set_member_request)
     {
-        $request = $this->createProductSetMemberRequest($id);
+        $request = $this->createProductSetMemberRequest($id, $create_product_set_member_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1122,13 +1158,14 @@ class ProductSetsApi
      * Add / exclude / remove explicit picks for a set.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Product\CreateProductSetMemberRequest $create_product_set_member_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductSetMemberAsync($id)
+    public function createProductSetMemberAsync($id, $create_product_set_member_request)
     {
-        return $this->createProductSetMemberAsyncWithHttpInfo($id)
+        return $this->createProductSetMemberAsyncWithHttpInfo($id, $create_product_set_member_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1142,14 +1179,15 @@ class ProductSetsApi
      * Add / exclude / remove explicit picks for a set.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Product\CreateProductSetMemberRequest $create_product_set_member_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductSetMemberAsyncWithHttpInfo($id)
+    public function createProductSetMemberAsyncWithHttpInfo($id, $create_product_set_member_request)
     {
         $returnType = '\Crossly\Model\Product\ListProductSetsItem';
-        $request = $this->createProductSetMemberRequest($id);
+        $request = $this->createProductSetMemberRequest($id, $create_product_set_member_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1188,16 +1226,23 @@ class ProductSetsApi
      * Create request for operation 'createProductSetMember'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Product\CreateProductSetMemberRequest $create_product_set_member_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createProductSetMemberRequest($id)
+    public function createProductSetMemberRequest($id, $create_product_set_member_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createProductSetMember'
+            );
+        }
+        // verify the required parameter 'create_product_set_member_request' is set
+        if ($create_product_set_member_request === null || (is_array($create_product_set_member_request) && count($create_product_set_member_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_product_set_member_request when calling createProductSetMember'
             );
         }
 
@@ -1227,12 +1272,18 @@ class ProductSetsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_product_set_member_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_product_set_member_request));
+            } else {
+                $httpBody = $create_product_set_member_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2891,14 +2942,15 @@ class ProductSetsApi
      * Update a set: rename, description, or replace its filters.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Product\UpdateProductSetRequest $update_product_set_request update_product_set_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Product\ListProductSetsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateProductSet($id)
+    public function updateProductSet($id, $update_product_set_request)
     {
-        list($response) = $this->updateProductSetWithHttpInfo($id);
+        list($response) = $this->updateProductSetWithHttpInfo($id, $update_product_set_request);
         return $response;
     }
 
@@ -2908,14 +2960,15 @@ class ProductSetsApi
      * Update a set: rename, description, or replace its filters.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Product\UpdateProductSetRequest $update_product_set_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Product\ListProductSetsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateProductSetWithHttpInfo($id)
+    public function updateProductSetWithHttpInfo($id, $update_product_set_request)
     {
-        $request = $this->updateProductSetRequest($id);
+        $request = $this->updateProductSetRequest($id, $update_product_set_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3121,13 +3174,14 @@ class ProductSetsApi
      * Update a set: rename, description, or replace its filters.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Product\UpdateProductSetRequest $update_product_set_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateProductSetAsync($id)
+    public function updateProductSetAsync($id, $update_product_set_request)
     {
-        return $this->updateProductSetAsyncWithHttpInfo($id)
+        return $this->updateProductSetAsyncWithHttpInfo($id, $update_product_set_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3141,14 +3195,15 @@ class ProductSetsApi
      * Update a set: rename, description, or replace its filters.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Product\UpdateProductSetRequest $update_product_set_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateProductSetAsyncWithHttpInfo($id)
+    public function updateProductSetAsyncWithHttpInfo($id, $update_product_set_request)
     {
         $returnType = '\Crossly\Model\Product\ListProductSetsItem';
-        $request = $this->updateProductSetRequest($id);
+        $request = $this->updateProductSetRequest($id, $update_product_set_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3187,16 +3242,23 @@ class ProductSetsApi
      * Create request for operation 'updateProductSet'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Product\UpdateProductSetRequest $update_product_set_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateProductSetRequest($id)
+    public function updateProductSetRequest($id, $update_product_set_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateProductSet'
+            );
+        }
+        // verify the required parameter 'update_product_set_request' is set
+        if ($update_product_set_request === null || (is_array($update_product_set_request) && count($update_product_set_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_product_set_request when calling updateProductSet'
             );
         }
 
@@ -3226,12 +3288,18 @@ class ProductSetsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_product_set_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_product_set_request));
+            } else {
+                $httpBody = $update_product_set_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

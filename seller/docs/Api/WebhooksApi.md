@@ -4,22 +4,26 @@ All URIs are relative to https://crossly.net/api.
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createWebhook()**](WebhooksApi.md#createWebhook) | **POST** /v1/webhooks | Register a webhook endpoint (returns the signing secret once).
+[**createWebhook()**](WebhooksApi.md#createWebhook) | **POST** /v1/webhooks | Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false &#x3D; automation only (notify.* steps). Returns the signing secret once (json).
 [**createWebhookDeliveryRedeliver()**](WebhooksApi.md#createWebhookDeliveryRedeliver) | **POST** /v1/webhooks/{id}/deliveries/{deliveryId}/redeliver | Redeliver one past delivery: a new delivery (new Crossly-Delivery-Id) of the same event id and payload.
-[**createWebhookTest()**](WebhooksApi.md#createWebhookTest) | **POST** /v1/webhooks/{id}/test | Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
+[**createWebhookRotateSecret()**](WebhooksApi.md#createWebhookRotateSecret) | **POST** /v1/webhooks/{id}/rotate-secret | Rotate the signing secret of a webhook, keeping its id, events and delivery history.
+[**createWebhookTest()**](WebhooksApi.md#createWebhookTest) | **POST** /v1/webhooks/{id}/test | Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
 [**deleteWebhook()**](WebhooksApi.md#deleteWebhook) | **DELETE** /v1/webhooks/{id} | Delete a webhook endpoint.
 [**getWebhookStream()**](WebhooksApi.md#getWebhookStream) | **GET** /v1/webhooks/stream | Stream this account&#39;s webhook events as they happen (SSE).
 [**listWebhookDeliveries()**](WebhooksApi.md#listWebhookDeliveries) | **GET** /v1/webhooks/{id}/deliveries | List deliveries to one webhook (30 days, newest first): event, status, attempts, last HTTP status and error, payload.
-[**listWebhooks()**](WebhooksApi.md#listWebhooks) | **GET** /v1/webhooks | List your registered webhook endpoints.
+[**listWebhookEvents()**](WebhooksApi.md#listWebhookEvents) | **GET** /v1/webhooks/events | List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
+[**listWebhookTypes()**](WebhooksApi.md#listWebhookTypes) | **GET** /v1/webhooks/types | List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+[**listWebhooks()**](WebhooksApi.md#listWebhooks) | **GET** /v1/webhooks | List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing&#x3D;true, page, pageSize.
+[**updateWebhook()**](WebhooksApi.md#updateWebhook) | **PATCH** /v1/webhooks/{id} | Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
 
 
 ## `createWebhook()`
 
 ```php
-createWebhook(): \Crossly\Model\Webhook\CreateWebhookResponse
+createWebhook($create_webhook_request): \Crossly\Model\Webhook\CreateWebhookResponse
 ```
 
-Register a webhook endpoint (returns the signing secret once).
+Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
 
 ### Example
 
@@ -38,9 +42,10 @@ $apiInstance = new Crossly\Api\WebhooksApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_webhook_request = new \Crossly\Model\Webhook\CreateWebhookRequest(); // \Crossly\Model\Webhook\CreateWebhookRequest
 
 try {
-    $result = $apiInstance->createWebhook();
+    $result = $apiInstance->createWebhook($create_webhook_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WebhooksApi->createWebhook: ', $e->getMessage(), PHP_EOL;
@@ -49,7 +54,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_webhook_request** | **\Crossly\Model\Webhook\CreateWebhookRequest**|  |
 
 ### Return type
 
@@ -61,7 +68,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -126,13 +133,15 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
-## `createWebhookTest()`
+## `createWebhookRotateSecret()`
 
 ```php
-createWebhookTest($id): \Crossly\Model\Webhook\CreateWebhookTestResponse
+createWebhookRotateSecret($id): \Crossly\Model\Webhook\CreateWebhookRotateSecretResponse
 ```
 
-Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+Rotate the signing secret of a webhook, keeping its id, events and delivery history.
+
+Returns the new `secret` once. Every delivery from this moment on, retries of earlier deliveries included, is signed with it: update the receiver as soon as you have it. Only signed (json) webhooks have a secret; other types answer 400.
 
 ### Example
 
@@ -154,10 +163,10 @@ $apiInstance = new Crossly\Api\WebhooksApi(
 $id = 'id_example'; // string
 
 try {
-    $result = $apiInstance->createWebhookTest($id);
+    $result = $apiInstance->createWebhookRotateSecret($id);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling WebhooksApi->createWebhookTest: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling WebhooksApi->createWebhookRotateSecret: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -169,7 +178,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Webhook\CreateWebhookTestResponse**
+**\Crossly\Model\Webhook\CreateWebhookRotateSecretResponse**
 
 ### Authorization
 
@@ -178,6 +187,65 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createWebhookTest()`
+
+```php
+createWebhookTest($id, $create_webhook_test_request): \Crossly\Model\Webhook\CreateWebhookTestResponse
+```
+
+Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\"event\":\"order.created\"}, payload marked test: true).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\WebhooksApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$create_webhook_test_request = new \Crossly\Model\Webhook\CreateWebhookTestRequest(); // \Crossly\Model\Webhook\CreateWebhookTestRequest
+
+try {
+    $result = $apiInstance->createWebhookTest($id, $create_webhook_test_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhooksApi->createWebhookTest: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **create_webhook_test_request** | **\Crossly\Model\Webhook\CreateWebhookTestRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Webhook\CreateWebhookTestResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -357,13 +425,121 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `listWebhookEvents()`
+
+```php
+listWebhookEvents(): \Crossly\Model\Webhook\ListWebhookEventsResponse
+```
+
+List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\WebhooksApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->listWebhookEvents();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhooksApi->listWebhookEvents: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Webhook\ListWebhookEventsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `listWebhookTypes()`
+
+```php
+listWebhookTypes(): \Crossly\Model\Webhook\ListWebhookTypesResponse
+```
+
+List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\WebhooksApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->listWebhookTypes();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhooksApi->listWebhookTypes: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Webhook\ListWebhookTypesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `listWebhooks()`
 
 ```php
 listWebhooks(): \Crossly\Model\Webhook\ListWebhooksResponse
 ```
 
-List your registered webhook endpoints.
+List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing=true, page, pageSize.
 
 ### Example
 
@@ -406,6 +582,65 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateWebhook()`
+
+```php
+updateWebhook($id, $update_webhook_request): \Crossly\Model\Webhook\UpdateWebhookResponse
+```
+
+Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\WebhooksApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$update_webhook_request = new \Crossly\Model\Webhook\UpdateWebhookRequest(); // \Crossly\Model\Webhook\UpdateWebhookRequest
+
+try {
+    $result = $apiInstance->updateWebhook($id, $update_webhook_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhooksApi->updateWebhook: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **update_webhook_request** | **\Crossly\Model\Webhook\UpdateWebhookRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Webhook\UpdateWebhookResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

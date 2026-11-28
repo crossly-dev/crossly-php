@@ -62,8 +62,8 @@ class CreateVaultMarketAlertPrefTestResponsePlan implements ModelInterface, Arra
     protected static $openAPITypes = [
         'email' => 'string',
         'push' => 'string',
-        'webhook' => 'string',
         'telegram' => 'string',
+        'webhook' => 'string',
         'terminal' => 'string'
     ];
 
@@ -77,8 +77,8 @@ class CreateVaultMarketAlertPrefTestResponsePlan implements ModelInterface, Arra
     protected static $openAPIFormats = [
         'email' => null,
         'push' => null,
-        'webhook' => null,
         'telegram' => null,
+        'webhook' => null,
         'terminal' => null
     ];
 
@@ -111,8 +111,8 @@ class CreateVaultMarketAlertPrefTestResponsePlan implements ModelInterface, Arra
     protected static $attributeMap = [
         'email' => 'email',
         'push' => 'push',
-        'webhook' => 'webhook',
         'telegram' => 'telegram',
+        'webhook' => 'webhook',
         'terminal' => 'terminal'
     ];
 
@@ -124,8 +124,8 @@ class CreateVaultMarketAlertPrefTestResponsePlan implements ModelInterface, Arra
     protected static $setters = [
         'email' => 'setEmail',
         'push' => 'setPush',
-        'webhook' => 'setWebhook',
         'telegram' => 'setTelegram',
+        'webhook' => 'setWebhook',
         'terminal' => 'setTerminal'
     ];
 
@@ -137,8 +137,8 @@ class CreateVaultMarketAlertPrefTestResponsePlan implements ModelInterface, Arra
     protected static $getters = [
         'email' => 'getEmail',
         'push' => 'getPush',
-        'webhook' => 'getWebhook',
         'telegram' => 'getTelegram',
+        'webhook' => 'getWebhook',
         'terminal' => 'getTerminal'
     ];
 
@@ -191,14 +191,14 @@ class CreateVaultMarketAlertPrefTestResponsePlan implements ModelInterface, Arra
     const PUSH_OFF = 'off';
     const PUSH_SEND = 'send';
     const PUSH_QUIET = 'quiet';
-    const WEBHOOK_UNAVAILABLE = 'unavailable';
-    const WEBHOOK_OFF = 'off';
-    const WEBHOOK_SEND = 'send';
-    const WEBHOOK_QUIET = 'quiet';
     const TELEGRAM_UNAVAILABLE = 'unavailable';
     const TELEGRAM_OFF = 'off';
     const TELEGRAM_SEND = 'send';
     const TELEGRAM_QUIET = 'quiet';
+    const WEBHOOK_UNAVAILABLE = 'unavailable';
+    const WEBHOOK_OFF = 'off';
+    const WEBHOOK_SEND = 'send';
+    const WEBHOOK_QUIET = 'quiet';
     const TERMINAL_UNAVAILABLE = 'unavailable';
     const TERMINAL_OFF = 'off';
     const TERMINAL_SEND = 'send';
@@ -239,13 +239,13 @@ class CreateVaultMarketAlertPrefTestResponsePlan implements ModelInterface, Arra
      *
      * @return string[]
      */
-    public function getWebhookAllowableValues()
+    public function getTelegramAllowableValues()
     {
         return [
-            self::WEBHOOK_UNAVAILABLE,
-            self::WEBHOOK_OFF,
-            self::WEBHOOK_SEND,
-            self::WEBHOOK_QUIET,
+            self::TELEGRAM_UNAVAILABLE,
+            self::TELEGRAM_OFF,
+            self::TELEGRAM_SEND,
+            self::TELEGRAM_QUIET,
         ];
     }
 
@@ -254,13 +254,13 @@ class CreateVaultMarketAlertPrefTestResponsePlan implements ModelInterface, Arra
      *
      * @return string[]
      */
-    public function getTelegramAllowableValues()
+    public function getWebhookAllowableValues()
     {
         return [
-            self::TELEGRAM_UNAVAILABLE,
-            self::TELEGRAM_OFF,
-            self::TELEGRAM_SEND,
-            self::TELEGRAM_QUIET,
+            self::WEBHOOK_UNAVAILABLE,
+            self::WEBHOOK_OFF,
+            self::WEBHOOK_SEND,
+            self::WEBHOOK_QUIET,
         ];
     }
 
@@ -296,8 +296,8 @@ class CreateVaultMarketAlertPrefTestResponsePlan implements ModelInterface, Arra
     {
         $this->container['email'] = $data['email'] ?? null;
         $this->container['push'] = $data['push'] ?? null;
-        $this->container['webhook'] = $data['webhook'] ?? null;
         $this->container['telegram'] = $data['telegram'] ?? null;
+        $this->container['webhook'] = $data['webhook'] ?? null;
         $this->container['terminal'] = $data['terminal'] ?? null;
     }
 
@@ -334,18 +334,6 @@ class CreateVaultMarketAlertPrefTestResponsePlan implements ModelInterface, Arra
             );
         }
 
-        if ($this->container['webhook'] === null) {
-            $invalidProperties[] = "'webhook' can't be null";
-        }
-        $allowedValues = $this->getWebhookAllowableValues();
-        if (!is_null($this->container['webhook']) && !in_array($this->container['webhook'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'webhook', must be one of '%s'",
-                $this->container['webhook'],
-                implode("', '", $allowedValues)
-            );
-        }
-
         if ($this->container['telegram'] === null) {
             $invalidProperties[] = "'telegram' can't be null";
         }
@@ -354,6 +342,18 @@ class CreateVaultMarketAlertPrefTestResponsePlan implements ModelInterface, Arra
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'telegram', must be one of '%s'",
                 $this->container['telegram'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['webhook'] === null) {
+            $invalidProperties[] = "'webhook' can't be null";
+        }
+        $allowedValues = $this->getWebhookAllowableValues();
+        if (!is_null($this->container['webhook']) && !in_array($this->container['webhook'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'webhook', must be one of '%s'",
+                $this->container['webhook'],
                 implode("', '", $allowedValues)
             );
         }
@@ -454,40 +454,6 @@ class CreateVaultMarketAlertPrefTestResponsePlan implements ModelInterface, Arra
     }
 
     /**
-     * Gets webhook
-     *
-     * @return string
-     */
-    public function getWebhook()
-    {
-        return $this->container['webhook'];
-    }
-
-    /**
-     * Sets webhook
-     *
-     * @param string $webhook webhook
-     *
-     * @return self
-     */
-    public function setWebhook($webhook)
-    {
-        $allowedValues = $this->getWebhookAllowableValues();
-        if (!in_array($webhook, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'webhook', must be one of '%s'",
-                    $webhook,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
-        $this->container['webhook'] = $webhook;
-
-        return $this;
-    }
-
-    /**
      * Gets telegram
      *
      * @return string
@@ -517,6 +483,40 @@ class CreateVaultMarketAlertPrefTestResponsePlan implements ModelInterface, Arra
             );
         }
         $this->container['telegram'] = $telegram;
+
+        return $this;
+    }
+
+    /**
+     * Gets webhook
+     *
+     * @return string
+     */
+    public function getWebhook()
+    {
+        return $this->container['webhook'];
+    }
+
+    /**
+     * Sets webhook
+     *
+     * @param string $webhook webhook
+     *
+     * @return self
+     */
+    public function setWebhook($webhook)
+    {
+        $allowedValues = $this->getWebhookAllowableValues();
+        if (!in_array($webhook, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'webhook', must be one of '%s'",
+                    $webhook,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['webhook'] = $webhook;
 
         return $this;
     }

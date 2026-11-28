@@ -173,8 +173,8 @@ class ListWorldGameMineItemFlags implements ModelInterface, ArrayAccess, \JsonSe
         return self::$openAPIModelName;
     }
 
-    const MODERATION_UNLISTED = 'unlisted';
     const MODERATION_OK = 'ok';
+    const MODERATION_UNLISTED = 'unlisted';
     const MODERATION_TAKEN_DOWN = 'taken_down';
 
     /**
@@ -185,8 +185,8 @@ class ListWorldGameMineItemFlags implements ModelInterface, ArrayAccess, \JsonSe
     public function getModerationAllowableValues()
     {
         return [
-            self::MODERATION_UNLISTED,
             self::MODERATION_OK,
+            self::MODERATION_UNLISTED,
             self::MODERATION_TAKEN_DOWN,
         ];
     }

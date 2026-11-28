@@ -65,10 +65,10 @@ class CreateTradeBlockSetRecipeResponseRecipe implements ModelInterface, ArrayAc
         'active' => 'bool',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime',
+        'note' => 'string',
         'version' => 'float',
         'reviewed_at' => '\DateTime',
-        'note' => 'string',
-        'members' => '\Crossly\Model\Trade\CreateTradeBlockSetRecipeResponseRecipeMembers[]',
+        'members' => '\Crossly\Model\Trade\CreateTradeBlockEvolutionRecipeRequestInputA[]',
         'merchant_id' => 'string',
         'creator_subject_id' => 'string',
         'output_cosmetic_id' => 'string',
@@ -88,9 +88,9 @@ class CreateTradeBlockSetRecipeResponseRecipe implements ModelInterface, ArrayAc
         'active' => null,
         'created_at' => 'date-time',
         'updated_at' => 'date-time',
+        'note' => null,
         'version' => null,
         'reviewed_at' => 'date-time',
-        'note' => null,
         'members' => null,
         'merchant_id' => null,
         'creator_subject_id' => null,
@@ -130,9 +130,9 @@ class CreateTradeBlockSetRecipeResponseRecipe implements ModelInterface, ArrayAc
         'active' => 'active',
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt',
+        'note' => 'note',
         'version' => 'version',
         'reviewed_at' => 'reviewedAt',
-        'note' => 'note',
         'members' => 'members',
         'merchant_id' => 'merchantId',
         'creator_subject_id' => 'creatorSubjectId',
@@ -151,9 +151,9 @@ class CreateTradeBlockSetRecipeResponseRecipe implements ModelInterface, ArrayAc
         'active' => 'setActive',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt',
+        'note' => 'setNote',
         'version' => 'setVersion',
         'reviewed_at' => 'setReviewedAt',
-        'note' => 'setNote',
         'members' => 'setMembers',
         'merchant_id' => 'setMerchantId',
         'creator_subject_id' => 'setCreatorSubjectId',
@@ -172,9 +172,9 @@ class CreateTradeBlockSetRecipeResponseRecipe implements ModelInterface, ArrayAc
         'active' => 'getActive',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt',
+        'note' => 'getNote',
         'version' => 'getVersion',
         'reviewed_at' => 'getReviewedAt',
-        'note' => 'getNote',
         'members' => 'getMembers',
         'merchant_id' => 'getMerchantId',
         'creator_subject_id' => 'getCreatorSubjectId',
@@ -244,9 +244,9 @@ class CreateTradeBlockSetRecipeResponseRecipe implements ModelInterface, ArrayAc
         $this->container['active'] = $data['active'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['updated_at'] = $data['updated_at'] ?? null;
+        $this->container['note'] = $data['note'] ?? null;
         $this->container['version'] = $data['version'] ?? null;
         $this->container['reviewed_at'] = $data['reviewed_at'] ?? null;
-        $this->container['note'] = $data['note'] ?? null;
         $this->container['members'] = $data['members'] ?? null;
         $this->container['merchant_id'] = $data['merchant_id'] ?? null;
         $this->container['creator_subject_id'] = $data['creator_subject_id'] ?? null;
@@ -429,6 +429,30 @@ class CreateTradeBlockSetRecipeResponseRecipe implements ModelInterface, ArrayAc
     }
 
     /**
+     * Gets note
+     *
+     * @return string|null
+     */
+    public function getNote()
+    {
+        return $this->container['note'];
+    }
+
+    /**
+     * Sets note
+     *
+     * @param string|null $note note
+     *
+     * @return self
+     */
+    public function setNote($note)
+    {
+        $this->container['note'] = $note;
+
+        return $this;
+    }
+
+    /**
      * Gets version
      *
      * @return float
@@ -477,33 +501,9 @@ class CreateTradeBlockSetRecipeResponseRecipe implements ModelInterface, ArrayAc
     }
 
     /**
-     * Gets note
-     *
-     * @return string|null
-     */
-    public function getNote()
-    {
-        return $this->container['note'];
-    }
-
-    /**
-     * Sets note
-     *
-     * @param string|null $note note
-     *
-     * @return self
-     */
-    public function setNote($note)
-    {
-        $this->container['note'] = $note;
-
-        return $this;
-    }
-
-    /**
      * Gets members
      *
-     * @return \Crossly\Model\Trade\CreateTradeBlockSetRecipeResponseRecipeMembers[]
+     * @return \Crossly\Model\Trade\CreateTradeBlockEvolutionRecipeRequestInputA[]
      */
     public function getMembers()
     {
@@ -513,7 +513,7 @@ class CreateTradeBlockSetRecipeResponseRecipe implements ModelInterface, ArrayAc
     /**
      * Sets members
      *
-     * @param \Crossly\Model\Trade\CreateTradeBlockSetRecipeResponseRecipeMembers[] $members members
+     * @param \Crossly\Model\Trade\CreateTradeBlockEvolutionRecipeRequestInputA[] $members members
      *
      * @return self
      */

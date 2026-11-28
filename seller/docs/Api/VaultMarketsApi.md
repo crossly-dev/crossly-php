@@ -1454,7 +1454,7 @@ This endpoint does not need any parameter.
 ## `createVaultMarketBlock()`
 
 ```php
-createVaultMarketBlock(): \Crossly\Model\Vault\ListVaultMarketBlocksItem
+createVaultMarketBlock($create_vault_market_block_request): \Crossly\Model\Vault\ListVaultMarketBlocksItem
 ```
 
 Place a block buy for an entity: one order booked to the first sub-account in `plan` (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share's cash moves between the entity's own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
@@ -1476,9 +1476,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_block_request = new \Crossly\Model\Vault\CreateVaultMarketBlockRequest(); // \Crossly\Model\Vault\CreateVaultMarketBlockRequest
 
 try {
-    $result = $apiInstance->createVaultMarketBlock();
+    $result = $apiInstance->createVaultMarketBlock($create_vault_market_block_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketBlock: ', $e->getMessage(), PHP_EOL;
@@ -1487,7 +1488,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_block_request** | **\Crossly\Model\Vault\CreateVaultMarketBlockRequest**|  |
 
 ### Return type
 
@@ -1499,7 +1502,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1895,7 +1898,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketDcmLink()`
 
 ```php
-createVaultMarketDcmLink(): \Crossly\Model\Vault\CreateVaultMarketDcmLinkResponse
+createVaultMarketDcmLink($create_vault_market_dcm_link_request): \Crossly\Model\Vault\CreateVaultMarketDcmLinkResponse
 ```
 
 Link a partner exchange account to your account (or to a firm sub-account you manage, `subaccountId`) so Crossly can show its positions: `accountRef` (the account id there) and `code` (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
@@ -1917,9 +1920,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_dcm_link_request = new \Crossly\Model\Vault\CreateVaultMarketDcmLinkRequest(); // \Crossly\Model\Vault\CreateVaultMarketDcmLinkRequest
 
 try {
-    $result = $apiInstance->createVaultMarketDcmLink();
+    $result = $apiInstance->createVaultMarketDcmLink($create_vault_market_dcm_link_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketDcmLink: ', $e->getMessage(), PHP_EOL;
@@ -1928,7 +1932,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_dcm_link_request** | **\Crossly\Model\Vault\CreateVaultMarketDcmLinkRequest**|  |
 
 ### Return type
 
@@ -1940,7 +1946,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1949,7 +1955,7 @@ This endpoint does not need any parameter.
 ## `createVaultMarketDcmUnlink()`
 
 ```php
-createVaultMarketDcmUnlink(): \Crossly\Model\Vault\CreateVaultMarketDcmUnlinkResponse
+createVaultMarketDcmUnlink($create_vault_market_dcm_unlink_request): \Crossly\Model\Vault\CreateVaultMarketDcmUnlinkResponse
 ```
 
 Unlink the partner exchange account from your account (or the firm sub-account `subaccountId`): Crossly stops reading it and its hedges leave portfolio margin.
@@ -1971,9 +1977,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_dcm_unlink_request = new \Crossly\Model\Vault\CreateVaultMarketDcmUnlinkRequest(); // \Crossly\Model\Vault\CreateVaultMarketDcmUnlinkRequest
 
 try {
-    $result = $apiInstance->createVaultMarketDcmUnlink();
+    $result = $apiInstance->createVaultMarketDcmUnlink($create_vault_market_dcm_unlink_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketDcmUnlink: ', $e->getMessage(), PHP_EOL;
@@ -1982,7 +1989,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_dcm_unlink_request** | **\Crossly\Model\Vault\CreateVaultMarketDcmUnlinkRequest**|  | [optional]
 
 ### Return type
 
@@ -1994,7 +2003,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2384,7 +2393,7 @@ This endpoint does not need any parameter.
 ## `createVaultMarketEntity()`
 
 ```php
-createVaultMarketEntity(): \Crossly\Model\Vault\CreateVaultMarketEntityResponse
+createVaultMarketEntity($create_vault_market_entity_request): \Crossly\Model\Vault\CreateVaultMarketEntityResponse
 ```
 
 Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
@@ -2406,9 +2415,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_entity_request = new \Crossly\Model\Vault\CreateVaultMarketEntityRequest(); // \Crossly\Model\Vault\CreateVaultMarketEntityRequest
 
 try {
-    $result = $apiInstance->createVaultMarketEntity();
+    $result = $apiInstance->createVaultMarketEntity($create_vault_market_entity_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketEntity: ', $e->getMessage(), PHP_EOL;
@@ -2417,7 +2427,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_entity_request** | **\Crossly\Model\Vault\CreateVaultMarketEntityRequest**|  |
 
 ### Return type
 
@@ -2429,7 +2441,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2495,7 +2507,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketEntityHalt()`
 
 ```php
-createVaultMarketEntityHalt($id): \Crossly\Model\Vault\CreateVaultMarketEntityHaltResponse
+createVaultMarketEntityHalt($id, $create_vault_market_entity_halt_request): \Crossly\Model\Vault\CreateVaultMarketEntityHaltResponse
 ```
 
 Admin or risk: the firm kill switch. Halts the entity (no `subaccountId`) or one sub-account: open orders on it are cancelled and no new ones are placed until cleared.
@@ -2518,9 +2530,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_entity_halt_request = new \Crossly\Model\Vault\CreateVaultMarketEntityHaltRequest(); // \Crossly\Model\Vault\CreateVaultMarketEntityHaltRequest
 
 try {
-    $result = $apiInstance->createVaultMarketEntityHalt($id);
+    $result = $apiInstance->createVaultMarketEntityHalt($id, $create_vault_market_entity_halt_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketEntityHalt: ', $e->getMessage(), PHP_EOL;
@@ -2532,6 +2545,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_entity_halt_request** | **\Crossly\Model\Vault\CreateVaultMarketEntityHaltRequest**|  |
 
 ### Return type
 
@@ -2543,7 +2557,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2611,7 +2625,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketEntityInvitation()`
 
 ```php
-createVaultMarketEntityInvitation($id): \Crossly\Model\Vault\GetVaultMarketEntityResponse
+createVaultMarketEntityInvitation($id, $create_world_space_request_by_user_id_request): \Crossly\Model\Vault\GetVaultMarketEntityResponse
 ```
 
 Accept or decline an invitation (`accept`). Trading, admin and risk roles need a verified ID to accept.
@@ -2634,9 +2648,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_world_space_request_by_user_id_request = new \Crossly\Model\World\CreateWorldSpaceRequestByUserIdRequest(); // \Crossly\Model\World\CreateWorldSpaceRequestByUserIdRequest
 
 try {
-    $result = $apiInstance->createVaultMarketEntityInvitation($id);
+    $result = $apiInstance->createVaultMarketEntityInvitation($id, $create_world_space_request_by_user_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketEntityInvitation: ', $e->getMessage(), PHP_EOL;
@@ -2648,6 +2663,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_world_space_request_by_user_id_request** | **\Crossly\Model\World\CreateWorldSpaceRequestByUserIdRequest**|  |
 
 ### Return type
 
@@ -2659,7 +2675,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2725,7 +2741,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketEntityMember()`
 
 ```php
-createVaultMarketEntityMember($id): \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse
+createVaultMarketEntityMember($id, $create_vault_market_entity_member_request): \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse
 ```
 
 Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.
@@ -2748,9 +2764,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_entity_member_request = new \Crossly\Model\Vault\CreateVaultMarketEntityMemberRequest(); // \Crossly\Model\Vault\CreateVaultMarketEntityMemberRequest
 
 try {
-    $result = $apiInstance->createVaultMarketEntityMember($id);
+    $result = $apiInstance->createVaultMarketEntityMember($id, $create_vault_market_entity_member_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketEntityMember: ', $e->getMessage(), PHP_EOL;
@@ -2762,6 +2779,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_entity_member_request** | **\Crossly\Model\Vault\CreateVaultMarketEntityMemberRequest**|  |
 
 ### Return type
 
@@ -2773,7 +2791,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2782,7 +2800,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketEntitySubaccount()`
 
 ```php
-createVaultMarketEntitySubaccount($id): \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse
+createVaultMarketEntitySubaccount($id, $create_vault_market_entity_subaccount_request): \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse
 ```
 
 Admin: open a sub-account once the custodian approved the entity; its limits are held to the entity's caps.
@@ -2805,9 +2823,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_entity_subaccount_request = new \Crossly\Model\Vault\CreateVaultMarketEntitySubaccountRequest(); // \Crossly\Model\Vault\CreateVaultMarketEntitySubaccountRequest
 
 try {
-    $result = $apiInstance->createVaultMarketEntitySubaccount($id);
+    $result = $apiInstance->createVaultMarketEntitySubaccount($id, $create_vault_market_entity_subaccount_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketEntitySubaccount: ', $e->getMessage(), PHP_EOL;
@@ -2819,6 +2838,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_entity_subaccount_request** | **\Crossly\Model\Vault\CreateVaultMarketEntitySubaccountRequest**|  |
 
 ### Return type
 
@@ -2830,7 +2850,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3177,7 +3197,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketGradeToVault()`
 
 ```php
-createVaultMarketGradeToVault(): \Crossly\Model\Vault\ListVaultMarketGradeToVaultItem
+createVaultMarketGradeToVault($create_vault_market_grade_to_vault_request): \Crossly\Model\Vault\ListVaultMarketGradeToVaultItem
 ```
 
 Start Grade to Vault on one item (`source` inventory or vault_unit). With `runId` the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
@@ -3199,9 +3219,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_grade_to_vault_request = new \Crossly\Model\Vault\CreateVaultMarketGradeToVaultRequest(); // \Crossly\Model\Vault\CreateVaultMarketGradeToVaultRequest
 
 try {
-    $result = $apiInstance->createVaultMarketGradeToVault();
+    $result = $apiInstance->createVaultMarketGradeToVault($create_vault_market_grade_to_vault_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketGradeToVault: ', $e->getMessage(), PHP_EOL;
@@ -3210,7 +3231,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_grade_to_vault_request** | **\Crossly\Model\Vault\CreateVaultMarketGradeToVaultRequest**|  | [optional]
 
 ### Return type
 
@@ -3222,7 +3245,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3231,7 +3254,7 @@ This endpoint does not need any parameter.
 ## `createVaultMarketGradeToVaultBook()`
 
 ```php
-createVaultMarketGradeToVaultBook($id): \Crossly\Model\Vault\ListVaultMarketGradeToVaultItem
+createVaultMarketGradeToVaultBook($id, $create_vault_market_grade_to_vault_book_request): \Crossly\Model\Vault\ListVaultMarketGradeToVaultItem
 ```
 
 Book (or re-book) the grading slot of a flow still at \"picked\". Answers 503 naming GRADING_HUB_ADDRESS when runs are not open.
@@ -3254,9 +3277,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_grade_to_vault_book_request = new \Crossly\Model\Vault\CreateVaultMarketGradeToVaultBookRequest(); // \Crossly\Model\Vault\CreateVaultMarketGradeToVaultBookRequest
 
 try {
-    $result = $apiInstance->createVaultMarketGradeToVaultBook($id);
+    $result = $apiInstance->createVaultMarketGradeToVaultBook($id, $create_vault_market_grade_to_vault_book_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketGradeToVaultBook: ', $e->getMessage(), PHP_EOL;
@@ -3268,6 +3292,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_grade_to_vault_book_request** | **\Crossly\Model\Vault\CreateVaultMarketGradeToVaultBookRequest**|  | [optional]
 
 ### Return type
 
@@ -3279,7 +3304,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3402,7 +3427,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketGradeToVaultList()`
 
 ```php
-createVaultMarketGradeToVaultList($id): \Crossly\Model\Vault\ListVaultMarketGradeToVaultItem
+createVaultMarketGradeToVaultList($id, $create_vault_market_grade_to_vault_list_request): \Crossly\Model\Vault\ListVaultMarketGradeToVaultItem
 ```
 
 Confirm the price for the grade the unit came back with (`confirm: true`, `gradeKey` must match the unit). Pre-trade risk, the price band and the ID line apply, then one shelf ask is placed on the Crossly order book.
@@ -3425,9 +3450,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_grade_to_vault_list_request = new \Crossly\Model\Vault\CreateVaultMarketGradeToVaultListRequest(); // \Crossly\Model\Vault\CreateVaultMarketGradeToVaultListRequest
 
 try {
-    $result = $apiInstance->createVaultMarketGradeToVaultList($id);
+    $result = $apiInstance->createVaultMarketGradeToVaultList($id, $create_vault_market_grade_to_vault_list_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketGradeToVaultList: ', $e->getMessage(), PHP_EOL;
@@ -3439,6 +3465,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_grade_to_vault_list_request** | **\Crossly\Model\Vault\CreateVaultMarketGradeToVaultListRequest**|  | [optional]
 
 ### Return type
 
@@ -3450,7 +3477,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3459,7 +3486,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketGradeToVaultShipped()`
 
 ```php
-createVaultMarketGradeToVaultShipped($id): \Crossly\Model\Vault\ListVaultMarketGradeToVaultItem
+createVaultMarketGradeToVaultShipped($id, $create_grading_submission_shipped_request): \Crossly\Model\Vault\ListVaultMarketGradeToVaultItem
 ```
 
 You mailed the card to the grading hub (an inventory card, once its run locked).
@@ -3482,9 +3509,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_grading_submission_shipped_request = new \Crossly\Model\Grading\CreateGradingSubmissionShippedRequest(); // \Crossly\Model\Grading\CreateGradingSubmissionShippedRequest
 
 try {
-    $result = $apiInstance->createVaultMarketGradeToVaultShipped($id);
+    $result = $apiInstance->createVaultMarketGradeToVaultShipped($id, $create_grading_submission_shipped_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketGradeToVaultShipped: ', $e->getMessage(), PHP_EOL;
@@ -3496,6 +3524,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_grading_submission_shipped_request** | **\Crossly\Model\Grading\CreateGradingSubmissionShippedRequest**|  | [optional]
 
 ### Return type
 
@@ -3507,7 +3536,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -5761,7 +5790,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketOptionCombo()`
 
 ```php
-createVaultMarketOptionCombo(): \Crossly\Model\Vault\CreateVaultMarketOptionComboResponse
+createVaultMarketOptionCombo($create_vault_market_option_combo_request): \Crossly\Model\Vault\CreateVaultMarketOptionComboResponse
 ```
 
 Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs' own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
@@ -5783,9 +5812,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_option_combo_request = new \Crossly\Model\Vault\CreateVaultMarketOptionComboRequest(); // \Crossly\Model\Vault\CreateVaultMarketOptionComboRequest
 
 try {
-    $result = $apiInstance->createVaultMarketOptionCombo();
+    $result = $apiInstance->createVaultMarketOptionCombo($create_vault_market_option_combo_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketOptionCombo: ', $e->getMessage(), PHP_EOL;
@@ -5794,7 +5824,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_option_combo_request** | **\Crossly\Model\Vault\CreateVaultMarketOptionComboRequest**|  |
 
 ### Return type
 
@@ -5806,7 +5838,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6154,7 +6186,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketOptionCoveredCall()`
 
 ```php
-createVaultMarketOptionCoveredCall(): \Crossly\Model\Vault\CreateVaultMarketOptionCoveredCallResponse
+createVaultMarketOptionCoveredCall($create_vault_market_option_covered_call_request): \Crossly\Model\Vault\CreateVaultMarketOptionCoveredCallResponse
 ```
 
 Write a covered call: lock a stored vault unit (`vaultItemId`) as collateral and sell up to one call on its own key (`contractId`, `quantity` <= 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
@@ -6176,9 +6208,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_option_covered_call_request = new \Crossly\Model\Vault\CreateVaultMarketOptionCoveredCallRequest(); // \Crossly\Model\Vault\CreateVaultMarketOptionCoveredCallRequest
 
 try {
-    $result = $apiInstance->createVaultMarketOptionCoveredCall();
+    $result = $apiInstance->createVaultMarketOptionCoveredCall($create_vault_market_option_covered_call_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketOptionCoveredCall: ', $e->getMessage(), PHP_EOL;
@@ -6187,7 +6220,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_option_covered_call_request** | **\Crossly\Model\Vault\CreateVaultMarketOptionCoveredCallRequest**|  |
 
 ### Return type
 
@@ -6199,7 +6234,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6427,7 +6462,7 @@ This endpoint does not need any parameter.
 ## `createVaultMarketOptionOrder()`
 
 ```php
-createVaultMarketOptionOrder(): \Crossly\Model\Vault\CreateVaultMarketOptionOrderResponse
+createVaultMarketOptionOrder($create_vault_market_option_order_request): \Crossly\Model\Vault\CreateVaultMarketOptionOrderResponse
 ```
 
 Place an options order: `contractId`, `side`, `quantity` in contracts (three decimals), a `priceCents` or an `iv` (`quoteMode`), `tif` gtc / gtd (with `expiresAt`) / ioc, `postOnly`. Idempotent on `clientOrderId`. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its `termsVersion`). `subaccountId` trades for a firm sub-account you may trade.
@@ -6449,9 +6484,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_option_order_request = new \Crossly\Model\Vault\CreateVaultMarketOptionOrderRequest(); // \Crossly\Model\Vault\CreateVaultMarketOptionOrderRequest
 
 try {
-    $result = $apiInstance->createVaultMarketOptionOrder();
+    $result = $apiInstance->createVaultMarketOptionOrder($create_vault_market_option_order_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketOptionOrder: ', $e->getMessage(), PHP_EOL;
@@ -6460,7 +6496,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_option_order_request** | **\Crossly\Model\Vault\CreateVaultMarketOptionOrderRequest**|  |
 
 ### Return type
 
@@ -6472,7 +6510,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6757,7 +6795,7 @@ This endpoint does not need any parameter.
 ## `createVaultMarketOptionQuote()`
 
 ```php
-createVaultMarketOptionQuote(): \Crossly\Model\Vault\CreateVaultMarketOptionQuoteResponse
+createVaultMarketOptionQuote($create_vault_market_option_quote_request): \Crossly\Model\Vault\CreateVaultMarketOptionQuoteResponse
 ```
 
 Price a ticket without placing it: give a price per contract or an implied vol (`quoteMode`), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
@@ -6779,9 +6817,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_option_quote_request = new \Crossly\Model\Vault\CreateVaultMarketOptionQuoteRequest(); // \Crossly\Model\Vault\CreateVaultMarketOptionQuoteRequest
 
 try {
-    $result = $apiInstance->createVaultMarketOptionQuote();
+    $result = $apiInstance->createVaultMarketOptionQuote($create_vault_market_option_quote_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketOptionQuote: ', $e->getMessage(), PHP_EOL;
@@ -6790,7 +6829,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_option_quote_request** | **\Crossly\Model\Vault\CreateVaultMarketOptionQuoteRequest**|  |
 
 ### Return type
 
@@ -6802,7 +6843,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -7093,7 +7134,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketOptionRoll()`
 
 ```php
-createVaultMarketOptionRoll(): \Crossly\Model\Vault\CreateVaultMarketOptionRollResponse
+createVaultMarketOptionRoll($create_vault_market_option_roll_request): \Crossly\Model\Vault\CreateVaultMarketOptionRollResponse
 ```
 
 Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. `practice` rolls a practice position.
@@ -7115,9 +7156,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_option_roll_request = new \Crossly\Model\Vault\CreateVaultMarketOptionRollRequest(); // \Crossly\Model\Vault\CreateVaultMarketOptionRollRequest
 
 try {
-    $result = $apiInstance->createVaultMarketOptionRoll();
+    $result = $apiInstance->createVaultMarketOptionRoll($create_vault_market_option_roll_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketOptionRoll: ', $e->getMessage(), PHP_EOL;
@@ -7126,7 +7168,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_option_roll_request** | **\Crossly\Model\Vault\CreateVaultMarketOptionRollRequest**|  |
 
 ### Return type
 
@@ -7138,7 +7182,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -7315,7 +7359,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketP2pLoanRefiAuction()`
 
 ```php
-createVaultMarketP2pLoanRefiAuction($id): \Crossly\Model\Vault\GetVaultMarketP2pLoanResponse
+createVaultMarketP2pLoanRefiAuction($id, $create_vault_market_p2p_loan_refi_auction_request): \Crossly\Model\Vault\GetVaultMarketP2pLoanResponse
 ```
 
 Borrower: look for a cheaper lender. A refinancing auction runs for `hours` (1-72, default 24); the rate a new lender gets climbs from `startAprBps` (default half the loan rate) to just under the loan rate now. The first lender to take it pays your lender off and the loan carries on at that lower rate. Nobody by the end: nothing changes.
@@ -7338,9 +7382,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_p2p_loan_refi_auction_request = new \Crossly\Model\Vault\CreateVaultMarketP2pLoanRefiAuctionRequest(); // \Crossly\Model\Vault\CreateVaultMarketP2pLoanRefiAuctionRequest
 
 try {
-    $result = $apiInstance->createVaultMarketP2pLoanRefiAuction($id);
+    $result = $apiInstance->createVaultMarketP2pLoanRefiAuction($id, $create_vault_market_p2p_loan_refi_auction_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketP2pLoanRefiAuction: ', $e->getMessage(), PHP_EOL;
@@ -7352,6 +7397,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_p2p_loan_refi_auction_request** | **\Crossly\Model\Vault\CreateVaultMarketP2pLoanRefiAuctionRequest**|  | [optional]
 
 ### Return type
 
@@ -7363,7 +7409,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -7429,7 +7475,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketP2pLoanRefinance()`
 
 ```php
-createVaultMarketP2pLoanRefinance($id): \Crossly\Model\Vault\GetVaultMarketP2pLoanResponse
+createVaultMarketP2pLoanRefinance($id, $create_vault_market_p2p_loan_refinance_request): \Crossly\Model\Vault\GetVaultMarketP2pLoanResponse
 ```
 
 Take over a loan in a refinancing auction (a lender call or a borrower search for a cheaper lender): you pay the old lender everything owed now (refused above `maxPayoffCents`), which becomes your loan to the same borrower at the auction rate now. Needs a verified ID, an active account and the current lending terms. Pass `requestId` to make a retry safe.
@@ -7452,9 +7498,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_p2p_loan_refinance_request = new \Crossly\Model\Vault\CreateVaultMarketP2pLoanRefinanceRequest(); // \Crossly\Model\Vault\CreateVaultMarketP2pLoanRefinanceRequest
 
 try {
-    $result = $apiInstance->createVaultMarketP2pLoanRefinance($id);
+    $result = $apiInstance->createVaultMarketP2pLoanRefinance($id, $create_vault_market_p2p_loan_refinance_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketP2pLoanRefinance: ', $e->getMessage(), PHP_EOL;
@@ -7466,6 +7513,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_p2p_loan_refinance_request** | **\Crossly\Model\Vault\CreateVaultMarketP2pLoanRefinanceRequest**|  | [optional]
 
 ### Return type
 
@@ -7477,7 +7525,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -7486,7 +7534,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketP2pLoanRepay()`
 
 ```php
-createVaultMarketP2pLoanRepay($id): \Crossly\Model\Vault\GetVaultMarketP2pLoanResponse
+createVaultMarketP2pLoanRepay($id, $create_vault_market_p2p_loan_repay_request): \Crossly\Model\Vault\GetVaultMarketP2pLoanResponse
 ```
 
 Borrower: repay from your custodian account to the lender. Without `amountCents`, in full (principal plus interest to the second; the unit is free once the custodian has it). With `amountCents` below what is owed, a part payment: interest first, then principal, at least the interest owed now and at least $1; the loan stays open on the principal left. Pass `requestId` to make a retry safe.
@@ -7509,9 +7557,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_p2p_loan_repay_request = new \Crossly\Model\Vault\CreateVaultMarketP2pLoanRepayRequest(); // \Crossly\Model\Vault\CreateVaultMarketP2pLoanRepayRequest
 
 try {
-    $result = $apiInstance->createVaultMarketP2pLoanRepay($id);
+    $result = $apiInstance->createVaultMarketP2pLoanRepay($id, $create_vault_market_p2p_loan_repay_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketP2pLoanRepay: ', $e->getMessage(), PHP_EOL;
@@ -7523,6 +7572,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_p2p_loan_repay_request** | **\Crossly\Model\Vault\CreateVaultMarketP2pLoanRepayRequest**|  | [optional]
 
 ### Return type
 
@@ -7534,7 +7584,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -7543,7 +7593,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketP2pOffer()`
 
 ```php
-createVaultMarketP2pOffer(): \Crossly\Model\Vault\ListVaultMarketP2pOffersItem
+createVaultMarketP2pOffer($create_vault_market_p2p_offer_request): \Crossly\Model\Vault\ListVaultMarketP2pOffersItem
 ```
 
 Offer to lend: `principalCents` per loan at `aprBps` a year against an item (`bookKey`) or one unit (`vaultItemId`), for up to `maxLoans` loans, lasting `expiresInDays` (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
@@ -7565,9 +7615,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_p2p_offer_request = new \Crossly\Model\Vault\CreateVaultMarketP2pOfferRequest(); // \Crossly\Model\Vault\CreateVaultMarketP2pOfferRequest
 
 try {
-    $result = $apiInstance->createVaultMarketP2pOffer();
+    $result = $apiInstance->createVaultMarketP2pOffer($create_vault_market_p2p_offer_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketP2pOffer: ', $e->getMessage(), PHP_EOL;
@@ -7576,7 +7627,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_p2p_offer_request** | **\Crossly\Model\Vault\CreateVaultMarketP2pOfferRequest**|  |
 
 ### Return type
 
@@ -7588,7 +7641,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -7654,7 +7707,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketP2pOfferTake()`
 
 ```php
-createVaultMarketP2pOfferTake($id): \Crossly\Model\Vault\GetVaultMarketP2pLoanResponse
+createVaultMarketP2pOfferTake($id, $create_vault_market_p2p_offer_take_request): \Crossly\Model\Vault\GetVaultMarketP2pLoanResponse
 ```
 
 Borrow: take an offer against one of your stored vault units (`vaultItemId`). The unit is pledged (no listing, lending or withdrawal) and the principal is paid into your custodian account. Interest accrues by the second; repay any time. Pass `requestId` to make a retry safe.
@@ -7677,9 +7730,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_p2p_offer_take_request = new \Crossly\Model\Vault\CreateVaultMarketP2pOfferTakeRequest(); // \Crossly\Model\Vault\CreateVaultMarketP2pOfferTakeRequest
 
 try {
-    $result = $apiInstance->createVaultMarketP2pOfferTake($id);
+    $result = $apiInstance->createVaultMarketP2pOfferTake($id, $create_vault_market_p2p_offer_take_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketP2pOfferTake: ', $e->getMessage(), PHP_EOL;
@@ -7691,6 +7745,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_p2p_offer_take_request** | **\Crossly\Model\Vault\CreateVaultMarketP2pOfferTakeRequest**|  |
 
 ### Return type
 
@@ -7702,7 +7757,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -8149,7 +8204,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketPortfolioMarginEnroll()`
 
 ```php
-createVaultMarketPortfolioMarginEnroll(): \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginEnrollResponse
+createVaultMarketPortfolioMarginEnroll($create_vault_market_portfolio_margin_leave_request): \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginEnrollResponse
 ```
 
 Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
@@ -8171,9 +8226,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_portfolio_margin_leave_request = new \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveRequest(); // \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveRequest
 
 try {
-    $result = $apiInstance->createVaultMarketPortfolioMarginEnroll();
+    $result = $apiInstance->createVaultMarketPortfolioMarginEnroll($create_vault_market_portfolio_margin_leave_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketPortfolioMarginEnroll: ', $e->getMessage(), PHP_EOL;
@@ -8182,7 +8238,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_portfolio_margin_leave_request** | **\Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveRequest**|  |
 
 ### Return type
 
@@ -8194,7 +8252,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -8203,7 +8261,7 @@ This endpoint does not need any parameter.
 ## `createVaultMarketPortfolioMarginLeave()`
 
 ```php
-createVaultMarketPortfolioMarginLeave(): \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveResponse
+createVaultMarketPortfolioMarginLeave($create_vault_market_portfolio_margin_leave_request): \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveResponse
 ```
 
 Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
@@ -8225,9 +8283,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_portfolio_margin_leave_request = new \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveRequest(); // \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveRequest
 
 try {
-    $result = $apiInstance->createVaultMarketPortfolioMarginLeave();
+    $result = $apiInstance->createVaultMarketPortfolioMarginLeave($create_vault_market_portfolio_margin_leave_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketPortfolioMarginLeave: ', $e->getMessage(), PHP_EOL;
@@ -8236,7 +8295,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_portfolio_margin_leave_request** | **\Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveRequest**|  |
 
 ### Return type
 
@@ -8248,7 +8309,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -10351,7 +10412,7 @@ This endpoint does not need any parameter.
 ## `createVaultMarketProOrder()`
 
 ```php
-createVaultMarketProOrder(): \Crossly\Model\Vault\CreateVaultMarketProOrderResponse
+createVaultMarketProOrder($create_vault_market_pro_order_request): \Crossly\Model\Vault\CreateVaultMarketProOrderResponse
 ```
 
 Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg `displayQuantity`; a TWAP or VWAP algo over a window. Idempotent on `clientOrderId`. `subaccountId` trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
@@ -10373,9 +10434,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_pro_order_request = new \Crossly\Model\Vault\CreateVaultMarketProOrderRequest(); // \Crossly\Model\Vault\CreateVaultMarketProOrderRequest
 
 try {
-    $result = $apiInstance->createVaultMarketProOrder();
+    $result = $apiInstance->createVaultMarketProOrder($create_vault_market_pro_order_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketProOrder: ', $e->getMessage(), PHP_EOL;
@@ -10384,7 +10446,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_pro_order_request** | **\Crossly\Model\Vault\CreateVaultMarketProOrderRequest**|  |
 
 ### Return type
 
@@ -10396,7 +10460,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -10462,7 +10526,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketProOrderCancelAll()`
 
 ```php
-createVaultMarketProOrderCancelAll(): \Crossly\Model\Vault\CreateVaultMarketProOrderCancelAllResponse
+createVaultMarketProOrderCancelAll($create_vault_market_pro_order_cancel_all_request): \Crossly\Model\Vault\CreateVaultMarketProOrderCancelAllResponse
 ```
 
 Cancel every open order, or every one on a book key. Returns `{ cancelled }`.
@@ -10484,9 +10548,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_pro_order_cancel_all_request = new \Crossly\Model\Vault\CreateVaultMarketProOrderCancelAllRequest(); // \Crossly\Model\Vault\CreateVaultMarketProOrderCancelAllRequest
 
 try {
-    $result = $apiInstance->createVaultMarketProOrderCancelAll();
+    $result = $apiInstance->createVaultMarketProOrderCancelAll($create_vault_market_pro_order_cancel_all_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketProOrderCancelAll: ', $e->getMessage(), PHP_EOL;
@@ -10495,7 +10560,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_pro_order_cancel_all_request** | **\Crossly\Model\Vault\CreateVaultMarketProOrderCancelAllRequest**|  | [optional]
 
 ### Return type
 
@@ -10507,7 +10574,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -11296,7 +11363,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketShareAutoInvest()`
 
 ```php
-createVaultMarketShareAutoInvest(): \Crossly\Model\Vault\ListVaultMarketShareAutoInvestItem
+createVaultMarketShareAutoInvest($create_vault_market_share_auto_invest_request): \Crossly\Model\Vault\ListVaultMarketShareAutoInvestItem
 ```
 
 Start auto-invest: `amountCents` ($5-$10,000) `every` week or month into `seriesIds` (equal weights) or `targets` (seriesId + weightBps summing to 10,000) or a `basketId` (with `rebalance` to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to `maxPremiumBps` over the indicative value. `practice` runs it on paper.
@@ -11318,9 +11385,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_share_auto_invest_request = new \Crossly\Model\Vault\CreateVaultMarketShareAutoInvestRequest(); // \Crossly\Model\Vault\CreateVaultMarketShareAutoInvestRequest
 
 try {
-    $result = $apiInstance->createVaultMarketShareAutoInvest();
+    $result = $apiInstance->createVaultMarketShareAutoInvest($create_vault_market_share_auto_invest_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketShareAutoInvest: ', $e->getMessage(), PHP_EOL;
@@ -11329,7 +11397,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_share_auto_invest_request** | **\Crossly\Model\Vault\CreateVaultMarketShareAutoInvestRequest**|  |
 
 ### Return type
 
@@ -11341,7 +11411,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -11407,7 +11477,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketShareAutoInvestUpdate()`
 
 ```php
-createVaultMarketShareAutoInvestUpdate($id): \Crossly\Model\Vault\ListVaultMarketShareAutoInvestItem
+createVaultMarketShareAutoInvestUpdate($id, $create_vault_market_share_auto_invest_update_request): \Crossly\Model\Vault\ListVaultMarketShareAutoInvestItem
 ```
 
 Change a plan (amount, cadence, series or weights, cap, rebalance) or set its `status` active, paused or cancelled.
@@ -11430,9 +11500,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_share_auto_invest_update_request = new \Crossly\Model\Vault\CreateVaultMarketShareAutoInvestUpdateRequest(); // \Crossly\Model\Vault\CreateVaultMarketShareAutoInvestUpdateRequest
 
 try {
-    $result = $apiInstance->createVaultMarketShareAutoInvestUpdate($id);
+    $result = $apiInstance->createVaultMarketShareAutoInvestUpdate($id, $create_vault_market_share_auto_invest_update_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketShareAutoInvestUpdate: ', $e->getMessage(), PHP_EOL;
@@ -11444,6 +11515,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_share_auto_invest_update_request** | **\Crossly\Model\Vault\CreateVaultMarketShareAutoInvestUpdateRequest**|  |
 
 ### Return type
 
@@ -11455,7 +11527,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -11464,7 +11536,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketShareBasketBuy()`
 
 ```php
-createVaultMarketShareBasketBuy($id): \Crossly\Model\Vault\CreateVaultMarketShareBasketBuyResponse
+createVaultMarketShareBasketBuy($id, $create_vault_market_share_basket_buy_request): \Crossly\Model\Vault\CreateVaultMarketShareBasketBuyResponse
 ```
 
 Buy a basket once: `amountCents` split by its live weights into whole shares of each series, in your own name (offerings subscribed, trading books at the best ask up to `maxPremiumBps`). `practice` buys on paper.
@@ -11487,9 +11559,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_share_basket_buy_request = new \Crossly\Model\Vault\CreateVaultMarketShareBasketBuyRequest(); // \Crossly\Model\Vault\CreateVaultMarketShareBasketBuyRequest
 
 try {
-    $result = $apiInstance->createVaultMarketShareBasketBuy($id);
+    $result = $apiInstance->createVaultMarketShareBasketBuy($id, $create_vault_market_share_basket_buy_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketShareBasketBuy: ', $e->getMessage(), PHP_EOL;
@@ -11501,6 +11574,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_share_basket_buy_request** | **\Crossly\Model\Vault\CreateVaultMarketShareBasketBuyRequest**|  |
 
 ### Return type
 
@@ -11512,7 +11586,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -11578,7 +11652,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketShareBuyoutVote()`
 
 ```php
-createVaultMarketShareBuyoutVote($id): \Crossly\Model\Vault\CreateVaultMarketShareBuyoutFundResponse
+createVaultMarketShareBuyoutVote($id, $create_vault_market_share_buyout_vote_request): \Crossly\Model\Vault\CreateVaultMarketShareBuyoutFundResponse
 ```
 
 Vote `yes` or `no` on a buyout with the shares you held when the vote opened. You can change your vote while it is open.
@@ -11601,9 +11675,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_share_buyout_vote_request = new \Crossly\Model\Vault\CreateVaultMarketShareBuyoutVoteRequest(); // \Crossly\Model\Vault\CreateVaultMarketShareBuyoutVoteRequest
 
 try {
-    $result = $apiInstance->createVaultMarketShareBuyoutVote($id);
+    $result = $apiInstance->createVaultMarketShareBuyoutVote($id, $create_vault_market_share_buyout_vote_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketShareBuyoutVote: ', $e->getMessage(), PHP_EOL;
@@ -11615,6 +11690,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_share_buyout_vote_request** | **\Crossly\Model\Vault\CreateVaultMarketShareBuyoutVoteRequest**|  |
 
 ### Return type
 
@@ -11626,7 +11702,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -11917,7 +11993,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketShareInvestor()`
 
 ```php
-createVaultMarketShareInvestor(): \Crossly\Model\Vault\GetVaultMarketShareInvestorResponse
+createVaultMarketShareInvestor($create_vault_market_share_investor_request): \Crossly\Model\Vault\GetVaultMarketShareInvestorResponse
 ```
 
 Open or update your investor account at the venue: accept the current investor terms (`acceptTerms`), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
@@ -11939,9 +12015,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_share_investor_request = new \Crossly\Model\Vault\CreateVaultMarketShareInvestorRequest(); // \Crossly\Model\Vault\CreateVaultMarketShareInvestorRequest
 
 try {
-    $result = $apiInstance->createVaultMarketShareInvestor();
+    $result = $apiInstance->createVaultMarketShareInvestor($create_vault_market_share_investor_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketShareInvestor: ', $e->getMessage(), PHP_EOL;
@@ -11950,7 +12027,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_share_investor_request** | **\Crossly\Model\Vault\CreateVaultMarketShareInvestorRequest**|  |
 
 ### Return type
 
@@ -11962,7 +12041,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -12139,7 +12218,7 @@ This endpoint does not need any parameter.
 ## `createVaultMarketSharePaperSeryOrder()`
 
 ```php
-createVaultMarketSharePaperSeryOrder($id): \Crossly\Model\Vault\CreateVaultMarketSharePaperSeryOrderResponse
+createVaultMarketSharePaperSeryOrder($id, $create_vault_market_share_sery_order_request): \Crossly\Model\Vault\CreateVaultMarketSharePaperSeryOrderResponse
 ```
 
 Place a practice order (play money) with the same rules as the real share book.
@@ -12162,9 +12241,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_share_sery_order_request = new \Crossly\Model\Vault\CreateVaultMarketShareSeryOrderRequest(); // \Crossly\Model\Vault\CreateVaultMarketShareSeryOrderRequest
 
 try {
-    $result = $apiInstance->createVaultMarketSharePaperSeryOrder($id);
+    $result = $apiInstance->createVaultMarketSharePaperSeryOrder($id, $create_vault_market_share_sery_order_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketSharePaperSeryOrder: ', $e->getMessage(), PHP_EOL;
@@ -12176,6 +12256,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_share_sery_order_request** | **\Crossly\Model\Vault\CreateVaultMarketShareSeryOrderRequest**|  |
 
 ### Return type
 
@@ -12187,7 +12268,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -12196,7 +12277,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketSharePaperSerySubscribe()`
 
 ```php
-createVaultMarketSharePaperSerySubscribe($id): \Crossly\Model\Vault\GetVaultMarketSharePaperResponse
+createVaultMarketSharePaperSerySubscribe($id, $create_vault_market_share_paper_sery_subscribe_request): \Crossly\Model\Vault\GetVaultMarketSharePaperResponse
 ```
 
 Subscribe with play money to a practice series’ offering.
@@ -12219,9 +12300,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_share_paper_sery_subscribe_request = new \Crossly\Model\Vault\CreateVaultMarketSharePaperSerySubscribeRequest(); // \Crossly\Model\Vault\CreateVaultMarketSharePaperSerySubscribeRequest
 
 try {
-    $result = $apiInstance->createVaultMarketSharePaperSerySubscribe($id);
+    $result = $apiInstance->createVaultMarketSharePaperSerySubscribe($id, $create_vault_market_share_paper_sery_subscribe_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketSharePaperSerySubscribe: ', $e->getMessage(), PHP_EOL;
@@ -12233,6 +12315,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_share_paper_sery_subscribe_request** | **\Crossly\Model\Vault\CreateVaultMarketSharePaperSerySubscribeRequest**|  |
 
 ### Return type
 
@@ -12244,7 +12327,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -12253,7 +12336,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketShareRoomHide()`
 
 ```php
-createVaultMarketShareRoomHide($id): \Crossly\Model\Vault\CreateVaultMarketShareRoomHideResponse
+createVaultMarketShareRoomHide($id, $reason_request): \Crossly\Model\Vault\CreateVaultMarketShareRoomHideResponse
 ```
 
 Take down one of your own holder-room posts (`reason`).
@@ -12276,9 +12359,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$reason_request = new \Crossly\Model\Common\ReasonRequest(); // \Crossly\Model\Common\ReasonRequest
 
 try {
-    $result = $apiInstance->createVaultMarketShareRoomHide($id);
+    $result = $apiInstance->createVaultMarketShareRoomHide($id, $reason_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketShareRoomHide: ', $e->getMessage(), PHP_EOL;
@@ -12290,6 +12374,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **reason_request** | **\Crossly\Model\Common\ReasonRequest**|  |
 
 ### Return type
 
@@ -12301,7 +12386,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -12310,7 +12395,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketShareSery()`
 
 ```php
-createVaultMarketShareSery(): \Crossly\Model\Vault\ListVaultMarketShareSeriesItem
+createVaultMarketShareSery($create_vault_market_share_sery_request): \Crossly\Model\Vault\ListVaultMarketShareSeriesItem
 ```
 
 Propose a Vault Shares series for one of your units (`vaultItemId`), keeping `retainedShares` (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass `requestId` to make a retry safe.
@@ -12332,9 +12417,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_share_sery_request = new \Crossly\Model\Vault\CreateVaultMarketShareSeryRequest(); // \Crossly\Model\Vault\CreateVaultMarketShareSeryRequest
 
 try {
-    $result = $apiInstance->createVaultMarketShareSery();
+    $result = $apiInstance->createVaultMarketShareSery($create_vault_market_share_sery_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketShareSery: ', $e->getMessage(), PHP_EOL;
@@ -12343,7 +12429,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_share_sery_request** | **\Crossly\Model\Vault\CreateVaultMarketShareSeryRequest**|  |
 
 ### Return type
 
@@ -12355,7 +12443,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -12364,7 +12452,7 @@ This endpoint does not need any parameter.
 ## `createVaultMarketShareSeryBuyout()`
 
 ```php
-createVaultMarketShareSeryBuyout($id): \Crossly\Model\Vault\CreateVaultMarketShareBuyoutFundResponse
+createVaultMarketShareSeryBuyout($id, $create_vault_market_share_sery_buyout_request): \Crossly\Model\Vault\CreateVaultMarketShareBuyoutFundResponse
 ```
 
 Bid for the whole item (`offerCents`, at least the mark x 1.10). The bid is escrowed at the venue, then holders vote by shares: two-thirds yes accepts, a majority against rejects, 14 days with no majority against accepts. Accepted, the item is yours and the price is paid out pro rata after storage and insurance.
@@ -12387,9 +12475,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_share_sery_buyout_request = new \Crossly\Model\Vault\CreateVaultMarketShareSeryBuyoutRequest(); // \Crossly\Model\Vault\CreateVaultMarketShareSeryBuyoutRequest
 
 try {
-    $result = $apiInstance->createVaultMarketShareSeryBuyout($id);
+    $result = $apiInstance->createVaultMarketShareSeryBuyout($id, $create_vault_market_share_sery_buyout_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketShareSeryBuyout: ', $e->getMessage(), PHP_EOL;
@@ -12401,6 +12490,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_share_sery_buyout_request** | **\Crossly\Model\Vault\CreateVaultMarketShareSeryBuyoutRequest**|  |
 
 ### Return type
 
@@ -12412,7 +12502,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -12421,7 +12511,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketShareSeryGift()`
 
 ```php
-createVaultMarketShareSeryGift($id): \Crossly\Model\Vault\ListVaultMarketShareGiftsItem
+createVaultMarketShareSeryGift($id, $create_vault_market_share_sery_gift_request): \Crossly\Model\Vault\ListVaultMarketShareGiftsItem
 ```
 
 Give whole `shares` of a series to someone (`to`: their @handle, email or user id), with an optional `message`. The shares are set aside until they accept (14 days). On acceptance the broker-dealer or transfer agent verifies them and moves the shares on the register: no money moves, and your cost basis and holding date carry over.
@@ -12444,9 +12534,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_share_sery_gift_request = new \Crossly\Model\Vault\CreateVaultMarketShareSeryGiftRequest(); // \Crossly\Model\Vault\CreateVaultMarketShareSeryGiftRequest
 
 try {
-    $result = $apiInstance->createVaultMarketShareSeryGift($id);
+    $result = $apiInstance->createVaultMarketShareSeryGift($id, $create_vault_market_share_sery_gift_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketShareSeryGift: ', $e->getMessage(), PHP_EOL;
@@ -12458,6 +12549,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_share_sery_gift_request** | **\Crossly\Model\Vault\CreateVaultMarketShareSeryGiftRequest**|  |
 
 ### Return type
 
@@ -12469,7 +12561,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -12478,7 +12570,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketShareSeryOrder()`
 
 ```php
-createVaultMarketShareSeryOrder($id): \Crossly\Model\Vault\ListVaultMarketShareOrdersItem
+createVaultMarketShareSeryOrder($id, $create_vault_market_share_sery_order_request): \Crossly\Model\Vault\ListVaultMarketShareOrdersItem
 ```
 
 Place an order on a series’ share book: `side`, `type` limit or market (immediate-or-cancel inside a 10% band), `tif` gtc / gtd (`expiresAt`) / ioc, whole `shares` or a buy’s `amountCents` (turned into whole shares at the most it could pay), integer `limitCents` a share, `postOnly`. Fees: maker 0, taker 100 bps plus the broker-dealer pass-through. Self-trades are prevented. Pass `requestId` to make a retry safe.
@@ -12501,9 +12593,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_share_sery_order_request = new \Crossly\Model\Vault\CreateVaultMarketShareSeryOrderRequest(); // \Crossly\Model\Vault\CreateVaultMarketShareSeryOrderRequest
 
 try {
-    $result = $apiInstance->createVaultMarketShareSeryOrder($id);
+    $result = $apiInstance->createVaultMarketShareSeryOrder($id, $create_vault_market_share_sery_order_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketShareSeryOrder: ', $e->getMessage(), PHP_EOL;
@@ -12515,6 +12608,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_share_sery_order_request** | **\Crossly\Model\Vault\CreateVaultMarketShareSeryOrderRequest**|  |
 
 ### Return type
 
@@ -12526,7 +12620,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -12535,7 +12629,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketShareSeryRecombine()`
 
 ```php
-createVaultMarketShareSeryRecombine($id): \Crossly\Model\Vault\CreateVaultMarketShareSeryRecombineResponse
+createVaultMarketShareSeryRecombine($id, $create_vault_market_share_sery_recombine_request): \Crossly\Model\Vault\CreateVaultMarketShareSeryRecombineResponse
 ```
 
 You hold every share: take the item back whole. With `withdraw`, it ships home at once (any receipt token is burned as it leaves). Storage and insurance the series owed stay with the unit.
@@ -12558,9 +12652,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_share_sery_recombine_request = new \Crossly\Model\Vault\CreateVaultMarketShareSeryRecombineRequest(); // \Crossly\Model\Vault\CreateVaultMarketShareSeryRecombineRequest
 
 try {
-    $result = $apiInstance->createVaultMarketShareSeryRecombine($id);
+    $result = $apiInstance->createVaultMarketShareSeryRecombine($id, $create_vault_market_share_sery_recombine_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketShareSeryRecombine: ', $e->getMessage(), PHP_EOL;
@@ -12572,6 +12667,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_share_sery_recombine_request** | **\Crossly\Model\Vault\CreateVaultMarketShareSeryRecombineRequest**|  | [optional]
 
 ### Return type
 
@@ -12583,7 +12679,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -12592,7 +12688,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketShareSeryRoom()`
 
 ```php
-createVaultMarketShareSeryRoom($id): \Crossly\Model\Vault\CreateVaultMarketShareSeryRoomResponse
+createVaultMarketShareSeryRoom($id, $body_request): \Crossly\Model\Vault\CreateVaultMarketShareSeryRoomResponse
 ```
 
 Post in the holder room (shareholders only), up to 1,000 characters.
@@ -12615,9 +12711,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$body_request = new \Crossly\Model\Common\BodyRequest(); // \Crossly\Model\Common\BodyRequest
 
 try {
-    $result = $apiInstance->createVaultMarketShareSeryRoom($id);
+    $result = $apiInstance->createVaultMarketShareSeryRoom($id, $body_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketShareSeryRoom: ', $e->getMessage(), PHP_EOL;
@@ -12629,6 +12726,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **body_request** | **\Crossly\Model\Common\BodyRequest**|  |
 
 ### Return type
 
@@ -12640,7 +12738,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -12649,7 +12747,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketShareSerySubscribe()`
 
 ```php
-createVaultMarketShareSerySubscribe($id): \Crossly\Model\Vault\ListVaultMarketShareSubscriptionsItem
+createVaultMarketShareSerySubscribe($id, $create_vault_market_share_sery_subscribe_request): \Crossly\Model\Vault\ListVaultMarketShareSubscriptionsItem
 ```
 
 Subscribe for whole `shares` in an open offering at its fixed price. The money goes into the venue’s escrow in your own name and is refunded if the offering misses its minimum. Reg A+ limits apply. A joint vault member with trade rights may pass `jointVaultId`. Pass `requestId` to make a retry safe.
@@ -12672,9 +12770,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_share_sery_subscribe_request = new \Crossly\Model\Vault\CreateVaultMarketShareSerySubscribeRequest(); // \Crossly\Model\Vault\CreateVaultMarketShareSerySubscribeRequest
 
 try {
-    $result = $apiInstance->createVaultMarketShareSerySubscribe($id);
+    $result = $apiInstance->createVaultMarketShareSerySubscribe($id, $create_vault_market_share_sery_subscribe_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketShareSerySubscribe: ', $e->getMessage(), PHP_EOL;
@@ -12686,6 +12785,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_share_sery_subscribe_request** | **\Crossly\Model\Vault\CreateVaultMarketShareSerySubscribeRequest**|  |
 
 ### Return type
 
@@ -12697,7 +12797,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -12706,7 +12806,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketShareSeryUnwatch()`
 
 ```php
-createVaultMarketShareSeryUnwatch($id): \Crossly\Model\Vault\CreateVaultMarketShareSeryWatchResponse
+createVaultMarketShareSeryUnwatch($id, $create_vault_market_share_sery_unwatch_request): \Crossly\Model\Vault\CreateVaultMarketShareSeryWatchResponse
 ```
 
 Stop being told about a drop (`kind` notify) or leave its waitlist (`kind` waitlist).
@@ -12729,9 +12829,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_share_sery_unwatch_request = new \Crossly\Model\Vault\CreateVaultMarketShareSeryUnwatchRequest(); // \Crossly\Model\Vault\CreateVaultMarketShareSeryUnwatchRequest
 
 try {
-    $result = $apiInstance->createVaultMarketShareSeryUnwatch($id);
+    $result = $apiInstance->createVaultMarketShareSeryUnwatch($id, $create_vault_market_share_sery_unwatch_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketShareSeryUnwatch: ', $e->getMessage(), PHP_EOL;
@@ -12743,6 +12844,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_share_sery_unwatch_request** | **\Crossly\Model\Vault\CreateVaultMarketShareSeryUnwatchRequest**|  | [optional]
 
 ### Return type
 
@@ -12754,7 +12856,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -12763,7 +12865,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketShareSeryUpdate()`
 
 ```php
-createVaultMarketShareSeryUpdate($id): \Crossly\Model\Common\IdResponse
+createVaultMarketShareSeryUpdate($id, $create_vault_market_share_sery_update_request): \Crossly\Model\Common\IdResponse
 ```
 
 Post an update on your own item’s series (you are its originator): `kind` story, provenance, condition, appraisal, exhibition or event, a `title`, a `body`, an optional https `mediaUrl`, `holdersOnly`. Holders are told.
@@ -12786,9 +12888,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_share_sery_update_request = new \Crossly\Model\Vault\CreateVaultMarketShareSeryUpdateRequest(); // \Crossly\Model\Vault\CreateVaultMarketShareSeryUpdateRequest
 
 try {
-    $result = $apiInstance->createVaultMarketShareSeryUpdate($id);
+    $result = $apiInstance->createVaultMarketShareSeryUpdate($id, $create_vault_market_share_sery_update_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketShareSeryUpdate: ', $e->getMessage(), PHP_EOL;
@@ -12800,6 +12903,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_share_sery_update_request** | **\Crossly\Model\Vault\CreateVaultMarketShareSeryUpdateRequest**|  |
 
 ### Return type
 
@@ -12811,7 +12915,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -12820,7 +12924,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketShareSeryWatch()`
 
 ```php
-createVaultMarketShareSeryWatch($id): \Crossly\Model\Vault\CreateVaultMarketShareSeryWatchResponse
+createVaultMarketShareSeryWatch($id, $create_vault_market_share_sery_watch_request): \Crossly\Model\Vault\CreateVaultMarketShareSeryWatchResponse
 ```
 
 Ask to be told about a drop (`kind` notify: when your early access opens and when it opens to everyone) or join the waitlist of a sold-out first-come offering (`kind` waitlist, with the `shares` you want).
@@ -12843,9 +12947,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_share_sery_watch_request = new \Crossly\Model\Vault\CreateVaultMarketShareSeryWatchRequest(); // \Crossly\Model\Vault\CreateVaultMarketShareSeryWatchRequest
 
 try {
-    $result = $apiInstance->createVaultMarketShareSeryWatch($id);
+    $result = $apiInstance->createVaultMarketShareSeryWatch($id, $create_vault_market_share_sery_watch_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketShareSeryWatch: ', $e->getMessage(), PHP_EOL;
@@ -12857,6 +12962,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_share_sery_watch_request** | **\Crossly\Model\Vault\CreateVaultMarketShareSeryWatchRequest**|  |
 
 ### Return type
 
@@ -12868,7 +12974,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -12991,7 +13097,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketShareViewingBook()`
 
 ```php
-createVaultMarketShareViewingBook($id): \Crossly\Model\Vault\CreateVaultMarketShareViewingBookResponse
+createVaultMarketShareViewingBook($id, $create_vault_market_share_viewing_book_request): \Crossly\Model\Vault\CreateVaultMarketShareViewingBookResponse
 ```
 
 Book a place on a viewing day (shareholders only), with up to the day’s `guests`. Bookings close a day before; booking again changes your guests.
@@ -13014,9 +13120,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_share_viewing_book_request = new \Crossly\Model\Vault\CreateVaultMarketShareViewingBookRequest(); // \Crossly\Model\Vault\CreateVaultMarketShareViewingBookRequest
 
 try {
-    $result = $apiInstance->createVaultMarketShareViewingBook($id);
+    $result = $apiInstance->createVaultMarketShareViewingBook($id, $create_vault_market_share_viewing_book_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketShareViewingBook: ', $e->getMessage(), PHP_EOL;
@@ -13028,6 +13135,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_share_viewing_book_request** | **\Crossly\Model\Vault\CreateVaultMarketShareViewingBookRequest**|  | [optional]
 
 ### Return type
 
@@ -13039,7 +13147,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -13159,7 +13267,7 @@ This endpoint does not need any parameter.
 ## `createVaultMarketSupplyBatchLabel()`
 
 ```php
-createVaultMarketSupplyBatchLabel($id): \Crossly\Model\Vault\GetVaultMarketSupplyBatchResponse
+createVaultMarketSupplyBatchLabel($id, $create_vault_market_supply_batch_label_request): \Crossly\Model\Vault\GetVaultMarketSupplyBatchResponse
 ```
 
 Buy a box's prepaid label again after it failed (for example once a ship-from address is saved). A box that has a label keeps it.
@@ -13182,9 +13290,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_market_supply_batch_label_request = new \Crossly\Model\Vault\CreateVaultMarketSupplyBatchLabelRequest(); // \Crossly\Model\Vault\CreateVaultMarketSupplyBatchLabelRequest
 
 try {
-    $result = $apiInstance->createVaultMarketSupplyBatchLabel($id);
+    $result = $apiInstance->createVaultMarketSupplyBatchLabel($id, $create_vault_market_supply_batch_label_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketSupplyBatchLabel: ', $e->getMessage(), PHP_EOL;
@@ -13196,6 +13305,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_market_supply_batch_label_request** | **\Crossly\Model\Vault\CreateVaultMarketSupplyBatchLabelRequest**|  | [optional]
 
 ### Return type
 
@@ -13207,7 +13317,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -13273,7 +13383,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketSupplySend()`
 
 ```php
-createVaultMarketSupplySend(): \Crossly\Model\Vault\CreateVaultMarketSupplySendResponse
+createVaultMarketSupplySend($create_vault_market_supply_send_request): \Crossly\Model\Vault\CreateVaultMarketSupplySendResponse
 ```
 
 Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
@@ -13295,9 +13405,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_supply_send_request = new \Crossly\Model\Vault\CreateVaultMarketSupplySendRequest(); // \Crossly\Model\Vault\CreateVaultMarketSupplySendRequest
 
 try {
-    $result = $apiInstance->createVaultMarketSupplySend();
+    $result = $apiInstance->createVaultMarketSupplySend($create_vault_market_supply_send_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketSupplySend: ', $e->getMessage(), PHP_EOL;
@@ -13306,7 +13417,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_supply_send_request** | **\Crossly\Model\Vault\CreateVaultMarketSupplySendRequest**|  |
 
 ### Return type
 
@@ -13318,7 +13431,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -13327,7 +13440,7 @@ This endpoint does not need any parameter.
 ## `createVaultMarketSupplySendIn()`
 
 ```php
-createVaultMarketSupplySendIn(): \Crossly\Model\Vault\CreateVaultMarketSupplySendInResponse
+createVaultMarketSupplySendIn($create_vault_market_supply_send_in_request): \Crossly\Model\Vault\CreateVaultMarketSupplySendInResponse
 ```
 
 Send inventory items to the vault: `method: label` (one box on a prepaid label) or `dropoff` at a partner (`partnerId`, from the finder; you get a counter code). Each item can carry its declared value; `insured` insures the box for it.
@@ -13349,9 +13462,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_supply_send_in_request = new \Crossly\Model\Vault\CreateVaultMarketSupplySendInRequest(); // \Crossly\Model\Vault\CreateVaultMarketSupplySendInRequest
 
 try {
-    $result = $apiInstance->createVaultMarketSupplySendIn();
+    $result = $apiInstance->createVaultMarketSupplySendIn($create_vault_market_supply_send_in_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketSupplySendIn: ', $e->getMessage(), PHP_EOL;
@@ -13360,7 +13474,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_supply_send_in_request** | **\Crossly\Model\Vault\CreateVaultMarketSupplySendInRequest**|  |
 
 ### Return type
 
@@ -13372,7 +13488,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -13885,7 +14001,7 @@ Name | Type | Description  | Notes
 ## `createVaultMarketValuationStatement()`
 
 ```php
-createVaultMarketValuationStatement(): \Crossly\Model\Vault\CreateVaultMarketValuationStatementResponse
+createVaultMarketValuationStatement($create_vault_market_valuation_statement_request): \Crossly\Model\Vault\CreateVaultMarketValuationStatementResponse
 ```
 
 Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
@@ -13907,9 +14023,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_valuation_statement_request = new \Crossly\Model\Vault\CreateVaultMarketValuationStatementRequest(); // \Crossly\Model\Vault\CreateVaultMarketValuationStatementRequest
 
 try {
-    $result = $apiInstance->createVaultMarketValuationStatement();
+    $result = $apiInstance->createVaultMarketValuationStatement($create_vault_market_valuation_statement_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketValuationStatement: ', $e->getMessage(), PHP_EOL;
@@ -13918,7 +14035,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_valuation_statement_request** | **\Crossly\Model\Vault\CreateVaultMarketValuationStatementRequest**|  |
 
 ### Return type
 
@@ -13930,7 +14049,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -13993,7 +14112,7 @@ This endpoint does not need any parameter.
 ## `createVaultMarketWidgetToken()`
 
 ```php
-createVaultMarketWidgetToken(): \Crossly\Model\Vault\CreateVaultMarketWidgetTokenResponse
+createVaultMarketWidgetToken($create_vault_market_widget_token_request): \Crossly\Model\Vault\CreateVaultMarketWidgetTokenResponse
 ```
 
 Mint a widget token for one phone (`deviceName`, `installId`); minting again with the same pair replaces that phone token. The token reads the widget summary and nothing else, and is returned once. At most five phones.
@@ -14015,9 +14134,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_market_widget_token_request = new \Crossly\Model\Vault\CreateVaultMarketWidgetTokenRequest(); // \Crossly\Model\Vault\CreateVaultMarketWidgetTokenRequest
 
 try {
-    $result = $apiInstance->createVaultMarketWidgetToken();
+    $result = $apiInstance->createVaultMarketWidgetToken($create_vault_market_widget_token_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultMarketWidgetToken: ', $e->getMessage(), PHP_EOL;
@@ -14026,7 +14146,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_market_widget_token_request** | **\Crossly\Model\Vault\CreateVaultMarketWidgetTokenRequest**|  | [optional]
 
 ### Return type
 
@@ -14038,7 +14160,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -14047,7 +14169,7 @@ This endpoint does not need any parameter.
 ## `createVaultReceiptTokenConfirm()`
 
 ```php
-createVaultReceiptTokenConfirm($id): \Crossly\Model\Vault\CreateVaultReceiptTokenConfirmResponse
+createVaultReceiptTokenConfirm($id, $create_vault_receipt_token_confirm_request): \Crossly\Model\Vault\CreateVaultReceiptTokenConfirmResponse
 ```
 
 After your wallet sent the export: read the chain and mark the token live once its one token exists. Pass the `signature` your wallet returned to record it (kept only if it landed).
@@ -14070,9 +14192,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_receipt_token_confirm_request = new \Crossly\Model\Vault\CreateVaultReceiptTokenConfirmRequest(); // \Crossly\Model\Vault\CreateVaultReceiptTokenConfirmRequest
 
 try {
-    $result = $apiInstance->createVaultReceiptTokenConfirm($id);
+    $result = $apiInstance->createVaultReceiptTokenConfirm($id, $create_vault_receipt_token_confirm_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultReceiptTokenConfirm: ', $e->getMessage(), PHP_EOL;
@@ -14084,6 +14207,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_receipt_token_confirm_request** | **\Crossly\Model\Vault\CreateVaultReceiptTokenConfirmRequest**|  | [optional]
 
 ### Return type
 
@@ -14095,7 +14219,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -14104,7 +14228,7 @@ Name | Type | Description  | Notes
 ## `createVaultReceiptTokenExport()`
 
 ```php
-createVaultReceiptTokenExport(): \Crossly\Model\Vault\CreateVaultReceiptTokenExportResponse
+createVaultReceiptTokenExport($create_vault_receipt_token_export_request): \Crossly\Model\Vault\CreateVaultReceiptTokenExportResponse
 ```
 
 Send one unit (`vaultItemId`) warehouse receipt to one of your verified Solana wallets (`wallet`) as a token, accepting the current terms (`acceptTerms`). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
@@ -14126,9 +14250,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_receipt_token_export_request = new \Crossly\Model\Vault\CreateVaultReceiptTokenExportRequest(); // \Crossly\Model\Vault\CreateVaultReceiptTokenExportRequest
 
 try {
-    $result = $apiInstance->createVaultReceiptTokenExport();
+    $result = $apiInstance->createVaultReceiptTokenExport($create_vault_receipt_token_export_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultReceiptTokenExport: ', $e->getMessage(), PHP_EOL;
@@ -14137,7 +14262,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_receipt_token_export_request** | **\Crossly\Model\Vault\CreateVaultReceiptTokenExportRequest**|  |
 
 ### Return type
 
@@ -14149,7 +14276,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -14158,7 +14285,7 @@ This endpoint does not need any parameter.
 ## `createVaultReceiptTokenRedeem()`
 
 ```php
-createVaultReceiptTokenRedeem($id): \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemResponse
+createVaultReceiptTokenRedeem($id, $create_vault_receipt_token_redeem_request): \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemResponse
 ```
 
 Redeem a receipt token held in one of your verified Solana wallets (`wallet`): returns an unsigned base64 burn your wallet signs and sends (it also closes the token account and returns its rent to you). Once it lands, call redeem/confirm and the unit is yours in the vault. Refused while the token is frozen.
@@ -14181,9 +14308,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_receipt_token_redeem_request = new \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemRequest(); // \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemRequest
 
 try {
-    $result = $apiInstance->createVaultReceiptTokenRedeem($id);
+    $result = $apiInstance->createVaultReceiptTokenRedeem($id, $create_vault_receipt_token_redeem_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultReceiptTokenRedeem: ', $e->getMessage(), PHP_EOL;
@@ -14195,6 +14323,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_receipt_token_redeem_request** | **\Crossly\Model\Vault\CreateVaultReceiptTokenRedeemRequest**|  |
 
 ### Return type
 
@@ -14206,7 +14335,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -14215,7 +14344,7 @@ Name | Type | Description  | Notes
 ## `createVaultReceiptTokenRedeemConfirm()`
 
 ```php
-createVaultReceiptTokenRedeemConfirm($id): \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemConfirmResponse
+createVaultReceiptTokenRedeemConfirm($id, $create_vault_receipt_token_confirm_request): \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemConfirmResponse
 ```
 
 After your wallet sent the redeem: read the chain; once the token is burned the unit moves into your vault (if it was not yours already). Pass the `signature` to record it.
@@ -14238,9 +14367,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_vault_receipt_token_confirm_request = new \Crossly\Model\Vault\CreateVaultReceiptTokenConfirmRequest(); // \Crossly\Model\Vault\CreateVaultReceiptTokenConfirmRequest
 
 try {
-    $result = $apiInstance->createVaultReceiptTokenRedeemConfirm($id);
+    $result = $apiInstance->createVaultReceiptTokenRedeemConfirm($id, $create_vault_receipt_token_confirm_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultReceiptTokenRedeemConfirm: ', $e->getMessage(), PHP_EOL;
@@ -14252,6 +14382,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_vault_receipt_token_confirm_request** | **\Crossly\Model\Vault\CreateVaultReceiptTokenConfirmRequest**|  | [optional]
 
 ### Return type
 
@@ -14263,7 +14394,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -14272,7 +14403,7 @@ Name | Type | Description  | Notes
 ## `createVaultReceiptTokenWalletAllow()`
 
 ```php
-createVaultReceiptTokenWalletAllow(): \Crossly\Model\Vault\CreateVaultReceiptTokenWalletAllowResponse
+createVaultReceiptTokenWalletAllow($create_vault_receipt_token_redeem_request): \Crossly\Model\Vault\CreateVaultReceiptTokenWalletAllowResponse
 ```
 
 Put one of your verified Solana wallets (`wallet`) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
@@ -14294,9 +14425,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_vault_receipt_token_redeem_request = new \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemRequest(); // \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemRequest
 
 try {
-    $result = $apiInstance->createVaultReceiptTokenWalletAllow();
+    $result = $apiInstance->createVaultReceiptTokenWalletAllow($create_vault_receipt_token_redeem_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->createVaultReceiptTokenWalletAllow: ', $e->getMessage(), PHP_EOL;
@@ -14305,7 +14437,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_vault_receipt_token_redeem_request** | **\Crossly\Model\Vault\CreateVaultReceiptTokenRedeemRequest**|  |
 
 ### Return type
 
@@ -14317,7 +14451,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -18835,7 +18969,7 @@ Name | Type | Description  | Notes
 ## `getVaultMarketIndexFeedFunding()`
 
 ```php
-getVaultMarketIndexFeedFunding($slug): \Crossly\Model\Vault\GetVaultMarketIndexFeedFundingResponse
+getVaultMarketIndexFeedFunding($slug, $premium_bps, $interest_bps): \Crossly\Model\Vault\GetVaultMarketIndexFeedFundingResponse
 ```
 
 Reference funding for a perpetual-style future on the index: your premium `premiumBps` (TWAP of (impact mid - index)/index) through F = P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.
@@ -18858,9 +18992,11 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $slug = 'slug_example'; // string
+$premium_bps = 3.4; // float
+$interest_bps = 3.4; // float
 
 try {
-    $result = $apiInstance->getVaultMarketIndexFeedFunding($slug);
+    $result = $apiInstance->getVaultMarketIndexFeedFunding($slug, $premium_bps, $interest_bps);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->getVaultMarketIndexFeedFunding: ', $e->getMessage(), PHP_EOL;
@@ -18872,6 +19008,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **string**|  |
+ **premium_bps** | **float**|  |
+ **interest_bps** | **float**|  | [optional]
 
 ### Return type
 
@@ -18892,7 +19030,7 @@ Name | Type | Description  | Notes
 ## `getVaultMarketIndexFeedSettlement()`
 
 ```php
-getVaultMarketIndexFeedSettlement($slug): \Crossly\Model\Vault\GetVaultMarketIndexFeedSettlementResponse
+getVaultMarketIndexFeedSettlement($slug, $days): \Crossly\Model\Vault\GetVaultMarketIndexFeedSettlementResponse
 ```
 
 The frozen 7-day TWAP settlement series for a licensed index (written once a day, never restated), with the closes behind each value. Signed like the feed.
@@ -18915,9 +19053,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $slug = 'slug_example'; // string
+$days = 3.4; // float
 
 try {
-    $result = $apiInstance->getVaultMarketIndexFeedSettlement($slug);
+    $result = $apiInstance->getVaultMarketIndexFeedSettlement($slug, $days);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->getVaultMarketIndexFeedSettlement: ', $e->getMessage(), PHP_EOL;
@@ -18929,6 +19068,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **string**|  |
+ **days** | **float**|  | [optional]
 
 ### Return type
 
@@ -23427,7 +23567,7 @@ This endpoint does not need any parameter.
 ## `getVaultMarketPredictionStream()`
 
 ```php
-getVaultMarketPredictionStream(): string
+getVaultMarketPredictionStream($markets): string
 ```
 
 A server-sent event stream for up to 50 markets (`markets`=id,id): `ready`, then `pm_depth`, `pm_trades`, `pm_probability`, `pm_status` and `pm_settlement`, each carrying its marketId.
@@ -23449,9 +23589,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$markets = 'markets_example'; // string
 
 try {
-    $result = $apiInstance->getVaultMarketPredictionStream();
+    $result = $apiInstance->getVaultMarketPredictionStream($markets);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->getVaultMarketPredictionStream: ', $e->getMessage(), PHP_EOL;
@@ -23460,7 +23601,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **markets** | **string**|  |
 
 ### Return type
 
@@ -23919,7 +24062,7 @@ This endpoint does not need any parameter.
 ## `getVaultMarketProStream()`
 
 ```php
-getVaultMarketProStream(): string
+getVaultMarketProStream($book_key): string
 ```
 
 A long-lived text/event-stream for a book key: `snapshot` first, then `depth`, `trades`, `mark` and `halt` events as they change.
@@ -23941,9 +24084,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$book_key = 'book_key_example'; // string
 
 try {
-    $result = $apiInstance->getVaultMarketProStream();
+    $result = $apiInstance->getVaultMarketProStream($book_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->getVaultMarketProStream: ', $e->getMessage(), PHP_EOL;
@@ -23952,7 +24096,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **book_key** | **string**|  |
 
 ### Return type
 
@@ -29375,7 +29521,7 @@ This endpoint does not need any parameter.
 ## `listVaultMarketGradeToVault()`
 
 ```php
-listVaultMarketGradeToVault(): \Crossly\Model\Vault\ListVaultMarketGradeToVaultResponse
+listVaultMarketGradeToVault($live): \Crossly\Model\Vault\ListVaultMarketGradeToVaultResponse
 ```
 
 Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. `live=1` for those still going.
@@ -29397,9 +29543,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$live = 'live_example'; // string
 
 try {
-    $result = $apiInstance->listVaultMarketGradeToVault();
+    $result = $apiInstance->listVaultMarketGradeToVault($live);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->listVaultMarketGradeToVault: ', $e->getMessage(), PHP_EOL;
@@ -29408,7 +29555,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **live** | **string**|  | [optional]
 
 ### Return type
 
@@ -32258,7 +32407,7 @@ This endpoint does not need any parameter.
 ## `listVaultMarketPartnerFinder()`
 
 ```php
-listVaultMarketPartnerFinder(): \Crossly\Model\Vault\ListVaultMarketPartnerFinderResponse
+listVaultMarketPartnerFinder($postal_code, $service): \Crossly\Model\Vault\ListVaultMarketPartnerFinderResponse
 ```
 
 Vault drop-off partners near a `postalCode`, optionally offering a `service`: address, hours and services.
@@ -32280,9 +32429,11 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$postal_code = 'postal_code_example'; // string
+$service = 'service_example'; // string
 
 try {
-    $result = $apiInstance->listVaultMarketPartnerFinder();
+    $result = $apiInstance->listVaultMarketPartnerFinder($postal_code, $service);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->listVaultMarketPartnerFinder: ', $e->getMessage(), PHP_EOL;
@@ -32291,7 +32442,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **postal_code** | **string**|  | [optional]
+ **service** | **string**|  | [optional]
 
 ### Return type
 
@@ -35036,7 +35190,7 @@ This endpoint does not need any parameter.
 ## `listVaultMarketSupplyDeclaredValues()`
 
 ```php
-listVaultMarketSupplyDeclaredValues(): \Crossly\Model\Vault\ListVaultMarketSupplyDeclaredValuesResponse
+listVaultMarketSupplyDeclaredValues($inventory_item_ids): \Crossly\Model\Vault\ListVaultMarketSupplyDeclaredValuesResponse
 ```
 
 What each item's declared value starts at, by your insurance rule (market, cost or price). `inventoryItemIds` comma-separated.
@@ -35058,9 +35212,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$inventory_item_ids = 'inventory_item_ids_example'; // string
 
 try {
-    $result = $apiInstance->listVaultMarketSupplyDeclaredValues();
+    $result = $apiInstance->listVaultMarketSupplyDeclaredValues($inventory_item_ids);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->listVaultMarketSupplyDeclaredValues: ', $e->getMessage(), PHP_EOL;
@@ -35069,7 +35224,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventory_item_ids** | **string**|  | [optional]
 
 ### Return type
 
@@ -35090,7 +35247,7 @@ This endpoint does not need any parameter.
 ## `listVaultMarketSupplyDeposits()`
 
 ```php
-listVaultMarketSupplyDeposits(): \Crossly\Model\Vault\ListVaultMarketSupplyDepositsResponse
+listVaultMarketSupplyDeposits($inventory_item_ids): \Crossly\Model\Vault\ListVaultMarketSupplyDepositsResponse
 ```
 
 Your units sent to the vault, newest first, each with its state and its key's Instant Exit line (\"Instant Exit now: $X (N% of mark)\" or \"No market yet\"). Filter with `inventoryItemIds` (comma-separated).
@@ -35112,9 +35269,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$inventory_item_ids = 'inventory_item_ids_example'; // string
 
 try {
-    $result = $apiInstance->listVaultMarketSupplyDeposits();
+    $result = $apiInstance->listVaultMarketSupplyDeposits($inventory_item_ids);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->listVaultMarketSupplyDeposits: ', $e->getMessage(), PHP_EOL;
@@ -35123,7 +35281,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventory_item_ids** | **string**|  | [optional]
 
 ### Return type
 
@@ -35144,7 +35304,7 @@ This endpoint does not need any parameter.
 ## `listVaultMarketSupplyEligibility()`
 
 ```php
-listVaultMarketSupplyEligibility(): \Crossly\Model\Vault\ListVaultMarketSupplyEligibilityResponse
+listVaultMarketSupplyEligibility($inventory_item_ids, $listing_id): \Crossly\Model\Vault\ListVaultMarketSupplyEligibilityResponse
 ```
 
 Can these inventory items (`inventoryItemIds`, comma-separated, or every item linked to `listingId`) be sent to the vault now? Each says why not.
@@ -35166,9 +35326,11 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$inventory_item_ids = 'inventory_item_ids_example'; // string
+$listing_id = 'listing_id_example'; // string
 
 try {
-    $result = $apiInstance->listVaultMarketSupplyEligibility();
+    $result = $apiInstance->listVaultMarketSupplyEligibility($inventory_item_ids, $listing_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->listVaultMarketSupplyEligibility: ', $e->getMessage(), PHP_EOL;
@@ -35177,7 +35339,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventory_item_ids** | **string**|  | [optional]
+ **listing_id** | **string**|  | [optional]
 
 ### Return type
 
@@ -35954,7 +36119,7 @@ This endpoint does not need any parameter.
 ## `updateVaultMarketAutoBuy()`
 
 ```php
-updateVaultMarketAutoBuy(): \Crossly\Model\Vault\UpdateVaultMarketAutoBuyResponse
+updateVaultMarketAutoBuy($update_vault_market_auto_buy_request): \Crossly\Model\Vault\UpdateVaultMarketAutoBuyResponse
 ```
 
 Set up or change Auto-buy with payouts: `shareBps` (1–50%) and the whole want list in order, each with an optional `maxPriceCents` (fee included).
@@ -35976,9 +36141,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_vault_market_auto_buy_request = new \Crossly\Model\Vault\UpdateVaultMarketAutoBuyRequest(); // \Crossly\Model\Vault\UpdateVaultMarketAutoBuyRequest
 
 try {
-    $result = $apiInstance->updateVaultMarketAutoBuy();
+    $result = $apiInstance->updateVaultMarketAutoBuy($update_vault_market_auto_buy_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->updateVaultMarketAutoBuy: ', $e->getMessage(), PHP_EOL;
@@ -35987,7 +36153,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_vault_market_auto_buy_request** | **\Crossly\Model\Vault\UpdateVaultMarketAutoBuyRequest**|  |
 
 ### Return type
 
@@ -35999,7 +36167,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -36008,7 +36176,7 @@ This endpoint does not need any parameter.
 ## `updateVaultMarketBlockAllocation()`
 
 ```php
-updateVaultMarketBlockAllocation($order_id): \Crossly\Model\Vault\ListVaultMarketBlocksItem
+updateVaultMarketBlockAllocation($order_id, $update_vault_market_block_allocation_request): \Crossly\Model\Vault\ListVaultMarketBlocksItem
 ```
 
 Post-trade allocation: set or replace the plan for a buy you placed for one of the entity's sub-accounts (that sub-account leads). Refused once any share has moved.
@@ -36031,9 +36199,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $order_id = 'order_id_example'; // string
+$update_vault_market_block_allocation_request = new \Crossly\Model\Vault\UpdateVaultMarketBlockAllocationRequest(); // \Crossly\Model\Vault\UpdateVaultMarketBlockAllocationRequest
 
 try {
-    $result = $apiInstance->updateVaultMarketBlockAllocation($order_id);
+    $result = $apiInstance->updateVaultMarketBlockAllocation($order_id, $update_vault_market_block_allocation_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->updateVaultMarketBlockAllocation: ', $e->getMessage(), PHP_EOL;
@@ -36045,6 +36214,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **order_id** | **string**|  |
+ **update_vault_market_block_allocation_request** | **\Crossly\Model\Vault\UpdateVaultMarketBlockAllocationRequest**|  |
 
 ### Return type
 
@@ -36056,7 +36226,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -36230,7 +36400,7 @@ Name | Type | Description  | Notes
 ## `updateVaultMarketEntityMember()`
 
 ```php
-updateVaultMarketEntityMember($id, $member_id): \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse
+updateVaultMarketEntityMember($id, $member_id, $update_vault_market_entity_member_request): \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse
 ```
 
 Admin: change a member's role, limits or sub-accounts. The last admin cannot be demoted.
@@ -36254,9 +36424,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
 );
 $id = 'id_example'; // string
 $member_id = 'member_id_example'; // string
+$update_vault_market_entity_member_request = new \Crossly\Model\Vault\UpdateVaultMarketEntityMemberRequest(); // \Crossly\Model\Vault\UpdateVaultMarketEntityMemberRequest
 
 try {
-    $result = $apiInstance->updateVaultMarketEntityMember($id, $member_id);
+    $result = $apiInstance->updateVaultMarketEntityMember($id, $member_id, $update_vault_market_entity_member_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->updateVaultMarketEntityMember: ', $e->getMessage(), PHP_EOL;
@@ -36269,6 +36440,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
  **member_id** | **string**|  |
+ **update_vault_market_entity_member_request** | **\Crossly\Model\Vault\UpdateVaultMarketEntityMemberRequest**|  | [optional]
 
 ### Return type
 
@@ -36280,7 +36452,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -36289,7 +36461,7 @@ Name | Type | Description  | Notes
 ## `updateVaultMarketEntitySubaccountLimit()`
 
 ```php
-updateVaultMarketEntitySubaccountLimit($id, $sub_id): \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse
+updateVaultMarketEntitySubaccountLimit($id, $sub_id, $update_vault_market_entity_subaccount_limit_request): \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse
 ```
 
 Admin: set a sub-account's limits (per-order notional, units per key, gross, net, leverage), held to the entity's caps. `limits: null` clears them.
@@ -36313,9 +36485,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
 );
 $id = 'id_example'; // string
 $sub_id = 'sub_id_example'; // string
+$update_vault_market_entity_subaccount_limit_request = new \Crossly\Model\Vault\UpdateVaultMarketEntitySubaccountLimitRequest(); // \Crossly\Model\Vault\UpdateVaultMarketEntitySubaccountLimitRequest
 
 try {
-    $result = $apiInstance->updateVaultMarketEntitySubaccountLimit($id, $sub_id);
+    $result = $apiInstance->updateVaultMarketEntitySubaccountLimit($id, $sub_id, $update_vault_market_entity_subaccount_limit_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->updateVaultMarketEntitySubaccountLimit: ', $e->getMessage(), PHP_EOL;
@@ -36328,6 +36501,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
  **sub_id** | **string**|  |
+ **update_vault_market_entity_subaccount_limit_request** | **\Crossly\Model\Vault\UpdateVaultMarketEntitySubaccountLimitRequest**|  |
 
 ### Return type
 
@@ -36339,7 +36513,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -36348,7 +36522,7 @@ Name | Type | Description  | Notes
 ## `updateVaultMarketEntityUsdElection()`
 
 ```php
-updateVaultMarketEntityUsdElection($id): \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse
+updateVaultMarketEntityUsdElection($id, $update_vault_market_entity_usd_election_request): \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse
 ```
 
 Admin: elect USD for the entity (`usdOnly`). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.
@@ -36371,9 +36545,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$update_vault_market_entity_usd_election_request = new \Crossly\Model\Vault\UpdateVaultMarketEntityUsdElectionRequest(); // \Crossly\Model\Vault\UpdateVaultMarketEntityUsdElectionRequest
 
 try {
-    $result = $apiInstance->updateVaultMarketEntityUsdElection($id);
+    $result = $apiInstance->updateVaultMarketEntityUsdElection($id, $update_vault_market_entity_usd_election_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->updateVaultMarketEntityUsdElection: ', $e->getMessage(), PHP_EOL;
@@ -36385,6 +36560,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_vault_market_entity_usd_election_request** | **\Crossly\Model\Vault\UpdateVaultMarketEntityUsdElectionRequest**|  |
 
 ### Return type
 
@@ -36396,7 +36572,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -36627,7 +36803,7 @@ Name | Type | Description  | Notes
 ## `updateVaultMarketItemSellFrom()`
 
 ```php
-updateVaultMarketItemSellFrom($inventory_item_id): \Crossly\Model\Vault\GetVaultMarketItemLocationResponse
+updateVaultMarketItemSellFrom($inventory_item_id, $update_vault_market_item_sell_from_request): \Crossly\Model\Vault\GetVaultMarketItemLocationResponse
 ```
 
 Set which unit a sale of this item ships first: `vault_first`, `warehouse_first` or `cheapest` (to ship); null = your default. Quantities stay the same on every channel: only who ships changes.
@@ -36650,9 +36826,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $inventory_item_id = 'inventory_item_id_example'; // string
+$update_vault_market_item_sell_from_request = new \Crossly\Model\Vault\UpdateVaultMarketItemSellFromRequest(); // \Crossly\Model\Vault\UpdateVaultMarketItemSellFromRequest
 
 try {
-    $result = $apiInstance->updateVaultMarketItemSellFrom($inventory_item_id);
+    $result = $apiInstance->updateVaultMarketItemSellFrom($inventory_item_id, $update_vault_market_item_sell_from_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->updateVaultMarketItemSellFrom: ', $e->getMessage(), PHP_EOL;
@@ -36664,6 +36841,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inventory_item_id** | **string**|  |
+ **update_vault_market_item_sell_from_request** | **\Crossly\Model\Vault\UpdateVaultMarketItemSellFromRequest**|  |
 
 ### Return type
 
@@ -36675,7 +36853,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -37008,7 +37186,7 @@ This endpoint does not need any parameter.
 ## `updateVaultMarketPartnerMe()`
 
 ```php
-updateVaultMarketPartnerMe(): \Crossly\Model\Vault\UpdateVaultMarketPartnerMeResponse
+updateVaultMarketPartnerMe($update_vault_market_partner_me_request): \Crossly\Model\Vault\UpdateVaultMarketPartnerMeResponse
 ```
 
 Your drop-off partnership's finder profile: postal code, opening hours, services and whether you are listed.
@@ -37030,9 +37208,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_vault_market_partner_me_request = new \Crossly\Model\Vault\UpdateVaultMarketPartnerMeRequest(); // \Crossly\Model\Vault\UpdateVaultMarketPartnerMeRequest
 
 try {
-    $result = $apiInstance->updateVaultMarketPartnerMe();
+    $result = $apiInstance->updateVaultMarketPartnerMe($update_vault_market_partner_me_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->updateVaultMarketPartnerMe: ', $e->getMessage(), PHP_EOL;
@@ -37041,7 +37220,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_vault_market_partner_me_request** | **\Crossly\Model\Vault\UpdateVaultMarketPartnerMeRequest**|  | [optional]
 
 ### Return type
 
@@ -37053,7 +37234,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -37509,7 +37690,7 @@ Name | Type | Description  | Notes
 ## `updateVaultMarketSetting()`
 
 ```php
-updateVaultMarketSetting(): \Crossly\Model\Vault\GetVaultMarketSettingResponse
+updateVaultMarketSetting($update_vault_market_setting_request): \Crossly\Model\Vault\GetVaultMarketSettingResponse
 ```
 
 Change your vault defaults; send only the fields you change.
@@ -37531,9 +37712,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_vault_market_setting_request = new \Crossly\Model\Vault\UpdateVaultMarketSettingRequest(); // \Crossly\Model\Vault\UpdateVaultMarketSettingRequest
 
 try {
-    $result = $apiInstance->updateVaultMarketSetting();
+    $result = $apiInstance->updateVaultMarketSetting($update_vault_market_setting_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->updateVaultMarketSetting: ', $e->getMessage(), PHP_EOL;
@@ -37542,7 +37724,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_vault_market_setting_request** | **\Crossly\Model\Vault\UpdateVaultMarketSettingRequest**|  | [optional]
 
 ### Return type
 
@@ -37554,7 +37738,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -37620,7 +37804,7 @@ Name | Type | Description  | Notes
 ## `updateVaultMarketSupplyDeposit()`
 
 ```php
-updateVaultMarketSupplyDeposit($id): \Crossly\Model\Vault\UpdateVaultMarketSupplyDepositResponse
+updateVaultMarketSupplyDeposit($id, $update_vault_market_supply_deposit_request): \Crossly\Model\Vault\UpdateVaultMarketSupplyDepositResponse
 ```
 
 Change a deposit's toggles: `autoListBps` (list at that share of the mark once stored; null = do not) and `lendWhenIdle`.
@@ -37643,9 +37827,10 @@ $apiInstance = new Crossly\Api\VaultMarketsApi(
     $config
 );
 $id = 'id_example'; // string
+$update_vault_market_supply_deposit_request = new \Crossly\Model\Vault\UpdateVaultMarketSupplyDepositRequest(); // \Crossly\Model\Vault\UpdateVaultMarketSupplyDepositRequest
 
 try {
-    $result = $apiInstance->updateVaultMarketSupplyDeposit($id);
+    $result = $apiInstance->updateVaultMarketSupplyDeposit($id, $update_vault_market_supply_deposit_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling VaultMarketsApi->updateVaultMarketSupplyDeposit: ', $e->getMessage(), PHP_EOL;
@@ -37657,6 +37842,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_vault_market_supply_deposit_request** | **\Crossly\Model\Vault\UpdateVaultMarketSupplyDepositRequest**|  |
 
 ### Return type
 
@@ -37668,7 +37854,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

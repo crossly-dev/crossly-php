@@ -194,8 +194,8 @@ class CreateGamePackBreakPickResponseDataCoupon implements ModelInterface, Array
         return self::$openAPIModelName;
     }
 
-    const STATUS_LIVE = 'live';
     const STATUS_EXPIRED = 'expired';
+    const STATUS_LIVE = 'live';
     const STATUS_REDEEMED = 'redeemed';
 
     /**
@@ -206,8 +206,8 @@ class CreateGamePackBreakPickResponseDataCoupon implements ModelInterface, Array
     public function getStatusAllowableValues()
     {
         return [
-            self::STATUS_LIVE,
             self::STATUS_EXPIRED,
+            self::STATUS_LIVE,
             self::STATUS_REDEEMED,
         ];
     }

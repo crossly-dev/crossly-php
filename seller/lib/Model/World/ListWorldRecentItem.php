@@ -305,8 +305,8 @@ class ListWorldRecentItem implements ModelInterface, ArrayAccess, \JsonSerializa
 
     const GENRE_SHOPPING = 'shopping';
     const GENRE_OTHER = 'other';
-    const GENRE_STRATEGY = 'strategy';
     const GENRE_SOCIAL = 'social';
+    const GENRE_STRATEGY = 'strategy';
     const GENRE_HANGOUT = 'hangout';
     const GENRE_SIMULATION = 'simulation';
     const GENRE_OBBY = 'obby';
@@ -337,8 +337,8 @@ class ListWorldRecentItem implements ModelInterface, ArrayAccess, \JsonSerializa
         return [
             self::GENRE_SHOPPING,
             self::GENRE_OTHER,
-            self::GENRE_STRATEGY,
             self::GENRE_SOCIAL,
+            self::GENRE_STRATEGY,
             self::GENRE_HANGOUT,
             self::GENRE_SIMULATION,
             self::GENRE_OBBY,

@@ -513,7 +513,7 @@ class AppsApi
     /**
      * Operation getAppEarning
      *
-     * Your OAuth app&#39;s revenue-share earnings: summary + ledger. Owner only.
+     * Your store&#39;s OAuth app&#39;s revenue-share earnings: summary (with the store they pay out to) + ledger. The app&#39;s store owner, or a teammate with apps:read on it.
      *
      * @param  string $id id (required)
      *
@@ -530,7 +530,7 @@ class AppsApi
     /**
      * Operation getAppEarningWithHttpInfo
      *
-     * Your OAuth app&#39;s revenue-share earnings: summary + ledger. Owner only.
+     * Your store&#39;s OAuth app&#39;s revenue-share earnings: summary (with the store they pay out to) + ledger. The app&#39;s store owner, or a teammate with apps:read on it.
      *
      * @param  string $id (required)
      *
@@ -743,7 +743,7 @@ class AppsApi
     /**
      * Operation getAppEarningAsync
      *
-     * Your OAuth app&#39;s revenue-share earnings: summary + ledger. Owner only.
+     * Your store&#39;s OAuth app&#39;s revenue-share earnings: summary (with the store they pay out to) + ledger. The app&#39;s store owner, or a teammate with apps:read on it.
      *
      * @param  string $id (required)
      *
@@ -763,7 +763,7 @@ class AppsApi
     /**
      * Operation getAppEarningAsyncWithHttpInfo
      *
-     * Your OAuth app&#39;s revenue-share earnings: summary + ledger. Owner only.
+     * Your store&#39;s OAuth app&#39;s revenue-share earnings: summary (with the store they pay out to) + ledger. The app&#39;s store owner, or a teammate with apps:read on it.
      *
      * @param  string $id (required)
      *

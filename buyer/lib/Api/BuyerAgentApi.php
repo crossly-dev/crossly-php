@@ -497,14 +497,15 @@ class BuyerAgentApi
      * Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionActRequest $create_buyer_agent_session_act_request create_buyer_agent_session_act_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionActResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerAgentSessionAct($id)
+    public function createBuyerAgentSessionAct($id, $create_buyer_agent_session_act_request)
     {
-        list($response) = $this->createBuyerAgentSessionActWithHttpInfo($id);
+        list($response) = $this->createBuyerAgentSessionActWithHttpInfo($id, $create_buyer_agent_session_act_request);
         return $response;
     }
 
@@ -514,14 +515,15 @@ class BuyerAgentApi
      * Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionActRequest $create_buyer_agent_session_act_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionActResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerAgentSessionActWithHttpInfo($id)
+    public function createBuyerAgentSessionActWithHttpInfo($id, $create_buyer_agent_session_act_request)
     {
-        $request = $this->createBuyerAgentSessionActRequest($id);
+        $request = $this->createBuyerAgentSessionActRequest($id, $create_buyer_agent_session_act_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -727,13 +729,14 @@ class BuyerAgentApi
      * Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionActRequest $create_buyer_agent_session_act_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerAgentSessionActAsync($id)
+    public function createBuyerAgentSessionActAsync($id, $create_buyer_agent_session_act_request)
     {
-        return $this->createBuyerAgentSessionActAsyncWithHttpInfo($id)
+        return $this->createBuyerAgentSessionActAsyncWithHttpInfo($id, $create_buyer_agent_session_act_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -747,14 +750,15 @@ class BuyerAgentApi
      * Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionActRequest $create_buyer_agent_session_act_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerAgentSessionActAsyncWithHttpInfo($id)
+    public function createBuyerAgentSessionActAsyncWithHttpInfo($id, $create_buyer_agent_session_act_request)
     {
         $returnType = '\Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionActResponse';
-        $request = $this->createBuyerAgentSessionActRequest($id);
+        $request = $this->createBuyerAgentSessionActRequest($id, $create_buyer_agent_session_act_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -793,16 +797,23 @@ class BuyerAgentApi
      * Create request for operation 'createBuyerAgentSessionAct'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionActRequest $create_buyer_agent_session_act_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerAgentSessionActRequest($id)
+    public function createBuyerAgentSessionActRequest($id, $create_buyer_agent_session_act_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createBuyerAgentSessionAct'
+            );
+        }
+        // verify the required parameter 'create_buyer_agent_session_act_request' is set
+        if ($create_buyer_agent_session_act_request === null || (is_array($create_buyer_agent_session_act_request) && count($create_buyer_agent_session_act_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_agent_session_act_request when calling createBuyerAgentSessionAct'
             );
         }
 
@@ -832,12 +843,18 @@ class BuyerAgentApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_agent_session_act_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_agent_session_act_request));
+            } else {
+                $httpBody = $create_buyer_agent_session_act_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -892,14 +909,15 @@ class BuyerAgentApi
      * Like or dislike an option; the next search leans toward likes and drops dislikes.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionReactRequest $create_buyer_agent_session_react_request create_buyer_agent_session_react_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Agent\DeleteBuyerAgentSessionResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerAgentSessionReact($id)
+    public function createBuyerAgentSessionReact($id, $create_buyer_agent_session_react_request)
     {
-        list($response) = $this->createBuyerAgentSessionReactWithHttpInfo($id);
+        list($response) = $this->createBuyerAgentSessionReactWithHttpInfo($id, $create_buyer_agent_session_react_request);
         return $response;
     }
 
@@ -909,14 +927,15 @@ class BuyerAgentApi
      * Like or dislike an option; the next search leans toward likes and drops dislikes.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionReactRequest $create_buyer_agent_session_react_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Agent\DeleteBuyerAgentSessionResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerAgentSessionReactWithHttpInfo($id)
+    public function createBuyerAgentSessionReactWithHttpInfo($id, $create_buyer_agent_session_react_request)
     {
-        $request = $this->createBuyerAgentSessionReactRequest($id);
+        $request = $this->createBuyerAgentSessionReactRequest($id, $create_buyer_agent_session_react_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1122,13 +1141,14 @@ class BuyerAgentApi
      * Like or dislike an option; the next search leans toward likes and drops dislikes.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionReactRequest $create_buyer_agent_session_react_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerAgentSessionReactAsync($id)
+    public function createBuyerAgentSessionReactAsync($id, $create_buyer_agent_session_react_request)
     {
-        return $this->createBuyerAgentSessionReactAsyncWithHttpInfo($id)
+        return $this->createBuyerAgentSessionReactAsyncWithHttpInfo($id, $create_buyer_agent_session_react_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1142,14 +1162,15 @@ class BuyerAgentApi
      * Like or dislike an option; the next search leans toward likes and drops dislikes.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionReactRequest $create_buyer_agent_session_react_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerAgentSessionReactAsyncWithHttpInfo($id)
+    public function createBuyerAgentSessionReactAsyncWithHttpInfo($id, $create_buyer_agent_session_react_request)
     {
         $returnType = '\Crossly\Buyer\Model\Agent\DeleteBuyerAgentSessionResponse';
-        $request = $this->createBuyerAgentSessionReactRequest($id);
+        $request = $this->createBuyerAgentSessionReactRequest($id, $create_buyer_agent_session_react_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1188,16 +1209,23 @@ class BuyerAgentApi
      * Create request for operation 'createBuyerAgentSessionReact'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionReactRequest $create_buyer_agent_session_react_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerAgentSessionReactRequest($id)
+    public function createBuyerAgentSessionReactRequest($id, $create_buyer_agent_session_react_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createBuyerAgentSessionReact'
+            );
+        }
+        // verify the required parameter 'create_buyer_agent_session_react_request' is set
+        if ($create_buyer_agent_session_react_request === null || (is_array($create_buyer_agent_session_react_request) && count($create_buyer_agent_session_react_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_agent_session_react_request when calling createBuyerAgentSessionReact'
             );
         }
 
@@ -1227,12 +1255,18 @@ class BuyerAgentApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_agent_session_react_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_agent_session_react_request));
+            } else {
+                $httpBody = $create_buyer_agent_session_react_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1287,14 +1321,15 @@ class BuyerAgentApi
      * Say something to the agent: what you want, a critique of the options (\&quot;cheaper\&quot;, \&quot;more like #2\&quot;), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionTurnRequest $create_buyer_agent_session_turn_request create_buyer_agent_session_turn_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionTurnResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerAgentSessionTurn($id)
+    public function createBuyerAgentSessionTurn($id, $create_buyer_agent_session_turn_request)
     {
-        list($response) = $this->createBuyerAgentSessionTurnWithHttpInfo($id);
+        list($response) = $this->createBuyerAgentSessionTurnWithHttpInfo($id, $create_buyer_agent_session_turn_request);
         return $response;
     }
 
@@ -1304,14 +1339,15 @@ class BuyerAgentApi
      * Say something to the agent: what you want, a critique of the options (\&quot;cheaper\&quot;, \&quot;more like #2\&quot;), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionTurnRequest $create_buyer_agent_session_turn_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionTurnResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerAgentSessionTurnWithHttpInfo($id)
+    public function createBuyerAgentSessionTurnWithHttpInfo($id, $create_buyer_agent_session_turn_request)
     {
-        $request = $this->createBuyerAgentSessionTurnRequest($id);
+        $request = $this->createBuyerAgentSessionTurnRequest($id, $create_buyer_agent_session_turn_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1517,13 +1553,14 @@ class BuyerAgentApi
      * Say something to the agent: what you want, a critique of the options (\&quot;cheaper\&quot;, \&quot;more like #2\&quot;), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionTurnRequest $create_buyer_agent_session_turn_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerAgentSessionTurnAsync($id)
+    public function createBuyerAgentSessionTurnAsync($id, $create_buyer_agent_session_turn_request)
     {
-        return $this->createBuyerAgentSessionTurnAsyncWithHttpInfo($id)
+        return $this->createBuyerAgentSessionTurnAsyncWithHttpInfo($id, $create_buyer_agent_session_turn_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1537,14 +1574,15 @@ class BuyerAgentApi
      * Say something to the agent: what you want, a critique of the options (\&quot;cheaper\&quot;, \&quot;more like #2\&quot;), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionTurnRequest $create_buyer_agent_session_turn_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerAgentSessionTurnAsyncWithHttpInfo($id)
+    public function createBuyerAgentSessionTurnAsyncWithHttpInfo($id, $create_buyer_agent_session_turn_request)
     {
         $returnType = '\Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionTurnResponse';
-        $request = $this->createBuyerAgentSessionTurnRequest($id);
+        $request = $this->createBuyerAgentSessionTurnRequest($id, $create_buyer_agent_session_turn_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1583,16 +1621,23 @@ class BuyerAgentApi
      * Create request for operation 'createBuyerAgentSessionTurn'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionTurnRequest $create_buyer_agent_session_turn_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerAgentSessionTurnRequest($id)
+    public function createBuyerAgentSessionTurnRequest($id, $create_buyer_agent_session_turn_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createBuyerAgentSessionTurn'
+            );
+        }
+        // verify the required parameter 'create_buyer_agent_session_turn_request' is set
+        if ($create_buyer_agent_session_turn_request === null || (is_array($create_buyer_agent_session_turn_request) && count($create_buyer_agent_session_turn_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_agent_session_turn_request when calling createBuyerAgentSessionTurn'
             );
         }
 
@@ -1622,12 +1667,18 @@ class BuyerAgentApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_agent_session_turn_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_agent_session_turn_request));
+            } else {
+                $httpBody = $create_buyer_agent_session_turn_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

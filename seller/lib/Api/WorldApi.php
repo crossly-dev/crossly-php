@@ -497,14 +497,15 @@ class WorldApi
      * Pick the pull you think is worth the most: every lowest open ask is revealed, and a win earns a fee-back coupon.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Game\CreateGamePackBreakPickRequest $create_game_pack_break_pick_request create_game_pack_break_pick_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Game\CreateGamePackBreakPickResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createGamePackBreakPick($id)
+    public function createGamePackBreakPick($id, $create_game_pack_break_pick_request = null)
     {
-        list($response) = $this->createGamePackBreakPickWithHttpInfo($id);
+        list($response) = $this->createGamePackBreakPickWithHttpInfo($id, $create_game_pack_break_pick_request);
         return $response;
     }
 
@@ -514,14 +515,15 @@ class WorldApi
      * Pick the pull you think is worth the most: every lowest open ask is revealed, and a win earns a fee-back coupon.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Game\CreateGamePackBreakPickRequest $create_game_pack_break_pick_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Game\CreateGamePackBreakPickResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createGamePackBreakPickWithHttpInfo($id)
+    public function createGamePackBreakPickWithHttpInfo($id, $create_game_pack_break_pick_request = null)
     {
-        $request = $this->createGamePackBreakPickRequest($id);
+        $request = $this->createGamePackBreakPickRequest($id, $create_game_pack_break_pick_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -727,13 +729,14 @@ class WorldApi
      * Pick the pull you think is worth the most: every lowest open ask is revealed, and a win earns a fee-back coupon.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Game\CreateGamePackBreakPickRequest $create_game_pack_break_pick_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createGamePackBreakPickAsync($id)
+    public function createGamePackBreakPickAsync($id, $create_game_pack_break_pick_request = null)
     {
-        return $this->createGamePackBreakPickAsyncWithHttpInfo($id)
+        return $this->createGamePackBreakPickAsyncWithHttpInfo($id, $create_game_pack_break_pick_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -747,14 +750,15 @@ class WorldApi
      * Pick the pull you think is worth the most: every lowest open ask is revealed, and a win earns a fee-back coupon.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Game\CreateGamePackBreakPickRequest $create_game_pack_break_pick_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createGamePackBreakPickAsyncWithHttpInfo($id)
+    public function createGamePackBreakPickAsyncWithHttpInfo($id, $create_game_pack_break_pick_request = null)
     {
         $returnType = '\Crossly\Model\Game\CreateGamePackBreakPickResponse';
-        $request = $this->createGamePackBreakPickRequest($id);
+        $request = $this->createGamePackBreakPickRequest($id, $create_game_pack_break_pick_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -793,11 +797,12 @@ class WorldApi
      * Create request for operation 'createGamePackBreakPick'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Game\CreateGamePackBreakPickRequest $create_game_pack_break_pick_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createGamePackBreakPickRequest($id)
+    public function createGamePackBreakPickRequest($id, $create_game_pack_break_pick_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -832,12 +837,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_game_pack_break_pick_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_game_pack_break_pick_request));
+            } else {
+                $httpBody = $create_game_pack_break_pick_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -891,15 +902,16 @@ class WorldApi
      *
      * Add a showroom. The first is included; an extra one has a monthly fee and is added in the dashboard (402 world_payment_failed here).
      *
+     * @param  \Crossly\Model\Showroom\CreateShowroomRequest $create_showroom_request create_showroom_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Showroom\CreateShowroomResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createShowroom($storefront_id = null)
+    public function createShowroom($create_showroom_request, $storefront_id = null)
     {
-        list($response) = $this->createShowroomWithHttpInfo($storefront_id);
+        list($response) = $this->createShowroomWithHttpInfo($create_showroom_request, $storefront_id);
         return $response;
     }
 
@@ -908,15 +920,16 @@ class WorldApi
      *
      * Add a showroom. The first is included; an extra one has a monthly fee and is added in the dashboard (402 world_payment_failed here).
      *
+     * @param  \Crossly\Model\Showroom\CreateShowroomRequest $create_showroom_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Showroom\CreateShowroomResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createShowroomWithHttpInfo($storefront_id = null)
+    public function createShowroomWithHttpInfo($create_showroom_request, $storefront_id = null)
     {
-        $request = $this->createShowroomRequest($storefront_id);
+        $request = $this->createShowroomRequest($create_showroom_request, $storefront_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1121,14 +1134,15 @@ class WorldApi
      *
      * Add a showroom. The first is included; an extra one has a monthly fee and is added in the dashboard (402 world_payment_failed here).
      *
+     * @param  \Crossly\Model\Showroom\CreateShowroomRequest $create_showroom_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createShowroomAsync($storefront_id = null)
+    public function createShowroomAsync($create_showroom_request, $storefront_id = null)
     {
-        return $this->createShowroomAsyncWithHttpInfo($storefront_id)
+        return $this->createShowroomAsyncWithHttpInfo($create_showroom_request, $storefront_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1141,15 +1155,16 @@ class WorldApi
      *
      * Add a showroom. The first is included; an extra one has a monthly fee and is added in the dashboard (402 world_payment_failed here).
      *
+     * @param  \Crossly\Model\Showroom\CreateShowroomRequest $create_showroom_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createShowroomAsyncWithHttpInfo($storefront_id = null)
+    public function createShowroomAsyncWithHttpInfo($create_showroom_request, $storefront_id = null)
     {
         $returnType = '\Crossly\Model\Showroom\CreateShowroomResponse';
-        $request = $this->createShowroomRequest($storefront_id);
+        $request = $this->createShowroomRequest($create_showroom_request, $storefront_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1187,13 +1202,20 @@ class WorldApi
     /**
      * Create request for operation 'createShowroom'
      *
+     * @param  \Crossly\Model\Showroom\CreateShowroomRequest $create_showroom_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createShowroomRequest($storefront_id = null)
+    public function createShowroomRequest($create_showroom_request, $storefront_id = null)
     {
+        // verify the required parameter 'create_showroom_request' is set
+        if ($create_showroom_request === null || (is_array($create_showroom_request) && count($create_showroom_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_showroom_request when calling createShowroom'
+            );
+        }
 
         $resourcePath = '/v1/showrooms';
         $formParams = [];
@@ -1224,12 +1246,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_showroom_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_showroom_request));
+            } else {
+                $httpBody = $create_showroom_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1284,15 +1312,16 @@ class WorldApi
      * Stand a showroom on a plot your store owns or rents (403 when it does not; 409 when another showroom stands there).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Showroom\CreateShowroomPlacementRequest $create_showroom_placement_request create_showroom_placement_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Showroom\CreateShowroomPlacementResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createShowroomPlacement($id, $storefront_id = null)
+    public function createShowroomPlacement($id, $create_showroom_placement_request, $storefront_id = null)
     {
-        list($response) = $this->createShowroomPlacementWithHttpInfo($id, $storefront_id);
+        list($response) = $this->createShowroomPlacementWithHttpInfo($id, $create_showroom_placement_request, $storefront_id);
         return $response;
     }
 
@@ -1302,15 +1331,16 @@ class WorldApi
      * Stand a showroom on a plot your store owns or rents (403 when it does not; 409 when another showroom stands there).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Showroom\CreateShowroomPlacementRequest $create_showroom_placement_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Showroom\CreateShowroomPlacementResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createShowroomPlacementWithHttpInfo($id, $storefront_id = null)
+    public function createShowroomPlacementWithHttpInfo($id, $create_showroom_placement_request, $storefront_id = null)
     {
-        $request = $this->createShowroomPlacementRequest($id, $storefront_id);
+        $request = $this->createShowroomPlacementRequest($id, $create_showroom_placement_request, $storefront_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1516,14 +1546,15 @@ class WorldApi
      * Stand a showroom on a plot your store owns or rents (403 when it does not; 409 when another showroom stands there).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Showroom\CreateShowroomPlacementRequest $create_showroom_placement_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createShowroomPlacementAsync($id, $storefront_id = null)
+    public function createShowroomPlacementAsync($id, $create_showroom_placement_request, $storefront_id = null)
     {
-        return $this->createShowroomPlacementAsyncWithHttpInfo($id, $storefront_id)
+        return $this->createShowroomPlacementAsyncWithHttpInfo($id, $create_showroom_placement_request, $storefront_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1537,15 +1568,16 @@ class WorldApi
      * Stand a showroom on a plot your store owns or rents (403 when it does not; 409 when another showroom stands there).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Showroom\CreateShowroomPlacementRequest $create_showroom_placement_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createShowroomPlacementAsyncWithHttpInfo($id, $storefront_id = null)
+    public function createShowroomPlacementAsyncWithHttpInfo($id, $create_showroom_placement_request, $storefront_id = null)
     {
         $returnType = '\Crossly\Model\Showroom\CreateShowroomPlacementResponse';
-        $request = $this->createShowroomPlacementRequest($id, $storefront_id);
+        $request = $this->createShowroomPlacementRequest($id, $create_showroom_placement_request, $storefront_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1584,17 +1616,24 @@ class WorldApi
      * Create request for operation 'createShowroomPlacement'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Showroom\CreateShowroomPlacementRequest $create_showroom_placement_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createShowroomPlacementRequest($id, $storefront_id = null)
+    public function createShowroomPlacementRequest($id, $create_showroom_placement_request, $storefront_id = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createShowroomPlacement'
+            );
+        }
+        // verify the required parameter 'create_showroom_placement_request' is set
+        if ($create_showroom_placement_request === null || (is_array($create_showroom_placement_request) && count($create_showroom_placement_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_showroom_placement_request when calling createShowroomPlacement'
             );
         }
 
@@ -1635,12 +1674,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_showroom_placement_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_showroom_placement_request));
+            } else {
+                $httpBody = $create_showroom_placement_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1694,14 +1739,15 @@ class WorldApi
      *
      * Redeem an invite code (dashes optional); returns the room it opens.
      *
+     * @param  \Crossly\Model\Order\CreateOrderPackScanRequest $create_order_pack_scan_request create_order_pack_scan_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Spatial\CreateSpatialInviteAcceptResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSpatialInviteAccept()
+    public function createSpatialInviteAccept($create_order_pack_scan_request)
     {
-        list($response) = $this->createSpatialInviteAcceptWithHttpInfo();
+        list($response) = $this->createSpatialInviteAcceptWithHttpInfo($create_order_pack_scan_request);
         return $response;
     }
 
@@ -1710,14 +1756,15 @@ class WorldApi
      *
      * Redeem an invite code (dashes optional); returns the room it opens.
      *
+     * @param  \Crossly\Model\Order\CreateOrderPackScanRequest $create_order_pack_scan_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Spatial\CreateSpatialInviteAcceptResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSpatialInviteAcceptWithHttpInfo()
+    public function createSpatialInviteAcceptWithHttpInfo($create_order_pack_scan_request)
     {
-        $request = $this->createSpatialInviteAcceptRequest();
+        $request = $this->createSpatialInviteAcceptRequest($create_order_pack_scan_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1922,13 +1969,14 @@ class WorldApi
      *
      * Redeem an invite code (dashes optional); returns the room it opens.
      *
+     * @param  \Crossly\Model\Order\CreateOrderPackScanRequest $create_order_pack_scan_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSpatialInviteAcceptAsync()
+    public function createSpatialInviteAcceptAsync($create_order_pack_scan_request)
     {
-        return $this->createSpatialInviteAcceptAsyncWithHttpInfo()
+        return $this->createSpatialInviteAcceptAsyncWithHttpInfo($create_order_pack_scan_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1941,14 +1989,15 @@ class WorldApi
      *
      * Redeem an invite code (dashes optional); returns the room it opens.
      *
+     * @param  \Crossly\Model\Order\CreateOrderPackScanRequest $create_order_pack_scan_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSpatialInviteAcceptAsyncWithHttpInfo()
+    public function createSpatialInviteAcceptAsyncWithHttpInfo($create_order_pack_scan_request)
     {
         $returnType = '\Crossly\Model\Spatial\CreateSpatialInviteAcceptResponse';
-        $request = $this->createSpatialInviteAcceptRequest();
+        $request = $this->createSpatialInviteAcceptRequest($create_order_pack_scan_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1986,12 +2035,19 @@ class WorldApi
     /**
      * Create request for operation 'createSpatialInviteAccept'
      *
+     * @param  \Crossly\Model\Order\CreateOrderPackScanRequest $create_order_pack_scan_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSpatialInviteAcceptRequest()
+    public function createSpatialInviteAcceptRequest($create_order_pack_scan_request)
     {
+        // verify the required parameter 'create_order_pack_scan_request' is set
+        if ($create_order_pack_scan_request === null || (is_array($create_order_pack_scan_request) && count($create_order_pack_scan_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_order_pack_scan_request when calling createSpatialInviteAccept'
+            );
+        }
 
         $resourcePath = '/v1/spatial/invites/accept';
         $formParams = [];
@@ -2011,12 +2067,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_order_pack_scan_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_order_pack_scan_request));
+            } else {
+                $httpBody = $create_order_pack_scan_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2859,14 +2921,15 @@ class WorldApi
      * Let a specific user into one of your rooms (visitor or staff), no code needed.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneGrantRequest $create_spatial_scene_grant_request create_spatial_scene_grant_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Spatial\CreateSpatialSceneGrantResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSpatialSceneGrant($id)
+    public function createSpatialSceneGrant($id, $create_spatial_scene_grant_request)
     {
-        list($response) = $this->createSpatialSceneGrantWithHttpInfo($id);
+        list($response) = $this->createSpatialSceneGrantWithHttpInfo($id, $create_spatial_scene_grant_request);
         return $response;
     }
 
@@ -2876,14 +2939,15 @@ class WorldApi
      * Let a specific user into one of your rooms (visitor or staff), no code needed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneGrantRequest $create_spatial_scene_grant_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Spatial\CreateSpatialSceneGrantResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSpatialSceneGrantWithHttpInfo($id)
+    public function createSpatialSceneGrantWithHttpInfo($id, $create_spatial_scene_grant_request)
     {
-        $request = $this->createSpatialSceneGrantRequest($id);
+        $request = $this->createSpatialSceneGrantRequest($id, $create_spatial_scene_grant_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3089,13 +3153,14 @@ class WorldApi
      * Let a specific user into one of your rooms (visitor or staff), no code needed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneGrantRequest $create_spatial_scene_grant_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSpatialSceneGrantAsync($id)
+    public function createSpatialSceneGrantAsync($id, $create_spatial_scene_grant_request)
     {
-        return $this->createSpatialSceneGrantAsyncWithHttpInfo($id)
+        return $this->createSpatialSceneGrantAsyncWithHttpInfo($id, $create_spatial_scene_grant_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3109,14 +3174,15 @@ class WorldApi
      * Let a specific user into one of your rooms (visitor or staff), no code needed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneGrantRequest $create_spatial_scene_grant_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSpatialSceneGrantAsyncWithHttpInfo($id)
+    public function createSpatialSceneGrantAsyncWithHttpInfo($id, $create_spatial_scene_grant_request)
     {
         $returnType = '\Crossly\Model\Spatial\CreateSpatialSceneGrantResponse';
-        $request = $this->createSpatialSceneGrantRequest($id);
+        $request = $this->createSpatialSceneGrantRequest($id, $create_spatial_scene_grant_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3155,16 +3221,23 @@ class WorldApi
      * Create request for operation 'createSpatialSceneGrant'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneGrantRequest $create_spatial_scene_grant_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSpatialSceneGrantRequest($id)
+    public function createSpatialSceneGrantRequest($id, $create_spatial_scene_grant_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createSpatialSceneGrant'
+            );
+        }
+        // verify the required parameter 'create_spatial_scene_grant_request' is set
+        if ($create_spatial_scene_grant_request === null || (is_array($create_spatial_scene_grant_request) && count($create_spatial_scene_grant_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_spatial_scene_grant_request when calling createSpatialSceneGrant'
             );
         }
 
@@ -3194,12 +3267,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_spatial_scene_grant_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_spatial_scene_grant_request));
+            } else {
+                $httpBody = $create_spatial_scene_grant_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3254,14 +3333,15 @@ class WorldApi
      * Mint an invite code to one of your rooms (visitor or staff, optional expiry in hours). The code is in this response only: just its hash is stored.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneInviteRequest $create_spatial_scene_invite_request create_spatial_scene_invite_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Spatial\CreateSpatialSceneInviteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSpatialSceneInvite($id)
+    public function createSpatialSceneInvite($id, $create_spatial_scene_invite_request = null)
     {
-        list($response) = $this->createSpatialSceneInviteWithHttpInfo($id);
+        list($response) = $this->createSpatialSceneInviteWithHttpInfo($id, $create_spatial_scene_invite_request);
         return $response;
     }
 
@@ -3271,14 +3351,15 @@ class WorldApi
      * Mint an invite code to one of your rooms (visitor or staff, optional expiry in hours). The code is in this response only: just its hash is stored.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneInviteRequest $create_spatial_scene_invite_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Spatial\CreateSpatialSceneInviteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSpatialSceneInviteWithHttpInfo($id)
+    public function createSpatialSceneInviteWithHttpInfo($id, $create_spatial_scene_invite_request = null)
     {
-        $request = $this->createSpatialSceneInviteRequest($id);
+        $request = $this->createSpatialSceneInviteRequest($id, $create_spatial_scene_invite_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3484,13 +3565,14 @@ class WorldApi
      * Mint an invite code to one of your rooms (visitor or staff, optional expiry in hours). The code is in this response only: just its hash is stored.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneInviteRequest $create_spatial_scene_invite_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSpatialSceneInviteAsync($id)
+    public function createSpatialSceneInviteAsync($id, $create_spatial_scene_invite_request = null)
     {
-        return $this->createSpatialSceneInviteAsyncWithHttpInfo($id)
+        return $this->createSpatialSceneInviteAsyncWithHttpInfo($id, $create_spatial_scene_invite_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3504,14 +3586,15 @@ class WorldApi
      * Mint an invite code to one of your rooms (visitor or staff, optional expiry in hours). The code is in this response only: just its hash is stored.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneInviteRequest $create_spatial_scene_invite_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSpatialSceneInviteAsyncWithHttpInfo($id)
+    public function createSpatialSceneInviteAsyncWithHttpInfo($id, $create_spatial_scene_invite_request = null)
     {
         $returnType = '\Crossly\Model\Spatial\CreateSpatialSceneInviteResponse';
-        $request = $this->createSpatialSceneInviteRequest($id);
+        $request = $this->createSpatialSceneInviteRequest($id, $create_spatial_scene_invite_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3550,11 +3633,12 @@ class WorldApi
      * Create request for operation 'createSpatialSceneInvite'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneInviteRequest $create_spatial_scene_invite_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSpatialSceneInviteRequest($id)
+    public function createSpatialSceneInviteRequest($id, $create_spatial_scene_invite_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -3589,12 +3673,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_spatial_scene_invite_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_spatial_scene_invite_request));
+            } else {
+                $httpBody = $create_spatial_scene_invite_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3649,14 +3739,15 @@ class WorldApi
      * Add a unit (rack, shelf, bin) to one of your warehouse rooms.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneNodeRequest $create_spatial_scene_node_request create_spatial_scene_node_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Spatial\CreateSpatialSceneNodeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSpatialSceneNode($id)
+    public function createSpatialSceneNode($id, $create_spatial_scene_node_request)
     {
-        list($response) = $this->createSpatialSceneNodeWithHttpInfo($id);
+        list($response) = $this->createSpatialSceneNodeWithHttpInfo($id, $create_spatial_scene_node_request);
         return $response;
     }
 
@@ -3666,14 +3757,15 @@ class WorldApi
      * Add a unit (rack, shelf, bin) to one of your warehouse rooms.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneNodeRequest $create_spatial_scene_node_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Spatial\CreateSpatialSceneNodeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSpatialSceneNodeWithHttpInfo($id)
+    public function createSpatialSceneNodeWithHttpInfo($id, $create_spatial_scene_node_request)
     {
-        $request = $this->createSpatialSceneNodeRequest($id);
+        $request = $this->createSpatialSceneNodeRequest($id, $create_spatial_scene_node_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3879,13 +3971,14 @@ class WorldApi
      * Add a unit (rack, shelf, bin) to one of your warehouse rooms.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneNodeRequest $create_spatial_scene_node_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSpatialSceneNodeAsync($id)
+    public function createSpatialSceneNodeAsync($id, $create_spatial_scene_node_request)
     {
-        return $this->createSpatialSceneNodeAsyncWithHttpInfo($id)
+        return $this->createSpatialSceneNodeAsyncWithHttpInfo($id, $create_spatial_scene_node_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3899,14 +3992,15 @@ class WorldApi
      * Add a unit (rack, shelf, bin) to one of your warehouse rooms.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneNodeRequest $create_spatial_scene_node_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSpatialSceneNodeAsyncWithHttpInfo($id)
+    public function createSpatialSceneNodeAsyncWithHttpInfo($id, $create_spatial_scene_node_request)
     {
         $returnType = '\Crossly\Model\Spatial\CreateSpatialSceneNodeResponse';
-        $request = $this->createSpatialSceneNodeRequest($id);
+        $request = $this->createSpatialSceneNodeRequest($id, $create_spatial_scene_node_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3945,16 +4039,23 @@ class WorldApi
      * Create request for operation 'createSpatialSceneNode'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneNodeRequest $create_spatial_scene_node_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSpatialSceneNodeRequest($id)
+    public function createSpatialSceneNodeRequest($id, $create_spatial_scene_node_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createSpatialSceneNode'
+            );
+        }
+        // verify the required parameter 'create_spatial_scene_node_request' is set
+        if ($create_spatial_scene_node_request === null || (is_array($create_spatial_scene_node_request) && count($create_spatial_scene_node_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_spatial_scene_node_request when calling createSpatialSceneNode'
             );
         }
 
@@ -3984,12 +4085,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_spatial_scene_node_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_spatial_scene_node_request));
+            } else {
+                $httpBody = $create_spatial_scene_node_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4851,14 +4958,15 @@ class WorldApi
      * Place an inventory item in a section and display of your shop room.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneShopPlaceRequest $create_spatial_scene_shop_place_request create_spatial_scene_shop_place_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Spatial\CreateSpatialSceneShopPlaceResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSpatialSceneShopPlace($id)
+    public function createSpatialSceneShopPlace($id, $create_spatial_scene_shop_place_request)
     {
-        list($response) = $this->createSpatialSceneShopPlaceWithHttpInfo($id);
+        list($response) = $this->createSpatialSceneShopPlaceWithHttpInfo($id, $create_spatial_scene_shop_place_request);
         return $response;
     }
 
@@ -4868,14 +4976,15 @@ class WorldApi
      * Place an inventory item in a section and display of your shop room.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneShopPlaceRequest $create_spatial_scene_shop_place_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Spatial\CreateSpatialSceneShopPlaceResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSpatialSceneShopPlaceWithHttpInfo($id)
+    public function createSpatialSceneShopPlaceWithHttpInfo($id, $create_spatial_scene_shop_place_request)
     {
-        $request = $this->createSpatialSceneShopPlaceRequest($id);
+        $request = $this->createSpatialSceneShopPlaceRequest($id, $create_spatial_scene_shop_place_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5081,13 +5190,14 @@ class WorldApi
      * Place an inventory item in a section and display of your shop room.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneShopPlaceRequest $create_spatial_scene_shop_place_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSpatialSceneShopPlaceAsync($id)
+    public function createSpatialSceneShopPlaceAsync($id, $create_spatial_scene_shop_place_request)
     {
-        return $this->createSpatialSceneShopPlaceAsyncWithHttpInfo($id)
+        return $this->createSpatialSceneShopPlaceAsyncWithHttpInfo($id, $create_spatial_scene_shop_place_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5101,14 +5211,15 @@ class WorldApi
      * Place an inventory item in a section and display of your shop room.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneShopPlaceRequest $create_spatial_scene_shop_place_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSpatialSceneShopPlaceAsyncWithHttpInfo($id)
+    public function createSpatialSceneShopPlaceAsyncWithHttpInfo($id, $create_spatial_scene_shop_place_request)
     {
         $returnType = '\Crossly\Model\Spatial\CreateSpatialSceneShopPlaceResponse';
-        $request = $this->createSpatialSceneShopPlaceRequest($id);
+        $request = $this->createSpatialSceneShopPlaceRequest($id, $create_spatial_scene_shop_place_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5147,16 +5258,23 @@ class WorldApi
      * Create request for operation 'createSpatialSceneShopPlace'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneShopPlaceRequest $create_spatial_scene_shop_place_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSpatialSceneShopPlaceRequest($id)
+    public function createSpatialSceneShopPlaceRequest($id, $create_spatial_scene_shop_place_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createSpatialSceneShopPlace'
+            );
+        }
+        // verify the required parameter 'create_spatial_scene_shop_place_request' is set
+        if ($create_spatial_scene_shop_place_request === null || (is_array($create_spatial_scene_shop_place_request) && count($create_spatial_scene_shop_place_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_spatial_scene_shop_place_request when calling createSpatialSceneShopPlace'
             );
         }
 
@@ -5186,12 +5304,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_spatial_scene_shop_place_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_spatial_scene_shop_place_request));
+            } else {
+                $httpBody = $create_spatial_scene_shop_place_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -6053,14 +6177,15 @@ class WorldApi
      * Put an inventory item (or unit) on a rack in one of your warehouse rooms.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneWarehouseStockRequest $create_spatial_scene_warehouse_stock_request create_spatial_scene_warehouse_stock_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Spatial\CreateSpatialScenePlaceResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSpatialSceneWarehouseStock($id)
+    public function createSpatialSceneWarehouseStock($id, $create_spatial_scene_warehouse_stock_request)
     {
-        list($response) = $this->createSpatialSceneWarehouseStockWithHttpInfo($id);
+        list($response) = $this->createSpatialSceneWarehouseStockWithHttpInfo($id, $create_spatial_scene_warehouse_stock_request);
         return $response;
     }
 
@@ -6070,14 +6195,15 @@ class WorldApi
      * Put an inventory item (or unit) on a rack in one of your warehouse rooms.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneWarehouseStockRequest $create_spatial_scene_warehouse_stock_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Spatial\CreateSpatialScenePlaceResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSpatialSceneWarehouseStockWithHttpInfo($id)
+    public function createSpatialSceneWarehouseStockWithHttpInfo($id, $create_spatial_scene_warehouse_stock_request)
     {
-        $request = $this->createSpatialSceneWarehouseStockRequest($id);
+        $request = $this->createSpatialSceneWarehouseStockRequest($id, $create_spatial_scene_warehouse_stock_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6283,13 +6409,14 @@ class WorldApi
      * Put an inventory item (or unit) on a rack in one of your warehouse rooms.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneWarehouseStockRequest $create_spatial_scene_warehouse_stock_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSpatialSceneWarehouseStockAsync($id)
+    public function createSpatialSceneWarehouseStockAsync($id, $create_spatial_scene_warehouse_stock_request)
     {
-        return $this->createSpatialSceneWarehouseStockAsyncWithHttpInfo($id)
+        return $this->createSpatialSceneWarehouseStockAsyncWithHttpInfo($id, $create_spatial_scene_warehouse_stock_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6303,14 +6430,15 @@ class WorldApi
      * Put an inventory item (or unit) on a rack in one of your warehouse rooms.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneWarehouseStockRequest $create_spatial_scene_warehouse_stock_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSpatialSceneWarehouseStockAsyncWithHttpInfo($id)
+    public function createSpatialSceneWarehouseStockAsyncWithHttpInfo($id, $create_spatial_scene_warehouse_stock_request)
     {
         $returnType = '\Crossly\Model\Spatial\CreateSpatialScenePlaceResponse';
-        $request = $this->createSpatialSceneWarehouseStockRequest($id);
+        $request = $this->createSpatialSceneWarehouseStockRequest($id, $create_spatial_scene_warehouse_stock_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6349,11 +6477,12 @@ class WorldApi
      * Create request for operation 'createSpatialSceneWarehouseStock'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialSceneWarehouseStockRequest $create_spatial_scene_warehouse_stock_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSpatialSceneWarehouseStockRequest($id)
+    public function createSpatialSceneWarehouseStockRequest($id, $create_spatial_scene_warehouse_stock_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -6361,8 +6490,1205 @@ class WorldApi
                 'Missing the required parameter $id when calling createSpatialSceneWarehouseStock'
             );
         }
+        // verify the required parameter 'create_spatial_scene_warehouse_stock_request' is set
+        if ($create_spatial_scene_warehouse_stock_request === null || (is_array($create_spatial_scene_warehouse_stock_request) && count($create_spatial_scene_warehouse_stock_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_spatial_scene_warehouse_stock_request when calling createSpatialSceneWarehouseStock'
+            );
+        }
 
         $resourcePath = '/v1/spatial/scenes/{id}/warehouse/stock';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($create_spatial_scene_warehouse_stock_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_spatial_scene_warehouse_stock_request));
+            } else {
+                $httpBody = $create_spatial_scene_warehouse_stock_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation createSpatialStreetAdmissionAccept
+     *
+     * Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+     *
+     * @param  string $id id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Common\SpatialStreetAdmissionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function createSpatialStreetAdmissionAccept($id)
+    {
+        list($response) = $this->createSpatialStreetAdmissionAcceptWithHttpInfo($id);
+        return $response;
+    }
+
+    /**
+     * Operation createSpatialStreetAdmissionAcceptWithHttpInfo
+     *
+     * Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Common\SpatialStreetAdmissionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createSpatialStreetAdmissionAcceptWithHttpInfo($id)
+    {
+        $request = $this->createSpatialStreetAdmissionAcceptRequest($id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Common\SpatialStreetAdmissionResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\SpatialStreetAdmissionResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Common\SpatialStreetAdmissionResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\SpatialStreetAdmissionResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createSpatialStreetAdmissionAcceptAsync
+     *
+     * Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createSpatialStreetAdmissionAcceptAsync($id)
+    {
+        return $this->createSpatialStreetAdmissionAcceptAsyncWithHttpInfo($id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createSpatialStreetAdmissionAcceptAsyncWithHttpInfo
+     *
+     * Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createSpatialStreetAdmissionAcceptAsyncWithHttpInfo($id)
+    {
+        $returnType = '\Crossly\Model\Common\SpatialStreetAdmissionResponse';
+        $request = $this->createSpatialStreetAdmissionAcceptRequest($id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createSpatialStreetAdmissionAccept'
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createSpatialStreetAdmissionAcceptRequest($id)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling createSpatialStreetAdmissionAccept'
+            );
+        }
+
+        $resourcePath = '/v1/spatial/streets/admissions/{id}/accept';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation createSpatialStreetAdmissionDecline
+     *
+     * Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+     *
+     * @param  string $id id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Common\SpatialStreetAdmissionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function createSpatialStreetAdmissionDecline($id)
+    {
+        list($response) = $this->createSpatialStreetAdmissionDeclineWithHttpInfo($id);
+        return $response;
+    }
+
+    /**
+     * Operation createSpatialStreetAdmissionDeclineWithHttpInfo
+     *
+     * Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Common\SpatialStreetAdmissionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createSpatialStreetAdmissionDeclineWithHttpInfo($id)
+    {
+        $request = $this->createSpatialStreetAdmissionDeclineRequest($id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Common\SpatialStreetAdmissionResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\SpatialStreetAdmissionResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Common\SpatialStreetAdmissionResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\SpatialStreetAdmissionResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createSpatialStreetAdmissionDeclineAsync
+     *
+     * Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createSpatialStreetAdmissionDeclineAsync($id)
+    {
+        return $this->createSpatialStreetAdmissionDeclineAsyncWithHttpInfo($id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createSpatialStreetAdmissionDeclineAsyncWithHttpInfo
+     *
+     * Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createSpatialStreetAdmissionDeclineAsyncWithHttpInfo($id)
+    {
+        $returnType = '\Crossly\Model\Common\SpatialStreetAdmissionResponse';
+        $request = $this->createSpatialStreetAdmissionDeclineRequest($id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createSpatialStreetAdmissionDecline'
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createSpatialStreetAdmissionDeclineRequest($id)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling createSpatialStreetAdmissionDecline'
+            );
+        }
+
+        $resourcePath = '/v1/spatial/streets/admissions/{id}/decline';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation createSpatialStreetAdmissionWithdraw
+     *
+     * Take back a street admission your store sent: its shop application, or an invitation from its street.
+     *
+     * @param  string $id id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Common\SpatialStreetAdmissionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function createSpatialStreetAdmissionWithdraw($id)
+    {
+        list($response) = $this->createSpatialStreetAdmissionWithdrawWithHttpInfo($id);
+        return $response;
+    }
+
+    /**
+     * Operation createSpatialStreetAdmissionWithdrawWithHttpInfo
+     *
+     * Take back a street admission your store sent: its shop application, or an invitation from its street.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Common\SpatialStreetAdmissionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createSpatialStreetAdmissionWithdrawWithHttpInfo($id)
+    {
+        $request = $this->createSpatialStreetAdmissionWithdrawRequest($id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Common\SpatialStreetAdmissionResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\SpatialStreetAdmissionResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Common\SpatialStreetAdmissionResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\SpatialStreetAdmissionResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createSpatialStreetAdmissionWithdrawAsync
+     *
+     * Take back a street admission your store sent: its shop application, or an invitation from its street.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createSpatialStreetAdmissionWithdrawAsync($id)
+    {
+        return $this->createSpatialStreetAdmissionWithdrawAsyncWithHttpInfo($id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createSpatialStreetAdmissionWithdrawAsyncWithHttpInfo
+     *
+     * Take back a street admission your store sent: its shop application, or an invitation from its street.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createSpatialStreetAdmissionWithdrawAsyncWithHttpInfo($id)
+    {
+        $returnType = '\Crossly\Model\Common\SpatialStreetAdmissionResponse';
+        $request = $this->createSpatialStreetAdmissionWithdrawRequest($id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createSpatialStreetAdmissionWithdraw'
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createSpatialStreetAdmissionWithdrawRequest($id)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling createSpatialStreetAdmissionWithdraw'
+            );
+        }
+
+        $resourcePath = '/v1/spatial/streets/admissions/{id}/withdraw';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -6843,14 +8169,15 @@ class WorldApi
      * Invite a shop (by its slug) to open on a street you own.
      *
      * @param  string $slug slug (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialStreetInviteRequest $create_spatial_street_invite_request create_spatial_street_invite_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Spatial\CreateSpatialStreetApplyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSpatialStreetInvite($slug)
+    public function createSpatialStreetInvite($slug, $create_spatial_street_invite_request)
     {
-        list($response) = $this->createSpatialStreetInviteWithHttpInfo($slug);
+        list($response) = $this->createSpatialStreetInviteWithHttpInfo($slug, $create_spatial_street_invite_request);
         return $response;
     }
 
@@ -6860,14 +8187,15 @@ class WorldApi
      * Invite a shop (by its slug) to open on a street you own.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialStreetInviteRequest $create_spatial_street_invite_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Spatial\CreateSpatialStreetApplyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSpatialStreetInviteWithHttpInfo($slug)
+    public function createSpatialStreetInviteWithHttpInfo($slug, $create_spatial_street_invite_request)
     {
-        $request = $this->createSpatialStreetInviteRequest($slug);
+        $request = $this->createSpatialStreetInviteRequest($slug, $create_spatial_street_invite_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7073,13 +8401,14 @@ class WorldApi
      * Invite a shop (by its slug) to open on a street you own.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialStreetInviteRequest $create_spatial_street_invite_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSpatialStreetInviteAsync($slug)
+    public function createSpatialStreetInviteAsync($slug, $create_spatial_street_invite_request)
     {
-        return $this->createSpatialStreetInviteAsyncWithHttpInfo($slug)
+        return $this->createSpatialStreetInviteAsyncWithHttpInfo($slug, $create_spatial_street_invite_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7093,14 +8422,15 @@ class WorldApi
      * Invite a shop (by its slug) to open on a street you own.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialStreetInviteRequest $create_spatial_street_invite_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSpatialStreetInviteAsyncWithHttpInfo($slug)
+    public function createSpatialStreetInviteAsyncWithHttpInfo($slug, $create_spatial_street_invite_request)
     {
         $returnType = '\Crossly\Model\Spatial\CreateSpatialStreetApplyResponse';
-        $request = $this->createSpatialStreetInviteRequest($slug);
+        $request = $this->createSpatialStreetInviteRequest($slug, $create_spatial_street_invite_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7139,16 +8469,23 @@ class WorldApi
      * Create request for operation 'createSpatialStreetInvite'
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialStreetInviteRequest $create_spatial_street_invite_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSpatialStreetInviteRequest($slug)
+    public function createSpatialStreetInviteRequest($slug, $create_spatial_street_invite_request)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $slug when calling createSpatialStreetInvite'
+            );
+        }
+        // verify the required parameter 'create_spatial_street_invite_request' is set
+        if ($create_spatial_street_invite_request === null || (is_array($create_spatial_street_invite_request) && count($create_spatial_street_invite_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_spatial_street_invite_request when calling createSpatialStreetInvite'
             );
         }
 
@@ -7178,12 +8515,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_spatial_street_invite_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_spatial_street_invite_request));
+            } else {
+                $httpBody = $create_spatial_street_invite_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -7237,14 +8580,15 @@ class WorldApi
      *
      * One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
      *
+     * @param  \Crossly\Model\World\CreateWorldAttendantTestChatRequest $create_world_attendant_test_chat_request create_world_attendant_test_chat_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldAttendantTestChatResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldAttendantTestChat()
+    public function createWorldAttendantTestChat($create_world_attendant_test_chat_request)
     {
-        list($response) = $this->createWorldAttendantTestChatWithHttpInfo();
+        list($response) = $this->createWorldAttendantTestChatWithHttpInfo($create_world_attendant_test_chat_request);
         return $response;
     }
 
@@ -7253,14 +8597,15 @@ class WorldApi
      *
      * One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
      *
+     * @param  \Crossly\Model\World\CreateWorldAttendantTestChatRequest $create_world_attendant_test_chat_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldAttendantTestChatResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldAttendantTestChatWithHttpInfo()
+    public function createWorldAttendantTestChatWithHttpInfo($create_world_attendant_test_chat_request)
     {
-        $request = $this->createWorldAttendantTestChatRequest();
+        $request = $this->createWorldAttendantTestChatRequest($create_world_attendant_test_chat_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7465,13 +8810,14 @@ class WorldApi
      *
      * One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
      *
+     * @param  \Crossly\Model\World\CreateWorldAttendantTestChatRequest $create_world_attendant_test_chat_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldAttendantTestChatAsync()
+    public function createWorldAttendantTestChatAsync($create_world_attendant_test_chat_request)
     {
-        return $this->createWorldAttendantTestChatAsyncWithHttpInfo()
+        return $this->createWorldAttendantTestChatAsyncWithHttpInfo($create_world_attendant_test_chat_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7484,14 +8830,15 @@ class WorldApi
      *
      * One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
      *
+     * @param  \Crossly\Model\World\CreateWorldAttendantTestChatRequest $create_world_attendant_test_chat_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldAttendantTestChatAsyncWithHttpInfo()
+    public function createWorldAttendantTestChatAsyncWithHttpInfo($create_world_attendant_test_chat_request)
     {
         $returnType = '\Crossly\Model\World\CreateWorldAttendantTestChatResponse';
-        $request = $this->createWorldAttendantTestChatRequest();
+        $request = $this->createWorldAttendantTestChatRequest($create_world_attendant_test_chat_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7529,12 +8876,19 @@ class WorldApi
     /**
      * Create request for operation 'createWorldAttendantTestChat'
      *
+     * @param  \Crossly\Model\World\CreateWorldAttendantTestChatRequest $create_world_attendant_test_chat_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldAttendantTestChatRequest()
+    public function createWorldAttendantTestChatRequest($create_world_attendant_test_chat_request)
     {
+        // verify the required parameter 'create_world_attendant_test_chat_request' is set
+        if ($create_world_attendant_test_chat_request === null || (is_array($create_world_attendant_test_chat_request) && count($create_world_attendant_test_chat_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_attendant_test_chat_request when calling createWorldAttendantTestChat'
+            );
+        }
 
         $resourcePath = '/v1/world/attendant/test-chat';
         $formParams = [];
@@ -7554,12 +8908,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_attendant_test_chat_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_attendant_test_chat_request));
+            } else {
+                $httpBody = $create_world_attendant_test_chat_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -8399,14 +9759,15 @@ class WorldApi
      *
      * Author a wearable for a body slot (a mesh profile and params, an asking price in COSM base units as a string). A submission: inactive until an operator approves it.
      *
+     * @param  \Crossly\Model\World\CreateWorldAvatarWearableRequest $create_world_avatar_wearable_request create_world_avatar_wearable_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldAvatarWearableResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldAvatarWearable()
+    public function createWorldAvatarWearable($create_world_avatar_wearable_request = null)
     {
-        list($response) = $this->createWorldAvatarWearableWithHttpInfo();
+        list($response) = $this->createWorldAvatarWearableWithHttpInfo($create_world_avatar_wearable_request);
         return $response;
     }
 
@@ -8415,14 +9776,15 @@ class WorldApi
      *
      * Author a wearable for a body slot (a mesh profile and params, an asking price in COSM base units as a string). A submission: inactive until an operator approves it.
      *
+     * @param  \Crossly\Model\World\CreateWorldAvatarWearableRequest $create_world_avatar_wearable_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldAvatarWearableResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldAvatarWearableWithHttpInfo()
+    public function createWorldAvatarWearableWithHttpInfo($create_world_avatar_wearable_request = null)
     {
-        $request = $this->createWorldAvatarWearableRequest();
+        $request = $this->createWorldAvatarWearableRequest($create_world_avatar_wearable_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8627,13 +9989,14 @@ class WorldApi
      *
      * Author a wearable for a body slot (a mesh profile and params, an asking price in COSM base units as a string). A submission: inactive until an operator approves it.
      *
+     * @param  \Crossly\Model\World\CreateWorldAvatarWearableRequest $create_world_avatar_wearable_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldAvatarWearableAsync()
+    public function createWorldAvatarWearableAsync($create_world_avatar_wearable_request = null)
     {
-        return $this->createWorldAvatarWearableAsyncWithHttpInfo()
+        return $this->createWorldAvatarWearableAsyncWithHttpInfo($create_world_avatar_wearable_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8646,14 +10009,15 @@ class WorldApi
      *
      * Author a wearable for a body slot (a mesh profile and params, an asking price in COSM base units as a string). A submission: inactive until an operator approves it.
      *
+     * @param  \Crossly\Model\World\CreateWorldAvatarWearableRequest $create_world_avatar_wearable_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldAvatarWearableAsyncWithHttpInfo()
+    public function createWorldAvatarWearableAsyncWithHttpInfo($create_world_avatar_wearable_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldAvatarWearableResponse';
-        $request = $this->createWorldAvatarWearableRequest();
+        $request = $this->createWorldAvatarWearableRequest($create_world_avatar_wearable_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8691,11 +10055,12 @@ class WorldApi
     /**
      * Create request for operation 'createWorldAvatarWearable'
      *
+     * @param  \Crossly\Model\World\CreateWorldAvatarWearableRequest $create_world_avatar_wearable_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldAvatarWearableRequest()
+    public function createWorldAvatarWearableRequest($create_world_avatar_wearable_request = null)
     {
 
         $resourcePath = '/v1/world/avatar/wearables';
@@ -8716,12 +10081,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_avatar_wearable_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_avatar_wearable_request));
+            } else {
+                $httpBody = $create_world_avatar_wearable_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -9941,14 +11312,15 @@ class WorldApi
      *
      * Host a convention in one of your rooms: title, dates, tables and how sellers get one (invite, free, a fee in cents, or a revenue share in basis points).
      *
+     * @param  \Crossly\Model\World\CreateWorldConventionRequest $create_world_convention_request create_world_convention_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldConventionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldConvention()
+    public function createWorldConvention($create_world_convention_request = null)
     {
-        list($response) = $this->createWorldConventionWithHttpInfo();
+        list($response) = $this->createWorldConventionWithHttpInfo($create_world_convention_request);
         return $response;
     }
 
@@ -9957,14 +11329,15 @@ class WorldApi
      *
      * Host a convention in one of your rooms: title, dates, tables and how sellers get one (invite, free, a fee in cents, or a revenue share in basis points).
      *
+     * @param  \Crossly\Model\World\CreateWorldConventionRequest $create_world_convention_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldConventionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldConventionWithHttpInfo()
+    public function createWorldConventionWithHttpInfo($create_world_convention_request = null)
     {
-        $request = $this->createWorldConventionRequest();
+        $request = $this->createWorldConventionRequest($create_world_convention_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10169,13 +11542,14 @@ class WorldApi
      *
      * Host a convention in one of your rooms: title, dates, tables and how sellers get one (invite, free, a fee in cents, or a revenue share in basis points).
      *
+     * @param  \Crossly\Model\World\CreateWorldConventionRequest $create_world_convention_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionAsync()
+    public function createWorldConventionAsync($create_world_convention_request = null)
     {
-        return $this->createWorldConventionAsyncWithHttpInfo()
+        return $this->createWorldConventionAsyncWithHttpInfo($create_world_convention_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10188,14 +11562,15 @@ class WorldApi
      *
      * Host a convention in one of your rooms: title, dates, tables and how sellers get one (invite, free, a fee in cents, or a revenue share in basis points).
      *
+     * @param  \Crossly\Model\World\CreateWorldConventionRequest $create_world_convention_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionAsyncWithHttpInfo()
+    public function createWorldConventionAsyncWithHttpInfo($create_world_convention_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldConventionResponse';
-        $request = $this->createWorldConventionRequest();
+        $request = $this->createWorldConventionRequest($create_world_convention_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -10233,11 +11608,12 @@ class WorldApi
     /**
      * Create request for operation 'createWorldConvention'
      *
+     * @param  \Crossly\Model\World\CreateWorldConventionRequest $create_world_convention_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldConventionRequest()
+    public function createWorldConventionRequest($create_world_convention_request = null)
     {
 
         $resourcePath = '/v1/world/conventions';
@@ -10258,12 +11634,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_convention_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_convention_request));
+            } else {
+                $httpBody = $create_world_convention_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -10318,14 +11700,15 @@ class WorldApi
      * Accept: your own invitation (no body), or, as host, an application (username).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionAcceptRequest $create_world_convention_accept_request create_world_convention_accept_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldConventionAcceptResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldConventionAccept($id)
+    public function createWorldConventionAccept($id, $create_world_convention_accept_request = null)
     {
-        list($response) = $this->createWorldConventionAcceptWithHttpInfo($id);
+        list($response) = $this->createWorldConventionAcceptWithHttpInfo($id, $create_world_convention_accept_request);
         return $response;
     }
 
@@ -10335,14 +11718,15 @@ class WorldApi
      * Accept: your own invitation (no body), or, as host, an application (username).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionAcceptRequest $create_world_convention_accept_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldConventionAcceptResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldConventionAcceptWithHttpInfo($id)
+    public function createWorldConventionAcceptWithHttpInfo($id, $create_world_convention_accept_request = null)
     {
-        $request = $this->createWorldConventionAcceptRequest($id);
+        $request = $this->createWorldConventionAcceptRequest($id, $create_world_convention_accept_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10548,13 +11932,14 @@ class WorldApi
      * Accept: your own invitation (no body), or, as host, an application (username).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionAcceptRequest $create_world_convention_accept_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionAcceptAsync($id)
+    public function createWorldConventionAcceptAsync($id, $create_world_convention_accept_request = null)
     {
-        return $this->createWorldConventionAcceptAsyncWithHttpInfo($id)
+        return $this->createWorldConventionAcceptAsyncWithHttpInfo($id, $create_world_convention_accept_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10568,14 +11953,15 @@ class WorldApi
      * Accept: your own invitation (no body), or, as host, an application (username).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionAcceptRequest $create_world_convention_accept_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionAcceptAsyncWithHttpInfo($id)
+    public function createWorldConventionAcceptAsyncWithHttpInfo($id, $create_world_convention_accept_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldConventionAcceptResponse';
-        $request = $this->createWorldConventionAcceptRequest($id);
+        $request = $this->createWorldConventionAcceptRequest($id, $create_world_convention_accept_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -10614,11 +12000,12 @@ class WorldApi
      * Create request for operation 'createWorldConventionAccept'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionAcceptRequest $create_world_convention_accept_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldConventionAcceptRequest($id)
+    public function createWorldConventionAcceptRequest($id, $create_world_convention_accept_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -10653,12 +12040,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_convention_accept_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_convention_accept_request));
+            } else {
+                $httpBody = $create_world_convention_accept_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -11108,14 +12501,15 @@ class WorldApi
      * Apply for a booth tier (or book it at once in open mode): { tierId, note?, categories? }.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionBoothApplyRequest $create_world_convention_booth_apply_request create_world_convention_booth_apply_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldConventionBoothApplyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldConventionBoothApply($id)
+    public function createWorldConventionBoothApply($id, $create_world_convention_booth_apply_request = null)
     {
-        list($response) = $this->createWorldConventionBoothApplyWithHttpInfo($id);
+        list($response) = $this->createWorldConventionBoothApplyWithHttpInfo($id, $create_world_convention_booth_apply_request);
         return $response;
     }
 
@@ -11125,14 +12519,15 @@ class WorldApi
      * Apply for a booth tier (or book it at once in open mode): { tierId, note?, categories? }.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionBoothApplyRequest $create_world_convention_booth_apply_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldConventionBoothApplyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldConventionBoothApplyWithHttpInfo($id)
+    public function createWorldConventionBoothApplyWithHttpInfo($id, $create_world_convention_booth_apply_request = null)
     {
-        $request = $this->createWorldConventionBoothApplyRequest($id);
+        $request = $this->createWorldConventionBoothApplyRequest($id, $create_world_convention_booth_apply_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11338,13 +12733,14 @@ class WorldApi
      * Apply for a booth tier (or book it at once in open mode): { tierId, note?, categories? }.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionBoothApplyRequest $create_world_convention_booth_apply_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionBoothApplyAsync($id)
+    public function createWorldConventionBoothApplyAsync($id, $create_world_convention_booth_apply_request = null)
     {
-        return $this->createWorldConventionBoothApplyAsyncWithHttpInfo($id)
+        return $this->createWorldConventionBoothApplyAsyncWithHttpInfo($id, $create_world_convention_booth_apply_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11358,14 +12754,15 @@ class WorldApi
      * Apply for a booth tier (or book it at once in open mode): { tierId, note?, categories? }.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionBoothApplyRequest $create_world_convention_booth_apply_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionBoothApplyAsyncWithHttpInfo($id)
+    public function createWorldConventionBoothApplyAsyncWithHttpInfo($id, $create_world_convention_booth_apply_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldConventionBoothApplyResponse';
-        $request = $this->createWorldConventionBoothApplyRequest($id);
+        $request = $this->createWorldConventionBoothApplyRequest($id, $create_world_convention_booth_apply_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11404,11 +12801,12 @@ class WorldApi
      * Create request for operation 'createWorldConventionBoothApply'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionBoothApplyRequest $create_world_convention_booth_apply_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldConventionBoothApplyRequest($id)
+    public function createWorldConventionBoothApplyRequest($id, $create_world_convention_booth_apply_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -11443,12 +12841,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_convention_booth_apply_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_convention_booth_apply_request));
+            } else {
+                $httpBody = $create_world_convention_booth_apply_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -11503,14 +12907,15 @@ class WorldApi
      * Pay your booth fee to the organiser on a Worlds rail: { rail: \&quot;cash\&quot; | \&quot;cbx\&quot; }. Once per booth. Full-access token and Idempotency-Key required.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionBoothFeeRequest $create_world_convention_booth_fee_request create_world_convention_booth_fee_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldConventionBoothFeeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldConventionBoothFee($id)
+    public function createWorldConventionBoothFee($id, $create_world_convention_booth_fee_request = null)
     {
-        list($response) = $this->createWorldConventionBoothFeeWithHttpInfo($id);
+        list($response) = $this->createWorldConventionBoothFeeWithHttpInfo($id, $create_world_convention_booth_fee_request);
         return $response;
     }
 
@@ -11520,14 +12925,15 @@ class WorldApi
      * Pay your booth fee to the organiser on a Worlds rail: { rail: \&quot;cash\&quot; | \&quot;cbx\&quot; }. Once per booth. Full-access token and Idempotency-Key required.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionBoothFeeRequest $create_world_convention_booth_fee_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldConventionBoothFeeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldConventionBoothFeeWithHttpInfo($id)
+    public function createWorldConventionBoothFeeWithHttpInfo($id, $create_world_convention_booth_fee_request = null)
     {
-        $request = $this->createWorldConventionBoothFeeRequest($id);
+        $request = $this->createWorldConventionBoothFeeRequest($id, $create_world_convention_booth_fee_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11733,13 +13139,14 @@ class WorldApi
      * Pay your booth fee to the organiser on a Worlds rail: { rail: \&quot;cash\&quot; | \&quot;cbx\&quot; }. Once per booth. Full-access token and Idempotency-Key required.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionBoothFeeRequest $create_world_convention_booth_fee_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionBoothFeeAsync($id)
+    public function createWorldConventionBoothFeeAsync($id, $create_world_convention_booth_fee_request = null)
     {
-        return $this->createWorldConventionBoothFeeAsyncWithHttpInfo($id)
+        return $this->createWorldConventionBoothFeeAsyncWithHttpInfo($id, $create_world_convention_booth_fee_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11753,14 +13160,15 @@ class WorldApi
      * Pay your booth fee to the organiser on a Worlds rail: { rail: \&quot;cash\&quot; | \&quot;cbx\&quot; }. Once per booth. Full-access token and Idempotency-Key required.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionBoothFeeRequest $create_world_convention_booth_fee_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionBoothFeeAsyncWithHttpInfo($id)
+    public function createWorldConventionBoothFeeAsyncWithHttpInfo($id, $create_world_convention_booth_fee_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldConventionBoothFeeResponse';
-        $request = $this->createWorldConventionBoothFeeRequest($id);
+        $request = $this->createWorldConventionBoothFeeRequest($id, $create_world_convention_booth_fee_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11799,11 +13207,12 @@ class WorldApi
      * Create request for operation 'createWorldConventionBoothFee'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionBoothFeeRequest $create_world_convention_booth_fee_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldConventionBoothFeeRequest($id)
+    public function createWorldConventionBoothFeeRequest($id, $create_world_convention_booth_fee_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -11838,12 +13247,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_convention_booth_fee_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_convention_booth_fee_request));
+            } else {
+                $httpBody = $create_world_convention_booth_fee_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -11898,14 +13313,15 @@ class WorldApi
      * Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in with {}.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionCheckInRequest $create_world_convention_check_in_request create_world_convention_check_in_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldConventionCheckInResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldConventionCheckIn($id)
+    public function createWorldConventionCheckIn($id, $create_world_convention_check_in_request = null)
     {
-        list($response) = $this->createWorldConventionCheckInWithHttpInfo($id);
+        list($response) = $this->createWorldConventionCheckInWithHttpInfo($id, $create_world_convention_check_in_request);
         return $response;
     }
 
@@ -11915,14 +13331,15 @@ class WorldApi
      * Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in with {}.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionCheckInRequest $create_world_convention_check_in_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldConventionCheckInResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldConventionCheckInWithHttpInfo($id)
+    public function createWorldConventionCheckInWithHttpInfo($id, $create_world_convention_check_in_request = null)
     {
-        $request = $this->createWorldConventionCheckInRequest($id);
+        $request = $this->createWorldConventionCheckInRequest($id, $create_world_convention_check_in_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -12128,13 +13545,14 @@ class WorldApi
      * Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in with {}.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionCheckInRequest $create_world_convention_check_in_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionCheckInAsync($id)
+    public function createWorldConventionCheckInAsync($id, $create_world_convention_check_in_request = null)
     {
-        return $this->createWorldConventionCheckInAsyncWithHttpInfo($id)
+        return $this->createWorldConventionCheckInAsyncWithHttpInfo($id, $create_world_convention_check_in_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -12148,14 +13566,15 @@ class WorldApi
      * Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in with {}.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionCheckInRequest $create_world_convention_check_in_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionCheckInAsyncWithHttpInfo($id)
+    public function createWorldConventionCheckInAsyncWithHttpInfo($id, $create_world_convention_check_in_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldConventionCheckInResponse';
-        $request = $this->createWorldConventionCheckInRequest($id);
+        $request = $this->createWorldConventionCheckInRequest($id, $create_world_convention_check_in_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -12194,11 +13613,12 @@ class WorldApi
      * Create request for operation 'createWorldConventionCheckIn'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionCheckInRequest $create_world_convention_check_in_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldConventionCheckInRequest($id)
+    public function createWorldConventionCheckInRequest($id, $create_world_convention_check_in_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -12233,12 +13653,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_convention_check_in_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_convention_check_in_request));
+            } else {
+                $httpBody = $create_world_convention_check_in_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -12292,14 +13718,15 @@ class WorldApi
      *
      * Create a convention in full: venue + days (rented and paid now on the rail), hours, theme, booth tiers and prices, application or open booking, seller limits, promotion. Full-access token and Idempotency-Key required.
      *
+     * @param  \Crossly\Model\World\CreateWorldConventionFullRequest $create_world_convention_full_request create_world_convention_full_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\GetWorldConventionManageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldConventionFull()
+    public function createWorldConventionFull($create_world_convention_full_request = null)
     {
-        list($response) = $this->createWorldConventionFullWithHttpInfo();
+        list($response) = $this->createWorldConventionFullWithHttpInfo($create_world_convention_full_request);
         return $response;
     }
 
@@ -12308,14 +13735,15 @@ class WorldApi
      *
      * Create a convention in full: venue + days (rented and paid now on the rail), hours, theme, booth tiers and prices, application or open booking, seller limits, promotion. Full-access token and Idempotency-Key required.
      *
+     * @param  \Crossly\Model\World\CreateWorldConventionFullRequest $create_world_convention_full_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\GetWorldConventionManageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldConventionFullWithHttpInfo()
+    public function createWorldConventionFullWithHttpInfo($create_world_convention_full_request = null)
     {
-        $request = $this->createWorldConventionFullRequest();
+        $request = $this->createWorldConventionFullRequest($create_world_convention_full_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -12520,13 +13948,14 @@ class WorldApi
      *
      * Create a convention in full: venue + days (rented and paid now on the rail), hours, theme, booth tiers and prices, application or open booking, seller limits, promotion. Full-access token and Idempotency-Key required.
      *
+     * @param  \Crossly\Model\World\CreateWorldConventionFullRequest $create_world_convention_full_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionFullAsync()
+    public function createWorldConventionFullAsync($create_world_convention_full_request = null)
     {
-        return $this->createWorldConventionFullAsyncWithHttpInfo()
+        return $this->createWorldConventionFullAsyncWithHttpInfo($create_world_convention_full_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -12539,14 +13968,15 @@ class WorldApi
      *
      * Create a convention in full: venue + days (rented and paid now on the rail), hours, theme, booth tiers and prices, application or open booking, seller limits, promotion. Full-access token and Idempotency-Key required.
      *
+     * @param  \Crossly\Model\World\CreateWorldConventionFullRequest $create_world_convention_full_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionFullAsyncWithHttpInfo()
+    public function createWorldConventionFullAsyncWithHttpInfo($create_world_convention_full_request = null)
     {
         $returnType = '\Crossly\Model\World\GetWorldConventionManageResponse';
-        $request = $this->createWorldConventionFullRequest();
+        $request = $this->createWorldConventionFullRequest($create_world_convention_full_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -12584,11 +14014,12 @@ class WorldApi
     /**
      * Create request for operation 'createWorldConventionFull'
      *
+     * @param  \Crossly\Model\World\CreateWorldConventionFullRequest $create_world_convention_full_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldConventionFullRequest()
+    public function createWorldConventionFullRequest($create_world_convention_full_request = null)
     {
 
         $resourcePath = '/v1/world/conventions/full';
@@ -12609,12 +14040,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_convention_full_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_convention_full_request));
+            } else {
+                $httpBody = $create_world_convention_full_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -12669,14 +14106,15 @@ class WorldApi
      * Invite a seller (by shop handle) to a convention you host.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionPaidRequest $create_world_convention_paid_request create_world_convention_paid_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldSpaceInviteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldConventionInvite($id)
+    public function createWorldConventionInvite($id, $create_world_convention_paid_request = null)
     {
-        list($response) = $this->createWorldConventionInviteWithHttpInfo($id);
+        list($response) = $this->createWorldConventionInviteWithHttpInfo($id, $create_world_convention_paid_request);
         return $response;
     }
 
@@ -12686,14 +14124,15 @@ class WorldApi
      * Invite a seller (by shop handle) to a convention you host.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionPaidRequest $create_world_convention_paid_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldSpaceInviteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldConventionInviteWithHttpInfo($id)
+    public function createWorldConventionInviteWithHttpInfo($id, $create_world_convention_paid_request = null)
     {
-        $request = $this->createWorldConventionInviteRequest($id);
+        $request = $this->createWorldConventionInviteRequest($id, $create_world_convention_paid_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -12899,13 +14338,14 @@ class WorldApi
      * Invite a seller (by shop handle) to a convention you host.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionPaidRequest $create_world_convention_paid_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionInviteAsync($id)
+    public function createWorldConventionInviteAsync($id, $create_world_convention_paid_request = null)
     {
-        return $this->createWorldConventionInviteAsyncWithHttpInfo($id)
+        return $this->createWorldConventionInviteAsyncWithHttpInfo($id, $create_world_convention_paid_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -12919,14 +14359,15 @@ class WorldApi
      * Invite a seller (by shop handle) to a convention you host.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionPaidRequest $create_world_convention_paid_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionInviteAsyncWithHttpInfo($id)
+    public function createWorldConventionInviteAsyncWithHttpInfo($id, $create_world_convention_paid_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldSpaceInviteResponse';
-        $request = $this->createWorldConventionInviteRequest($id);
+        $request = $this->createWorldConventionInviteRequest($id, $create_world_convention_paid_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -12965,11 +14406,12 @@ class WorldApi
      * Create request for operation 'createWorldConventionInvite'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionPaidRequest $create_world_convention_paid_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldConventionInviteRequest($id)
+    public function createWorldConventionInviteRequest($id, $create_world_convention_paid_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -13004,12 +14446,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_convention_paid_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_convention_paid_request));
+            } else {
+                $httpBody = $create_world_convention_paid_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -13064,14 +14512,15 @@ class WorldApi
      * Send a convention message: { body, toUserId? }. The organiser writes to one seller or every seller; an exhibitor writes to the organiser.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionMessageRequest $create_world_convention_message_request create_world_convention_message_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldConventionMessageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldConventionMessage($id)
+    public function createWorldConventionMessage($id, $create_world_convention_message_request = null)
     {
-        list($response) = $this->createWorldConventionMessageWithHttpInfo($id);
+        list($response) = $this->createWorldConventionMessageWithHttpInfo($id, $create_world_convention_message_request);
         return $response;
     }
 
@@ -13081,14 +14530,15 @@ class WorldApi
      * Send a convention message: { body, toUserId? }. The organiser writes to one seller or every seller; an exhibitor writes to the organiser.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionMessageRequest $create_world_convention_message_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldConventionMessageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldConventionMessageWithHttpInfo($id)
+    public function createWorldConventionMessageWithHttpInfo($id, $create_world_convention_message_request = null)
     {
-        $request = $this->createWorldConventionMessageRequest($id);
+        $request = $this->createWorldConventionMessageRequest($id, $create_world_convention_message_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -13294,13 +14744,14 @@ class WorldApi
      * Send a convention message: { body, toUserId? }. The organiser writes to one seller or every seller; an exhibitor writes to the organiser.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionMessageRequest $create_world_convention_message_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionMessageAsync($id)
+    public function createWorldConventionMessageAsync($id, $create_world_convention_message_request = null)
     {
-        return $this->createWorldConventionMessageAsyncWithHttpInfo($id)
+        return $this->createWorldConventionMessageAsyncWithHttpInfo($id, $create_world_convention_message_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -13314,14 +14765,15 @@ class WorldApi
      * Send a convention message: { body, toUserId? }. The organiser writes to one seller or every seller; an exhibitor writes to the organiser.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionMessageRequest $create_world_convention_message_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionMessageAsyncWithHttpInfo($id)
+    public function createWorldConventionMessageAsyncWithHttpInfo($id, $create_world_convention_message_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldConventionMessageResponse';
-        $request = $this->createWorldConventionMessageRequest($id);
+        $request = $this->createWorldConventionMessageRequest($id, $create_world_convention_message_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -13360,11 +14812,12 @@ class WorldApi
      * Create request for operation 'createWorldConventionMessage'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionMessageRequest $create_world_convention_message_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldConventionMessageRequest($id)
+    public function createWorldConventionMessageRequest($id, $create_world_convention_message_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -13399,12 +14852,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_convention_message_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_convention_message_request));
+            } else {
+                $httpBody = $create_world_convention_message_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -13459,14 +14918,15 @@ class WorldApi
      * As host, record that a seller (username) paid their table fee off-platform. Moves no money.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionPaidRequest $create_world_convention_paid_request create_world_convention_paid_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Group\UpdateGroupBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldConventionPaid($id)
+    public function createWorldConventionPaid($id, $create_world_convention_paid_request = null)
     {
-        list($response) = $this->createWorldConventionPaidWithHttpInfo($id);
+        list($response) = $this->createWorldConventionPaidWithHttpInfo($id, $create_world_convention_paid_request);
         return $response;
     }
 
@@ -13476,14 +14936,15 @@ class WorldApi
      * As host, record that a seller (username) paid their table fee off-platform. Moves no money.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionPaidRequest $create_world_convention_paid_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Group\UpdateGroupBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldConventionPaidWithHttpInfo($id)
+    public function createWorldConventionPaidWithHttpInfo($id, $create_world_convention_paid_request = null)
     {
-        $request = $this->createWorldConventionPaidRequest($id);
+        $request = $this->createWorldConventionPaidRequest($id, $create_world_convention_paid_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -13689,13 +15150,14 @@ class WorldApi
      * As host, record that a seller (username) paid their table fee off-platform. Moves no money.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionPaidRequest $create_world_convention_paid_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionPaidAsync($id)
+    public function createWorldConventionPaidAsync($id, $create_world_convention_paid_request = null)
     {
-        return $this->createWorldConventionPaidAsyncWithHttpInfo($id)
+        return $this->createWorldConventionPaidAsyncWithHttpInfo($id, $create_world_convention_paid_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -13709,14 +15171,15 @@ class WorldApi
      * As host, record that a seller (username) paid their table fee off-platform. Moves no money.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionPaidRequest $create_world_convention_paid_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionPaidAsyncWithHttpInfo($id)
+    public function createWorldConventionPaidAsyncWithHttpInfo($id, $create_world_convention_paid_request = null)
     {
         $returnType = '\Crossly\Model\Group\UpdateGroupBuyResponse';
-        $request = $this->createWorldConventionPaidRequest($id);
+        $request = $this->createWorldConventionPaidRequest($id, $create_world_convention_paid_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -13755,11 +15218,12 @@ class WorldApi
      * Create request for operation 'createWorldConventionPaid'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionPaidRequest $create_world_convention_paid_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldConventionPaidRequest($id)
+    public function createWorldConventionPaidRequest($id, $create_world_convention_paid_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -13794,12 +15258,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_convention_paid_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_convention_paid_request));
+            } else {
+                $httpBody = $create_world_convention_paid_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -13854,14 +15324,15 @@ class WorldApi
      * Move an accepted seller to another booth of their tier (swaps with whoever is there): { exhibitorId, boothKey }.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionSellerAssignRequest $create_world_convention_seller_assign_request create_world_convention_seller_assign_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldConventionSellerAssignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldConventionSellerAssign($id)
+    public function createWorldConventionSellerAssign($id, $create_world_convention_seller_assign_request = null)
     {
-        list($response) = $this->createWorldConventionSellerAssignWithHttpInfo($id);
+        list($response) = $this->createWorldConventionSellerAssignWithHttpInfo($id, $create_world_convention_seller_assign_request);
         return $response;
     }
 
@@ -13871,14 +15342,15 @@ class WorldApi
      * Move an accepted seller to another booth of their tier (swaps with whoever is there): { exhibitorId, boothKey }.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionSellerAssignRequest $create_world_convention_seller_assign_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldConventionSellerAssignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldConventionSellerAssignWithHttpInfo($id)
+    public function createWorldConventionSellerAssignWithHttpInfo($id, $create_world_convention_seller_assign_request = null)
     {
-        $request = $this->createWorldConventionSellerAssignRequest($id);
+        $request = $this->createWorldConventionSellerAssignRequest($id, $create_world_convention_seller_assign_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -14084,13 +15556,14 @@ class WorldApi
      * Move an accepted seller to another booth of their tier (swaps with whoever is there): { exhibitorId, boothKey }.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionSellerAssignRequest $create_world_convention_seller_assign_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionSellerAssignAsync($id)
+    public function createWorldConventionSellerAssignAsync($id, $create_world_convention_seller_assign_request = null)
     {
-        return $this->createWorldConventionSellerAssignAsyncWithHttpInfo($id)
+        return $this->createWorldConventionSellerAssignAsyncWithHttpInfo($id, $create_world_convention_seller_assign_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -14104,14 +15577,15 @@ class WorldApi
      * Move an accepted seller to another booth of their tier (swaps with whoever is there): { exhibitorId, boothKey }.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionSellerAssignRequest $create_world_convention_seller_assign_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionSellerAssignAsyncWithHttpInfo($id)
+    public function createWorldConventionSellerAssignAsyncWithHttpInfo($id, $create_world_convention_seller_assign_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldConventionSellerAssignResponse';
-        $request = $this->createWorldConventionSellerAssignRequest($id);
+        $request = $this->createWorldConventionSellerAssignRequest($id, $create_world_convention_seller_assign_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -14150,11 +15624,12 @@ class WorldApi
      * Create request for operation 'createWorldConventionSellerAssign'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionSellerAssignRequest $create_world_convention_seller_assign_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldConventionSellerAssignRequest($id)
+    public function createWorldConventionSellerAssignRequest($id, $create_world_convention_seller_assign_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -14189,12 +15664,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_convention_seller_assign_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_convention_seller_assign_request));
+            } else {
+                $httpBody = $create_world_convention_seller_assign_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -14249,14 +15730,15 @@ class WorldApi
      * Approve (terms frozen, a booth assigned) or decline an application: { exhibitorId, decision }.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionSellerDecideRequest $create_world_convention_seller_decide_request create_world_convention_seller_decide_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldConventionBoothApplyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldConventionSellerDecide($id)
+    public function createWorldConventionSellerDecide($id, $create_world_convention_seller_decide_request = null)
     {
-        list($response) = $this->createWorldConventionSellerDecideWithHttpInfo($id);
+        list($response) = $this->createWorldConventionSellerDecideWithHttpInfo($id, $create_world_convention_seller_decide_request);
         return $response;
     }
 
@@ -14266,14 +15748,15 @@ class WorldApi
      * Approve (terms frozen, a booth assigned) or decline an application: { exhibitorId, decision }.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionSellerDecideRequest $create_world_convention_seller_decide_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldConventionBoothApplyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldConventionSellerDecideWithHttpInfo($id)
+    public function createWorldConventionSellerDecideWithHttpInfo($id, $create_world_convention_seller_decide_request = null)
     {
-        $request = $this->createWorldConventionSellerDecideRequest($id);
+        $request = $this->createWorldConventionSellerDecideRequest($id, $create_world_convention_seller_decide_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -14479,13 +15962,14 @@ class WorldApi
      * Approve (terms frozen, a booth assigned) or decline an application: { exhibitorId, decision }.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionSellerDecideRequest $create_world_convention_seller_decide_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionSellerDecideAsync($id)
+    public function createWorldConventionSellerDecideAsync($id, $create_world_convention_seller_decide_request = null)
     {
-        return $this->createWorldConventionSellerDecideAsyncWithHttpInfo($id)
+        return $this->createWorldConventionSellerDecideAsyncWithHttpInfo($id, $create_world_convention_seller_decide_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -14499,14 +15983,15 @@ class WorldApi
      * Approve (terms frozen, a booth assigned) or decline an application: { exhibitorId, decision }.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionSellerDecideRequest $create_world_convention_seller_decide_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionSellerDecideAsyncWithHttpInfo($id)
+    public function createWorldConventionSellerDecideAsyncWithHttpInfo($id, $create_world_convention_seller_decide_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldConventionBoothApplyResponse';
-        $request = $this->createWorldConventionSellerDecideRequest($id);
+        $request = $this->createWorldConventionSellerDecideRequest($id, $create_world_convention_seller_decide_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -14545,11 +16030,12 @@ class WorldApi
      * Create request for operation 'createWorldConventionSellerDecide'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionSellerDecideRequest $create_world_convention_seller_decide_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldConventionSellerDecideRequest($id)
+    public function createWorldConventionSellerDecideRequest($id, $create_world_convention_seller_decide_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -14584,12 +16070,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_convention_seller_decide_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_convention_seller_decide_request));
+            } else {
+                $httpBody = $create_world_convention_seller_decide_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -14644,14 +16136,15 @@ class WorldApi
      * Withdraw your table or decline your invitation; as host, decline someone (username).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionWithdrawRequest $create_world_convention_withdraw_request create_world_convention_withdraw_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Group\UpdateGroupBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldConventionWithdraw($id)
+    public function createWorldConventionWithdraw($id, $create_world_convention_withdraw_request = null)
     {
-        list($response) = $this->createWorldConventionWithdrawWithHttpInfo($id);
+        list($response) = $this->createWorldConventionWithdrawWithHttpInfo($id, $create_world_convention_withdraw_request);
         return $response;
     }
 
@@ -14661,14 +16154,15 @@ class WorldApi
      * Withdraw your table or decline your invitation; as host, decline someone (username).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionWithdrawRequest $create_world_convention_withdraw_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Group\UpdateGroupBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldConventionWithdrawWithHttpInfo($id)
+    public function createWorldConventionWithdrawWithHttpInfo($id, $create_world_convention_withdraw_request = null)
     {
-        $request = $this->createWorldConventionWithdrawRequest($id);
+        $request = $this->createWorldConventionWithdrawRequest($id, $create_world_convention_withdraw_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -14874,13 +16368,14 @@ class WorldApi
      * Withdraw your table or decline your invitation; as host, decline someone (username).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionWithdrawRequest $create_world_convention_withdraw_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionWithdrawAsync($id)
+    public function createWorldConventionWithdrawAsync($id, $create_world_convention_withdraw_request = null)
     {
-        return $this->createWorldConventionWithdrawAsyncWithHttpInfo($id)
+        return $this->createWorldConventionWithdrawAsyncWithHttpInfo($id, $create_world_convention_withdraw_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -14894,14 +16389,15 @@ class WorldApi
      * Withdraw your table or decline your invitation; as host, decline someone (username).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionWithdrawRequest $create_world_convention_withdraw_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldConventionWithdrawAsyncWithHttpInfo($id)
+    public function createWorldConventionWithdrawAsyncWithHttpInfo($id, $create_world_convention_withdraw_request = null)
     {
         $returnType = '\Crossly\Model\Group\UpdateGroupBuyResponse';
-        $request = $this->createWorldConventionWithdrawRequest($id);
+        $request = $this->createWorldConventionWithdrawRequest($id, $create_world_convention_withdraw_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -14940,11 +16436,12 @@ class WorldApi
      * Create request for operation 'createWorldConventionWithdraw'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldConventionWithdrawRequest $create_world_convention_withdraw_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldConventionWithdrawRequest($id)
+    public function createWorldConventionWithdrawRequest($id, $create_world_convention_withdraw_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -14979,12 +16476,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_convention_withdraw_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_convention_withdraw_request));
+            } else {
+                $httpBody = $create_world_convention_withdraw_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -16593,14 +18096,15 @@ class WorldApi
      *
      * Author a decor design (what it unlocks, a mesh profile and params, an asking price in COSM base units as a string). Inactive until an operator approves it.
      *
+     * @param  \Crossly\Model\World\CreateWorldDecorDesignRequest $create_world_decor_design_request create_world_decor_design_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldDecorDesignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldDecorDesign()
+    public function createWorldDecorDesign($create_world_decor_design_request = null)
     {
-        list($response) = $this->createWorldDecorDesignWithHttpInfo();
+        list($response) = $this->createWorldDecorDesignWithHttpInfo($create_world_decor_design_request);
         return $response;
     }
 
@@ -16609,14 +18113,15 @@ class WorldApi
      *
      * Author a decor design (what it unlocks, a mesh profile and params, an asking price in COSM base units as a string). Inactive until an operator approves it.
      *
+     * @param  \Crossly\Model\World\CreateWorldDecorDesignRequest $create_world_decor_design_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldDecorDesignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldDecorDesignWithHttpInfo()
+    public function createWorldDecorDesignWithHttpInfo($create_world_decor_design_request = null)
     {
-        $request = $this->createWorldDecorDesignRequest();
+        $request = $this->createWorldDecorDesignRequest($create_world_decor_design_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -16821,13 +18326,14 @@ class WorldApi
      *
      * Author a decor design (what it unlocks, a mesh profile and params, an asking price in COSM base units as a string). Inactive until an operator approves it.
      *
+     * @param  \Crossly\Model\World\CreateWorldDecorDesignRequest $create_world_decor_design_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldDecorDesignAsync()
+    public function createWorldDecorDesignAsync($create_world_decor_design_request = null)
     {
-        return $this->createWorldDecorDesignAsyncWithHttpInfo()
+        return $this->createWorldDecorDesignAsyncWithHttpInfo($create_world_decor_design_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -16840,14 +18346,15 @@ class WorldApi
      *
      * Author a decor design (what it unlocks, a mesh profile and params, an asking price in COSM base units as a string). Inactive until an operator approves it.
      *
+     * @param  \Crossly\Model\World\CreateWorldDecorDesignRequest $create_world_decor_design_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldDecorDesignAsyncWithHttpInfo()
+    public function createWorldDecorDesignAsyncWithHttpInfo($create_world_decor_design_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldDecorDesignResponse';
-        $request = $this->createWorldDecorDesignRequest();
+        $request = $this->createWorldDecorDesignRequest($create_world_decor_design_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -16885,11 +18392,12 @@ class WorldApi
     /**
      * Create request for operation 'createWorldDecorDesign'
      *
+     * @param  \Crossly\Model\World\CreateWorldDecorDesignRequest $create_world_decor_design_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldDecorDesignRequest()
+    public function createWorldDecorDesignRequest($create_world_decor_design_request = null)
     {
 
         $resourcePath = '/v1/world/decor/designs';
@@ -16910,12 +18418,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_decor_design_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_decor_design_request));
+            } else {
+                $httpBody = $create_world_decor_design_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -17364,14 +18878,15 @@ class WorldApi
      *
      * Take a placed decor piece back into your inventory; answers the inventory after.
      *
+     * @param  \Crossly\Model\World\CreateWorldDecorRetractRequest $create_world_decor_retract_request create_world_decor_retract_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldDecorRetractResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldDecorRetract()
+    public function createWorldDecorRetract($create_world_decor_retract_request = null)
     {
-        list($response) = $this->createWorldDecorRetractWithHttpInfo();
+        list($response) = $this->createWorldDecorRetractWithHttpInfo($create_world_decor_retract_request);
         return $response;
     }
 
@@ -17380,14 +18895,15 @@ class WorldApi
      *
      * Take a placed decor piece back into your inventory; answers the inventory after.
      *
+     * @param  \Crossly\Model\World\CreateWorldDecorRetractRequest $create_world_decor_retract_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldDecorRetractResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldDecorRetractWithHttpInfo()
+    public function createWorldDecorRetractWithHttpInfo($create_world_decor_retract_request = null)
     {
-        $request = $this->createWorldDecorRetractRequest();
+        $request = $this->createWorldDecorRetractRequest($create_world_decor_retract_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -17592,13 +19108,14 @@ class WorldApi
      *
      * Take a placed decor piece back into your inventory; answers the inventory after.
      *
+     * @param  \Crossly\Model\World\CreateWorldDecorRetractRequest $create_world_decor_retract_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldDecorRetractAsync()
+    public function createWorldDecorRetractAsync($create_world_decor_retract_request = null)
     {
-        return $this->createWorldDecorRetractAsyncWithHttpInfo()
+        return $this->createWorldDecorRetractAsyncWithHttpInfo($create_world_decor_retract_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -17611,14 +19128,15 @@ class WorldApi
      *
      * Take a placed decor piece back into your inventory; answers the inventory after.
      *
+     * @param  \Crossly\Model\World\CreateWorldDecorRetractRequest $create_world_decor_retract_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldDecorRetractAsyncWithHttpInfo()
+    public function createWorldDecorRetractAsyncWithHttpInfo($create_world_decor_retract_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldDecorRetractResponse';
-        $request = $this->createWorldDecorRetractRequest();
+        $request = $this->createWorldDecorRetractRequest($create_world_decor_retract_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -17656,11 +19174,12 @@ class WorldApi
     /**
      * Create request for operation 'createWorldDecorRetract'
      *
+     * @param  \Crossly\Model\World\CreateWorldDecorRetractRequest $create_world_decor_retract_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldDecorRetractRequest()
+    public function createWorldDecorRetractRequest($create_world_decor_retract_request = null)
     {
 
         $resourcePath = '/v1/world/decor/retract';
@@ -17681,12 +19200,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_decor_retract_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_decor_retract_request));
+            } else {
+                $httpBody = $create_world_decor_retract_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -18959,14 +20484,15 @@ class WorldApi
      *
      * Submit a game package version for review: files as { path, base64 } (game.json, thumb.png, logic/, scene/, audio/, images/). Checked like the CLI, assets quarantined, the entry document dry-run, then reviewed by a person.
      *
+     * @param  \Crossly\Model\World\CreateWorldGamePackageRequest $create_world_game_package_request create_world_game_package_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldGamePackageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldGamePackage()
+    public function createWorldGamePackage($create_world_game_package_request = null)
     {
-        list($response) = $this->createWorldGamePackageWithHttpInfo();
+        list($response) = $this->createWorldGamePackageWithHttpInfo($create_world_game_package_request);
         return $response;
     }
 
@@ -18975,14 +20501,15 @@ class WorldApi
      *
      * Submit a game package version for review: files as { path, base64 } (game.json, thumb.png, logic/, scene/, audio/, images/). Checked like the CLI, assets quarantined, the entry document dry-run, then reviewed by a person.
      *
+     * @param  \Crossly\Model\World\CreateWorldGamePackageRequest $create_world_game_package_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldGamePackageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldGamePackageWithHttpInfo()
+    public function createWorldGamePackageWithHttpInfo($create_world_game_package_request = null)
     {
-        $request = $this->createWorldGamePackageRequest();
+        $request = $this->createWorldGamePackageRequest($create_world_game_package_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -19187,13 +20714,14 @@ class WorldApi
      *
      * Submit a game package version for review: files as { path, base64 } (game.json, thumb.png, logic/, scene/, audio/, images/). Checked like the CLI, assets quarantined, the entry document dry-run, then reviewed by a person.
      *
+     * @param  \Crossly\Model\World\CreateWorldGamePackageRequest $create_world_game_package_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldGamePackageAsync()
+    public function createWorldGamePackageAsync($create_world_game_package_request = null)
     {
-        return $this->createWorldGamePackageAsyncWithHttpInfo()
+        return $this->createWorldGamePackageAsyncWithHttpInfo($create_world_game_package_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -19206,14 +20734,15 @@ class WorldApi
      *
      * Submit a game package version for review: files as { path, base64 } (game.json, thumb.png, logic/, scene/, audio/, images/). Checked like the CLI, assets quarantined, the entry document dry-run, then reviewed by a person.
      *
+     * @param  \Crossly\Model\World\CreateWorldGamePackageRequest $create_world_game_package_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldGamePackageAsyncWithHttpInfo()
+    public function createWorldGamePackageAsyncWithHttpInfo($create_world_game_package_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldGamePackageResponse';
-        $request = $this->createWorldGamePackageRequest();
+        $request = $this->createWorldGamePackageRequest($create_world_game_package_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -19251,11 +20780,12 @@ class WorldApi
     /**
      * Create request for operation 'createWorldGamePackage'
      *
+     * @param  \Crossly\Model\World\CreateWorldGamePackageRequest $create_world_game_package_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldGamePackageRequest()
+    public function createWorldGamePackageRequest($create_world_game_package_request = null)
     {
 
         $resourcePath = '/v1/world/games/packages';
@@ -19276,12 +20806,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_game_package_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_game_package_request));
+            } else {
+                $httpBody = $create_world_game_package_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -19335,14 +20871,15 @@ class WorldApi
      *
      * Validate a game package exactly as a submission is checked (the shared intake report, your version still free) without storing, uploading or queuing anything: world-kit validate for an agent. Same files body as submit.
      *
+     * @param  \Crossly\Model\Tcg\CreateTcgCreatorGameRequest $create_tcg_creator_game_request create_tcg_creator_game_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldGamePackageCheckResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldGamePackageCheck()
+    public function createWorldGamePackageCheck($create_tcg_creator_game_request = null)
     {
-        list($response) = $this->createWorldGamePackageCheckWithHttpInfo();
+        list($response) = $this->createWorldGamePackageCheckWithHttpInfo($create_tcg_creator_game_request);
         return $response;
     }
 
@@ -19351,14 +20888,15 @@ class WorldApi
      *
      * Validate a game package exactly as a submission is checked (the shared intake report, your version still free) without storing, uploading or queuing anything: world-kit validate for an agent. Same files body as submit.
      *
+     * @param  \Crossly\Model\Tcg\CreateTcgCreatorGameRequest $create_tcg_creator_game_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldGamePackageCheckResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldGamePackageCheckWithHttpInfo()
+    public function createWorldGamePackageCheckWithHttpInfo($create_tcg_creator_game_request = null)
     {
-        $request = $this->createWorldGamePackageCheckRequest();
+        $request = $this->createWorldGamePackageCheckRequest($create_tcg_creator_game_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -19563,13 +21101,14 @@ class WorldApi
      *
      * Validate a game package exactly as a submission is checked (the shared intake report, your version still free) without storing, uploading or queuing anything: world-kit validate for an agent. Same files body as submit.
      *
+     * @param  \Crossly\Model\Tcg\CreateTcgCreatorGameRequest $create_tcg_creator_game_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldGamePackageCheckAsync()
+    public function createWorldGamePackageCheckAsync($create_tcg_creator_game_request = null)
     {
-        return $this->createWorldGamePackageCheckAsyncWithHttpInfo()
+        return $this->createWorldGamePackageCheckAsyncWithHttpInfo($create_tcg_creator_game_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -19582,14 +21121,15 @@ class WorldApi
      *
      * Validate a game package exactly as a submission is checked (the shared intake report, your version still free) without storing, uploading or queuing anything: world-kit validate for an agent. Same files body as submit.
      *
+     * @param  \Crossly\Model\Tcg\CreateTcgCreatorGameRequest $create_tcg_creator_game_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldGamePackageCheckAsyncWithHttpInfo()
+    public function createWorldGamePackageCheckAsyncWithHttpInfo($create_tcg_creator_game_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldGamePackageCheckResponse';
-        $request = $this->createWorldGamePackageCheckRequest();
+        $request = $this->createWorldGamePackageCheckRequest($create_tcg_creator_game_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -19627,11 +21167,12 @@ class WorldApi
     /**
      * Create request for operation 'createWorldGamePackageCheck'
      *
+     * @param  \Crossly\Model\Tcg\CreateTcgCreatorGameRequest $create_tcg_creator_game_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldGamePackageCheckRequest()
+    public function createWorldGamePackageCheckRequest($create_tcg_creator_game_request = null)
     {
 
         $resourcePath = '/v1/world/games/packages/check';
@@ -19652,12 +21193,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_tcg_creator_game_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_tcg_creator_game_request));
+            } else {
+                $httpBody = $create_tcg_creator_game_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -19712,14 +21259,15 @@ class WorldApi
      * Make an approved version the one every placed copy runs (rollback or roll-forward; running copies restart on it) and list the game again if it was unpublished. Body { version }. Starter seller plan or higher.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldGamePackagePublishRequest $create_world_game_package_publish_request create_world_game_package_publish_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldGamePackagePublishResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldGamePackagePublish($id)
+    public function createWorldGamePackagePublish($id, $create_world_game_package_publish_request = null)
     {
-        list($response) = $this->createWorldGamePackagePublishWithHttpInfo($id);
+        list($response) = $this->createWorldGamePackagePublishWithHttpInfo($id, $create_world_game_package_publish_request);
         return $response;
     }
 
@@ -19729,14 +21277,15 @@ class WorldApi
      * Make an approved version the one every placed copy runs (rollback or roll-forward; running copies restart on it) and list the game again if it was unpublished. Body { version }. Starter seller plan or higher.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldGamePackagePublishRequest $create_world_game_package_publish_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldGamePackagePublishResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldGamePackagePublishWithHttpInfo($id)
+    public function createWorldGamePackagePublishWithHttpInfo($id, $create_world_game_package_publish_request = null)
     {
-        $request = $this->createWorldGamePackagePublishRequest($id);
+        $request = $this->createWorldGamePackagePublishRequest($id, $create_world_game_package_publish_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -19942,13 +21491,14 @@ class WorldApi
      * Make an approved version the one every placed copy runs (rollback or roll-forward; running copies restart on it) and list the game again if it was unpublished. Body { version }. Starter seller plan or higher.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldGamePackagePublishRequest $create_world_game_package_publish_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldGamePackagePublishAsync($id)
+    public function createWorldGamePackagePublishAsync($id, $create_world_game_package_publish_request = null)
     {
-        return $this->createWorldGamePackagePublishAsyncWithHttpInfo($id)
+        return $this->createWorldGamePackagePublishAsyncWithHttpInfo($id, $create_world_game_package_publish_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -19962,14 +21512,15 @@ class WorldApi
      * Make an approved version the one every placed copy runs (rollback or roll-forward; running copies restart on it) and list the game again if it was unpublished. Body { version }. Starter seller plan or higher.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldGamePackagePublishRequest $create_world_game_package_publish_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldGamePackagePublishAsyncWithHttpInfo($id)
+    public function createWorldGamePackagePublishAsyncWithHttpInfo($id, $create_world_game_package_publish_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldGamePackagePublishResponse';
-        $request = $this->createWorldGamePackagePublishRequest($id);
+        $request = $this->createWorldGamePackagePublishRequest($id, $create_world_game_package_publish_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -20008,11 +21559,12 @@ class WorldApi
      * Create request for operation 'createWorldGamePackagePublish'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldGamePackagePublishRequest $create_world_game_package_publish_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldGamePackagePublishRequest($id)
+    public function createWorldGamePackagePublishRequest($id, $create_world_game_package_publish_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -20047,12 +21599,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_game_package_publish_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_game_package_publish_request));
+            } else {
+                $httpBody = $create_world_game_package_publish_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -21311,14 +22869,15 @@ class WorldApi
      * Rate a game you played, 1 to 5 stars (rating again replaces it). Only players the runner recorded in that game can rate it.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldGameRatingRequest $create_world_game_rating_request create_world_game_rating_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldGameRatingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldGameRating($id)
+    public function createWorldGameRating($id, $create_world_game_rating_request = null)
     {
-        list($response) = $this->createWorldGameRatingWithHttpInfo($id);
+        list($response) = $this->createWorldGameRatingWithHttpInfo($id, $create_world_game_rating_request);
         return $response;
     }
 
@@ -21328,14 +22887,15 @@ class WorldApi
      * Rate a game you played, 1 to 5 stars (rating again replaces it). Only players the runner recorded in that game can rate it.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldGameRatingRequest $create_world_game_rating_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldGameRatingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldGameRatingWithHttpInfo($id)
+    public function createWorldGameRatingWithHttpInfo($id, $create_world_game_rating_request = null)
     {
-        $request = $this->createWorldGameRatingRequest($id);
+        $request = $this->createWorldGameRatingRequest($id, $create_world_game_rating_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -21541,13 +23101,14 @@ class WorldApi
      * Rate a game you played, 1 to 5 stars (rating again replaces it). Only players the runner recorded in that game can rate it.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldGameRatingRequest $create_world_game_rating_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldGameRatingAsync($id)
+    public function createWorldGameRatingAsync($id, $create_world_game_rating_request = null)
     {
-        return $this->createWorldGameRatingAsyncWithHttpInfo($id)
+        return $this->createWorldGameRatingAsyncWithHttpInfo($id, $create_world_game_rating_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -21561,14 +23122,15 @@ class WorldApi
      * Rate a game you played, 1 to 5 stars (rating again replaces it). Only players the runner recorded in that game can rate it.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldGameRatingRequest $create_world_game_rating_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldGameRatingAsyncWithHttpInfo($id)
+    public function createWorldGameRatingAsyncWithHttpInfo($id, $create_world_game_rating_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldGameRatingResponse';
-        $request = $this->createWorldGameRatingRequest($id);
+        $request = $this->createWorldGameRatingRequest($id, $create_world_game_rating_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -21607,11 +23169,12 @@ class WorldApi
      * Create request for operation 'createWorldGameRating'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldGameRatingRequest $create_world_game_rating_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldGameRatingRequest($id)
+    public function createWorldGameRatingRequest($id, $create_world_game_rating_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -21646,12 +23209,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_game_rating_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_game_rating_request));
+            } else {
+                $httpBody = $create_world_game_rating_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -21706,14 +23275,15 @@ class WorldApi
      * Report a game: reason broken | unfair | offensive | scam | other, optional detail. Staff review it; the creator is told the reason, never who.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldGameReportRequest $create_world_game_report_request create_world_game_report_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldGameReportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldGameReport($id)
+    public function createWorldGameReport($id, $create_world_game_report_request = null)
     {
-        list($response) = $this->createWorldGameReportWithHttpInfo($id);
+        list($response) = $this->createWorldGameReportWithHttpInfo($id, $create_world_game_report_request);
         return $response;
     }
 
@@ -21723,14 +23293,15 @@ class WorldApi
      * Report a game: reason broken | unfair | offensive | scam | other, optional detail. Staff review it; the creator is told the reason, never who.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldGameReportRequest $create_world_game_report_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldGameReportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldGameReportWithHttpInfo($id)
+    public function createWorldGameReportWithHttpInfo($id, $create_world_game_report_request = null)
     {
-        $request = $this->createWorldGameReportRequest($id);
+        $request = $this->createWorldGameReportRequest($id, $create_world_game_report_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -21936,13 +23507,14 @@ class WorldApi
      * Report a game: reason broken | unfair | offensive | scam | other, optional detail. Staff review it; the creator is told the reason, never who.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldGameReportRequest $create_world_game_report_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldGameReportAsync($id)
+    public function createWorldGameReportAsync($id, $create_world_game_report_request = null)
     {
-        return $this->createWorldGameReportAsyncWithHttpInfo($id)
+        return $this->createWorldGameReportAsyncWithHttpInfo($id, $create_world_game_report_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -21956,14 +23528,15 @@ class WorldApi
      * Report a game: reason broken | unfair | offensive | scam | other, optional detail. Staff review it; the creator is told the reason, never who.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldGameReportRequest $create_world_game_report_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldGameReportAsyncWithHttpInfo($id)
+    public function createWorldGameReportAsyncWithHttpInfo($id, $create_world_game_report_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldGameReportResponse';
-        $request = $this->createWorldGameReportRequest($id);
+        $request = $this->createWorldGameReportRequest($id, $create_world_game_report_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -22002,11 +23575,12 @@ class WorldApi
      * Create request for operation 'createWorldGameReport'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldGameReportRequest $create_world_game_report_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldGameReportRequest($id)
+    public function createWorldGameReportRequest($id, $create_world_game_report_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -22041,12 +23615,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_game_report_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_game_report_request));
+            } else {
+                $httpBody = $create_world_game_report_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -22514,14 +24094,15 @@ class WorldApi
      *
      * Grail glints: send the ids on show somewhere (listingIds -- listings.id, inventoryIds, skuIds -- catalogue market SKUs; up to 400 each) and get back data.listingIds / data.inventoryIds / data.skuIds: the ones that are things you already want -- an open bid, a watched or wishlisted listing (or one selling the same SKU), a market watch, or a card your deck is missing. Read-only.
      *
+     * @param  \Crossly\Model\World\CreateWorldGrailMatchRequest $create_world_grail_match_request create_world_grail_match_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldGrailMatchResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldGrailMatch()
+    public function createWorldGrailMatch($create_world_grail_match_request = null)
     {
-        list($response) = $this->createWorldGrailMatchWithHttpInfo();
+        list($response) = $this->createWorldGrailMatchWithHttpInfo($create_world_grail_match_request);
         return $response;
     }
 
@@ -22530,14 +24111,15 @@ class WorldApi
      *
      * Grail glints: send the ids on show somewhere (listingIds -- listings.id, inventoryIds, skuIds -- catalogue market SKUs; up to 400 each) and get back data.listingIds / data.inventoryIds / data.skuIds: the ones that are things you already want -- an open bid, a watched or wishlisted listing (or one selling the same SKU), a market watch, or a card your deck is missing. Read-only.
      *
+     * @param  \Crossly\Model\World\CreateWorldGrailMatchRequest $create_world_grail_match_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldGrailMatchResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldGrailMatchWithHttpInfo()
+    public function createWorldGrailMatchWithHttpInfo($create_world_grail_match_request = null)
     {
-        $request = $this->createWorldGrailMatchRequest();
+        $request = $this->createWorldGrailMatchRequest($create_world_grail_match_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -22742,13 +24324,14 @@ class WorldApi
      *
      * Grail glints: send the ids on show somewhere (listingIds -- listings.id, inventoryIds, skuIds -- catalogue market SKUs; up to 400 each) and get back data.listingIds / data.inventoryIds / data.skuIds: the ones that are things you already want -- an open bid, a watched or wishlisted listing (or one selling the same SKU), a market watch, or a card your deck is missing. Read-only.
      *
+     * @param  \Crossly\Model\World\CreateWorldGrailMatchRequest $create_world_grail_match_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldGrailMatchAsync()
+    public function createWorldGrailMatchAsync($create_world_grail_match_request = null)
     {
-        return $this->createWorldGrailMatchAsyncWithHttpInfo()
+        return $this->createWorldGrailMatchAsyncWithHttpInfo($create_world_grail_match_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -22761,14 +24344,15 @@ class WorldApi
      *
      * Grail glints: send the ids on show somewhere (listingIds -- listings.id, inventoryIds, skuIds -- catalogue market SKUs; up to 400 each) and get back data.listingIds / data.inventoryIds / data.skuIds: the ones that are things you already want -- an open bid, a watched or wishlisted listing (or one selling the same SKU), a market watch, or a card your deck is missing. Read-only.
      *
+     * @param  \Crossly\Model\World\CreateWorldGrailMatchRequest $create_world_grail_match_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldGrailMatchAsyncWithHttpInfo()
+    public function createWorldGrailMatchAsyncWithHttpInfo($create_world_grail_match_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldGrailMatchResponse';
-        $request = $this->createWorldGrailMatchRequest();
+        $request = $this->createWorldGrailMatchRequest($create_world_grail_match_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -22806,11 +24390,12 @@ class WorldApi
     /**
      * Create request for operation 'createWorldGrailMatch'
      *
+     * @param  \Crossly\Model\World\CreateWorldGrailMatchRequest $create_world_grail_match_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldGrailMatchRequest()
+    public function createWorldGrailMatchRequest($create_world_grail_match_request = null)
     {
 
         $resourcePath = '/v1/world/grails/match';
@@ -22831,12 +24416,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_grail_match_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_grail_match_request));
+            } else {
+                $httpBody = $create_world_grail_match_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -22890,14 +24481,15 @@ class WorldApi
      *
      * Lend a piece from your vault to this week&#39;s Hall of Grails exhibition: { vaultItemId, credit: &#39;name&#39; | &#39;anonymous&#39; }. It shows under your plaque until the exhibition ends; it stays in your vault (still listable and withdrawable), and stops showing if it leaves.
      *
+     * @param  \Crossly\Model\World\CreateWorldHallLoanRequest $create_world_hall_loan_request create_world_hall_loan_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldHallLoanResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldHallLoan()
+    public function createWorldHallLoan($create_world_hall_loan_request = null)
     {
-        list($response) = $this->createWorldHallLoanWithHttpInfo();
+        list($response) = $this->createWorldHallLoanWithHttpInfo($create_world_hall_loan_request);
         return $response;
     }
 
@@ -22906,14 +24498,15 @@ class WorldApi
      *
      * Lend a piece from your vault to this week&#39;s Hall of Grails exhibition: { vaultItemId, credit: &#39;name&#39; | &#39;anonymous&#39; }. It shows under your plaque until the exhibition ends; it stays in your vault (still listable and withdrawable), and stops showing if it leaves.
      *
+     * @param  \Crossly\Model\World\CreateWorldHallLoanRequest $create_world_hall_loan_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldHallLoanResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldHallLoanWithHttpInfo()
+    public function createWorldHallLoanWithHttpInfo($create_world_hall_loan_request = null)
     {
-        $request = $this->createWorldHallLoanRequest();
+        $request = $this->createWorldHallLoanRequest($create_world_hall_loan_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -23118,13 +24711,14 @@ class WorldApi
      *
      * Lend a piece from your vault to this week&#39;s Hall of Grails exhibition: { vaultItemId, credit: &#39;name&#39; | &#39;anonymous&#39; }. It shows under your plaque until the exhibition ends; it stays in your vault (still listable and withdrawable), and stops showing if it leaves.
      *
+     * @param  \Crossly\Model\World\CreateWorldHallLoanRequest $create_world_hall_loan_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldHallLoanAsync()
+    public function createWorldHallLoanAsync($create_world_hall_loan_request = null)
     {
-        return $this->createWorldHallLoanAsyncWithHttpInfo()
+        return $this->createWorldHallLoanAsyncWithHttpInfo($create_world_hall_loan_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -23137,14 +24731,15 @@ class WorldApi
      *
      * Lend a piece from your vault to this week&#39;s Hall of Grails exhibition: { vaultItemId, credit: &#39;name&#39; | &#39;anonymous&#39; }. It shows under your plaque until the exhibition ends; it stays in your vault (still listable and withdrawable), and stops showing if it leaves.
      *
+     * @param  \Crossly\Model\World\CreateWorldHallLoanRequest $create_world_hall_loan_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldHallLoanAsyncWithHttpInfo()
+    public function createWorldHallLoanAsyncWithHttpInfo($create_world_hall_loan_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldHallLoanResponse';
-        $request = $this->createWorldHallLoanRequest();
+        $request = $this->createWorldHallLoanRequest($create_world_hall_loan_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -23182,11 +24777,12 @@ class WorldApi
     /**
      * Create request for operation 'createWorldHallLoan'
      *
+     * @param  \Crossly\Model\World\CreateWorldHallLoanRequest $create_world_hall_loan_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldHallLoanRequest()
+    public function createWorldHallLoanRequest($create_world_hall_loan_request = null)
     {
 
         $resourcePath = '/v1/world/hall/loans';
@@ -23207,12 +24803,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_hall_loan_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_hall_loan_request));
+            } else {
+                $httpBody = $create_world_hall_loan_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -23267,14 +24869,15 @@ class WorldApi
      * Ask a home owner whether they would sell a piece you saw there (an item or a decor piece).
      *
      * @param  string $slug slug (required)
+     * @param  \Crossly\Model\World\CreateWorldHomeAskRequest $create_world_home_ask_request create_world_home_ask_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldHomeAskResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldHomeAsk($slug)
+    public function createWorldHomeAsk($slug, $create_world_home_ask_request = null)
     {
-        list($response) = $this->createWorldHomeAskWithHttpInfo($slug);
+        list($response) = $this->createWorldHomeAskWithHttpInfo($slug, $create_world_home_ask_request);
         return $response;
     }
 
@@ -23284,14 +24887,15 @@ class WorldApi
      * Ask a home owner whether they would sell a piece you saw there (an item or a decor piece).
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\CreateWorldHomeAskRequest $create_world_home_ask_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldHomeAskResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldHomeAskWithHttpInfo($slug)
+    public function createWorldHomeAskWithHttpInfo($slug, $create_world_home_ask_request = null)
     {
-        $request = $this->createWorldHomeAskRequest($slug);
+        $request = $this->createWorldHomeAskRequest($slug, $create_world_home_ask_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -23497,13 +25101,14 @@ class WorldApi
      * Ask a home owner whether they would sell a piece you saw there (an item or a decor piece).
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\CreateWorldHomeAskRequest $create_world_home_ask_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldHomeAskAsync($slug)
+    public function createWorldHomeAskAsync($slug, $create_world_home_ask_request = null)
     {
-        return $this->createWorldHomeAskAsyncWithHttpInfo($slug)
+        return $this->createWorldHomeAskAsyncWithHttpInfo($slug, $create_world_home_ask_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -23517,14 +25122,15 @@ class WorldApi
      * Ask a home owner whether they would sell a piece you saw there (an item or a decor piece).
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\CreateWorldHomeAskRequest $create_world_home_ask_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldHomeAskAsyncWithHttpInfo($slug)
+    public function createWorldHomeAskAsyncWithHttpInfo($slug, $create_world_home_ask_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldHomeAskResponse';
-        $request = $this->createWorldHomeAskRequest($slug);
+        $request = $this->createWorldHomeAskRequest($slug, $create_world_home_ask_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -23563,11 +25169,12 @@ class WorldApi
      * Create request for operation 'createWorldHomeAsk'
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\CreateWorldHomeAskRequest $create_world_home_ask_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldHomeAskRequest($slug)
+    public function createWorldHomeAskRequest($slug, $create_world_home_ask_request = null)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
@@ -23602,12 +25209,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_home_ask_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_home_ask_request));
+            } else {
+                $httpBody = $create_world_home_ask_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -23662,14 +25275,15 @@ class WorldApi
      * Sign a home guestbook (one short line).
      *
      * @param  string $slug slug (required)
+     * @param  \Crossly\Model\Common\BodyRequest $body_request body_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldHomeGuestbookResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldHomeGuestbook($slug)
+    public function createWorldHomeGuestbook($slug, $body_request = null)
     {
-        list($response) = $this->createWorldHomeGuestbookWithHttpInfo($slug);
+        list($response) = $this->createWorldHomeGuestbookWithHttpInfo($slug, $body_request);
         return $response;
     }
 
@@ -23679,14 +25293,15 @@ class WorldApi
      * Sign a home guestbook (one short line).
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\Common\BodyRequest $body_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldHomeGuestbookResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldHomeGuestbookWithHttpInfo($slug)
+    public function createWorldHomeGuestbookWithHttpInfo($slug, $body_request = null)
     {
-        $request = $this->createWorldHomeGuestbookRequest($slug);
+        $request = $this->createWorldHomeGuestbookRequest($slug, $body_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -23892,13 +25507,14 @@ class WorldApi
      * Sign a home guestbook (one short line).
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\Common\BodyRequest $body_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldHomeGuestbookAsync($slug)
+    public function createWorldHomeGuestbookAsync($slug, $body_request = null)
     {
-        return $this->createWorldHomeGuestbookAsyncWithHttpInfo($slug)
+        return $this->createWorldHomeGuestbookAsyncWithHttpInfo($slug, $body_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -23912,14 +25528,15 @@ class WorldApi
      * Sign a home guestbook (one short line).
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\Common\BodyRequest $body_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldHomeGuestbookAsyncWithHttpInfo($slug)
+    public function createWorldHomeGuestbookAsyncWithHttpInfo($slug, $body_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldHomeGuestbookResponse';
-        $request = $this->createWorldHomeGuestbookRequest($slug);
+        $request = $this->createWorldHomeGuestbookRequest($slug, $body_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -23958,11 +25575,12 @@ class WorldApi
      * Create request for operation 'createWorldHomeGuestbook'
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\Common\BodyRequest $body_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldHomeGuestbookRequest($slug)
+    public function createWorldHomeGuestbookRequest($slug, $body_request = null)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
@@ -23997,12 +25615,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($body_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($body_request));
+            } else {
+                $httpBody = $body_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -24058,14 +25682,15 @@ class WorldApi
      *
      * @param  string $slug slug (required)
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldHomeGuestbookReportRequest $create_world_home_guestbook_report_request create_world_home_guestbook_report_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldGameReportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldHomeGuestbookReport($slug, $id)
+    public function createWorldHomeGuestbookReport($slug, $id, $create_world_home_guestbook_report_request = null)
     {
-        list($response) = $this->createWorldHomeGuestbookReportWithHttpInfo($slug, $id);
+        list($response) = $this->createWorldHomeGuestbookReportWithHttpInfo($slug, $id, $create_world_home_guestbook_report_request);
         return $response;
     }
 
@@ -24076,14 +25701,15 @@ class WorldApi
      *
      * @param  string $slug (required)
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldHomeGuestbookReportRequest $create_world_home_guestbook_report_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldGameReportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldHomeGuestbookReportWithHttpInfo($slug, $id)
+    public function createWorldHomeGuestbookReportWithHttpInfo($slug, $id, $create_world_home_guestbook_report_request = null)
     {
-        $request = $this->createWorldHomeGuestbookReportRequest($slug, $id);
+        $request = $this->createWorldHomeGuestbookReportRequest($slug, $id, $create_world_home_guestbook_report_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -24290,13 +25916,14 @@ class WorldApi
      *
      * @param  string $slug (required)
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldHomeGuestbookReportRequest $create_world_home_guestbook_report_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldHomeGuestbookReportAsync($slug, $id)
+    public function createWorldHomeGuestbookReportAsync($slug, $id, $create_world_home_guestbook_report_request = null)
     {
-        return $this->createWorldHomeGuestbookReportAsyncWithHttpInfo($slug, $id)
+        return $this->createWorldHomeGuestbookReportAsyncWithHttpInfo($slug, $id, $create_world_home_guestbook_report_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -24311,14 +25938,15 @@ class WorldApi
      *
      * @param  string $slug (required)
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldHomeGuestbookReportRequest $create_world_home_guestbook_report_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldHomeGuestbookReportAsyncWithHttpInfo($slug, $id)
+    public function createWorldHomeGuestbookReportAsyncWithHttpInfo($slug, $id, $create_world_home_guestbook_report_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldGameReportResponse';
-        $request = $this->createWorldHomeGuestbookReportRequest($slug, $id);
+        $request = $this->createWorldHomeGuestbookReportRequest($slug, $id, $create_world_home_guestbook_report_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -24358,11 +25986,12 @@ class WorldApi
      *
      * @param  string $slug (required)
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldHomeGuestbookReportRequest $create_world_home_guestbook_report_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldHomeGuestbookReportRequest($slug, $id)
+    public function createWorldHomeGuestbookReportRequest($slug, $id, $create_world_home_guestbook_report_request = null)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
@@ -24411,12 +26040,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_home_guestbook_report_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_home_guestbook_report_request));
+            } else {
+                $httpBody = $create_world_home_guestbook_report_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -24846,14 +26481,15 @@ class WorldApi
      *
      * Upload one asset: kind glb (4 MB), wav (4 MB) or png (1 MB), the file as base64; purpose product (your designs, the default) or game (Carnival Studio files such as badge icons). Answers its sha256 and the path to reference from MML.
      *
+     * @param  \Crossly\Model\World\CreateWorldInteractiveAssetRequest $create_world_interactive_asset_request create_world_interactive_asset_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldInteractiveAssetResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldInteractiveAsset()
+    public function createWorldInteractiveAsset($create_world_interactive_asset_request = null)
     {
-        list($response) = $this->createWorldInteractiveAssetWithHttpInfo();
+        list($response) = $this->createWorldInteractiveAssetWithHttpInfo($create_world_interactive_asset_request);
         return $response;
     }
 
@@ -24862,14 +26498,15 @@ class WorldApi
      *
      * Upload one asset: kind glb (4 MB), wav (4 MB) or png (1 MB), the file as base64; purpose product (your designs, the default) or game (Carnival Studio files such as badge icons). Answers its sha256 and the path to reference from MML.
      *
+     * @param  \Crossly\Model\World\CreateWorldInteractiveAssetRequest $create_world_interactive_asset_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldInteractiveAssetResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldInteractiveAssetWithHttpInfo()
+    public function createWorldInteractiveAssetWithHttpInfo($create_world_interactive_asset_request = null)
     {
-        $request = $this->createWorldInteractiveAssetRequest();
+        $request = $this->createWorldInteractiveAssetRequest($create_world_interactive_asset_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -25074,13 +26711,14 @@ class WorldApi
      *
      * Upload one asset: kind glb (4 MB), wav (4 MB) or png (1 MB), the file as base64; purpose product (your designs, the default) or game (Carnival Studio files such as badge icons). Answers its sha256 and the path to reference from MML.
      *
+     * @param  \Crossly\Model\World\CreateWorldInteractiveAssetRequest $create_world_interactive_asset_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldInteractiveAssetAsync()
+    public function createWorldInteractiveAssetAsync($create_world_interactive_asset_request = null)
     {
-        return $this->createWorldInteractiveAssetAsyncWithHttpInfo()
+        return $this->createWorldInteractiveAssetAsyncWithHttpInfo($create_world_interactive_asset_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -25093,14 +26731,15 @@ class WorldApi
      *
      * Upload one asset: kind glb (4 MB), wav (4 MB) or png (1 MB), the file as base64; purpose product (your designs, the default) or game (Carnival Studio files such as badge icons). Answers its sha256 and the path to reference from MML.
      *
+     * @param  \Crossly\Model\World\CreateWorldInteractiveAssetRequest $create_world_interactive_asset_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldInteractiveAssetAsyncWithHttpInfo()
+    public function createWorldInteractiveAssetAsyncWithHttpInfo($create_world_interactive_asset_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldInteractiveAssetResponse';
-        $request = $this->createWorldInteractiveAssetRequest();
+        $request = $this->createWorldInteractiveAssetRequest($create_world_interactive_asset_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -25138,11 +26777,12 @@ class WorldApi
     /**
      * Create request for operation 'createWorldInteractiveAsset'
      *
+     * @param  \Crossly\Model\World\CreateWorldInteractiveAssetRequest $create_world_interactive_asset_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldInteractiveAssetRequest()
+    public function createWorldInteractiveAssetRequest($create_world_interactive_asset_request = null)
     {
 
         $resourcePath = '/v1/world/interactive/assets';
@@ -25163,12 +26803,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_interactive_asset_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_interactive_asset_request));
+            } else {
+                $httpBody = $create_world_interactive_asset_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -25222,14 +26868,15 @@ class WorldApi
      *
      * Create an interactive design: name, footprint (s, m, l or f), optional tint and description, an asking price in COSM base units (a string, six decimals) and optional max supply. Inactive until ops approve a submitted version.
      *
+     * @param  \Crossly\Model\World\CreateWorldInteractiveDesignRequest $create_world_interactive_design_request create_world_interactive_design_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\GetWorldInteractiveDesignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldInteractiveDesign()
+    public function createWorldInteractiveDesign($create_world_interactive_design_request = null)
     {
-        list($response) = $this->createWorldInteractiveDesignWithHttpInfo();
+        list($response) = $this->createWorldInteractiveDesignWithHttpInfo($create_world_interactive_design_request);
         return $response;
     }
 
@@ -25238,14 +26885,15 @@ class WorldApi
      *
      * Create an interactive design: name, footprint (s, m, l or f), optional tint and description, an asking price in COSM base units (a string, six decimals) and optional max supply. Inactive until ops approve a submitted version.
      *
+     * @param  \Crossly\Model\World\CreateWorldInteractiveDesignRequest $create_world_interactive_design_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\GetWorldInteractiveDesignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldInteractiveDesignWithHttpInfo()
+    public function createWorldInteractiveDesignWithHttpInfo($create_world_interactive_design_request = null)
     {
-        $request = $this->createWorldInteractiveDesignRequest();
+        $request = $this->createWorldInteractiveDesignRequest($create_world_interactive_design_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -25450,13 +27098,14 @@ class WorldApi
      *
      * Create an interactive design: name, footprint (s, m, l or f), optional tint and description, an asking price in COSM base units (a string, six decimals) and optional max supply. Inactive until ops approve a submitted version.
      *
+     * @param  \Crossly\Model\World\CreateWorldInteractiveDesignRequest $create_world_interactive_design_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldInteractiveDesignAsync()
+    public function createWorldInteractiveDesignAsync($create_world_interactive_design_request = null)
     {
-        return $this->createWorldInteractiveDesignAsyncWithHttpInfo()
+        return $this->createWorldInteractiveDesignAsyncWithHttpInfo($create_world_interactive_design_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -25469,14 +27118,15 @@ class WorldApi
      *
      * Create an interactive design: name, footprint (s, m, l or f), optional tint and description, an asking price in COSM base units (a string, six decimals) and optional max supply. Inactive until ops approve a submitted version.
      *
+     * @param  \Crossly\Model\World\CreateWorldInteractiveDesignRequest $create_world_interactive_design_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldInteractiveDesignAsyncWithHttpInfo()
+    public function createWorldInteractiveDesignAsyncWithHttpInfo($create_world_interactive_design_request = null)
     {
         $returnType = '\Crossly\Model\World\GetWorldInteractiveDesignResponse';
-        $request = $this->createWorldInteractiveDesignRequest();
+        $request = $this->createWorldInteractiveDesignRequest($create_world_interactive_design_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -25514,11 +27164,12 @@ class WorldApi
     /**
      * Create request for operation 'createWorldInteractiveDesign'
      *
+     * @param  \Crossly\Model\World\CreateWorldInteractiveDesignRequest $create_world_interactive_design_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldInteractiveDesignRequest()
+    public function createWorldInteractiveDesignRequest($create_world_interactive_design_request = null)
     {
 
         $resourcePath = '/v1/world/interactive/designs';
@@ -25539,12 +27190,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_interactive_design_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_interactive_design_request));
+            } else {
+                $httpBody = $create_world_interactive_design_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -26783,14 +28440,15 @@ class WorldApi
      *
      * Wipe the stored state of an interactive piece standing in a place you own (a home or your boutique).
      *
+     * @param  \Crossly\Model\World\CreateWorldInteractiveResetRequest $create_world_interactive_reset_request create_world_interactive_reset_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldInteractiveResetResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldInteractiveReset()
+    public function createWorldInteractiveReset($create_world_interactive_reset_request = null)
     {
-        list($response) = $this->createWorldInteractiveResetWithHttpInfo();
+        list($response) = $this->createWorldInteractiveResetWithHttpInfo($create_world_interactive_reset_request);
         return $response;
     }
 
@@ -26799,14 +28457,15 @@ class WorldApi
      *
      * Wipe the stored state of an interactive piece standing in a place you own (a home or your boutique).
      *
+     * @param  \Crossly\Model\World\CreateWorldInteractiveResetRequest $create_world_interactive_reset_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldInteractiveResetResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldInteractiveResetWithHttpInfo()
+    public function createWorldInteractiveResetWithHttpInfo($create_world_interactive_reset_request = null)
     {
-        $request = $this->createWorldInteractiveResetRequest();
+        $request = $this->createWorldInteractiveResetRequest($create_world_interactive_reset_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -27011,13 +28670,14 @@ class WorldApi
      *
      * Wipe the stored state of an interactive piece standing in a place you own (a home or your boutique).
      *
+     * @param  \Crossly\Model\World\CreateWorldInteractiveResetRequest $create_world_interactive_reset_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldInteractiveResetAsync()
+    public function createWorldInteractiveResetAsync($create_world_interactive_reset_request = null)
     {
-        return $this->createWorldInteractiveResetAsyncWithHttpInfo()
+        return $this->createWorldInteractiveResetAsyncWithHttpInfo($create_world_interactive_reset_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -27030,14 +28690,15 @@ class WorldApi
      *
      * Wipe the stored state of an interactive piece standing in a place you own (a home or your boutique).
      *
+     * @param  \Crossly\Model\World\CreateWorldInteractiveResetRequest $create_world_interactive_reset_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldInteractiveResetAsyncWithHttpInfo()
+    public function createWorldInteractiveResetAsyncWithHttpInfo($create_world_interactive_reset_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldInteractiveResetResponse';
-        $request = $this->createWorldInteractiveResetRequest();
+        $request = $this->createWorldInteractiveResetRequest($create_world_interactive_reset_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -27075,11 +28736,12 @@ class WorldApi
     /**
      * Create request for operation 'createWorldInteractiveReset'
      *
+     * @param  \Crossly\Model\World\CreateWorldInteractiveResetRequest $create_world_interactive_reset_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldInteractiveResetRequest()
+    public function createWorldInteractiveResetRequest($create_world_interactive_reset_request = null)
     {
 
         $resourcePath = '/v1/world/interactive/reset';
@@ -27100,12 +28762,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_interactive_reset_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_interactive_reset_request));
+            } else {
+                $httpBody = $create_world_interactive_reset_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -27160,14 +28828,15 @@ class WorldApi
      * Answer a price check: your estimate of the item value in CENTS and an optional note. Moves no money; the asker may accept it.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldJobAppraisalAnswerRequest $create_world_job_appraisal_answer_request create_world_job_appraisal_answer_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldJobAppraisalAnswerResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldJobAppraisalAnswer($id)
+    public function createWorldJobAppraisalAnswer($id, $create_world_job_appraisal_answer_request)
     {
-        list($response) = $this->createWorldJobAppraisalAnswerWithHttpInfo($id);
+        list($response) = $this->createWorldJobAppraisalAnswerWithHttpInfo($id, $create_world_job_appraisal_answer_request);
         return $response;
     }
 
@@ -27177,14 +28846,15 @@ class WorldApi
      * Answer a price check: your estimate of the item value in CENTS and an optional note. Moves no money; the asker may accept it.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldJobAppraisalAnswerRequest $create_world_job_appraisal_answer_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldJobAppraisalAnswerResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldJobAppraisalAnswerWithHttpInfo($id)
+    public function createWorldJobAppraisalAnswerWithHttpInfo($id, $create_world_job_appraisal_answer_request)
     {
-        $request = $this->createWorldJobAppraisalAnswerRequest($id);
+        $request = $this->createWorldJobAppraisalAnswerRequest($id, $create_world_job_appraisal_answer_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -27390,13 +29060,14 @@ class WorldApi
      * Answer a price check: your estimate of the item value in CENTS and an optional note. Moves no money; the asker may accept it.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldJobAppraisalAnswerRequest $create_world_job_appraisal_answer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldJobAppraisalAnswerAsync($id)
+    public function createWorldJobAppraisalAnswerAsync($id, $create_world_job_appraisal_answer_request)
     {
-        return $this->createWorldJobAppraisalAnswerAsyncWithHttpInfo($id)
+        return $this->createWorldJobAppraisalAnswerAsyncWithHttpInfo($id, $create_world_job_appraisal_answer_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -27410,14 +29081,15 @@ class WorldApi
      * Answer a price check: your estimate of the item value in CENTS and an optional note. Moves no money; the asker may accept it.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldJobAppraisalAnswerRequest $create_world_job_appraisal_answer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldJobAppraisalAnswerAsyncWithHttpInfo($id)
+    public function createWorldJobAppraisalAnswerAsyncWithHttpInfo($id, $create_world_job_appraisal_answer_request)
     {
         $returnType = '\Crossly\Model\World\CreateWorldJobAppraisalAnswerResponse';
-        $request = $this->createWorldJobAppraisalAnswerRequest($id);
+        $request = $this->createWorldJobAppraisalAnswerRequest($id, $create_world_job_appraisal_answer_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -27456,16 +29128,23 @@ class WorldApi
      * Create request for operation 'createWorldJobAppraisalAnswer'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldJobAppraisalAnswerRequest $create_world_job_appraisal_answer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldJobAppraisalAnswerRequest($id)
+    public function createWorldJobAppraisalAnswerRequest($id, $create_world_job_appraisal_answer_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createWorldJobAppraisalAnswer'
+            );
+        }
+        // verify the required parameter 'create_world_job_appraisal_answer_request' is set
+        if ($create_world_job_appraisal_answer_request === null || (is_array($create_world_job_appraisal_answer_request) && count($create_world_job_appraisal_answer_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_job_appraisal_answer_request when calling createWorldJobAppraisalAnswer'
             );
         }
 
@@ -27495,12 +29174,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_job_appraisal_answer_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_job_appraisal_answer_request));
+            } else {
+                $httpBody = $create_world_job_appraisal_answer_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -28346,14 +30031,15 @@ class WorldApi
      *
      * @param  string $kind kind (required)
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldMarketBuyRequest $create_world_market_buy_request create_world_market_buy_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldMarketBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldMarketBuy($kind, $id)
+    public function createWorldMarketBuy($kind, $id, $create_world_market_buy_request = null)
     {
-        list($response) = $this->createWorldMarketBuyWithHttpInfo($kind, $id);
+        list($response) = $this->createWorldMarketBuyWithHttpInfo($kind, $id, $create_world_market_buy_request);
         return $response;
     }
 
@@ -28364,14 +30050,15 @@ class WorldApi
      *
      * @param  string $kind (required)
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldMarketBuyRequest $create_world_market_buy_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldMarketBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldMarketBuyWithHttpInfo($kind, $id)
+    public function createWorldMarketBuyWithHttpInfo($kind, $id, $create_world_market_buy_request = null)
     {
-        $request = $this->createWorldMarketBuyRequest($kind, $id);
+        $request = $this->createWorldMarketBuyRequest($kind, $id, $create_world_market_buy_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -28578,13 +30265,14 @@ class WorldApi
      *
      * @param  string $kind (required)
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldMarketBuyRequest $create_world_market_buy_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldMarketBuyAsync($kind, $id)
+    public function createWorldMarketBuyAsync($kind, $id, $create_world_market_buy_request = null)
     {
-        return $this->createWorldMarketBuyAsyncWithHttpInfo($kind, $id)
+        return $this->createWorldMarketBuyAsyncWithHttpInfo($kind, $id, $create_world_market_buy_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -28599,14 +30287,15 @@ class WorldApi
      *
      * @param  string $kind (required)
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldMarketBuyRequest $create_world_market_buy_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldMarketBuyAsyncWithHttpInfo($kind, $id)
+    public function createWorldMarketBuyAsyncWithHttpInfo($kind, $id, $create_world_market_buy_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldMarketBuyResponse';
-        $request = $this->createWorldMarketBuyRequest($kind, $id);
+        $request = $this->createWorldMarketBuyRequest($kind, $id, $create_world_market_buy_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -28646,11 +30335,12 @@ class WorldApi
      *
      * @param  string $kind (required)
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldMarketBuyRequest $create_world_market_buy_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldMarketBuyRequest($kind, $id)
+    public function createWorldMarketBuyRequest($kind, $id, $create_world_market_buy_request = null)
     {
         // verify the required parameter 'kind' is set
         if ($kind === null || (is_array($kind) && count($kind) === 0)) {
@@ -28699,12 +30389,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_market_buy_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_market_buy_request));
+            } else {
+                $httpBody = $create_world_market_buy_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -28758,14 +30454,15 @@ class WorldApi
      *
      * List a plot for sale or rent, or a street for sale.
      *
+     * @param  \Crossly\Model\World\CreateWorldMarketListingRequest $create_world_market_listing_request create_world_market_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldMarketListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldMarketListing()
+    public function createWorldMarketListing($create_world_market_listing_request)
     {
-        list($response) = $this->createWorldMarketListingWithHttpInfo();
+        list($response) = $this->createWorldMarketListingWithHttpInfo($create_world_market_listing_request);
         return $response;
     }
 
@@ -28774,14 +30471,15 @@ class WorldApi
      *
      * List a plot for sale or rent, or a street for sale.
      *
+     * @param  \Crossly\Model\World\CreateWorldMarketListingRequest $create_world_market_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldMarketListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldMarketListingWithHttpInfo()
+    public function createWorldMarketListingWithHttpInfo($create_world_market_listing_request)
     {
-        $request = $this->createWorldMarketListingRequest();
+        $request = $this->createWorldMarketListingRequest($create_world_market_listing_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -28986,13 +30684,14 @@ class WorldApi
      *
      * List a plot for sale or rent, or a street for sale.
      *
+     * @param  \Crossly\Model\World\CreateWorldMarketListingRequest $create_world_market_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldMarketListingAsync()
+    public function createWorldMarketListingAsync($create_world_market_listing_request)
     {
-        return $this->createWorldMarketListingAsyncWithHttpInfo()
+        return $this->createWorldMarketListingAsyncWithHttpInfo($create_world_market_listing_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -29005,14 +30704,15 @@ class WorldApi
      *
      * List a plot for sale or rent, or a street for sale.
      *
+     * @param  \Crossly\Model\World\CreateWorldMarketListingRequest $create_world_market_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldMarketListingAsyncWithHttpInfo()
+    public function createWorldMarketListingAsyncWithHttpInfo($create_world_market_listing_request)
     {
         $returnType = '\Crossly\Model\World\CreateWorldMarketListingResponse';
-        $request = $this->createWorldMarketListingRequest();
+        $request = $this->createWorldMarketListingRequest($create_world_market_listing_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -29050,12 +30750,19 @@ class WorldApi
     /**
      * Create request for operation 'createWorldMarketListing'
      *
+     * @param  \Crossly\Model\World\CreateWorldMarketListingRequest $create_world_market_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldMarketListingRequest()
+    public function createWorldMarketListingRequest($create_world_market_listing_request)
     {
+        // verify the required parameter 'create_world_market_listing_request' is set
+        if ($create_world_market_listing_request === null || (is_array($create_world_market_listing_request) && count($create_world_market_listing_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_market_listing_request when calling createWorldMarketListing'
+            );
+        }
 
         $resourcePath = '/v1/world/market/listings';
         $formParams = [];
@@ -29075,12 +30782,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_market_listing_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_market_listing_request));
+            } else {
+                $httpBody = $create_world_market_listing_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -29135,14 +30848,15 @@ class WorldApi
      * Rent a plot offered for lease.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldMarketBuyRequest $create_world_market_buy_request create_world_market_buy_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldMarketPlotRentResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldMarketPlotRent($id)
+    public function createWorldMarketPlotRent($id, $create_world_market_buy_request = null)
     {
-        list($response) = $this->createWorldMarketPlotRentWithHttpInfo($id);
+        list($response) = $this->createWorldMarketPlotRentWithHttpInfo($id, $create_world_market_buy_request);
         return $response;
     }
 
@@ -29152,14 +30866,15 @@ class WorldApi
      * Rent a plot offered for lease.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldMarketBuyRequest $create_world_market_buy_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldMarketPlotRentResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldMarketPlotRentWithHttpInfo($id)
+    public function createWorldMarketPlotRentWithHttpInfo($id, $create_world_market_buy_request = null)
     {
-        $request = $this->createWorldMarketPlotRentRequest($id);
+        $request = $this->createWorldMarketPlotRentRequest($id, $create_world_market_buy_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -29365,13 +31080,14 @@ class WorldApi
      * Rent a plot offered for lease.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldMarketBuyRequest $create_world_market_buy_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldMarketPlotRentAsync($id)
+    public function createWorldMarketPlotRentAsync($id, $create_world_market_buy_request = null)
     {
-        return $this->createWorldMarketPlotRentAsyncWithHttpInfo($id)
+        return $this->createWorldMarketPlotRentAsyncWithHttpInfo($id, $create_world_market_buy_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -29385,14 +31101,15 @@ class WorldApi
      * Rent a plot offered for lease.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldMarketBuyRequest $create_world_market_buy_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldMarketPlotRentAsyncWithHttpInfo($id)
+    public function createWorldMarketPlotRentAsyncWithHttpInfo($id, $create_world_market_buy_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldMarketPlotRentResponse';
-        $request = $this->createWorldMarketPlotRentRequest($id);
+        $request = $this->createWorldMarketPlotRentRequest($id, $create_world_market_buy_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -29431,11 +31148,12 @@ class WorldApi
      * Create request for operation 'createWorldMarketPlotRent'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldMarketBuyRequest $create_world_market_buy_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldMarketPlotRentRequest($id)
+    public function createWorldMarketPlotRentRequest($id, $create_world_market_buy_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -29470,12 +31188,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_market_buy_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_market_buy_request));
+            } else {
+                $httpBody = $create_world_market_buy_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -30694,14 +32418,15 @@ class WorldApi
      * Say something in your party chat (up to 2000 characters).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldPartyChatRequest $create_world_party_chat_request create_world_party_chat_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WorldResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldPartyChat($id)
+    public function createWorldPartyChat($id, $create_world_party_chat_request = null)
     {
-        list($response) = $this->createWorldPartyChatWithHttpInfo($id);
+        list($response) = $this->createWorldPartyChatWithHttpInfo($id, $create_world_party_chat_request);
         return $response;
     }
 
@@ -30711,14 +32436,15 @@ class WorldApi
      * Say something in your party chat (up to 2000 characters).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldPartyChatRequest $create_world_party_chat_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WorldResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldPartyChatWithHttpInfo($id)
+    public function createWorldPartyChatWithHttpInfo($id, $create_world_party_chat_request = null)
     {
-        $request = $this->createWorldPartyChatRequest($id);
+        $request = $this->createWorldPartyChatRequest($id, $create_world_party_chat_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -30924,13 +32650,14 @@ class WorldApi
      * Say something in your party chat (up to 2000 characters).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldPartyChatRequest $create_world_party_chat_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPartyChatAsync($id)
+    public function createWorldPartyChatAsync($id, $create_world_party_chat_request = null)
     {
-        return $this->createWorldPartyChatAsyncWithHttpInfo($id)
+        return $this->createWorldPartyChatAsyncWithHttpInfo($id, $create_world_party_chat_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -30944,14 +32671,15 @@ class WorldApi
      * Say something in your party chat (up to 2000 characters).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldPartyChatRequest $create_world_party_chat_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPartyChatAsyncWithHttpInfo($id)
+    public function createWorldPartyChatAsyncWithHttpInfo($id, $create_world_party_chat_request = null)
     {
         $returnType = '\Crossly\Model\Common\WorldResponse';
-        $request = $this->createWorldPartyChatRequest($id);
+        $request = $this->createWorldPartyChatRequest($id, $create_world_party_chat_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -30990,11 +32718,12 @@ class WorldApi
      * Create request for operation 'createWorldPartyChat'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldPartyChatRequest $create_world_party_chat_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldPartyChatRequest($id)
+    public function createWorldPartyChatRequest($id, $create_world_party_chat_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -31029,12 +32758,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_party_chat_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_party_chat_request));
+            } else {
+                $httpBody = $create_world_party_chat_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -31089,14 +32824,15 @@ class WorldApi
      * Invite a friend (userId) to your party.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request user_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldPartyInviteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldPartyInvite($id)
+    public function createWorldPartyInvite($id, $user_id_request = null)
     {
-        list($response) = $this->createWorldPartyInviteWithHttpInfo($id);
+        list($response) = $this->createWorldPartyInviteWithHttpInfo($id, $user_id_request);
         return $response;
     }
 
@@ -31106,14 +32842,15 @@ class WorldApi
      * Invite a friend (userId) to your party.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldPartyInviteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldPartyInviteWithHttpInfo($id)
+    public function createWorldPartyInviteWithHttpInfo($id, $user_id_request = null)
     {
-        $request = $this->createWorldPartyInviteRequest($id);
+        $request = $this->createWorldPartyInviteRequest($id, $user_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -31319,13 +33056,14 @@ class WorldApi
      * Invite a friend (userId) to your party.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPartyInviteAsync($id)
+    public function createWorldPartyInviteAsync($id, $user_id_request = null)
     {
-        return $this->createWorldPartyInviteAsyncWithHttpInfo($id)
+        return $this->createWorldPartyInviteAsyncWithHttpInfo($id, $user_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -31339,14 +33077,15 @@ class WorldApi
      * Invite a friend (userId) to your party.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPartyInviteAsyncWithHttpInfo($id)
+    public function createWorldPartyInviteAsyncWithHttpInfo($id, $user_id_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldPartyInviteResponse';
-        $request = $this->createWorldPartyInviteRequest($id);
+        $request = $this->createWorldPartyInviteRequest($id, $user_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -31385,11 +33124,12 @@ class WorldApi
      * Create request for operation 'createWorldPartyInvite'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldPartyInviteRequest($id)
+    public function createWorldPartyInviteRequest($id, $user_id_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -31424,12 +33164,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($user_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($user_id_request));
+            } else {
+                $httpBody = $user_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -32274,14 +34020,15 @@ class WorldApi
      * As leader, remove a member (userId).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request user_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldPartyKickResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldPartyKick($id)
+    public function createWorldPartyKick($id, $user_id_request = null)
     {
-        list($response) = $this->createWorldPartyKickWithHttpInfo($id);
+        list($response) = $this->createWorldPartyKickWithHttpInfo($id, $user_id_request);
         return $response;
     }
 
@@ -32291,14 +34038,15 @@ class WorldApi
      * As leader, remove a member (userId).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldPartyKickResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldPartyKickWithHttpInfo($id)
+    public function createWorldPartyKickWithHttpInfo($id, $user_id_request = null)
     {
-        $request = $this->createWorldPartyKickRequest($id);
+        $request = $this->createWorldPartyKickRequest($id, $user_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -32504,13 +34252,14 @@ class WorldApi
      * As leader, remove a member (userId).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPartyKickAsync($id)
+    public function createWorldPartyKickAsync($id, $user_id_request = null)
     {
-        return $this->createWorldPartyKickAsyncWithHttpInfo($id)
+        return $this->createWorldPartyKickAsyncWithHttpInfo($id, $user_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -32524,14 +34273,15 @@ class WorldApi
      * As leader, remove a member (userId).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPartyKickAsyncWithHttpInfo($id)
+    public function createWorldPartyKickAsyncWithHttpInfo($id, $user_id_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldPartyKickResponse';
-        $request = $this->createWorldPartyKickRequest($id);
+        $request = $this->createWorldPartyKickRequest($id, $user_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -32570,11 +34320,12 @@ class WorldApi
      * Create request for operation 'createWorldPartyKick'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldPartyKickRequest($id)
+    public function createWorldPartyKickRequest($id, $user_id_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -32609,12 +34360,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($user_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($user_id_request));
+            } else {
+                $httpBody = $user_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -32669,14 +34426,15 @@ class WorldApi
      * As leader, pass the lead to a member (userId).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request user_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldPartyLeaderResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldPartyLeader($id)
+    public function createWorldPartyLeader($id, $user_id_request = null)
     {
-        list($response) = $this->createWorldPartyLeaderWithHttpInfo($id);
+        list($response) = $this->createWorldPartyLeaderWithHttpInfo($id, $user_id_request);
         return $response;
     }
 
@@ -32686,14 +34444,15 @@ class WorldApi
      * As leader, pass the lead to a member (userId).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldPartyLeaderResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldPartyLeaderWithHttpInfo($id)
+    public function createWorldPartyLeaderWithHttpInfo($id, $user_id_request = null)
     {
-        $request = $this->createWorldPartyLeaderRequest($id);
+        $request = $this->createWorldPartyLeaderRequest($id, $user_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -32899,13 +34658,14 @@ class WorldApi
      * As leader, pass the lead to a member (userId).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPartyLeaderAsync($id)
+    public function createWorldPartyLeaderAsync($id, $user_id_request = null)
     {
-        return $this->createWorldPartyLeaderAsyncWithHttpInfo($id)
+        return $this->createWorldPartyLeaderAsyncWithHttpInfo($id, $user_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -32919,14 +34679,15 @@ class WorldApi
      * As leader, pass the lead to a member (userId).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPartyLeaderAsyncWithHttpInfo($id)
+    public function createWorldPartyLeaderAsyncWithHttpInfo($id, $user_id_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldPartyLeaderResponse';
-        $request = $this->createWorldPartyLeaderRequest($id);
+        $request = $this->createWorldPartyLeaderRequest($id, $user_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -32965,11 +34726,12 @@ class WorldApi
      * Create request for operation 'createWorldPartyLeader'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldPartyLeaderRequest($id)
+    public function createWorldPartyLeaderRequest($id, $user_id_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -33004,12 +34766,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($user_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($user_id_request));
+            } else {
+                $httpBody = $user_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -33459,14 +35227,15 @@ class WorldApi
      * Add a listing (listingId, or its shop slug) to the party wishlist; answers the wishlist.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldPartyWishlistRequest $create_world_party_wishlist_request create_world_party_wishlist_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldPartyWishlistResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldPartyWishlist($id)
+    public function createWorldPartyWishlist($id, $create_world_party_wishlist_request = null)
     {
-        list($response) = $this->createWorldPartyWishlistWithHttpInfo($id);
+        list($response) = $this->createWorldPartyWishlistWithHttpInfo($id, $create_world_party_wishlist_request);
         return $response;
     }
 
@@ -33476,14 +35245,15 @@ class WorldApi
      * Add a listing (listingId, or its shop slug) to the party wishlist; answers the wishlist.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldPartyWishlistRequest $create_world_party_wishlist_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldPartyWishlistResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldPartyWishlistWithHttpInfo($id)
+    public function createWorldPartyWishlistWithHttpInfo($id, $create_world_party_wishlist_request = null)
     {
-        $request = $this->createWorldPartyWishlistRequest($id);
+        $request = $this->createWorldPartyWishlistRequest($id, $create_world_party_wishlist_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -33689,13 +35459,14 @@ class WorldApi
      * Add a listing (listingId, or its shop slug) to the party wishlist; answers the wishlist.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldPartyWishlistRequest $create_world_party_wishlist_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPartyWishlistAsync($id)
+    public function createWorldPartyWishlistAsync($id, $create_world_party_wishlist_request = null)
     {
-        return $this->createWorldPartyWishlistAsyncWithHttpInfo($id)
+        return $this->createWorldPartyWishlistAsyncWithHttpInfo($id, $create_world_party_wishlist_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -33709,14 +35480,15 @@ class WorldApi
      * Add a listing (listingId, or its shop slug) to the party wishlist; answers the wishlist.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldPartyWishlistRequest $create_world_party_wishlist_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPartyWishlistAsyncWithHttpInfo($id)
+    public function createWorldPartyWishlistAsyncWithHttpInfo($id, $create_world_party_wishlist_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldPartyWishlistResponse';
-        $request = $this->createWorldPartyWishlistRequest($id);
+        $request = $this->createWorldPartyWishlistRequest($id, $create_world_party_wishlist_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -33755,11 +35527,12 @@ class WorldApi
      * Create request for operation 'createWorldPartyWishlist'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldPartyWishlistRequest $create_world_party_wishlist_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldPartyWishlistRequest($id)
+    public function createWorldPartyWishlistRequest($id, $create_world_party_wishlist_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -33794,12 +35567,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_party_wishlist_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_party_wishlist_request));
+            } else {
+                $httpBody = $create_world_party_wishlist_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -34682,14 +36461,15 @@ class WorldApi
      * A presigned upload for a plot&#39;s photo (WebP/PNG/JPEG, up to 4 MB): PUT the image to uploadUrl with the same Content-Type and exact Content-Length, then store publicUrl with PUT .../photo.
      *
      * @param  string $plot_id plot_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPropertyPlotPhotoUploadUrlRequest $create_world_property_plot_photo_upload_url_request create_world_property_plot_photo_upload_url_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldPropertyPlotPhotoUploadUrlResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldPropertyPlotPhotoUploadUrl($plot_id)
+    public function createWorldPropertyPlotPhotoUploadUrl($plot_id, $create_world_property_plot_photo_upload_url_request)
     {
-        list($response) = $this->createWorldPropertyPlotPhotoUploadUrlWithHttpInfo($plot_id);
+        list($response) = $this->createWorldPropertyPlotPhotoUploadUrlWithHttpInfo($plot_id, $create_world_property_plot_photo_upload_url_request);
         return $response;
     }
 
@@ -34699,14 +36479,15 @@ class WorldApi
      * A presigned upload for a plot&#39;s photo (WebP/PNG/JPEG, up to 4 MB): PUT the image to uploadUrl with the same Content-Type and exact Content-Length, then store publicUrl with PUT .../photo.
      *
      * @param  string $plot_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPropertyPlotPhotoUploadUrlRequest $create_world_property_plot_photo_upload_url_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldPropertyPlotPhotoUploadUrlResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldPropertyPlotPhotoUploadUrlWithHttpInfo($plot_id)
+    public function createWorldPropertyPlotPhotoUploadUrlWithHttpInfo($plot_id, $create_world_property_plot_photo_upload_url_request)
     {
-        $request = $this->createWorldPropertyPlotPhotoUploadUrlRequest($plot_id);
+        $request = $this->createWorldPropertyPlotPhotoUploadUrlRequest($plot_id, $create_world_property_plot_photo_upload_url_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -34912,13 +36693,14 @@ class WorldApi
      * A presigned upload for a plot&#39;s photo (WebP/PNG/JPEG, up to 4 MB): PUT the image to uploadUrl with the same Content-Type and exact Content-Length, then store publicUrl with PUT .../photo.
      *
      * @param  string $plot_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPropertyPlotPhotoUploadUrlRequest $create_world_property_plot_photo_upload_url_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPropertyPlotPhotoUploadUrlAsync($plot_id)
+    public function createWorldPropertyPlotPhotoUploadUrlAsync($plot_id, $create_world_property_plot_photo_upload_url_request)
     {
-        return $this->createWorldPropertyPlotPhotoUploadUrlAsyncWithHttpInfo($plot_id)
+        return $this->createWorldPropertyPlotPhotoUploadUrlAsyncWithHttpInfo($plot_id, $create_world_property_plot_photo_upload_url_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -34932,14 +36714,15 @@ class WorldApi
      * A presigned upload for a plot&#39;s photo (WebP/PNG/JPEG, up to 4 MB): PUT the image to uploadUrl with the same Content-Type and exact Content-Length, then store publicUrl with PUT .../photo.
      *
      * @param  string $plot_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPropertyPlotPhotoUploadUrlRequest $create_world_property_plot_photo_upload_url_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPropertyPlotPhotoUploadUrlAsyncWithHttpInfo($plot_id)
+    public function createWorldPropertyPlotPhotoUploadUrlAsyncWithHttpInfo($plot_id, $create_world_property_plot_photo_upload_url_request)
     {
         $returnType = '\Crossly\Model\World\CreateWorldPropertyPlotPhotoUploadUrlResponse';
-        $request = $this->createWorldPropertyPlotPhotoUploadUrlRequest($plot_id);
+        $request = $this->createWorldPropertyPlotPhotoUploadUrlRequest($plot_id, $create_world_property_plot_photo_upload_url_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -34978,16 +36761,23 @@ class WorldApi
      * Create request for operation 'createWorldPropertyPlotPhotoUploadUrl'
      *
      * @param  string $plot_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPropertyPlotPhotoUploadUrlRequest $create_world_property_plot_photo_upload_url_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldPropertyPlotPhotoUploadUrlRequest($plot_id)
+    public function createWorldPropertyPlotPhotoUploadUrlRequest($plot_id, $create_world_property_plot_photo_upload_url_request)
     {
         // verify the required parameter 'plot_id' is set
         if ($plot_id === null || (is_array($plot_id) && count($plot_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $plot_id when calling createWorldPropertyPlotPhotoUploadUrl'
+            );
+        }
+        // verify the required parameter 'create_world_property_plot_photo_upload_url_request' is set
+        if ($create_world_property_plot_photo_upload_url_request === null || (is_array($create_world_property_plot_photo_upload_url_request) && count($create_world_property_plot_photo_upload_url_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_property_plot_photo_upload_url_request when calling createWorldPropertyPlotPhotoUploadUrl'
             );
         }
 
@@ -35017,12 +36807,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_property_plot_photo_upload_url_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_property_plot_photo_upload_url_request));
+            } else {
+                $httpBody = $create_world_property_plot_photo_upload_url_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -35077,14 +36873,15 @@ class WorldApi
      * Stand one of your showrooms on a plot you own or rent.
      *
      * @param  string $plot_id plot_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPropertyPlotShowroomRequest $create_world_property_plot_showroom_request create_world_property_plot_showroom_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldPropertyPlotShowroomResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldPropertyPlotShowroom($plot_id)
+    public function createWorldPropertyPlotShowroom($plot_id, $create_world_property_plot_showroom_request)
     {
-        list($response) = $this->createWorldPropertyPlotShowroomWithHttpInfo($plot_id);
+        list($response) = $this->createWorldPropertyPlotShowroomWithHttpInfo($plot_id, $create_world_property_plot_showroom_request);
         return $response;
     }
 
@@ -35094,14 +36891,15 @@ class WorldApi
      * Stand one of your showrooms on a plot you own or rent.
      *
      * @param  string $plot_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPropertyPlotShowroomRequest $create_world_property_plot_showroom_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldPropertyPlotShowroomResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldPropertyPlotShowroomWithHttpInfo($plot_id)
+    public function createWorldPropertyPlotShowroomWithHttpInfo($plot_id, $create_world_property_plot_showroom_request)
     {
-        $request = $this->createWorldPropertyPlotShowroomRequest($plot_id);
+        $request = $this->createWorldPropertyPlotShowroomRequest($plot_id, $create_world_property_plot_showroom_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -35307,13 +37105,14 @@ class WorldApi
      * Stand one of your showrooms on a plot you own or rent.
      *
      * @param  string $plot_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPropertyPlotShowroomRequest $create_world_property_plot_showroom_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPropertyPlotShowroomAsync($plot_id)
+    public function createWorldPropertyPlotShowroomAsync($plot_id, $create_world_property_plot_showroom_request)
     {
-        return $this->createWorldPropertyPlotShowroomAsyncWithHttpInfo($plot_id)
+        return $this->createWorldPropertyPlotShowroomAsyncWithHttpInfo($plot_id, $create_world_property_plot_showroom_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -35327,14 +37126,15 @@ class WorldApi
      * Stand one of your showrooms on a plot you own or rent.
      *
      * @param  string $plot_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPropertyPlotShowroomRequest $create_world_property_plot_showroom_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPropertyPlotShowroomAsyncWithHttpInfo($plot_id)
+    public function createWorldPropertyPlotShowroomAsyncWithHttpInfo($plot_id, $create_world_property_plot_showroom_request)
     {
         $returnType = '\Crossly\Model\World\CreateWorldPropertyPlotShowroomResponse';
-        $request = $this->createWorldPropertyPlotShowroomRequest($plot_id);
+        $request = $this->createWorldPropertyPlotShowroomRequest($plot_id, $create_world_property_plot_showroom_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -35373,16 +37173,23 @@ class WorldApi
      * Create request for operation 'createWorldPropertyPlotShowroom'
      *
      * @param  string $plot_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPropertyPlotShowroomRequest $create_world_property_plot_showroom_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldPropertyPlotShowroomRequest($plot_id)
+    public function createWorldPropertyPlotShowroomRequest($plot_id, $create_world_property_plot_showroom_request)
     {
         // verify the required parameter 'plot_id' is set
         if ($plot_id === null || (is_array($plot_id) && count($plot_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $plot_id when calling createWorldPropertyPlotShowroom'
+            );
+        }
+        // verify the required parameter 'create_world_property_plot_showroom_request' is set
+        if ($create_world_property_plot_showroom_request === null || (is_array($create_world_property_plot_showroom_request) && count($create_world_property_plot_showroom_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_property_plot_showroom_request when calling createWorldPropertyPlotShowroom'
             );
         }
 
@@ -35412,12 +37219,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_property_plot_showroom_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_property_plot_showroom_request));
+            } else {
+                $httpBody = $create_world_property_plot_showroom_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -35471,14 +37284,15 @@ class WorldApi
      *
      * Ban someone owner-wide or from one showroom.
      *
+     * @param  \Crossly\Model\World\CreateWorldPropertyTrespassedRequest $create_world_property_trespassed_request create_world_property_trespassed_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\ListWorldPropertyTrespassedResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldPropertyTrespassed()
+    public function createWorldPropertyTrespassed($create_world_property_trespassed_request)
     {
-        list($response) = $this->createWorldPropertyTrespassedWithHttpInfo();
+        list($response) = $this->createWorldPropertyTrespassedWithHttpInfo($create_world_property_trespassed_request);
         return $response;
     }
 
@@ -35487,14 +37301,15 @@ class WorldApi
      *
      * Ban someone owner-wide or from one showroom.
      *
+     * @param  \Crossly\Model\World\CreateWorldPropertyTrespassedRequest $create_world_property_trespassed_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\ListWorldPropertyTrespassedResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldPropertyTrespassedWithHttpInfo()
+    public function createWorldPropertyTrespassedWithHttpInfo($create_world_property_trespassed_request)
     {
-        $request = $this->createWorldPropertyTrespassedRequest();
+        $request = $this->createWorldPropertyTrespassedRequest($create_world_property_trespassed_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -35699,13 +37514,14 @@ class WorldApi
      *
      * Ban someone owner-wide or from one showroom.
      *
+     * @param  \Crossly\Model\World\CreateWorldPropertyTrespassedRequest $create_world_property_trespassed_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPropertyTrespassedAsync()
+    public function createWorldPropertyTrespassedAsync($create_world_property_trespassed_request)
     {
-        return $this->createWorldPropertyTrespassedAsyncWithHttpInfo()
+        return $this->createWorldPropertyTrespassedAsyncWithHttpInfo($create_world_property_trespassed_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -35718,14 +37534,15 @@ class WorldApi
      *
      * Ban someone owner-wide or from one showroom.
      *
+     * @param  \Crossly\Model\World\CreateWorldPropertyTrespassedRequest $create_world_property_trespassed_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPropertyTrespassedAsyncWithHttpInfo()
+    public function createWorldPropertyTrespassedAsyncWithHttpInfo($create_world_property_trespassed_request)
     {
         $returnType = '\Crossly\Model\World\ListWorldPropertyTrespassedResponse';
-        $request = $this->createWorldPropertyTrespassedRequest();
+        $request = $this->createWorldPropertyTrespassedRequest($create_world_property_trespassed_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -35763,12 +37580,19 @@ class WorldApi
     /**
      * Create request for operation 'createWorldPropertyTrespassed'
      *
+     * @param  \Crossly\Model\World\CreateWorldPropertyTrespassedRequest $create_world_property_trespassed_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldPropertyTrespassedRequest()
+    public function createWorldPropertyTrespassedRequest($create_world_property_trespassed_request)
     {
+        // verify the required parameter 'create_world_property_trespassed_request' is set
+        if ($create_world_property_trespassed_request === null || (is_array($create_world_property_trespassed_request) && count($create_world_property_trespassed_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_property_trespassed_request when calling createWorldPropertyTrespassed'
+            );
+        }
 
         $resourcePath = '/v1/world/property/trespassed';
         $formParams = [];
@@ -35788,12 +37612,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_property_trespassed_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_property_trespassed_request));
+            } else {
+                $httpBody = $create_world_property_trespassed_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -35847,14 +37677,15 @@ class WorldApi
      *
      * Open a Space (sellers only, at most two): slug, name, venue, optional membership and about.
      *
+     * @param  \Crossly\Model\World\CreateWorldSpaceRequest $create_world_space_request create_world_space_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldSpaceResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldSpace()
+    public function createWorldSpace($create_world_space_request)
     {
-        list($response) = $this->createWorldSpaceWithHttpInfo();
+        list($response) = $this->createWorldSpaceWithHttpInfo($create_world_space_request);
         return $response;
     }
 
@@ -35863,14 +37694,15 @@ class WorldApi
      *
      * Open a Space (sellers only, at most two): slug, name, venue, optional membership and about.
      *
+     * @param  \Crossly\Model\World\CreateWorldSpaceRequest $create_world_space_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldSpaceResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldSpaceWithHttpInfo()
+    public function createWorldSpaceWithHttpInfo($create_world_space_request)
     {
-        $request = $this->createWorldSpaceRequest();
+        $request = $this->createWorldSpaceRequest($create_world_space_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -36075,13 +37907,14 @@ class WorldApi
      *
      * Open a Space (sellers only, at most two): slug, name, venue, optional membership and about.
      *
+     * @param  \Crossly\Model\World\CreateWorldSpaceRequest $create_world_space_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldSpaceAsync()
+    public function createWorldSpaceAsync($create_world_space_request)
     {
-        return $this->createWorldSpaceAsyncWithHttpInfo()
+        return $this->createWorldSpaceAsyncWithHttpInfo($create_world_space_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -36094,14 +37927,15 @@ class WorldApi
      *
      * Open a Space (sellers only, at most two): slug, name, venue, optional membership and about.
      *
+     * @param  \Crossly\Model\World\CreateWorldSpaceRequest $create_world_space_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldSpaceAsyncWithHttpInfo()
+    public function createWorldSpaceAsyncWithHttpInfo($create_world_space_request)
     {
         $returnType = '\Crossly\Model\World\CreateWorldSpaceResponse';
-        $request = $this->createWorldSpaceRequest();
+        $request = $this->createWorldSpaceRequest($create_world_space_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -36139,12 +37973,19 @@ class WorldApi
     /**
      * Create request for operation 'createWorldSpace'
      *
+     * @param  \Crossly\Model\World\CreateWorldSpaceRequest $create_world_space_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldSpaceRequest()
+    public function createWorldSpaceRequest($create_world_space_request)
     {
+        // verify the required parameter 'create_world_space_request' is set
+        if ($create_world_space_request === null || (is_array($create_world_space_request) && count($create_world_space_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_space_request when calling createWorldSpace'
+            );
+        }
 
         $resourcePath = '/v1/world/spaces';
         $formParams = [];
@@ -36164,12 +38005,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_space_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_space_request));
+            } else {
+                $httpBody = $create_world_space_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -36224,14 +38071,15 @@ class WorldApi
      * As host or co-host, put an event on: title, kind, optional about, ISO start and end with offset.
      *
      * @param  string $slug slug (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceEventRequest $create_world_space_event_request create_world_space_event_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldSpaceEventResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldSpaceEvent($slug)
+    public function createWorldSpaceEvent($slug, $create_world_space_event_request)
     {
-        list($response) = $this->createWorldSpaceEventWithHttpInfo($slug);
+        list($response) = $this->createWorldSpaceEventWithHttpInfo($slug, $create_world_space_event_request);
         return $response;
     }
 
@@ -36241,14 +38089,15 @@ class WorldApi
      * As host or co-host, put an event on: title, kind, optional about, ISO start and end with offset.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceEventRequest $create_world_space_event_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldSpaceEventResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldSpaceEventWithHttpInfo($slug)
+    public function createWorldSpaceEventWithHttpInfo($slug, $create_world_space_event_request)
     {
-        $request = $this->createWorldSpaceEventRequest($slug);
+        $request = $this->createWorldSpaceEventRequest($slug, $create_world_space_event_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -36454,13 +38303,14 @@ class WorldApi
      * As host or co-host, put an event on: title, kind, optional about, ISO start and end with offset.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceEventRequest $create_world_space_event_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldSpaceEventAsync($slug)
+    public function createWorldSpaceEventAsync($slug, $create_world_space_event_request)
     {
-        return $this->createWorldSpaceEventAsyncWithHttpInfo($slug)
+        return $this->createWorldSpaceEventAsyncWithHttpInfo($slug, $create_world_space_event_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -36474,14 +38324,15 @@ class WorldApi
      * As host or co-host, put an event on: title, kind, optional about, ISO start and end with offset.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceEventRequest $create_world_space_event_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldSpaceEventAsyncWithHttpInfo($slug)
+    public function createWorldSpaceEventAsyncWithHttpInfo($slug, $create_world_space_event_request)
     {
         $returnType = '\Crossly\Model\World\CreateWorldSpaceEventResponse';
-        $request = $this->createWorldSpaceEventRequest($slug);
+        $request = $this->createWorldSpaceEventRequest($slug, $create_world_space_event_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -36520,16 +38371,23 @@ class WorldApi
      * Create request for operation 'createWorldSpaceEvent'
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceEventRequest $create_world_space_event_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldSpaceEventRequest($slug)
+    public function createWorldSpaceEventRequest($slug, $create_world_space_event_request)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $slug when calling createWorldSpaceEvent'
+            );
+        }
+        // verify the required parameter 'create_world_space_event_request' is set
+        if ($create_world_space_event_request === null || (is_array($create_world_space_event_request) && count($create_world_space_event_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_space_event_request when calling createWorldSpaceEvent'
             );
         }
 
@@ -36559,12 +38417,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_space_event_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_space_event_request));
+            } else {
+                $httpBody = $create_world_space_event_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -36620,14 +38484,15 @@ class WorldApi
      *
      * @param  string $slug slug (required)
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceEventRsvpRequest $create_world_space_event_rsvp_request create_world_space_event_rsvp_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldSpaceEventRsvpResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldSpaceEventRsvp($slug, $id)
+    public function createWorldSpaceEventRsvp($slug, $id, $create_world_space_event_rsvp_request)
     {
-        list($response) = $this->createWorldSpaceEventRsvpWithHttpInfo($slug, $id);
+        list($response) = $this->createWorldSpaceEventRsvpWithHttpInfo($slug, $id, $create_world_space_event_rsvp_request);
         return $response;
     }
 
@@ -36638,14 +38503,15 @@ class WorldApi
      *
      * @param  string $slug (required)
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceEventRsvpRequest $create_world_space_event_rsvp_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldSpaceEventRsvpResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldSpaceEventRsvpWithHttpInfo($slug, $id)
+    public function createWorldSpaceEventRsvpWithHttpInfo($slug, $id, $create_world_space_event_rsvp_request)
     {
-        $request = $this->createWorldSpaceEventRsvpRequest($slug, $id);
+        $request = $this->createWorldSpaceEventRsvpRequest($slug, $id, $create_world_space_event_rsvp_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -36852,13 +38718,14 @@ class WorldApi
      *
      * @param  string $slug (required)
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceEventRsvpRequest $create_world_space_event_rsvp_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldSpaceEventRsvpAsync($slug, $id)
+    public function createWorldSpaceEventRsvpAsync($slug, $id, $create_world_space_event_rsvp_request)
     {
-        return $this->createWorldSpaceEventRsvpAsyncWithHttpInfo($slug, $id)
+        return $this->createWorldSpaceEventRsvpAsyncWithHttpInfo($slug, $id, $create_world_space_event_rsvp_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -36873,14 +38740,15 @@ class WorldApi
      *
      * @param  string $slug (required)
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceEventRsvpRequest $create_world_space_event_rsvp_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldSpaceEventRsvpAsyncWithHttpInfo($slug, $id)
+    public function createWorldSpaceEventRsvpAsyncWithHttpInfo($slug, $id, $create_world_space_event_rsvp_request)
     {
         $returnType = '\Crossly\Model\World\CreateWorldSpaceEventRsvpResponse';
-        $request = $this->createWorldSpaceEventRsvpRequest($slug, $id);
+        $request = $this->createWorldSpaceEventRsvpRequest($slug, $id, $create_world_space_event_rsvp_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -36920,11 +38788,12 @@ class WorldApi
      *
      * @param  string $slug (required)
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceEventRsvpRequest $create_world_space_event_rsvp_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldSpaceEventRsvpRequest($slug, $id)
+    public function createWorldSpaceEventRsvpRequest($slug, $id, $create_world_space_event_rsvp_request)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
@@ -36936,6 +38805,12 @@ class WorldApi
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createWorldSpaceEventRsvp'
+            );
+        }
+        // verify the required parameter 'create_world_space_event_rsvp_request' is set
+        if ($create_world_space_event_rsvp_request === null || (is_array($create_world_space_event_rsvp_request) && count($create_world_space_event_rsvp_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_space_event_rsvp_request when calling createWorldSpaceEventRsvp'
             );
         }
 
@@ -36973,12 +38848,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_space_event_rsvp_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_space_event_rsvp_request));
+            } else {
+                $httpBody = $create_world_space_event_rsvp_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -37033,14 +38914,15 @@ class WorldApi
      * Invite somebody (userId) to a Space.
      *
      * @param  string $slug slug (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request user_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldSpaceInviteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldSpaceInvite($slug)
+    public function createWorldSpaceInvite($slug, $user_id_request)
     {
-        list($response) = $this->createWorldSpaceInviteWithHttpInfo($slug);
+        list($response) = $this->createWorldSpaceInviteWithHttpInfo($slug, $user_id_request);
         return $response;
     }
 
@@ -37050,14 +38932,15 @@ class WorldApi
      * Invite somebody (userId) to a Space.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldSpaceInviteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldSpaceInviteWithHttpInfo($slug)
+    public function createWorldSpaceInviteWithHttpInfo($slug, $user_id_request)
     {
-        $request = $this->createWorldSpaceInviteRequest($slug);
+        $request = $this->createWorldSpaceInviteRequest($slug, $user_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -37263,13 +39146,14 @@ class WorldApi
      * Invite somebody (userId) to a Space.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldSpaceInviteAsync($slug)
+    public function createWorldSpaceInviteAsync($slug, $user_id_request)
     {
-        return $this->createWorldSpaceInviteAsyncWithHttpInfo($slug)
+        return $this->createWorldSpaceInviteAsyncWithHttpInfo($slug, $user_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -37283,14 +39167,15 @@ class WorldApi
      * Invite somebody (userId) to a Space.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldSpaceInviteAsyncWithHttpInfo($slug)
+    public function createWorldSpaceInviteAsyncWithHttpInfo($slug, $user_id_request)
     {
         $returnType = '\Crossly\Model\World\CreateWorldSpaceInviteResponse';
-        $request = $this->createWorldSpaceInviteRequest($slug);
+        $request = $this->createWorldSpaceInviteRequest($slug, $user_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -37329,16 +39214,23 @@ class WorldApi
      * Create request for operation 'createWorldSpaceInvite'
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\Common\UserIdRequest $user_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldSpaceInviteRequest($slug)
+    public function createWorldSpaceInviteRequest($slug, $user_id_request)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $slug when calling createWorldSpaceInvite'
+            );
+        }
+        // verify the required parameter 'user_id_request' is set
+        if ($user_id_request === null || (is_array($user_id_request) && count($user_id_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $user_id_request when calling createWorldSpaceInvite'
             );
         }
 
@@ -37368,12 +39260,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($user_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($user_id_request));
+            } else {
+                $httpBody = $user_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -38219,14 +40117,15 @@ class WorldApi
      *
      * @param  string $slug slug (required)
      * @param  string $user_id user_id (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceRequestByUserIdRequest $create_world_space_request_by_user_id_request create_world_space_request_by_user_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldSpaceRequestByUserIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldSpaceRequestByUserId($slug, $user_id)
+    public function createWorldSpaceRequestByUserId($slug, $user_id, $create_world_space_request_by_user_id_request)
     {
-        list($response) = $this->createWorldSpaceRequestByUserIdWithHttpInfo($slug, $user_id);
+        list($response) = $this->createWorldSpaceRequestByUserIdWithHttpInfo($slug, $user_id, $create_world_space_request_by_user_id_request);
         return $response;
     }
 
@@ -38237,14 +40136,15 @@ class WorldApi
      *
      * @param  string $slug (required)
      * @param  string $user_id (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceRequestByUserIdRequest $create_world_space_request_by_user_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldSpaceRequestByUserIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldSpaceRequestByUserIdWithHttpInfo($slug, $user_id)
+    public function createWorldSpaceRequestByUserIdWithHttpInfo($slug, $user_id, $create_world_space_request_by_user_id_request)
     {
-        $request = $this->createWorldSpaceRequestByUserIdRequest($slug, $user_id);
+        $request = $this->createWorldSpaceRequestByUserIdRequest($slug, $user_id, $create_world_space_request_by_user_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -38451,13 +40351,14 @@ class WorldApi
      *
      * @param  string $slug (required)
      * @param  string $user_id (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceRequestByUserIdRequest $create_world_space_request_by_user_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldSpaceRequestByUserIdAsync($slug, $user_id)
+    public function createWorldSpaceRequestByUserIdAsync($slug, $user_id, $create_world_space_request_by_user_id_request)
     {
-        return $this->createWorldSpaceRequestByUserIdAsyncWithHttpInfo($slug, $user_id)
+        return $this->createWorldSpaceRequestByUserIdAsyncWithHttpInfo($slug, $user_id, $create_world_space_request_by_user_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -38472,14 +40373,15 @@ class WorldApi
      *
      * @param  string $slug (required)
      * @param  string $user_id (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceRequestByUserIdRequest $create_world_space_request_by_user_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldSpaceRequestByUserIdAsyncWithHttpInfo($slug, $user_id)
+    public function createWorldSpaceRequestByUserIdAsyncWithHttpInfo($slug, $user_id, $create_world_space_request_by_user_id_request)
     {
         $returnType = '\Crossly\Model\World\CreateWorldSpaceRequestByUserIdResponse';
-        $request = $this->createWorldSpaceRequestByUserIdRequest($slug, $user_id);
+        $request = $this->createWorldSpaceRequestByUserIdRequest($slug, $user_id, $create_world_space_request_by_user_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -38519,11 +40421,12 @@ class WorldApi
      *
      * @param  string $slug (required)
      * @param  string $user_id (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceRequestByUserIdRequest $create_world_space_request_by_user_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldSpaceRequestByUserIdRequest($slug, $user_id)
+    public function createWorldSpaceRequestByUserIdRequest($slug, $user_id, $create_world_space_request_by_user_id_request)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
@@ -38535,6 +40438,12 @@ class WorldApi
         if ($user_id === null || (is_array($user_id) && count($user_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $user_id when calling createWorldSpaceRequestByUserId'
+            );
+        }
+        // verify the required parameter 'create_world_space_request_by_user_id_request' is set
+        if ($create_world_space_request_by_user_id_request === null || (is_array($create_world_space_request_by_user_id_request) && count($create_world_space_request_by_user_id_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_space_request_by_user_id_request when calling createWorldSpaceRequestByUserId'
             );
         }
 
@@ -38572,12 +40481,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_space_request_by_user_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_space_request_by_user_id_request));
+            } else {
+                $httpBody = $create_world_space_request_by_user_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -38632,14 +40547,15 @@ class WorldApi
      * As host, make a member a co-host or back to a member.
      *
      * @param  string $slug slug (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceRoleRequest $create_world_space_role_request create_world_space_role_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldSpaceRoleResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldSpaceRole($slug)
+    public function createWorldSpaceRole($slug, $create_world_space_role_request)
     {
-        list($response) = $this->createWorldSpaceRoleWithHttpInfo($slug);
+        list($response) = $this->createWorldSpaceRoleWithHttpInfo($slug, $create_world_space_role_request);
         return $response;
     }
 
@@ -38649,14 +40565,15 @@ class WorldApi
      * As host, make a member a co-host or back to a member.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceRoleRequest $create_world_space_role_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldSpaceRoleResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldSpaceRoleWithHttpInfo($slug)
+    public function createWorldSpaceRoleWithHttpInfo($slug, $create_world_space_role_request)
     {
-        $request = $this->createWorldSpaceRoleRequest($slug);
+        $request = $this->createWorldSpaceRoleRequest($slug, $create_world_space_role_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -38862,13 +40779,14 @@ class WorldApi
      * As host, make a member a co-host or back to a member.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceRoleRequest $create_world_space_role_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldSpaceRoleAsync($slug)
+    public function createWorldSpaceRoleAsync($slug, $create_world_space_role_request)
     {
-        return $this->createWorldSpaceRoleAsyncWithHttpInfo($slug)
+        return $this->createWorldSpaceRoleAsyncWithHttpInfo($slug, $create_world_space_role_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -38882,14 +40800,15 @@ class WorldApi
      * As host, make a member a co-host or back to a member.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceRoleRequest $create_world_space_role_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldSpaceRoleAsyncWithHttpInfo($slug)
+    public function createWorldSpaceRoleAsyncWithHttpInfo($slug, $create_world_space_role_request)
     {
         $returnType = '\Crossly\Model\World\CreateWorldSpaceRoleResponse';
-        $request = $this->createWorldSpaceRoleRequest($slug);
+        $request = $this->createWorldSpaceRoleRequest($slug, $create_world_space_role_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -38928,16 +40847,23 @@ class WorldApi
      * Create request for operation 'createWorldSpaceRole'
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceRoleRequest $create_world_space_role_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldSpaceRoleRequest($slug)
+    public function createWorldSpaceRoleRequest($slug, $create_world_space_role_request)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $slug when calling createWorldSpaceRole'
+            );
+        }
+        // verify the required parameter 'create_world_space_role_request' is set
+        if ($create_world_space_role_request === null || (is_array($create_world_space_role_request) && count($create_world_space_role_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_space_role_request when calling createWorldSpaceRole'
             );
         }
 
@@ -38967,12 +40893,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_space_role_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_space_role_request));
+            } else {
+                $httpBody = $create_world_space_role_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -39027,14 +40959,15 @@ class WorldApi
      * Accept or decline an application.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffApplicationDecideRequest $create_world_staff_application_decide_request create_world_staff_application_decide_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldStaffApplicationDecideResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldStaffApplicationDecide($id)
+    public function createWorldStaffApplicationDecide($id, $create_world_staff_application_decide_request)
     {
-        list($response) = $this->createWorldStaffApplicationDecideWithHttpInfo($id);
+        list($response) = $this->createWorldStaffApplicationDecideWithHttpInfo($id, $create_world_staff_application_decide_request);
         return $response;
     }
 
@@ -39044,14 +40977,15 @@ class WorldApi
      * Accept or decline an application.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffApplicationDecideRequest $create_world_staff_application_decide_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldStaffApplicationDecideResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldStaffApplicationDecideWithHttpInfo($id)
+    public function createWorldStaffApplicationDecideWithHttpInfo($id, $create_world_staff_application_decide_request)
     {
-        $request = $this->createWorldStaffApplicationDecideRequest($id);
+        $request = $this->createWorldStaffApplicationDecideRequest($id, $create_world_staff_application_decide_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -39257,13 +41191,14 @@ class WorldApi
      * Accept or decline an application.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffApplicationDecideRequest $create_world_staff_application_decide_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldStaffApplicationDecideAsync($id)
+    public function createWorldStaffApplicationDecideAsync($id, $create_world_staff_application_decide_request)
     {
-        return $this->createWorldStaffApplicationDecideAsyncWithHttpInfo($id)
+        return $this->createWorldStaffApplicationDecideAsyncWithHttpInfo($id, $create_world_staff_application_decide_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -39277,14 +41212,15 @@ class WorldApi
      * Accept or decline an application.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffApplicationDecideRequest $create_world_staff_application_decide_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldStaffApplicationDecideAsyncWithHttpInfo($id)
+    public function createWorldStaffApplicationDecideAsyncWithHttpInfo($id, $create_world_staff_application_decide_request)
     {
         $returnType = '\Crossly\Model\World\CreateWorldStaffApplicationDecideResponse';
-        $request = $this->createWorldStaffApplicationDecideRequest($id);
+        $request = $this->createWorldStaffApplicationDecideRequest($id, $create_world_staff_application_decide_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -39323,16 +41259,23 @@ class WorldApi
      * Create request for operation 'createWorldStaffApplicationDecide'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffApplicationDecideRequest $create_world_staff_application_decide_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldStaffApplicationDecideRequest($id)
+    public function createWorldStaffApplicationDecideRequest($id, $create_world_staff_application_decide_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createWorldStaffApplicationDecide'
+            );
+        }
+        // verify the required parameter 'create_world_staff_application_decide_request' is set
+        if ($create_world_staff_application_decide_request === null || (is_array($create_world_staff_application_decide_request) && count($create_world_staff_application_decide_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_staff_application_decide_request when calling createWorldStaffApplicationDecide'
             );
         }
 
@@ -39362,12 +41305,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_staff_application_decide_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_staff_application_decide_request));
+            } else {
+                $httpBody = $create_world_staff_application_decide_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -39422,14 +41371,15 @@ class WorldApi
      * Rate the worker of one of your seats.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffAssignmentRateWorkerRequest $create_world_staff_assignment_rate_worker_request create_world_staff_assignment_rate_worker_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldStaffAssignmentRateWorkerResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldStaffAssignmentRateWorker($id)
+    public function createWorldStaffAssignmentRateWorker($id, $create_world_staff_assignment_rate_worker_request)
     {
-        list($response) = $this->createWorldStaffAssignmentRateWorkerWithHttpInfo($id);
+        list($response) = $this->createWorldStaffAssignmentRateWorkerWithHttpInfo($id, $create_world_staff_assignment_rate_worker_request);
         return $response;
     }
 
@@ -39439,14 +41389,15 @@ class WorldApi
      * Rate the worker of one of your seats.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffAssignmentRateWorkerRequest $create_world_staff_assignment_rate_worker_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldStaffAssignmentRateWorkerResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldStaffAssignmentRateWorkerWithHttpInfo($id)
+    public function createWorldStaffAssignmentRateWorkerWithHttpInfo($id, $create_world_staff_assignment_rate_worker_request)
     {
-        $request = $this->createWorldStaffAssignmentRateWorkerRequest($id);
+        $request = $this->createWorldStaffAssignmentRateWorkerRequest($id, $create_world_staff_assignment_rate_worker_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -39652,13 +41603,14 @@ class WorldApi
      * Rate the worker of one of your seats.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffAssignmentRateWorkerRequest $create_world_staff_assignment_rate_worker_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldStaffAssignmentRateWorkerAsync($id)
+    public function createWorldStaffAssignmentRateWorkerAsync($id, $create_world_staff_assignment_rate_worker_request)
     {
-        return $this->createWorldStaffAssignmentRateWorkerAsyncWithHttpInfo($id)
+        return $this->createWorldStaffAssignmentRateWorkerAsyncWithHttpInfo($id, $create_world_staff_assignment_rate_worker_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -39672,14 +41624,15 @@ class WorldApi
      * Rate the worker of one of your seats.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffAssignmentRateWorkerRequest $create_world_staff_assignment_rate_worker_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldStaffAssignmentRateWorkerAsyncWithHttpInfo($id)
+    public function createWorldStaffAssignmentRateWorkerAsyncWithHttpInfo($id, $create_world_staff_assignment_rate_worker_request)
     {
         $returnType = '\Crossly\Model\World\CreateWorldStaffAssignmentRateWorkerResponse';
-        $request = $this->createWorldStaffAssignmentRateWorkerRequest($id);
+        $request = $this->createWorldStaffAssignmentRateWorkerRequest($id, $create_world_staff_assignment_rate_worker_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -39718,16 +41671,23 @@ class WorldApi
      * Create request for operation 'createWorldStaffAssignmentRateWorker'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffAssignmentRateWorkerRequest $create_world_staff_assignment_rate_worker_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldStaffAssignmentRateWorkerRequest($id)
+    public function createWorldStaffAssignmentRateWorkerRequest($id, $create_world_staff_assignment_rate_worker_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createWorldStaffAssignmentRateWorker'
+            );
+        }
+        // verify the required parameter 'create_world_staff_assignment_rate_worker_request' is set
+        if ($create_world_staff_assignment_rate_worker_request === null || (is_array($create_world_staff_assignment_rate_worker_request) && count($create_world_staff_assignment_rate_worker_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_staff_assignment_rate_worker_request when calling createWorldStaffAssignmentRateWorker'
             );
         }
 
@@ -39757,12 +41717,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_staff_assignment_rate_worker_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_staff_assignment_rate_worker_request));
+            } else {
+                $httpBody = $create_world_staff_assignment_rate_worker_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -39816,14 +41782,15 @@ class WorldApi
      *
      * Post a job: a showroom, stall or convention, pay, recurrence and rules.
      *
+     * @param  \Crossly\Model\World\CreateWorldStaffPostingRequest $create_world_staff_posting_request create_world_staff_posting_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WorldStaffPostingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldStaffPosting()
+    public function createWorldStaffPosting($create_world_staff_posting_request)
     {
-        list($response) = $this->createWorldStaffPostingWithHttpInfo();
+        list($response) = $this->createWorldStaffPostingWithHttpInfo($create_world_staff_posting_request);
         return $response;
     }
 
@@ -39832,14 +41799,15 @@ class WorldApi
      *
      * Post a job: a showroom, stall or convention, pay, recurrence and rules.
      *
+     * @param  \Crossly\Model\World\CreateWorldStaffPostingRequest $create_world_staff_posting_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WorldStaffPostingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldStaffPostingWithHttpInfo()
+    public function createWorldStaffPostingWithHttpInfo($create_world_staff_posting_request)
     {
-        $request = $this->createWorldStaffPostingRequest();
+        $request = $this->createWorldStaffPostingRequest($create_world_staff_posting_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -40044,13 +42012,14 @@ class WorldApi
      *
      * Post a job: a showroom, stall or convention, pay, recurrence and rules.
      *
+     * @param  \Crossly\Model\World\CreateWorldStaffPostingRequest $create_world_staff_posting_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldStaffPostingAsync()
+    public function createWorldStaffPostingAsync($create_world_staff_posting_request)
     {
-        return $this->createWorldStaffPostingAsyncWithHttpInfo()
+        return $this->createWorldStaffPostingAsyncWithHttpInfo($create_world_staff_posting_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -40063,14 +42032,15 @@ class WorldApi
      *
      * Post a job: a showroom, stall or convention, pay, recurrence and rules.
      *
+     * @param  \Crossly\Model\World\CreateWorldStaffPostingRequest $create_world_staff_posting_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldStaffPostingAsyncWithHttpInfo()
+    public function createWorldStaffPostingAsyncWithHttpInfo($create_world_staff_posting_request)
     {
         $returnType = '\Crossly\Model\Common\WorldStaffPostingResponse';
-        $request = $this->createWorldStaffPostingRequest();
+        $request = $this->createWorldStaffPostingRequest($create_world_staff_posting_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -40108,12 +42078,19 @@ class WorldApi
     /**
      * Create request for operation 'createWorldStaffPosting'
      *
+     * @param  \Crossly\Model\World\CreateWorldStaffPostingRequest $create_world_staff_posting_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldStaffPostingRequest()
+    public function createWorldStaffPostingRequest($create_world_staff_posting_request)
     {
+        // verify the required parameter 'create_world_staff_posting_request' is set
+        if ($create_world_staff_posting_request === null || (is_array($create_world_staff_posting_request) && count($create_world_staff_posting_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_staff_posting_request when calling createWorldStaffPosting'
+            );
+        }
 
         $resourcePath = '/v1/world/staff/postings';
         $formParams = [];
@@ -40133,12 +42110,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_staff_posting_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_staff_posting_request));
+            } else {
+                $httpBody = $create_world_staff_posting_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -40193,14 +42176,15 @@ class WorldApi
      * Open, pause or close a posting.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffPostingStatusRequest $create_world_staff_posting_status_request create_world_staff_posting_status_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WorldStaffPostingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldStaffPostingStatus($id)
+    public function createWorldStaffPostingStatus($id, $create_world_staff_posting_status_request)
     {
-        list($response) = $this->createWorldStaffPostingStatusWithHttpInfo($id);
+        list($response) = $this->createWorldStaffPostingStatusWithHttpInfo($id, $create_world_staff_posting_status_request);
         return $response;
     }
 
@@ -40210,14 +42194,15 @@ class WorldApi
      * Open, pause or close a posting.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffPostingStatusRequest $create_world_staff_posting_status_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WorldStaffPostingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldStaffPostingStatusWithHttpInfo($id)
+    public function createWorldStaffPostingStatusWithHttpInfo($id, $create_world_staff_posting_status_request)
     {
-        $request = $this->createWorldStaffPostingStatusRequest($id);
+        $request = $this->createWorldStaffPostingStatusRequest($id, $create_world_staff_posting_status_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -40423,13 +42408,14 @@ class WorldApi
      * Open, pause or close a posting.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffPostingStatusRequest $create_world_staff_posting_status_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldStaffPostingStatusAsync($id)
+    public function createWorldStaffPostingStatusAsync($id, $create_world_staff_posting_status_request)
     {
-        return $this->createWorldStaffPostingStatusAsyncWithHttpInfo($id)
+        return $this->createWorldStaffPostingStatusAsyncWithHttpInfo($id, $create_world_staff_posting_status_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -40443,14 +42429,15 @@ class WorldApi
      * Open, pause or close a posting.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffPostingStatusRequest $create_world_staff_posting_status_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldStaffPostingStatusAsyncWithHttpInfo($id)
+    public function createWorldStaffPostingStatusAsyncWithHttpInfo($id, $create_world_staff_posting_status_request)
     {
         $returnType = '\Crossly\Model\Common\WorldStaffPostingResponse';
-        $request = $this->createWorldStaffPostingStatusRequest($id);
+        $request = $this->createWorldStaffPostingStatusRequest($id, $create_world_staff_posting_status_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -40489,16 +42476,23 @@ class WorldApi
      * Create request for operation 'createWorldStaffPostingStatus'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffPostingStatusRequest $create_world_staff_posting_status_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldStaffPostingStatusRequest($id)
+    public function createWorldStaffPostingStatusRequest($id, $create_world_staff_posting_status_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createWorldStaffPostingStatus'
+            );
+        }
+        // verify the required parameter 'create_world_staff_posting_status_request' is set
+        if ($create_world_staff_posting_status_request === null || (is_array($create_world_staff_posting_status_request) && count($create_world_staff_posting_status_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_staff_posting_status_request when calling createWorldStaffPostingStatus'
             );
         }
 
@@ -40528,12 +42522,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_staff_posting_status_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_staff_posting_status_request));
+            } else {
+                $httpBody = $create_world_staff_posting_status_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -40585,34 +42585,36 @@ class WorldApi
     /**
      * Operation createWorldStreetOwnedUpkeepPay
      *
-     * Pay your street&#39;s upkeep forward.
+     * Pay your store&#39;s street upkeep forward.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldStreetOwnedUpkeepPayRequest $create_world_street_owned_upkeep_pay_request create_world_street_owned_upkeep_pay_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldStreetOwnedUpkeepPayResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldStreetOwnedUpkeepPay($id)
+    public function createWorldStreetOwnedUpkeepPay($id, $create_world_street_owned_upkeep_pay_request)
     {
-        list($response) = $this->createWorldStreetOwnedUpkeepPayWithHttpInfo($id);
+        list($response) = $this->createWorldStreetOwnedUpkeepPayWithHttpInfo($id, $create_world_street_owned_upkeep_pay_request);
         return $response;
     }
 
     /**
      * Operation createWorldStreetOwnedUpkeepPayWithHttpInfo
      *
-     * Pay your street&#39;s upkeep forward.
+     * Pay your store&#39;s street upkeep forward.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStreetOwnedUpkeepPayRequest $create_world_street_owned_upkeep_pay_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldStreetOwnedUpkeepPayResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldStreetOwnedUpkeepPayWithHttpInfo($id)
+    public function createWorldStreetOwnedUpkeepPayWithHttpInfo($id, $create_world_street_owned_upkeep_pay_request)
     {
-        $request = $this->createWorldStreetOwnedUpkeepPayRequest($id);
+        $request = $this->createWorldStreetOwnedUpkeepPayRequest($id, $create_world_street_owned_upkeep_pay_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -40815,16 +42817,17 @@ class WorldApi
     /**
      * Operation createWorldStreetOwnedUpkeepPayAsync
      *
-     * Pay your street&#39;s upkeep forward.
+     * Pay your store&#39;s street upkeep forward.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStreetOwnedUpkeepPayRequest $create_world_street_owned_upkeep_pay_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldStreetOwnedUpkeepPayAsync($id)
+    public function createWorldStreetOwnedUpkeepPayAsync($id, $create_world_street_owned_upkeep_pay_request)
     {
-        return $this->createWorldStreetOwnedUpkeepPayAsyncWithHttpInfo($id)
+        return $this->createWorldStreetOwnedUpkeepPayAsyncWithHttpInfo($id, $create_world_street_owned_upkeep_pay_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -40835,17 +42838,18 @@ class WorldApi
     /**
      * Operation createWorldStreetOwnedUpkeepPayAsyncWithHttpInfo
      *
-     * Pay your street&#39;s upkeep forward.
+     * Pay your store&#39;s street upkeep forward.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStreetOwnedUpkeepPayRequest $create_world_street_owned_upkeep_pay_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldStreetOwnedUpkeepPayAsyncWithHttpInfo($id)
+    public function createWorldStreetOwnedUpkeepPayAsyncWithHttpInfo($id, $create_world_street_owned_upkeep_pay_request)
     {
         $returnType = '\Crossly\Model\World\CreateWorldStreetOwnedUpkeepPayResponse';
-        $request = $this->createWorldStreetOwnedUpkeepPayRequest($id);
+        $request = $this->createWorldStreetOwnedUpkeepPayRequest($id, $create_world_street_owned_upkeep_pay_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -40884,16 +42888,23 @@ class WorldApi
      * Create request for operation 'createWorldStreetOwnedUpkeepPay'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStreetOwnedUpkeepPayRequest $create_world_street_owned_upkeep_pay_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldStreetOwnedUpkeepPayRequest($id)
+    public function createWorldStreetOwnedUpkeepPayRequest($id, $create_world_street_owned_upkeep_pay_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createWorldStreetOwnedUpkeepPay'
+            );
+        }
+        // verify the required parameter 'create_world_street_owned_upkeep_pay_request' is set
+        if ($create_world_street_owned_upkeep_pay_request === null || (is_array($create_world_street_owned_upkeep_pay_request) && count($create_world_street_owned_upkeep_pay_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_street_owned_upkeep_pay_request when calling createWorldStreetOwnedUpkeepPay'
             );
         }
 
@@ -40923,12 +42934,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_street_owned_upkeep_pay_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_street_owned_upkeep_pay_request));
+            } else {
+                $httpBody = $create_world_street_owned_upkeep_pay_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -41378,14 +43395,15 @@ class WorldApi
      * Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldWorkAssignmentRateEmployerRequest $create_world_work_assignment_rate_employer_request create_world_work_assignment_rate_employer_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldStaffAssignmentRateWorkerResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldWorkAssignmentRateEmployer($id)
+    public function createWorldWorkAssignmentRateEmployer($id, $create_world_work_assignment_rate_employer_request)
     {
-        list($response) = $this->createWorldWorkAssignmentRateEmployerWithHttpInfo($id);
+        list($response) = $this->createWorldWorkAssignmentRateEmployerWithHttpInfo($id, $create_world_work_assignment_rate_employer_request);
         return $response;
     }
 
@@ -41395,14 +43413,15 @@ class WorldApi
      * Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldWorkAssignmentRateEmployerRequest $create_world_work_assignment_rate_employer_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldStaffAssignmentRateWorkerResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldWorkAssignmentRateEmployerWithHttpInfo($id)
+    public function createWorldWorkAssignmentRateEmployerWithHttpInfo($id, $create_world_work_assignment_rate_employer_request)
     {
-        $request = $this->createWorldWorkAssignmentRateEmployerRequest($id);
+        $request = $this->createWorldWorkAssignmentRateEmployerRequest($id, $create_world_work_assignment_rate_employer_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -41608,13 +43627,14 @@ class WorldApi
      * Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldWorkAssignmentRateEmployerRequest $create_world_work_assignment_rate_employer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldWorkAssignmentRateEmployerAsync($id)
+    public function createWorldWorkAssignmentRateEmployerAsync($id, $create_world_work_assignment_rate_employer_request)
     {
-        return $this->createWorldWorkAssignmentRateEmployerAsyncWithHttpInfo($id)
+        return $this->createWorldWorkAssignmentRateEmployerAsyncWithHttpInfo($id, $create_world_work_assignment_rate_employer_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -41628,14 +43648,15 @@ class WorldApi
      * Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldWorkAssignmentRateEmployerRequest $create_world_work_assignment_rate_employer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldWorkAssignmentRateEmployerAsyncWithHttpInfo($id)
+    public function createWorldWorkAssignmentRateEmployerAsyncWithHttpInfo($id, $create_world_work_assignment_rate_employer_request)
     {
         $returnType = '\Crossly\Model\World\CreateWorldStaffAssignmentRateWorkerResponse';
-        $request = $this->createWorldWorkAssignmentRateEmployerRequest($id);
+        $request = $this->createWorldWorkAssignmentRateEmployerRequest($id, $create_world_work_assignment_rate_employer_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -41674,16 +43695,23 @@ class WorldApi
      * Create request for operation 'createWorldWorkAssignmentRateEmployer'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldWorkAssignmentRateEmployerRequest $create_world_work_assignment_rate_employer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldWorkAssignmentRateEmployerRequest($id)
+    public function createWorldWorkAssignmentRateEmployerRequest($id, $create_world_work_assignment_rate_employer_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createWorldWorkAssignmentRateEmployer'
+            );
+        }
+        // verify the required parameter 'create_world_work_assignment_rate_employer_request' is set
+        if ($create_world_work_assignment_rate_employer_request === null || (is_array($create_world_work_assignment_rate_employer_request) && count($create_world_work_assignment_rate_employer_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_work_assignment_rate_employer_request when calling createWorldWorkAssignmentRateEmployer'
             );
         }
 
@@ -41713,12 +43741,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_work_assignment_rate_employer_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_work_assignment_rate_employer_request));
+            } else {
+                $httpBody = $create_world_work_assignment_rate_employer_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -41773,14 +43807,15 @@ class WorldApi
      * Apply for a job.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Video\CreateVideoRequestDeclineRequest $create_video_request_decline_request create_video_request_decline_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldWorkPostingApplyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldWorkPostingApply($id)
+    public function createWorldWorkPostingApply($id, $create_video_request_decline_request = null)
     {
-        list($response) = $this->createWorldWorkPostingApplyWithHttpInfo($id);
+        list($response) = $this->createWorldWorkPostingApplyWithHttpInfo($id, $create_video_request_decline_request);
         return $response;
     }
 
@@ -41790,14 +43825,15 @@ class WorldApi
      * Apply for a job.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Video\CreateVideoRequestDeclineRequest $create_video_request_decline_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldWorkPostingApplyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldWorkPostingApplyWithHttpInfo($id)
+    public function createWorldWorkPostingApplyWithHttpInfo($id, $create_video_request_decline_request = null)
     {
-        $request = $this->createWorldWorkPostingApplyRequest($id);
+        $request = $this->createWorldWorkPostingApplyRequest($id, $create_video_request_decline_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -42003,13 +44039,14 @@ class WorldApi
      * Apply for a job.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Video\CreateVideoRequestDeclineRequest $create_video_request_decline_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldWorkPostingApplyAsync($id)
+    public function createWorldWorkPostingApplyAsync($id, $create_video_request_decline_request = null)
     {
-        return $this->createWorldWorkPostingApplyAsyncWithHttpInfo($id)
+        return $this->createWorldWorkPostingApplyAsyncWithHttpInfo($id, $create_video_request_decline_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -42023,14 +44060,15 @@ class WorldApi
      * Apply for a job.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Video\CreateVideoRequestDeclineRequest $create_video_request_decline_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldWorkPostingApplyAsyncWithHttpInfo($id)
+    public function createWorldWorkPostingApplyAsyncWithHttpInfo($id, $create_video_request_decline_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldWorkPostingApplyResponse';
-        $request = $this->createWorldWorkPostingApplyRequest($id);
+        $request = $this->createWorldWorkPostingApplyRequest($id, $create_video_request_decline_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -42069,11 +44107,12 @@ class WorldApi
      * Create request for operation 'createWorldWorkPostingApply'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Video\CreateVideoRequestDeclineRequest $create_video_request_decline_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldWorkPostingApplyRequest($id)
+    public function createWorldWorkPostingApplyRequest($id, $create_video_request_decline_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -42108,12 +44147,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_video_request_decline_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_video_request_decline_request));
+            } else {
+                $httpBody = $create_video_request_decline_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -43423,14 +45468,15 @@ class WorldApi
      * Remove units (by id, up to 500) from one of your warehouse rooms.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Spatial\DeleteSpatialSceneNodeRequest $delete_spatial_scene_node_request delete_spatial_scene_node_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Spatial\DeleteSpatialSceneNodeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function deleteSpatialSceneNode($id)
+    public function deleteSpatialSceneNode($id, $delete_spatial_scene_node_request)
     {
-        list($response) = $this->deleteSpatialSceneNodeWithHttpInfo($id);
+        list($response) = $this->deleteSpatialSceneNodeWithHttpInfo($id, $delete_spatial_scene_node_request);
         return $response;
     }
 
@@ -43440,14 +45486,15 @@ class WorldApi
      * Remove units (by id, up to 500) from one of your warehouse rooms.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\DeleteSpatialSceneNodeRequest $delete_spatial_scene_node_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Spatial\DeleteSpatialSceneNodeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function deleteSpatialSceneNodeWithHttpInfo($id)
+    public function deleteSpatialSceneNodeWithHttpInfo($id, $delete_spatial_scene_node_request)
     {
-        $request = $this->deleteSpatialSceneNodeRequest($id);
+        $request = $this->deleteSpatialSceneNodeRequest($id, $delete_spatial_scene_node_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -43653,13 +45700,14 @@ class WorldApi
      * Remove units (by id, up to 500) from one of your warehouse rooms.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\DeleteSpatialSceneNodeRequest $delete_spatial_scene_node_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteSpatialSceneNodeAsync($id)
+    public function deleteSpatialSceneNodeAsync($id, $delete_spatial_scene_node_request)
     {
-        return $this->deleteSpatialSceneNodeAsyncWithHttpInfo($id)
+        return $this->deleteSpatialSceneNodeAsyncWithHttpInfo($id, $delete_spatial_scene_node_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -43673,14 +45721,15 @@ class WorldApi
      * Remove units (by id, up to 500) from one of your warehouse rooms.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\DeleteSpatialSceneNodeRequest $delete_spatial_scene_node_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteSpatialSceneNodeAsyncWithHttpInfo($id)
+    public function deleteSpatialSceneNodeAsyncWithHttpInfo($id, $delete_spatial_scene_node_request)
     {
         $returnType = '\Crossly\Model\Spatial\DeleteSpatialSceneNodeResponse';
-        $request = $this->deleteSpatialSceneNodeRequest($id);
+        $request = $this->deleteSpatialSceneNodeRequest($id, $delete_spatial_scene_node_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -43719,16 +45768,23 @@ class WorldApi
      * Create request for operation 'deleteSpatialSceneNode'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\DeleteSpatialSceneNodeRequest $delete_spatial_scene_node_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function deleteSpatialSceneNodeRequest($id)
+    public function deleteSpatialSceneNodeRequest($id, $delete_spatial_scene_node_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling deleteSpatialSceneNode'
+            );
+        }
+        // verify the required parameter 'delete_spatial_scene_node_request' is set
+        if ($delete_spatial_scene_node_request === null || (is_array($delete_spatial_scene_node_request) && count($delete_spatial_scene_node_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $delete_spatial_scene_node_request when calling deleteSpatialSceneNode'
             );
         }
 
@@ -43758,12 +45814,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($delete_spatial_scene_node_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($delete_spatial_scene_node_request));
+            } else {
+                $httpBody = $delete_spatial_scene_node_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -43818,14 +45880,15 @@ class WorldApi
      * Take an inventory item (or unit) off its rack.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Spatial\DeleteSpatialSceneWarehouseStockRequest $delete_spatial_scene_warehouse_stock_request delete_spatial_scene_warehouse_stock_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Spatial\DeleteSpatialSceneGrantResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function deleteSpatialSceneWarehouseStock($id)
+    public function deleteSpatialSceneWarehouseStock($id, $delete_spatial_scene_warehouse_stock_request)
     {
-        list($response) = $this->deleteSpatialSceneWarehouseStockWithHttpInfo($id);
+        list($response) = $this->deleteSpatialSceneWarehouseStockWithHttpInfo($id, $delete_spatial_scene_warehouse_stock_request);
         return $response;
     }
 
@@ -43835,14 +45898,15 @@ class WorldApi
      * Take an inventory item (or unit) off its rack.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\DeleteSpatialSceneWarehouseStockRequest $delete_spatial_scene_warehouse_stock_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Spatial\DeleteSpatialSceneGrantResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function deleteSpatialSceneWarehouseStockWithHttpInfo($id)
+    public function deleteSpatialSceneWarehouseStockWithHttpInfo($id, $delete_spatial_scene_warehouse_stock_request)
     {
-        $request = $this->deleteSpatialSceneWarehouseStockRequest($id);
+        $request = $this->deleteSpatialSceneWarehouseStockRequest($id, $delete_spatial_scene_warehouse_stock_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -44048,13 +46112,14 @@ class WorldApi
      * Take an inventory item (or unit) off its rack.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\DeleteSpatialSceneWarehouseStockRequest $delete_spatial_scene_warehouse_stock_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteSpatialSceneWarehouseStockAsync($id)
+    public function deleteSpatialSceneWarehouseStockAsync($id, $delete_spatial_scene_warehouse_stock_request)
     {
-        return $this->deleteSpatialSceneWarehouseStockAsyncWithHttpInfo($id)
+        return $this->deleteSpatialSceneWarehouseStockAsyncWithHttpInfo($id, $delete_spatial_scene_warehouse_stock_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -44068,14 +46133,15 @@ class WorldApi
      * Take an inventory item (or unit) off its rack.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\DeleteSpatialSceneWarehouseStockRequest $delete_spatial_scene_warehouse_stock_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteSpatialSceneWarehouseStockAsyncWithHttpInfo($id)
+    public function deleteSpatialSceneWarehouseStockAsyncWithHttpInfo($id, $delete_spatial_scene_warehouse_stock_request)
     {
         $returnType = '\Crossly\Model\Spatial\DeleteSpatialSceneGrantResponse';
-        $request = $this->deleteSpatialSceneWarehouseStockRequest($id);
+        $request = $this->deleteSpatialSceneWarehouseStockRequest($id, $delete_spatial_scene_warehouse_stock_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -44114,16 +46180,23 @@ class WorldApi
      * Create request for operation 'deleteSpatialSceneWarehouseStock'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\DeleteSpatialSceneWarehouseStockRequest $delete_spatial_scene_warehouse_stock_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function deleteSpatialSceneWarehouseStockRequest($id)
+    public function deleteSpatialSceneWarehouseStockRequest($id, $delete_spatial_scene_warehouse_stock_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling deleteSpatialSceneWarehouseStock'
+            );
+        }
+        // verify the required parameter 'delete_spatial_scene_warehouse_stock_request' is set
+        if ($delete_spatial_scene_warehouse_stock_request === null || (is_array($delete_spatial_scene_warehouse_stock_request) && count($delete_spatial_scene_warehouse_stock_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $delete_spatial_scene_warehouse_stock_request when calling deleteSpatialSceneWarehouseStock'
             );
         }
 
@@ -44153,12 +46226,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($delete_spatial_scene_warehouse_stock_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($delete_spatial_scene_warehouse_stock_request));
+            } else {
+                $httpBody = $delete_spatial_scene_warehouse_stock_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -45695,14 +47774,15 @@ class WorldApi
      * Delete a Classic game: unpublished, then a tombstone restorable for 30 days.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\DeleteWorldExperienceRequest $delete_world_experience_request delete_world_experience_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\DeleteWorldGamePackageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function deleteWorldGamePackage($id)
+    public function deleteWorldGamePackage($id, $delete_world_experience_request = null)
     {
-        list($response) = $this->deleteWorldGamePackageWithHttpInfo($id);
+        list($response) = $this->deleteWorldGamePackageWithHttpInfo($id, $delete_world_experience_request);
         return $response;
     }
 
@@ -45712,14 +47792,15 @@ class WorldApi
      * Delete a Classic game: unpublished, then a tombstone restorable for 30 days.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\DeleteWorldExperienceRequest $delete_world_experience_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\DeleteWorldGamePackageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function deleteWorldGamePackageWithHttpInfo($id)
+    public function deleteWorldGamePackageWithHttpInfo($id, $delete_world_experience_request = null)
     {
-        $request = $this->deleteWorldGamePackageRequest($id);
+        $request = $this->deleteWorldGamePackageRequest($id, $delete_world_experience_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -45925,13 +48006,14 @@ class WorldApi
      * Delete a Classic game: unpublished, then a tombstone restorable for 30 days.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\DeleteWorldExperienceRequest $delete_world_experience_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteWorldGamePackageAsync($id)
+    public function deleteWorldGamePackageAsync($id, $delete_world_experience_request = null)
     {
-        return $this->deleteWorldGamePackageAsyncWithHttpInfo($id)
+        return $this->deleteWorldGamePackageAsyncWithHttpInfo($id, $delete_world_experience_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -45945,14 +48027,15 @@ class WorldApi
      * Delete a Classic game: unpublished, then a tombstone restorable for 30 days.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\DeleteWorldExperienceRequest $delete_world_experience_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteWorldGamePackageAsyncWithHttpInfo($id)
+    public function deleteWorldGamePackageAsyncWithHttpInfo($id, $delete_world_experience_request = null)
     {
         $returnType = '\Crossly\Model\World\DeleteWorldGamePackageResponse';
-        $request = $this->deleteWorldGamePackageRequest($id);
+        $request = $this->deleteWorldGamePackageRequest($id, $delete_world_experience_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -45991,11 +48074,12 @@ class WorldApi
      * Create request for operation 'deleteWorldGamePackage'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\DeleteWorldExperienceRequest $delete_world_experience_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function deleteWorldGamePackageRequest($id)
+    public function deleteWorldGamePackageRequest($id, $delete_world_experience_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -46030,12 +48114,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($delete_world_experience_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($delete_world_experience_request));
+            } else {
+                $httpBody = $delete_world_experience_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -49740,14 +51830,15 @@ class WorldApi
      * Lift a ban.
      *
      * @param  string $user_id user_id (required)
+     * @param  string $place place (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Spatial\DeleteSpatialSceneGrantResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function deleteWorldPropertyTrespassed($user_id)
+    public function deleteWorldPropertyTrespassed($user_id, $place)
     {
-        list($response) = $this->deleteWorldPropertyTrespassedWithHttpInfo($user_id);
+        list($response) = $this->deleteWorldPropertyTrespassedWithHttpInfo($user_id, $place);
         return $response;
     }
 
@@ -49757,14 +51848,15 @@ class WorldApi
      * Lift a ban.
      *
      * @param  string $user_id (required)
+     * @param  string $place (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Spatial\DeleteSpatialSceneGrantResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function deleteWorldPropertyTrespassedWithHttpInfo($user_id)
+    public function deleteWorldPropertyTrespassedWithHttpInfo($user_id, $place)
     {
-        $request = $this->deleteWorldPropertyTrespassedRequest($user_id);
+        $request = $this->deleteWorldPropertyTrespassedRequest($user_id, $place);
 
         try {
             $options = $this->createHttpClientOption();
@@ -49970,13 +52062,14 @@ class WorldApi
      * Lift a ban.
      *
      * @param  string $user_id (required)
+     * @param  string $place (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteWorldPropertyTrespassedAsync($user_id)
+    public function deleteWorldPropertyTrespassedAsync($user_id, $place)
     {
-        return $this->deleteWorldPropertyTrespassedAsyncWithHttpInfo($user_id)
+        return $this->deleteWorldPropertyTrespassedAsyncWithHttpInfo($user_id, $place)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -49990,14 +52083,15 @@ class WorldApi
      * Lift a ban.
      *
      * @param  string $user_id (required)
+     * @param  string $place (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteWorldPropertyTrespassedAsyncWithHttpInfo($user_id)
+    public function deleteWorldPropertyTrespassedAsyncWithHttpInfo($user_id, $place)
     {
         $returnType = '\Crossly\Model\Spatial\DeleteSpatialSceneGrantResponse';
-        $request = $this->deleteWorldPropertyTrespassedRequest($user_id);
+        $request = $this->deleteWorldPropertyTrespassedRequest($user_id, $place);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -50036,16 +52130,23 @@ class WorldApi
      * Create request for operation 'deleteWorldPropertyTrespassed'
      *
      * @param  string $user_id (required)
+     * @param  string $place (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function deleteWorldPropertyTrespassedRequest($user_id)
+    public function deleteWorldPropertyTrespassedRequest($user_id, $place)
     {
         // verify the required parameter 'user_id' is set
         if ($user_id === null || (is_array($user_id) && count($user_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $user_id when calling deleteWorldPropertyTrespassed'
+            );
+        }
+        // verify the required parameter 'place' is set
+        if ($place === null || (is_array($place) && count($place) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $place when calling deleteWorldPropertyTrespassed'
             );
         }
 
@@ -50056,6 +52157,17 @@ class WorldApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($place !== null) {
+            if('form' === 'form' && is_array($place)) {
+                foreach($place as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['place'] = $place;
+            }
+        }
 
 
         // path params
@@ -68665,14 +70777,15 @@ class WorldApi
      * Play stats for one of your Classic games: 30-day totals, the daily series the launcher ranks on (uniques, sessions, playtime, first-play bounces, D1/D7/D28), its ranking score, test impressions and players right now. ?days&#x3D;1-90.
      *
      * @param  string $id id (required)
+     * @param  float $days days (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\GetWorldGamePackageStatResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getWorldGamePackageStat($id)
+    public function getWorldGamePackageStat($id, $days = null)
     {
-        list($response) = $this->getWorldGamePackageStatWithHttpInfo($id);
+        list($response) = $this->getWorldGamePackageStatWithHttpInfo($id, $days);
         return $response;
     }
 
@@ -68682,14 +70795,15 @@ class WorldApi
      * Play stats for one of your Classic games: 30-day totals, the daily series the launcher ranks on (uniques, sessions, playtime, first-play bounces, D1/D7/D28), its ranking score, test impressions and players right now. ?days&#x3D;1-90.
      *
      * @param  string $id (required)
+     * @param  float $days (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\GetWorldGamePackageStatResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getWorldGamePackageStatWithHttpInfo($id)
+    public function getWorldGamePackageStatWithHttpInfo($id, $days = null)
     {
-        $request = $this->getWorldGamePackageStatRequest($id);
+        $request = $this->getWorldGamePackageStatRequest($id, $days);
 
         try {
             $options = $this->createHttpClientOption();
@@ -68895,13 +71009,14 @@ class WorldApi
      * Play stats for one of your Classic games: 30-day totals, the daily series the launcher ranks on (uniques, sessions, playtime, first-play bounces, D1/D7/D28), its ranking score, test impressions and players right now. ?days&#x3D;1-90.
      *
      * @param  string $id (required)
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWorldGamePackageStatAsync($id)
+    public function getWorldGamePackageStatAsync($id, $days = null)
     {
-        return $this->getWorldGamePackageStatAsyncWithHttpInfo($id)
+        return $this->getWorldGamePackageStatAsyncWithHttpInfo($id, $days)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -68915,14 +71030,15 @@ class WorldApi
      * Play stats for one of your Classic games: 30-day totals, the daily series the launcher ranks on (uniques, sessions, playtime, first-play bounces, D1/D7/D28), its ranking score, test impressions and players right now. ?days&#x3D;1-90.
      *
      * @param  string $id (required)
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWorldGamePackageStatAsyncWithHttpInfo($id)
+    public function getWorldGamePackageStatAsyncWithHttpInfo($id, $days = null)
     {
         $returnType = '\Crossly\Model\World\GetWorldGamePackageStatResponse';
-        $request = $this->getWorldGamePackageStatRequest($id);
+        $request = $this->getWorldGamePackageStatRequest($id, $days);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -68961,11 +71077,12 @@ class WorldApi
      * Create request for operation 'getWorldGamePackageStat'
      *
      * @param  string $id (required)
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getWorldGamePackageStatRequest($id)
+    public function getWorldGamePackageStatRequest($id, $days = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -68981,6 +71098,17 @@ class WorldApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($days !== null) {
+            if('form' === 'form' && is_array($days)) {
+                foreach($days as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['days'] = $days;
+            }
+        }
 
 
         // path params
@@ -69455,14 +71583,16 @@ class WorldApi
      * A fresh game package from a template (table, arena, object; collection is an NFT capability declaration), as { path, base64 } files: the world-kit init, for an agent with no local kit. ?id&#x3D;my-game&amp;name&#x3D;My Game.
      *
      * @param  string $kind kind (required)
+     * @param  string $id id (optional)
+     * @param  string $name name (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\GetWorldGameTemplateResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getWorldGameTemplate($kind)
+    public function getWorldGameTemplate($kind, $id = null, $name = null)
     {
-        list($response) = $this->getWorldGameTemplateWithHttpInfo($kind);
+        list($response) = $this->getWorldGameTemplateWithHttpInfo($kind, $id, $name);
         return $response;
     }
 
@@ -69472,14 +71602,16 @@ class WorldApi
      * A fresh game package from a template (table, arena, object; collection is an NFT capability declaration), as { path, base64 } files: the world-kit init, for an agent with no local kit. ?id&#x3D;my-game&amp;name&#x3D;My Game.
      *
      * @param  string $kind (required)
+     * @param  string $id (optional)
+     * @param  string $name (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\GetWorldGameTemplateResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getWorldGameTemplateWithHttpInfo($kind)
+    public function getWorldGameTemplateWithHttpInfo($kind, $id = null, $name = null)
     {
-        $request = $this->getWorldGameTemplateRequest($kind);
+        $request = $this->getWorldGameTemplateRequest($kind, $id, $name);
 
         try {
             $options = $this->createHttpClientOption();
@@ -69685,13 +71817,15 @@ class WorldApi
      * A fresh game package from a template (table, arena, object; collection is an NFT capability declaration), as { path, base64 } files: the world-kit init, for an agent with no local kit. ?id&#x3D;my-game&amp;name&#x3D;My Game.
      *
      * @param  string $kind (required)
+     * @param  string $id (optional)
+     * @param  string $name (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWorldGameTemplateAsync($kind)
+    public function getWorldGameTemplateAsync($kind, $id = null, $name = null)
     {
-        return $this->getWorldGameTemplateAsyncWithHttpInfo($kind)
+        return $this->getWorldGameTemplateAsyncWithHttpInfo($kind, $id, $name)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -69705,14 +71839,16 @@ class WorldApi
      * A fresh game package from a template (table, arena, object; collection is an NFT capability declaration), as { path, base64 } files: the world-kit init, for an agent with no local kit. ?id&#x3D;my-game&amp;name&#x3D;My Game.
      *
      * @param  string $kind (required)
+     * @param  string $id (optional)
+     * @param  string $name (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWorldGameTemplateAsyncWithHttpInfo($kind)
+    public function getWorldGameTemplateAsyncWithHttpInfo($kind, $id = null, $name = null)
     {
         $returnType = '\Crossly\Model\World\GetWorldGameTemplateResponse';
-        $request = $this->getWorldGameTemplateRequest($kind);
+        $request = $this->getWorldGameTemplateRequest($kind, $id, $name);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -69751,11 +71887,13 @@ class WorldApi
      * Create request for operation 'getWorldGameTemplate'
      *
      * @param  string $kind (required)
+     * @param  string $id (optional)
+     * @param  string $name (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getWorldGameTemplateRequest($kind)
+    public function getWorldGameTemplateRequest($kind, $id = null, $name = null)
     {
         // verify the required parameter 'kind' is set
         if ($kind === null || (is_array($kind) && count($kind) === 0)) {
@@ -69771,6 +71909,28 @@ class WorldApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($id !== null) {
+            if('form' === 'form' && is_array($id)) {
+                foreach($id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['id'] = $id;
+            }
+        }
+        // query params
+        if ($name !== null) {
+            if('form' === 'form' && is_array($name)) {
+                foreach($name as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['name'] = $name;
+            }
+        }
 
 
         // path params
@@ -81900,6 +84060,828 @@ class WorldApi
     }
 
     /**
+     * Operation getWorldStand
+     *
+     * The stands of one of your places: kind plot (the showroom standing on it; none &#x3D; no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+     *
+     * @param  string $kind kind (required)
+     * @param  string $id id (required)
+     * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\World\GetWorldStandResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function getWorldStand($kind, $id, $storefront_id = null)
+    {
+        list($response) = $this->getWorldStandWithHttpInfo($kind, $id, $storefront_id);
+        return $response;
+    }
+
+    /**
+     * Operation getWorldStandWithHttpInfo
+     *
+     * The stands of one of your places: kind plot (the showroom standing on it; none &#x3D; no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+     *
+     * @param  string $kind (required)
+     * @param  string $id (required)
+     * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\World\GetWorldStandResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getWorldStandWithHttpInfo($kind, $id, $storefront_id = null)
+    {
+        $request = $this->getWorldStandRequest($kind, $id, $storefront_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\World\GetWorldStandResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\World\GetWorldStandResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\World\GetWorldStandResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\World\GetWorldStandResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getWorldStandAsync
+     *
+     * The stands of one of your places: kind plot (the showroom standing on it; none &#x3D; no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+     *
+     * @param  string $kind (required)
+     * @param  string $id (required)
+     * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getWorldStandAsync($kind, $id, $storefront_id = null)
+    {
+        return $this->getWorldStandAsyncWithHttpInfo($kind, $id, $storefront_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getWorldStandAsyncWithHttpInfo
+     *
+     * The stands of one of your places: kind plot (the showroom standing on it; none &#x3D; no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+     *
+     * @param  string $kind (required)
+     * @param  string $id (required)
+     * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getWorldStandAsyncWithHttpInfo($kind, $id, $storefront_id = null)
+    {
+        $returnType = '\Crossly\Model\World\GetWorldStandResponse';
+        $request = $this->getWorldStandRequest($kind, $id, $storefront_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getWorldStand'
+     *
+     * @param  string $kind (required)
+     * @param  string $id (required)
+     * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getWorldStandRequest($kind, $id, $storefront_id = null)
+    {
+        // verify the required parameter 'kind' is set
+        if ($kind === null || (is_array($kind) && count($kind) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $kind when calling getWorldStand'
+            );
+        }
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling getWorldStand'
+            );
+        }
+
+        $resourcePath = '/v1/world/stands/{kind}/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        if ($storefront_id !== null) {
+            if('form' === 'form' && is_array($storefront_id)) {
+                foreach($storefront_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['storefrontId'] = $storefront_id;
+            }
+        }
+
+
+        // path params
+        if ($kind !== null) {
+            $resourcePath = str_replace(
+                '{' . 'kind' . '}',
+                ObjectSerializer::toPathValue($kind),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getWorldStandShop
+     *
+     * The stands of your shop (its primary showroom&#39;s visible fixtures, in order): index (what a drop&#39;s world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
+     *
+     * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\World\GetWorldStandResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function getWorldStandShop($storefront_id = null)
+    {
+        list($response) = $this->getWorldStandShopWithHttpInfo($storefront_id);
+        return $response;
+    }
+
+    /**
+     * Operation getWorldStandShopWithHttpInfo
+     *
+     * The stands of your shop (its primary showroom&#39;s visible fixtures, in order): index (what a drop&#39;s world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
+     *
+     * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\World\GetWorldStandResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getWorldStandShopWithHttpInfo($storefront_id = null)
+    {
+        $request = $this->getWorldStandShopRequest($storefront_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\World\GetWorldStandResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\World\GetWorldStandResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\World\GetWorldStandResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\World\GetWorldStandResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getWorldStandShopAsync
+     *
+     * The stands of your shop (its primary showroom&#39;s visible fixtures, in order): index (what a drop&#39;s world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
+     *
+     * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getWorldStandShopAsync($storefront_id = null)
+    {
+        return $this->getWorldStandShopAsyncWithHttpInfo($storefront_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getWorldStandShopAsyncWithHttpInfo
+     *
+     * The stands of your shop (its primary showroom&#39;s visible fixtures, in order): index (what a drop&#39;s world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
+     *
+     * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getWorldStandShopAsyncWithHttpInfo($storefront_id = null)
+    {
+        $returnType = '\Crossly\Model\World\GetWorldStandResponse';
+        $request = $this->getWorldStandShopRequest($storefront_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getWorldStandShop'
+     *
+     * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getWorldStandShopRequest($storefront_id = null)
+    {
+
+        $resourcePath = '/v1/world/stands/shop';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        if ($storefront_id !== null) {
+            if('form' === 'form' && is_array($storefront_id)) {
+                foreach($storefront_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['storefrontId'] = $storefront_id;
+            }
+        }
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation getWorldStreetFund
      *
      * A street&#39;s fund: the CBX property payments on its plots over the last four weeks, and the street events it unlocked.
@@ -82297,7 +85279,7 @@ class WorldApi
     /**
      * Operation getWorldStreetOwned
      *
-     * A street you own: tenants, applications, upkeep, look, fund.
+     * A street your store owns: tenants, applications, upkeep, look, fund, and the owning &#x60;store&#x60;.
      *
      * @param  string $id id (required)
      *
@@ -82314,7 +85296,7 @@ class WorldApi
     /**
      * Operation getWorldStreetOwnedWithHttpInfo
      *
-     * A street you own: tenants, applications, upkeep, look, fund.
+     * A street your store owns: tenants, applications, upkeep, look, fund, and the owning &#x60;store&#x60;.
      *
      * @param  string $id (required)
      *
@@ -82527,7 +85509,7 @@ class WorldApi
     /**
      * Operation getWorldStreetOwnedAsync
      *
-     * A street you own: tenants, applications, upkeep, look, fund.
+     * A street your store owns: tenants, applications, upkeep, look, fund, and the owning &#x60;store&#x60;.
      *
      * @param  string $id (required)
      *
@@ -82547,7 +85529,7 @@ class WorldApi
     /**
      * Operation getWorldStreetOwnedAsyncWithHttpInfo
      *
-     * A street you own: tenants, applications, upkeep, look, fund.
+     * A street your store owns: tenants, applications, upkeep, look, fund, and the owning &#x60;store&#x60;.
      *
      * @param  string $id (required)
      *
@@ -83861,14 +86843,16 @@ class WorldApi
      * What a hall costs for those days (startsOn, endsOn), the full-refund date, and whether it is free.
      *
      * @param  string $id id (required)
+     * @param  string $starts_on starts_on (required)
+     * @param  string $ends_on ends_on (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\GetWorldVenueQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getWorldVenueQuote($id)
+    public function getWorldVenueQuote($id, $starts_on, $ends_on)
     {
-        list($response) = $this->getWorldVenueQuoteWithHttpInfo($id);
+        list($response) = $this->getWorldVenueQuoteWithHttpInfo($id, $starts_on, $ends_on);
         return $response;
     }
 
@@ -83878,14 +86862,16 @@ class WorldApi
      * What a hall costs for those days (startsOn, endsOn), the full-refund date, and whether it is free.
      *
      * @param  string $id (required)
+     * @param  string $starts_on (required)
+     * @param  string $ends_on (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\GetWorldVenueQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getWorldVenueQuoteWithHttpInfo($id)
+    public function getWorldVenueQuoteWithHttpInfo($id, $starts_on, $ends_on)
     {
-        $request = $this->getWorldVenueQuoteRequest($id);
+        $request = $this->getWorldVenueQuoteRequest($id, $starts_on, $ends_on);
 
         try {
             $options = $this->createHttpClientOption();
@@ -84091,13 +87077,15 @@ class WorldApi
      * What a hall costs for those days (startsOn, endsOn), the full-refund date, and whether it is free.
      *
      * @param  string $id (required)
+     * @param  string $starts_on (required)
+     * @param  string $ends_on (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWorldVenueQuoteAsync($id)
+    public function getWorldVenueQuoteAsync($id, $starts_on, $ends_on)
     {
-        return $this->getWorldVenueQuoteAsyncWithHttpInfo($id)
+        return $this->getWorldVenueQuoteAsyncWithHttpInfo($id, $starts_on, $ends_on)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -84111,14 +87099,16 @@ class WorldApi
      * What a hall costs for those days (startsOn, endsOn), the full-refund date, and whether it is free.
      *
      * @param  string $id (required)
+     * @param  string $starts_on (required)
+     * @param  string $ends_on (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWorldVenueQuoteAsyncWithHttpInfo($id)
+    public function getWorldVenueQuoteAsyncWithHttpInfo($id, $starts_on, $ends_on)
     {
         $returnType = '\Crossly\Model\World\GetWorldVenueQuoteResponse';
-        $request = $this->getWorldVenueQuoteRequest($id);
+        $request = $this->getWorldVenueQuoteRequest($id, $starts_on, $ends_on);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -84157,16 +87147,30 @@ class WorldApi
      * Create request for operation 'getWorldVenueQuote'
      *
      * @param  string $id (required)
+     * @param  string $starts_on (required)
+     * @param  string $ends_on (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getWorldVenueQuoteRequest($id)
+    public function getWorldVenueQuoteRequest($id, $starts_on, $ends_on)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling getWorldVenueQuote'
+            );
+        }
+        // verify the required parameter 'starts_on' is set
+        if ($starts_on === null || (is_array($starts_on) && count($starts_on) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $starts_on when calling getWorldVenueQuote'
+            );
+        }
+        // verify the required parameter 'ends_on' is set
+        if ($ends_on === null || (is_array($ends_on) && count($ends_on) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $ends_on when calling getWorldVenueQuote'
             );
         }
 
@@ -84177,6 +87181,28 @@ class WorldApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($starts_on !== null) {
+            if('form' === 'form' && is_array($starts_on)) {
+                foreach($starts_on as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['startsOn'] = $starts_on;
+            }
+        }
+        // query params
+        if ($ends_on !== null) {
+            if('form' === 'form' && is_array($ends_on)) {
+                foreach($ends_on as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['endsOn'] = $ends_on;
+            }
+        }
 
 
         // path params
@@ -86137,14 +89163,19 @@ class WorldApi
      *
      * @param  string $id id (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
+     * @param  string $q q (optional)
+     * @param  string $brand brand (optional)
+     * @param  string $category category (optional)
+     * @param  string $condition condition (optional)
+     * @param  string $listed listed (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Showroom\ListShowroomItemSearchResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listShowroomItemSearch($id, $storefront_id = null)
+    public function listShowroomItemSearch($id, $storefront_id = null, $q = null, $brand = null, $category = null, $condition = null, $listed = null)
     {
-        list($response) = $this->listShowroomItemSearchWithHttpInfo($id, $storefront_id);
+        list($response) = $this->listShowroomItemSearchWithHttpInfo($id, $storefront_id, $q, $brand, $category, $condition, $listed);
         return $response;
     }
 
@@ -86155,14 +89186,19 @@ class WorldApi
      *
      * @param  string $id (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
+     * @param  string $q (optional)
+     * @param  string $brand (optional)
+     * @param  string $category (optional)
+     * @param  string $condition (optional)
+     * @param  string $listed (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Showroom\ListShowroomItemSearchResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listShowroomItemSearchWithHttpInfo($id, $storefront_id = null)
+    public function listShowroomItemSearchWithHttpInfo($id, $storefront_id = null, $q = null, $brand = null, $category = null, $condition = null, $listed = null)
     {
-        $request = $this->listShowroomItemSearchRequest($id, $storefront_id);
+        $request = $this->listShowroomItemSearchRequest($id, $storefront_id, $q, $brand, $category, $condition, $listed);
 
         try {
             $options = $this->createHttpClientOption();
@@ -86369,13 +89405,18 @@ class WorldApi
      *
      * @param  string $id (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
+     * @param  string $q (optional)
+     * @param  string $brand (optional)
+     * @param  string $category (optional)
+     * @param  string $condition (optional)
+     * @param  string $listed (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listShowroomItemSearchAsync($id, $storefront_id = null)
+    public function listShowroomItemSearchAsync($id, $storefront_id = null, $q = null, $brand = null, $category = null, $condition = null, $listed = null)
     {
-        return $this->listShowroomItemSearchAsyncWithHttpInfo($id, $storefront_id)
+        return $this->listShowroomItemSearchAsyncWithHttpInfo($id, $storefront_id, $q, $brand, $category, $condition, $listed)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -86390,14 +89431,19 @@ class WorldApi
      *
      * @param  string $id (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
+     * @param  string $q (optional)
+     * @param  string $brand (optional)
+     * @param  string $category (optional)
+     * @param  string $condition (optional)
+     * @param  string $listed (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listShowroomItemSearchAsyncWithHttpInfo($id, $storefront_id = null)
+    public function listShowroomItemSearchAsyncWithHttpInfo($id, $storefront_id = null, $q = null, $brand = null, $category = null, $condition = null, $listed = null)
     {
         $returnType = '\Crossly\Model\Showroom\ListShowroomItemSearchResponse';
-        $request = $this->listShowroomItemSearchRequest($id, $storefront_id);
+        $request = $this->listShowroomItemSearchRequest($id, $storefront_id, $q, $brand, $category, $condition, $listed);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -86437,11 +89483,16 @@ class WorldApi
      *
      * @param  string $id (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
+     * @param  string $q (optional)
+     * @param  string $brand (optional)
+     * @param  string $category (optional)
+     * @param  string $condition (optional)
+     * @param  string $listed (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listShowroomItemSearchRequest($id, $storefront_id = null)
+    public function listShowroomItemSearchRequest($id, $storefront_id = null, $q = null, $brand = null, $category = null, $condition = null, $listed = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -86466,6 +89517,61 @@ class WorldApi
             }
             else {
                 $queryParams['storefrontId'] = $storefront_id;
+            }
+        }
+        // query params
+        if ($q !== null) {
+            if('form' === 'form' && is_array($q)) {
+                foreach($q as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['q'] = $q;
+            }
+        }
+        // query params
+        if ($brand !== null) {
+            if('form' === 'form' && is_array($brand)) {
+                foreach($brand as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['brand'] = $brand;
+            }
+        }
+        // query params
+        if ($category !== null) {
+            if('form' === 'form' && is_array($category)) {
+                foreach($category as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['category'] = $category;
+            }
+        }
+        // query params
+        if ($condition !== null) {
+            if('form' === 'form' && is_array($condition)) {
+                foreach($condition as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['condition'] = $condition;
+            }
+        }
+        // query params
+        if ($listed !== null) {
+            if('form' === 'form' && is_array($listed)) {
+                foreach($listed as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['listed'] = $listed;
             }
         }
 
@@ -87710,14 +90816,16 @@ class WorldApi
      * Stock not yet on a shelf in a warehouse room you can arrange (q filters by title).
      *
      * @param  string $id id (required)
+     * @param  string $q q (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Spatial\ListSpatialSceneWarehouseUnplacedResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listSpatialSceneWarehouseUnplaced($id)
+    public function listSpatialSceneWarehouseUnplaced($id, $q = null, $limit = null)
     {
-        list($response) = $this->listSpatialSceneWarehouseUnplacedWithHttpInfo($id);
+        list($response) = $this->listSpatialSceneWarehouseUnplacedWithHttpInfo($id, $q, $limit);
         return $response;
     }
 
@@ -87727,14 +90835,16 @@ class WorldApi
      * Stock not yet on a shelf in a warehouse room you can arrange (q filters by title).
      *
      * @param  string $id (required)
+     * @param  string $q (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Spatial\ListSpatialSceneWarehouseUnplacedResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listSpatialSceneWarehouseUnplacedWithHttpInfo($id)
+    public function listSpatialSceneWarehouseUnplacedWithHttpInfo($id, $q = null, $limit = null)
     {
-        $request = $this->listSpatialSceneWarehouseUnplacedRequest($id);
+        $request = $this->listSpatialSceneWarehouseUnplacedRequest($id, $q, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -87940,13 +91050,15 @@ class WorldApi
      * Stock not yet on a shelf in a warehouse room you can arrange (q filters by title).
      *
      * @param  string $id (required)
+     * @param  string $q (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listSpatialSceneWarehouseUnplacedAsync($id)
+    public function listSpatialSceneWarehouseUnplacedAsync($id, $q = null, $limit = null)
     {
-        return $this->listSpatialSceneWarehouseUnplacedAsyncWithHttpInfo($id)
+        return $this->listSpatialSceneWarehouseUnplacedAsyncWithHttpInfo($id, $q, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -87960,14 +91072,16 @@ class WorldApi
      * Stock not yet on a shelf in a warehouse room you can arrange (q filters by title).
      *
      * @param  string $id (required)
+     * @param  string $q (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listSpatialSceneWarehouseUnplacedAsyncWithHttpInfo($id)
+    public function listSpatialSceneWarehouseUnplacedAsyncWithHttpInfo($id, $q = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Spatial\ListSpatialSceneWarehouseUnplacedResponse';
-        $request = $this->listSpatialSceneWarehouseUnplacedRequest($id);
+        $request = $this->listSpatialSceneWarehouseUnplacedRequest($id, $q, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -88006,11 +91120,13 @@ class WorldApi
      * Create request for operation 'listSpatialSceneWarehouseUnplaced'
      *
      * @param  string $id (required)
+     * @param  string $q (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listSpatialSceneWarehouseUnplacedRequest($id)
+    public function listSpatialSceneWarehouseUnplacedRequest($id, $q = null, $limit = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -88026,6 +91142,28 @@ class WorldApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($q !== null) {
+            if('form' === 'form' && is_array($q)) {
+                foreach($q as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['q'] = $q;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
         // path params
@@ -92341,14 +95479,15 @@ class WorldApi
      * Convention messages you may read: the organiser all of them (?with&#x3D;&lt;userId&gt; for one seller), an exhibitor theirs and the broadcasts.
      *
      * @param  string $id id (required)
+     * @param  string $with with (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\ListWorldConventionMessagesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWorldConventionMessages($id)
+    public function listWorldConventionMessages($id, $with = null)
     {
-        list($response) = $this->listWorldConventionMessagesWithHttpInfo($id);
+        list($response) = $this->listWorldConventionMessagesWithHttpInfo($id, $with);
         return $response;
     }
 
@@ -92358,14 +95497,15 @@ class WorldApi
      * Convention messages you may read: the organiser all of them (?with&#x3D;&lt;userId&gt; for one seller), an exhibitor theirs and the broadcasts.
      *
      * @param  string $id (required)
+     * @param  string $with (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\ListWorldConventionMessagesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWorldConventionMessagesWithHttpInfo($id)
+    public function listWorldConventionMessagesWithHttpInfo($id, $with = null)
     {
-        $request = $this->listWorldConventionMessagesRequest($id);
+        $request = $this->listWorldConventionMessagesRequest($id, $with);
 
         try {
             $options = $this->createHttpClientOption();
@@ -92571,13 +95711,14 @@ class WorldApi
      * Convention messages you may read: the organiser all of them (?with&#x3D;&lt;userId&gt; for one seller), an exhibitor theirs and the broadcasts.
      *
      * @param  string $id (required)
+     * @param  string $with (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldConventionMessagesAsync($id)
+    public function listWorldConventionMessagesAsync($id, $with = null)
     {
-        return $this->listWorldConventionMessagesAsyncWithHttpInfo($id)
+        return $this->listWorldConventionMessagesAsyncWithHttpInfo($id, $with)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -92591,14 +95732,15 @@ class WorldApi
      * Convention messages you may read: the organiser all of them (?with&#x3D;&lt;userId&gt; for one seller), an exhibitor theirs and the broadcasts.
      *
      * @param  string $id (required)
+     * @param  string $with (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldConventionMessagesAsyncWithHttpInfo($id)
+    public function listWorldConventionMessagesAsyncWithHttpInfo($id, $with = null)
     {
         $returnType = '\Crossly\Model\World\ListWorldConventionMessagesResponse';
-        $request = $this->listWorldConventionMessagesRequest($id);
+        $request = $this->listWorldConventionMessagesRequest($id, $with);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -92637,11 +95779,12 @@ class WorldApi
      * Create request for operation 'listWorldConventionMessages'
      *
      * @param  string $id (required)
+     * @param  string $with (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWorldConventionMessagesRequest($id)
+    public function listWorldConventionMessagesRequest($id, $with = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -92657,6 +95800,17 @@ class WorldApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($with !== null) {
+            if('form' === 'form' && is_array($with)) {
+                foreach($with as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['with'] = $with;
+            }
+        }
 
 
         // path params
@@ -95795,14 +98949,15 @@ class WorldApi
      *
      * Decor copies other people are reselling (asks in COSM); optional pair filter. Read only: listing and buying stay on crossly.net.
      *
+     * @param  string $pair pair (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\ListWorldDecorMarketResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWorldDecorMarket()
+    public function listWorldDecorMarket($pair = null)
     {
-        list($response) = $this->listWorldDecorMarketWithHttpInfo();
+        list($response) = $this->listWorldDecorMarketWithHttpInfo($pair);
         return $response;
     }
 
@@ -95811,14 +98966,15 @@ class WorldApi
      *
      * Decor copies other people are reselling (asks in COSM); optional pair filter. Read only: listing and buying stay on crossly.net.
      *
+     * @param  string $pair (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\ListWorldDecorMarketResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWorldDecorMarketWithHttpInfo()
+    public function listWorldDecorMarketWithHttpInfo($pair = null)
     {
-        $request = $this->listWorldDecorMarketRequest();
+        $request = $this->listWorldDecorMarketRequest($pair);
 
         try {
             $options = $this->createHttpClientOption();
@@ -96023,13 +99179,14 @@ class WorldApi
      *
      * Decor copies other people are reselling (asks in COSM); optional pair filter. Read only: listing and buying stay on crossly.net.
      *
+     * @param  string $pair (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldDecorMarketAsync()
+    public function listWorldDecorMarketAsync($pair = null)
     {
-        return $this->listWorldDecorMarketAsyncWithHttpInfo()
+        return $this->listWorldDecorMarketAsyncWithHttpInfo($pair)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -96042,14 +99199,15 @@ class WorldApi
      *
      * Decor copies other people are reselling (asks in COSM); optional pair filter. Read only: listing and buying stay on crossly.net.
      *
+     * @param  string $pair (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldDecorMarketAsyncWithHttpInfo()
+    public function listWorldDecorMarketAsyncWithHttpInfo($pair = null)
     {
         $returnType = '\Crossly\Model\World\ListWorldDecorMarketResponse';
-        $request = $this->listWorldDecorMarketRequest();
+        $request = $this->listWorldDecorMarketRequest($pair);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -96087,11 +99245,12 @@ class WorldApi
     /**
      * Create request for operation 'listWorldDecorMarket'
      *
+     * @param  string $pair (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWorldDecorMarketRequest()
+    public function listWorldDecorMarketRequest($pair = null)
     {
 
         $resourcePath = '/v1/world/decor/market';
@@ -96101,6 +99260,17 @@ class WorldApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($pair !== null) {
+            if('form' === 'form' && is_array($pair)) {
+                foreach($pair as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['pair'] = $pair;
+            }
+        }
 
 
 
@@ -101846,14 +105016,25 @@ class WorldApi
      *
      * The public Job Board, filterable.
      *
+     * @param  string $role role (optional)
+     * @param  string $rail rail (optional)
+     * @param  string $basis basis (optional)
+     * @param  string $place place (optional)
+     * @param  float $min_pay_cents min_pay_cents (optional)
+     * @param  float $min_employer_rep min_employer_rep (optional)
+     * @param  string $after after (optional)
+     * @param  string $before before (optional)
+     * @param  string $q q (optional)
+     * @param  string $sort sort (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\ListWorldJobBoardResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWorldJobBoard()
+    public function listWorldJobBoard($role = null, $rail = null, $basis = null, $place = null, $min_pay_cents = null, $min_employer_rep = null, $after = null, $before = null, $q = null, $sort = null, $limit = null)
     {
-        list($response) = $this->listWorldJobBoardWithHttpInfo();
+        list($response) = $this->listWorldJobBoardWithHttpInfo($role, $rail, $basis, $place, $min_pay_cents, $min_employer_rep, $after, $before, $q, $sort, $limit);
         return $response;
     }
 
@@ -101862,14 +105043,25 @@ class WorldApi
      *
      * The public Job Board, filterable.
      *
+     * @param  string $role (optional)
+     * @param  string $rail (optional)
+     * @param  string $basis (optional)
+     * @param  string $place (optional)
+     * @param  float $min_pay_cents (optional)
+     * @param  float $min_employer_rep (optional)
+     * @param  string $after (optional)
+     * @param  string $before (optional)
+     * @param  string $q (optional)
+     * @param  string $sort (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\ListWorldJobBoardResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWorldJobBoardWithHttpInfo()
+    public function listWorldJobBoardWithHttpInfo($role = null, $rail = null, $basis = null, $place = null, $min_pay_cents = null, $min_employer_rep = null, $after = null, $before = null, $q = null, $sort = null, $limit = null)
     {
-        $request = $this->listWorldJobBoardRequest();
+        $request = $this->listWorldJobBoardRequest($role, $rail, $basis, $place, $min_pay_cents, $min_employer_rep, $after, $before, $q, $sort, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -102074,13 +105266,24 @@ class WorldApi
      *
      * The public Job Board, filterable.
      *
+     * @param  string $role (optional)
+     * @param  string $rail (optional)
+     * @param  string $basis (optional)
+     * @param  string $place (optional)
+     * @param  float $min_pay_cents (optional)
+     * @param  float $min_employer_rep (optional)
+     * @param  string $after (optional)
+     * @param  string $before (optional)
+     * @param  string $q (optional)
+     * @param  string $sort (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldJobBoardAsync()
+    public function listWorldJobBoardAsync($role = null, $rail = null, $basis = null, $place = null, $min_pay_cents = null, $min_employer_rep = null, $after = null, $before = null, $q = null, $sort = null, $limit = null)
     {
-        return $this->listWorldJobBoardAsyncWithHttpInfo()
+        return $this->listWorldJobBoardAsyncWithHttpInfo($role, $rail, $basis, $place, $min_pay_cents, $min_employer_rep, $after, $before, $q, $sort, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -102093,14 +105296,25 @@ class WorldApi
      *
      * The public Job Board, filterable.
      *
+     * @param  string $role (optional)
+     * @param  string $rail (optional)
+     * @param  string $basis (optional)
+     * @param  string $place (optional)
+     * @param  float $min_pay_cents (optional)
+     * @param  float $min_employer_rep (optional)
+     * @param  string $after (optional)
+     * @param  string $before (optional)
+     * @param  string $q (optional)
+     * @param  string $sort (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldJobBoardAsyncWithHttpInfo()
+    public function listWorldJobBoardAsyncWithHttpInfo($role = null, $rail = null, $basis = null, $place = null, $min_pay_cents = null, $min_employer_rep = null, $after = null, $before = null, $q = null, $sort = null, $limit = null)
     {
         $returnType = '\Crossly\Model\World\ListWorldJobBoardResponse';
-        $request = $this->listWorldJobBoardRequest();
+        $request = $this->listWorldJobBoardRequest($role, $rail, $basis, $place, $min_pay_cents, $min_employer_rep, $after, $before, $q, $sort, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -102138,11 +105352,22 @@ class WorldApi
     /**
      * Create request for operation 'listWorldJobBoard'
      *
+     * @param  string $role (optional)
+     * @param  string $rail (optional)
+     * @param  string $basis (optional)
+     * @param  string $place (optional)
+     * @param  float $min_pay_cents (optional)
+     * @param  float $min_employer_rep (optional)
+     * @param  string $after (optional)
+     * @param  string $before (optional)
+     * @param  string $q (optional)
+     * @param  string $sort (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWorldJobBoardRequest()
+    public function listWorldJobBoardRequest($role = null, $rail = null, $basis = null, $place = null, $min_pay_cents = null, $min_employer_rep = null, $after = null, $before = null, $q = null, $sort = null, $limit = null)
     {
 
         $resourcePath = '/v1/world/jobs/board';
@@ -102152,6 +105377,127 @@ class WorldApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($role !== null) {
+            if('form' === 'form' && is_array($role)) {
+                foreach($role as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['role'] = $role;
+            }
+        }
+        // query params
+        if ($rail !== null) {
+            if('form' === 'form' && is_array($rail)) {
+                foreach($rail as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['rail'] = $rail;
+            }
+        }
+        // query params
+        if ($basis !== null) {
+            if('form' === 'form' && is_array($basis)) {
+                foreach($basis as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['basis'] = $basis;
+            }
+        }
+        // query params
+        if ($place !== null) {
+            if('form' === 'form' && is_array($place)) {
+                foreach($place as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['place'] = $place;
+            }
+        }
+        // query params
+        if ($min_pay_cents !== null) {
+            if('form' === 'form' && is_array($min_pay_cents)) {
+                foreach($min_pay_cents as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['minPayCents'] = $min_pay_cents;
+            }
+        }
+        // query params
+        if ($min_employer_rep !== null) {
+            if('form' === 'form' && is_array($min_employer_rep)) {
+                foreach($min_employer_rep as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['minEmployerRep'] = $min_employer_rep;
+            }
+        }
+        // query params
+        if ($after !== null) {
+            if('form' === 'form' && is_array($after)) {
+                foreach($after as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['after'] = $after;
+            }
+        }
+        // query params
+        if ($before !== null) {
+            if('form' === 'form' && is_array($before)) {
+                foreach($before as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['before'] = $before;
+            }
+        }
+        // query params
+        if ($q !== null) {
+            if('form' === 'form' && is_array($q)) {
+                foreach($q as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['q'] = $q;
+            }
+        }
+        // query params
+        if ($sort !== null) {
+            if('form' === 'form' && is_array($sort)) {
+                foreach($sort as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['sort'] = $sort;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -102598,14 +105944,25 @@ class WorldApi
      *
      * Plots and streets for sale or rent in the Worlds Market.
      *
+     * @param  string $kind kind (optional)
+     * @param  string $mode mode (optional)
+     * @param  string $street street (optional)
+     * @param  string $theme theme (optional)
+     * @param  float $min_price min_price (optional)
+     * @param  float $max_price max_price (optional)
+     * @param  string $size size (optional)
+     * @param  string $traffic traffic (optional)
+     * @param  string $sort sort (optional)
+     * @param  float $offset offset (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\ListWorldMarketResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWorldMarket()
+    public function listWorldMarket($kind = null, $mode = null, $street = null, $theme = null, $min_price = null, $max_price = null, $size = null, $traffic = null, $sort = null, $offset = null, $limit = null)
     {
-        list($response) = $this->listWorldMarketWithHttpInfo();
+        list($response) = $this->listWorldMarketWithHttpInfo($kind, $mode, $street, $theme, $min_price, $max_price, $size, $traffic, $sort, $offset, $limit);
         return $response;
     }
 
@@ -102614,14 +105971,25 @@ class WorldApi
      *
      * Plots and streets for sale or rent in the Worlds Market.
      *
+     * @param  string $kind (optional)
+     * @param  string $mode (optional)
+     * @param  string $street (optional)
+     * @param  string $theme (optional)
+     * @param  float $min_price (optional)
+     * @param  float $max_price (optional)
+     * @param  string $size (optional)
+     * @param  string $traffic (optional)
+     * @param  string $sort (optional)
+     * @param  float $offset (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\ListWorldMarketResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWorldMarketWithHttpInfo()
+    public function listWorldMarketWithHttpInfo($kind = null, $mode = null, $street = null, $theme = null, $min_price = null, $max_price = null, $size = null, $traffic = null, $sort = null, $offset = null, $limit = null)
     {
-        $request = $this->listWorldMarketRequest();
+        $request = $this->listWorldMarketRequest($kind, $mode, $street, $theme, $min_price, $max_price, $size, $traffic, $sort, $offset, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -102826,13 +106194,24 @@ class WorldApi
      *
      * Plots and streets for sale or rent in the Worlds Market.
      *
+     * @param  string $kind (optional)
+     * @param  string $mode (optional)
+     * @param  string $street (optional)
+     * @param  string $theme (optional)
+     * @param  float $min_price (optional)
+     * @param  float $max_price (optional)
+     * @param  string $size (optional)
+     * @param  string $traffic (optional)
+     * @param  string $sort (optional)
+     * @param  float $offset (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldMarketAsync()
+    public function listWorldMarketAsync($kind = null, $mode = null, $street = null, $theme = null, $min_price = null, $max_price = null, $size = null, $traffic = null, $sort = null, $offset = null, $limit = null)
     {
-        return $this->listWorldMarketAsyncWithHttpInfo()
+        return $this->listWorldMarketAsyncWithHttpInfo($kind, $mode, $street, $theme, $min_price, $max_price, $size, $traffic, $sort, $offset, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -102845,14 +106224,25 @@ class WorldApi
      *
      * Plots and streets for sale or rent in the Worlds Market.
      *
+     * @param  string $kind (optional)
+     * @param  string $mode (optional)
+     * @param  string $street (optional)
+     * @param  string $theme (optional)
+     * @param  float $min_price (optional)
+     * @param  float $max_price (optional)
+     * @param  string $size (optional)
+     * @param  string $traffic (optional)
+     * @param  string $sort (optional)
+     * @param  float $offset (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldMarketAsyncWithHttpInfo()
+    public function listWorldMarketAsyncWithHttpInfo($kind = null, $mode = null, $street = null, $theme = null, $min_price = null, $max_price = null, $size = null, $traffic = null, $sort = null, $offset = null, $limit = null)
     {
         $returnType = '\Crossly\Model\World\ListWorldMarketResponse';
-        $request = $this->listWorldMarketRequest();
+        $request = $this->listWorldMarketRequest($kind, $mode, $street, $theme, $min_price, $max_price, $size, $traffic, $sort, $offset, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -102890,11 +106280,22 @@ class WorldApi
     /**
      * Create request for operation 'listWorldMarket'
      *
+     * @param  string $kind (optional)
+     * @param  string $mode (optional)
+     * @param  string $street (optional)
+     * @param  string $theme (optional)
+     * @param  float $min_price (optional)
+     * @param  float $max_price (optional)
+     * @param  string $size (optional)
+     * @param  string $traffic (optional)
+     * @param  string $sort (optional)
+     * @param  float $offset (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWorldMarketRequest()
+    public function listWorldMarketRequest($kind = null, $mode = null, $street = null, $theme = null, $min_price = null, $max_price = null, $size = null, $traffic = null, $sort = null, $offset = null, $limit = null)
     {
 
         $resourcePath = '/v1/world/market';
@@ -102904,6 +106305,127 @@ class WorldApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($kind !== null) {
+            if('form' === 'form' && is_array($kind)) {
+                foreach($kind as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['kind'] = $kind;
+            }
+        }
+        // query params
+        if ($mode !== null) {
+            if('form' === 'form' && is_array($mode)) {
+                foreach($mode as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['mode'] = $mode;
+            }
+        }
+        // query params
+        if ($street !== null) {
+            if('form' === 'form' && is_array($street)) {
+                foreach($street as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['street'] = $street;
+            }
+        }
+        // query params
+        if ($theme !== null) {
+            if('form' === 'form' && is_array($theme)) {
+                foreach($theme as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['theme'] = $theme;
+            }
+        }
+        // query params
+        if ($min_price !== null) {
+            if('form' === 'form' && is_array($min_price)) {
+                foreach($min_price as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['minPrice'] = $min_price;
+            }
+        }
+        // query params
+        if ($max_price !== null) {
+            if('form' === 'form' && is_array($max_price)) {
+                foreach($max_price as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['maxPrice'] = $max_price;
+            }
+        }
+        // query params
+        if ($size !== null) {
+            if('form' === 'form' && is_array($size)) {
+                foreach($size as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['size'] = $size;
+            }
+        }
+        // query params
+        if ($traffic !== null) {
+            if('form' === 'form' && is_array($traffic)) {
+                foreach($traffic as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['traffic'] = $traffic;
+            }
+        }
+        // query params
+        if ($sort !== null) {
+            if('form' === 'form' && is_array($sort)) {
+                foreach($sort as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['sort'] = $sort;
+            }
+        }
+        // query params
+        if ($offset !== null) {
+            if('form' === 'form' && is_array($offset)) {
+                foreach($offset as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['offset'] = $offset;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -106510,14 +110032,16 @@ class WorldApi
      *
      * Promoted places in Crossly World: boosted showrooms and conventions (Sponsored, labelled \&quot;Promoted\&quot;), with the token to send when one is opened.
      *
+     * @param  string $kind kind (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\ListWorldPromotedResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWorldPromoted()
+    public function listWorldPromoted($kind = null, $limit = null)
     {
-        list($response) = $this->listWorldPromotedWithHttpInfo();
+        list($response) = $this->listWorldPromotedWithHttpInfo($kind, $limit);
         return $response;
     }
 
@@ -106526,14 +110050,16 @@ class WorldApi
      *
      * Promoted places in Crossly World: boosted showrooms and conventions (Sponsored, labelled \&quot;Promoted\&quot;), with the token to send when one is opened.
      *
+     * @param  string $kind (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\ListWorldPromotedResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWorldPromotedWithHttpInfo()
+    public function listWorldPromotedWithHttpInfo($kind = null, $limit = null)
     {
-        $request = $this->listWorldPromotedRequest();
+        $request = $this->listWorldPromotedRequest($kind, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -106738,13 +110264,15 @@ class WorldApi
      *
      * Promoted places in Crossly World: boosted showrooms and conventions (Sponsored, labelled \&quot;Promoted\&quot;), with the token to send when one is opened.
      *
+     * @param  string $kind (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldPromotedAsync()
+    public function listWorldPromotedAsync($kind = null, $limit = null)
     {
-        return $this->listWorldPromotedAsyncWithHttpInfo()
+        return $this->listWorldPromotedAsyncWithHttpInfo($kind, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -106757,14 +110285,16 @@ class WorldApi
      *
      * Promoted places in Crossly World: boosted showrooms and conventions (Sponsored, labelled \&quot;Promoted\&quot;), with the token to send when one is opened.
      *
+     * @param  string $kind (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldPromotedAsyncWithHttpInfo()
+    public function listWorldPromotedAsyncWithHttpInfo($kind = null, $limit = null)
     {
         $returnType = '\Crossly\Model\World\ListWorldPromotedResponse';
-        $request = $this->listWorldPromotedRequest();
+        $request = $this->listWorldPromotedRequest($kind, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -106802,11 +110332,13 @@ class WorldApi
     /**
      * Create request for operation 'listWorldPromoted'
      *
+     * @param  string $kind (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWorldPromotedRequest()
+    public function listWorldPromotedRequest($kind = null, $limit = null)
     {
 
         $resourcePath = '/v1/world/promoted';
@@ -106816,6 +110348,28 @@ class WorldApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($kind !== null) {
+            if('form' === 'form' && is_array($kind)) {
+                foreach($kind as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['kind'] = $kind;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -108390,14 +111944,15 @@ class WorldApi
      *
      * Provenance trails: where in Crossly World your purchases were found, newest first (optionally ?listingIds&#x3D;a,b -- platform listing ids). data: [{ platformListingId, slug (the listing public slug), kind (room | window | stall | space | drop | auction | worn | agent), place (its name, or null when gone), at, line -- e.g. \&quot;Found at The Sneaker Vault, Oct 2026\&quot; }]. Yours only.
      *
+     * @param  string $listing_ids listing_ids (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\ListWorldProvenanceResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWorldProvenance()
+    public function listWorldProvenance($listing_ids = null)
     {
-        list($response) = $this->listWorldProvenanceWithHttpInfo();
+        list($response) = $this->listWorldProvenanceWithHttpInfo($listing_ids);
         return $response;
     }
 
@@ -108406,14 +111961,15 @@ class WorldApi
      *
      * Provenance trails: where in Crossly World your purchases were found, newest first (optionally ?listingIds&#x3D;a,b -- platform listing ids). data: [{ platformListingId, slug (the listing public slug), kind (room | window | stall | space | drop | auction | worn | agent), place (its name, or null when gone), at, line -- e.g. \&quot;Found at The Sneaker Vault, Oct 2026\&quot; }]. Yours only.
      *
+     * @param  string $listing_ids (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\ListWorldProvenanceResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWorldProvenanceWithHttpInfo()
+    public function listWorldProvenanceWithHttpInfo($listing_ids = null)
     {
-        $request = $this->listWorldProvenanceRequest();
+        $request = $this->listWorldProvenanceRequest($listing_ids);
 
         try {
             $options = $this->createHttpClientOption();
@@ -108618,13 +112174,14 @@ class WorldApi
      *
      * Provenance trails: where in Crossly World your purchases were found, newest first (optionally ?listingIds&#x3D;a,b -- platform listing ids). data: [{ platformListingId, slug (the listing public slug), kind (room | window | stall | space | drop | auction | worn | agent), place (its name, or null when gone), at, line -- e.g. \&quot;Found at The Sneaker Vault, Oct 2026\&quot; }]. Yours only.
      *
+     * @param  string $listing_ids (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldProvenanceAsync()
+    public function listWorldProvenanceAsync($listing_ids = null)
     {
-        return $this->listWorldProvenanceAsyncWithHttpInfo()
+        return $this->listWorldProvenanceAsyncWithHttpInfo($listing_ids)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -108637,14 +112194,15 @@ class WorldApi
      *
      * Provenance trails: where in Crossly World your purchases were found, newest first (optionally ?listingIds&#x3D;a,b -- platform listing ids). data: [{ platformListingId, slug (the listing public slug), kind (room | window | stall | space | drop | auction | worn | agent), place (its name, or null when gone), at, line -- e.g. \&quot;Found at The Sneaker Vault, Oct 2026\&quot; }]. Yours only.
      *
+     * @param  string $listing_ids (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldProvenanceAsyncWithHttpInfo()
+    public function listWorldProvenanceAsyncWithHttpInfo($listing_ids = null)
     {
         $returnType = '\Crossly\Model\World\ListWorldProvenanceResponse';
-        $request = $this->listWorldProvenanceRequest();
+        $request = $this->listWorldProvenanceRequest($listing_ids);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -108682,11 +112240,12 @@ class WorldApi
     /**
      * Create request for operation 'listWorldProvenance'
      *
+     * @param  string $listing_ids (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWorldProvenanceRequest()
+    public function listWorldProvenanceRequest($listing_ids = null)
     {
 
         $resourcePath = '/v1/world/provenance';
@@ -108696,6 +112255,17 @@ class WorldApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($listing_ids !== null) {
+            if('form' === 'form' && is_array($listing_ids)) {
+                foreach($listing_ids as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['listingIds'] = $listing_ids;
+            }
+        }
 
 
 
@@ -110289,14 +113859,15 @@ class WorldApi
      *
      * The Spaces directory: seller-hosted clubs with a venue, members and events (optional venue filter).
      *
+     * @param  string $venue venue (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\ListWorldSpacesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWorldSpaces()
+    public function listWorldSpaces($venue = null)
     {
-        list($response) = $this->listWorldSpacesWithHttpInfo();
+        list($response) = $this->listWorldSpacesWithHttpInfo($venue);
         return $response;
     }
 
@@ -110305,14 +113876,15 @@ class WorldApi
      *
      * The Spaces directory: seller-hosted clubs with a venue, members and events (optional venue filter).
      *
+     * @param  string $venue (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\ListWorldSpacesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWorldSpacesWithHttpInfo()
+    public function listWorldSpacesWithHttpInfo($venue = null)
     {
-        $request = $this->listWorldSpacesRequest();
+        $request = $this->listWorldSpacesRequest($venue);
 
         try {
             $options = $this->createHttpClientOption();
@@ -110517,13 +114089,14 @@ class WorldApi
      *
      * The Spaces directory: seller-hosted clubs with a venue, members and events (optional venue filter).
      *
+     * @param  string $venue (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldSpacesAsync()
+    public function listWorldSpacesAsync($venue = null)
     {
-        return $this->listWorldSpacesAsyncWithHttpInfo()
+        return $this->listWorldSpacesAsyncWithHttpInfo($venue)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -110536,14 +114109,15 @@ class WorldApi
      *
      * The Spaces directory: seller-hosted clubs with a venue, members and events (optional venue filter).
      *
+     * @param  string $venue (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldSpacesAsyncWithHttpInfo()
+    public function listWorldSpacesAsyncWithHttpInfo($venue = null)
     {
         $returnType = '\Crossly\Model\World\ListWorldSpacesResponse';
-        $request = $this->listWorldSpacesRequest();
+        $request = $this->listWorldSpacesRequest($venue);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -110581,11 +114155,12 @@ class WorldApi
     /**
      * Create request for operation 'listWorldSpaces'
      *
+     * @param  string $venue (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWorldSpacesRequest()
+    public function listWorldSpacesRequest($venue = null)
     {
 
         $resourcePath = '/v1/world/spaces';
@@ -110595,6 +114170,17 @@ class WorldApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($venue !== null) {
+            if('form' === 'form' && is_array($venue)) {
+                foreach($venue as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['venue'] = $venue;
+            }
+        }
 
 
 
@@ -110665,14 +114251,15 @@ class WorldApi
      *
      * Who applied to your postings, with their worker reputation.
      *
+     * @param  string $posting_id posting_id (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\ListWorldStaffApplicantsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWorldStaffApplicants()
+    public function listWorldStaffApplicants($posting_id = null)
     {
-        list($response) = $this->listWorldStaffApplicantsWithHttpInfo();
+        list($response) = $this->listWorldStaffApplicantsWithHttpInfo($posting_id);
         return $response;
     }
 
@@ -110681,14 +114268,15 @@ class WorldApi
      *
      * Who applied to your postings, with their worker reputation.
      *
+     * @param  string $posting_id (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\ListWorldStaffApplicantsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWorldStaffApplicantsWithHttpInfo()
+    public function listWorldStaffApplicantsWithHttpInfo($posting_id = null)
     {
-        $request = $this->listWorldStaffApplicantsRequest();
+        $request = $this->listWorldStaffApplicantsRequest($posting_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -110893,13 +114481,14 @@ class WorldApi
      *
      * Who applied to your postings, with their worker reputation.
      *
+     * @param  string $posting_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldStaffApplicantsAsync()
+    public function listWorldStaffApplicantsAsync($posting_id = null)
     {
-        return $this->listWorldStaffApplicantsAsyncWithHttpInfo()
+        return $this->listWorldStaffApplicantsAsyncWithHttpInfo($posting_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -110912,14 +114501,15 @@ class WorldApi
      *
      * Who applied to your postings, with their worker reputation.
      *
+     * @param  string $posting_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldStaffApplicantsAsyncWithHttpInfo()
+    public function listWorldStaffApplicantsAsyncWithHttpInfo($posting_id = null)
     {
         $returnType = '\Crossly\Model\World\ListWorldStaffApplicantsResponse';
-        $request = $this->listWorldStaffApplicantsRequest();
+        $request = $this->listWorldStaffApplicantsRequest($posting_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -110957,11 +114547,12 @@ class WorldApi
     /**
      * Create request for operation 'listWorldStaffApplicants'
      *
+     * @param  string $posting_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWorldStaffApplicantsRequest()
+    public function listWorldStaffApplicantsRequest($posting_id = null)
     {
 
         $resourcePath = '/v1/world/staff/applicants';
@@ -110971,6 +114562,17 @@ class WorldApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($posting_id !== null) {
+            if('form' === 'form' && is_array($posting_id)) {
+                foreach($posting_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['postingId'] = $posting_id;
+            }
+        }
 
 
 
@@ -114049,14 +117651,16 @@ class WorldApi
      *
      * The Convention Center halls for rent: size, floor, booths, price per day, and the days already taken (from, to).
      *
+     * @param  string $from from (optional)
+     * @param  string $to to (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\ListWorldVenuesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWorldVenues()
+    public function listWorldVenues($from = null, $to = null)
     {
-        list($response) = $this->listWorldVenuesWithHttpInfo();
+        list($response) = $this->listWorldVenuesWithHttpInfo($from, $to);
         return $response;
     }
 
@@ -114065,14 +117669,16 @@ class WorldApi
      *
      * The Convention Center halls for rent: size, floor, booths, price per day, and the days already taken (from, to).
      *
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\ListWorldVenuesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWorldVenuesWithHttpInfo()
+    public function listWorldVenuesWithHttpInfo($from = null, $to = null)
     {
-        $request = $this->listWorldVenuesRequest();
+        $request = $this->listWorldVenuesRequest($from, $to);
 
         try {
             $options = $this->createHttpClientOption();
@@ -114277,13 +117883,15 @@ class WorldApi
      *
      * The Convention Center halls for rent: size, floor, booths, price per day, and the days already taken (from, to).
      *
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldVenuesAsync()
+    public function listWorldVenuesAsync($from = null, $to = null)
     {
-        return $this->listWorldVenuesAsyncWithHttpInfo()
+        return $this->listWorldVenuesAsyncWithHttpInfo($from, $to)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -114296,14 +117904,16 @@ class WorldApi
      *
      * The Convention Center halls for rent: size, floor, booths, price per day, and the days already taken (from, to).
      *
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldVenuesAsyncWithHttpInfo()
+    public function listWorldVenuesAsyncWithHttpInfo($from = null, $to = null)
     {
         $returnType = '\Crossly\Model\World\ListWorldVenuesResponse';
-        $request = $this->listWorldVenuesRequest();
+        $request = $this->listWorldVenuesRequest($from, $to);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -114341,11 +117951,13 @@ class WorldApi
     /**
      * Create request for operation 'listWorldVenues'
      *
+     * @param  string $from (optional)
+     * @param  string $to (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWorldVenuesRequest()
+    public function listWorldVenuesRequest($from = null, $to = null)
     {
 
         $resourcePath = '/v1/world/venues';
@@ -114355,6 +117967,28 @@ class WorldApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($from !== null) {
+            if('form' === 'form' && is_array($from)) {
+                foreach($from as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['from'] = $from;
+            }
+        }
+        // query params
+        if ($to !== null) {
+            if('form' === 'form' && is_array($to)) {
+                foreach($to as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['to'] = $to;
+            }
+        }
 
 
 
@@ -114425,15 +118059,16 @@ class WorldApi
      *
      * Replace the whole showroom layout (room, fixtures, placements, settings). Validated as a whole: every item must be this store&#39;s, every pin must fit its fixture, no two pins share a slot. Send If-Match (or expectedVersion) to refuse with 409 version_conflict if it changed meanwhile.
      *
+     * @param  \Crossly\Model\Showroom\UpdateShowroomRequest $update_showroom_request update_showroom_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Showroom\UpdateShowroomResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateShowroom($storefront_id = null)
+    public function updateShowroom($update_showroom_request, $storefront_id = null)
     {
-        list($response) = $this->updateShowroomWithHttpInfo($storefront_id);
+        list($response) = $this->updateShowroomWithHttpInfo($update_showroom_request, $storefront_id);
         return $response;
     }
 
@@ -114442,15 +118077,16 @@ class WorldApi
      *
      * Replace the whole showroom layout (room, fixtures, placements, settings). Validated as a whole: every item must be this store&#39;s, every pin must fit its fixture, no two pins share a slot. Send If-Match (or expectedVersion) to refuse with 409 version_conflict if it changed meanwhile.
      *
+     * @param  \Crossly\Model\Showroom\UpdateShowroomRequest $update_showroom_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Showroom\UpdateShowroomResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateShowroomWithHttpInfo($storefront_id = null)
+    public function updateShowroomWithHttpInfo($update_showroom_request, $storefront_id = null)
     {
-        $request = $this->updateShowroomRequest($storefront_id);
+        $request = $this->updateShowroomRequest($update_showroom_request, $storefront_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -114655,14 +118291,15 @@ class WorldApi
      *
      * Replace the whole showroom layout (room, fixtures, placements, settings). Validated as a whole: every item must be this store&#39;s, every pin must fit its fixture, no two pins share a slot. Send If-Match (or expectedVersion) to refuse with 409 version_conflict if it changed meanwhile.
      *
+     * @param  \Crossly\Model\Showroom\UpdateShowroomRequest $update_showroom_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateShowroomAsync($storefront_id = null)
+    public function updateShowroomAsync($update_showroom_request, $storefront_id = null)
     {
-        return $this->updateShowroomAsyncWithHttpInfo($storefront_id)
+        return $this->updateShowroomAsyncWithHttpInfo($update_showroom_request, $storefront_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -114675,15 +118312,16 @@ class WorldApi
      *
      * Replace the whole showroom layout (room, fixtures, placements, settings). Validated as a whole: every item must be this store&#39;s, every pin must fit its fixture, no two pins share a slot. Send If-Match (or expectedVersion) to refuse with 409 version_conflict if it changed meanwhile.
      *
+     * @param  \Crossly\Model\Showroom\UpdateShowroomRequest $update_showroom_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateShowroomAsyncWithHttpInfo($storefront_id = null)
+    public function updateShowroomAsyncWithHttpInfo($update_showroom_request, $storefront_id = null)
     {
         $returnType = '\Crossly\Model\Showroom\UpdateShowroomResponse';
-        $request = $this->updateShowroomRequest($storefront_id);
+        $request = $this->updateShowroomRequest($update_showroom_request, $storefront_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -114721,13 +118359,20 @@ class WorldApi
     /**
      * Create request for operation 'updateShowroom'
      *
+     * @param  \Crossly\Model\Showroom\UpdateShowroomRequest $update_showroom_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateShowroomRequest($storefront_id = null)
+    public function updateShowroomRequest($update_showroom_request, $storefront_id = null)
     {
+        // verify the required parameter 'update_showroom_request' is set
+        if ($update_showroom_request === null || (is_array($update_showroom_request) && count($update_showroom_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_showroom_request when calling updateShowroom'
+            );
+        }
 
         $resourcePath = '/v1/showroom';
         $formParams = [];
@@ -114758,12 +118403,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_showroom_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_showroom_request));
+            } else {
+                $httpBody = $update_showroom_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -114817,15 +118468,16 @@ class WorldApi
      *
      * Apply showroom ops in order, all or nothing: place, move, remove, fill (from a category / tag / brand / collection / search, in price, age, value or title order), sort, clear, add_fixture, update_fixture, remove_fixture, set_room, set_settings. Idempotent; refusals name the op (details.opIndex) with codes slot_occupied, item_not_in_store, fixture_capacity, unknown_fixture, unknown_display, version_conflict.
      *
+     * @param  \Crossly\Model\Showroom2\UpdateShowroom2Request $update_showroom2_request update_showroom2_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Showroom2\UpdateShowroom2Response|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateShowroom2($storefront_id = null)
+    public function updateShowroom2($update_showroom2_request, $storefront_id = null)
     {
-        list($response) = $this->updateShowroom2WithHttpInfo($storefront_id);
+        list($response) = $this->updateShowroom2WithHttpInfo($update_showroom2_request, $storefront_id);
         return $response;
     }
 
@@ -114834,15 +118486,16 @@ class WorldApi
      *
      * Apply showroom ops in order, all or nothing: place, move, remove, fill (from a category / tag / brand / collection / search, in price, age, value or title order), sort, clear, add_fixture, update_fixture, remove_fixture, set_room, set_settings. Idempotent; refusals name the op (details.opIndex) with codes slot_occupied, item_not_in_store, fixture_capacity, unknown_fixture, unknown_display, version_conflict.
      *
+     * @param  \Crossly\Model\Showroom2\UpdateShowroom2Request $update_showroom2_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Showroom2\UpdateShowroom2Response|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateShowroom2WithHttpInfo($storefront_id = null)
+    public function updateShowroom2WithHttpInfo($update_showroom2_request, $storefront_id = null)
     {
-        $request = $this->updateShowroom2Request($storefront_id);
+        $request = $this->updateShowroom2Request($update_showroom2_request, $storefront_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -115047,14 +118700,15 @@ class WorldApi
      *
      * Apply showroom ops in order, all or nothing: place, move, remove, fill (from a category / tag / brand / collection / search, in price, age, value or title order), sort, clear, add_fixture, update_fixture, remove_fixture, set_room, set_settings. Idempotent; refusals name the op (details.opIndex) with codes slot_occupied, item_not_in_store, fixture_capacity, unknown_fixture, unknown_display, version_conflict.
      *
+     * @param  \Crossly\Model\Showroom2\UpdateShowroom2Request $update_showroom2_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateShowroom2Async($storefront_id = null)
+    public function updateShowroom2Async($update_showroom2_request, $storefront_id = null)
     {
-        return $this->updateShowroom2AsyncWithHttpInfo($storefront_id)
+        return $this->updateShowroom2AsyncWithHttpInfo($update_showroom2_request, $storefront_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -115067,15 +118721,16 @@ class WorldApi
      *
      * Apply showroom ops in order, all or nothing: place, move, remove, fill (from a category / tag / brand / collection / search, in price, age, value or title order), sort, clear, add_fixture, update_fixture, remove_fixture, set_room, set_settings. Idempotent; refusals name the op (details.opIndex) with codes slot_occupied, item_not_in_store, fixture_capacity, unknown_fixture, unknown_display, version_conflict.
      *
+     * @param  \Crossly\Model\Showroom2\UpdateShowroom2Request $update_showroom2_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateShowroom2AsyncWithHttpInfo($storefront_id = null)
+    public function updateShowroom2AsyncWithHttpInfo($update_showroom2_request, $storefront_id = null)
     {
         $returnType = '\Crossly\Model\Showroom2\UpdateShowroom2Response';
-        $request = $this->updateShowroom2Request($storefront_id);
+        $request = $this->updateShowroom2Request($update_showroom2_request, $storefront_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -115113,13 +118768,20 @@ class WorldApi
     /**
      * Create request for operation 'updateShowroom2'
      *
+     * @param  \Crossly\Model\Showroom2\UpdateShowroom2Request $update_showroom2_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateShowroom2Request($storefront_id = null)
+    public function updateShowroom2Request($update_showroom2_request, $storefront_id = null)
     {
+        // verify the required parameter 'update_showroom2_request' is set
+        if ($update_showroom2_request === null || (is_array($update_showroom2_request) && count($update_showroom2_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_showroom2_request when calling updateShowroom2'
+            );
+        }
 
         $resourcePath = '/v1/showroom';
         $formParams = [];
@@ -115150,12 +118812,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_showroom2_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_showroom2_request));
+            } else {
+                $httpBody = $update_showroom2_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -115210,15 +118878,16 @@ class WorldApi
      * Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v1/showroom).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Showroom2\UpdateShowroom2Request $update_showroom2_request update_showroom2_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Showroom2\UpdateShowroom2Response|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateShowroom3($id, $storefront_id = null)
+    public function updateShowroom3($id, $update_showroom2_request, $storefront_id = null)
     {
-        list($response) = $this->updateShowroom3WithHttpInfo($id, $storefront_id);
+        list($response) = $this->updateShowroom3WithHttpInfo($id, $update_showroom2_request, $storefront_id);
         return $response;
     }
 
@@ -115228,15 +118897,16 @@ class WorldApi
      * Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v1/showroom).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Showroom2\UpdateShowroom2Request $update_showroom2_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Showroom2\UpdateShowroom2Response|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateShowroom3WithHttpInfo($id, $storefront_id = null)
+    public function updateShowroom3WithHttpInfo($id, $update_showroom2_request, $storefront_id = null)
     {
-        $request = $this->updateShowroom3Request($id, $storefront_id);
+        $request = $this->updateShowroom3Request($id, $update_showroom2_request, $storefront_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -115442,14 +119112,15 @@ class WorldApi
      * Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v1/showroom).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Showroom2\UpdateShowroom2Request $update_showroom2_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateShowroom3Async($id, $storefront_id = null)
+    public function updateShowroom3Async($id, $update_showroom2_request, $storefront_id = null)
     {
-        return $this->updateShowroom3AsyncWithHttpInfo($id, $storefront_id)
+        return $this->updateShowroom3AsyncWithHttpInfo($id, $update_showroom2_request, $storefront_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -115463,15 +119134,16 @@ class WorldApi
      * Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v1/showroom).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Showroom2\UpdateShowroom2Request $update_showroom2_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateShowroom3AsyncWithHttpInfo($id, $storefront_id = null)
+    public function updateShowroom3AsyncWithHttpInfo($id, $update_showroom2_request, $storefront_id = null)
     {
         $returnType = '\Crossly\Model\Showroom2\UpdateShowroom2Response';
-        $request = $this->updateShowroom3Request($id, $storefront_id);
+        $request = $this->updateShowroom3Request($id, $update_showroom2_request, $storefront_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -115510,17 +119182,24 @@ class WorldApi
      * Create request for operation 'updateShowroom3'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Showroom2\UpdateShowroom2Request $update_showroom2_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateShowroom3Request($id, $storefront_id = null)
+    public function updateShowroom3Request($id, $update_showroom2_request, $storefront_id = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateShowroom3'
+            );
+        }
+        // verify the required parameter 'update_showroom2_request' is set
+        if ($update_showroom2_request === null || (is_array($update_showroom2_request) && count($update_showroom2_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_showroom2_request when calling updateShowroom3'
             );
         }
 
@@ -115561,12 +119240,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_showroom2_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_showroom2_request));
+            } else {
+                $httpBody = $update_showroom2_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -115621,15 +119306,16 @@ class WorldApi
      * Replace one showroom&#39;s whole layout. If-Match (or expectedVersion) refuses with 409 version_conflict on a concurrent edit.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Showroom\UpdateShowroomRequest $update_showroom_request update_showroom_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Showroom\UpdateShowroomResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateShowroomById($id, $storefront_id = null)
+    public function updateShowroomById($id, $update_showroom_request, $storefront_id = null)
     {
-        list($response) = $this->updateShowroomByIdWithHttpInfo($id, $storefront_id);
+        list($response) = $this->updateShowroomByIdWithHttpInfo($id, $update_showroom_request, $storefront_id);
         return $response;
     }
 
@@ -115639,15 +119325,16 @@ class WorldApi
      * Replace one showroom&#39;s whole layout. If-Match (or expectedVersion) refuses with 409 version_conflict on a concurrent edit.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Showroom\UpdateShowroomRequest $update_showroom_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Showroom\UpdateShowroomResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateShowroomByIdWithHttpInfo($id, $storefront_id = null)
+    public function updateShowroomByIdWithHttpInfo($id, $update_showroom_request, $storefront_id = null)
     {
-        $request = $this->updateShowroomByIdRequest($id, $storefront_id);
+        $request = $this->updateShowroomByIdRequest($id, $update_showroom_request, $storefront_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -115853,14 +119540,15 @@ class WorldApi
      * Replace one showroom&#39;s whole layout. If-Match (or expectedVersion) refuses with 409 version_conflict on a concurrent edit.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Showroom\UpdateShowroomRequest $update_showroom_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateShowroomByIdAsync($id, $storefront_id = null)
+    public function updateShowroomByIdAsync($id, $update_showroom_request, $storefront_id = null)
     {
-        return $this->updateShowroomByIdAsyncWithHttpInfo($id, $storefront_id)
+        return $this->updateShowroomByIdAsyncWithHttpInfo($id, $update_showroom_request, $storefront_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -115874,15 +119562,16 @@ class WorldApi
      * Replace one showroom&#39;s whole layout. If-Match (or expectedVersion) refuses with 409 version_conflict on a concurrent edit.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Showroom\UpdateShowroomRequest $update_showroom_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateShowroomByIdAsyncWithHttpInfo($id, $storefront_id = null)
+    public function updateShowroomByIdAsyncWithHttpInfo($id, $update_showroom_request, $storefront_id = null)
     {
         $returnType = '\Crossly\Model\Showroom\UpdateShowroomResponse';
-        $request = $this->updateShowroomByIdRequest($id, $storefront_id);
+        $request = $this->updateShowroomByIdRequest($id, $update_showroom_request, $storefront_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -115921,17 +119610,24 @@ class WorldApi
      * Create request for operation 'updateShowroomById'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Showroom\UpdateShowroomRequest $update_showroom_request (required)
      * @param  string $storefront_id Which store (else X-Storefront-Id, else your default store). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateShowroomByIdRequest($id, $storefront_id = null)
+    public function updateShowroomByIdRequest($id, $update_showroom_request, $storefront_id = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateShowroomById'
+            );
+        }
+        // verify the required parameter 'update_showroom_request' is set
+        if ($update_showroom_request === null || (is_array($update_showroom_request) && count($update_showroom_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_showroom_request when calling updateShowroomById'
             );
         }
 
@@ -115972,12 +119668,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_showroom_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_showroom_request));
+            } else {
+                $httpBody = $update_showroom_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -116428,14 +120130,15 @@ class WorldApi
      *
      * @param  string $id id (required)
      * @param  string $node_id node_id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialSceneNodeRequest $update_spatial_scene_node_request update_spatial_scene_node_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Spatial\UpdateSpatialSceneNodeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateSpatialSceneNode($id, $node_id)
+    public function updateSpatialSceneNode($id, $node_id, $update_spatial_scene_node_request)
     {
-        list($response) = $this->updateSpatialSceneNodeWithHttpInfo($id, $node_id);
+        list($response) = $this->updateSpatialSceneNodeWithHttpInfo($id, $node_id, $update_spatial_scene_node_request);
         return $response;
     }
 
@@ -116446,14 +120149,15 @@ class WorldApi
      *
      * @param  string $id (required)
      * @param  string $node_id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialSceneNodeRequest $update_spatial_scene_node_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Spatial\UpdateSpatialSceneNodeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateSpatialSceneNodeWithHttpInfo($id, $node_id)
+    public function updateSpatialSceneNodeWithHttpInfo($id, $node_id, $update_spatial_scene_node_request)
     {
-        $request = $this->updateSpatialSceneNodeRequest($id, $node_id);
+        $request = $this->updateSpatialSceneNodeRequest($id, $node_id, $update_spatial_scene_node_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -116660,13 +120364,14 @@ class WorldApi
      *
      * @param  string $id (required)
      * @param  string $node_id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialSceneNodeRequest $update_spatial_scene_node_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSpatialSceneNodeAsync($id, $node_id)
+    public function updateSpatialSceneNodeAsync($id, $node_id, $update_spatial_scene_node_request)
     {
-        return $this->updateSpatialSceneNodeAsyncWithHttpInfo($id, $node_id)
+        return $this->updateSpatialSceneNodeAsyncWithHttpInfo($id, $node_id, $update_spatial_scene_node_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -116681,14 +120386,15 @@ class WorldApi
      *
      * @param  string $id (required)
      * @param  string $node_id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialSceneNodeRequest $update_spatial_scene_node_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSpatialSceneNodeAsyncWithHttpInfo($id, $node_id)
+    public function updateSpatialSceneNodeAsyncWithHttpInfo($id, $node_id, $update_spatial_scene_node_request)
     {
         $returnType = '\Crossly\Model\Spatial\UpdateSpatialSceneNodeResponse';
-        $request = $this->updateSpatialSceneNodeRequest($id, $node_id);
+        $request = $this->updateSpatialSceneNodeRequest($id, $node_id, $update_spatial_scene_node_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -116728,11 +120434,12 @@ class WorldApi
      *
      * @param  string $id (required)
      * @param  string $node_id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialSceneNodeRequest $update_spatial_scene_node_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateSpatialSceneNodeRequest($id, $node_id)
+    public function updateSpatialSceneNodeRequest($id, $node_id, $update_spatial_scene_node_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -116744,6 +120451,12 @@ class WorldApi
         if ($node_id === null || (is_array($node_id) && count($node_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $node_id when calling updateSpatialSceneNode'
+            );
+        }
+        // verify the required parameter 'update_spatial_scene_node_request' is set
+        if ($update_spatial_scene_node_request === null || (is_array($update_spatial_scene_node_request) && count($update_spatial_scene_node_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_spatial_scene_node_request when calling updateSpatialSceneNode'
             );
         }
 
@@ -116781,12 +120494,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_spatial_scene_node_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_spatial_scene_node_request));
+            } else {
+                $httpBody = $update_spatial_scene_node_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -116841,14 +120560,15 @@ class WorldApi
      * How one of your rooms is laid out and lit: grouping and sort keys, theme, overlay and the arrival camera. Cosmetics and the shop layout have their own writers.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialSceneSettingRequest $update_spatial_scene_setting_request update_spatial_scene_setting_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\SpatialSceneResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateSpatialSceneSetting($id)
+    public function updateSpatialSceneSetting($id, $update_spatial_scene_setting_request = null)
     {
-        list($response) = $this->updateSpatialSceneSettingWithHttpInfo($id);
+        list($response) = $this->updateSpatialSceneSettingWithHttpInfo($id, $update_spatial_scene_setting_request);
         return $response;
     }
 
@@ -116858,14 +120578,15 @@ class WorldApi
      * How one of your rooms is laid out and lit: grouping and sort keys, theme, overlay and the arrival camera. Cosmetics and the shop layout have their own writers.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialSceneSettingRequest $update_spatial_scene_setting_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\SpatialSceneResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateSpatialSceneSettingWithHttpInfo($id)
+    public function updateSpatialSceneSettingWithHttpInfo($id, $update_spatial_scene_setting_request = null)
     {
-        $request = $this->updateSpatialSceneSettingRequest($id);
+        $request = $this->updateSpatialSceneSettingRequest($id, $update_spatial_scene_setting_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -117071,13 +120792,14 @@ class WorldApi
      * How one of your rooms is laid out and lit: grouping and sort keys, theme, overlay and the arrival camera. Cosmetics and the shop layout have their own writers.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialSceneSettingRequest $update_spatial_scene_setting_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSpatialSceneSettingAsync($id)
+    public function updateSpatialSceneSettingAsync($id, $update_spatial_scene_setting_request = null)
     {
-        return $this->updateSpatialSceneSettingAsyncWithHttpInfo($id)
+        return $this->updateSpatialSceneSettingAsyncWithHttpInfo($id, $update_spatial_scene_setting_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -117091,14 +120813,15 @@ class WorldApi
      * How one of your rooms is laid out and lit: grouping and sort keys, theme, overlay and the arrival camera. Cosmetics and the shop layout have their own writers.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialSceneSettingRequest $update_spatial_scene_setting_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSpatialSceneSettingAsyncWithHttpInfo($id)
+    public function updateSpatialSceneSettingAsyncWithHttpInfo($id, $update_spatial_scene_setting_request = null)
     {
         $returnType = '\Crossly\Model\Common\SpatialSceneResponse';
-        $request = $this->updateSpatialSceneSettingRequest($id);
+        $request = $this->updateSpatialSceneSettingRequest($id, $update_spatial_scene_setting_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -117137,11 +120860,12 @@ class WorldApi
      * Create request for operation 'updateSpatialSceneSetting'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialSceneSettingRequest $update_spatial_scene_setting_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateSpatialSceneSettingRequest($id)
+    public function updateSpatialSceneSettingRequest($id, $update_spatial_scene_setting_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -117176,12 +120900,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_spatial_scene_setting_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_spatial_scene_setting_request));
+            } else {
+                $httpBody = $update_spatial_scene_setting_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -117236,14 +120966,15 @@ class WorldApi
      * Save your shop room&#39;s sections and displays (validated server-side; the response is the stored layout).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialSceneShopLayoutRequest $update_spatial_scene_shop_layout_request update_spatial_scene_shop_layout_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Spatial\UpdateSpatialSceneShopLayoutResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateSpatialSceneShopLayout($id)
+    public function updateSpatialSceneShopLayout($id, $update_spatial_scene_shop_layout_request)
     {
-        list($response) = $this->updateSpatialSceneShopLayoutWithHttpInfo($id);
+        list($response) = $this->updateSpatialSceneShopLayoutWithHttpInfo($id, $update_spatial_scene_shop_layout_request);
         return $response;
     }
 
@@ -117253,14 +120984,15 @@ class WorldApi
      * Save your shop room&#39;s sections and displays (validated server-side; the response is the stored layout).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialSceneShopLayoutRequest $update_spatial_scene_shop_layout_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Spatial\UpdateSpatialSceneShopLayoutResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateSpatialSceneShopLayoutWithHttpInfo($id)
+    public function updateSpatialSceneShopLayoutWithHttpInfo($id, $update_spatial_scene_shop_layout_request)
     {
-        $request = $this->updateSpatialSceneShopLayoutRequest($id);
+        $request = $this->updateSpatialSceneShopLayoutRequest($id, $update_spatial_scene_shop_layout_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -117466,13 +121198,14 @@ class WorldApi
      * Save your shop room&#39;s sections and displays (validated server-side; the response is the stored layout).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialSceneShopLayoutRequest $update_spatial_scene_shop_layout_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSpatialSceneShopLayoutAsync($id)
+    public function updateSpatialSceneShopLayoutAsync($id, $update_spatial_scene_shop_layout_request)
     {
-        return $this->updateSpatialSceneShopLayoutAsyncWithHttpInfo($id)
+        return $this->updateSpatialSceneShopLayoutAsyncWithHttpInfo($id, $update_spatial_scene_shop_layout_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -117486,14 +121219,15 @@ class WorldApi
      * Save your shop room&#39;s sections and displays (validated server-side; the response is the stored layout).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialSceneShopLayoutRequest $update_spatial_scene_shop_layout_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSpatialSceneShopLayoutAsyncWithHttpInfo($id)
+    public function updateSpatialSceneShopLayoutAsyncWithHttpInfo($id, $update_spatial_scene_shop_layout_request)
     {
         $returnType = '\Crossly\Model\Spatial\UpdateSpatialSceneShopLayoutResponse';
-        $request = $this->updateSpatialSceneShopLayoutRequest($id);
+        $request = $this->updateSpatialSceneShopLayoutRequest($id, $update_spatial_scene_shop_layout_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -117532,16 +121266,23 @@ class WorldApi
      * Create request for operation 'updateSpatialSceneShopLayout'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialSceneShopLayoutRequest $update_spatial_scene_shop_layout_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateSpatialSceneShopLayoutRequest($id)
+    public function updateSpatialSceneShopLayoutRequest($id, $update_spatial_scene_shop_layout_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateSpatialSceneShopLayout'
+            );
+        }
+        // verify the required parameter 'update_spatial_scene_shop_layout_request' is set
+        if ($update_spatial_scene_shop_layout_request === null || (is_array($update_spatial_scene_shop_layout_request) && count($update_spatial_scene_shop_layout_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_spatial_scene_shop_layout_request when calling updateSpatialSceneShopLayout'
             );
         }
 
@@ -117571,12 +121312,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_spatial_scene_shop_layout_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_spatial_scene_shop_layout_request));
+            } else {
+                $httpBody = $update_spatial_scene_shop_layout_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -117631,14 +121378,15 @@ class WorldApi
      * Choose up to three of your live Crossly listings for the street window of your shop, in slot order. Picks that sell drop out and the newest fill in; an empty list goes back to newest first.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropListingRequest $update_brand_drop_listing_request update_brand_drop_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Spatial\UpdateSpatialSceneWindowResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateSpatialSceneWindow($id)
+    public function updateSpatialSceneWindow($id, $update_brand_drop_listing_request)
     {
-        list($response) = $this->updateSpatialSceneWindowWithHttpInfo($id);
+        list($response) = $this->updateSpatialSceneWindowWithHttpInfo($id, $update_brand_drop_listing_request);
         return $response;
     }
 
@@ -117648,14 +121396,15 @@ class WorldApi
      * Choose up to three of your live Crossly listings for the street window of your shop, in slot order. Picks that sell drop out and the newest fill in; an empty list goes back to newest first.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropListingRequest $update_brand_drop_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Spatial\UpdateSpatialSceneWindowResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateSpatialSceneWindowWithHttpInfo($id)
+    public function updateSpatialSceneWindowWithHttpInfo($id, $update_brand_drop_listing_request)
     {
-        $request = $this->updateSpatialSceneWindowRequest($id);
+        $request = $this->updateSpatialSceneWindowRequest($id, $update_brand_drop_listing_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -117861,13 +121610,14 @@ class WorldApi
      * Choose up to three of your live Crossly listings for the street window of your shop, in slot order. Picks that sell drop out and the newest fill in; an empty list goes back to newest first.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropListingRequest $update_brand_drop_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSpatialSceneWindowAsync($id)
+    public function updateSpatialSceneWindowAsync($id, $update_brand_drop_listing_request)
     {
-        return $this->updateSpatialSceneWindowAsyncWithHttpInfo($id)
+        return $this->updateSpatialSceneWindowAsyncWithHttpInfo($id, $update_brand_drop_listing_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -117881,14 +121631,15 @@ class WorldApi
      * Choose up to three of your live Crossly listings for the street window of your shop, in slot order. Picks that sell drop out and the newest fill in; an empty list goes back to newest first.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropListingRequest $update_brand_drop_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSpatialSceneWindowAsyncWithHttpInfo($id)
+    public function updateSpatialSceneWindowAsyncWithHttpInfo($id, $update_brand_drop_listing_request)
     {
         $returnType = '\Crossly\Model\Spatial\UpdateSpatialSceneWindowResponse';
-        $request = $this->updateSpatialSceneWindowRequest($id);
+        $request = $this->updateSpatialSceneWindowRequest($id, $update_brand_drop_listing_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -117927,16 +121678,23 @@ class WorldApi
      * Create request for operation 'updateSpatialSceneWindow'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropListingRequest $update_brand_drop_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateSpatialSceneWindowRequest($id)
+    public function updateSpatialSceneWindowRequest($id, $update_brand_drop_listing_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateSpatialSceneWindow'
+            );
+        }
+        // verify the required parameter 'update_brand_drop_listing_request' is set
+        if ($update_brand_drop_listing_request === null || (is_array($update_brand_drop_listing_request) && count($update_brand_drop_listing_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_brand_drop_listing_request when calling updateSpatialSceneWindow'
             );
         }
 
@@ -117966,12 +121724,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_brand_drop_listing_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_brand_drop_listing_request));
+            } else {
+                $httpBody = $update_brand_drop_listing_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -118421,14 +122185,15 @@ class WorldApi
      * Who may open a shop on a street you own (open, apply or invite).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialStreetOwnedRequest $update_spatial_street_owned_request update_spatial_street_owned_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\SpatialStreetResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateSpatialStreetOwned($id)
+    public function updateSpatialStreetOwned($id, $update_spatial_street_owned_request)
     {
-        list($response) = $this->updateSpatialStreetOwnedWithHttpInfo($id);
+        list($response) = $this->updateSpatialStreetOwnedWithHttpInfo($id, $update_spatial_street_owned_request);
         return $response;
     }
 
@@ -118438,14 +122203,15 @@ class WorldApi
      * Who may open a shop on a street you own (open, apply or invite).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialStreetOwnedRequest $update_spatial_street_owned_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\SpatialStreetResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateSpatialStreetOwnedWithHttpInfo($id)
+    public function updateSpatialStreetOwnedWithHttpInfo($id, $update_spatial_street_owned_request)
     {
-        $request = $this->updateSpatialStreetOwnedRequest($id);
+        $request = $this->updateSpatialStreetOwnedRequest($id, $update_spatial_street_owned_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -118651,13 +122417,14 @@ class WorldApi
      * Who may open a shop on a street you own (open, apply or invite).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialStreetOwnedRequest $update_spatial_street_owned_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSpatialStreetOwnedAsync($id)
+    public function updateSpatialStreetOwnedAsync($id, $update_spatial_street_owned_request)
     {
-        return $this->updateSpatialStreetOwnedAsyncWithHttpInfo($id)
+        return $this->updateSpatialStreetOwnedAsyncWithHttpInfo($id, $update_spatial_street_owned_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -118671,14 +122438,15 @@ class WorldApi
      * Who may open a shop on a street you own (open, apply or invite).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialStreetOwnedRequest $update_spatial_street_owned_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSpatialStreetOwnedAsyncWithHttpInfo($id)
+    public function updateSpatialStreetOwnedAsyncWithHttpInfo($id, $update_spatial_street_owned_request)
     {
         $returnType = '\Crossly\Model\Common\SpatialStreetResponse';
-        $request = $this->updateSpatialStreetOwnedRequest($id);
+        $request = $this->updateSpatialStreetOwnedRequest($id, $update_spatial_street_owned_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -118717,16 +122485,23 @@ class WorldApi
      * Create request for operation 'updateSpatialStreetOwned'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Spatial\UpdateSpatialStreetOwnedRequest $update_spatial_street_owned_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateSpatialStreetOwnedRequest($id)
+    public function updateSpatialStreetOwnedRequest($id, $update_spatial_street_owned_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateSpatialStreetOwned'
+            );
+        }
+        // verify the required parameter 'update_spatial_street_owned_request' is set
+        if ($update_spatial_street_owned_request === null || (is_array($update_spatial_street_owned_request) && count($update_spatial_street_owned_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_spatial_street_owned_request when calling updateSpatialStreetOwned'
             );
         }
 
@@ -118756,12 +122531,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_spatial_street_owned_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_spatial_street_owned_request));
+            } else {
+                $httpBody = $update_spatial_street_owned_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -118815,14 +122596,15 @@ class WorldApi
      *
      * Create or replace your AI attendant (BYOK: switching it on needs your AI key).
      *
+     * @param  \Crossly\Model\World\UpdateWorldAttendantRequest $update_world_attendant_request update_world_attendant_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\UpdateWorldAttendantResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldAttendant()
+    public function updateWorldAttendant($update_world_attendant_request)
     {
-        list($response) = $this->updateWorldAttendantWithHttpInfo();
+        list($response) = $this->updateWorldAttendantWithHttpInfo($update_world_attendant_request);
         return $response;
     }
 
@@ -118831,14 +122613,15 @@ class WorldApi
      *
      * Create or replace your AI attendant (BYOK: switching it on needs your AI key).
      *
+     * @param  \Crossly\Model\World\UpdateWorldAttendantRequest $update_world_attendant_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\UpdateWorldAttendantResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldAttendantWithHttpInfo()
+    public function updateWorldAttendantWithHttpInfo($update_world_attendant_request)
     {
-        $request = $this->updateWorldAttendantRequest();
+        $request = $this->updateWorldAttendantRequest($update_world_attendant_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -119043,13 +122826,14 @@ class WorldApi
      *
      * Create or replace your AI attendant (BYOK: switching it on needs your AI key).
      *
+     * @param  \Crossly\Model\World\UpdateWorldAttendantRequest $update_world_attendant_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldAttendantAsync()
+    public function updateWorldAttendantAsync($update_world_attendant_request)
     {
-        return $this->updateWorldAttendantAsyncWithHttpInfo()
+        return $this->updateWorldAttendantAsyncWithHttpInfo($update_world_attendant_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -119062,14 +122846,15 @@ class WorldApi
      *
      * Create or replace your AI attendant (BYOK: switching it on needs your AI key).
      *
+     * @param  \Crossly\Model\World\UpdateWorldAttendantRequest $update_world_attendant_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldAttendantAsyncWithHttpInfo()
+    public function updateWorldAttendantAsyncWithHttpInfo($update_world_attendant_request)
     {
         $returnType = '\Crossly\Model\World\UpdateWorldAttendantResponse';
-        $request = $this->updateWorldAttendantRequest();
+        $request = $this->updateWorldAttendantRequest($update_world_attendant_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -119107,12 +122892,19 @@ class WorldApi
     /**
      * Create request for operation 'updateWorldAttendant'
      *
+     * @param  \Crossly\Model\World\UpdateWorldAttendantRequest $update_world_attendant_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldAttendantRequest()
+    public function updateWorldAttendantRequest($update_world_attendant_request)
     {
+        // verify the required parameter 'update_world_attendant_request' is set
+        if ($update_world_attendant_request === null || (is_array($update_world_attendant_request) && count($update_world_attendant_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_world_attendant_request when calling updateWorldAttendant'
+            );
+        }
 
         $resourcePath = '/v1/world/attendant';
         $formParams = [];
@@ -119132,12 +122924,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_attendant_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_attendant_request));
+            } else {
+                $httpBody = $update_world_attendant_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -119191,14 +122989,15 @@ class WorldApi
      *
      * Choose named or anonymous. Rooms you are already in keep the old answer until you rejoin.
      *
+     * @param  \Crossly\Model\World\UpdateWorldAvatarIdentityRequest $update_world_avatar_identity_request update_world_avatar_identity_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\UpdateWorldAvatarIdentityResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldAvatarIdentity()
+    public function updateWorldAvatarIdentity($update_world_avatar_identity_request = null)
     {
-        list($response) = $this->updateWorldAvatarIdentityWithHttpInfo();
+        list($response) = $this->updateWorldAvatarIdentityWithHttpInfo($update_world_avatar_identity_request);
         return $response;
     }
 
@@ -119207,14 +123006,15 @@ class WorldApi
      *
      * Choose named or anonymous. Rooms you are already in keep the old answer until you rejoin.
      *
+     * @param  \Crossly\Model\World\UpdateWorldAvatarIdentityRequest $update_world_avatar_identity_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\UpdateWorldAvatarIdentityResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldAvatarIdentityWithHttpInfo()
+    public function updateWorldAvatarIdentityWithHttpInfo($update_world_avatar_identity_request = null)
     {
-        $request = $this->updateWorldAvatarIdentityRequest();
+        $request = $this->updateWorldAvatarIdentityRequest($update_world_avatar_identity_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -119419,13 +123219,14 @@ class WorldApi
      *
      * Choose named or anonymous. Rooms you are already in keep the old answer until you rejoin.
      *
+     * @param  \Crossly\Model\World\UpdateWorldAvatarIdentityRequest $update_world_avatar_identity_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldAvatarIdentityAsync()
+    public function updateWorldAvatarIdentityAsync($update_world_avatar_identity_request = null)
     {
-        return $this->updateWorldAvatarIdentityAsyncWithHttpInfo()
+        return $this->updateWorldAvatarIdentityAsyncWithHttpInfo($update_world_avatar_identity_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -119438,14 +123239,15 @@ class WorldApi
      *
      * Choose named or anonymous. Rooms you are already in keep the old answer until you rejoin.
      *
+     * @param  \Crossly\Model\World\UpdateWorldAvatarIdentityRequest $update_world_avatar_identity_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldAvatarIdentityAsyncWithHttpInfo()
+    public function updateWorldAvatarIdentityAsyncWithHttpInfo($update_world_avatar_identity_request = null)
     {
         $returnType = '\Crossly\Model\World\UpdateWorldAvatarIdentityResponse';
-        $request = $this->updateWorldAvatarIdentityRequest();
+        $request = $this->updateWorldAvatarIdentityRequest($update_world_avatar_identity_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -119483,11 +123285,12 @@ class WorldApi
     /**
      * Create request for operation 'updateWorldAvatarIdentity'
      *
+     * @param  \Crossly\Model\World\UpdateWorldAvatarIdentityRequest $update_world_avatar_identity_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldAvatarIdentityRequest()
+    public function updateWorldAvatarIdentityRequest($update_world_avatar_identity_request = null)
     {
 
         $resourcePath = '/v1/world/avatar/identity';
@@ -119508,12 +123311,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_avatar_identity_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_avatar_identity_request));
+            } else {
+                $httpBody = $update_world_avatar_identity_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -119567,14 +123376,15 @@ class WorldApi
      *
      * Save your world look to the account, so every device starts from it. look: null stays anonymous. appearance.outfit &#x3D; { top, outer, bottom, shoes, hat } picks the basic outfit (GET /v1/world/avatar/basics).
      *
+     * @param  \Crossly\Model\World\UpdateWorldAvatarLookRequest $update_world_avatar_look_request update_world_avatar_look_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\UpdateWorldAvatarLookResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldAvatarLook()
+    public function updateWorldAvatarLook($update_world_avatar_look_request = null)
     {
-        list($response) = $this->updateWorldAvatarLookWithHttpInfo();
+        list($response) = $this->updateWorldAvatarLookWithHttpInfo($update_world_avatar_look_request);
         return $response;
     }
 
@@ -119583,14 +123393,15 @@ class WorldApi
      *
      * Save your world look to the account, so every device starts from it. look: null stays anonymous. appearance.outfit &#x3D; { top, outer, bottom, shoes, hat } picks the basic outfit (GET /v1/world/avatar/basics).
      *
+     * @param  \Crossly\Model\World\UpdateWorldAvatarLookRequest $update_world_avatar_look_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\UpdateWorldAvatarLookResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldAvatarLookWithHttpInfo()
+    public function updateWorldAvatarLookWithHttpInfo($update_world_avatar_look_request = null)
     {
-        $request = $this->updateWorldAvatarLookRequest();
+        $request = $this->updateWorldAvatarLookRequest($update_world_avatar_look_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -119795,13 +123606,14 @@ class WorldApi
      *
      * Save your world look to the account, so every device starts from it. look: null stays anonymous. appearance.outfit &#x3D; { top, outer, bottom, shoes, hat } picks the basic outfit (GET /v1/world/avatar/basics).
      *
+     * @param  \Crossly\Model\World\UpdateWorldAvatarLookRequest $update_world_avatar_look_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldAvatarLookAsync()
+    public function updateWorldAvatarLookAsync($update_world_avatar_look_request = null)
     {
-        return $this->updateWorldAvatarLookAsyncWithHttpInfo()
+        return $this->updateWorldAvatarLookAsyncWithHttpInfo($update_world_avatar_look_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -119814,14 +123626,15 @@ class WorldApi
      *
      * Save your world look to the account, so every device starts from it. look: null stays anonymous. appearance.outfit &#x3D; { top, outer, bottom, shoes, hat } picks the basic outfit (GET /v1/world/avatar/basics).
      *
+     * @param  \Crossly\Model\World\UpdateWorldAvatarLookRequest $update_world_avatar_look_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldAvatarLookAsyncWithHttpInfo()
+    public function updateWorldAvatarLookAsyncWithHttpInfo($update_world_avatar_look_request = null)
     {
         $returnType = '\Crossly\Model\World\UpdateWorldAvatarLookResponse';
-        $request = $this->updateWorldAvatarLookRequest();
+        $request = $this->updateWorldAvatarLookRequest($update_world_avatar_look_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -119859,11 +123672,12 @@ class WorldApi
     /**
      * Create request for operation 'updateWorldAvatarLook'
      *
+     * @param  \Crossly\Model\World\UpdateWorldAvatarLookRequest $update_world_avatar_look_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldAvatarLookRequest()
+    public function updateWorldAvatarLookRequest($update_world_avatar_look_request = null)
     {
 
         $resourcePath = '/v1/world/avatar/look';
@@ -119884,12 +123698,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_avatar_look_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_avatar_look_request));
+            } else {
+                $httpBody = $update_world_avatar_look_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -120319,14 +124139,15 @@ class WorldApi
      *
      * Wear a held token on an avatar slot (refId from GET /v1/world/capabilities), or pass refId null to take it off. Its collection must declare a wear capability for that slot.
      *
+     * @param  \Crossly\Model\World\UpdateWorldCapabilityWearRequest $update_world_capability_wear_request update_world_capability_wear_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\GetWorldCapabilityWearResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldCapabilityWear()
+    public function updateWorldCapabilityWear($update_world_capability_wear_request = null)
     {
-        list($response) = $this->updateWorldCapabilityWearWithHttpInfo();
+        list($response) = $this->updateWorldCapabilityWearWithHttpInfo($update_world_capability_wear_request);
         return $response;
     }
 
@@ -120335,14 +124156,15 @@ class WorldApi
      *
      * Wear a held token on an avatar slot (refId from GET /v1/world/capabilities), or pass refId null to take it off. Its collection must declare a wear capability for that slot.
      *
+     * @param  \Crossly\Model\World\UpdateWorldCapabilityWearRequest $update_world_capability_wear_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\GetWorldCapabilityWearResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldCapabilityWearWithHttpInfo()
+    public function updateWorldCapabilityWearWithHttpInfo($update_world_capability_wear_request = null)
     {
-        $request = $this->updateWorldCapabilityWearRequest();
+        $request = $this->updateWorldCapabilityWearRequest($update_world_capability_wear_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -120547,13 +124369,14 @@ class WorldApi
      *
      * Wear a held token on an avatar slot (refId from GET /v1/world/capabilities), or pass refId null to take it off. Its collection must declare a wear capability for that slot.
      *
+     * @param  \Crossly\Model\World\UpdateWorldCapabilityWearRequest $update_world_capability_wear_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldCapabilityWearAsync()
+    public function updateWorldCapabilityWearAsync($update_world_capability_wear_request = null)
     {
-        return $this->updateWorldCapabilityWearAsyncWithHttpInfo()
+        return $this->updateWorldCapabilityWearAsyncWithHttpInfo($update_world_capability_wear_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -120566,14 +124389,15 @@ class WorldApi
      *
      * Wear a held token on an avatar slot (refId from GET /v1/world/capabilities), or pass refId null to take it off. Its collection must declare a wear capability for that slot.
      *
+     * @param  \Crossly\Model\World\UpdateWorldCapabilityWearRequest $update_world_capability_wear_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldCapabilityWearAsyncWithHttpInfo()
+    public function updateWorldCapabilityWearAsyncWithHttpInfo($update_world_capability_wear_request = null)
     {
         $returnType = '\Crossly\Model\World\GetWorldCapabilityWearResponse';
-        $request = $this->updateWorldCapabilityWearRequest();
+        $request = $this->updateWorldCapabilityWearRequest($update_world_capability_wear_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -120611,11 +124435,12 @@ class WorldApi
     /**
      * Create request for operation 'updateWorldCapabilityWear'
      *
+     * @param  \Crossly\Model\World\UpdateWorldCapabilityWearRequest $update_world_capability_wear_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldCapabilityWearRequest()
+    public function updateWorldCapabilityWearRequest($update_world_capability_wear_request = null)
     {
 
         $resourcePath = '/v1/world/capabilities/wear';
@@ -120636,12 +124461,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_capability_wear_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_capability_wear_request));
+            } else {
+                $httpBody = $update_world_capability_wear_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -121109,14 +124940,15 @@ class WorldApi
      *
      * Save your world controls settings to the account (any subset of prefs; out-of-range values take the default) and/or mark the controls tutorial seen.
      *
+     * @param  \Crossly\Model\World\UpdateWorldControlRequest $update_world_control_request update_world_control_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\GetWorldControlResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldControl()
+    public function updateWorldControl($update_world_control_request = null)
     {
-        list($response) = $this->updateWorldControlWithHttpInfo();
+        list($response) = $this->updateWorldControlWithHttpInfo($update_world_control_request);
         return $response;
     }
 
@@ -121125,14 +124957,15 @@ class WorldApi
      *
      * Save your world controls settings to the account (any subset of prefs; out-of-range values take the default) and/or mark the controls tutorial seen.
      *
+     * @param  \Crossly\Model\World\UpdateWorldControlRequest $update_world_control_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\GetWorldControlResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldControlWithHttpInfo()
+    public function updateWorldControlWithHttpInfo($update_world_control_request = null)
     {
-        $request = $this->updateWorldControlRequest();
+        $request = $this->updateWorldControlRequest($update_world_control_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -121337,13 +125170,14 @@ class WorldApi
      *
      * Save your world controls settings to the account (any subset of prefs; out-of-range values take the default) and/or mark the controls tutorial seen.
      *
+     * @param  \Crossly\Model\World\UpdateWorldControlRequest $update_world_control_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldControlAsync()
+    public function updateWorldControlAsync($update_world_control_request = null)
     {
-        return $this->updateWorldControlAsyncWithHttpInfo()
+        return $this->updateWorldControlAsyncWithHttpInfo($update_world_control_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -121356,14 +125190,15 @@ class WorldApi
      *
      * Save your world controls settings to the account (any subset of prefs; out-of-range values take the default) and/or mark the controls tutorial seen.
      *
+     * @param  \Crossly\Model\World\UpdateWorldControlRequest $update_world_control_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldControlAsyncWithHttpInfo()
+    public function updateWorldControlAsyncWithHttpInfo($update_world_control_request = null)
     {
         $returnType = '\Crossly\Model\World\GetWorldControlResponse';
-        $request = $this->updateWorldControlRequest();
+        $request = $this->updateWorldControlRequest($update_world_control_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -121401,11 +125236,12 @@ class WorldApi
     /**
      * Create request for operation 'updateWorldControl'
      *
+     * @param  \Crossly\Model\World\UpdateWorldControlRequest $update_world_control_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldControlRequest()
+    public function updateWorldControlRequest($update_world_control_request = null)
     {
 
         $resourcePath = '/v1/world/controls';
@@ -121426,12 +125262,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_control_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_control_request));
+            } else {
+                $httpBody = $update_world_control_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -121486,14 +125328,15 @@ class WorldApi
      * Save the hall design: { doc, expectedVersion }. Refused on overlaps, narrow aisles, too many booths or a booth with a seller removed.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\UpdateWorldConventionHallRequest $update_world_convention_hall_request update_world_convention_hall_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\UpdateWorldConventionHallResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldConventionHall($id)
+    public function updateWorldConventionHall($id, $update_world_convention_hall_request = null)
     {
-        list($response) = $this->updateWorldConventionHallWithHttpInfo($id);
+        list($response) = $this->updateWorldConventionHallWithHttpInfo($id, $update_world_convention_hall_request);
         return $response;
     }
 
@@ -121503,14 +125346,15 @@ class WorldApi
      * Save the hall design: { doc, expectedVersion }. Refused on overlaps, narrow aisles, too many booths or a booth with a seller removed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\UpdateWorldConventionHallRequest $update_world_convention_hall_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\UpdateWorldConventionHallResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldConventionHallWithHttpInfo($id)
+    public function updateWorldConventionHallWithHttpInfo($id, $update_world_convention_hall_request = null)
     {
-        $request = $this->updateWorldConventionHallRequest($id);
+        $request = $this->updateWorldConventionHallRequest($id, $update_world_convention_hall_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -121716,13 +125560,14 @@ class WorldApi
      * Save the hall design: { doc, expectedVersion }. Refused on overlaps, narrow aisles, too many booths or a booth with a seller removed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\UpdateWorldConventionHallRequest $update_world_convention_hall_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldConventionHallAsync($id)
+    public function updateWorldConventionHallAsync($id, $update_world_convention_hall_request = null)
     {
-        return $this->updateWorldConventionHallAsyncWithHttpInfo($id)
+        return $this->updateWorldConventionHallAsyncWithHttpInfo($id, $update_world_convention_hall_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -121736,14 +125581,15 @@ class WorldApi
      * Save the hall design: { doc, expectedVersion }. Refused on overlaps, narrow aisles, too many booths or a booth with a seller removed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\UpdateWorldConventionHallRequest $update_world_convention_hall_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldConventionHallAsyncWithHttpInfo($id)
+    public function updateWorldConventionHallAsyncWithHttpInfo($id, $update_world_convention_hall_request = null)
     {
         $returnType = '\Crossly\Model\World\UpdateWorldConventionHallResponse';
-        $request = $this->updateWorldConventionHallRequest($id);
+        $request = $this->updateWorldConventionHallRequest($id, $update_world_convention_hall_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -121782,11 +125628,12 @@ class WorldApi
      * Create request for operation 'updateWorldConventionHall'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\UpdateWorldConventionHallRequest $update_world_convention_hall_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldConventionHallRequest($id)
+    public function updateWorldConventionHallRequest($id, $update_world_convention_hall_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -121821,12 +125668,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_convention_hall_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_convention_hall_request));
+            } else {
+                $httpBody = $update_world_convention_hall_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -121881,14 +125734,15 @@ class WorldApi
      * Pick what your booth shows: { listingIds } — any of your live listings, up to the tier’s capacity.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropListingRequest $update_brand_drop_listing_request update_brand_drop_listing_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\UpdateWorldConventionMyBoothResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldConventionMyBooth($id)
+    public function updateWorldConventionMyBooth($id, $update_brand_drop_listing_request = null)
     {
-        list($response) = $this->updateWorldConventionMyBoothWithHttpInfo($id);
+        list($response) = $this->updateWorldConventionMyBoothWithHttpInfo($id, $update_brand_drop_listing_request);
         return $response;
     }
 
@@ -121898,14 +125752,15 @@ class WorldApi
      * Pick what your booth shows: { listingIds } — any of your live listings, up to the tier’s capacity.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropListingRequest $update_brand_drop_listing_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\UpdateWorldConventionMyBoothResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldConventionMyBoothWithHttpInfo($id)
+    public function updateWorldConventionMyBoothWithHttpInfo($id, $update_brand_drop_listing_request = null)
     {
-        $request = $this->updateWorldConventionMyBoothRequest($id);
+        $request = $this->updateWorldConventionMyBoothRequest($id, $update_brand_drop_listing_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -122111,13 +125966,14 @@ class WorldApi
      * Pick what your booth shows: { listingIds } — any of your live listings, up to the tier’s capacity.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropListingRequest $update_brand_drop_listing_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldConventionMyBoothAsync($id)
+    public function updateWorldConventionMyBoothAsync($id, $update_brand_drop_listing_request = null)
     {
-        return $this->updateWorldConventionMyBoothAsyncWithHttpInfo($id)
+        return $this->updateWorldConventionMyBoothAsyncWithHttpInfo($id, $update_brand_drop_listing_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -122131,14 +125987,15 @@ class WorldApi
      * Pick what your booth shows: { listingIds } — any of your live listings, up to the tier’s capacity.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropListingRequest $update_brand_drop_listing_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldConventionMyBoothAsyncWithHttpInfo($id)
+    public function updateWorldConventionMyBoothAsyncWithHttpInfo($id, $update_brand_drop_listing_request = null)
     {
         $returnType = '\Crossly\Model\World\UpdateWorldConventionMyBoothResponse';
-        $request = $this->updateWorldConventionMyBoothRequest($id);
+        $request = $this->updateWorldConventionMyBoothRequest($id, $update_brand_drop_listing_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -122177,11 +126034,12 @@ class WorldApi
      * Create request for operation 'updateWorldConventionMyBooth'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropListingRequest $update_brand_drop_listing_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldConventionMyBoothRequest($id)
+    public function updateWorldConventionMyBoothRequest($id, $update_brand_drop_listing_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -122216,12 +126074,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_brand_drop_listing_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_brand_drop_listing_request));
+            } else {
+                $httpBody = $update_brand_drop_listing_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -122276,14 +126140,15 @@ class WorldApi
      * Open, start, end or cancel a convention you host.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\UpdateWorldConventionStatusRequest $update_world_convention_status_request update_world_convention_status_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\UpdateWorldConventionStatusResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldConventionStatus($id)
+    public function updateWorldConventionStatus($id, $update_world_convention_status_request = null)
     {
-        list($response) = $this->updateWorldConventionStatusWithHttpInfo($id);
+        list($response) = $this->updateWorldConventionStatusWithHttpInfo($id, $update_world_convention_status_request);
         return $response;
     }
 
@@ -122293,14 +126158,15 @@ class WorldApi
      * Open, start, end or cancel a convention you host.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\UpdateWorldConventionStatusRequest $update_world_convention_status_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\UpdateWorldConventionStatusResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldConventionStatusWithHttpInfo($id)
+    public function updateWorldConventionStatusWithHttpInfo($id, $update_world_convention_status_request = null)
     {
-        $request = $this->updateWorldConventionStatusRequest($id);
+        $request = $this->updateWorldConventionStatusRequest($id, $update_world_convention_status_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -122506,13 +126372,14 @@ class WorldApi
      * Open, start, end or cancel a convention you host.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\UpdateWorldConventionStatusRequest $update_world_convention_status_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldConventionStatusAsync($id)
+    public function updateWorldConventionStatusAsync($id, $update_world_convention_status_request = null)
     {
-        return $this->updateWorldConventionStatusAsyncWithHttpInfo($id)
+        return $this->updateWorldConventionStatusAsyncWithHttpInfo($id, $update_world_convention_status_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -122526,14 +126393,15 @@ class WorldApi
      * Open, start, end or cancel a convention you host.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\UpdateWorldConventionStatusRequest $update_world_convention_status_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldConventionStatusAsyncWithHttpInfo($id)
+    public function updateWorldConventionStatusAsyncWithHttpInfo($id, $update_world_convention_status_request = null)
     {
         $returnType = '\Crossly\Model\World\UpdateWorldConventionStatusResponse';
-        $request = $this->updateWorldConventionStatusRequest($id);
+        $request = $this->updateWorldConventionStatusRequest($id, $update_world_convention_status_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -122572,11 +126440,12 @@ class WorldApi
      * Create request for operation 'updateWorldConventionStatus'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\UpdateWorldConventionStatusRequest $update_world_convention_status_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldConventionStatusRequest($id)
+    public function updateWorldConventionStatusRequest($id, $update_world_convention_status_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -122611,12 +126480,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_convention_status_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_convention_status_request));
+            } else {
+                $httpBody = $update_world_convention_status_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -122671,14 +126546,15 @@ class WorldApi
      * Opt one of your COSM designs in or out of the free chain unlock it earns when popular (on by default). Answers its popularity.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request enabled_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\CreateCosmDesignerChainAutoUnlockResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldCosmDesignChainAutoUnlock($id)
+    public function updateWorldCosmDesignChainAutoUnlock($id, $enabled_request = null)
     {
-        list($response) = $this->updateWorldCosmDesignChainAutoUnlockWithHttpInfo($id);
+        list($response) = $this->updateWorldCosmDesignChainAutoUnlockWithHttpInfo($id, $enabled_request);
         return $response;
     }
 
@@ -122688,14 +126564,15 @@ class WorldApi
      * Opt one of your COSM designs in or out of the free chain unlock it earns when popular (on by default). Answers its popularity.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\CreateCosmDesignerChainAutoUnlockResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldCosmDesignChainAutoUnlockWithHttpInfo($id)
+    public function updateWorldCosmDesignChainAutoUnlockWithHttpInfo($id, $enabled_request = null)
     {
-        $request = $this->updateWorldCosmDesignChainAutoUnlockRequest($id);
+        $request = $this->updateWorldCosmDesignChainAutoUnlockRequest($id, $enabled_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -122901,13 +126778,14 @@ class WorldApi
      * Opt one of your COSM designs in or out of the free chain unlock it earns when popular (on by default). Answers its popularity.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldCosmDesignChainAutoUnlockAsync($id)
+    public function updateWorldCosmDesignChainAutoUnlockAsync($id, $enabled_request = null)
     {
-        return $this->updateWorldCosmDesignChainAutoUnlockAsyncWithHttpInfo($id)
+        return $this->updateWorldCosmDesignChainAutoUnlockAsyncWithHttpInfo($id, $enabled_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -122921,14 +126799,15 @@ class WorldApi
      * Opt one of your COSM designs in or out of the free chain unlock it earns when popular (on by default). Answers its popularity.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldCosmDesignChainAutoUnlockAsyncWithHttpInfo($id)
+    public function updateWorldCosmDesignChainAutoUnlockAsyncWithHttpInfo($id, $enabled_request = null)
     {
         $returnType = '\Crossly\Model\Cosm\CreateCosmDesignerChainAutoUnlockResponse';
-        $request = $this->updateWorldCosmDesignChainAutoUnlockRequest($id);
+        $request = $this->updateWorldCosmDesignChainAutoUnlockRequest($id, $enabled_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -122967,11 +126846,12 @@ class WorldApi
      * Create request for operation 'updateWorldCosmDesignChainAutoUnlock'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldCosmDesignChainAutoUnlockRequest($id)
+    public function updateWorldCosmDesignChainAutoUnlockRequest($id, $enabled_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -123006,12 +126886,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($enabled_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($enabled_request));
+            } else {
+                $httpBody = $enabled_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -123458,14 +127344,15 @@ class WorldApi
      *
      * Whether people in a room can see what your outfit is worth.
      *
+     * @param  \Crossly\Model\World\UpdateWorldFitValueShareRequest $update_world_fit_value_share_request update_world_fit_value_share_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\UpdateWorldFitValueShareResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldFitValueShare()
+    public function updateWorldFitValueShare($update_world_fit_value_share_request = null)
     {
-        list($response) = $this->updateWorldFitValueShareWithHttpInfo();
+        list($response) = $this->updateWorldFitValueShareWithHttpInfo($update_world_fit_value_share_request);
         return $response;
     }
 
@@ -123474,14 +127361,15 @@ class WorldApi
      *
      * Whether people in a room can see what your outfit is worth.
      *
+     * @param  \Crossly\Model\World\UpdateWorldFitValueShareRequest $update_world_fit_value_share_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\UpdateWorldFitValueShareResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldFitValueShareWithHttpInfo()
+    public function updateWorldFitValueShareWithHttpInfo($update_world_fit_value_share_request = null)
     {
-        $request = $this->updateWorldFitValueShareRequest();
+        $request = $this->updateWorldFitValueShareRequest($update_world_fit_value_share_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -123686,13 +127574,14 @@ class WorldApi
      *
      * Whether people in a room can see what your outfit is worth.
      *
+     * @param  \Crossly\Model\World\UpdateWorldFitValueShareRequest $update_world_fit_value_share_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldFitValueShareAsync()
+    public function updateWorldFitValueShareAsync($update_world_fit_value_share_request = null)
     {
-        return $this->updateWorldFitValueShareAsyncWithHttpInfo()
+        return $this->updateWorldFitValueShareAsyncWithHttpInfo($update_world_fit_value_share_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -123705,14 +127594,15 @@ class WorldApi
      *
      * Whether people in a room can see what your outfit is worth.
      *
+     * @param  \Crossly\Model\World\UpdateWorldFitValueShareRequest $update_world_fit_value_share_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldFitValueShareAsyncWithHttpInfo()
+    public function updateWorldFitValueShareAsyncWithHttpInfo($update_world_fit_value_share_request = null)
     {
         $returnType = '\Crossly\Model\World\UpdateWorldFitValueShareResponse';
-        $request = $this->updateWorldFitValueShareRequest();
+        $request = $this->updateWorldFitValueShareRequest($update_world_fit_value_share_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -123750,11 +127640,12 @@ class WorldApi
     /**
      * Create request for operation 'updateWorldFitValueShare'
      *
+     * @param  \Crossly\Model\World\UpdateWorldFitValueShareRequest $update_world_fit_value_share_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldFitValueShareRequest()
+    public function updateWorldFitValueShareRequest($update_world_fit_value_share_request = null)
     {
 
         $resourcePath = '/v1/world/fit-value/share';
@@ -123775,12 +127666,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_fit_value_share_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_fit_value_share_request));
+            } else {
+                $httpBody = $update_world_fit_value_share_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -123834,14 +127731,15 @@ class WorldApi
      *
      * Your home: privacy (open, friends, private), theme, and wall, floor and mood decor you hold.
      *
+     * @param  \Crossly\Model\World\UpdateWorldHomeRequest $update_world_home_request update_world_home_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WorldHomeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldHome()
+    public function updateWorldHome($update_world_home_request = null)
     {
-        list($response) = $this->updateWorldHomeWithHttpInfo();
+        list($response) = $this->updateWorldHomeWithHttpInfo($update_world_home_request);
         return $response;
     }
 
@@ -123850,14 +127748,15 @@ class WorldApi
      *
      * Your home: privacy (open, friends, private), theme, and wall, floor and mood decor you hold.
      *
+     * @param  \Crossly\Model\World\UpdateWorldHomeRequest $update_world_home_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WorldHomeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldHomeWithHttpInfo()
+    public function updateWorldHomeWithHttpInfo($update_world_home_request = null)
     {
-        $request = $this->updateWorldHomeRequest();
+        $request = $this->updateWorldHomeRequest($update_world_home_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -124062,13 +127961,14 @@ class WorldApi
      *
      * Your home: privacy (open, friends, private), theme, and wall, floor and mood decor you hold.
      *
+     * @param  \Crossly\Model\World\UpdateWorldHomeRequest $update_world_home_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldHomeAsync()
+    public function updateWorldHomeAsync($update_world_home_request = null)
     {
-        return $this->updateWorldHomeAsyncWithHttpInfo()
+        return $this->updateWorldHomeAsyncWithHttpInfo($update_world_home_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -124081,14 +127981,15 @@ class WorldApi
      *
      * Your home: privacy (open, friends, private), theme, and wall, floor and mood decor you hold.
      *
+     * @param  \Crossly\Model\World\UpdateWorldHomeRequest $update_world_home_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldHomeAsyncWithHttpInfo()
+    public function updateWorldHomeAsyncWithHttpInfo($update_world_home_request = null)
     {
         $returnType = '\Crossly\Model\Common\WorldHomeResponse';
-        $request = $this->updateWorldHomeRequest();
+        $request = $this->updateWorldHomeRequest($update_world_home_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -124126,11 +128027,12 @@ class WorldApi
     /**
      * Create request for operation 'updateWorldHome'
      *
+     * @param  \Crossly\Model\World\UpdateWorldHomeRequest $update_world_home_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldHomeRequest()
+    public function updateWorldHomeRequest($update_world_home_request = null)
     {
 
         $resourcePath = '/v1/world/home';
@@ -124151,12 +128053,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_home_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_home_request));
+            } else {
+                $httpBody = $update_world_home_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -124603,14 +128511,15 @@ class WorldApi
      *
      * Arrange your home: the full layout (up to 200 pieces you own), validated server-side.
      *
+     * @param  \Crossly\Model\World\UpdateWorldHomeLayoutRequest $update_world_home_layout_request update_world_home_layout_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WorldHomeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldHomeLayout()
+    public function updateWorldHomeLayout($update_world_home_layout_request = null)
     {
-        list($response) = $this->updateWorldHomeLayoutWithHttpInfo();
+        list($response) = $this->updateWorldHomeLayoutWithHttpInfo($update_world_home_layout_request);
         return $response;
     }
 
@@ -124619,14 +128528,15 @@ class WorldApi
      *
      * Arrange your home: the full layout (up to 200 pieces you own), validated server-side.
      *
+     * @param  \Crossly\Model\World\UpdateWorldHomeLayoutRequest $update_world_home_layout_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WorldHomeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldHomeLayoutWithHttpInfo()
+    public function updateWorldHomeLayoutWithHttpInfo($update_world_home_layout_request = null)
     {
-        $request = $this->updateWorldHomeLayoutRequest();
+        $request = $this->updateWorldHomeLayoutRequest($update_world_home_layout_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -124831,13 +128741,14 @@ class WorldApi
      *
      * Arrange your home: the full layout (up to 200 pieces you own), validated server-side.
      *
+     * @param  \Crossly\Model\World\UpdateWorldHomeLayoutRequest $update_world_home_layout_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldHomeLayoutAsync()
+    public function updateWorldHomeLayoutAsync($update_world_home_layout_request = null)
     {
-        return $this->updateWorldHomeLayoutAsyncWithHttpInfo()
+        return $this->updateWorldHomeLayoutAsyncWithHttpInfo($update_world_home_layout_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -124850,14 +128761,15 @@ class WorldApi
      *
      * Arrange your home: the full layout (up to 200 pieces you own), validated server-side.
      *
+     * @param  \Crossly\Model\World\UpdateWorldHomeLayoutRequest $update_world_home_layout_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldHomeLayoutAsyncWithHttpInfo()
+    public function updateWorldHomeLayoutAsyncWithHttpInfo($update_world_home_layout_request = null)
     {
         $returnType = '\Crossly\Model\Common\WorldHomeResponse';
-        $request = $this->updateWorldHomeLayoutRequest();
+        $request = $this->updateWorldHomeLayoutRequest($update_world_home_layout_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -124895,11 +128807,12 @@ class WorldApi
     /**
      * Create request for operation 'updateWorldHomeLayout'
      *
+     * @param  \Crossly\Model\World\UpdateWorldHomeLayoutRequest $update_world_home_layout_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldHomeLayoutRequest()
+    public function updateWorldHomeLayoutRequest($update_world_home_layout_request = null)
     {
 
         $resourcePath = '/v1/world/home/layout';
@@ -124920,12 +128833,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_home_layout_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_home_layout_request));
+            } else {
+                $httpBody = $update_world_home_layout_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -124980,14 +128899,15 @@ class WorldApi
      * Rearrange a home you co-build (never adding the owner bought pieces).
      *
      * @param  string $slug slug (required)
+     * @param  \Crossly\Model\World\UpdateWorldHomeLayoutRequest $update_world_home_layout_request update_world_home_layout_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WorldHomeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldHomeLayoutBySlug($slug)
+    public function updateWorldHomeLayoutBySlug($slug, $update_world_home_layout_request = null)
     {
-        list($response) = $this->updateWorldHomeLayoutBySlugWithHttpInfo($slug);
+        list($response) = $this->updateWorldHomeLayoutBySlugWithHttpInfo($slug, $update_world_home_layout_request);
         return $response;
     }
 
@@ -124997,14 +128917,15 @@ class WorldApi
      * Rearrange a home you co-build (never adding the owner bought pieces).
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\UpdateWorldHomeLayoutRequest $update_world_home_layout_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WorldHomeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldHomeLayoutBySlugWithHttpInfo($slug)
+    public function updateWorldHomeLayoutBySlugWithHttpInfo($slug, $update_world_home_layout_request = null)
     {
-        $request = $this->updateWorldHomeLayoutBySlugRequest($slug);
+        $request = $this->updateWorldHomeLayoutBySlugRequest($slug, $update_world_home_layout_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -125210,13 +129131,14 @@ class WorldApi
      * Rearrange a home you co-build (never adding the owner bought pieces).
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\UpdateWorldHomeLayoutRequest $update_world_home_layout_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldHomeLayoutBySlugAsync($slug)
+    public function updateWorldHomeLayoutBySlugAsync($slug, $update_world_home_layout_request = null)
     {
-        return $this->updateWorldHomeLayoutBySlugAsyncWithHttpInfo($slug)
+        return $this->updateWorldHomeLayoutBySlugAsyncWithHttpInfo($slug, $update_world_home_layout_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -125230,14 +129152,15 @@ class WorldApi
      * Rearrange a home you co-build (never adding the owner bought pieces).
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\UpdateWorldHomeLayoutRequest $update_world_home_layout_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldHomeLayoutBySlugAsyncWithHttpInfo($slug)
+    public function updateWorldHomeLayoutBySlugAsyncWithHttpInfo($slug, $update_world_home_layout_request = null)
     {
         $returnType = '\Crossly\Model\Common\WorldHomeResponse';
-        $request = $this->updateWorldHomeLayoutBySlugRequest($slug);
+        $request = $this->updateWorldHomeLayoutBySlugRequest($slug, $update_world_home_layout_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -125276,11 +129199,12 @@ class WorldApi
      * Create request for operation 'updateWorldHomeLayoutBySlug'
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\UpdateWorldHomeLayoutRequest $update_world_home_layout_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldHomeLayoutBySlugRequest($slug)
+    public function updateWorldHomeLayoutBySlugRequest($slug, $update_world_home_layout_request = null)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
@@ -125315,12 +129239,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_home_layout_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_home_layout_request));
+            } else {
+                $httpBody = $update_world_home_layout_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -125375,14 +129305,15 @@ class WorldApi
      * Save the draft MML source (up to 64 KB); the response carries its static check.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\UpdateWorldInteractiveDesignDraftRequest $update_world_interactive_design_draft_request update_world_interactive_design_draft_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\UpdateWorldInteractiveDesignDraftResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldInteractiveDesignDraft($id)
+    public function updateWorldInteractiveDesignDraft($id, $update_world_interactive_design_draft_request = null)
     {
-        list($response) = $this->updateWorldInteractiveDesignDraftWithHttpInfo($id);
+        list($response) = $this->updateWorldInteractiveDesignDraftWithHttpInfo($id, $update_world_interactive_design_draft_request);
         return $response;
     }
 
@@ -125392,14 +129323,15 @@ class WorldApi
      * Save the draft MML source (up to 64 KB); the response carries its static check.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\UpdateWorldInteractiveDesignDraftRequest $update_world_interactive_design_draft_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\UpdateWorldInteractiveDesignDraftResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldInteractiveDesignDraftWithHttpInfo($id)
+    public function updateWorldInteractiveDesignDraftWithHttpInfo($id, $update_world_interactive_design_draft_request = null)
     {
-        $request = $this->updateWorldInteractiveDesignDraftRequest($id);
+        $request = $this->updateWorldInteractiveDesignDraftRequest($id, $update_world_interactive_design_draft_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -125605,13 +129537,14 @@ class WorldApi
      * Save the draft MML source (up to 64 KB); the response carries its static check.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\UpdateWorldInteractiveDesignDraftRequest $update_world_interactive_design_draft_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldInteractiveDesignDraftAsync($id)
+    public function updateWorldInteractiveDesignDraftAsync($id, $update_world_interactive_design_draft_request = null)
     {
-        return $this->updateWorldInteractiveDesignDraftAsyncWithHttpInfo($id)
+        return $this->updateWorldInteractiveDesignDraftAsyncWithHttpInfo($id, $update_world_interactive_design_draft_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -125625,14 +129558,15 @@ class WorldApi
      * Save the draft MML source (up to 64 KB); the response carries its static check.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\UpdateWorldInteractiveDesignDraftRequest $update_world_interactive_design_draft_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldInteractiveDesignDraftAsyncWithHttpInfo($id)
+    public function updateWorldInteractiveDesignDraftAsyncWithHttpInfo($id, $update_world_interactive_design_draft_request = null)
     {
         $returnType = '\Crossly\Model\World\UpdateWorldInteractiveDesignDraftResponse';
-        $request = $this->updateWorldInteractiveDesignDraftRequest($id);
+        $request = $this->updateWorldInteractiveDesignDraftRequest($id, $update_world_interactive_design_draft_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -125671,11 +129605,12 @@ class WorldApi
      * Create request for operation 'updateWorldInteractiveDesignDraft'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\UpdateWorldInteractiveDesignDraftRequest $update_world_interactive_design_draft_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldInteractiveDesignDraftRequest($id)
+    public function updateWorldInteractiveDesignDraftRequest($id, $update_world_interactive_design_draft_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -125710,12 +129645,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_interactive_design_draft_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_interactive_design_draft_request));
+            } else {
+                $httpBody = $update_world_interactive_design_draft_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -125770,14 +129711,15 @@ class WorldApi
      * Reserve one of your listings for holders of a collection you declared a holders_only perk for (or release it). Checkout refuses anybody else.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request enabled_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\UpdateWorldListingHoldersOnlyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldListingHoldersOnly($id)
+    public function updateWorldListingHoldersOnly($id, $enabled_request = null)
     {
-        list($response) = $this->updateWorldListingHoldersOnlyWithHttpInfo($id);
+        list($response) = $this->updateWorldListingHoldersOnlyWithHttpInfo($id, $enabled_request);
         return $response;
     }
 
@@ -125787,14 +129729,15 @@ class WorldApi
      * Reserve one of your listings for holders of a collection you declared a holders_only perk for (or release it). Checkout refuses anybody else.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\UpdateWorldListingHoldersOnlyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldListingHoldersOnlyWithHttpInfo($id)
+    public function updateWorldListingHoldersOnlyWithHttpInfo($id, $enabled_request = null)
     {
-        $request = $this->updateWorldListingHoldersOnlyRequest($id);
+        $request = $this->updateWorldListingHoldersOnlyRequest($id, $enabled_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -126000,13 +129943,14 @@ class WorldApi
      * Reserve one of your listings for holders of a collection you declared a holders_only perk for (or release it). Checkout refuses anybody else.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldListingHoldersOnlyAsync($id)
+    public function updateWorldListingHoldersOnlyAsync($id, $enabled_request = null)
     {
-        return $this->updateWorldListingHoldersOnlyAsyncWithHttpInfo($id)
+        return $this->updateWorldListingHoldersOnlyAsyncWithHttpInfo($id, $enabled_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -126020,14 +129964,15 @@ class WorldApi
      * Reserve one of your listings for holders of a collection you declared a holders_only perk for (or release it). Checkout refuses anybody else.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldListingHoldersOnlyAsyncWithHttpInfo($id)
+    public function updateWorldListingHoldersOnlyAsyncWithHttpInfo($id, $enabled_request = null)
     {
         $returnType = '\Crossly\Model\World\UpdateWorldListingHoldersOnlyResponse';
-        $request = $this->updateWorldListingHoldersOnlyRequest($id);
+        $request = $this->updateWorldListingHoldersOnlyRequest($id, $enabled_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -126066,11 +130011,12 @@ class WorldApi
      * Create request for operation 'updateWorldListingHoldersOnly'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldListingHoldersOnlyRequest($id)
+    public function updateWorldListingHoldersOnlyRequest($id, $enabled_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -126105,12 +130051,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($enabled_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($enabled_request));
+            } else {
+                $httpBody = $enabled_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -126970,14 +130922,15 @@ class WorldApi
      * Store a plot&#39;s photo: an image of its frontage you uploaded through POST .../photo/upload-url, a render (buildKey must be the plot&#39;s current one) or an in-world capture.
      *
      * @param  string $plot_id plot_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldPropertyPlotPhotoRequest $update_world_property_plot_photo_request update_world_property_plot_photo_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\UpdateWorldPropertyPlotPhotoResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldPropertyPlotPhoto($plot_id)
+    public function updateWorldPropertyPlotPhoto($plot_id, $update_world_property_plot_photo_request)
     {
-        list($response) = $this->updateWorldPropertyPlotPhotoWithHttpInfo($plot_id);
+        list($response) = $this->updateWorldPropertyPlotPhotoWithHttpInfo($plot_id, $update_world_property_plot_photo_request);
         return $response;
     }
 
@@ -126987,14 +130940,15 @@ class WorldApi
      * Store a plot&#39;s photo: an image of its frontage you uploaded through POST .../photo/upload-url, a render (buildKey must be the plot&#39;s current one) or an in-world capture.
      *
      * @param  string $plot_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldPropertyPlotPhotoRequest $update_world_property_plot_photo_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\UpdateWorldPropertyPlotPhotoResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldPropertyPlotPhotoWithHttpInfo($plot_id)
+    public function updateWorldPropertyPlotPhotoWithHttpInfo($plot_id, $update_world_property_plot_photo_request)
     {
-        $request = $this->updateWorldPropertyPlotPhotoRequest($plot_id);
+        $request = $this->updateWorldPropertyPlotPhotoRequest($plot_id, $update_world_property_plot_photo_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -127200,13 +131154,14 @@ class WorldApi
      * Store a plot&#39;s photo: an image of its frontage you uploaded through POST .../photo/upload-url, a render (buildKey must be the plot&#39;s current one) or an in-world capture.
      *
      * @param  string $plot_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldPropertyPlotPhotoRequest $update_world_property_plot_photo_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldPropertyPlotPhotoAsync($plot_id)
+    public function updateWorldPropertyPlotPhotoAsync($plot_id, $update_world_property_plot_photo_request)
     {
-        return $this->updateWorldPropertyPlotPhotoAsyncWithHttpInfo($plot_id)
+        return $this->updateWorldPropertyPlotPhotoAsyncWithHttpInfo($plot_id, $update_world_property_plot_photo_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -127220,14 +131175,15 @@ class WorldApi
      * Store a plot&#39;s photo: an image of its frontage you uploaded through POST .../photo/upload-url, a render (buildKey must be the plot&#39;s current one) or an in-world capture.
      *
      * @param  string $plot_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldPropertyPlotPhotoRequest $update_world_property_plot_photo_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldPropertyPlotPhotoAsyncWithHttpInfo($plot_id)
+    public function updateWorldPropertyPlotPhotoAsyncWithHttpInfo($plot_id, $update_world_property_plot_photo_request)
     {
         $returnType = '\Crossly\Model\World\UpdateWorldPropertyPlotPhotoResponse';
-        $request = $this->updateWorldPropertyPlotPhotoRequest($plot_id);
+        $request = $this->updateWorldPropertyPlotPhotoRequest($plot_id, $update_world_property_plot_photo_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -127266,16 +131222,23 @@ class WorldApi
      * Create request for operation 'updateWorldPropertyPlotPhoto'
      *
      * @param  string $plot_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldPropertyPlotPhotoRequest $update_world_property_plot_photo_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldPropertyPlotPhotoRequest($plot_id)
+    public function updateWorldPropertyPlotPhotoRequest($plot_id, $update_world_property_plot_photo_request)
     {
         // verify the required parameter 'plot_id' is set
         if ($plot_id === null || (is_array($plot_id) && count($plot_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $plot_id when calling updateWorldPropertyPlotPhoto'
+            );
+        }
+        // verify the required parameter 'update_world_property_plot_photo_request' is set
+        if ($update_world_property_plot_photo_request === null || (is_array($update_world_property_plot_photo_request) && count($update_world_property_plot_photo_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_world_property_plot_photo_request when calling updateWorldPropertyPlotPhoto'
             );
         }
 
@@ -127305,12 +131268,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_property_plot_photo_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_property_plot_photo_request));
+            } else {
+                $httpBody = $update_world_property_plot_photo_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -127365,14 +131334,15 @@ class WorldApi
      * Turn weekly autopay on or off (card leases).
      *
      * @param  string $lease_id lease_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldPropertyRentingRequest $update_world_property_renting_request update_world_property_renting_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\UpdateWorldPropertyRentingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldPropertyRenting($lease_id)
+    public function updateWorldPropertyRenting($lease_id, $update_world_property_renting_request)
     {
-        list($response) = $this->updateWorldPropertyRentingWithHttpInfo($lease_id);
+        list($response) = $this->updateWorldPropertyRentingWithHttpInfo($lease_id, $update_world_property_renting_request);
         return $response;
     }
 
@@ -127382,14 +131352,15 @@ class WorldApi
      * Turn weekly autopay on or off (card leases).
      *
      * @param  string $lease_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldPropertyRentingRequest $update_world_property_renting_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\UpdateWorldPropertyRentingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldPropertyRentingWithHttpInfo($lease_id)
+    public function updateWorldPropertyRentingWithHttpInfo($lease_id, $update_world_property_renting_request)
     {
-        $request = $this->updateWorldPropertyRentingRequest($lease_id);
+        $request = $this->updateWorldPropertyRentingRequest($lease_id, $update_world_property_renting_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -127595,13 +131566,14 @@ class WorldApi
      * Turn weekly autopay on or off (card leases).
      *
      * @param  string $lease_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldPropertyRentingRequest $update_world_property_renting_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldPropertyRentingAsync($lease_id)
+    public function updateWorldPropertyRentingAsync($lease_id, $update_world_property_renting_request)
     {
-        return $this->updateWorldPropertyRentingAsyncWithHttpInfo($lease_id)
+        return $this->updateWorldPropertyRentingAsyncWithHttpInfo($lease_id, $update_world_property_renting_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -127615,14 +131587,15 @@ class WorldApi
      * Turn weekly autopay on or off (card leases).
      *
      * @param  string $lease_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldPropertyRentingRequest $update_world_property_renting_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldPropertyRentingAsyncWithHttpInfo($lease_id)
+    public function updateWorldPropertyRentingAsyncWithHttpInfo($lease_id, $update_world_property_renting_request)
     {
         $returnType = '\Crossly\Model\World\UpdateWorldPropertyRentingResponse';
-        $request = $this->updateWorldPropertyRentingRequest($lease_id);
+        $request = $this->updateWorldPropertyRentingRequest($lease_id, $update_world_property_renting_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -127661,16 +131634,23 @@ class WorldApi
      * Create request for operation 'updateWorldPropertyRenting'
      *
      * @param  string $lease_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldPropertyRentingRequest $update_world_property_renting_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldPropertyRentingRequest($lease_id)
+    public function updateWorldPropertyRentingRequest($lease_id, $update_world_property_renting_request)
     {
         // verify the required parameter 'lease_id' is set
         if ($lease_id === null || (is_array($lease_id) && count($lease_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $lease_id when calling updateWorldPropertyRenting'
+            );
+        }
+        // verify the required parameter 'update_world_property_renting_request' is set
+        if ($update_world_property_renting_request === null || (is_array($update_world_property_renting_request) && count($update_world_property_renting_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_world_property_renting_request when calling updateWorldPropertyRenting'
             );
         }
 
@@ -127700,12 +131680,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_property_renting_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_property_renting_request));
+            } else {
+                $httpBody = $update_world_property_renting_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -128548,14 +132534,15 @@ class WorldApi
      * As host, change a Space name, about or membership.
      *
      * @param  string $slug slug (required)
+     * @param  \Crossly\Model\World\UpdateWorldSpaceRequest $update_world_space_request update_world_space_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\UpdateWorldSpaceResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldSpace($slug)
+    public function updateWorldSpace($slug, $update_world_space_request)
     {
-        list($response) = $this->updateWorldSpaceWithHttpInfo($slug);
+        list($response) = $this->updateWorldSpaceWithHttpInfo($slug, $update_world_space_request);
         return $response;
     }
 
@@ -128565,14 +132552,15 @@ class WorldApi
      * As host, change a Space name, about or membership.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\UpdateWorldSpaceRequest $update_world_space_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\UpdateWorldSpaceResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldSpaceWithHttpInfo($slug)
+    public function updateWorldSpaceWithHttpInfo($slug, $update_world_space_request)
     {
-        $request = $this->updateWorldSpaceRequest($slug);
+        $request = $this->updateWorldSpaceRequest($slug, $update_world_space_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -128778,13 +132766,14 @@ class WorldApi
      * As host, change a Space name, about or membership.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\UpdateWorldSpaceRequest $update_world_space_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldSpaceAsync($slug)
+    public function updateWorldSpaceAsync($slug, $update_world_space_request)
     {
-        return $this->updateWorldSpaceAsyncWithHttpInfo($slug)
+        return $this->updateWorldSpaceAsyncWithHttpInfo($slug, $update_world_space_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -128798,14 +132787,15 @@ class WorldApi
      * As host, change a Space name, about or membership.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\UpdateWorldSpaceRequest $update_world_space_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldSpaceAsyncWithHttpInfo($slug)
+    public function updateWorldSpaceAsyncWithHttpInfo($slug, $update_world_space_request)
     {
         $returnType = '\Crossly\Model\World\UpdateWorldSpaceResponse';
-        $request = $this->updateWorldSpaceRequest($slug);
+        $request = $this->updateWorldSpaceRequest($slug, $update_world_space_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -128844,16 +132834,23 @@ class WorldApi
      * Create request for operation 'updateWorldSpace'
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Model\World\UpdateWorldSpaceRequest $update_world_space_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldSpaceRequest($slug)
+    public function updateWorldSpaceRequest($slug, $update_world_space_request)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $slug when calling updateWorldSpace'
+            );
+        }
+        // verify the required parameter 'update_world_space_request' is set
+        if ($update_world_space_request === null || (is_array($update_world_space_request) && count($update_world_space_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_world_space_request when calling updateWorldSpace'
             );
         }
 
@@ -128883,12 +132880,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_space_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_space_request));
+            } else {
+                $httpBody = $update_world_space_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -129338,14 +133341,15 @@ class WorldApi
      * Replace a posting; its future unstaffed shifts are re-made.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffPostingRequest $create_world_staff_posting_request create_world_staff_posting_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WorldStaffPostingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldStaffPosting($id)
+    public function updateWorldStaffPosting($id, $create_world_staff_posting_request)
     {
-        list($response) = $this->updateWorldStaffPostingWithHttpInfo($id);
+        list($response) = $this->updateWorldStaffPostingWithHttpInfo($id, $create_world_staff_posting_request);
         return $response;
     }
 
@@ -129355,14 +133359,15 @@ class WorldApi
      * Replace a posting; its future unstaffed shifts are re-made.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffPostingRequest $create_world_staff_posting_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WorldStaffPostingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldStaffPostingWithHttpInfo($id)
+    public function updateWorldStaffPostingWithHttpInfo($id, $create_world_staff_posting_request)
     {
-        $request = $this->updateWorldStaffPostingRequest($id);
+        $request = $this->updateWorldStaffPostingRequest($id, $create_world_staff_posting_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -129568,13 +133573,14 @@ class WorldApi
      * Replace a posting; its future unstaffed shifts are re-made.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffPostingRequest $create_world_staff_posting_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldStaffPostingAsync($id)
+    public function updateWorldStaffPostingAsync($id, $create_world_staff_posting_request)
     {
-        return $this->updateWorldStaffPostingAsyncWithHttpInfo($id)
+        return $this->updateWorldStaffPostingAsyncWithHttpInfo($id, $create_world_staff_posting_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -129588,14 +133594,15 @@ class WorldApi
      * Replace a posting; its future unstaffed shifts are re-made.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffPostingRequest $create_world_staff_posting_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldStaffPostingAsyncWithHttpInfo($id)
+    public function updateWorldStaffPostingAsyncWithHttpInfo($id, $create_world_staff_posting_request)
     {
         $returnType = '\Crossly\Model\Common\WorldStaffPostingResponse';
-        $request = $this->updateWorldStaffPostingRequest($id);
+        $request = $this->updateWorldStaffPostingRequest($id, $create_world_staff_posting_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -129634,16 +133641,23 @@ class WorldApi
      * Create request for operation 'updateWorldStaffPosting'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldStaffPostingRequest $create_world_staff_posting_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldStaffPostingRequest($id)
+    public function updateWorldStaffPostingRequest($id, $create_world_staff_posting_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateWorldStaffPosting'
+            );
+        }
+        // verify the required parameter 'create_world_staff_posting_request' is set
+        if ($create_world_staff_posting_request === null || (is_array($create_world_staff_posting_request) && count($create_world_staff_posting_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_staff_posting_request when calling updateWorldStaffPosting'
             );
         }
 
@@ -129673,12 +133687,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_staff_posting_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_staff_posting_request));
+            } else {
+                $httpBody = $create_world_staff_posting_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -130125,34 +134145,36 @@ class WorldApi
     /**
      * Operation updateWorldStreetOwnedTheme
      *
-     * Set your street&#39;s theme.
+     * Set your store&#39;s street theme.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\UpdateWorldStreetOwnedThemeRequest $update_world_street_owned_theme_request update_world_street_owned_theme_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\UpdateWorldStreetOwnedThemeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldStreetOwnedTheme($id)
+    public function updateWorldStreetOwnedTheme($id, $update_world_street_owned_theme_request)
     {
-        list($response) = $this->updateWorldStreetOwnedThemeWithHttpInfo($id);
+        list($response) = $this->updateWorldStreetOwnedThemeWithHttpInfo($id, $update_world_street_owned_theme_request);
         return $response;
     }
 
     /**
      * Operation updateWorldStreetOwnedThemeWithHttpInfo
      *
-     * Set your street&#39;s theme.
+     * Set your store&#39;s street theme.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\UpdateWorldStreetOwnedThemeRequest $update_world_street_owned_theme_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\UpdateWorldStreetOwnedThemeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldStreetOwnedThemeWithHttpInfo($id)
+    public function updateWorldStreetOwnedThemeWithHttpInfo($id, $update_world_street_owned_theme_request)
     {
-        $request = $this->updateWorldStreetOwnedThemeRequest($id);
+        $request = $this->updateWorldStreetOwnedThemeRequest($id, $update_world_street_owned_theme_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -130355,16 +134377,17 @@ class WorldApi
     /**
      * Operation updateWorldStreetOwnedThemeAsync
      *
-     * Set your street&#39;s theme.
+     * Set your store&#39;s street theme.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\UpdateWorldStreetOwnedThemeRequest $update_world_street_owned_theme_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldStreetOwnedThemeAsync($id)
+    public function updateWorldStreetOwnedThemeAsync($id, $update_world_street_owned_theme_request)
     {
-        return $this->updateWorldStreetOwnedThemeAsyncWithHttpInfo($id)
+        return $this->updateWorldStreetOwnedThemeAsyncWithHttpInfo($id, $update_world_street_owned_theme_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -130375,17 +134398,18 @@ class WorldApi
     /**
      * Operation updateWorldStreetOwnedThemeAsyncWithHttpInfo
      *
-     * Set your street&#39;s theme.
+     * Set your store&#39;s street theme.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\UpdateWorldStreetOwnedThemeRequest $update_world_street_owned_theme_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldStreetOwnedThemeAsyncWithHttpInfo($id)
+    public function updateWorldStreetOwnedThemeAsyncWithHttpInfo($id, $update_world_street_owned_theme_request)
     {
         $returnType = '\Crossly\Model\World\UpdateWorldStreetOwnedThemeResponse';
-        $request = $this->updateWorldStreetOwnedThemeRequest($id);
+        $request = $this->updateWorldStreetOwnedThemeRequest($id, $update_world_street_owned_theme_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -130424,16 +134448,23 @@ class WorldApi
      * Create request for operation 'updateWorldStreetOwnedTheme'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\UpdateWorldStreetOwnedThemeRequest $update_world_street_owned_theme_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldStreetOwnedThemeRequest($id)
+    public function updateWorldStreetOwnedThemeRequest($id, $update_world_street_owned_theme_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateWorldStreetOwnedTheme'
+            );
+        }
+        // verify the required parameter 'update_world_street_owned_theme_request' is set
+        if ($update_world_street_owned_theme_request === null || (is_array($update_world_street_owned_theme_request) && count($update_world_street_owned_theme_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_world_street_owned_theme_request when calling updateWorldStreetOwnedTheme'
             );
         }
 
@@ -130463,12 +134494,18 @@ class WorldApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_street_owned_theme_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_street_owned_theme_request));
+            } else {
+                $httpBody = $update_world_street_owned_theme_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

@@ -65,7 +65,7 @@ class GetBrandingBrandResponseData implements ModelInterface, ArrayAccess, \Json
         'logo_url' => 'string',
         'banner_url' => 'string',
         'story' => 'string',
-        'links' => '\Crossly\Model\App\ListAppsItemDocsLinks[]',
+        'links' => '\Crossly\Model\Common\LabelUrl[]',
         'verified_at' => 'string'
     ];
 
@@ -371,7 +371,7 @@ class GetBrandingBrandResponseData implements ModelInterface, ArrayAccess, \Json
     /**
      * Gets links
      *
-     * @return \Crossly\Model\App\ListAppsItemDocsLinks[]
+     * @return \Crossly\Model\Common\LabelUrl[]
      */
     public function getLinks()
     {
@@ -381,7 +381,7 @@ class GetBrandingBrandResponseData implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets links
      *
-     * @param \Crossly\Model\App\ListAppsItemDocsLinks[] $links links
+     * @param \Crossly\Model\Common\LabelUrl[] $links links
      *
      * @return self
      */

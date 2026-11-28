@@ -63,9 +63,9 @@ class UpdateRentalOfferResponseData implements ModelInterface, ArrayAccess, \Jso
         'active' => 'bool',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime',
+        'storefront_id' => 'string',
         'quantity' => 'float',
         'platform_listing_id' => 'string',
-        'storefront_id' => 'string',
         'options' => 'array<string,mixed>',
         'seller_user_id' => 'string',
         'deposit_cents' => 'float',
@@ -91,9 +91,9 @@ class UpdateRentalOfferResponseData implements ModelInterface, ArrayAccess, \Jso
         'active' => null,
         'created_at' => 'date-time',
         'updated_at' => 'date-time',
+        'storefront_id' => null,
         'quantity' => null,
         'platform_listing_id' => null,
-        'storefront_id' => null,
         'options' => null,
         'seller_user_id' => null,
         'deposit_cents' => null,
@@ -138,9 +138,9 @@ class UpdateRentalOfferResponseData implements ModelInterface, ArrayAccess, \Jso
         'active' => 'active',
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt',
+        'storefront_id' => 'storefrontId',
         'quantity' => 'quantity',
         'platform_listing_id' => 'platformListingId',
-        'storefront_id' => 'storefrontId',
         'options' => 'options',
         'seller_user_id' => 'sellerUserId',
         'deposit_cents' => 'depositCents',
@@ -164,9 +164,9 @@ class UpdateRentalOfferResponseData implements ModelInterface, ArrayAccess, \Jso
         'active' => 'setActive',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt',
+        'storefront_id' => 'setStorefrontId',
         'quantity' => 'setQuantity',
         'platform_listing_id' => 'setPlatformListingId',
-        'storefront_id' => 'setStorefrontId',
         'options' => 'setOptions',
         'seller_user_id' => 'setSellerUserId',
         'deposit_cents' => 'setDepositCents',
@@ -190,9 +190,9 @@ class UpdateRentalOfferResponseData implements ModelInterface, ArrayAccess, \Jso
         'active' => 'getActive',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt',
+        'storefront_id' => 'getStorefrontId',
         'quantity' => 'getQuantity',
         'platform_listing_id' => 'getPlatformListingId',
-        'storefront_id' => 'getStorefrontId',
         'options' => 'getOptions',
         'seller_user_id' => 'getSellerUserId',
         'deposit_cents' => 'getDepositCents',
@@ -267,9 +267,9 @@ class UpdateRentalOfferResponseData implements ModelInterface, ArrayAccess, \Jso
         $this->container['active'] = $data['active'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['updated_at'] = $data['updated_at'] ?? null;
+        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
         $this->container['quantity'] = $data['quantity'] ?? null;
         $this->container['platform_listing_id'] = $data['platform_listing_id'] ?? null;
-        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
         $this->container['options'] = $data['options'] ?? null;
         $this->container['seller_user_id'] = $data['seller_user_id'] ?? null;
         $this->container['deposit_cents'] = $data['deposit_cents'] ?? null;
@@ -426,6 +426,30 @@ class UpdateRentalOfferResponseData implements ModelInterface, ArrayAccess, \Jso
     }
 
     /**
+     * Gets storefront_id
+     *
+     * @return string|null
+     */
+    public function getStorefrontId()
+    {
+        return $this->container['storefront_id'];
+    }
+
+    /**
+     * Sets storefront_id
+     *
+     * @param string|null $storefront_id storefront_id
+     *
+     * @return self
+     */
+    public function setStorefrontId($storefront_id)
+    {
+        $this->container['storefront_id'] = $storefront_id;
+
+        return $this;
+    }
+
+    /**
      * Gets quantity
      *
      * @return float
@@ -469,30 +493,6 @@ class UpdateRentalOfferResponseData implements ModelInterface, ArrayAccess, \Jso
     public function setPlatformListingId($platform_listing_id)
     {
         $this->container['platform_listing_id'] = $platform_listing_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets storefront_id
-     *
-     * @return string|null
-     */
-    public function getStorefrontId()
-    {
-        return $this->container['storefront_id'];
-    }
-
-    /**
-     * Sets storefront_id
-     *
-     * @param string|null $storefront_id storefront_id
-     *
-     * @return self
-     */
-    public function setStorefrontId($storefront_id)
-    {
-        $this->container['storefront_id'] = $storefront_id;
 
         return $this;
     }

@@ -211,8 +211,8 @@ class ListWorldCapabilityDeclarationsItem implements ModelInterface, ArrayAccess
     const DECLARER_CROSSLY = 'crossly';
     const DECLARER_CREATOR = 'creator';
     const DECLARER_COMMUNITY = 'community';
-    const REVIEW_STATE_PENDING = 'pending';
     const REVIEW_STATE_LIVE = 'live';
+    const REVIEW_STATE_PENDING = 'pending';
     const REVIEW_STATE_REJECTED = 'rejected';
 
     /**
@@ -237,8 +237,8 @@ class ListWorldCapabilityDeclarationsItem implements ModelInterface, ArrayAccess
     public function getReviewStateAllowableValues()
     {
         return [
-            self::REVIEW_STATE_PENDING,
             self::REVIEW_STATE_LIVE,
+            self::REVIEW_STATE_PENDING,
             self::REVIEW_STATE_REJECTED,
         ];
     }

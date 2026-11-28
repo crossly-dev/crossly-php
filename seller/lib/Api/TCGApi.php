@@ -121,14 +121,15 @@ class TCGApi
      * Open a 1v1 challenge with one of your decks; another player joins it.
      *
      * @param  string $game game (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request deck_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\TcgResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createTcgChallenge($game)
+    public function createTcgChallenge($game, $deck_id_request = null)
     {
-        list($response) = $this->createTcgChallengeWithHttpInfo($game);
+        list($response) = $this->createTcgChallengeWithHttpInfo($game, $deck_id_request);
         return $response;
     }
 
@@ -138,14 +139,15 @@ class TCGApi
      * Open a 1v1 challenge with one of your decks; another player joins it.
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\TcgResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createTcgChallengeWithHttpInfo($game)
+    public function createTcgChallengeWithHttpInfo($game, $deck_id_request = null)
     {
-        $request = $this->createTcgChallengeRequest($game);
+        $request = $this->createTcgChallengeRequest($game, $deck_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -351,13 +353,14 @@ class TCGApi
      * Open a 1v1 challenge with one of your decks; another player joins it.
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgChallengeAsync($game)
+    public function createTcgChallengeAsync($game, $deck_id_request = null)
     {
-        return $this->createTcgChallengeAsyncWithHttpInfo($game)
+        return $this->createTcgChallengeAsyncWithHttpInfo($game, $deck_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -371,14 +374,15 @@ class TCGApi
      * Open a 1v1 challenge with one of your decks; another player joins it.
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgChallengeAsyncWithHttpInfo($game)
+    public function createTcgChallengeAsyncWithHttpInfo($game, $deck_id_request = null)
     {
         $returnType = '\Crossly\Model\Common\TcgResponse';
-        $request = $this->createTcgChallengeRequest($game);
+        $request = $this->createTcgChallengeRequest($game, $deck_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -417,11 +421,12 @@ class TCGApi
      * Create request for operation 'createTcgChallenge'
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createTcgChallengeRequest($game)
+    public function createTcgChallengeRequest($game, $deck_id_request = null)
     {
         // verify the required parameter 'game' is set
         if ($game === null || (is_array($game) && count($game) === 0)) {
@@ -456,12 +461,18 @@ class TCGApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($deck_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($deck_id_request));
+            } else {
+                $httpBody = $deck_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -516,14 +527,15 @@ class TCGApi
      * Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 40 cards you own, checked against the deck rules of its game.
      *
      * @param  string $game game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgDeckRequest $create_tcg_deck_request create_tcg_deck_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Tcg\CreateTcgDeckResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createTcgDeck($game)
+    public function createTcgDeck($game, $create_tcg_deck_request = null)
     {
-        list($response) = $this->createTcgDeckWithHttpInfo($game);
+        list($response) = $this->createTcgDeckWithHttpInfo($game, $create_tcg_deck_request);
         return $response;
     }
 
@@ -533,14 +545,15 @@ class TCGApi
      * Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 40 cards you own, checked against the deck rules of its game.
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgDeckRequest $create_tcg_deck_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Tcg\CreateTcgDeckResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createTcgDeckWithHttpInfo($game)
+    public function createTcgDeckWithHttpInfo($game, $create_tcg_deck_request = null)
     {
-        $request = $this->createTcgDeckRequest($game);
+        $request = $this->createTcgDeckRequest($game, $create_tcg_deck_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -746,13 +759,14 @@ class TCGApi
      * Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 40 cards you own, checked against the deck rules of its game.
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgDeckRequest $create_tcg_deck_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgDeckAsync($game)
+    public function createTcgDeckAsync($game, $create_tcg_deck_request = null)
     {
-        return $this->createTcgDeckAsyncWithHttpInfo($game)
+        return $this->createTcgDeckAsyncWithHttpInfo($game, $create_tcg_deck_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -766,14 +780,15 @@ class TCGApi
      * Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 40 cards you own, checked against the deck rules of its game.
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgDeckRequest $create_tcg_deck_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgDeckAsyncWithHttpInfo($game)
+    public function createTcgDeckAsyncWithHttpInfo($game, $create_tcg_deck_request = null)
     {
         $returnType = '\Crossly\Model\Tcg\CreateTcgDeckResponse';
-        $request = $this->createTcgDeckRequest($game);
+        $request = $this->createTcgDeckRequest($game, $create_tcg_deck_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -812,11 +827,12 @@ class TCGApi
      * Create request for operation 'createTcgDeck'
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgDeckRequest $create_tcg_deck_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createTcgDeckRequest($game)
+    public function createTcgDeckRequest($game, $create_tcg_deck_request = null)
     {
         // verify the required parameter 'game' is set
         if ($game === null || (is_array($game) && count($game) === 0)) {
@@ -851,12 +867,18 @@ class TCGApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_tcg_deck_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_tcg_deck_request));
+            } else {
+                $httpBody = $create_tcg_deck_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -911,14 +933,15 @@ class TCGApi
      * Make one move: { action } as listed in the match&#39;s legal moves. The engine checks it.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgMatchActRequest $create_tcg_match_act_request create_tcg_match_act_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\TcgResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createTcgMatchAct($id)
+    public function createTcgMatchAct($id, $create_tcg_match_act_request = null)
     {
-        list($response) = $this->createTcgMatchActWithHttpInfo($id);
+        list($response) = $this->createTcgMatchActWithHttpInfo($id, $create_tcg_match_act_request);
         return $response;
     }
 
@@ -928,14 +951,15 @@ class TCGApi
      * Make one move: { action } as listed in the match&#39;s legal moves. The engine checks it.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgMatchActRequest $create_tcg_match_act_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\TcgResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createTcgMatchActWithHttpInfo($id)
+    public function createTcgMatchActWithHttpInfo($id, $create_tcg_match_act_request = null)
     {
-        $request = $this->createTcgMatchActRequest($id);
+        $request = $this->createTcgMatchActRequest($id, $create_tcg_match_act_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1141,13 +1165,14 @@ class TCGApi
      * Make one move: { action } as listed in the match&#39;s legal moves. The engine checks it.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgMatchActRequest $create_tcg_match_act_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgMatchActAsync($id)
+    public function createTcgMatchActAsync($id, $create_tcg_match_act_request = null)
     {
-        return $this->createTcgMatchActAsyncWithHttpInfo($id)
+        return $this->createTcgMatchActAsyncWithHttpInfo($id, $create_tcg_match_act_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1161,14 +1186,15 @@ class TCGApi
      * Make one move: { action } as listed in the match&#39;s legal moves. The engine checks it.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgMatchActRequest $create_tcg_match_act_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgMatchActAsyncWithHttpInfo($id)
+    public function createTcgMatchActAsyncWithHttpInfo($id, $create_tcg_match_act_request = null)
     {
         $returnType = '\Crossly\Model\Common\TcgResponse';
-        $request = $this->createTcgMatchActRequest($id);
+        $request = $this->createTcgMatchActRequest($id, $create_tcg_match_act_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1207,11 +1233,12 @@ class TCGApi
      * Create request for operation 'createTcgMatchAct'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgMatchActRequest $create_tcg_match_act_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createTcgMatchActRequest($id)
+    public function createTcgMatchActRequest($id, $create_tcg_match_act_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -1246,12 +1273,18 @@ class TCGApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_tcg_match_act_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_tcg_match_act_request));
+            } else {
+                $httpBody = $create_tcg_match_act_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1306,14 +1339,15 @@ class TCGApi
      * Join an open 1v1 challenge with one of your decks.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request deck_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\TcgResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createTcgMatchJoin($id)
+    public function createTcgMatchJoin($id, $deck_id_request = null)
     {
-        list($response) = $this->createTcgMatchJoinWithHttpInfo($id);
+        list($response) = $this->createTcgMatchJoinWithHttpInfo($id, $deck_id_request);
         return $response;
     }
 
@@ -1323,14 +1357,15 @@ class TCGApi
      * Join an open 1v1 challenge with one of your decks.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\TcgResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createTcgMatchJoinWithHttpInfo($id)
+    public function createTcgMatchJoinWithHttpInfo($id, $deck_id_request = null)
     {
-        $request = $this->createTcgMatchJoinRequest($id);
+        $request = $this->createTcgMatchJoinRequest($id, $deck_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1536,13 +1571,14 @@ class TCGApi
      * Join an open 1v1 challenge with one of your decks.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgMatchJoinAsync($id)
+    public function createTcgMatchJoinAsync($id, $deck_id_request = null)
     {
-        return $this->createTcgMatchJoinAsyncWithHttpInfo($id)
+        return $this->createTcgMatchJoinAsyncWithHttpInfo($id, $deck_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1556,14 +1592,15 @@ class TCGApi
      * Join an open 1v1 challenge with one of your decks.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgMatchJoinAsyncWithHttpInfo($id)
+    public function createTcgMatchJoinAsyncWithHttpInfo($id, $deck_id_request = null)
     {
         $returnType = '\Crossly\Model\Common\TcgResponse';
-        $request = $this->createTcgMatchJoinRequest($id);
+        $request = $this->createTcgMatchJoinRequest($id, $deck_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1602,11 +1639,12 @@ class TCGApi
      * Create request for operation 'createTcgMatchJoin'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createTcgMatchJoinRequest($id)
+    public function createTcgMatchJoinRequest($id, $deck_id_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -1641,12 +1679,18 @@ class TCGApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($deck_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($deck_id_request));
+            } else {
+                $httpBody = $deck_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2096,14 +2140,15 @@ class TCGApi
      * Start a practice match against the house bot with one of your decks.
      *
      * @param  string $game game (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request deck_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\TcgResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createTcgPractice($game)
+    public function createTcgPractice($game, $deck_id_request = null)
     {
-        list($response) = $this->createTcgPracticeWithHttpInfo($game);
+        list($response) = $this->createTcgPracticeWithHttpInfo($game, $deck_id_request);
         return $response;
     }
 
@@ -2113,14 +2158,15 @@ class TCGApi
      * Start a practice match against the house bot with one of your decks.
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\TcgResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createTcgPracticeWithHttpInfo($game)
+    public function createTcgPracticeWithHttpInfo($game, $deck_id_request = null)
     {
-        $request = $this->createTcgPracticeRequest($game);
+        $request = $this->createTcgPracticeRequest($game, $deck_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2326,13 +2372,14 @@ class TCGApi
      * Start a practice match against the house bot with one of your decks.
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgPracticeAsync($game)
+    public function createTcgPracticeAsync($game, $deck_id_request = null)
     {
-        return $this->createTcgPracticeAsyncWithHttpInfo($game)
+        return $this->createTcgPracticeAsyncWithHttpInfo($game, $deck_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2346,14 +2393,15 @@ class TCGApi
      * Start a practice match against the house bot with one of your decks.
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgPracticeAsyncWithHttpInfo($game)
+    public function createTcgPracticeAsyncWithHttpInfo($game, $deck_id_request = null)
     {
         $returnType = '\Crossly\Model\Common\TcgResponse';
-        $request = $this->createTcgPracticeRequest($game);
+        $request = $this->createTcgPracticeRequest($game, $deck_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2392,11 +2440,12 @@ class TCGApi
      * Create request for operation 'createTcgPractice'
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createTcgPracticeRequest($game)
+    public function createTcgPracticeRequest($game, $deck_id_request = null)
     {
         // verify the required parameter 'game' is set
         if ($game === null || (is_array($game) && count($game) === 0)) {
@@ -2431,12 +2480,18 @@ class TCGApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($deck_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($deck_id_request));
+            } else {
+                $httpBody = $deck_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2491,14 +2546,15 @@ class TCGApi
      * Join the ranked queue with an owned, legal deck (free). Returns the match at once when an opponent fits.
      *
      * @param  string $game game (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request deck_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Tcg\CreateTcgQueueResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createTcgQueue($game)
+    public function createTcgQueue($game, $deck_id_request = null)
     {
-        list($response) = $this->createTcgQueueWithHttpInfo($game);
+        list($response) = $this->createTcgQueueWithHttpInfo($game, $deck_id_request);
         return $response;
     }
 
@@ -2508,14 +2564,15 @@ class TCGApi
      * Join the ranked queue with an owned, legal deck (free). Returns the match at once when an opponent fits.
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Tcg\CreateTcgQueueResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createTcgQueueWithHttpInfo($game)
+    public function createTcgQueueWithHttpInfo($game, $deck_id_request = null)
     {
-        $request = $this->createTcgQueueRequest($game);
+        $request = $this->createTcgQueueRequest($game, $deck_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2721,13 +2778,14 @@ class TCGApi
      * Join the ranked queue with an owned, legal deck (free). Returns the match at once when an opponent fits.
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgQueueAsync($game)
+    public function createTcgQueueAsync($game, $deck_id_request = null)
     {
-        return $this->createTcgQueueAsyncWithHttpInfo($game)
+        return $this->createTcgQueueAsyncWithHttpInfo($game, $deck_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2741,14 +2799,15 @@ class TCGApi
      * Join the ranked queue with an owned, legal deck (free). Returns the match at once when an opponent fits.
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgQueueAsyncWithHttpInfo($game)
+    public function createTcgQueueAsyncWithHttpInfo($game, $deck_id_request = null)
     {
         $returnType = '\Crossly\Model\Tcg\CreateTcgQueueResponse';
-        $request = $this->createTcgQueueRequest($game);
+        $request = $this->createTcgQueueRequest($game, $deck_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2787,11 +2846,12 @@ class TCGApi
      * Create request for operation 'createTcgQueue'
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createTcgQueueRequest($game)
+    public function createTcgQueueRequest($game, $deck_id_request = null)
     {
         // verify the required parameter 'game' is set
         if ($game === null || (is_array($game) && count($game) === 0)) {
@@ -2826,12 +2886,18 @@ class TCGApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($deck_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($deck_id_request));
+            } else {
+                $httpBody = $deck_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2886,14 +2952,15 @@ class TCGApi
      * Claim the free starter deck for a game, choosing its faction (once per account; account-bound, untradeable).
      *
      * @param  string $game game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgStarterRequest $create_tcg_starter_request create_tcg_starter_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Tcg\CreateTcgStarterResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createTcgStarter($game)
+    public function createTcgStarter($game, $create_tcg_starter_request = null)
     {
-        list($response) = $this->createTcgStarterWithHttpInfo($game);
+        list($response) = $this->createTcgStarterWithHttpInfo($game, $create_tcg_starter_request);
         return $response;
     }
 
@@ -2903,14 +2970,15 @@ class TCGApi
      * Claim the free starter deck for a game, choosing its faction (once per account; account-bound, untradeable).
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgStarterRequest $create_tcg_starter_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Tcg\CreateTcgStarterResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createTcgStarterWithHttpInfo($game)
+    public function createTcgStarterWithHttpInfo($game, $create_tcg_starter_request = null)
     {
-        $request = $this->createTcgStarterRequest($game);
+        $request = $this->createTcgStarterRequest($game, $create_tcg_starter_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3116,13 +3184,14 @@ class TCGApi
      * Claim the free starter deck for a game, choosing its faction (once per account; account-bound, untradeable).
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgStarterRequest $create_tcg_starter_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgStarterAsync($game)
+    public function createTcgStarterAsync($game, $create_tcg_starter_request = null)
     {
-        return $this->createTcgStarterAsyncWithHttpInfo($game)
+        return $this->createTcgStarterAsyncWithHttpInfo($game, $create_tcg_starter_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3136,14 +3205,15 @@ class TCGApi
      * Claim the free starter deck for a game, choosing its faction (once per account; account-bound, untradeable).
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgStarterRequest $create_tcg_starter_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgStarterAsyncWithHttpInfo($game)
+    public function createTcgStarterAsyncWithHttpInfo($game, $create_tcg_starter_request = null)
     {
         $returnType = '\Crossly\Model\Tcg\CreateTcgStarterResponse';
-        $request = $this->createTcgStarterRequest($game);
+        $request = $this->createTcgStarterRequest($game, $create_tcg_starter_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3182,11 +3252,12 @@ class TCGApi
      * Create request for operation 'createTcgStarter'
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgStarterRequest $create_tcg_starter_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createTcgStarterRequest($game)
+    public function createTcgStarterRequest($game, $create_tcg_starter_request = null)
     {
         // verify the required parameter 'game' is set
         if ($game === null || (is_array($game) && count($game) === 0)) {
@@ -3221,12 +3292,18 @@ class TCGApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_tcg_starter_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_tcg_starter_request));
+            } else {
+                $httpBody = $create_tcg_starter_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3281,14 +3358,15 @@ class TCGApi
      * Sit at a table with your free starter deck (claimed now if you never did: starter names it, else one is picked for you): joins the oldest open 1v1 challenge, or opens one; already waiting, your own seat back.
      *
      * @param  string $game game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgTableRequest $create_tcg_table_request create_tcg_table_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\TcgResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createTcgTable($game)
+    public function createTcgTable($game, $create_tcg_table_request = null)
     {
-        list($response) = $this->createTcgTableWithHttpInfo($game);
+        list($response) = $this->createTcgTableWithHttpInfo($game, $create_tcg_table_request);
         return $response;
     }
 
@@ -3298,14 +3376,15 @@ class TCGApi
      * Sit at a table with your free starter deck (claimed now if you never did: starter names it, else one is picked for you): joins the oldest open 1v1 challenge, or opens one; already waiting, your own seat back.
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgTableRequest $create_tcg_table_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\TcgResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createTcgTableWithHttpInfo($game)
+    public function createTcgTableWithHttpInfo($game, $create_tcg_table_request = null)
     {
-        $request = $this->createTcgTableRequest($game);
+        $request = $this->createTcgTableRequest($game, $create_tcg_table_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3511,13 +3590,14 @@ class TCGApi
      * Sit at a table with your free starter deck (claimed now if you never did: starter names it, else one is picked for you): joins the oldest open 1v1 challenge, or opens one; already waiting, your own seat back.
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgTableRequest $create_tcg_table_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgTableAsync($game)
+    public function createTcgTableAsync($game, $create_tcg_table_request = null)
     {
-        return $this->createTcgTableAsyncWithHttpInfo($game)
+        return $this->createTcgTableAsyncWithHttpInfo($game, $create_tcg_table_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3531,14 +3611,15 @@ class TCGApi
      * Sit at a table with your free starter deck (claimed now if you never did: starter names it, else one is picked for you): joins the oldest open 1v1 challenge, or opens one; already waiting, your own seat back.
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgTableRequest $create_tcg_table_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgTableAsyncWithHttpInfo($game)
+    public function createTcgTableAsyncWithHttpInfo($game, $create_tcg_table_request = null)
     {
         $returnType = '\Crossly\Model\Common\TcgResponse';
-        $request = $this->createTcgTableRequest($game);
+        $request = $this->createTcgTableRequest($game, $create_tcg_table_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3577,11 +3658,12 @@ class TCGApi
      * Create request for operation 'createTcgTable'
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgTableRequest $create_tcg_table_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createTcgTableRequest($game)
+    public function createTcgTableRequest($game, $create_tcg_table_request = null)
     {
         // verify the required parameter 'game' is set
         if ($game === null || (is_array($game) && count($game) === 0)) {
@@ -3616,12 +3698,18 @@ class TCGApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_tcg_table_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_tcg_table_request));
+            } else {
+                $httpBody = $create_tcg_table_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3676,14 +3764,15 @@ class TCGApi
      * Host a Swiss tournament: name, optional top cut (4 or 8), round length, player cap and start time.
      *
      * @param  string $game game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgTournamentRequest $create_tcg_tournament_request create_tcg_tournament_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Tcg\CreateTcgTournamentResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createTcgTournament($game)
+    public function createTcgTournament($game, $create_tcg_tournament_request = null)
     {
-        list($response) = $this->createTcgTournamentWithHttpInfo($game);
+        list($response) = $this->createTcgTournamentWithHttpInfo($game, $create_tcg_tournament_request);
         return $response;
     }
 
@@ -3693,14 +3782,15 @@ class TCGApi
      * Host a Swiss tournament: name, optional top cut (4 or 8), round length, player cap and start time.
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgTournamentRequest $create_tcg_tournament_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Tcg\CreateTcgTournamentResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createTcgTournamentWithHttpInfo($game)
+    public function createTcgTournamentWithHttpInfo($game, $create_tcg_tournament_request = null)
     {
-        $request = $this->createTcgTournamentRequest($game);
+        $request = $this->createTcgTournamentRequest($game, $create_tcg_tournament_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3906,13 +3996,14 @@ class TCGApi
      * Host a Swiss tournament: name, optional top cut (4 or 8), round length, player cap and start time.
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgTournamentRequest $create_tcg_tournament_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgTournamentAsync($game)
+    public function createTcgTournamentAsync($game, $create_tcg_tournament_request = null)
     {
-        return $this->createTcgTournamentAsyncWithHttpInfo($game)
+        return $this->createTcgTournamentAsyncWithHttpInfo($game, $create_tcg_tournament_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3926,14 +4017,15 @@ class TCGApi
      * Host a Swiss tournament: name, optional top cut (4 or 8), round length, player cap and start time.
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgTournamentRequest $create_tcg_tournament_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgTournamentAsyncWithHttpInfo($game)
+    public function createTcgTournamentAsyncWithHttpInfo($game, $create_tcg_tournament_request = null)
     {
         $returnType = '\Crossly\Model\Tcg\CreateTcgTournamentResponse';
-        $request = $this->createTcgTournamentRequest($game);
+        $request = $this->createTcgTournamentRequest($game, $create_tcg_tournament_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3972,11 +4064,12 @@ class TCGApi
      * Create request for operation 'createTcgTournament'
      *
      * @param  string $game (required)
+     * @param  \Crossly\Model\Tcg\CreateTcgTournamentRequest $create_tcg_tournament_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createTcgTournamentRequest($game)
+    public function createTcgTournamentRequest($game, $create_tcg_tournament_request = null)
     {
         // verify the required parameter 'game' is set
         if ($game === null || (is_array($game) && count($game) === 0)) {
@@ -4011,12 +4104,18 @@ class TCGApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_tcg_tournament_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_tcg_tournament_request));
+            } else {
+                $httpBody = $create_tcg_tournament_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4466,14 +4565,15 @@ class TCGApi
      * Enter a tournament with an owned, legal deck before it starts.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request deck_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\TcgTournamentResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createTcgTournamentRegister($id)
+    public function createTcgTournamentRegister($id, $deck_id_request = null)
     {
-        list($response) = $this->createTcgTournamentRegisterWithHttpInfo($id);
+        list($response) = $this->createTcgTournamentRegisterWithHttpInfo($id, $deck_id_request);
         return $response;
     }
 
@@ -4483,14 +4583,15 @@ class TCGApi
      * Enter a tournament with an owned, legal deck before it starts.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\TcgTournamentResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createTcgTournamentRegisterWithHttpInfo($id)
+    public function createTcgTournamentRegisterWithHttpInfo($id, $deck_id_request = null)
     {
-        $request = $this->createTcgTournamentRegisterRequest($id);
+        $request = $this->createTcgTournamentRegisterRequest($id, $deck_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4696,13 +4797,14 @@ class TCGApi
      * Enter a tournament with an owned, legal deck before it starts.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgTournamentRegisterAsync($id)
+    public function createTcgTournamentRegisterAsync($id, $deck_id_request = null)
     {
-        return $this->createTcgTournamentRegisterAsyncWithHttpInfo($id)
+        return $this->createTcgTournamentRegisterAsyncWithHttpInfo($id, $deck_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4716,14 +4818,15 @@ class TCGApi
      * Enter a tournament with an owned, legal deck before it starts.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTcgTournamentRegisterAsyncWithHttpInfo($id)
+    public function createTcgTournamentRegisterAsyncWithHttpInfo($id, $deck_id_request = null)
     {
         $returnType = '\Crossly\Model\Common\TcgTournamentResponse';
-        $request = $this->createTcgTournamentRegisterRequest($id);
+        $request = $this->createTcgTournamentRegisterRequest($id, $deck_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4762,11 +4865,12 @@ class TCGApi
      * Create request for operation 'createTcgTournamentRegister'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\DeckIdRequest $deck_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createTcgTournamentRegisterRequest($id)
+    public function createTcgTournamentRegisterRequest($id, $deck_id_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -4801,12 +4905,18 @@ class TCGApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($deck_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($deck_id_request));
+            } else {
+                $httpBody = $deck_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

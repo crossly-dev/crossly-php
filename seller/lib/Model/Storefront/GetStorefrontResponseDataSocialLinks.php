@@ -60,11 +60,11 @@ class GetStorefrontResponseDataSocialLinks implements ModelInterface, ArrayAcces
       * @var string[]
       */
     protected static $openAPITypes = [
+        'facebook' => 'string',
         'website' => 'string',
         'x' => 'string',
-        'facebook' => 'string',
-        'tiktok' => 'string',
         'instagram' => 'string',
+        'tiktok' => 'string',
         'youtube' => 'string',
         'pinterest' => 'string'
     ];
@@ -77,11 +77,11 @@ class GetStorefrontResponseDataSocialLinks implements ModelInterface, ArrayAcces
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'facebook' => null,
         'website' => null,
         'x' => null,
-        'facebook' => null,
-        'tiktok' => null,
         'instagram' => null,
+        'tiktok' => null,
         'youtube' => null,
         'pinterest' => null
     ];
@@ -113,11 +113,11 @@ class GetStorefrontResponseDataSocialLinks implements ModelInterface, ArrayAcces
      * @var string[]
      */
     protected static $attributeMap = [
+        'facebook' => 'facebook',
         'website' => 'website',
         'x' => 'x',
-        'facebook' => 'facebook',
-        'tiktok' => 'tiktok',
         'instagram' => 'instagram',
+        'tiktok' => 'tiktok',
         'youtube' => 'youtube',
         'pinterest' => 'pinterest'
     ];
@@ -128,11 +128,11 @@ class GetStorefrontResponseDataSocialLinks implements ModelInterface, ArrayAcces
      * @var string[]
      */
     protected static $setters = [
+        'facebook' => 'setFacebook',
         'website' => 'setWebsite',
         'x' => 'setX',
-        'facebook' => 'setFacebook',
-        'tiktok' => 'setTiktok',
         'instagram' => 'setInstagram',
+        'tiktok' => 'setTiktok',
         'youtube' => 'setYoutube',
         'pinterest' => 'setPinterest'
     ];
@@ -143,11 +143,11 @@ class GetStorefrontResponseDataSocialLinks implements ModelInterface, ArrayAcces
      * @var string[]
      */
     protected static $getters = [
+        'facebook' => 'getFacebook',
         'website' => 'getWebsite',
         'x' => 'getX',
-        'facebook' => 'getFacebook',
-        'tiktok' => 'getTiktok',
         'instagram' => 'getInstagram',
+        'tiktok' => 'getTiktok',
         'youtube' => 'getYoutube',
         'pinterest' => 'getPinterest'
     ];
@@ -209,11 +209,11 @@ class GetStorefrontResponseDataSocialLinks implements ModelInterface, ArrayAcces
      */
     public function __construct(array $data = null)
     {
+        $this->container['facebook'] = $data['facebook'] ?? null;
         $this->container['website'] = $data['website'] ?? null;
         $this->container['x'] = $data['x'] ?? null;
-        $this->container['facebook'] = $data['facebook'] ?? null;
-        $this->container['tiktok'] = $data['tiktok'] ?? null;
         $this->container['instagram'] = $data['instagram'] ?? null;
+        $this->container['tiktok'] = $data['tiktok'] ?? null;
         $this->container['youtube'] = $data['youtube'] ?? null;
         $this->container['pinterest'] = $data['pinterest'] ?? null;
     }
@@ -241,6 +241,30 @@ class GetStorefrontResponseDataSocialLinks implements ModelInterface, ArrayAcces
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets facebook
+     *
+     * @return string|null
+     */
+    public function getFacebook()
+    {
+        return $this->container['facebook'];
+    }
+
+    /**
+     * Sets facebook
+     *
+     * @param string|null $facebook facebook
+     *
+     * @return self
+     */
+    public function setFacebook($facebook)
+    {
+        $this->container['facebook'] = $facebook;
+
+        return $this;
+    }
 
     /**
      * Gets website
@@ -291,25 +315,25 @@ class GetStorefrontResponseDataSocialLinks implements ModelInterface, ArrayAcces
     }
 
     /**
-     * Gets facebook
+     * Gets instagram
      *
      * @return string|null
      */
-    public function getFacebook()
+    public function getInstagram()
     {
-        return $this->container['facebook'];
+        return $this->container['instagram'];
     }
 
     /**
-     * Sets facebook
+     * Sets instagram
      *
-     * @param string|null $facebook facebook
+     * @param string|null $instagram instagram
      *
      * @return self
      */
-    public function setFacebook($facebook)
+    public function setInstagram($instagram)
     {
-        $this->container['facebook'] = $facebook;
+        $this->container['instagram'] = $instagram;
 
         return $this;
     }
@@ -334,30 +358,6 @@ class GetStorefrontResponseDataSocialLinks implements ModelInterface, ArrayAcces
     public function setTiktok($tiktok)
     {
         $this->container['tiktok'] = $tiktok;
-
-        return $this;
-    }
-
-    /**
-     * Gets instagram
-     *
-     * @return string|null
-     */
-    public function getInstagram()
-    {
-        return $this->container['instagram'];
-    }
-
-    /**
-     * Sets instagram
-     *
-     * @param string|null $instagram instagram
-     *
-     * @return self
-     */
-    public function setInstagram($instagram)
-    {
-        $this->container['instagram'] = $instagram;
 
         return $this;
     }

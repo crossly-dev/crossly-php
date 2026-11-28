@@ -76,7 +76,7 @@ Name | Type | Description  | Notes
 ## `createTradeBlockEvolutionRecipe()`
 
 ```php
-createTradeBlockEvolutionRecipe(): \Crossly\Model\Trade\CreateTradeBlockEvolutionRecipeResponse
+createTradeBlockEvolutionRecipe($create_trade_block_evolution_recipe_request): \Crossly\Model\Trade\CreateTradeBlockEvolutionRecipeResponse
 ```
 
 Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
@@ -98,9 +98,10 @@ $apiInstance = new Crossly\Api\TradeBlockApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_trade_block_evolution_recipe_request = new \Crossly\Model\Trade\CreateTradeBlockEvolutionRecipeRequest(); // \Crossly\Model\Trade\CreateTradeBlockEvolutionRecipeRequest
 
 try {
-    $result = $apiInstance->createTradeBlockEvolutionRecipe();
+    $result = $apiInstance->createTradeBlockEvolutionRecipe($create_trade_block_evolution_recipe_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TradeBlockApi->createTradeBlockEvolutionRecipe: ', $e->getMessage(), PHP_EOL;
@@ -109,7 +110,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_trade_block_evolution_recipe_request** | **\Crossly\Model\Trade\CreateTradeBlockEvolutionRecipeRequest**|  |
 
 ### Return type
 
@@ -121,7 +124,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -130,7 +133,7 @@ This endpoint does not need any parameter.
 ## `createTradeBlockOfferRespond()`
 
 ```php
-createTradeBlockOfferRespond($id): \Crossly\Model\Trade\CreateTradeBlockOfferRespondResponse
+createTradeBlockOfferRespond($id, $create_trade_block_offer_respond_request): \Crossly\Model\Trade\CreateTradeBlockOfferRespondResponse
 ```
 
 Accept, decline, counter, or withdraw a Trade Block offer.
@@ -153,9 +156,10 @@ $apiInstance = new Crossly\Api\TradeBlockApi(
     $config
 );
 $id = 'id_example'; // string
+$create_trade_block_offer_respond_request = new \Crossly\Model\Trade\CreateTradeBlockOfferRespondRequest(); // \Crossly\Model\Trade\CreateTradeBlockOfferRespondRequest
 
 try {
-    $result = $apiInstance->createTradeBlockOfferRespond($id);
+    $result = $apiInstance->createTradeBlockOfferRespond($id, $create_trade_block_offer_respond_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TradeBlockApi->createTradeBlockOfferRespond: ', $e->getMessage(), PHP_EOL;
@@ -167,6 +171,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_trade_block_offer_respond_request** | **\Crossly\Model\Trade\CreateTradeBlockOfferRespondRequest**|  |
 
 ### Return type
 
@@ -178,7 +183,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -244,7 +249,7 @@ Name | Type | Description  | Notes
 ## `createTradeBlockPostOffer()`
 
 ```php
-createTradeBlockPostOffer($id): \Crossly\Model\Common\IdResponse
+createTradeBlockPostOffer($id, $create_trade_block_post_offer_request): \Crossly\Model\Common\IdResponse
 ```
 
 Respond to a post with a concrete swap: items on each side (0..N), optional cash.
@@ -267,9 +272,10 @@ $apiInstance = new Crossly\Api\TradeBlockApi(
     $config
 );
 $id = 'id_example'; // string
+$create_trade_block_post_offer_request = new \Crossly\Model\Trade\CreateTradeBlockPostOfferRequest(); // \Crossly\Model\Trade\CreateTradeBlockPostOfferRequest
 
 try {
-    $result = $apiInstance->createTradeBlockPostOffer($id);
+    $result = $apiInstance->createTradeBlockPostOffer($id, $create_trade_block_post_offer_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TradeBlockApi->createTradeBlockPostOffer: ', $e->getMessage(), PHP_EOL;
@@ -281,6 +287,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_trade_block_post_offer_request** | **\Crossly\Model\Trade\CreateTradeBlockPostOfferRequest**|  |
 
 ### Return type
 
@@ -292,7 +299,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -301,7 +308,7 @@ Name | Type | Description  | Notes
 ## `createTradeBlockSetRecipe()`
 
 ```php
-createTradeBlockSetRecipe(): \Crossly\Model\Trade\CreateTradeBlockSetRecipeResponse
+createTradeBlockSetRecipe($create_trade_block_set_recipe_request): \Crossly\Model\Trade\CreateTradeBlockSetRecipeResponse
 ```
 
 Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
@@ -323,9 +330,10 @@ $apiInstance = new Crossly\Api\TradeBlockApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_trade_block_set_recipe_request = new \Crossly\Model\Trade\CreateTradeBlockSetRecipeRequest(); // \Crossly\Model\Trade\CreateTradeBlockSetRecipeRequest
 
 try {
-    $result = $apiInstance->createTradeBlockSetRecipe();
+    $result = $apiInstance->createTradeBlockSetRecipe($create_trade_block_set_recipe_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TradeBlockApi->createTradeBlockSetRecipe: ', $e->getMessage(), PHP_EOL;
@@ -334,7 +342,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_trade_block_set_recipe_request** | **\Crossly\Model\Trade\CreateTradeBlockSetRecipeRequest**|  |
 
 ### Return type
 
@@ -346,7 +356,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

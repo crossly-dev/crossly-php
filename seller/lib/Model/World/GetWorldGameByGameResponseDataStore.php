@@ -209,8 +209,8 @@ class GetWorldGameByGameResponseDataStore implements ModelInterface, ArrayAccess
     }
 
     const KIND_PRODUCT = 'product';
-    const KIND_SUBSCRIPTION = 'subscription';
     const KIND_PASS = 'pass';
+    const KIND_SUBSCRIPTION = 'subscription';
     const KIND_PRIVATE_SERVER = 'private_server';
     const KIND_PAID_ACCESS = 'paid_access';
 
@@ -223,8 +223,8 @@ class GetWorldGameByGameResponseDataStore implements ModelInterface, ArrayAccess
     {
         return [
             self::KIND_PRODUCT,
-            self::KIND_SUBSCRIPTION,
             self::KIND_PASS,
+            self::KIND_SUBSCRIPTION,
             self::KIND_PRIVATE_SERVER,
             self::KIND_PAID_ACCESS,
         ];

@@ -120,14 +120,15 @@ class Web3Api
      *
      * Set a price alert on a token, or on a whole collection without tokenId: you are notified when one is listed at or below &#x60;price&#x60; (the chain&#39;s native coin). Setting it again moves the price.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3AlertRequest $create_web3_alert_request create_web3_alert_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\IdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3Alert()
+    public function createWeb3Alert($create_web3_alert_request)
     {
-        list($response) = $this->createWeb3AlertWithHttpInfo();
+        list($response) = $this->createWeb3AlertWithHttpInfo($create_web3_alert_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class Web3Api
      *
      * Set a price alert on a token, or on a whole collection without tokenId: you are notified when one is listed at or below &#x60;price&#x60; (the chain&#39;s native coin). Setting it again moves the price.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3AlertRequest $create_web3_alert_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\IdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3AlertWithHttpInfo()
+    public function createWeb3AlertWithHttpInfo($create_web3_alert_request)
     {
-        $request = $this->createWeb3AlertRequest();
+        $request = $this->createWeb3AlertRequest($create_web3_alert_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class Web3Api
      *
      * Set a price alert on a token, or on a whole collection without tokenId: you are notified when one is listed at or below &#x60;price&#x60; (the chain&#39;s native coin). Setting it again moves the price.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3AlertRequest $create_web3_alert_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3AlertAsync()
+    public function createWeb3AlertAsync($create_web3_alert_request)
     {
-        return $this->createWeb3AlertAsyncWithHttpInfo()
+        return $this->createWeb3AlertAsyncWithHttpInfo($create_web3_alert_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class Web3Api
      *
      * Set a price alert on a token, or on a whole collection without tokenId: you are notified when one is listed at or below &#x60;price&#x60; (the chain&#39;s native coin). Setting it again moves the price.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3AlertRequest $create_web3_alert_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3AlertAsyncWithHttpInfo()
+    public function createWeb3AlertAsyncWithHttpInfo($create_web3_alert_request)
     {
         $returnType = '\Crossly\Model\Common\IdResponse';
-        $request = $this->createWeb3AlertRequest();
+        $request = $this->createWeb3AlertRequest($create_web3_alert_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3Alert'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3AlertRequest $create_web3_alert_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3AlertRequest()
+    public function createWeb3AlertRequest($create_web3_alert_request)
     {
+        // verify the required parameter 'create_web3_alert_request' is set
+        if ($create_web3_alert_request === null || (is_array($create_web3_alert_request) && count($create_web3_alert_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_alert_request when calling createWeb3Alert'
+            );
+        }
 
         $resourcePath = '/v1/web3/alerts';
         $formParams = [];
@@ -437,12 +448,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_alert_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_alert_request));
+            } else {
+                $httpBody = $create_web3_alert_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -496,14 +513,15 @@ class Web3Api
      *
      * Start an English auction on a token in your linked wallet: &#x60;reserve&#x60; is the opening bid in the chain&#39;s native coin, &#x60;hours&#x60; its length (1–720). Bids must rise 5%; a late bid extends the end by 10 minutes.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3AuctionRequest $create_web3_auction_request create_web3_auction_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3AuctionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3Auction()
+    public function createWeb3Auction($create_web3_auction_request)
     {
-        list($response) = $this->createWeb3AuctionWithHttpInfo();
+        list($response) = $this->createWeb3AuctionWithHttpInfo($create_web3_auction_request);
         return $response;
     }
 
@@ -512,14 +530,15 @@ class Web3Api
      *
      * Start an English auction on a token in your linked wallet: &#x60;reserve&#x60; is the opening bid in the chain&#39;s native coin, &#x60;hours&#x60; its length (1–720). Bids must rise 5%; a late bid extends the end by 10 minutes.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3AuctionRequest $create_web3_auction_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3AuctionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3AuctionWithHttpInfo()
+    public function createWeb3AuctionWithHttpInfo($create_web3_auction_request)
     {
-        $request = $this->createWeb3AuctionRequest();
+        $request = $this->createWeb3AuctionRequest($create_web3_auction_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -724,13 +743,14 @@ class Web3Api
      *
      * Start an English auction on a token in your linked wallet: &#x60;reserve&#x60; is the opening bid in the chain&#39;s native coin, &#x60;hours&#x60; its length (1–720). Bids must rise 5%; a late bid extends the end by 10 minutes.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3AuctionRequest $create_web3_auction_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3AuctionAsync()
+    public function createWeb3AuctionAsync($create_web3_auction_request)
     {
-        return $this->createWeb3AuctionAsyncWithHttpInfo()
+        return $this->createWeb3AuctionAsyncWithHttpInfo($create_web3_auction_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -743,14 +763,15 @@ class Web3Api
      *
      * Start an English auction on a token in your linked wallet: &#x60;reserve&#x60; is the opening bid in the chain&#39;s native coin, &#x60;hours&#x60; its length (1–720). Bids must rise 5%; a late bid extends the end by 10 minutes.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3AuctionRequest $create_web3_auction_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3AuctionAsyncWithHttpInfo()
+    public function createWeb3AuctionAsyncWithHttpInfo($create_web3_auction_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3AuctionResponse';
-        $request = $this->createWeb3AuctionRequest();
+        $request = $this->createWeb3AuctionRequest($create_web3_auction_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -788,12 +809,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3Auction'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3AuctionRequest $create_web3_auction_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3AuctionRequest()
+    public function createWeb3AuctionRequest($create_web3_auction_request)
     {
+        // verify the required parameter 'create_web3_auction_request' is set
+        if ($create_web3_auction_request === null || (is_array($create_web3_auction_request) && count($create_web3_auction_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_auction_request when calling createWeb3Auction'
+            );
+        }
 
         $resourcePath = '/v1/web3/auctions';
         $formParams = [];
@@ -813,12 +841,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_auction_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_auction_request));
+            } else {
+                $httpBody = $create_web3_auction_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1267,14 +1301,15 @@ class Web3Api
      *
      * Claim an EVM collection as its creator: its owner() must be one of your verified wallets. Returns &#x60;{ chain, contract }&#x60;.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3CreatorClaimRequest $create_web3_creator_claim_request create_web3_creator_claim_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3CreatorClaimResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3CreatorClaim()
+    public function createWeb3CreatorClaim($create_web3_creator_claim_request)
     {
-        list($response) = $this->createWeb3CreatorClaimWithHttpInfo();
+        list($response) = $this->createWeb3CreatorClaimWithHttpInfo($create_web3_creator_claim_request);
         return $response;
     }
 
@@ -1283,14 +1318,15 @@ class Web3Api
      *
      * Claim an EVM collection as its creator: its owner() must be one of your verified wallets. Returns &#x60;{ chain, contract }&#x60;.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3CreatorClaimRequest $create_web3_creator_claim_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3CreatorClaimResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3CreatorClaimWithHttpInfo()
+    public function createWeb3CreatorClaimWithHttpInfo($create_web3_creator_claim_request)
     {
-        $request = $this->createWeb3CreatorClaimRequest();
+        $request = $this->createWeb3CreatorClaimRequest($create_web3_creator_claim_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1495,13 +1531,14 @@ class Web3Api
      *
      * Claim an EVM collection as its creator: its owner() must be one of your verified wallets. Returns &#x60;{ chain, contract }&#x60;.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3CreatorClaimRequest $create_web3_creator_claim_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3CreatorClaimAsync()
+    public function createWeb3CreatorClaimAsync($create_web3_creator_claim_request)
     {
-        return $this->createWeb3CreatorClaimAsyncWithHttpInfo()
+        return $this->createWeb3CreatorClaimAsyncWithHttpInfo($create_web3_creator_claim_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1514,14 +1551,15 @@ class Web3Api
      *
      * Claim an EVM collection as its creator: its owner() must be one of your verified wallets. Returns &#x60;{ chain, contract }&#x60;.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3CreatorClaimRequest $create_web3_creator_claim_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3CreatorClaimAsyncWithHttpInfo()
+    public function createWeb3CreatorClaimAsyncWithHttpInfo($create_web3_creator_claim_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3CreatorClaimResponse';
-        $request = $this->createWeb3CreatorClaimRequest();
+        $request = $this->createWeb3CreatorClaimRequest($create_web3_creator_claim_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1559,12 +1597,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3CreatorClaim'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3CreatorClaimRequest $create_web3_creator_claim_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3CreatorClaimRequest()
+    public function createWeb3CreatorClaimRequest($create_web3_creator_claim_request)
     {
+        // verify the required parameter 'create_web3_creator_claim_request' is set
+        if ($create_web3_creator_claim_request === null || (is_array($create_web3_creator_claim_request) && count($create_web3_creator_claim_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_creator_claim_request when calling createWeb3CreatorClaim'
+            );
+        }
 
         $resourcePath = '/v1/web3/creator/claims';
         $formParams = [];
@@ -1584,12 +1629,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_creator_claim_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_creator_claim_request));
+            } else {
+                $httpBody = $create_web3_creator_claim_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1643,14 +1694,15 @@ class Web3Api
      *
      * Submit signed Seaport listings for several marketplaces at once (crossly, opensea); results per marketplace.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3CrosslistRequest $create_web3_crosslist_request create_web3_crosslist_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3CrosslistResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3Crosslist()
+    public function createWeb3Crosslist($create_web3_crosslist_request)
     {
-        list($response) = $this->createWeb3CrosslistWithHttpInfo();
+        list($response) = $this->createWeb3CrosslistWithHttpInfo($create_web3_crosslist_request);
         return $response;
     }
 
@@ -1659,14 +1711,15 @@ class Web3Api
      *
      * Submit signed Seaport listings for several marketplaces at once (crossly, opensea); results per marketplace.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3CrosslistRequest $create_web3_crosslist_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3CrosslistResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3CrosslistWithHttpInfo()
+    public function createWeb3CrosslistWithHttpInfo($create_web3_crosslist_request)
     {
-        $request = $this->createWeb3CrosslistRequest();
+        $request = $this->createWeb3CrosslistRequest($create_web3_crosslist_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1871,13 +1924,14 @@ class Web3Api
      *
      * Submit signed Seaport listings for several marketplaces at once (crossly, opensea); results per marketplace.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3CrosslistRequest $create_web3_crosslist_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3CrosslistAsync()
+    public function createWeb3CrosslistAsync($create_web3_crosslist_request)
     {
-        return $this->createWeb3CrosslistAsyncWithHttpInfo()
+        return $this->createWeb3CrosslistAsyncWithHttpInfo($create_web3_crosslist_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1890,14 +1944,15 @@ class Web3Api
      *
      * Submit signed Seaport listings for several marketplaces at once (crossly, opensea); results per marketplace.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3CrosslistRequest $create_web3_crosslist_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3CrosslistAsyncWithHttpInfo()
+    public function createWeb3CrosslistAsyncWithHttpInfo($create_web3_crosslist_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3CrosslistResponse';
-        $request = $this->createWeb3CrosslistRequest();
+        $request = $this->createWeb3CrosslistRequest($create_web3_crosslist_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1935,12 +1990,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3Crosslist'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3CrosslistRequest $create_web3_crosslist_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3CrosslistRequest()
+    public function createWeb3CrosslistRequest($create_web3_crosslist_request)
     {
+        // verify the required parameter 'create_web3_crosslist_request' is set
+        if ($create_web3_crosslist_request === null || (is_array($create_web3_crosslist_request) && count($create_web3_crosslist_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_crosslist_request when calling createWeb3Crosslist'
+            );
+        }
 
         $resourcePath = '/v1/web3/crosslist';
         $formParams = [];
@@ -1960,12 +2022,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_crosslist_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_crosslist_request));
+            } else {
+                $httpBody = $create_web3_crosslist_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2414,14 +2482,15 @@ class Web3Api
      *
      * Favourite an NFT, or unfavourite it if it already is. Returns &#x60;{ favorited }&#x60;.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3FavoriteRequest $create_web3_favorite_request create_web3_favorite_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3FavoriteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3Favorite()
+    public function createWeb3Favorite($create_web3_favorite_request)
     {
-        list($response) = $this->createWeb3FavoriteWithHttpInfo();
+        list($response) = $this->createWeb3FavoriteWithHttpInfo($create_web3_favorite_request);
         return $response;
     }
 
@@ -2430,14 +2499,15 @@ class Web3Api
      *
      * Favourite an NFT, or unfavourite it if it already is. Returns &#x60;{ favorited }&#x60;.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3FavoriteRequest $create_web3_favorite_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3FavoriteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3FavoriteWithHttpInfo()
+    public function createWeb3FavoriteWithHttpInfo($create_web3_favorite_request)
     {
-        $request = $this->createWeb3FavoriteRequest();
+        $request = $this->createWeb3FavoriteRequest($create_web3_favorite_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2642,13 +2712,14 @@ class Web3Api
      *
      * Favourite an NFT, or unfavourite it if it already is. Returns &#x60;{ favorited }&#x60;.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3FavoriteRequest $create_web3_favorite_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3FavoriteAsync()
+    public function createWeb3FavoriteAsync($create_web3_favorite_request)
     {
-        return $this->createWeb3FavoriteAsyncWithHttpInfo()
+        return $this->createWeb3FavoriteAsyncWithHttpInfo($create_web3_favorite_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2661,14 +2732,15 @@ class Web3Api
      *
      * Favourite an NFT, or unfavourite it if it already is. Returns &#x60;{ favorited }&#x60;.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3FavoriteRequest $create_web3_favorite_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3FavoriteAsyncWithHttpInfo()
+    public function createWeb3FavoriteAsyncWithHttpInfo($create_web3_favorite_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3FavoriteResponse';
-        $request = $this->createWeb3FavoriteRequest();
+        $request = $this->createWeb3FavoriteRequest($create_web3_favorite_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2706,12 +2778,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3Favorite'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3FavoriteRequest $create_web3_favorite_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3FavoriteRequest()
+    public function createWeb3FavoriteRequest($create_web3_favorite_request)
     {
+        // verify the required parameter 'create_web3_favorite_request' is set
+        if ($create_web3_favorite_request === null || (is_array($create_web3_favorite_request) && count($create_web3_favorite_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_favorite_request when calling createWeb3Favorite'
+            );
+        }
 
         $resourcePath = '/v1/web3/favorites';
         $formParams = [];
@@ -2731,12 +2810,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_favorite_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_favorite_request));
+            } else {
+                $httpBody = $create_web3_favorite_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2790,14 +2875,15 @@ class Web3Api
      *
      * Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain’s native currency), schedule, optional holder phase and royalty. Crossly takes 5% of each mint inside the contract.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3LaunchRequest $create_web3_launch_request create_web3_launch_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\ListWeb3LaunchesItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3Launch()
+    public function createWeb3Launch($create_web3_launch_request)
     {
-        list($response) = $this->createWeb3LaunchWithHttpInfo();
+        list($response) = $this->createWeb3LaunchWithHttpInfo($create_web3_launch_request);
         return $response;
     }
 
@@ -2806,14 +2892,15 @@ class Web3Api
      *
      * Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain’s native currency), schedule, optional holder phase and royalty. Crossly takes 5% of each mint inside the contract.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3LaunchRequest $create_web3_launch_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\ListWeb3LaunchesItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3LaunchWithHttpInfo()
+    public function createWeb3LaunchWithHttpInfo($create_web3_launch_request)
     {
-        $request = $this->createWeb3LaunchRequest();
+        $request = $this->createWeb3LaunchRequest($create_web3_launch_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3018,13 +3105,14 @@ class Web3Api
      *
      * Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain’s native currency), schedule, optional holder phase and royalty. Crossly takes 5% of each mint inside the contract.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3LaunchRequest $create_web3_launch_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3LaunchAsync()
+    public function createWeb3LaunchAsync($create_web3_launch_request)
     {
-        return $this->createWeb3LaunchAsyncWithHttpInfo()
+        return $this->createWeb3LaunchAsyncWithHttpInfo($create_web3_launch_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3037,14 +3125,15 @@ class Web3Api
      *
      * Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain’s native currency), schedule, optional holder phase and royalty. Crossly takes 5% of each mint inside the contract.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3LaunchRequest $create_web3_launch_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3LaunchAsyncWithHttpInfo()
+    public function createWeb3LaunchAsyncWithHttpInfo($create_web3_launch_request)
     {
         $returnType = '\Crossly\Model\Web3\ListWeb3LaunchesItem';
-        $request = $this->createWeb3LaunchRequest();
+        $request = $this->createWeb3LaunchRequest($create_web3_launch_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3082,12 +3171,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3Launch'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3LaunchRequest $create_web3_launch_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3LaunchRequest()
+    public function createWeb3LaunchRequest($create_web3_launch_request)
     {
+        // verify the required parameter 'create_web3_launch_request' is set
+        if ($create_web3_launch_request === null || (is_array($create_web3_launch_request) && count($create_web3_launch_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_launch_request when calling createWeb3Launch'
+            );
+        }
 
         $resourcePath = '/v1/web3/launches';
         $formParams = [];
@@ -3107,12 +3203,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_launch_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_launch_request));
+            } else {
+                $httpBody = $create_web3_launch_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -5141,14 +5243,15 @@ class Web3Api
      *
      * Place a signed Seaport 1.6 order (listing, offer or collection offer) in the Crossly book.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3OrderRequest $create_web3_order_request create_web3_order_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3OrderResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3Order()
+    public function createWeb3Order($create_web3_order_request)
     {
-        list($response) = $this->createWeb3OrderWithHttpInfo();
+        list($response) = $this->createWeb3OrderWithHttpInfo($create_web3_order_request);
         return $response;
     }
 
@@ -5157,14 +5260,15 @@ class Web3Api
      *
      * Place a signed Seaport 1.6 order (listing, offer or collection offer) in the Crossly book.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3OrderRequest $create_web3_order_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3OrderResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3OrderWithHttpInfo()
+    public function createWeb3OrderWithHttpInfo($create_web3_order_request)
     {
-        $request = $this->createWeb3OrderRequest();
+        $request = $this->createWeb3OrderRequest($create_web3_order_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5369,13 +5473,14 @@ class Web3Api
      *
      * Place a signed Seaport 1.6 order (listing, offer or collection offer) in the Crossly book.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3OrderRequest $create_web3_order_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3OrderAsync()
+    public function createWeb3OrderAsync($create_web3_order_request)
     {
-        return $this->createWeb3OrderAsyncWithHttpInfo()
+        return $this->createWeb3OrderAsyncWithHttpInfo($create_web3_order_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5388,14 +5493,15 @@ class Web3Api
      *
      * Place a signed Seaport 1.6 order (listing, offer or collection offer) in the Crossly book.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3OrderRequest $create_web3_order_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3OrderAsyncWithHttpInfo()
+    public function createWeb3OrderAsyncWithHttpInfo($create_web3_order_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3OrderResponse';
-        $request = $this->createWeb3OrderRequest();
+        $request = $this->createWeb3OrderRequest($create_web3_order_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5433,12 +5539,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3Order'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3OrderRequest $create_web3_order_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3OrderRequest()
+    public function createWeb3OrderRequest($create_web3_order_request)
     {
+        // verify the required parameter 'create_web3_order_request' is set
+        if ($create_web3_order_request === null || (is_array($create_web3_order_request) && count($create_web3_order_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_order_request when calling createWeb3Order'
+            );
+        }
 
         $resourcePath = '/v1/web3/orders';
         $formParams = [];
@@ -5458,12 +5571,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_order_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_order_request));
+            } else {
+                $httpBody = $create_web3_order_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -5931,14 +6050,15 @@ class Web3Api
      *
      * Fulfilments for sweeping several listings in one Seaport transaction; unfillable ones are skipped with a reason.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3OrderFulfillmentBatchRequest $create_web3_order_fulfillment_batch_request create_web3_order_fulfillment_batch_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3OrderFulfillmentBatchResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3OrderFulfillmentBatch()
+    public function createWeb3OrderFulfillmentBatch($create_web3_order_fulfillment_batch_request)
     {
-        list($response) = $this->createWeb3OrderFulfillmentBatchWithHttpInfo();
+        list($response) = $this->createWeb3OrderFulfillmentBatchWithHttpInfo($create_web3_order_fulfillment_batch_request);
         return $response;
     }
 
@@ -5947,14 +6067,15 @@ class Web3Api
      *
      * Fulfilments for sweeping several listings in one Seaport transaction; unfillable ones are skipped with a reason.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3OrderFulfillmentBatchRequest $create_web3_order_fulfillment_batch_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3OrderFulfillmentBatchResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3OrderFulfillmentBatchWithHttpInfo()
+    public function createWeb3OrderFulfillmentBatchWithHttpInfo($create_web3_order_fulfillment_batch_request)
     {
-        $request = $this->createWeb3OrderFulfillmentBatchRequest();
+        $request = $this->createWeb3OrderFulfillmentBatchRequest($create_web3_order_fulfillment_batch_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6159,13 +6280,14 @@ class Web3Api
      *
      * Fulfilments for sweeping several listings in one Seaport transaction; unfillable ones are skipped with a reason.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3OrderFulfillmentBatchRequest $create_web3_order_fulfillment_batch_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3OrderFulfillmentBatchAsync()
+    public function createWeb3OrderFulfillmentBatchAsync($create_web3_order_fulfillment_batch_request)
     {
-        return $this->createWeb3OrderFulfillmentBatchAsyncWithHttpInfo()
+        return $this->createWeb3OrderFulfillmentBatchAsyncWithHttpInfo($create_web3_order_fulfillment_batch_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6178,14 +6300,15 @@ class Web3Api
      *
      * Fulfilments for sweeping several listings in one Seaport transaction; unfillable ones are skipped with a reason.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3OrderFulfillmentBatchRequest $create_web3_order_fulfillment_batch_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3OrderFulfillmentBatchAsyncWithHttpInfo()
+    public function createWeb3OrderFulfillmentBatchAsyncWithHttpInfo($create_web3_order_fulfillment_batch_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3OrderFulfillmentBatchResponse';
-        $request = $this->createWeb3OrderFulfillmentBatchRequest();
+        $request = $this->createWeb3OrderFulfillmentBatchRequest($create_web3_order_fulfillment_batch_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6223,12 +6346,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3OrderFulfillmentBatch'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3OrderFulfillmentBatchRequest $create_web3_order_fulfillment_batch_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3OrderFulfillmentBatchRequest()
+    public function createWeb3OrderFulfillmentBatchRequest($create_web3_order_fulfillment_batch_request)
     {
+        // verify the required parameter 'create_web3_order_fulfillment_batch_request' is set
+        if ($create_web3_order_fulfillment_batch_request === null || (is_array($create_web3_order_fulfillment_batch_request) && count($create_web3_order_fulfillment_batch_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_order_fulfillment_batch_request when calling createWeb3OrderFulfillmentBatch'
+            );
+        }
 
         $resourcePath = '/v1/web3/orders/fulfillment-batch';
         $formParams = [];
@@ -6248,12 +6378,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_order_fulfillment_batch_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_order_fulfillment_batch_request));
+            } else {
+                $httpBody = $create_web3_order_fulfillment_batch_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -6307,14 +6443,15 @@ class Web3Api
      *
      * Make an NFT you hold redeemable for one of your physical inventory items.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3PhygitalRequest $create_web3_phygital_request create_web3_phygital_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3PhygitalResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3Phygital()
+    public function createWeb3Phygital($create_web3_phygital_request)
     {
-        list($response) = $this->createWeb3PhygitalWithHttpInfo();
+        list($response) = $this->createWeb3PhygitalWithHttpInfo($create_web3_phygital_request);
         return $response;
     }
 
@@ -6323,14 +6460,15 @@ class Web3Api
      *
      * Make an NFT you hold redeemable for one of your physical inventory items.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3PhygitalRequest $create_web3_phygital_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3PhygitalResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3PhygitalWithHttpInfo()
+    public function createWeb3PhygitalWithHttpInfo($create_web3_phygital_request)
     {
-        $request = $this->createWeb3PhygitalRequest();
+        $request = $this->createWeb3PhygitalRequest($create_web3_phygital_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6535,13 +6673,14 @@ class Web3Api
      *
      * Make an NFT you hold redeemable for one of your physical inventory items.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3PhygitalRequest $create_web3_phygital_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3PhygitalAsync()
+    public function createWeb3PhygitalAsync($create_web3_phygital_request)
     {
-        return $this->createWeb3PhygitalAsyncWithHttpInfo()
+        return $this->createWeb3PhygitalAsyncWithHttpInfo($create_web3_phygital_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6554,14 +6693,15 @@ class Web3Api
      *
      * Make an NFT you hold redeemable for one of your physical inventory items.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3PhygitalRequest $create_web3_phygital_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3PhygitalAsyncWithHttpInfo()
+    public function createWeb3PhygitalAsyncWithHttpInfo($create_web3_phygital_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3PhygitalResponse';
-        $request = $this->createWeb3PhygitalRequest();
+        $request = $this->createWeb3PhygitalRequest($create_web3_phygital_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6599,12 +6739,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3Phygital'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3PhygitalRequest $create_web3_phygital_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3PhygitalRequest()
+    public function createWeb3PhygitalRequest($create_web3_phygital_request)
     {
+        // verify the required parameter 'create_web3_phygital_request' is set
+        if ($create_web3_phygital_request === null || (is_array($create_web3_phygital_request) && count($create_web3_phygital_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_phygital_request when calling createWeb3Phygital'
+            );
+        }
 
         $resourcePath = '/v1/web3/phygitals';
         $formParams = [];
@@ -6624,12 +6771,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_phygital_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_phygital_request));
+            } else {
+                $httpBody = $create_web3_phygital_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -6684,14 +6837,15 @@ class Web3Api
      * Redeem a phygital you hold (checked on-chain) for its physical item, with a shipping address. Once per phygital.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3PhygitalRedeemRequest $create_web3_phygital_redeem_request create_web3_phygital_redeem_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3PhygitalRedeemResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3PhygitalRedeem($id)
+    public function createWeb3PhygitalRedeem($id, $create_web3_phygital_redeem_request)
     {
-        list($response) = $this->createWeb3PhygitalRedeemWithHttpInfo($id);
+        list($response) = $this->createWeb3PhygitalRedeemWithHttpInfo($id, $create_web3_phygital_redeem_request);
         return $response;
     }
 
@@ -6701,14 +6855,15 @@ class Web3Api
      * Redeem a phygital you hold (checked on-chain) for its physical item, with a shipping address. Once per phygital.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3PhygitalRedeemRequest $create_web3_phygital_redeem_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3PhygitalRedeemResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3PhygitalRedeemWithHttpInfo($id)
+    public function createWeb3PhygitalRedeemWithHttpInfo($id, $create_web3_phygital_redeem_request)
     {
-        $request = $this->createWeb3PhygitalRedeemRequest($id);
+        $request = $this->createWeb3PhygitalRedeemRequest($id, $create_web3_phygital_redeem_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6914,13 +7069,14 @@ class Web3Api
      * Redeem a phygital you hold (checked on-chain) for its physical item, with a shipping address. Once per phygital.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3PhygitalRedeemRequest $create_web3_phygital_redeem_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3PhygitalRedeemAsync($id)
+    public function createWeb3PhygitalRedeemAsync($id, $create_web3_phygital_redeem_request)
     {
-        return $this->createWeb3PhygitalRedeemAsyncWithHttpInfo($id)
+        return $this->createWeb3PhygitalRedeemAsyncWithHttpInfo($id, $create_web3_phygital_redeem_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6934,14 +7090,15 @@ class Web3Api
      * Redeem a phygital you hold (checked on-chain) for its physical item, with a shipping address. Once per phygital.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3PhygitalRedeemRequest $create_web3_phygital_redeem_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3PhygitalRedeemAsyncWithHttpInfo($id)
+    public function createWeb3PhygitalRedeemAsyncWithHttpInfo($id, $create_web3_phygital_redeem_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3PhygitalRedeemResponse';
-        $request = $this->createWeb3PhygitalRedeemRequest($id);
+        $request = $this->createWeb3PhygitalRedeemRequest($id, $create_web3_phygital_redeem_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6980,16 +7137,23 @@ class Web3Api
      * Create request for operation 'createWeb3PhygitalRedeem'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3PhygitalRedeemRequest $create_web3_phygital_redeem_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3PhygitalRedeemRequest($id)
+    public function createWeb3PhygitalRedeemRequest($id, $create_web3_phygital_redeem_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createWeb3PhygitalRedeem'
+            );
+        }
+        // verify the required parameter 'create_web3_phygital_redeem_request' is set
+        if ($create_web3_phygital_redeem_request === null || (is_array($create_web3_phygital_redeem_request) && count($create_web3_phygital_redeem_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_phygital_redeem_request when calling createWeb3PhygitalRedeem'
             );
         }
 
@@ -7019,12 +7183,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_phygital_redeem_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_phygital_redeem_request));
+            } else {
+                $httpBody = $create_web3_phygital_redeem_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -7079,14 +7249,15 @@ class Web3Api
      * Mark a redemption shipped with its carrier and tracking number; the redeemer is notified.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3PhygitalRedemptionShipRequest $create_web3_phygital_redemption_ship_request create_web3_phygital_redemption_ship_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\OkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3PhygitalRedemptionShip($id)
+    public function createWeb3PhygitalRedemptionShip($id, $create_web3_phygital_redemption_ship_request)
     {
-        list($response) = $this->createWeb3PhygitalRedemptionShipWithHttpInfo($id);
+        list($response) = $this->createWeb3PhygitalRedemptionShipWithHttpInfo($id, $create_web3_phygital_redemption_ship_request);
         return $response;
     }
 
@@ -7096,14 +7267,15 @@ class Web3Api
      * Mark a redemption shipped with its carrier and tracking number; the redeemer is notified.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3PhygitalRedemptionShipRequest $create_web3_phygital_redemption_ship_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\OkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3PhygitalRedemptionShipWithHttpInfo($id)
+    public function createWeb3PhygitalRedemptionShipWithHttpInfo($id, $create_web3_phygital_redemption_ship_request)
     {
-        $request = $this->createWeb3PhygitalRedemptionShipRequest($id);
+        $request = $this->createWeb3PhygitalRedemptionShipRequest($id, $create_web3_phygital_redemption_ship_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7309,13 +7481,14 @@ class Web3Api
      * Mark a redemption shipped with its carrier and tracking number; the redeemer is notified.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3PhygitalRedemptionShipRequest $create_web3_phygital_redemption_ship_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3PhygitalRedemptionShipAsync($id)
+    public function createWeb3PhygitalRedemptionShipAsync($id, $create_web3_phygital_redemption_ship_request)
     {
-        return $this->createWeb3PhygitalRedemptionShipAsyncWithHttpInfo($id)
+        return $this->createWeb3PhygitalRedemptionShipAsyncWithHttpInfo($id, $create_web3_phygital_redemption_ship_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7329,14 +7502,15 @@ class Web3Api
      * Mark a redemption shipped with its carrier and tracking number; the redeemer is notified.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3PhygitalRedemptionShipRequest $create_web3_phygital_redemption_ship_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3PhygitalRedemptionShipAsyncWithHttpInfo($id)
+    public function createWeb3PhygitalRedemptionShipAsyncWithHttpInfo($id, $create_web3_phygital_redemption_ship_request)
     {
         $returnType = '\Crossly\Model\Common\OkResponse';
-        $request = $this->createWeb3PhygitalRedemptionShipRequest($id);
+        $request = $this->createWeb3PhygitalRedemptionShipRequest($id, $create_web3_phygital_redemption_ship_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7375,16 +7549,23 @@ class Web3Api
      * Create request for operation 'createWeb3PhygitalRedemptionShip'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3PhygitalRedemptionShipRequest $create_web3_phygital_redemption_ship_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3PhygitalRedemptionShipRequest($id)
+    public function createWeb3PhygitalRedemptionShipRequest($id, $create_web3_phygital_redemption_ship_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createWeb3PhygitalRedemptionShip'
+            );
+        }
+        // verify the required parameter 'create_web3_phygital_redemption_ship_request' is set
+        if ($create_web3_phygital_redemption_ship_request === null || (is_array($create_web3_phygital_redemption_ship_request) && count($create_web3_phygital_redemption_ship_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_phygital_redemption_ship_request when calling createWeb3PhygitalRedemptionShip'
             );
         }
 
@@ -7414,12 +7595,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_phygital_redemption_ship_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_phygital_redemption_ship_request));
+            } else {
+                $httpBody = $create_web3_phygital_redemption_ship_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -7473,14 +7660,15 @@ class Web3Api
      *
      * Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order to sign and whether Rarible&#39;s transfer proxy is approved.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3RaribleDraftRequest $create_web3_rarible_draft_request create_web3_rarible_draft_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3RaribleDraftResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3RaribleDraft()
+    public function createWeb3RaribleDraft($create_web3_rarible_draft_request)
     {
-        list($response) = $this->createWeb3RaribleDraftWithHttpInfo();
+        list($response) = $this->createWeb3RaribleDraftWithHttpInfo($create_web3_rarible_draft_request);
         return $response;
     }
 
@@ -7489,14 +7677,15 @@ class Web3Api
      *
      * Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order to sign and whether Rarible&#39;s transfer proxy is approved.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3RaribleDraftRequest $create_web3_rarible_draft_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3RaribleDraftResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3RaribleDraftWithHttpInfo()
+    public function createWeb3RaribleDraftWithHttpInfo($create_web3_rarible_draft_request)
     {
-        $request = $this->createWeb3RaribleDraftRequest();
+        $request = $this->createWeb3RaribleDraftRequest($create_web3_rarible_draft_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7701,13 +7890,14 @@ class Web3Api
      *
      * Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order to sign and whether Rarible&#39;s transfer proxy is approved.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3RaribleDraftRequest $create_web3_rarible_draft_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3RaribleDraftAsync()
+    public function createWeb3RaribleDraftAsync($create_web3_rarible_draft_request)
     {
-        return $this->createWeb3RaribleDraftAsyncWithHttpInfo()
+        return $this->createWeb3RaribleDraftAsyncWithHttpInfo($create_web3_rarible_draft_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7720,14 +7910,15 @@ class Web3Api
      *
      * Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order to sign and whether Rarible&#39;s transfer proxy is approved.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3RaribleDraftRequest $create_web3_rarible_draft_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3RaribleDraftAsyncWithHttpInfo()
+    public function createWeb3RaribleDraftAsyncWithHttpInfo($create_web3_rarible_draft_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3RaribleDraftResponse';
-        $request = $this->createWeb3RaribleDraftRequest();
+        $request = $this->createWeb3RaribleDraftRequest($create_web3_rarible_draft_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7765,12 +7956,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3RaribleDraft'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3RaribleDraftRequest $create_web3_rarible_draft_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3RaribleDraftRequest()
+    public function createWeb3RaribleDraftRequest($create_web3_rarible_draft_request)
     {
+        // verify the required parameter 'create_web3_rarible_draft_request' is set
+        if ($create_web3_rarible_draft_request === null || (is_array($create_web3_rarible_draft_request) && count($create_web3_rarible_draft_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_rarible_draft_request when calling createWeb3RaribleDraft'
+            );
+        }
 
         $resourcePath = '/v1/web3/rarible/draft';
         $formParams = [];
@@ -7790,12 +7988,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_rarible_draft_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_rarible_draft_request));
+            } else {
+                $httpBody = $create_web3_rarible_draft_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -7849,14 +8053,15 @@ class Web3Api
      *
      * Submit a signed Rarible V2 listing: the signature is verified, then the order is posted to Rarible and recorded.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3RaribleListingRequest $create_web3_rarible_listing_request create_web3_rarible_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\OrderHashResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3RaribleListing()
+    public function createWeb3RaribleListing($create_web3_rarible_listing_request)
     {
-        list($response) = $this->createWeb3RaribleListingWithHttpInfo();
+        list($response) = $this->createWeb3RaribleListingWithHttpInfo($create_web3_rarible_listing_request);
         return $response;
     }
 
@@ -7865,14 +8070,15 @@ class Web3Api
      *
      * Submit a signed Rarible V2 listing: the signature is verified, then the order is posted to Rarible and recorded.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3RaribleListingRequest $create_web3_rarible_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\OrderHashResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3RaribleListingWithHttpInfo()
+    public function createWeb3RaribleListingWithHttpInfo($create_web3_rarible_listing_request)
     {
-        $request = $this->createWeb3RaribleListingRequest();
+        $request = $this->createWeb3RaribleListingRequest($create_web3_rarible_listing_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8077,13 +8283,14 @@ class Web3Api
      *
      * Submit a signed Rarible V2 listing: the signature is verified, then the order is posted to Rarible and recorded.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3RaribleListingRequest $create_web3_rarible_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3RaribleListingAsync()
+    public function createWeb3RaribleListingAsync($create_web3_rarible_listing_request)
     {
-        return $this->createWeb3RaribleListingAsyncWithHttpInfo()
+        return $this->createWeb3RaribleListingAsyncWithHttpInfo($create_web3_rarible_listing_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8096,14 +8303,15 @@ class Web3Api
      *
      * Submit a signed Rarible V2 listing: the signature is verified, then the order is posted to Rarible and recorded.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3RaribleListingRequest $create_web3_rarible_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3RaribleListingAsyncWithHttpInfo()
+    public function createWeb3RaribleListingAsyncWithHttpInfo($create_web3_rarible_listing_request)
     {
         $returnType = '\Crossly\Model\Common\OrderHashResponse';
-        $request = $this->createWeb3RaribleListingRequest();
+        $request = $this->createWeb3RaribleListingRequest($create_web3_rarible_listing_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8141,12 +8349,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3RaribleListing'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3RaribleListingRequest $create_web3_rarible_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3RaribleListingRequest()
+    public function createWeb3RaribleListingRequest($create_web3_rarible_listing_request)
     {
+        // verify the required parameter 'create_web3_rarible_listing_request' is set
+        if ($create_web3_rarible_listing_request === null || (is_array($create_web3_rarible_listing_request) && count($create_web3_rarible_listing_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_rarible_listing_request when calling createWeb3RaribleListing'
+            );
+        }
 
         $resourcePath = '/v1/web3/rarible/listings';
         $formParams = [];
@@ -8166,12 +8381,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_rarible_listing_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_rarible_listing_request));
+            } else {
+                $httpBody = $create_web3_rarible_listing_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -8226,14 +8447,15 @@ class Web3Api
      * Build an unsigned listing transaction on the Crossly book, Tensor or Magic Eden for a Solana NFT in your linked wallet.
      *
      * @param  string $marketplace marketplace (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaListTxRequest $create_web3_solana_list_tx_request create_web3_solana_list_tx_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3SolanaListTxResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3SolanaListTx($marketplace)
+    public function createWeb3SolanaListTx($marketplace, $create_web3_solana_list_tx_request)
     {
-        list($response) = $this->createWeb3SolanaListTxWithHttpInfo($marketplace);
+        list($response) = $this->createWeb3SolanaListTxWithHttpInfo($marketplace, $create_web3_solana_list_tx_request);
         return $response;
     }
 
@@ -8243,14 +8465,15 @@ class Web3Api
      * Build an unsigned listing transaction on the Crossly book, Tensor or Magic Eden for a Solana NFT in your linked wallet.
      *
      * @param  string $marketplace (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaListTxRequest $create_web3_solana_list_tx_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3SolanaListTxResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3SolanaListTxWithHttpInfo($marketplace)
+    public function createWeb3SolanaListTxWithHttpInfo($marketplace, $create_web3_solana_list_tx_request)
     {
-        $request = $this->createWeb3SolanaListTxRequest($marketplace);
+        $request = $this->createWeb3SolanaListTxRequest($marketplace, $create_web3_solana_list_tx_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8456,13 +8679,14 @@ class Web3Api
      * Build an unsigned listing transaction on the Crossly book, Tensor or Magic Eden for a Solana NFT in your linked wallet.
      *
      * @param  string $marketplace (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaListTxRequest $create_web3_solana_list_tx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaListTxAsync($marketplace)
+    public function createWeb3SolanaListTxAsync($marketplace, $create_web3_solana_list_tx_request)
     {
-        return $this->createWeb3SolanaListTxAsyncWithHttpInfo($marketplace)
+        return $this->createWeb3SolanaListTxAsyncWithHttpInfo($marketplace, $create_web3_solana_list_tx_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8476,14 +8700,15 @@ class Web3Api
      * Build an unsigned listing transaction on the Crossly book, Tensor or Magic Eden for a Solana NFT in your linked wallet.
      *
      * @param  string $marketplace (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaListTxRequest $create_web3_solana_list_tx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaListTxAsyncWithHttpInfo($marketplace)
+    public function createWeb3SolanaListTxAsyncWithHttpInfo($marketplace, $create_web3_solana_list_tx_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3SolanaListTxResponse';
-        $request = $this->createWeb3SolanaListTxRequest($marketplace);
+        $request = $this->createWeb3SolanaListTxRequest($marketplace, $create_web3_solana_list_tx_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8522,16 +8747,23 @@ class Web3Api
      * Create request for operation 'createWeb3SolanaListTx'
      *
      * @param  string $marketplace (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaListTxRequest $create_web3_solana_list_tx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3SolanaListTxRequest($marketplace)
+    public function createWeb3SolanaListTxRequest($marketplace, $create_web3_solana_list_tx_request)
     {
         // verify the required parameter 'marketplace' is set
         if ($marketplace === null || (is_array($marketplace) && count($marketplace) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $marketplace when calling createWeb3SolanaListTx'
+            );
+        }
+        // verify the required parameter 'create_web3_solana_list_tx_request' is set
+        if ($create_web3_solana_list_tx_request === null || (is_array($create_web3_solana_list_tx_request) && count($create_web3_solana_list_tx_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_solana_list_tx_request when calling createWeb3SolanaListTx'
             );
         }
 
@@ -8561,12 +8793,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_solana_list_tx_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_solana_list_tx_request));
+            } else {
+                $httpBody = $create_web3_solana_list_tx_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -8621,14 +8859,15 @@ class Web3Api
      * Record a Crossly-book, Tensor or Magic Eden listing your wallet sent (read back from the chain first).
      *
      * @param  string $marketplace marketplace (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaListingRequest $create_web3_solana_listing_request create_web3_solana_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\OrderHashResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3SolanaListing($marketplace)
+    public function createWeb3SolanaListing($marketplace, $create_web3_solana_listing_request)
     {
-        list($response) = $this->createWeb3SolanaListingWithHttpInfo($marketplace);
+        list($response) = $this->createWeb3SolanaListingWithHttpInfo($marketplace, $create_web3_solana_listing_request);
         return $response;
     }
 
@@ -8638,14 +8877,15 @@ class Web3Api
      * Record a Crossly-book, Tensor or Magic Eden listing your wallet sent (read back from the chain first).
      *
      * @param  string $marketplace (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaListingRequest $create_web3_solana_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\OrderHashResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3SolanaListingWithHttpInfo($marketplace)
+    public function createWeb3SolanaListingWithHttpInfo($marketplace, $create_web3_solana_listing_request)
     {
-        $request = $this->createWeb3SolanaListingRequest($marketplace);
+        $request = $this->createWeb3SolanaListingRequest($marketplace, $create_web3_solana_listing_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8851,13 +9091,14 @@ class Web3Api
      * Record a Crossly-book, Tensor or Magic Eden listing your wallet sent (read back from the chain first).
      *
      * @param  string $marketplace (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaListingRequest $create_web3_solana_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaListingAsync($marketplace)
+    public function createWeb3SolanaListingAsync($marketplace, $create_web3_solana_listing_request)
     {
-        return $this->createWeb3SolanaListingAsyncWithHttpInfo($marketplace)
+        return $this->createWeb3SolanaListingAsyncWithHttpInfo($marketplace, $create_web3_solana_listing_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8871,14 +9112,15 @@ class Web3Api
      * Record a Crossly-book, Tensor or Magic Eden listing your wallet sent (read back from the chain first).
      *
      * @param  string $marketplace (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaListingRequest $create_web3_solana_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaListingAsyncWithHttpInfo($marketplace)
+    public function createWeb3SolanaListingAsyncWithHttpInfo($marketplace, $create_web3_solana_listing_request)
     {
         $returnType = '\Crossly\Model\Common\OrderHashResponse';
-        $request = $this->createWeb3SolanaListingRequest($marketplace);
+        $request = $this->createWeb3SolanaListingRequest($marketplace, $create_web3_solana_listing_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8917,16 +9159,23 @@ class Web3Api
      * Create request for operation 'createWeb3SolanaListing'
      *
      * @param  string $marketplace (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaListingRequest $create_web3_solana_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3SolanaListingRequest($marketplace)
+    public function createWeb3SolanaListingRequest($marketplace, $create_web3_solana_listing_request)
     {
         // verify the required parameter 'marketplace' is set
         if ($marketplace === null || (is_array($marketplace) && count($marketplace) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $marketplace when calling createWeb3SolanaListing'
+            );
+        }
+        // verify the required parameter 'create_web3_solana_listing_request' is set
+        if ($create_web3_solana_listing_request === null || (is_array($create_web3_solana_listing_request) && count($create_web3_solana_listing_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_solana_listing_request when calling createWeb3SolanaListing'
             );
         }
 
@@ -8956,12 +9205,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_solana_listing_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_solana_listing_request));
+            } else {
+                $httpBody = $create_web3_solana_listing_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -9015,14 +9270,15 @@ class Web3Api
      *
      * Record a sent bid; it is recorded only once its trade state exists on chain.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferRequest $create_web3_solana_offer_request create_web3_solana_offer_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\OrderHashResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3SolanaOffer()
+    public function createWeb3SolanaOffer($create_web3_solana_offer_request)
     {
-        list($response) = $this->createWeb3SolanaOfferWithHttpInfo();
+        list($response) = $this->createWeb3SolanaOfferWithHttpInfo($create_web3_solana_offer_request);
         return $response;
     }
 
@@ -9031,14 +9287,15 @@ class Web3Api
      *
      * Record a sent bid; it is recorded only once its trade state exists on chain.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferRequest $create_web3_solana_offer_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\OrderHashResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3SolanaOfferWithHttpInfo()
+    public function createWeb3SolanaOfferWithHttpInfo($create_web3_solana_offer_request)
     {
-        $request = $this->createWeb3SolanaOfferRequest();
+        $request = $this->createWeb3SolanaOfferRequest($create_web3_solana_offer_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9243,13 +9500,14 @@ class Web3Api
      *
      * Record a sent bid; it is recorded only once its trade state exists on chain.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferRequest $create_web3_solana_offer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaOfferAsync()
+    public function createWeb3SolanaOfferAsync($create_web3_solana_offer_request)
     {
-        return $this->createWeb3SolanaOfferAsyncWithHttpInfo()
+        return $this->createWeb3SolanaOfferAsyncWithHttpInfo($create_web3_solana_offer_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9262,14 +9520,15 @@ class Web3Api
      *
      * Record a sent bid; it is recorded only once its trade state exists on chain.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferRequest $create_web3_solana_offer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaOfferAsyncWithHttpInfo()
+    public function createWeb3SolanaOfferAsyncWithHttpInfo($create_web3_solana_offer_request)
     {
         $returnType = '\Crossly\Model\Common\OrderHashResponse';
-        $request = $this->createWeb3SolanaOfferRequest();
+        $request = $this->createWeb3SolanaOfferRequest($create_web3_solana_offer_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9307,12 +9566,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3SolanaOffer'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferRequest $create_web3_solana_offer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3SolanaOfferRequest()
+    public function createWeb3SolanaOfferRequest($create_web3_solana_offer_request)
     {
+        // verify the required parameter 'create_web3_solana_offer_request' is set
+        if ($create_web3_solana_offer_request === null || (is_array($create_web3_solana_offer_request) && count($create_web3_solana_offer_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_solana_offer_request when calling createWeb3SolanaOffer'
+            );
+        }
 
         $resourcePath = '/v1/web3/solana/offers';
         $formParams = [];
@@ -9332,12 +9598,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_solana_offer_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_solana_offer_request));
+            } else {
+                $httpBody = $create_web3_solana_offer_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -9392,14 +9664,15 @@ class Web3Api
      * Build the sale into a bid from your linked wallet that holds the NFT (sell + execute_sale, one transaction).
      *
      * @param  string $hash hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferAcceptTxRequest $create_web3_solana_offer_accept_tx_request create_web3_solana_offer_accept_tx_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3SolanaListTxResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3SolanaOfferAcceptTx($hash)
+    public function createWeb3SolanaOfferAcceptTx($hash, $create_web3_solana_offer_accept_tx_request)
     {
-        list($response) = $this->createWeb3SolanaOfferAcceptTxWithHttpInfo($hash);
+        list($response) = $this->createWeb3SolanaOfferAcceptTxWithHttpInfo($hash, $create_web3_solana_offer_accept_tx_request);
         return $response;
     }
 
@@ -9409,14 +9682,15 @@ class Web3Api
      * Build the sale into a bid from your linked wallet that holds the NFT (sell + execute_sale, one transaction).
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferAcceptTxRequest $create_web3_solana_offer_accept_tx_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3SolanaListTxResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3SolanaOfferAcceptTxWithHttpInfo($hash)
+    public function createWeb3SolanaOfferAcceptTxWithHttpInfo($hash, $create_web3_solana_offer_accept_tx_request)
     {
-        $request = $this->createWeb3SolanaOfferAcceptTxRequest($hash);
+        $request = $this->createWeb3SolanaOfferAcceptTxRequest($hash, $create_web3_solana_offer_accept_tx_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9622,13 +9896,14 @@ class Web3Api
      * Build the sale into a bid from your linked wallet that holds the NFT (sell + execute_sale, one transaction).
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferAcceptTxRequest $create_web3_solana_offer_accept_tx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaOfferAcceptTxAsync($hash)
+    public function createWeb3SolanaOfferAcceptTxAsync($hash, $create_web3_solana_offer_accept_tx_request)
     {
-        return $this->createWeb3SolanaOfferAcceptTxAsyncWithHttpInfo($hash)
+        return $this->createWeb3SolanaOfferAcceptTxAsyncWithHttpInfo($hash, $create_web3_solana_offer_accept_tx_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9642,14 +9917,15 @@ class Web3Api
      * Build the sale into a bid from your linked wallet that holds the NFT (sell + execute_sale, one transaction).
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferAcceptTxRequest $create_web3_solana_offer_accept_tx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaOfferAcceptTxAsyncWithHttpInfo($hash)
+    public function createWeb3SolanaOfferAcceptTxAsyncWithHttpInfo($hash, $create_web3_solana_offer_accept_tx_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3SolanaListTxResponse';
-        $request = $this->createWeb3SolanaOfferAcceptTxRequest($hash);
+        $request = $this->createWeb3SolanaOfferAcceptTxRequest($hash, $create_web3_solana_offer_accept_tx_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9688,16 +9964,23 @@ class Web3Api
      * Create request for operation 'createWeb3SolanaOfferAcceptTx'
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferAcceptTxRequest $create_web3_solana_offer_accept_tx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3SolanaOfferAcceptTxRequest($hash)
+    public function createWeb3SolanaOfferAcceptTxRequest($hash, $create_web3_solana_offer_accept_tx_request)
     {
         // verify the required parameter 'hash' is set
         if ($hash === null || (is_array($hash) && count($hash) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $hash when calling createWeb3SolanaOfferAcceptTx'
+            );
+        }
+        // verify the required parameter 'create_web3_solana_offer_accept_tx_request' is set
+        if ($create_web3_solana_offer_accept_tx_request === null || (is_array($create_web3_solana_offer_accept_tx_request) && count($create_web3_solana_offer_accept_tx_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_solana_offer_accept_tx_request when calling createWeb3SolanaOfferAcceptTx'
             );
         }
 
@@ -9727,12 +10010,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_solana_offer_accept_tx_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_solana_offer_accept_tx_request));
+            } else {
+                $httpBody = $create_web3_solana_offer_accept_tx_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -9787,14 +10076,15 @@ class Web3Api
      * Build the cancel of your bid: the SOL your other bids do not need comes back.
      *
      * @param  string $hash hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferCancelTxRequest $create_web3_solana_offer_cancel_tx_request create_web3_solana_offer_cancel_tx_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3SolanaListTxResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3SolanaOfferCancelTx($hash)
+    public function createWeb3SolanaOfferCancelTx($hash, $create_web3_solana_offer_cancel_tx_request)
     {
-        list($response) = $this->createWeb3SolanaOfferCancelTxWithHttpInfo($hash);
+        list($response) = $this->createWeb3SolanaOfferCancelTxWithHttpInfo($hash, $create_web3_solana_offer_cancel_tx_request);
         return $response;
     }
 
@@ -9804,14 +10094,15 @@ class Web3Api
      * Build the cancel of your bid: the SOL your other bids do not need comes back.
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferCancelTxRequest $create_web3_solana_offer_cancel_tx_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3SolanaListTxResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3SolanaOfferCancelTxWithHttpInfo($hash)
+    public function createWeb3SolanaOfferCancelTxWithHttpInfo($hash, $create_web3_solana_offer_cancel_tx_request)
     {
-        $request = $this->createWeb3SolanaOfferCancelTxRequest($hash);
+        $request = $this->createWeb3SolanaOfferCancelTxRequest($hash, $create_web3_solana_offer_cancel_tx_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10017,13 +10308,14 @@ class Web3Api
      * Build the cancel of your bid: the SOL your other bids do not need comes back.
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferCancelTxRequest $create_web3_solana_offer_cancel_tx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaOfferCancelTxAsync($hash)
+    public function createWeb3SolanaOfferCancelTxAsync($hash, $create_web3_solana_offer_cancel_tx_request)
     {
-        return $this->createWeb3SolanaOfferCancelTxAsyncWithHttpInfo($hash)
+        return $this->createWeb3SolanaOfferCancelTxAsyncWithHttpInfo($hash, $create_web3_solana_offer_cancel_tx_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10037,14 +10329,15 @@ class Web3Api
      * Build the cancel of your bid: the SOL your other bids do not need comes back.
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferCancelTxRequest $create_web3_solana_offer_cancel_tx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaOfferCancelTxAsyncWithHttpInfo($hash)
+    public function createWeb3SolanaOfferCancelTxAsyncWithHttpInfo($hash, $create_web3_solana_offer_cancel_tx_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3SolanaListTxResponse';
-        $request = $this->createWeb3SolanaOfferCancelTxRequest($hash);
+        $request = $this->createWeb3SolanaOfferCancelTxRequest($hash, $create_web3_solana_offer_cancel_tx_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -10083,16 +10376,23 @@ class Web3Api
      * Create request for operation 'createWeb3SolanaOfferCancelTx'
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferCancelTxRequest $create_web3_solana_offer_cancel_tx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3SolanaOfferCancelTxRequest($hash)
+    public function createWeb3SolanaOfferCancelTxRequest($hash, $create_web3_solana_offer_cancel_tx_request)
     {
         // verify the required parameter 'hash' is set
         if ($hash === null || (is_array($hash) && count($hash) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $hash when calling createWeb3SolanaOfferCancelTx'
+            );
+        }
+        // verify the required parameter 'create_web3_solana_offer_cancel_tx_request' is set
+        if ($create_web3_solana_offer_cancel_tx_request === null || (is_array($create_web3_solana_offer_cancel_tx_request) && count($create_web3_solana_offer_cancel_tx_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_solana_offer_cancel_tx_request when calling createWeb3SolanaOfferCancelTx'
             );
         }
 
@@ -10122,12 +10422,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_solana_offer_cancel_tx_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_solana_offer_cancel_tx_request));
+            } else {
+                $httpBody = $create_web3_solana_offer_cancel_tx_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -10182,14 +10488,15 @@ class Web3Api
      * Apply a sent accept or cancel once the chain shows the bid closed.
      *
      * @param  string $hash hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferConfirmRequest $create_web3_solana_offer_confirm_request create_web3_solana_offer_confirm_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3SolanaOfferConfirmResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3SolanaOfferConfirm($hash)
+    public function createWeb3SolanaOfferConfirm($hash, $create_web3_solana_offer_confirm_request)
     {
-        list($response) = $this->createWeb3SolanaOfferConfirmWithHttpInfo($hash);
+        list($response) = $this->createWeb3SolanaOfferConfirmWithHttpInfo($hash, $create_web3_solana_offer_confirm_request);
         return $response;
     }
 
@@ -10199,14 +10506,15 @@ class Web3Api
      * Apply a sent accept or cancel once the chain shows the bid closed.
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferConfirmRequest $create_web3_solana_offer_confirm_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3SolanaOfferConfirmResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3SolanaOfferConfirmWithHttpInfo($hash)
+    public function createWeb3SolanaOfferConfirmWithHttpInfo($hash, $create_web3_solana_offer_confirm_request)
     {
-        $request = $this->createWeb3SolanaOfferConfirmRequest($hash);
+        $request = $this->createWeb3SolanaOfferConfirmRequest($hash, $create_web3_solana_offer_confirm_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10412,13 +10720,14 @@ class Web3Api
      * Apply a sent accept or cancel once the chain shows the bid closed.
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferConfirmRequest $create_web3_solana_offer_confirm_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaOfferConfirmAsync($hash)
+    public function createWeb3SolanaOfferConfirmAsync($hash, $create_web3_solana_offer_confirm_request)
     {
-        return $this->createWeb3SolanaOfferConfirmAsyncWithHttpInfo($hash)
+        return $this->createWeb3SolanaOfferConfirmAsyncWithHttpInfo($hash, $create_web3_solana_offer_confirm_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10432,14 +10741,15 @@ class Web3Api
      * Apply a sent accept or cancel once the chain shows the bid closed.
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferConfirmRequest $create_web3_solana_offer_confirm_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaOfferConfirmAsyncWithHttpInfo($hash)
+    public function createWeb3SolanaOfferConfirmAsyncWithHttpInfo($hash, $create_web3_solana_offer_confirm_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3SolanaOfferConfirmResponse';
-        $request = $this->createWeb3SolanaOfferConfirmRequest($hash);
+        $request = $this->createWeb3SolanaOfferConfirmRequest($hash, $create_web3_solana_offer_confirm_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -10478,16 +10788,23 @@ class Web3Api
      * Create request for operation 'createWeb3SolanaOfferConfirm'
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferConfirmRequest $create_web3_solana_offer_confirm_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3SolanaOfferConfirmRequest($hash)
+    public function createWeb3SolanaOfferConfirmRequest($hash, $create_web3_solana_offer_confirm_request)
     {
         // verify the required parameter 'hash' is set
         if ($hash === null || (is_array($hash) && count($hash) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $hash when calling createWeb3SolanaOfferConfirm'
+            );
+        }
+        // verify the required parameter 'create_web3_solana_offer_confirm_request' is set
+        if ($create_web3_solana_offer_confirm_request === null || (is_array($create_web3_solana_offer_confirm_request) && count($create_web3_solana_offer_confirm_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_solana_offer_confirm_request when calling createWeb3SolanaOfferConfirm'
             );
         }
 
@@ -10517,12 +10834,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_solana_offer_confirm_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_solana_offer_confirm_request));
+            } else {
+                $httpBody = $create_web3_solana_offer_confirm_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -10576,14 +10899,15 @@ class Web3Api
      *
      * Build a bid on a Solana NFT on Crossly&#39;s book for your linked wallet to sign; the SOL goes into your Auction House escrow.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferTxRequest $create_web3_solana_offer_tx_request create_web3_solana_offer_tx_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3SolanaOfferTxResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3SolanaOfferTx()
+    public function createWeb3SolanaOfferTx($create_web3_solana_offer_tx_request)
     {
-        list($response) = $this->createWeb3SolanaOfferTxWithHttpInfo();
+        list($response) = $this->createWeb3SolanaOfferTxWithHttpInfo($create_web3_solana_offer_tx_request);
         return $response;
     }
 
@@ -10592,14 +10916,15 @@ class Web3Api
      *
      * Build a bid on a Solana NFT on Crossly&#39;s book for your linked wallet to sign; the SOL goes into your Auction House escrow.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferTxRequest $create_web3_solana_offer_tx_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3SolanaOfferTxResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3SolanaOfferTxWithHttpInfo()
+    public function createWeb3SolanaOfferTxWithHttpInfo($create_web3_solana_offer_tx_request)
     {
-        $request = $this->createWeb3SolanaOfferTxRequest();
+        $request = $this->createWeb3SolanaOfferTxRequest($create_web3_solana_offer_tx_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10804,13 +11129,14 @@ class Web3Api
      *
      * Build a bid on a Solana NFT on Crossly&#39;s book for your linked wallet to sign; the SOL goes into your Auction House escrow.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferTxRequest $create_web3_solana_offer_tx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaOfferTxAsync()
+    public function createWeb3SolanaOfferTxAsync($create_web3_solana_offer_tx_request)
     {
-        return $this->createWeb3SolanaOfferTxAsyncWithHttpInfo()
+        return $this->createWeb3SolanaOfferTxAsyncWithHttpInfo($create_web3_solana_offer_tx_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10823,14 +11149,15 @@ class Web3Api
      *
      * Build a bid on a Solana NFT on Crossly&#39;s book for your linked wallet to sign; the SOL goes into your Auction House escrow.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferTxRequest $create_web3_solana_offer_tx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaOfferTxAsyncWithHttpInfo()
+    public function createWeb3SolanaOfferTxAsyncWithHttpInfo($create_web3_solana_offer_tx_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3SolanaOfferTxResponse';
-        $request = $this->createWeb3SolanaOfferTxRequest();
+        $request = $this->createWeb3SolanaOfferTxRequest($create_web3_solana_offer_tx_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -10868,12 +11195,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3SolanaOfferTx'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferTxRequest $create_web3_solana_offer_tx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3SolanaOfferTxRequest()
+    public function createWeb3SolanaOfferTxRequest($create_web3_solana_offer_tx_request)
     {
+        // verify the required parameter 'create_web3_solana_offer_tx_request' is set
+        if ($create_web3_solana_offer_tx_request === null || (is_array($create_web3_solana_offer_tx_request) && count($create_web3_solana_offer_tx_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_solana_offer_tx_request when calling createWeb3SolanaOfferTx'
+            );
+        }
 
         $resourcePath = '/v1/web3/solana/offers/tx';
         $formParams = [];
@@ -10893,12 +11227,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_solana_offer_tx_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_solana_offer_tx_request));
+            } else {
+                $httpBody = $create_web3_solana_offer_tx_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -10953,14 +11293,15 @@ class Web3Api
      * Build the unsigned transaction that buys a Solana listing (price capped at the listed price).
      *
      * @param  string $hash hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOrderBuyTxRequest $create_web3_solana_order_buy_tx_request create_web3_solana_order_buy_tx_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3SolanaOrderBuyTxResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3SolanaOrderBuyTx($hash)
+    public function createWeb3SolanaOrderBuyTx($hash, $create_web3_solana_order_buy_tx_request)
     {
-        list($response) = $this->createWeb3SolanaOrderBuyTxWithHttpInfo($hash);
+        list($response) = $this->createWeb3SolanaOrderBuyTxWithHttpInfo($hash, $create_web3_solana_order_buy_tx_request);
         return $response;
     }
 
@@ -10970,14 +11311,15 @@ class Web3Api
      * Build the unsigned transaction that buys a Solana listing (price capped at the listed price).
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOrderBuyTxRequest $create_web3_solana_order_buy_tx_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3SolanaOrderBuyTxResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3SolanaOrderBuyTxWithHttpInfo($hash)
+    public function createWeb3SolanaOrderBuyTxWithHttpInfo($hash, $create_web3_solana_order_buy_tx_request)
     {
-        $request = $this->createWeb3SolanaOrderBuyTxRequest($hash);
+        $request = $this->createWeb3SolanaOrderBuyTxRequest($hash, $create_web3_solana_order_buy_tx_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11183,13 +11525,14 @@ class Web3Api
      * Build the unsigned transaction that buys a Solana listing (price capped at the listed price).
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOrderBuyTxRequest $create_web3_solana_order_buy_tx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaOrderBuyTxAsync($hash)
+    public function createWeb3SolanaOrderBuyTxAsync($hash, $create_web3_solana_order_buy_tx_request)
     {
-        return $this->createWeb3SolanaOrderBuyTxAsyncWithHttpInfo($hash)
+        return $this->createWeb3SolanaOrderBuyTxAsyncWithHttpInfo($hash, $create_web3_solana_order_buy_tx_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11203,14 +11546,15 @@ class Web3Api
      * Build the unsigned transaction that buys a Solana listing (price capped at the listed price).
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOrderBuyTxRequest $create_web3_solana_order_buy_tx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaOrderBuyTxAsyncWithHttpInfo($hash)
+    public function createWeb3SolanaOrderBuyTxAsyncWithHttpInfo($hash, $create_web3_solana_order_buy_tx_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3SolanaOrderBuyTxResponse';
-        $request = $this->createWeb3SolanaOrderBuyTxRequest($hash);
+        $request = $this->createWeb3SolanaOrderBuyTxRequest($hash, $create_web3_solana_order_buy_tx_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11249,16 +11593,23 @@ class Web3Api
      * Create request for operation 'createWeb3SolanaOrderBuyTx'
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOrderBuyTxRequest $create_web3_solana_order_buy_tx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3SolanaOrderBuyTxRequest($hash)
+    public function createWeb3SolanaOrderBuyTxRequest($hash, $create_web3_solana_order_buy_tx_request)
     {
         // verify the required parameter 'hash' is set
         if ($hash === null || (is_array($hash) && count($hash) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $hash when calling createWeb3SolanaOrderBuyTx'
+            );
+        }
+        // verify the required parameter 'create_web3_solana_order_buy_tx_request' is set
+        if ($create_web3_solana_order_buy_tx_request === null || (is_array($create_web3_solana_order_buy_tx_request) && count($create_web3_solana_order_buy_tx_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_solana_order_buy_tx_request when calling createWeb3SolanaOrderBuyTx'
             );
         }
 
@@ -11288,12 +11639,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_solana_order_buy_tx_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_solana_order_buy_tx_request));
+            } else {
+                $httpBody = $create_web3_solana_order_buy_tx_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -11348,14 +11705,15 @@ class Web3Api
      * Apply a sent Solana buy or delist to the book (the transaction is read back from the chain).
      *
      * @param  string $hash hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOrderConfirmRequest $create_web3_solana_order_confirm_request create_web3_solana_order_confirm_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3SolanaOfferConfirmResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3SolanaOrderConfirm($hash)
+    public function createWeb3SolanaOrderConfirm($hash, $create_web3_solana_order_confirm_request)
     {
-        list($response) = $this->createWeb3SolanaOrderConfirmWithHttpInfo($hash);
+        list($response) = $this->createWeb3SolanaOrderConfirmWithHttpInfo($hash, $create_web3_solana_order_confirm_request);
         return $response;
     }
 
@@ -11365,14 +11723,15 @@ class Web3Api
      * Apply a sent Solana buy or delist to the book (the transaction is read back from the chain).
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOrderConfirmRequest $create_web3_solana_order_confirm_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3SolanaOfferConfirmResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3SolanaOrderConfirmWithHttpInfo($hash)
+    public function createWeb3SolanaOrderConfirmWithHttpInfo($hash, $create_web3_solana_order_confirm_request)
     {
-        $request = $this->createWeb3SolanaOrderConfirmRequest($hash);
+        $request = $this->createWeb3SolanaOrderConfirmRequest($hash, $create_web3_solana_order_confirm_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11578,13 +11937,14 @@ class Web3Api
      * Apply a sent Solana buy or delist to the book (the transaction is read back from the chain).
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOrderConfirmRequest $create_web3_solana_order_confirm_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaOrderConfirmAsync($hash)
+    public function createWeb3SolanaOrderConfirmAsync($hash, $create_web3_solana_order_confirm_request)
     {
-        return $this->createWeb3SolanaOrderConfirmAsyncWithHttpInfo($hash)
+        return $this->createWeb3SolanaOrderConfirmAsyncWithHttpInfo($hash, $create_web3_solana_order_confirm_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11598,14 +11958,15 @@ class Web3Api
      * Apply a sent Solana buy or delist to the book (the transaction is read back from the chain).
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOrderConfirmRequest $create_web3_solana_order_confirm_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaOrderConfirmAsyncWithHttpInfo($hash)
+    public function createWeb3SolanaOrderConfirmAsyncWithHttpInfo($hash, $create_web3_solana_order_confirm_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3SolanaOfferConfirmResponse';
-        $request = $this->createWeb3SolanaOrderConfirmRequest($hash);
+        $request = $this->createWeb3SolanaOrderConfirmRequest($hash, $create_web3_solana_order_confirm_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11644,16 +12005,23 @@ class Web3Api
      * Create request for operation 'createWeb3SolanaOrderConfirm'
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOrderConfirmRequest $create_web3_solana_order_confirm_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3SolanaOrderConfirmRequest($hash)
+    public function createWeb3SolanaOrderConfirmRequest($hash, $create_web3_solana_order_confirm_request)
     {
         // verify the required parameter 'hash' is set
         if ($hash === null || (is_array($hash) && count($hash) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $hash when calling createWeb3SolanaOrderConfirm'
+            );
+        }
+        // verify the required parameter 'create_web3_solana_order_confirm_request' is set
+        if ($create_web3_solana_order_confirm_request === null || (is_array($create_web3_solana_order_confirm_request) && count($create_web3_solana_order_confirm_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_solana_order_confirm_request when calling createWeb3SolanaOrderConfirm'
             );
         }
 
@@ -11683,12 +12051,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_solana_order_confirm_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_solana_order_confirm_request));
+            } else {
+                $httpBody = $create_web3_solana_order_confirm_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -11743,14 +12117,15 @@ class Web3Api
      * Build the unsigned transaction that takes your Solana listing down.
      *
      * @param  string $hash hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferCancelTxRequest $create_web3_solana_offer_cancel_tx_request create_web3_solana_offer_cancel_tx_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3SolanaListTxResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3SolanaOrderDelistTx($hash)
+    public function createWeb3SolanaOrderDelistTx($hash, $create_web3_solana_offer_cancel_tx_request)
     {
-        list($response) = $this->createWeb3SolanaOrderDelistTxWithHttpInfo($hash);
+        list($response) = $this->createWeb3SolanaOrderDelistTxWithHttpInfo($hash, $create_web3_solana_offer_cancel_tx_request);
         return $response;
     }
 
@@ -11760,14 +12135,15 @@ class Web3Api
      * Build the unsigned transaction that takes your Solana listing down.
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferCancelTxRequest $create_web3_solana_offer_cancel_tx_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3SolanaListTxResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3SolanaOrderDelistTxWithHttpInfo($hash)
+    public function createWeb3SolanaOrderDelistTxWithHttpInfo($hash, $create_web3_solana_offer_cancel_tx_request)
     {
-        $request = $this->createWeb3SolanaOrderDelistTxRequest($hash);
+        $request = $this->createWeb3SolanaOrderDelistTxRequest($hash, $create_web3_solana_offer_cancel_tx_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11973,13 +12349,14 @@ class Web3Api
      * Build the unsigned transaction that takes your Solana listing down.
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferCancelTxRequest $create_web3_solana_offer_cancel_tx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaOrderDelistTxAsync($hash)
+    public function createWeb3SolanaOrderDelistTxAsync($hash, $create_web3_solana_offer_cancel_tx_request)
     {
-        return $this->createWeb3SolanaOrderDelistTxAsyncWithHttpInfo($hash)
+        return $this->createWeb3SolanaOrderDelistTxAsyncWithHttpInfo($hash, $create_web3_solana_offer_cancel_tx_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11993,14 +12370,15 @@ class Web3Api
      * Build the unsigned transaction that takes your Solana listing down.
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferCancelTxRequest $create_web3_solana_offer_cancel_tx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3SolanaOrderDelistTxAsyncWithHttpInfo($hash)
+    public function createWeb3SolanaOrderDelistTxAsyncWithHttpInfo($hash, $create_web3_solana_offer_cancel_tx_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3SolanaListTxResponse';
-        $request = $this->createWeb3SolanaOrderDelistTxRequest($hash);
+        $request = $this->createWeb3SolanaOrderDelistTxRequest($hash, $create_web3_solana_offer_cancel_tx_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -12039,16 +12417,23 @@ class Web3Api
      * Create request for operation 'createWeb3SolanaOrderDelistTx'
      *
      * @param  string $hash (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3SolanaOfferCancelTxRequest $create_web3_solana_offer_cancel_tx_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3SolanaOrderDelistTxRequest($hash)
+    public function createWeb3SolanaOrderDelistTxRequest($hash, $create_web3_solana_offer_cancel_tx_request)
     {
         // verify the required parameter 'hash' is set
         if ($hash === null || (is_array($hash) && count($hash) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $hash when calling createWeb3SolanaOrderDelistTx'
+            );
+        }
+        // verify the required parameter 'create_web3_solana_offer_cancel_tx_request' is set
+        if ($create_web3_solana_offer_cancel_tx_request === null || (is_array($create_web3_solana_offer_cancel_tx_request) && count($create_web3_solana_offer_cancel_tx_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_solana_offer_cancel_tx_request when calling createWeb3SolanaOrderDelistTx'
             );
         }
 
@@ -12078,12 +12463,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_solana_offer_cancel_tx_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_solana_offer_cancel_tx_request));
+            } else {
+                $httpBody = $create_web3_solana_offer_cancel_tx_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -14393,14 +14784,15 @@ class Web3Api
      *
      * Link one of your verified wallets to the store so it sells NFTs from it and is paid into it.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3StoreWalletRequest $create_web3_store_wallet_request create_web3_store_wallet_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3StoreWalletResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3StoreWallet()
+    public function createWeb3StoreWallet($create_web3_store_wallet_request)
     {
-        list($response) = $this->createWeb3StoreWalletWithHttpInfo();
+        list($response) = $this->createWeb3StoreWalletWithHttpInfo($create_web3_store_wallet_request);
         return $response;
     }
 
@@ -14409,14 +14801,15 @@ class Web3Api
      *
      * Link one of your verified wallets to the store so it sells NFTs from it and is paid into it.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3StoreWalletRequest $create_web3_store_wallet_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3StoreWalletResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3StoreWalletWithHttpInfo()
+    public function createWeb3StoreWalletWithHttpInfo($create_web3_store_wallet_request)
     {
-        $request = $this->createWeb3StoreWalletRequest();
+        $request = $this->createWeb3StoreWalletRequest($create_web3_store_wallet_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -14621,13 +15014,14 @@ class Web3Api
      *
      * Link one of your verified wallets to the store so it sells NFTs from it and is paid into it.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3StoreWalletRequest $create_web3_store_wallet_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3StoreWalletAsync()
+    public function createWeb3StoreWalletAsync($create_web3_store_wallet_request)
     {
-        return $this->createWeb3StoreWalletAsyncWithHttpInfo()
+        return $this->createWeb3StoreWalletAsyncWithHttpInfo($create_web3_store_wallet_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -14640,14 +15034,15 @@ class Web3Api
      *
      * Link one of your verified wallets to the store so it sells NFTs from it and is paid into it.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3StoreWalletRequest $create_web3_store_wallet_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3StoreWalletAsyncWithHttpInfo()
+    public function createWeb3StoreWalletAsyncWithHttpInfo($create_web3_store_wallet_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3StoreWalletResponse';
-        $request = $this->createWeb3StoreWalletRequest();
+        $request = $this->createWeb3StoreWalletRequest($create_web3_store_wallet_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -14685,12 +15080,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3StoreWallet'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3StoreWalletRequest $create_web3_store_wallet_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3StoreWalletRequest()
+    public function createWeb3StoreWalletRequest($create_web3_store_wallet_request)
     {
+        // verify the required parameter 'create_web3_store_wallet_request' is set
+        if ($create_web3_store_wallet_request === null || (is_array($create_web3_store_wallet_request) && count($create_web3_store_wallet_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_store_wallet_request when calling createWeb3StoreWallet'
+            );
+        }
 
         $resourcePath = '/v1/web3/store-wallets';
         $formParams = [];
@@ -14710,12 +15112,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_store_wallet_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_store_wallet_request));
+            } else {
+                $httpBody = $create_web3_store_wallet_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -14769,14 +15177,15 @@ class Web3Api
      *
      * Start adding a selling wallet to the store: the message the wallet signs.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3WalletChallengeRequest $create_web3_wallet_challenge_request create_web3_wallet_challenge_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3WalletChallengeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3StoreWalletChallenge()
+    public function createWeb3StoreWalletChallenge($create_web3_wallet_challenge_request)
     {
-        list($response) = $this->createWeb3StoreWalletChallengeWithHttpInfo();
+        list($response) = $this->createWeb3StoreWalletChallengeWithHttpInfo($create_web3_wallet_challenge_request);
         return $response;
     }
 
@@ -14785,14 +15194,15 @@ class Web3Api
      *
      * Start adding a selling wallet to the store: the message the wallet signs.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3WalletChallengeRequest $create_web3_wallet_challenge_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3WalletChallengeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3StoreWalletChallengeWithHttpInfo()
+    public function createWeb3StoreWalletChallengeWithHttpInfo($create_web3_wallet_challenge_request)
     {
-        $request = $this->createWeb3StoreWalletChallengeRequest();
+        $request = $this->createWeb3StoreWalletChallengeRequest($create_web3_wallet_challenge_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -14997,13 +15407,14 @@ class Web3Api
      *
      * Start adding a selling wallet to the store: the message the wallet signs.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3WalletChallengeRequest $create_web3_wallet_challenge_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3StoreWalletChallengeAsync()
+    public function createWeb3StoreWalletChallengeAsync($create_web3_wallet_challenge_request)
     {
-        return $this->createWeb3StoreWalletChallengeAsyncWithHttpInfo()
+        return $this->createWeb3StoreWalletChallengeAsyncWithHttpInfo($create_web3_wallet_challenge_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -15016,14 +15427,15 @@ class Web3Api
      *
      * Start adding a selling wallet to the store: the message the wallet signs.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3WalletChallengeRequest $create_web3_wallet_challenge_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3StoreWalletChallengeAsyncWithHttpInfo()
+    public function createWeb3StoreWalletChallengeAsyncWithHttpInfo($create_web3_wallet_challenge_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3WalletChallengeResponse';
-        $request = $this->createWeb3StoreWalletChallengeRequest();
+        $request = $this->createWeb3StoreWalletChallengeRequest($create_web3_wallet_challenge_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -15061,12 +15473,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3StoreWalletChallenge'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3WalletChallengeRequest $create_web3_wallet_challenge_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3StoreWalletChallengeRequest()
+    public function createWeb3StoreWalletChallengeRequest($create_web3_wallet_challenge_request)
     {
+        // verify the required parameter 'create_web3_wallet_challenge_request' is set
+        if ($create_web3_wallet_challenge_request === null || (is_array($create_web3_wallet_challenge_request) && count($create_web3_wallet_challenge_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_wallet_challenge_request when calling createWeb3StoreWalletChallenge'
+            );
+        }
 
         $resourcePath = '/v1/web3/store-wallets/challenge';
         $formParams = [];
@@ -15086,12 +15505,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_wallet_challenge_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_wallet_challenge_request));
+            } else {
+                $httpBody = $create_web3_wallet_challenge_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -15146,14 +15571,15 @@ class Web3Api
      * Add picked NFTs (&#x60;tokens: [{ chain, contract, tokenId }]&#x60;) from a store wallet to inventory.
      *
      * @param  string $wallet_id wallet_id (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3StoreWalletImportRequest $create_web3_store_wallet_import_request create_web3_store_wallet_import_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3WalletImportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3StoreWalletImport($wallet_id)
+    public function createWeb3StoreWalletImport($wallet_id, $create_web3_store_wallet_import_request)
     {
-        list($response) = $this->createWeb3StoreWalletImportWithHttpInfo($wallet_id);
+        list($response) = $this->createWeb3StoreWalletImportWithHttpInfo($wallet_id, $create_web3_store_wallet_import_request);
         return $response;
     }
 
@@ -15163,14 +15589,15 @@ class Web3Api
      * Add picked NFTs (&#x60;tokens: [{ chain, contract, tokenId }]&#x60;) from a store wallet to inventory.
      *
      * @param  string $wallet_id (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3StoreWalletImportRequest $create_web3_store_wallet_import_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3WalletImportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3StoreWalletImportWithHttpInfo($wallet_id)
+    public function createWeb3StoreWalletImportWithHttpInfo($wallet_id, $create_web3_store_wallet_import_request)
     {
-        $request = $this->createWeb3StoreWalletImportRequest($wallet_id);
+        $request = $this->createWeb3StoreWalletImportRequest($wallet_id, $create_web3_store_wallet_import_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -15376,13 +15803,14 @@ class Web3Api
      * Add picked NFTs (&#x60;tokens: [{ chain, contract, tokenId }]&#x60;) from a store wallet to inventory.
      *
      * @param  string $wallet_id (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3StoreWalletImportRequest $create_web3_store_wallet_import_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3StoreWalletImportAsync($wallet_id)
+    public function createWeb3StoreWalletImportAsync($wallet_id, $create_web3_store_wallet_import_request)
     {
-        return $this->createWeb3StoreWalletImportAsyncWithHttpInfo($wallet_id)
+        return $this->createWeb3StoreWalletImportAsyncWithHttpInfo($wallet_id, $create_web3_store_wallet_import_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -15396,14 +15824,15 @@ class Web3Api
      * Add picked NFTs (&#x60;tokens: [{ chain, contract, tokenId }]&#x60;) from a store wallet to inventory.
      *
      * @param  string $wallet_id (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3StoreWalletImportRequest $create_web3_store_wallet_import_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3StoreWalletImportAsyncWithHttpInfo($wallet_id)
+    public function createWeb3StoreWalletImportAsyncWithHttpInfo($wallet_id, $create_web3_store_wallet_import_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3WalletImportResponse';
-        $request = $this->createWeb3StoreWalletImportRequest($wallet_id);
+        $request = $this->createWeb3StoreWalletImportRequest($wallet_id, $create_web3_store_wallet_import_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -15442,16 +15871,23 @@ class Web3Api
      * Create request for operation 'createWeb3StoreWalletImport'
      *
      * @param  string $wallet_id (required)
+     * @param  \Crossly\Model\Web3\CreateWeb3StoreWalletImportRequest $create_web3_store_wallet_import_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3StoreWalletImportRequest($wallet_id)
+    public function createWeb3StoreWalletImportRequest($wallet_id, $create_web3_store_wallet_import_request)
     {
         // verify the required parameter 'wallet_id' is set
         if ($wallet_id === null || (is_array($wallet_id) && count($wallet_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $wallet_id when calling createWeb3StoreWalletImport'
+            );
+        }
+        // verify the required parameter 'create_web3_store_wallet_import_request' is set
+        if ($create_web3_store_wallet_import_request === null || (is_array($create_web3_store_wallet_import_request) && count($create_web3_store_wallet_import_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_store_wallet_import_request when calling createWeb3StoreWalletImport'
             );
         }
 
@@ -15481,12 +15917,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_store_wallet_import_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_store_wallet_import_request));
+            } else {
+                $httpBody = $create_web3_store_wallet_import_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -15935,14 +16377,15 @@ class Web3Api
      *
      * Finish adding a selling wallet: verify its signature and link it to the store.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3StoreWalletVerifyRequest $create_web3_store_wallet_verify_request create_web3_store_wallet_verify_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3StoreWalletResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3StoreWalletVerify()
+    public function createWeb3StoreWalletVerify($create_web3_store_wallet_verify_request)
     {
-        list($response) = $this->createWeb3StoreWalletVerifyWithHttpInfo();
+        list($response) = $this->createWeb3StoreWalletVerifyWithHttpInfo($create_web3_store_wallet_verify_request);
         return $response;
     }
 
@@ -15951,14 +16394,15 @@ class Web3Api
      *
      * Finish adding a selling wallet: verify its signature and link it to the store.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3StoreWalletVerifyRequest $create_web3_store_wallet_verify_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3StoreWalletResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3StoreWalletVerifyWithHttpInfo()
+    public function createWeb3StoreWalletVerifyWithHttpInfo($create_web3_store_wallet_verify_request)
     {
-        $request = $this->createWeb3StoreWalletVerifyRequest();
+        $request = $this->createWeb3StoreWalletVerifyRequest($create_web3_store_wallet_verify_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -16163,13 +16607,14 @@ class Web3Api
      *
      * Finish adding a selling wallet: verify its signature and link it to the store.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3StoreWalletVerifyRequest $create_web3_store_wallet_verify_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3StoreWalletVerifyAsync()
+    public function createWeb3StoreWalletVerifyAsync($create_web3_store_wallet_verify_request)
     {
-        return $this->createWeb3StoreWalletVerifyAsyncWithHttpInfo()
+        return $this->createWeb3StoreWalletVerifyAsyncWithHttpInfo($create_web3_store_wallet_verify_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -16182,14 +16627,15 @@ class Web3Api
      *
      * Finish adding a selling wallet: verify its signature and link it to the store.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3StoreWalletVerifyRequest $create_web3_store_wallet_verify_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3StoreWalletVerifyAsyncWithHttpInfo()
+    public function createWeb3StoreWalletVerifyAsyncWithHttpInfo($create_web3_store_wallet_verify_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3StoreWalletResponse';
-        $request = $this->createWeb3StoreWalletVerifyRequest();
+        $request = $this->createWeb3StoreWalletVerifyRequest($create_web3_store_wallet_verify_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -16227,12 +16673,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3StoreWalletVerify'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3StoreWalletVerifyRequest $create_web3_store_wallet_verify_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3StoreWalletVerifyRequest()
+    public function createWeb3StoreWalletVerifyRequest($create_web3_store_wallet_verify_request)
     {
+        // verify the required parameter 'create_web3_store_wallet_verify_request' is set
+        if ($create_web3_store_wallet_verify_request === null || (is_array($create_web3_store_wallet_verify_request) && count($create_web3_store_wallet_verify_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_store_wallet_verify_request when calling createWeb3StoreWalletVerify'
+            );
+        }
 
         $resourcePath = '/v1/web3/store-wallets/verify';
         $formParams = [];
@@ -16252,12 +16705,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_store_wallet_verify_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_store_wallet_verify_request));
+            } else {
+                $httpBody = $create_web3_store_wallet_verify_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -16744,14 +17203,15 @@ class Web3Api
      *
      * Apply a Seaport transaction&#39;s fills and cancels to the Crossly book (read from the receipt).
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3TransactionRequest $create_web3_transaction_request create_web3_transaction_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3TransactionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3Transaction()
+    public function createWeb3Transaction($create_web3_transaction_request)
     {
-        list($response) = $this->createWeb3TransactionWithHttpInfo();
+        list($response) = $this->createWeb3TransactionWithHttpInfo($create_web3_transaction_request);
         return $response;
     }
 
@@ -16760,14 +17220,15 @@ class Web3Api
      *
      * Apply a Seaport transaction&#39;s fills and cancels to the Crossly book (read from the receipt).
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3TransactionRequest $create_web3_transaction_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3TransactionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3TransactionWithHttpInfo()
+    public function createWeb3TransactionWithHttpInfo($create_web3_transaction_request)
     {
-        $request = $this->createWeb3TransactionRequest();
+        $request = $this->createWeb3TransactionRequest($create_web3_transaction_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -16972,13 +17433,14 @@ class Web3Api
      *
      * Apply a Seaport transaction&#39;s fills and cancels to the Crossly book (read from the receipt).
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3TransactionRequest $create_web3_transaction_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3TransactionAsync()
+    public function createWeb3TransactionAsync($create_web3_transaction_request)
     {
-        return $this->createWeb3TransactionAsyncWithHttpInfo()
+        return $this->createWeb3TransactionAsyncWithHttpInfo($create_web3_transaction_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -16991,14 +17453,15 @@ class Web3Api
      *
      * Apply a Seaport transaction&#39;s fills and cancels to the Crossly book (read from the receipt).
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3TransactionRequest $create_web3_transaction_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3TransactionAsyncWithHttpInfo()
+    public function createWeb3TransactionAsyncWithHttpInfo($create_web3_transaction_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3TransactionResponse';
-        $request = $this->createWeb3TransactionRequest();
+        $request = $this->createWeb3TransactionRequest($create_web3_transaction_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -17036,12 +17499,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3Transaction'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3TransactionRequest $create_web3_transaction_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3TransactionRequest()
+    public function createWeb3TransactionRequest($create_web3_transaction_request)
     {
+        // verify the required parameter 'create_web3_transaction_request' is set
+        if ($create_web3_transaction_request === null || (is_array($create_web3_transaction_request) && count($create_web3_transaction_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_transaction_request when calling createWeb3Transaction'
+            );
+        }
 
         $resourcePath = '/v1/web3/transactions';
         $formParams = [];
@@ -17061,12 +17531,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_transaction_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_transaction_request));
+            } else {
+                $httpBody = $create_web3_transaction_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -17120,14 +17596,15 @@ class Web3Api
      *
      * Start linking a wallet: returns the message the wallet must sign.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3WalletChallengeRequest $create_web3_wallet_challenge_request create_web3_wallet_challenge_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3WalletChallengeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3WalletChallenge()
+    public function createWeb3WalletChallenge($create_web3_wallet_challenge_request)
     {
-        list($response) = $this->createWeb3WalletChallengeWithHttpInfo();
+        list($response) = $this->createWeb3WalletChallengeWithHttpInfo($create_web3_wallet_challenge_request);
         return $response;
     }
 
@@ -17136,14 +17613,15 @@ class Web3Api
      *
      * Start linking a wallet: returns the message the wallet must sign.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3WalletChallengeRequest $create_web3_wallet_challenge_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3WalletChallengeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3WalletChallengeWithHttpInfo()
+    public function createWeb3WalletChallengeWithHttpInfo($create_web3_wallet_challenge_request)
     {
-        $request = $this->createWeb3WalletChallengeRequest();
+        $request = $this->createWeb3WalletChallengeRequest($create_web3_wallet_challenge_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -17348,13 +17826,14 @@ class Web3Api
      *
      * Start linking a wallet: returns the message the wallet must sign.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3WalletChallengeRequest $create_web3_wallet_challenge_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3WalletChallengeAsync()
+    public function createWeb3WalletChallengeAsync($create_web3_wallet_challenge_request)
     {
-        return $this->createWeb3WalletChallengeAsyncWithHttpInfo()
+        return $this->createWeb3WalletChallengeAsyncWithHttpInfo($create_web3_wallet_challenge_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -17367,14 +17846,15 @@ class Web3Api
      *
      * Start linking a wallet: returns the message the wallet must sign.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3WalletChallengeRequest $create_web3_wallet_challenge_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3WalletChallengeAsyncWithHttpInfo()
+    public function createWeb3WalletChallengeAsyncWithHttpInfo($create_web3_wallet_challenge_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3WalletChallengeResponse';
-        $request = $this->createWeb3WalletChallengeRequest();
+        $request = $this->createWeb3WalletChallengeRequest($create_web3_wallet_challenge_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -17412,12 +17892,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3WalletChallenge'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3WalletChallengeRequest $create_web3_wallet_challenge_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3WalletChallengeRequest()
+    public function createWeb3WalletChallengeRequest($create_web3_wallet_challenge_request)
     {
+        // verify the required parameter 'create_web3_wallet_challenge_request' is set
+        if ($create_web3_wallet_challenge_request === null || (is_array($create_web3_wallet_challenge_request) && count($create_web3_wallet_challenge_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_wallet_challenge_request when calling createWeb3WalletChallenge'
+            );
+        }
 
         $resourcePath = '/v1/web3/wallets/challenge';
         $formParams = [];
@@ -17437,12 +17924,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_wallet_challenge_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_wallet_challenge_request));
+            } else {
+                $httpBody = $create_web3_wallet_challenge_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -18286,14 +18779,15 @@ class Web3Api
      *
      * Finish linking a wallet with its signature over the challenge message.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3WalletVerifyRequest $create_web3_wallet_verify_request create_web3_wallet_verify_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\CreateWeb3WalletVerifyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWeb3WalletVerify()
+    public function createWeb3WalletVerify($create_web3_wallet_verify_request)
     {
-        list($response) = $this->createWeb3WalletVerifyWithHttpInfo();
+        list($response) = $this->createWeb3WalletVerifyWithHttpInfo($create_web3_wallet_verify_request);
         return $response;
     }
 
@@ -18302,14 +18796,15 @@ class Web3Api
      *
      * Finish linking a wallet with its signature over the challenge message.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3WalletVerifyRequest $create_web3_wallet_verify_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\CreateWeb3WalletVerifyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWeb3WalletVerifyWithHttpInfo()
+    public function createWeb3WalletVerifyWithHttpInfo($create_web3_wallet_verify_request)
     {
-        $request = $this->createWeb3WalletVerifyRequest();
+        $request = $this->createWeb3WalletVerifyRequest($create_web3_wallet_verify_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -18514,13 +19009,14 @@ class Web3Api
      *
      * Finish linking a wallet with its signature over the challenge message.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3WalletVerifyRequest $create_web3_wallet_verify_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3WalletVerifyAsync()
+    public function createWeb3WalletVerifyAsync($create_web3_wallet_verify_request)
     {
-        return $this->createWeb3WalletVerifyAsyncWithHttpInfo()
+        return $this->createWeb3WalletVerifyAsyncWithHttpInfo($create_web3_wallet_verify_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -18533,14 +19029,15 @@ class Web3Api
      *
      * Finish linking a wallet with its signature over the challenge message.
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3WalletVerifyRequest $create_web3_wallet_verify_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWeb3WalletVerifyAsyncWithHttpInfo()
+    public function createWeb3WalletVerifyAsyncWithHttpInfo($create_web3_wallet_verify_request)
     {
         $returnType = '\Crossly\Model\Web3\CreateWeb3WalletVerifyResponse';
-        $request = $this->createWeb3WalletVerifyRequest();
+        $request = $this->createWeb3WalletVerifyRequest($create_web3_wallet_verify_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -18578,12 +19075,19 @@ class Web3Api
     /**
      * Create request for operation 'createWeb3WalletVerify'
      *
+     * @param  \Crossly\Model\Web3\CreateWeb3WalletVerifyRequest $create_web3_wallet_verify_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWeb3WalletVerifyRequest()
+    public function createWeb3WalletVerifyRequest($create_web3_wallet_verify_request)
     {
+        // verify the required parameter 'create_web3_wallet_verify_request' is set
+        if ($create_web3_wallet_verify_request === null || (is_array($create_web3_wallet_verify_request) && count($create_web3_wallet_verify_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_web3_wallet_verify_request when calling createWeb3WalletVerify'
+            );
+        }
 
         $resourcePath = '/v1/web3/wallets/verify';
         $formParams = [];
@@ -18603,12 +19107,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_web3_wallet_verify_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_web3_wallet_verify_request));
+            } else {
+                $httpBody = $create_web3_wallet_verify_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -22402,14 +22912,16 @@ class Web3Api
      *
      * The Web3 directory&#39;s categories and chains, with how many collections each holds.
      *
+     * @param  string $chain chain (optional)
+     * @param  string $category category (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\GetWeb3BrowseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getWeb3Browse()
+    public function getWeb3Browse($chain = null, $category = null)
     {
-        list($response) = $this->getWeb3BrowseWithHttpInfo();
+        list($response) = $this->getWeb3BrowseWithHttpInfo($chain, $category);
         return $response;
     }
 
@@ -22418,14 +22930,16 @@ class Web3Api
      *
      * The Web3 directory&#39;s categories and chains, with how many collections each holds.
      *
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\GetWeb3BrowseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getWeb3BrowseWithHttpInfo()
+    public function getWeb3BrowseWithHttpInfo($chain = null, $category = null)
     {
-        $request = $this->getWeb3BrowseRequest();
+        $request = $this->getWeb3BrowseRequest($chain, $category);
 
         try {
             $options = $this->createHttpClientOption();
@@ -22630,13 +23144,15 @@ class Web3Api
      *
      * The Web3 directory&#39;s categories and chains, with how many collections each holds.
      *
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWeb3BrowseAsync()
+    public function getWeb3BrowseAsync($chain = null, $category = null)
     {
-        return $this->getWeb3BrowseAsyncWithHttpInfo()
+        return $this->getWeb3BrowseAsyncWithHttpInfo($chain, $category)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -22649,14 +23165,16 @@ class Web3Api
      *
      * The Web3 directory&#39;s categories and chains, with how many collections each holds.
      *
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWeb3BrowseAsyncWithHttpInfo()
+    public function getWeb3BrowseAsyncWithHttpInfo($chain = null, $category = null)
     {
         $returnType = '\Crossly\Model\Web3\GetWeb3BrowseResponse';
-        $request = $this->getWeb3BrowseRequest();
+        $request = $this->getWeb3BrowseRequest($chain, $category);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -22694,11 +23212,13 @@ class Web3Api
     /**
      * Create request for operation 'getWeb3Browse'
      *
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getWeb3BrowseRequest()
+    public function getWeb3BrowseRequest($chain = null, $category = null)
     {
 
         $resourcePath = '/v1/web3/browse';
@@ -22708,6 +23228,28 @@ class Web3Api
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($chain !== null) {
+            if('form' === 'form' && is_array($chain)) {
+                foreach($chain as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['chain'] = $chain;
+            }
+        }
+        // query params
+        if ($category !== null) {
+            if('form' === 'form' && is_array($category)) {
+                foreach($category as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['category'] = $category;
+            }
+        }
 
 
 
@@ -24022,14 +24564,21 @@ class Web3Api
      *
      * @param  string $chain chain (required)
      * @param  string $contract contract (required)
+     * @param  float $offset offset (optional)
+     * @param  float $limit limit (optional)
+     * @param  string $q q (optional)
+     * @param  string $sort sort (optional)
+     * @param  string $trait trait (optional)
+     * @param  bool $listed listed (optional)
+     * @param  string $page_key page_key (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\GetWeb3CollectionItemResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getWeb3CollectionItem($chain, $contract)
+    public function getWeb3CollectionItem($chain, $contract, $offset = null, $limit = null, $q = null, $sort = null, $trait = null, $listed = null, $page_key = null)
     {
-        list($response) = $this->getWeb3CollectionItemWithHttpInfo($chain, $contract);
+        list($response) = $this->getWeb3CollectionItemWithHttpInfo($chain, $contract, $offset, $limit, $q, $sort, $trait, $listed, $page_key);
         return $response;
     }
 
@@ -24040,14 +24589,21 @@ class Web3Api
      *
      * @param  string $chain (required)
      * @param  string $contract (required)
+     * @param  float $offset (optional)
+     * @param  float $limit (optional)
+     * @param  string $q (optional)
+     * @param  string $sort (optional)
+     * @param  string $trait (optional)
+     * @param  bool $listed (optional)
+     * @param  string $page_key (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\GetWeb3CollectionItemResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getWeb3CollectionItemWithHttpInfo($chain, $contract)
+    public function getWeb3CollectionItemWithHttpInfo($chain, $contract, $offset = null, $limit = null, $q = null, $sort = null, $trait = null, $listed = null, $page_key = null)
     {
-        $request = $this->getWeb3CollectionItemRequest($chain, $contract);
+        $request = $this->getWeb3CollectionItemRequest($chain, $contract, $offset, $limit, $q, $sort, $trait, $listed, $page_key);
 
         try {
             $options = $this->createHttpClientOption();
@@ -24254,13 +24810,20 @@ class Web3Api
      *
      * @param  string $chain (required)
      * @param  string $contract (required)
+     * @param  float $offset (optional)
+     * @param  float $limit (optional)
+     * @param  string $q (optional)
+     * @param  string $sort (optional)
+     * @param  string $trait (optional)
+     * @param  bool $listed (optional)
+     * @param  string $page_key (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWeb3CollectionItemAsync($chain, $contract)
+    public function getWeb3CollectionItemAsync($chain, $contract, $offset = null, $limit = null, $q = null, $sort = null, $trait = null, $listed = null, $page_key = null)
     {
-        return $this->getWeb3CollectionItemAsyncWithHttpInfo($chain, $contract)
+        return $this->getWeb3CollectionItemAsyncWithHttpInfo($chain, $contract, $offset, $limit, $q, $sort, $trait, $listed, $page_key)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -24275,14 +24838,21 @@ class Web3Api
      *
      * @param  string $chain (required)
      * @param  string $contract (required)
+     * @param  float $offset (optional)
+     * @param  float $limit (optional)
+     * @param  string $q (optional)
+     * @param  string $sort (optional)
+     * @param  string $trait (optional)
+     * @param  bool $listed (optional)
+     * @param  string $page_key (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWeb3CollectionItemAsyncWithHttpInfo($chain, $contract)
+    public function getWeb3CollectionItemAsyncWithHttpInfo($chain, $contract, $offset = null, $limit = null, $q = null, $sort = null, $trait = null, $listed = null, $page_key = null)
     {
         $returnType = '\Crossly\Model\Web3\GetWeb3CollectionItemResponse';
-        $request = $this->getWeb3CollectionItemRequest($chain, $contract);
+        $request = $this->getWeb3CollectionItemRequest($chain, $contract, $offset, $limit, $q, $sort, $trait, $listed, $page_key);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -24322,11 +24892,18 @@ class Web3Api
      *
      * @param  string $chain (required)
      * @param  string $contract (required)
+     * @param  float $offset (optional)
+     * @param  float $limit (optional)
+     * @param  string $q (optional)
+     * @param  string $sort (optional)
+     * @param  string $trait (optional)
+     * @param  bool $listed (optional)
+     * @param  string $page_key (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getWeb3CollectionItemRequest($chain, $contract)
+    public function getWeb3CollectionItemRequest($chain, $contract, $offset = null, $limit = null, $q = null, $sort = null, $trait = null, $listed = null, $page_key = null)
     {
         // verify the required parameter 'chain' is set
         if ($chain === null || (is_array($chain) && count($chain) === 0)) {
@@ -24348,6 +24925,83 @@ class Web3Api
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($offset !== null) {
+            if('form' === 'form' && is_array($offset)) {
+                foreach($offset as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['offset'] = $offset;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
+        // query params
+        if ($q !== null) {
+            if('form' === 'form' && is_array($q)) {
+                foreach($q as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['q'] = $q;
+            }
+        }
+        // query params
+        if ($sort !== null) {
+            if('form' === 'form' && is_array($sort)) {
+                foreach($sort as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['sort'] = $sort;
+            }
+        }
+        // query params
+        if ($trait !== null) {
+            if('form' === 'form' && is_array($trait)) {
+                foreach($trait as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['trait'] = $trait;
+            }
+        }
+        // query params
+        if ($listed !== null) {
+            if('form' === 'form' && is_array($listed)) {
+                foreach($listed as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['listed'] = $listed;
+            }
+        }
+        // query params
+        if ($page_key !== null) {
+            if('form' === 'form' && is_array($page_key)) {
+                foreach($page_key as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['pageKey'] = $page_key;
+            }
+        }
 
 
         // path params
@@ -24850,14 +25504,16 @@ class Web3Api
      *
      * @param  string $chain chain (required)
      * @param  string $contract contract (required)
+     * @param  string $type type (required)
+     * @param  string $value value (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\GetWeb3CollectionTraitTokenResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getWeb3CollectionTraitToken($chain, $contract)
+    public function getWeb3CollectionTraitToken($chain, $contract, $type, $value)
     {
-        list($response) = $this->getWeb3CollectionTraitTokenWithHttpInfo($chain, $contract);
+        list($response) = $this->getWeb3CollectionTraitTokenWithHttpInfo($chain, $contract, $type, $value);
         return $response;
     }
 
@@ -24868,14 +25524,16 @@ class Web3Api
      *
      * @param  string $chain (required)
      * @param  string $contract (required)
+     * @param  string $type (required)
+     * @param  string $value (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\GetWeb3CollectionTraitTokenResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getWeb3CollectionTraitTokenWithHttpInfo($chain, $contract)
+    public function getWeb3CollectionTraitTokenWithHttpInfo($chain, $contract, $type, $value)
     {
-        $request = $this->getWeb3CollectionTraitTokenRequest($chain, $contract);
+        $request = $this->getWeb3CollectionTraitTokenRequest($chain, $contract, $type, $value);
 
         try {
             $options = $this->createHttpClientOption();
@@ -25082,13 +25740,15 @@ class Web3Api
      *
      * @param  string $chain (required)
      * @param  string $contract (required)
+     * @param  string $type (required)
+     * @param  string $value (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWeb3CollectionTraitTokenAsync($chain, $contract)
+    public function getWeb3CollectionTraitTokenAsync($chain, $contract, $type, $value)
     {
-        return $this->getWeb3CollectionTraitTokenAsyncWithHttpInfo($chain, $contract)
+        return $this->getWeb3CollectionTraitTokenAsyncWithHttpInfo($chain, $contract, $type, $value)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -25103,14 +25763,16 @@ class Web3Api
      *
      * @param  string $chain (required)
      * @param  string $contract (required)
+     * @param  string $type (required)
+     * @param  string $value (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWeb3CollectionTraitTokenAsyncWithHttpInfo($chain, $contract)
+    public function getWeb3CollectionTraitTokenAsyncWithHttpInfo($chain, $contract, $type, $value)
     {
         $returnType = '\Crossly\Model\Web3\GetWeb3CollectionTraitTokenResponse';
-        $request = $this->getWeb3CollectionTraitTokenRequest($chain, $contract);
+        $request = $this->getWeb3CollectionTraitTokenRequest($chain, $contract, $type, $value);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -25150,11 +25812,13 @@ class Web3Api
      *
      * @param  string $chain (required)
      * @param  string $contract (required)
+     * @param  string $type (required)
+     * @param  string $value (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getWeb3CollectionTraitTokenRequest($chain, $contract)
+    public function getWeb3CollectionTraitTokenRequest($chain, $contract, $type, $value)
     {
         // verify the required parameter 'chain' is set
         if ($chain === null || (is_array($chain) && count($chain) === 0)) {
@@ -25168,6 +25832,18 @@ class Web3Api
                 'Missing the required parameter $contract when calling getWeb3CollectionTraitToken'
             );
         }
+        // verify the required parameter 'type' is set
+        if ($type === null || (is_array($type) && count($type) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $type when calling getWeb3CollectionTraitToken'
+            );
+        }
+        // verify the required parameter 'value' is set
+        if ($value === null || (is_array($value) && count($value) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $value when calling getWeb3CollectionTraitToken'
+            );
+        }
 
         $resourcePath = '/v1/web3/collections/{chain}/{contract}/trait-tokens';
         $formParams = [];
@@ -25176,6 +25852,28 @@ class Web3Api
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($type !== null) {
+            if('form' === 'form' && is_array($type)) {
+                foreach($type as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['type'] = $type;
+            }
+        }
+        // query params
+        if ($value !== null) {
+            if('form' === 'form' && is_array($value)) {
+                foreach($value as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['value'] = $value;
+            }
+        }
 
 
         // path params
@@ -26052,14 +26750,17 @@ class Web3Api
      *
      * Each marketplace&#39;s terms for listing a token: Crossly fee, OpenSea required fees and zone, Tensor availability.
      *
+     * @param  string $chain chain (required)
+     * @param  string $contract contract (required)
+     * @param  string $token_id token_id (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\GetWeb3CrosslistQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getWeb3CrosslistQuote()
+    public function getWeb3CrosslistQuote($chain, $contract, $token_id)
     {
-        list($response) = $this->getWeb3CrosslistQuoteWithHttpInfo();
+        list($response) = $this->getWeb3CrosslistQuoteWithHttpInfo($chain, $contract, $token_id);
         return $response;
     }
 
@@ -26068,14 +26769,17 @@ class Web3Api
      *
      * Each marketplace&#39;s terms for listing a token: Crossly fee, OpenSea required fees and zone, Tensor availability.
      *
+     * @param  string $chain (required)
+     * @param  string $contract (required)
+     * @param  string $token_id (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\GetWeb3CrosslistQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getWeb3CrosslistQuoteWithHttpInfo()
+    public function getWeb3CrosslistQuoteWithHttpInfo($chain, $contract, $token_id)
     {
-        $request = $this->getWeb3CrosslistQuoteRequest();
+        $request = $this->getWeb3CrosslistQuoteRequest($chain, $contract, $token_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -26280,13 +26984,16 @@ class Web3Api
      *
      * Each marketplace&#39;s terms for listing a token: Crossly fee, OpenSea required fees and zone, Tensor availability.
      *
+     * @param  string $chain (required)
+     * @param  string $contract (required)
+     * @param  string $token_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWeb3CrosslistQuoteAsync()
+    public function getWeb3CrosslistQuoteAsync($chain, $contract, $token_id)
     {
-        return $this->getWeb3CrosslistQuoteAsyncWithHttpInfo()
+        return $this->getWeb3CrosslistQuoteAsyncWithHttpInfo($chain, $contract, $token_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -26299,14 +27006,17 @@ class Web3Api
      *
      * Each marketplace&#39;s terms for listing a token: Crossly fee, OpenSea required fees and zone, Tensor availability.
      *
+     * @param  string $chain (required)
+     * @param  string $contract (required)
+     * @param  string $token_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWeb3CrosslistQuoteAsyncWithHttpInfo()
+    public function getWeb3CrosslistQuoteAsyncWithHttpInfo($chain, $contract, $token_id)
     {
         $returnType = '\Crossly\Model\Web3\GetWeb3CrosslistQuoteResponse';
-        $request = $this->getWeb3CrosslistQuoteRequest();
+        $request = $this->getWeb3CrosslistQuoteRequest($chain, $contract, $token_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -26344,12 +27054,33 @@ class Web3Api
     /**
      * Create request for operation 'getWeb3CrosslistQuote'
      *
+     * @param  string $chain (required)
+     * @param  string $contract (required)
+     * @param  string $token_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getWeb3CrosslistQuoteRequest()
+    public function getWeb3CrosslistQuoteRequest($chain, $contract, $token_id)
     {
+        // verify the required parameter 'chain' is set
+        if ($chain === null || (is_array($chain) && count($chain) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $chain when calling getWeb3CrosslistQuote'
+            );
+        }
+        // verify the required parameter 'contract' is set
+        if ($contract === null || (is_array($contract) && count($contract) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $contract when calling getWeb3CrosslistQuote'
+            );
+        }
+        // verify the required parameter 'token_id' is set
+        if ($token_id === null || (is_array($token_id) && count($token_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $token_id when calling getWeb3CrosslistQuote'
+            );
+        }
 
         $resourcePath = '/v1/web3/crosslist/quote';
         $formParams = [];
@@ -26358,6 +27089,39 @@ class Web3Api
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($chain !== null) {
+            if('form' === 'form' && is_array($chain)) {
+                foreach($chain as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['chain'] = $chain;
+            }
+        }
+        // query params
+        if ($contract !== null) {
+            if('form' === 'form' && is_array($contract)) {
+                foreach($contract as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['contract'] = $contract;
+            }
+        }
+        // query params
+        if ($token_id !== null) {
+            if('form' === 'form' && is_array($token_id)) {
+                foreach($token_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['tokenId'] = $token_id;
+            }
+        }
 
 
 
@@ -28781,14 +29545,15 @@ class Web3Api
      *
      * @param  string $chain chain (required)
      * @param  string $hash hash (required)
+     * @param  string $token_id token_id (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\GetWeb3OrderFulfillmentResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getWeb3OrderFulfillment($chain, $hash)
+    public function getWeb3OrderFulfillment($chain, $hash, $token_id = null)
     {
-        list($response) = $this->getWeb3OrderFulfillmentWithHttpInfo($chain, $hash);
+        list($response) = $this->getWeb3OrderFulfillmentWithHttpInfo($chain, $hash, $token_id);
         return $response;
     }
 
@@ -28799,14 +29564,15 @@ class Web3Api
      *
      * @param  string $chain (required)
      * @param  string $hash (required)
+     * @param  string $token_id (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\GetWeb3OrderFulfillmentResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getWeb3OrderFulfillmentWithHttpInfo($chain, $hash)
+    public function getWeb3OrderFulfillmentWithHttpInfo($chain, $hash, $token_id = null)
     {
-        $request = $this->getWeb3OrderFulfillmentRequest($chain, $hash);
+        $request = $this->getWeb3OrderFulfillmentRequest($chain, $hash, $token_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -29013,13 +29779,14 @@ class Web3Api
      *
      * @param  string $chain (required)
      * @param  string $hash (required)
+     * @param  string $token_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWeb3OrderFulfillmentAsync($chain, $hash)
+    public function getWeb3OrderFulfillmentAsync($chain, $hash, $token_id = null)
     {
-        return $this->getWeb3OrderFulfillmentAsyncWithHttpInfo($chain, $hash)
+        return $this->getWeb3OrderFulfillmentAsyncWithHttpInfo($chain, $hash, $token_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -29034,14 +29801,15 @@ class Web3Api
      *
      * @param  string $chain (required)
      * @param  string $hash (required)
+     * @param  string $token_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWeb3OrderFulfillmentAsyncWithHttpInfo($chain, $hash)
+    public function getWeb3OrderFulfillmentAsyncWithHttpInfo($chain, $hash, $token_id = null)
     {
         $returnType = '\Crossly\Model\Web3\GetWeb3OrderFulfillmentResponse';
-        $request = $this->getWeb3OrderFulfillmentRequest($chain, $hash);
+        $request = $this->getWeb3OrderFulfillmentRequest($chain, $hash, $token_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -29081,11 +29849,12 @@ class Web3Api
      *
      * @param  string $chain (required)
      * @param  string $hash (required)
+     * @param  string $token_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getWeb3OrderFulfillmentRequest($chain, $hash)
+    public function getWeb3OrderFulfillmentRequest($chain, $hash, $token_id = null)
     {
         // verify the required parameter 'chain' is set
         if ($chain === null || (is_array($chain) && count($chain) === 0)) {
@@ -29107,6 +29876,17 @@ class Web3Api
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($token_id !== null) {
+            if('form' === 'form' && is_array($token_id)) {
+                foreach($token_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['tokenId'] = $token_id;
+            }
+        }
 
 
         // path params
@@ -30378,14 +31158,15 @@ class Web3Api
      *
      * One calendar year of NFT disposals from your linked wallets as CSV text: acquired, sold, proceeds, cost basis, gain (coin and USD).
      *
+     * @param  float $year year (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\GetWeb3PortfolioTaxResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getWeb3PortfolioTax()
+    public function getWeb3PortfolioTax($year)
     {
-        list($response) = $this->getWeb3PortfolioTaxWithHttpInfo();
+        list($response) = $this->getWeb3PortfolioTaxWithHttpInfo($year);
         return $response;
     }
 
@@ -30394,14 +31175,15 @@ class Web3Api
      *
      * One calendar year of NFT disposals from your linked wallets as CSV text: acquired, sold, proceeds, cost basis, gain (coin and USD).
      *
+     * @param  float $year (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\GetWeb3PortfolioTaxResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getWeb3PortfolioTaxWithHttpInfo()
+    public function getWeb3PortfolioTaxWithHttpInfo($year)
     {
-        $request = $this->getWeb3PortfolioTaxRequest();
+        $request = $this->getWeb3PortfolioTaxRequest($year);
 
         try {
             $options = $this->createHttpClientOption();
@@ -30606,13 +31388,14 @@ class Web3Api
      *
      * One calendar year of NFT disposals from your linked wallets as CSV text: acquired, sold, proceeds, cost basis, gain (coin and USD).
      *
+     * @param  float $year (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWeb3PortfolioTaxAsync()
+    public function getWeb3PortfolioTaxAsync($year)
     {
-        return $this->getWeb3PortfolioTaxAsyncWithHttpInfo()
+        return $this->getWeb3PortfolioTaxAsyncWithHttpInfo($year)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -30625,14 +31408,15 @@ class Web3Api
      *
      * One calendar year of NFT disposals from your linked wallets as CSV text: acquired, sold, proceeds, cost basis, gain (coin and USD).
      *
+     * @param  float $year (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWeb3PortfolioTaxAsyncWithHttpInfo()
+    public function getWeb3PortfolioTaxAsyncWithHttpInfo($year)
     {
         $returnType = '\Crossly\Model\Web3\GetWeb3PortfolioTaxResponse';
-        $request = $this->getWeb3PortfolioTaxRequest();
+        $request = $this->getWeb3PortfolioTaxRequest($year);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -30670,12 +31454,19 @@ class Web3Api
     /**
      * Create request for operation 'getWeb3PortfolioTax'
      *
+     * @param  float $year (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getWeb3PortfolioTaxRequest()
+    public function getWeb3PortfolioTaxRequest($year)
     {
+        // verify the required parameter 'year' is set
+        if ($year === null || (is_array($year) && count($year) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $year when calling getWeb3PortfolioTax'
+            );
+        }
 
         $resourcePath = '/v1/web3/portfolio/tax';
         $formParams = [];
@@ -30684,6 +31475,17 @@ class Web3Api
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($year !== null) {
+            if('form' === 'form' && is_array($year)) {
+                foreach($year as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['year'] = $year;
+            }
+        }
 
 
 
@@ -33933,14 +34735,18 @@ class Web3Api
      *
      * Listings, offers, sales and cancels in the Crossly book, newest first.
      *
+     * @param  string $chain chain (optional)
+     * @param  string $contract contract (optional)
+     * @param  string $token_id token_id (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\ListWeb3ActivityResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWeb3Activity()
+    public function listWeb3Activity($chain = null, $contract = null, $token_id = null, $limit = null)
     {
-        list($response) = $this->listWeb3ActivityWithHttpInfo();
+        list($response) = $this->listWeb3ActivityWithHttpInfo($chain, $contract, $token_id, $limit);
         return $response;
     }
 
@@ -33949,14 +34755,18 @@ class Web3Api
      *
      * Listings, offers, sales and cancels in the Crossly book, newest first.
      *
+     * @param  string $chain (optional)
+     * @param  string $contract (optional)
+     * @param  string $token_id (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\ListWeb3ActivityResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWeb3ActivityWithHttpInfo()
+    public function listWeb3ActivityWithHttpInfo($chain = null, $contract = null, $token_id = null, $limit = null)
     {
-        $request = $this->listWeb3ActivityRequest();
+        $request = $this->listWeb3ActivityRequest($chain, $contract, $token_id, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -34161,13 +34971,17 @@ class Web3Api
      *
      * Listings, offers, sales and cancels in the Crossly book, newest first.
      *
+     * @param  string $chain (optional)
+     * @param  string $contract (optional)
+     * @param  string $token_id (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3ActivityAsync()
+    public function listWeb3ActivityAsync($chain = null, $contract = null, $token_id = null, $limit = null)
     {
-        return $this->listWeb3ActivityAsyncWithHttpInfo()
+        return $this->listWeb3ActivityAsyncWithHttpInfo($chain, $contract, $token_id, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -34180,14 +34994,18 @@ class Web3Api
      *
      * Listings, offers, sales and cancels in the Crossly book, newest first.
      *
+     * @param  string $chain (optional)
+     * @param  string $contract (optional)
+     * @param  string $token_id (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3ActivityAsyncWithHttpInfo()
+    public function listWeb3ActivityAsyncWithHttpInfo($chain = null, $contract = null, $token_id = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Web3\ListWeb3ActivityResponse';
-        $request = $this->listWeb3ActivityRequest();
+        $request = $this->listWeb3ActivityRequest($chain, $contract, $token_id, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -34225,11 +35043,15 @@ class Web3Api
     /**
      * Create request for operation 'listWeb3Activity'
      *
+     * @param  string $chain (optional)
+     * @param  string $contract (optional)
+     * @param  string $token_id (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWeb3ActivityRequest()
+    public function listWeb3ActivityRequest($chain = null, $contract = null, $token_id = null, $limit = null)
     {
 
         $resourcePath = '/v1/web3/activity';
@@ -34239,6 +35061,50 @@ class Web3Api
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($chain !== null) {
+            if('form' === 'form' && is_array($chain)) {
+                foreach($chain as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['chain'] = $chain;
+            }
+        }
+        // query params
+        if ($contract !== null) {
+            if('form' === 'form' && is_array($contract)) {
+                foreach($contract as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['contract'] = $contract;
+            }
+        }
+        // query params
+        if ($token_id !== null) {
+            if('form' === 'form' && is_array($token_id)) {
+                foreach($token_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['tokenId'] = $token_id;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -35061,14 +35927,16 @@ class Web3Api
      *
      * Live English auctions on the Crossly book, ending soonest first, each with its top bid and the least the next bid can be.
      *
+     * @param  string $chain chain (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\ListWeb3AuctionsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWeb3Auctions()
+    public function listWeb3Auctions($chain = null, $limit = null)
     {
-        list($response) = $this->listWeb3AuctionsWithHttpInfo();
+        list($response) = $this->listWeb3AuctionsWithHttpInfo($chain, $limit);
         return $response;
     }
 
@@ -35077,14 +35945,16 @@ class Web3Api
      *
      * Live English auctions on the Crossly book, ending soonest first, each with its top bid and the least the next bid can be.
      *
+     * @param  string $chain (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\ListWeb3AuctionsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWeb3AuctionsWithHttpInfo()
+    public function listWeb3AuctionsWithHttpInfo($chain = null, $limit = null)
     {
-        $request = $this->listWeb3AuctionsRequest();
+        $request = $this->listWeb3AuctionsRequest($chain, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -35289,13 +36159,15 @@ class Web3Api
      *
      * Live English auctions on the Crossly book, ending soonest first, each with its top bid and the least the next bid can be.
      *
+     * @param  string $chain (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3AuctionsAsync()
+    public function listWeb3AuctionsAsync($chain = null, $limit = null)
     {
-        return $this->listWeb3AuctionsAsyncWithHttpInfo()
+        return $this->listWeb3AuctionsAsyncWithHttpInfo($chain, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -35308,14 +36180,16 @@ class Web3Api
      *
      * Live English auctions on the Crossly book, ending soonest first, each with its top bid and the least the next bid can be.
      *
+     * @param  string $chain (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3AuctionsAsyncWithHttpInfo()
+    public function listWeb3AuctionsAsyncWithHttpInfo($chain = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Web3\ListWeb3AuctionsResponse';
-        $request = $this->listWeb3AuctionsRequest();
+        $request = $this->listWeb3AuctionsRequest($chain, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -35353,11 +36227,13 @@ class Web3Api
     /**
      * Create request for operation 'listWeb3Auctions'
      *
+     * @param  string $chain (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWeb3AuctionsRequest()
+    public function listWeb3AuctionsRequest($chain = null, $limit = null)
     {
 
         $resourcePath = '/v1/web3/auctions';
@@ -35367,6 +36243,28 @@ class Web3Api
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($chain !== null) {
+            if('form' === 'form' && is_array($chain)) {
+                foreach($chain as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['chain'] = $chain;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -35437,14 +36335,24 @@ class Web3Api
      *
      * Browse NFT collections by chain, category and name; sort hot (Crossly sales, listings, favourites), new, volume, floor or name.
      *
+     * @param  string $chain chain (optional)
+     * @param  string $category category (optional)
+     * @param  string $q q (optional)
+     * @param  string $sort sort (optional)
+     * @param  bool $listed listed (optional)
+     * @param  bool $verified verified (optional)
+     * @param  string $floor_min Floor range in the chosen chain&#39;s native coin, e.g. 0.5 (ETH); ignored without a chain. (optional)
+     * @param  string $floor_max floor_max (optional)
+     * @param  float $limit limit (optional)
+     * @param  float $offset offset (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\ListWeb3BrowseCollectionsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWeb3BrowseCollections()
+    public function listWeb3BrowseCollections($chain = null, $category = null, $q = null, $sort = null, $listed = null, $verified = null, $floor_min = null, $floor_max = null, $limit = null, $offset = null)
     {
-        list($response) = $this->listWeb3BrowseCollectionsWithHttpInfo();
+        list($response) = $this->listWeb3BrowseCollectionsWithHttpInfo($chain, $category, $q, $sort, $listed, $verified, $floor_min, $floor_max, $limit, $offset);
         return $response;
     }
 
@@ -35453,14 +36361,24 @@ class Web3Api
      *
      * Browse NFT collections by chain, category and name; sort hot (Crossly sales, listings, favourites), new, volume, floor or name.
      *
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
+     * @param  string $q (optional)
+     * @param  string $sort (optional)
+     * @param  bool $listed (optional)
+     * @param  bool $verified (optional)
+     * @param  string $floor_min Floor range in the chosen chain&#39;s native coin, e.g. 0.5 (ETH); ignored without a chain. (optional)
+     * @param  string $floor_max (optional)
+     * @param  float $limit (optional)
+     * @param  float $offset (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\ListWeb3BrowseCollectionsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWeb3BrowseCollectionsWithHttpInfo()
+    public function listWeb3BrowseCollectionsWithHttpInfo($chain = null, $category = null, $q = null, $sort = null, $listed = null, $verified = null, $floor_min = null, $floor_max = null, $limit = null, $offset = null)
     {
-        $request = $this->listWeb3BrowseCollectionsRequest();
+        $request = $this->listWeb3BrowseCollectionsRequest($chain, $category, $q, $sort, $listed, $verified, $floor_min, $floor_max, $limit, $offset);
 
         try {
             $options = $this->createHttpClientOption();
@@ -35665,13 +36583,23 @@ class Web3Api
      *
      * Browse NFT collections by chain, category and name; sort hot (Crossly sales, listings, favourites), new, volume, floor or name.
      *
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
+     * @param  string $q (optional)
+     * @param  string $sort (optional)
+     * @param  bool $listed (optional)
+     * @param  bool $verified (optional)
+     * @param  string $floor_min Floor range in the chosen chain&#39;s native coin, e.g. 0.5 (ETH); ignored without a chain. (optional)
+     * @param  string $floor_max (optional)
+     * @param  float $limit (optional)
+     * @param  float $offset (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3BrowseCollectionsAsync()
+    public function listWeb3BrowseCollectionsAsync($chain = null, $category = null, $q = null, $sort = null, $listed = null, $verified = null, $floor_min = null, $floor_max = null, $limit = null, $offset = null)
     {
-        return $this->listWeb3BrowseCollectionsAsyncWithHttpInfo()
+        return $this->listWeb3BrowseCollectionsAsyncWithHttpInfo($chain, $category, $q, $sort, $listed, $verified, $floor_min, $floor_max, $limit, $offset)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -35684,14 +36612,24 @@ class Web3Api
      *
      * Browse NFT collections by chain, category and name; sort hot (Crossly sales, listings, favourites), new, volume, floor or name.
      *
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
+     * @param  string $q (optional)
+     * @param  string $sort (optional)
+     * @param  bool $listed (optional)
+     * @param  bool $verified (optional)
+     * @param  string $floor_min Floor range in the chosen chain&#39;s native coin, e.g. 0.5 (ETH); ignored without a chain. (optional)
+     * @param  string $floor_max (optional)
+     * @param  float $limit (optional)
+     * @param  float $offset (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3BrowseCollectionsAsyncWithHttpInfo()
+    public function listWeb3BrowseCollectionsAsyncWithHttpInfo($chain = null, $category = null, $q = null, $sort = null, $listed = null, $verified = null, $floor_min = null, $floor_max = null, $limit = null, $offset = null)
     {
         $returnType = '\Crossly\Model\Web3\ListWeb3BrowseCollectionsResponse';
-        $request = $this->listWeb3BrowseCollectionsRequest();
+        $request = $this->listWeb3BrowseCollectionsRequest($chain, $category, $q, $sort, $listed, $verified, $floor_min, $floor_max, $limit, $offset);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -35729,11 +36667,21 @@ class Web3Api
     /**
      * Create request for operation 'listWeb3BrowseCollections'
      *
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
+     * @param  string $q (optional)
+     * @param  string $sort (optional)
+     * @param  bool $listed (optional)
+     * @param  bool $verified (optional)
+     * @param  string $floor_min Floor range in the chosen chain&#39;s native coin, e.g. 0.5 (ETH); ignored without a chain. (optional)
+     * @param  string $floor_max (optional)
+     * @param  float $limit (optional)
+     * @param  float $offset (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWeb3BrowseCollectionsRequest()
+    public function listWeb3BrowseCollectionsRequest($chain = null, $category = null, $q = null, $sort = null, $listed = null, $verified = null, $floor_min = null, $floor_max = null, $limit = null, $offset = null)
     {
 
         $resourcePath = '/v1/web3/browse/collections';
@@ -35743,6 +36691,116 @@ class Web3Api
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($chain !== null) {
+            if('form' === 'form' && is_array($chain)) {
+                foreach($chain as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['chain'] = $chain;
+            }
+        }
+        // query params
+        if ($category !== null) {
+            if('form' === 'form' && is_array($category)) {
+                foreach($category as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['category'] = $category;
+            }
+        }
+        // query params
+        if ($q !== null) {
+            if('form' === 'form' && is_array($q)) {
+                foreach($q as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['q'] = $q;
+            }
+        }
+        // query params
+        if ($sort !== null) {
+            if('form' === 'form' && is_array($sort)) {
+                foreach($sort as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['sort'] = $sort;
+            }
+        }
+        // query params
+        if ($listed !== null) {
+            if('form' === 'form' && is_array($listed)) {
+                foreach($listed as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['listed'] = $listed;
+            }
+        }
+        // query params
+        if ($verified !== null) {
+            if('form' === 'form' && is_array($verified)) {
+                foreach($verified as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['verified'] = $verified;
+            }
+        }
+        // query params
+        if ($floor_min !== null) {
+            if('form' === 'form' && is_array($floor_min)) {
+                foreach($floor_min as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['floorMin'] = $floor_min;
+            }
+        }
+        // query params
+        if ($floor_max !== null) {
+            if('form' === 'form' && is_array($floor_max)) {
+                foreach($floor_max as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['floorMax'] = $floor_max;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
+        // query params
+        if ($offset !== null) {
+            if('form' === 'form' && is_array($offset)) {
+                foreach($offset as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['offset'] = $offset;
+            }
+        }
 
 
 
@@ -35813,14 +36871,17 @@ class Web3Api
      *
      * Hot NFTs: what is for sale on Crossly first, then tokens from the hottest collections.
      *
+     * @param  string $chain chain (optional)
+     * @param  string $category category (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\ListWeb3BrowseTokensResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWeb3BrowseTokens()
+    public function listWeb3BrowseTokens($chain = null, $category = null, $limit = null)
     {
-        list($response) = $this->listWeb3BrowseTokensWithHttpInfo();
+        list($response) = $this->listWeb3BrowseTokensWithHttpInfo($chain, $category, $limit);
         return $response;
     }
 
@@ -35829,14 +36890,17 @@ class Web3Api
      *
      * Hot NFTs: what is for sale on Crossly first, then tokens from the hottest collections.
      *
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\ListWeb3BrowseTokensResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWeb3BrowseTokensWithHttpInfo()
+    public function listWeb3BrowseTokensWithHttpInfo($chain = null, $category = null, $limit = null)
     {
-        $request = $this->listWeb3BrowseTokensRequest();
+        $request = $this->listWeb3BrowseTokensRequest($chain, $category, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -36041,13 +37105,16 @@ class Web3Api
      *
      * Hot NFTs: what is for sale on Crossly first, then tokens from the hottest collections.
      *
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3BrowseTokensAsync()
+    public function listWeb3BrowseTokensAsync($chain = null, $category = null, $limit = null)
     {
-        return $this->listWeb3BrowseTokensAsyncWithHttpInfo()
+        return $this->listWeb3BrowseTokensAsyncWithHttpInfo($chain, $category, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -36060,14 +37127,17 @@ class Web3Api
      *
      * Hot NFTs: what is for sale on Crossly first, then tokens from the hottest collections.
      *
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3BrowseTokensAsyncWithHttpInfo()
+    public function listWeb3BrowseTokensAsyncWithHttpInfo($chain = null, $category = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Web3\ListWeb3BrowseTokensResponse';
-        $request = $this->listWeb3BrowseTokensRequest();
+        $request = $this->listWeb3BrowseTokensRequest($chain, $category, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -36105,11 +37175,14 @@ class Web3Api
     /**
      * Create request for operation 'listWeb3BrowseTokens'
      *
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWeb3BrowseTokensRequest()
+    public function listWeb3BrowseTokensRequest($chain = null, $category = null, $limit = null)
     {
 
         $resourcePath = '/v1/web3/browse/tokens';
@@ -36119,6 +37192,39 @@ class Web3Api
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($chain !== null) {
+            if('form' === 'form' && is_array($chain)) {
+                foreach($chain as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['chain'] = $chain;
+            }
+        }
+        // query params
+        if ($category !== null) {
+            if('form' === 'form' && is_array($category)) {
+                foreach($category as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['category'] = $category;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -36189,14 +37295,17 @@ class Web3Api
      *
      * Open bundle listings (2–30 NFTs for one price), newest first, by chain or by a contract any item is from.
      *
+     * @param  string $chain chain (optional)
+     * @param  string $contract contract (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\ListWeb3BundlesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWeb3Bundles()
+    public function listWeb3Bundles($chain = null, $contract = null, $limit = null)
     {
-        list($response) = $this->listWeb3BundlesWithHttpInfo();
+        list($response) = $this->listWeb3BundlesWithHttpInfo($chain, $contract, $limit);
         return $response;
     }
 
@@ -36205,14 +37314,17 @@ class Web3Api
      *
      * Open bundle listings (2–30 NFTs for one price), newest first, by chain or by a contract any item is from.
      *
+     * @param  string $chain (optional)
+     * @param  string $contract (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\ListWeb3BundlesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWeb3BundlesWithHttpInfo()
+    public function listWeb3BundlesWithHttpInfo($chain = null, $contract = null, $limit = null)
     {
-        $request = $this->listWeb3BundlesRequest();
+        $request = $this->listWeb3BundlesRequest($chain, $contract, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -36417,13 +37529,16 @@ class Web3Api
      *
      * Open bundle listings (2–30 NFTs for one price), newest first, by chain or by a contract any item is from.
      *
+     * @param  string $chain (optional)
+     * @param  string $contract (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3BundlesAsync()
+    public function listWeb3BundlesAsync($chain = null, $contract = null, $limit = null)
     {
-        return $this->listWeb3BundlesAsyncWithHttpInfo()
+        return $this->listWeb3BundlesAsyncWithHttpInfo($chain, $contract, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -36436,14 +37551,17 @@ class Web3Api
      *
      * Open bundle listings (2–30 NFTs for one price), newest first, by chain or by a contract any item is from.
      *
+     * @param  string $chain (optional)
+     * @param  string $contract (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3BundlesAsyncWithHttpInfo()
+    public function listWeb3BundlesAsyncWithHttpInfo($chain = null, $contract = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Web3\ListWeb3BundlesResponse';
-        $request = $this->listWeb3BundlesRequest();
+        $request = $this->listWeb3BundlesRequest($chain, $contract, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -36481,11 +37599,14 @@ class Web3Api
     /**
      * Create request for operation 'listWeb3Bundles'
      *
+     * @param  string $chain (optional)
+     * @param  string $contract (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWeb3BundlesRequest()
+    public function listWeb3BundlesRequest($chain = null, $contract = null, $limit = null)
     {
 
         $resourcePath = '/v1/web3/bundles';
@@ -36495,6 +37616,39 @@ class Web3Api
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($chain !== null) {
+            if('form' === 'form' && is_array($chain)) {
+                foreach($chain as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['chain'] = $chain;
+            }
+        }
+        // query params
+        if ($contract !== null) {
+            if('form' === 'form' && is_array($contract)) {
+                foreach($contract as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['contract'] = $contract;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -36567,14 +37721,15 @@ class Web3Api
      *
      * @param  string $chain chain (required)
      * @param  string $contract contract (required)
+     * @param  float $days days (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\ListWeb3CollectionHistoryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWeb3CollectionHistory($chain, $contract)
+    public function listWeb3CollectionHistory($chain, $contract, $days = null)
     {
-        list($response) = $this->listWeb3CollectionHistoryWithHttpInfo($chain, $contract);
+        list($response) = $this->listWeb3CollectionHistoryWithHttpInfo($chain, $contract, $days);
         return $response;
     }
 
@@ -36585,14 +37740,15 @@ class Web3Api
      *
      * @param  string $chain (required)
      * @param  string $contract (required)
+     * @param  float $days (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\ListWeb3CollectionHistoryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWeb3CollectionHistoryWithHttpInfo($chain, $contract)
+    public function listWeb3CollectionHistoryWithHttpInfo($chain, $contract, $days = null)
     {
-        $request = $this->listWeb3CollectionHistoryRequest($chain, $contract);
+        $request = $this->listWeb3CollectionHistoryRequest($chain, $contract, $days);
 
         try {
             $options = $this->createHttpClientOption();
@@ -36799,13 +37955,14 @@ class Web3Api
      *
      * @param  string $chain (required)
      * @param  string $contract (required)
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3CollectionHistoryAsync($chain, $contract)
+    public function listWeb3CollectionHistoryAsync($chain, $contract, $days = null)
     {
-        return $this->listWeb3CollectionHistoryAsyncWithHttpInfo($chain, $contract)
+        return $this->listWeb3CollectionHistoryAsyncWithHttpInfo($chain, $contract, $days)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -36820,14 +37977,15 @@ class Web3Api
      *
      * @param  string $chain (required)
      * @param  string $contract (required)
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3CollectionHistoryAsyncWithHttpInfo($chain, $contract)
+    public function listWeb3CollectionHistoryAsyncWithHttpInfo($chain, $contract, $days = null)
     {
         $returnType = '\Crossly\Model\Web3\ListWeb3CollectionHistoryResponse';
-        $request = $this->listWeb3CollectionHistoryRequest($chain, $contract);
+        $request = $this->listWeb3CollectionHistoryRequest($chain, $contract, $days);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -36867,11 +38025,12 @@ class Web3Api
      *
      * @param  string $chain (required)
      * @param  string $contract (required)
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWeb3CollectionHistoryRequest($chain, $contract)
+    public function listWeb3CollectionHistoryRequest($chain, $contract, $days = null)
     {
         // verify the required parameter 'chain' is set
         if ($chain === null || (is_array($chain) && count($chain) === 0)) {
@@ -36893,6 +38052,17 @@ class Web3Api
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($days !== null) {
+            if('form' === 'form' && is_array($days)) {
+                foreach($days as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['days'] = $days;
+            }
+        }
 
 
         // path params
@@ -36979,14 +38149,16 @@ class Web3Api
      *
      * Collections ranked by 30-day Crossly volume, with floor and listed count.
      *
+     * @param  string $chain chain (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\ListWeb3CollectionsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWeb3Collections()
+    public function listWeb3Collections($chain = null, $limit = null)
     {
-        list($response) = $this->listWeb3CollectionsWithHttpInfo();
+        list($response) = $this->listWeb3CollectionsWithHttpInfo($chain, $limit);
         return $response;
     }
 
@@ -36995,14 +38167,16 @@ class Web3Api
      *
      * Collections ranked by 30-day Crossly volume, with floor and listed count.
      *
+     * @param  string $chain (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\ListWeb3CollectionsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWeb3CollectionsWithHttpInfo()
+    public function listWeb3CollectionsWithHttpInfo($chain = null, $limit = null)
     {
-        $request = $this->listWeb3CollectionsRequest();
+        $request = $this->listWeb3CollectionsRequest($chain, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -37207,13 +38381,15 @@ class Web3Api
      *
      * Collections ranked by 30-day Crossly volume, with floor and listed count.
      *
+     * @param  string $chain (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3CollectionsAsync()
+    public function listWeb3CollectionsAsync($chain = null, $limit = null)
     {
-        return $this->listWeb3CollectionsAsyncWithHttpInfo()
+        return $this->listWeb3CollectionsAsyncWithHttpInfo($chain, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -37226,14 +38402,16 @@ class Web3Api
      *
      * Collections ranked by 30-day Crossly volume, with floor and listed count.
      *
+     * @param  string $chain (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3CollectionsAsyncWithHttpInfo()
+    public function listWeb3CollectionsAsyncWithHttpInfo($chain = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Web3\ListWeb3CollectionsResponse';
-        $request = $this->listWeb3CollectionsRequest();
+        $request = $this->listWeb3CollectionsRequest($chain, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -37271,11 +38449,13 @@ class Web3Api
     /**
      * Create request for operation 'listWeb3Collections'
      *
+     * @param  string $chain (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWeb3CollectionsRequest()
+    public function listWeb3CollectionsRequest($chain = null, $limit = null)
     {
 
         $resourcePath = '/v1/web3/collections';
@@ -37285,6 +38465,28 @@ class Web3Api
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($chain !== null) {
+            if('form' === 'form' && is_array($chain)) {
+                foreach($chain as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['chain'] = $chain;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -39259,14 +40461,19 @@ class Web3Api
      *
      * Open NFT listings in the Crossly book — the cheapest per token.
      *
+     * @param  string $chain chain (optional)
+     * @param  string $contract contract (optional)
+     * @param  string $sort sort (optional)
+     * @param  float $page page (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\ListWeb3ListingsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWeb3Listings()
+    public function listWeb3Listings($chain = null, $contract = null, $sort = null, $page = null, $limit = null)
     {
-        list($response) = $this->listWeb3ListingsWithHttpInfo();
+        list($response) = $this->listWeb3ListingsWithHttpInfo($chain, $contract, $sort, $page, $limit);
         return $response;
     }
 
@@ -39275,14 +40482,19 @@ class Web3Api
      *
      * Open NFT listings in the Crossly book — the cheapest per token.
      *
+     * @param  string $chain (optional)
+     * @param  string $contract (optional)
+     * @param  string $sort (optional)
+     * @param  float $page (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\ListWeb3ListingsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWeb3ListingsWithHttpInfo()
+    public function listWeb3ListingsWithHttpInfo($chain = null, $contract = null, $sort = null, $page = null, $limit = null)
     {
-        $request = $this->listWeb3ListingsRequest();
+        $request = $this->listWeb3ListingsRequest($chain, $contract, $sort, $page, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -39487,13 +40699,18 @@ class Web3Api
      *
      * Open NFT listings in the Crossly book — the cheapest per token.
      *
+     * @param  string $chain (optional)
+     * @param  string $contract (optional)
+     * @param  string $sort (optional)
+     * @param  float $page (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3ListingsAsync()
+    public function listWeb3ListingsAsync($chain = null, $contract = null, $sort = null, $page = null, $limit = null)
     {
-        return $this->listWeb3ListingsAsyncWithHttpInfo()
+        return $this->listWeb3ListingsAsyncWithHttpInfo($chain, $contract, $sort, $page, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -39506,14 +40723,19 @@ class Web3Api
      *
      * Open NFT listings in the Crossly book — the cheapest per token.
      *
+     * @param  string $chain (optional)
+     * @param  string $contract (optional)
+     * @param  string $sort (optional)
+     * @param  float $page (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3ListingsAsyncWithHttpInfo()
+    public function listWeb3ListingsAsyncWithHttpInfo($chain = null, $contract = null, $sort = null, $page = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Web3\ListWeb3ListingsResponse';
-        $request = $this->listWeb3ListingsRequest();
+        $request = $this->listWeb3ListingsRequest($chain, $contract, $sort, $page, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -39551,11 +40773,16 @@ class Web3Api
     /**
      * Create request for operation 'listWeb3Listings'
      *
+     * @param  string $chain (optional)
+     * @param  string $contract (optional)
+     * @param  string $sort (optional)
+     * @param  float $page (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWeb3ListingsRequest()
+    public function listWeb3ListingsRequest($chain = null, $contract = null, $sort = null, $page = null, $limit = null)
     {
 
         $resourcePath = '/v1/web3/listings';
@@ -39565,6 +40792,61 @@ class Web3Api
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($chain !== null) {
+            if('form' === 'form' && is_array($chain)) {
+                foreach($chain as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['chain'] = $chain;
+            }
+        }
+        // query params
+        if ($contract !== null) {
+            if('form' === 'form' && is_array($contract)) {
+                foreach($contract as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['contract'] = $contract;
+            }
+        }
+        // query params
+        if ($sort !== null) {
+            if('form' === 'form' && is_array($sort)) {
+                foreach($sort as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['sort'] = $sort;
+            }
+        }
+        // query params
+        if ($page !== null) {
+            if('form' === 'form' && is_array($page)) {
+                foreach($page as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['page'] = $page;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -41214,14 +42496,18 @@ class Web3Api
      *
      * Collections by sales volume over 24h, 7d or 30d, in one coin: the ETH chains together, or Polygon / Solana on their own.
      *
+     * @param  string $window window (optional)
+     * @param  string $chain chain (optional)
+     * @param  string $category category (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\ListWeb3RankingsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWeb3Rankings()
+    public function listWeb3Rankings($window = null, $chain = null, $category = null, $limit = null)
     {
-        list($response) = $this->listWeb3RankingsWithHttpInfo();
+        list($response) = $this->listWeb3RankingsWithHttpInfo($window, $chain, $category, $limit);
         return $response;
     }
 
@@ -41230,14 +42516,18 @@ class Web3Api
      *
      * Collections by sales volume over 24h, 7d or 30d, in one coin: the ETH chains together, or Polygon / Solana on their own.
      *
+     * @param  string $window (optional)
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\ListWeb3RankingsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWeb3RankingsWithHttpInfo()
+    public function listWeb3RankingsWithHttpInfo($window = null, $chain = null, $category = null, $limit = null)
     {
-        $request = $this->listWeb3RankingsRequest();
+        $request = $this->listWeb3RankingsRequest($window, $chain, $category, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -41442,13 +42732,17 @@ class Web3Api
      *
      * Collections by sales volume over 24h, 7d or 30d, in one coin: the ETH chains together, or Polygon / Solana on their own.
      *
+     * @param  string $window (optional)
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3RankingsAsync()
+    public function listWeb3RankingsAsync($window = null, $chain = null, $category = null, $limit = null)
     {
-        return $this->listWeb3RankingsAsyncWithHttpInfo()
+        return $this->listWeb3RankingsAsyncWithHttpInfo($window, $chain, $category, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -41461,14 +42755,18 @@ class Web3Api
      *
      * Collections by sales volume over 24h, 7d or 30d, in one coin: the ETH chains together, or Polygon / Solana on their own.
      *
+     * @param  string $window (optional)
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3RankingsAsyncWithHttpInfo()
+    public function listWeb3RankingsAsyncWithHttpInfo($window = null, $chain = null, $category = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Web3\ListWeb3RankingsResponse';
-        $request = $this->listWeb3RankingsRequest();
+        $request = $this->listWeb3RankingsRequest($window, $chain, $category, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -41506,11 +42804,15 @@ class Web3Api
     /**
      * Create request for operation 'listWeb3Rankings'
      *
+     * @param  string $window (optional)
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWeb3RankingsRequest()
+    public function listWeb3RankingsRequest($window = null, $chain = null, $category = null, $limit = null)
     {
 
         $resourcePath = '/v1/web3/rankings';
@@ -41520,6 +42822,50 @@ class Web3Api
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($window !== null) {
+            if('form' === 'form' && is_array($window)) {
+                foreach($window as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['window'] = $window;
+            }
+        }
+        // query params
+        if ($chain !== null) {
+            if('form' === 'form' && is_array($chain)) {
+                foreach($chain as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['chain'] = $chain;
+            }
+        }
+        // query params
+        if ($category !== null) {
+            if('form' === 'form' && is_array($category)) {
+                foreach($category as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['category'] = $category;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -41966,14 +43312,18 @@ class Web3Api
      *
      * The latest NFT sales across the directory, from the chain (Seaport and Blur) and the Crossly book, newest first; page with &#x60;before&#x60;.
      *
+     * @param  string $chain chain (optional)
+     * @param  string $category category (optional)
+     * @param  float $limit limit (optional)
+     * @param  string $before before (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\ListWeb3SalesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWeb3Sales()
+    public function listWeb3Sales($chain = null, $category = null, $limit = null, $before = null)
     {
-        list($response) = $this->listWeb3SalesWithHttpInfo();
+        list($response) = $this->listWeb3SalesWithHttpInfo($chain, $category, $limit, $before);
         return $response;
     }
 
@@ -41982,14 +43332,18 @@ class Web3Api
      *
      * The latest NFT sales across the directory, from the chain (Seaport and Blur) and the Crossly book, newest first; page with &#x60;before&#x60;.
      *
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
+     * @param  float $limit (optional)
+     * @param  string $before (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\ListWeb3SalesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWeb3SalesWithHttpInfo()
+    public function listWeb3SalesWithHttpInfo($chain = null, $category = null, $limit = null, $before = null)
     {
-        $request = $this->listWeb3SalesRequest();
+        $request = $this->listWeb3SalesRequest($chain, $category, $limit, $before);
 
         try {
             $options = $this->createHttpClientOption();
@@ -42194,13 +43548,17 @@ class Web3Api
      *
      * The latest NFT sales across the directory, from the chain (Seaport and Blur) and the Crossly book, newest first; page with &#x60;before&#x60;.
      *
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
+     * @param  float $limit (optional)
+     * @param  string $before (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3SalesAsync()
+    public function listWeb3SalesAsync($chain = null, $category = null, $limit = null, $before = null)
     {
-        return $this->listWeb3SalesAsyncWithHttpInfo()
+        return $this->listWeb3SalesAsyncWithHttpInfo($chain, $category, $limit, $before)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -42213,14 +43571,18 @@ class Web3Api
      *
      * The latest NFT sales across the directory, from the chain (Seaport and Blur) and the Crossly book, newest first; page with &#x60;before&#x60;.
      *
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
+     * @param  float $limit (optional)
+     * @param  string $before (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3SalesAsyncWithHttpInfo()
+    public function listWeb3SalesAsyncWithHttpInfo($chain = null, $category = null, $limit = null, $before = null)
     {
         $returnType = '\Crossly\Model\Web3\ListWeb3SalesResponse';
-        $request = $this->listWeb3SalesRequest();
+        $request = $this->listWeb3SalesRequest($chain, $category, $limit, $before);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -42258,11 +43620,15 @@ class Web3Api
     /**
      * Create request for operation 'listWeb3Sales'
      *
+     * @param  string $chain (optional)
+     * @param  string $category (optional)
+     * @param  float $limit (optional)
+     * @param  string $before (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWeb3SalesRequest()
+    public function listWeb3SalesRequest($chain = null, $category = null, $limit = null, $before = null)
     {
 
         $resourcePath = '/v1/web3/sales';
@@ -42272,6 +43638,50 @@ class Web3Api
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($chain !== null) {
+            if('form' === 'form' && is_array($chain)) {
+                foreach($chain as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['chain'] = $chain;
+            }
+        }
+        // query params
+        if ($category !== null) {
+            if('form' === 'form' && is_array($category)) {
+                foreach($category as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['category'] = $category;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
+        // query params
+        if ($before !== null) {
+            if('form' === 'form' && is_array($before)) {
+                foreach($before as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['before'] = $before;
+            }
+        }
 
 
 
@@ -42342,14 +43752,15 @@ class Web3Api
      *
      * Find collections by contract address (every chain) or by name.
      *
+     * @param  string $q q (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\ListWeb3SearchResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWeb3Search()
+    public function listWeb3Search($q)
     {
-        list($response) = $this->listWeb3SearchWithHttpInfo();
+        list($response) = $this->listWeb3SearchWithHttpInfo($q);
         return $response;
     }
 
@@ -42358,14 +43769,15 @@ class Web3Api
      *
      * Find collections by contract address (every chain) or by name.
      *
+     * @param  string $q (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\ListWeb3SearchResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWeb3SearchWithHttpInfo()
+    public function listWeb3SearchWithHttpInfo($q)
     {
-        $request = $this->listWeb3SearchRequest();
+        $request = $this->listWeb3SearchRequest($q);
 
         try {
             $options = $this->createHttpClientOption();
@@ -42570,13 +43982,14 @@ class Web3Api
      *
      * Find collections by contract address (every chain) or by name.
      *
+     * @param  string $q (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3SearchAsync()
+    public function listWeb3SearchAsync($q)
     {
-        return $this->listWeb3SearchAsyncWithHttpInfo()
+        return $this->listWeb3SearchAsyncWithHttpInfo($q)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -42589,14 +44002,15 @@ class Web3Api
      *
      * Find collections by contract address (every chain) or by name.
      *
+     * @param  string $q (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3SearchAsyncWithHttpInfo()
+    public function listWeb3SearchAsyncWithHttpInfo($q)
     {
         $returnType = '\Crossly\Model\Web3\ListWeb3SearchResponse';
-        $request = $this->listWeb3SearchRequest();
+        $request = $this->listWeb3SearchRequest($q);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -42634,12 +44048,19 @@ class Web3Api
     /**
      * Create request for operation 'listWeb3Search'
      *
+     * @param  string $q (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWeb3SearchRequest()
+    public function listWeb3SearchRequest($q)
     {
+        // verify the required parameter 'q' is set
+        if ($q === null || (is_array($q) && count($q) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $q when calling listWeb3Search'
+            );
+        }
 
         $resourcePath = '/v1/web3/search';
         $formParams = [];
@@ -42648,6 +44069,17 @@ class Web3Api
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($q !== null) {
+            if('form' === 'form' && is_array($q)) {
+                foreach($q as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['q'] = $q;
+            }
+        }
 
 
 
@@ -42718,14 +44150,15 @@ class Web3Api
      *
      * Find tokens by collection name and number: &#39;pudgy 42&#39;, &#39;Bored Ape #1234&#39;.
      *
+     * @param  string $q q (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\ListWeb3SearchTokensResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWeb3SearchTokens()
+    public function listWeb3SearchTokens($q)
     {
-        list($response) = $this->listWeb3SearchTokensWithHttpInfo();
+        list($response) = $this->listWeb3SearchTokensWithHttpInfo($q);
         return $response;
     }
 
@@ -42734,14 +44167,15 @@ class Web3Api
      *
      * Find tokens by collection name and number: &#39;pudgy 42&#39;, &#39;Bored Ape #1234&#39;.
      *
+     * @param  string $q (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\ListWeb3SearchTokensResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWeb3SearchTokensWithHttpInfo()
+    public function listWeb3SearchTokensWithHttpInfo($q)
     {
-        $request = $this->listWeb3SearchTokensRequest();
+        $request = $this->listWeb3SearchTokensRequest($q);
 
         try {
             $options = $this->createHttpClientOption();
@@ -42946,13 +44380,14 @@ class Web3Api
      *
      * Find tokens by collection name and number: &#39;pudgy 42&#39;, &#39;Bored Ape #1234&#39;.
      *
+     * @param  string $q (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3SearchTokensAsync()
+    public function listWeb3SearchTokensAsync($q)
     {
-        return $this->listWeb3SearchTokensAsyncWithHttpInfo()
+        return $this->listWeb3SearchTokensAsyncWithHttpInfo($q)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -42965,14 +44400,15 @@ class Web3Api
      *
      * Find tokens by collection name and number: &#39;pudgy 42&#39;, &#39;Bored Ape #1234&#39;.
      *
+     * @param  string $q (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWeb3SearchTokensAsyncWithHttpInfo()
+    public function listWeb3SearchTokensAsyncWithHttpInfo($q)
     {
         $returnType = '\Crossly\Model\Web3\ListWeb3SearchTokensResponse';
-        $request = $this->listWeb3SearchTokensRequest();
+        $request = $this->listWeb3SearchTokensRequest($q);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -43010,12 +44446,19 @@ class Web3Api
     /**
      * Create request for operation 'listWeb3SearchTokens'
      *
+     * @param  string $q (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWeb3SearchTokensRequest()
+    public function listWeb3SearchTokensRequest($q)
     {
+        // verify the required parameter 'q' is set
+        if ($q === null || (is_array($q) && count($q) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $q when calling listWeb3SearchTokens'
+            );
+        }
 
         $resourcePath = '/v1/web3/search/tokens';
         $formParams = [];
@@ -43024,6 +44467,17 @@ class Web3Api
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($q !== null) {
+            if('form' === 'form' && is_array($q)) {
+                foreach($q as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['q'] = $q;
+            }
+        }
 
 
 
@@ -43394,6 +44848,382 @@ class Web3Api
     {
 
         $resourcePath = '/v1/web3/store-wallets/balances';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation listWeb3StoreWalletMarketplaces
+     *
+     * Each NFT marketplace&#39;s status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. &#x60;keyMode&#x60; is &#x60;crossly&#x60; (Crossly&#39;s key, nothing to set up) or &#x60;own_key&#x60; (connect your own key).
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Web3\ListWeb3StoreWalletMarketplacesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function listWeb3StoreWalletMarketplaces()
+    {
+        list($response) = $this->listWeb3StoreWalletMarketplacesWithHttpInfo();
+        return $response;
+    }
+
+    /**
+     * Operation listWeb3StoreWalletMarketplacesWithHttpInfo
+     *
+     * Each NFT marketplace&#39;s status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. &#x60;keyMode&#x60; is &#x60;crossly&#x60; (Crossly&#39;s key, nothing to set up) or &#x60;own_key&#x60; (connect your own key).
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Web3\ListWeb3StoreWalletMarketplacesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listWeb3StoreWalletMarketplacesWithHttpInfo()
+    {
+        $request = $this->listWeb3StoreWalletMarketplacesRequest();
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Web3\ListWeb3StoreWalletMarketplacesResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Web3\ListWeb3StoreWalletMarketplacesResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Web3\ListWeb3StoreWalletMarketplacesResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Web3\ListWeb3StoreWalletMarketplacesResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listWeb3StoreWalletMarketplacesAsync
+     *
+     * Each NFT marketplace&#39;s status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. &#x60;keyMode&#x60; is &#x60;crossly&#x60; (Crossly&#39;s key, nothing to set up) or &#x60;own_key&#x60; (connect your own key).
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listWeb3StoreWalletMarketplacesAsync()
+    {
+        return $this->listWeb3StoreWalletMarketplacesAsyncWithHttpInfo()
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listWeb3StoreWalletMarketplacesAsyncWithHttpInfo
+     *
+     * Each NFT marketplace&#39;s status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. &#x60;keyMode&#x60; is &#x60;crossly&#x60; (Crossly&#39;s key, nothing to set up) or &#x60;own_key&#x60; (connect your own key).
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listWeb3StoreWalletMarketplacesAsyncWithHttpInfo()
+    {
+        $returnType = '\Crossly\Model\Web3\ListWeb3StoreWalletMarketplacesResponse';
+        $request = $this->listWeb3StoreWalletMarketplacesRequest();
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listWeb3StoreWalletMarketplaces'
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listWeb3StoreWalletMarketplacesRequest()
+    {
+
+        $resourcePath = '/v1/web3/store-wallets/marketplaces';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -44598,15 +46428,16 @@ class Web3Api
      *
      * DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) holders of a collection get in your store (the key’s store, else the default); one per collection.
      *
+     * @param  \Crossly\Model\Web3\UpdateWeb3HolderPerkRequest $update_web3_holder_perk_request update_web3_holder_perk_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\UpdateWeb3HolderPerkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      * @deprecated
      */
-    public function updateWeb3HolderPerk()
+    public function updateWeb3HolderPerk($update_web3_holder_perk_request)
     {
-        list($response) = $this->updateWeb3HolderPerkWithHttpInfo();
+        list($response) = $this->updateWeb3HolderPerkWithHttpInfo($update_web3_holder_perk_request);
         return $response;
     }
 
@@ -44615,15 +46446,16 @@ class Web3Api
      *
      * DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) holders of a collection get in your store (the key’s store, else the default); one per collection.
      *
+     * @param  \Crossly\Model\Web3\UpdateWeb3HolderPerkRequest $update_web3_holder_perk_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\UpdateWeb3HolderPerkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      * @deprecated
      */
-    public function updateWeb3HolderPerkWithHttpInfo()
+    public function updateWeb3HolderPerkWithHttpInfo($update_web3_holder_perk_request)
     {
-        $request = $this->updateWeb3HolderPerkRequest();
+        $request = $this->updateWeb3HolderPerkRequest($update_web3_holder_perk_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -44828,14 +46660,15 @@ class Web3Api
      *
      * DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) holders of a collection get in your store (the key’s store, else the default); one per collection.
      *
+     * @param  \Crossly\Model\Web3\UpdateWeb3HolderPerkRequest $update_web3_holder_perk_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      * @deprecated
      */
-    public function updateWeb3HolderPerkAsync()
+    public function updateWeb3HolderPerkAsync($update_web3_holder_perk_request)
     {
-        return $this->updateWeb3HolderPerkAsyncWithHttpInfo()
+        return $this->updateWeb3HolderPerkAsyncWithHttpInfo($update_web3_holder_perk_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -44848,15 +46681,16 @@ class Web3Api
      *
      * DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) holders of a collection get in your store (the key’s store, else the default); one per collection.
      *
+     * @param  \Crossly\Model\Web3\UpdateWeb3HolderPerkRequest $update_web3_holder_perk_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      * @deprecated
      */
-    public function updateWeb3HolderPerkAsyncWithHttpInfo()
+    public function updateWeb3HolderPerkAsyncWithHttpInfo($update_web3_holder_perk_request)
     {
         $returnType = '\Crossly\Model\Web3\UpdateWeb3HolderPerkResponse';
-        $request = $this->updateWeb3HolderPerkRequest();
+        $request = $this->updateWeb3HolderPerkRequest($update_web3_holder_perk_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -44894,13 +46728,20 @@ class Web3Api
     /**
      * Create request for operation 'updateWeb3HolderPerk'
      *
+     * @param  \Crossly\Model\Web3\UpdateWeb3HolderPerkRequest $update_web3_holder_perk_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      * @deprecated
      */
-    public function updateWeb3HolderPerkRequest()
+    public function updateWeb3HolderPerkRequest($update_web3_holder_perk_request)
     {
+        // verify the required parameter 'update_web3_holder_perk_request' is set
+        if ($update_web3_holder_perk_request === null || (is_array($update_web3_holder_perk_request) && count($update_web3_holder_perk_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_web3_holder_perk_request when calling updateWeb3HolderPerk'
+            );
+        }
 
         $resourcePath = '/v1/web3/holder-perks';
         $formParams = [];
@@ -44920,12 +46761,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_web3_holder_perk_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_web3_holder_perk_request));
+            } else {
+                $httpBody = $update_web3_holder_perk_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -46165,14 +48012,15 @@ class Web3Api
      * Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
      *
      * @param  string $marketplace marketplace (required)
+     * @param  \Crossly\Model\Web3\UpdateWeb3MarketplaceKeyRequest $update_web3_marketplace_key_request update_web3_marketplace_key_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\ListWeb3MarketplaceKeysItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWeb3MarketplaceKey($marketplace)
+    public function updateWeb3MarketplaceKey($marketplace, $update_web3_marketplace_key_request)
     {
-        list($response) = $this->updateWeb3MarketplaceKeyWithHttpInfo($marketplace);
+        list($response) = $this->updateWeb3MarketplaceKeyWithHttpInfo($marketplace, $update_web3_marketplace_key_request);
         return $response;
     }
 
@@ -46182,14 +48030,15 @@ class Web3Api
      * Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
      *
      * @param  string $marketplace (required)
+     * @param  \Crossly\Model\Web3\UpdateWeb3MarketplaceKeyRequest $update_web3_marketplace_key_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\ListWeb3MarketplaceKeysItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWeb3MarketplaceKeyWithHttpInfo($marketplace)
+    public function updateWeb3MarketplaceKeyWithHttpInfo($marketplace, $update_web3_marketplace_key_request)
     {
-        $request = $this->updateWeb3MarketplaceKeyRequest($marketplace);
+        $request = $this->updateWeb3MarketplaceKeyRequest($marketplace, $update_web3_marketplace_key_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -46395,13 +48244,14 @@ class Web3Api
      * Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
      *
      * @param  string $marketplace (required)
+     * @param  \Crossly\Model\Web3\UpdateWeb3MarketplaceKeyRequest $update_web3_marketplace_key_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWeb3MarketplaceKeyAsync($marketplace)
+    public function updateWeb3MarketplaceKeyAsync($marketplace, $update_web3_marketplace_key_request)
     {
-        return $this->updateWeb3MarketplaceKeyAsyncWithHttpInfo($marketplace)
+        return $this->updateWeb3MarketplaceKeyAsyncWithHttpInfo($marketplace, $update_web3_marketplace_key_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -46415,14 +48265,15 @@ class Web3Api
      * Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
      *
      * @param  string $marketplace (required)
+     * @param  \Crossly\Model\Web3\UpdateWeb3MarketplaceKeyRequest $update_web3_marketplace_key_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWeb3MarketplaceKeyAsyncWithHttpInfo($marketplace)
+    public function updateWeb3MarketplaceKeyAsyncWithHttpInfo($marketplace, $update_web3_marketplace_key_request)
     {
         $returnType = '\Crossly\Model\Web3\ListWeb3MarketplaceKeysItem';
-        $request = $this->updateWeb3MarketplaceKeyRequest($marketplace);
+        $request = $this->updateWeb3MarketplaceKeyRequest($marketplace, $update_web3_marketplace_key_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -46461,16 +48312,23 @@ class Web3Api
      * Create request for operation 'updateWeb3MarketplaceKey'
      *
      * @param  string $marketplace (required)
+     * @param  \Crossly\Model\Web3\UpdateWeb3MarketplaceKeyRequest $update_web3_marketplace_key_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWeb3MarketplaceKeyRequest($marketplace)
+    public function updateWeb3MarketplaceKeyRequest($marketplace, $update_web3_marketplace_key_request)
     {
         // verify the required parameter 'marketplace' is set
         if ($marketplace === null || (is_array($marketplace) && count($marketplace) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $marketplace when calling updateWeb3MarketplaceKey'
+            );
+        }
+        // verify the required parameter 'update_web3_marketplace_key_request' is set
+        if ($update_web3_marketplace_key_request === null || (is_array($update_web3_marketplace_key_request) && count($update_web3_marketplace_key_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_web3_marketplace_key_request when calling updateWeb3MarketplaceKey'
             );
         }
 
@@ -46500,12 +48358,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_web3_marketplace_key_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_web3_marketplace_key_request));
+            } else {
+                $httpBody = $update_web3_marketplace_key_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -46560,14 +48424,15 @@ class Web3Api
      * Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
      *
      * @param  string $wallet_id wallet_id (required)
+     * @param  \Crossly\Model\Web3\UpdateWeb3StoreWalletRequest $update_web3_store_wallet_request update_web3_store_wallet_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Web3\UpdateWeb3StoreWalletResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWeb3StoreWallet($wallet_id)
+    public function updateWeb3StoreWallet($wallet_id, $update_web3_store_wallet_request)
     {
-        list($response) = $this->updateWeb3StoreWalletWithHttpInfo($wallet_id);
+        list($response) = $this->updateWeb3StoreWalletWithHttpInfo($wallet_id, $update_web3_store_wallet_request);
         return $response;
     }
 
@@ -46577,14 +48442,15 @@ class Web3Api
      * Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
      *
      * @param  string $wallet_id (required)
+     * @param  \Crossly\Model\Web3\UpdateWeb3StoreWalletRequest $update_web3_store_wallet_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Web3\UpdateWeb3StoreWalletResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWeb3StoreWalletWithHttpInfo($wallet_id)
+    public function updateWeb3StoreWalletWithHttpInfo($wallet_id, $update_web3_store_wallet_request)
     {
-        $request = $this->updateWeb3StoreWalletRequest($wallet_id);
+        $request = $this->updateWeb3StoreWalletRequest($wallet_id, $update_web3_store_wallet_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -46790,13 +48656,14 @@ class Web3Api
      * Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
      *
      * @param  string $wallet_id (required)
+     * @param  \Crossly\Model\Web3\UpdateWeb3StoreWalletRequest $update_web3_store_wallet_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWeb3StoreWalletAsync($wallet_id)
+    public function updateWeb3StoreWalletAsync($wallet_id, $update_web3_store_wallet_request)
     {
-        return $this->updateWeb3StoreWalletAsyncWithHttpInfo($wallet_id)
+        return $this->updateWeb3StoreWalletAsyncWithHttpInfo($wallet_id, $update_web3_store_wallet_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -46810,14 +48677,15 @@ class Web3Api
      * Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
      *
      * @param  string $wallet_id (required)
+     * @param  \Crossly\Model\Web3\UpdateWeb3StoreWalletRequest $update_web3_store_wallet_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWeb3StoreWalletAsyncWithHttpInfo($wallet_id)
+    public function updateWeb3StoreWalletAsyncWithHttpInfo($wallet_id, $update_web3_store_wallet_request)
     {
         $returnType = '\Crossly\Model\Web3\UpdateWeb3StoreWalletResponse';
-        $request = $this->updateWeb3StoreWalletRequest($wallet_id);
+        $request = $this->updateWeb3StoreWalletRequest($wallet_id, $update_web3_store_wallet_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -46856,16 +48724,23 @@ class Web3Api
      * Create request for operation 'updateWeb3StoreWallet'
      *
      * @param  string $wallet_id (required)
+     * @param  \Crossly\Model\Web3\UpdateWeb3StoreWalletRequest $update_web3_store_wallet_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWeb3StoreWalletRequest($wallet_id)
+    public function updateWeb3StoreWalletRequest($wallet_id, $update_web3_store_wallet_request)
     {
         // verify the required parameter 'wallet_id' is set
         if ($wallet_id === null || (is_array($wallet_id) && count($wallet_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $wallet_id when calling updateWeb3StoreWallet'
+            );
+        }
+        // verify the required parameter 'update_web3_store_wallet_request' is set
+        if ($update_web3_store_wallet_request === null || (is_array($update_web3_store_wallet_request) && count($update_web3_store_wallet_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_web3_store_wallet_request when calling updateWeb3StoreWallet'
             );
         }
 
@@ -46895,12 +48770,18 @@ class Web3Api
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_web3_store_wallet_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_web3_store_wallet_request));
+            } else {
+                $httpBody = $update_web3_store_wallet_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -47296,6 +49177,437 @@ class Web3Api
 
         // for model (json/xml)
         if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'PUT',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateWeb3StoreWalletMarketplace
+     *
+     * Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: &#x60;{ enabled }&#x60;.
+     *
+     * @param  string $wallet_id wallet_id (required)
+     * @param  string $marketplace marketplace (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request enabled_request (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Web3\UpdateWeb3StoreWalletResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function updateWeb3StoreWalletMarketplace($wallet_id, $marketplace, $enabled_request)
+    {
+        list($response) = $this->updateWeb3StoreWalletMarketplaceWithHttpInfo($wallet_id, $marketplace, $enabled_request);
+        return $response;
+    }
+
+    /**
+     * Operation updateWeb3StoreWalletMarketplaceWithHttpInfo
+     *
+     * Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: &#x60;{ enabled }&#x60;.
+     *
+     * @param  string $wallet_id (required)
+     * @param  string $marketplace (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Web3\UpdateWeb3StoreWalletResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateWeb3StoreWalletMarketplaceWithHttpInfo($wallet_id, $marketplace, $enabled_request)
+    {
+        $request = $this->updateWeb3StoreWalletMarketplaceRequest($wallet_id, $marketplace, $enabled_request);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Web3\UpdateWeb3StoreWalletResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Web3\UpdateWeb3StoreWalletResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Web3\UpdateWeb3StoreWalletResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Web3\UpdateWeb3StoreWalletResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateWeb3StoreWalletMarketplaceAsync
+     *
+     * Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: &#x60;{ enabled }&#x60;.
+     *
+     * @param  string $wallet_id (required)
+     * @param  string $marketplace (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateWeb3StoreWalletMarketplaceAsync($wallet_id, $marketplace, $enabled_request)
+    {
+        return $this->updateWeb3StoreWalletMarketplaceAsyncWithHttpInfo($wallet_id, $marketplace, $enabled_request)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateWeb3StoreWalletMarketplaceAsyncWithHttpInfo
+     *
+     * Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: &#x60;{ enabled }&#x60;.
+     *
+     * @param  string $wallet_id (required)
+     * @param  string $marketplace (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateWeb3StoreWalletMarketplaceAsyncWithHttpInfo($wallet_id, $marketplace, $enabled_request)
+    {
+        $returnType = '\Crossly\Model\Web3\UpdateWeb3StoreWalletResponse';
+        $request = $this->updateWeb3StoreWalletMarketplaceRequest($wallet_id, $marketplace, $enabled_request);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateWeb3StoreWalletMarketplace'
+     *
+     * @param  string $wallet_id (required)
+     * @param  string $marketplace (required)
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateWeb3StoreWalletMarketplaceRequest($wallet_id, $marketplace, $enabled_request)
+    {
+        // verify the required parameter 'wallet_id' is set
+        if ($wallet_id === null || (is_array($wallet_id) && count($wallet_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $wallet_id when calling updateWeb3StoreWalletMarketplace'
+            );
+        }
+        // verify the required parameter 'marketplace' is set
+        if ($marketplace === null || (is_array($marketplace) && count($marketplace) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $marketplace when calling updateWeb3StoreWalletMarketplace'
+            );
+        }
+        // verify the required parameter 'enabled_request' is set
+        if ($enabled_request === null || (is_array($enabled_request) && count($enabled_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $enabled_request when calling updateWeb3StoreWalletMarketplace'
+            );
+        }
+
+        $resourcePath = '/v1/web3/store-wallets/{walletId}/marketplaces/{marketplace}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($wallet_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'walletId' . '}',
+                ObjectSerializer::toPathValue($wallet_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($marketplace !== null) {
+            $resourcePath = str_replace(
+                '{' . 'marketplace' . '}',
+                ObjectSerializer::toPathValue($marketplace),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($enabled_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($enabled_request));
+            } else {
+                $httpBody = $enabled_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

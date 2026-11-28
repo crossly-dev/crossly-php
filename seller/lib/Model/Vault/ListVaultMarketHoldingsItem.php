@@ -87,6 +87,7 @@ class ListVaultMarketHoldingsItem implements ModelInterface, ArrayAccess, \JsonS
         'created_at' => 'string',
         'updated_at' => 'string',
         'deposit' => '\Crossly\Model\Vault\ListVaultMarketHoldingsItemDeposit',
+        'inventory_item_id' => 'string',
         'actions' => '\Crossly\Model\Vault\ListVaultMarketHoldingsItemActions'
     ];
 
@@ -125,6 +126,7 @@ class ListVaultMarketHoldingsItem implements ModelInterface, ArrayAccess, \JsonS
         'created_at' => null,
         'updated_at' => null,
         'deposit' => null,
+        'inventory_item_id' => null,
         'actions' => null
     ];
 
@@ -182,6 +184,7 @@ class ListVaultMarketHoldingsItem implements ModelInterface, ArrayAccess, \JsonS
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt',
         'deposit' => 'deposit',
+        'inventory_item_id' => 'inventoryItemId',
         'actions' => 'actions'
     ];
 
@@ -218,6 +221,7 @@ class ListVaultMarketHoldingsItem implements ModelInterface, ArrayAccess, \JsonS
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt',
         'deposit' => 'setDeposit',
+        'inventory_item_id' => 'setInventoryItemId',
         'actions' => 'setActions'
     ];
 
@@ -254,6 +258,7 @@ class ListVaultMarketHoldingsItem implements ModelInterface, ArrayAccess, \JsonS
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt',
         'deposit' => 'getDeposit',
+        'inventory_item_id' => 'getInventoryItemId',
         'actions' => 'getActions'
     ];
 
@@ -360,6 +365,7 @@ class ListVaultMarketHoldingsItem implements ModelInterface, ArrayAccess, \JsonS
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['updated_at'] = $data['updated_at'] ?? null;
         $this->container['deposit'] = $data['deposit'] ?? null;
+        $this->container['inventory_item_id'] = $data['inventory_item_id'] ?? null;
         $this->container['actions'] = $data['actions'] ?? null;
     }
 
@@ -1086,6 +1092,30 @@ class ListVaultMarketHoldingsItem implements ModelInterface, ArrayAccess, \JsonS
     public function setDeposit($deposit)
     {
         $this->container['deposit'] = $deposit;
+
+        return $this;
+    }
+
+    /**
+     * Gets inventory_item_id
+     *
+     * @return string|null
+     */
+    public function getInventoryItemId()
+    {
+        return $this->container['inventory_item_id'];
+    }
+
+    /**
+     * Sets inventory_item_id
+     *
+     * @param string|null $inventory_item_id The seller's inventory item for this unit (p5-13: a holding opens its item page): the one it was sent in from,  else the one it got when it was bought on the book (migration 1496). 1496 backfilled older units.
+     *
+     * @return self
+     */
+    public function setInventoryItemId($inventory_item_id)
+    {
+        $this->container['inventory_item_id'] = $inventory_item_id;
 
         return $this;
     }

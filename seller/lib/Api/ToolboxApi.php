@@ -120,14 +120,15 @@ class ToolboxApi
      *
      * Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
      *
+     * @param  \Crossly\Model\Toolbox\CreateToolboxAssetRequest $create_toolbox_asset_request create_toolbox_asset_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\ToolboxAssetResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createToolboxAsset()
+    public function createToolboxAsset($create_toolbox_asset_request = null)
     {
-        list($response) = $this->createToolboxAssetWithHttpInfo();
+        list($response) = $this->createToolboxAssetWithHttpInfo($create_toolbox_asset_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class ToolboxApi
      *
      * Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
      *
+     * @param  \Crossly\Model\Toolbox\CreateToolboxAssetRequest $create_toolbox_asset_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\ToolboxAssetResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createToolboxAssetWithHttpInfo()
+    public function createToolboxAssetWithHttpInfo($create_toolbox_asset_request = null)
     {
-        $request = $this->createToolboxAssetRequest();
+        $request = $this->createToolboxAssetRequest($create_toolbox_asset_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class ToolboxApi
      *
      * Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
      *
+     * @param  \Crossly\Model\Toolbox\CreateToolboxAssetRequest $create_toolbox_asset_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createToolboxAssetAsync()
+    public function createToolboxAssetAsync($create_toolbox_asset_request = null)
     {
-        return $this->createToolboxAssetAsyncWithHttpInfo()
+        return $this->createToolboxAssetAsyncWithHttpInfo($create_toolbox_asset_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class ToolboxApi
      *
      * Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
      *
+     * @param  \Crossly\Model\Toolbox\CreateToolboxAssetRequest $create_toolbox_asset_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createToolboxAssetAsyncWithHttpInfo()
+    public function createToolboxAssetAsyncWithHttpInfo($create_toolbox_asset_request = null)
     {
         $returnType = '\Crossly\Model\Common\ToolboxAssetResponse';
-        $request = $this->createToolboxAssetRequest();
+        $request = $this->createToolboxAssetRequest($create_toolbox_asset_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,11 +416,12 @@ class ToolboxApi
     /**
      * Create request for operation 'createToolboxAsset'
      *
+     * @param  \Crossly\Model\Toolbox\CreateToolboxAssetRequest $create_toolbox_asset_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createToolboxAssetRequest()
+    public function createToolboxAssetRequest($create_toolbox_asset_request = null)
     {
 
         $resourcePath = '/v1/toolbox/assets';
@@ -437,12 +442,18 @@ class ToolboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_toolbox_asset_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_toolbox_asset_request));
+            } else {
+                $httpBody = $create_toolbox_asset_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1287,14 +1298,15 @@ class ToolboxApi
      * Get the asset&#39;s nodes stamped with its id for a place you can edit; insert:true also inserts them into the place&#39;s live session. Paid assets need the experience owner&#39;s licence.
      *
      * @param  string $asset_id asset_id (required)
+     * @param  \Crossly\Model\Toolbox\CreateToolboxAssetUseRequest $create_toolbox_asset_use_request create_toolbox_asset_use_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Toolbox\CreateToolboxAssetUseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createToolboxAssetUse($asset_id)
+    public function createToolboxAssetUse($asset_id, $create_toolbox_asset_use_request = null)
     {
-        list($response) = $this->createToolboxAssetUseWithHttpInfo($asset_id);
+        list($response) = $this->createToolboxAssetUseWithHttpInfo($asset_id, $create_toolbox_asset_use_request);
         return $response;
     }
 
@@ -1304,14 +1316,15 @@ class ToolboxApi
      * Get the asset&#39;s nodes stamped with its id for a place you can edit; insert:true also inserts them into the place&#39;s live session. Paid assets need the experience owner&#39;s licence.
      *
      * @param  string $asset_id (required)
+     * @param  \Crossly\Model\Toolbox\CreateToolboxAssetUseRequest $create_toolbox_asset_use_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Toolbox\CreateToolboxAssetUseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createToolboxAssetUseWithHttpInfo($asset_id)
+    public function createToolboxAssetUseWithHttpInfo($asset_id, $create_toolbox_asset_use_request = null)
     {
-        $request = $this->createToolboxAssetUseRequest($asset_id);
+        $request = $this->createToolboxAssetUseRequest($asset_id, $create_toolbox_asset_use_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1517,13 +1530,14 @@ class ToolboxApi
      * Get the asset&#39;s nodes stamped with its id for a place you can edit; insert:true also inserts them into the place&#39;s live session. Paid assets need the experience owner&#39;s licence.
      *
      * @param  string $asset_id (required)
+     * @param  \Crossly\Model\Toolbox\CreateToolboxAssetUseRequest $create_toolbox_asset_use_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createToolboxAssetUseAsync($asset_id)
+    public function createToolboxAssetUseAsync($asset_id, $create_toolbox_asset_use_request = null)
     {
-        return $this->createToolboxAssetUseAsyncWithHttpInfo($asset_id)
+        return $this->createToolboxAssetUseAsyncWithHttpInfo($asset_id, $create_toolbox_asset_use_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1537,14 +1551,15 @@ class ToolboxApi
      * Get the asset&#39;s nodes stamped with its id for a place you can edit; insert:true also inserts them into the place&#39;s live session. Paid assets need the experience owner&#39;s licence.
      *
      * @param  string $asset_id (required)
+     * @param  \Crossly\Model\Toolbox\CreateToolboxAssetUseRequest $create_toolbox_asset_use_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createToolboxAssetUseAsyncWithHttpInfo($asset_id)
+    public function createToolboxAssetUseAsyncWithHttpInfo($asset_id, $create_toolbox_asset_use_request = null)
     {
         $returnType = '\Crossly\Model\Toolbox\CreateToolboxAssetUseResponse';
-        $request = $this->createToolboxAssetUseRequest($asset_id);
+        $request = $this->createToolboxAssetUseRequest($asset_id, $create_toolbox_asset_use_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1583,11 +1598,12 @@ class ToolboxApi
      * Create request for operation 'createToolboxAssetUse'
      *
      * @param  string $asset_id (required)
+     * @param  \Crossly\Model\Toolbox\CreateToolboxAssetUseRequest $create_toolbox_asset_use_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createToolboxAssetUseRequest($asset_id)
+    public function createToolboxAssetUseRequest($asset_id, $create_toolbox_asset_use_request = null)
     {
         // verify the required parameter 'asset_id' is set
         if ($asset_id === null || (is_array($asset_id) && count($asset_id) === 0)) {
@@ -1622,12 +1638,18 @@ class ToolboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_toolbox_asset_use_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_toolbox_asset_use_request));
+            } else {
+                $httpBody = $create_toolbox_asset_use_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1682,14 +1704,15 @@ class ToolboxApi
      * A new version (reviewed); the live one keeps serving until it is approved.
      *
      * @param  string $asset_id asset_id (required)
+     * @param  \Crossly\Model\Toolbox\CreateToolboxAssetVersionRequest $create_toolbox_asset_version_request create_toolbox_asset_version_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\ToolboxAssetResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createToolboxAssetVersion($asset_id)
+    public function createToolboxAssetVersion($asset_id, $create_toolbox_asset_version_request = null)
     {
-        list($response) = $this->createToolboxAssetVersionWithHttpInfo($asset_id);
+        list($response) = $this->createToolboxAssetVersionWithHttpInfo($asset_id, $create_toolbox_asset_version_request);
         return $response;
     }
 
@@ -1699,14 +1722,15 @@ class ToolboxApi
      * A new version (reviewed); the live one keeps serving until it is approved.
      *
      * @param  string $asset_id (required)
+     * @param  \Crossly\Model\Toolbox\CreateToolboxAssetVersionRequest $create_toolbox_asset_version_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\ToolboxAssetResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createToolboxAssetVersionWithHttpInfo($asset_id)
+    public function createToolboxAssetVersionWithHttpInfo($asset_id, $create_toolbox_asset_version_request = null)
     {
-        $request = $this->createToolboxAssetVersionRequest($asset_id);
+        $request = $this->createToolboxAssetVersionRequest($asset_id, $create_toolbox_asset_version_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1912,13 +1936,14 @@ class ToolboxApi
      * A new version (reviewed); the live one keeps serving until it is approved.
      *
      * @param  string $asset_id (required)
+     * @param  \Crossly\Model\Toolbox\CreateToolboxAssetVersionRequest $create_toolbox_asset_version_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createToolboxAssetVersionAsync($asset_id)
+    public function createToolboxAssetVersionAsync($asset_id, $create_toolbox_asset_version_request = null)
     {
-        return $this->createToolboxAssetVersionAsyncWithHttpInfo($asset_id)
+        return $this->createToolboxAssetVersionAsyncWithHttpInfo($asset_id, $create_toolbox_asset_version_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1932,14 +1957,15 @@ class ToolboxApi
      * A new version (reviewed); the live one keeps serving until it is approved.
      *
      * @param  string $asset_id (required)
+     * @param  \Crossly\Model\Toolbox\CreateToolboxAssetVersionRequest $create_toolbox_asset_version_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createToolboxAssetVersionAsyncWithHttpInfo($asset_id)
+    public function createToolboxAssetVersionAsyncWithHttpInfo($asset_id, $create_toolbox_asset_version_request = null)
     {
         $returnType = '\Crossly\Model\Common\ToolboxAssetResponse';
-        $request = $this->createToolboxAssetVersionRequest($asset_id);
+        $request = $this->createToolboxAssetVersionRequest($asset_id, $create_toolbox_asset_version_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1978,11 +2004,12 @@ class ToolboxApi
      * Create request for operation 'createToolboxAssetVersion'
      *
      * @param  string $asset_id (required)
+     * @param  \Crossly\Model\Toolbox\CreateToolboxAssetVersionRequest $create_toolbox_asset_version_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createToolboxAssetVersionRequest($asset_id)
+    public function createToolboxAssetVersionRequest($asset_id, $create_toolbox_asset_version_request = null)
     {
         // verify the required parameter 'asset_id' is set
         if ($asset_id === null || (is_array($asset_id) && count($asset_id) === 0)) {
@@ -2017,12 +2044,18 @@ class ToolboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_toolbox_asset_version_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_toolbox_asset_version_request));
+            } else {
+                $httpBody = $create_toolbox_asset_version_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2077,14 +2110,15 @@ class ToolboxApi
      * Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author&#39;s share is reversed.
      *
      * @param  string $purchase_id purchase_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest2 $reason_request2 reason_request2 (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldMeReceiptRefundResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createToolboxPurchaseRefund($purchase_id)
+    public function createToolboxPurchaseRefund($purchase_id, $reason_request2 = null)
     {
-        list($response) = $this->createToolboxPurchaseRefundWithHttpInfo($purchase_id);
+        list($response) = $this->createToolboxPurchaseRefundWithHttpInfo($purchase_id, $reason_request2);
         return $response;
     }
 
@@ -2094,14 +2128,15 @@ class ToolboxApi
      * Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author&#39;s share is reversed.
      *
      * @param  string $purchase_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest2 $reason_request2 (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldMeReceiptRefundResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createToolboxPurchaseRefundWithHttpInfo($purchase_id)
+    public function createToolboxPurchaseRefundWithHttpInfo($purchase_id, $reason_request2 = null)
     {
-        $request = $this->createToolboxPurchaseRefundRequest($purchase_id);
+        $request = $this->createToolboxPurchaseRefundRequest($purchase_id, $reason_request2);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2307,13 +2342,14 @@ class ToolboxApi
      * Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author&#39;s share is reversed.
      *
      * @param  string $purchase_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest2 $reason_request2 (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createToolboxPurchaseRefundAsync($purchase_id)
+    public function createToolboxPurchaseRefundAsync($purchase_id, $reason_request2 = null)
     {
-        return $this->createToolboxPurchaseRefundAsyncWithHttpInfo($purchase_id)
+        return $this->createToolboxPurchaseRefundAsyncWithHttpInfo($purchase_id, $reason_request2)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2327,14 +2363,15 @@ class ToolboxApi
      * Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author&#39;s share is reversed.
      *
      * @param  string $purchase_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest2 $reason_request2 (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createToolboxPurchaseRefundAsyncWithHttpInfo($purchase_id)
+    public function createToolboxPurchaseRefundAsyncWithHttpInfo($purchase_id, $reason_request2 = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldMeReceiptRefundResponse';
-        $request = $this->createToolboxPurchaseRefundRequest($purchase_id);
+        $request = $this->createToolboxPurchaseRefundRequest($purchase_id, $reason_request2);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2373,11 +2410,12 @@ class ToolboxApi
      * Create request for operation 'createToolboxPurchaseRefund'
      *
      * @param  string $purchase_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest2 $reason_request2 (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createToolboxPurchaseRefundRequest($purchase_id)
+    public function createToolboxPurchaseRefundRequest($purchase_id, $reason_request2 = null)
     {
         // verify the required parameter 'purchase_id' is set
         if ($purchase_id === null || (is_array($purchase_id) && count($purchase_id) === 0)) {
@@ -2412,12 +2450,18 @@ class ToolboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($reason_request2)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($reason_request2));
+            } else {
+                $httpBody = $reason_request2;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4051,14 +4095,21 @@ class ToolboxApi
      *
      * Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; &#x60;owned&#x60; says whether you may insert it now.
      *
+     * @param  string $q q (optional)
+     * @param  string $kind kind (optional)
+     * @param  string $price price (optional)
+     * @param  string $sort sort (optional)
+     * @param  float $min_rating min_rating (optional)
+     * @param  string $cursor cursor (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Toolbox\ListToolboxAssetsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listToolboxAssets()
+    public function listToolboxAssets($q = null, $kind = null, $price = null, $sort = null, $min_rating = null, $cursor = null, $limit = null)
     {
-        list($response) = $this->listToolboxAssetsWithHttpInfo();
+        list($response) = $this->listToolboxAssetsWithHttpInfo($q, $kind, $price, $sort, $min_rating, $cursor, $limit);
         return $response;
     }
 
@@ -4067,14 +4118,21 @@ class ToolboxApi
      *
      * Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; &#x60;owned&#x60; says whether you may insert it now.
      *
+     * @param  string $q (optional)
+     * @param  string $kind (optional)
+     * @param  string $price (optional)
+     * @param  string $sort (optional)
+     * @param  float $min_rating (optional)
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Toolbox\ListToolboxAssetsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listToolboxAssetsWithHttpInfo()
+    public function listToolboxAssetsWithHttpInfo($q = null, $kind = null, $price = null, $sort = null, $min_rating = null, $cursor = null, $limit = null)
     {
-        $request = $this->listToolboxAssetsRequest();
+        $request = $this->listToolboxAssetsRequest($q, $kind, $price, $sort, $min_rating, $cursor, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4279,13 +4337,20 @@ class ToolboxApi
      *
      * Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; &#x60;owned&#x60; says whether you may insert it now.
      *
+     * @param  string $q (optional)
+     * @param  string $kind (optional)
+     * @param  string $price (optional)
+     * @param  string $sort (optional)
+     * @param  float $min_rating (optional)
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listToolboxAssetsAsync()
+    public function listToolboxAssetsAsync($q = null, $kind = null, $price = null, $sort = null, $min_rating = null, $cursor = null, $limit = null)
     {
-        return $this->listToolboxAssetsAsyncWithHttpInfo()
+        return $this->listToolboxAssetsAsyncWithHttpInfo($q, $kind, $price, $sort, $min_rating, $cursor, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4298,14 +4363,21 @@ class ToolboxApi
      *
      * Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; &#x60;owned&#x60; says whether you may insert it now.
      *
+     * @param  string $q (optional)
+     * @param  string $kind (optional)
+     * @param  string $price (optional)
+     * @param  string $sort (optional)
+     * @param  float $min_rating (optional)
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listToolboxAssetsAsyncWithHttpInfo()
+    public function listToolboxAssetsAsyncWithHttpInfo($q = null, $kind = null, $price = null, $sort = null, $min_rating = null, $cursor = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Toolbox\ListToolboxAssetsResponse';
-        $request = $this->listToolboxAssetsRequest();
+        $request = $this->listToolboxAssetsRequest($q, $kind, $price, $sort, $min_rating, $cursor, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4343,11 +4415,18 @@ class ToolboxApi
     /**
      * Create request for operation 'listToolboxAssets'
      *
+     * @param  string $q (optional)
+     * @param  string $kind (optional)
+     * @param  string $price (optional)
+     * @param  string $sort (optional)
+     * @param  float $min_rating (optional)
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listToolboxAssetsRequest()
+    public function listToolboxAssetsRequest($q = null, $kind = null, $price = null, $sort = null, $min_rating = null, $cursor = null, $limit = null)
     {
 
         $resourcePath = '/v1/toolbox/assets';
@@ -4357,6 +4436,83 @@ class ToolboxApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($q !== null) {
+            if('form' === 'form' && is_array($q)) {
+                foreach($q as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['q'] = $q;
+            }
+        }
+        // query params
+        if ($kind !== null) {
+            if('form' === 'form' && is_array($kind)) {
+                foreach($kind as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['kind'] = $kind;
+            }
+        }
+        // query params
+        if ($price !== null) {
+            if('form' === 'form' && is_array($price)) {
+                foreach($price as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['price'] = $price;
+            }
+        }
+        // query params
+        if ($sort !== null) {
+            if('form' === 'form' && is_array($sort)) {
+                foreach($sort as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['sort'] = $sort;
+            }
+        }
+        // query params
+        if ($min_rating !== null) {
+            if('form' === 'form' && is_array($min_rating)) {
+                foreach($min_rating as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['minRating'] = $min_rating;
+            }
+        }
+        // query params
+        if ($cursor !== null) {
+            if('form' === 'form' && is_array($cursor)) {
+                foreach($cursor as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['cursor'] = $cursor;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -5179,14 +5335,16 @@ class ToolboxApi
      *
      * Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
      *
+     * @param  string $cursor cursor (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Toolbox\ListToolboxSalesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listToolboxSales()
+    public function listToolboxSales($cursor = null, $limit = null)
     {
-        list($response) = $this->listToolboxSalesWithHttpInfo();
+        list($response) = $this->listToolboxSalesWithHttpInfo($cursor, $limit);
         return $response;
     }
 
@@ -5195,14 +5353,16 @@ class ToolboxApi
      *
      * Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
      *
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Toolbox\ListToolboxSalesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listToolboxSalesWithHttpInfo()
+    public function listToolboxSalesWithHttpInfo($cursor = null, $limit = null)
     {
-        $request = $this->listToolboxSalesRequest();
+        $request = $this->listToolboxSalesRequest($cursor, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5407,13 +5567,15 @@ class ToolboxApi
      *
      * Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
      *
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listToolboxSalesAsync()
+    public function listToolboxSalesAsync($cursor = null, $limit = null)
     {
-        return $this->listToolboxSalesAsyncWithHttpInfo()
+        return $this->listToolboxSalesAsyncWithHttpInfo($cursor, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5426,14 +5588,16 @@ class ToolboxApi
      *
      * Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
      *
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listToolboxSalesAsyncWithHttpInfo()
+    public function listToolboxSalesAsyncWithHttpInfo($cursor = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Toolbox\ListToolboxSalesResponse';
-        $request = $this->listToolboxSalesRequest();
+        $request = $this->listToolboxSalesRequest($cursor, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5471,11 +5635,13 @@ class ToolboxApi
     /**
      * Create request for operation 'listToolboxSales'
      *
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listToolboxSalesRequest()
+    public function listToolboxSalesRequest($cursor = null, $limit = null)
     {
 
         $resourcePath = '/v1/toolbox/sales';
@@ -5485,6 +5651,28 @@ class ToolboxApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($cursor !== null) {
+            if('form' === 'form' && is_array($cursor)) {
+                foreach($cursor as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['cursor'] = $cursor;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -5556,14 +5744,15 @@ class ToolboxApi
      * Edit name, description, tags, thumbnail or price.
      *
      * @param  string $asset_id asset_id (required)
+     * @param  \Crossly\Model\Toolbox\UpdateToolboxAssetRequest $update_toolbox_asset_request update_toolbox_asset_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\ToolboxAssetResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateToolboxAsset($asset_id)
+    public function updateToolboxAsset($asset_id, $update_toolbox_asset_request = null)
     {
-        list($response) = $this->updateToolboxAssetWithHttpInfo($asset_id);
+        list($response) = $this->updateToolboxAssetWithHttpInfo($asset_id, $update_toolbox_asset_request);
         return $response;
     }
 
@@ -5573,14 +5762,15 @@ class ToolboxApi
      * Edit name, description, tags, thumbnail or price.
      *
      * @param  string $asset_id (required)
+     * @param  \Crossly\Model\Toolbox\UpdateToolboxAssetRequest $update_toolbox_asset_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\ToolboxAssetResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateToolboxAssetWithHttpInfo($asset_id)
+    public function updateToolboxAssetWithHttpInfo($asset_id, $update_toolbox_asset_request = null)
     {
-        $request = $this->updateToolboxAssetRequest($asset_id);
+        $request = $this->updateToolboxAssetRequest($asset_id, $update_toolbox_asset_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5786,13 +5976,14 @@ class ToolboxApi
      * Edit name, description, tags, thumbnail or price.
      *
      * @param  string $asset_id (required)
+     * @param  \Crossly\Model\Toolbox\UpdateToolboxAssetRequest $update_toolbox_asset_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateToolboxAssetAsync($asset_id)
+    public function updateToolboxAssetAsync($asset_id, $update_toolbox_asset_request = null)
     {
-        return $this->updateToolboxAssetAsyncWithHttpInfo($asset_id)
+        return $this->updateToolboxAssetAsyncWithHttpInfo($asset_id, $update_toolbox_asset_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5806,14 +5997,15 @@ class ToolboxApi
      * Edit name, description, tags, thumbnail or price.
      *
      * @param  string $asset_id (required)
+     * @param  \Crossly\Model\Toolbox\UpdateToolboxAssetRequest $update_toolbox_asset_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateToolboxAssetAsyncWithHttpInfo($asset_id)
+    public function updateToolboxAssetAsyncWithHttpInfo($asset_id, $update_toolbox_asset_request = null)
     {
         $returnType = '\Crossly\Model\Common\ToolboxAssetResponse';
-        $request = $this->updateToolboxAssetRequest($asset_id);
+        $request = $this->updateToolboxAssetRequest($asset_id, $update_toolbox_asset_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5852,11 +6044,12 @@ class ToolboxApi
      * Create request for operation 'updateToolboxAsset'
      *
      * @param  string $asset_id (required)
+     * @param  \Crossly\Model\Toolbox\UpdateToolboxAssetRequest $update_toolbox_asset_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateToolboxAssetRequest($asset_id)
+    public function updateToolboxAssetRequest($asset_id, $update_toolbox_asset_request = null)
     {
         // verify the required parameter 'asset_id' is set
         if ($asset_id === null || (is_array($asset_id) && count($asset_id) === 0)) {
@@ -5891,12 +6084,18 @@ class ToolboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_toolbox_asset_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_toolbox_asset_request));
+            } else {
+                $httpBody = $update_toolbox_asset_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -5951,14 +6150,15 @@ class ToolboxApi
      * Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
      *
      * @param  string $asset_id asset_id (required)
+     * @param  \Crossly\Model\Toolbox\UpdateToolboxAssetRatingMineRequest $update_toolbox_asset_rating_mine_request update_toolbox_asset_rating_mine_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Toolbox\UpdateToolboxAssetRatingMineResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateToolboxAssetRatingMine($asset_id)
+    public function updateToolboxAssetRatingMine($asset_id, $update_toolbox_asset_rating_mine_request = null)
     {
-        list($response) = $this->updateToolboxAssetRatingMineWithHttpInfo($asset_id);
+        list($response) = $this->updateToolboxAssetRatingMineWithHttpInfo($asset_id, $update_toolbox_asset_rating_mine_request);
         return $response;
     }
 
@@ -5968,14 +6168,15 @@ class ToolboxApi
      * Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
      *
      * @param  string $asset_id (required)
+     * @param  \Crossly\Model\Toolbox\UpdateToolboxAssetRatingMineRequest $update_toolbox_asset_rating_mine_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Toolbox\UpdateToolboxAssetRatingMineResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateToolboxAssetRatingMineWithHttpInfo($asset_id)
+    public function updateToolboxAssetRatingMineWithHttpInfo($asset_id, $update_toolbox_asset_rating_mine_request = null)
     {
-        $request = $this->updateToolboxAssetRatingMineRequest($asset_id);
+        $request = $this->updateToolboxAssetRatingMineRequest($asset_id, $update_toolbox_asset_rating_mine_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6181,13 +6382,14 @@ class ToolboxApi
      * Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
      *
      * @param  string $asset_id (required)
+     * @param  \Crossly\Model\Toolbox\UpdateToolboxAssetRatingMineRequest $update_toolbox_asset_rating_mine_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateToolboxAssetRatingMineAsync($asset_id)
+    public function updateToolboxAssetRatingMineAsync($asset_id, $update_toolbox_asset_rating_mine_request = null)
     {
-        return $this->updateToolboxAssetRatingMineAsyncWithHttpInfo($asset_id)
+        return $this->updateToolboxAssetRatingMineAsyncWithHttpInfo($asset_id, $update_toolbox_asset_rating_mine_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6201,14 +6403,15 @@ class ToolboxApi
      * Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
      *
      * @param  string $asset_id (required)
+     * @param  \Crossly\Model\Toolbox\UpdateToolboxAssetRatingMineRequest $update_toolbox_asset_rating_mine_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateToolboxAssetRatingMineAsyncWithHttpInfo($asset_id)
+    public function updateToolboxAssetRatingMineAsyncWithHttpInfo($asset_id, $update_toolbox_asset_rating_mine_request = null)
     {
         $returnType = '\Crossly\Model\Toolbox\UpdateToolboxAssetRatingMineResponse';
-        $request = $this->updateToolboxAssetRatingMineRequest($asset_id);
+        $request = $this->updateToolboxAssetRatingMineRequest($asset_id, $update_toolbox_asset_rating_mine_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6247,11 +6450,12 @@ class ToolboxApi
      * Create request for operation 'updateToolboxAssetRatingMine'
      *
      * @param  string $asset_id (required)
+     * @param  \Crossly\Model\Toolbox\UpdateToolboxAssetRatingMineRequest $update_toolbox_asset_rating_mine_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateToolboxAssetRatingMineRequest($asset_id)
+    public function updateToolboxAssetRatingMineRequest($asset_id, $update_toolbox_asset_rating_mine_request = null)
     {
         // verify the required parameter 'asset_id' is set
         if ($asset_id === null || (is_array($asset_id) && count($asset_id) === 0)) {
@@ -6286,12 +6490,18 @@ class ToolboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_toolbox_asset_rating_mine_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_toolbox_asset_rating_mine_request));
+            } else {
+                $httpBody = $update_toolbox_asset_rating_mine_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

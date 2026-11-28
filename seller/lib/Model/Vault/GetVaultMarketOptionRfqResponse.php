@@ -210,9 +210,9 @@ class GetVaultMarketOptionRfqResponse implements ModelInterface, ArrayAccess, \J
 
     const SIDE_BUY = 'buy';
     const SIDE_SELL = 'sell';
+    const STATUS_EXPIRED = 'expired';
     const STATUS_CANCELLED = 'cancelled';
     const STATUS_OPEN = 'open';
-    const STATUS_EXPIRED = 'expired';
     const STATUS_FILLED = 'filled';
 
     /**
@@ -236,9 +236,9 @@ class GetVaultMarketOptionRfqResponse implements ModelInterface, ArrayAccess, \J
     public function getStatusAllowableValues()
     {
         return [
+            self::STATUS_EXPIRED,
             self::STATUS_CANCELLED,
             self::STATUS_OPEN,
-            self::STATUS_EXPIRED,
             self::STATUS_FILLED,
         ];
     }

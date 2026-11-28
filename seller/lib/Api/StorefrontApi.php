@@ -120,14 +120,15 @@ class StorefrontApi
      *
      * Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store.
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontHighlightRequest $create_storefront_highlight_request create_storefront_highlight_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Storefront\CreateStorefrontHighlightResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createStorefrontHighlight()
+    public function createStorefrontHighlight($create_storefront_highlight_request = null)
     {
-        list($response) = $this->createStorefrontHighlightWithHttpInfo();
+        list($response) = $this->createStorefrontHighlightWithHttpInfo($create_storefront_highlight_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class StorefrontApi
      *
      * Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store.
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontHighlightRequest $create_storefront_highlight_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Storefront\CreateStorefrontHighlightResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createStorefrontHighlightWithHttpInfo()
+    public function createStorefrontHighlightWithHttpInfo($create_storefront_highlight_request = null)
     {
-        $request = $this->createStorefrontHighlightRequest();
+        $request = $this->createStorefrontHighlightRequest($create_storefront_highlight_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class StorefrontApi
      *
      * Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store.
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontHighlightRequest $create_storefront_highlight_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createStorefrontHighlightAsync()
+    public function createStorefrontHighlightAsync($create_storefront_highlight_request = null)
     {
-        return $this->createStorefrontHighlightAsyncWithHttpInfo()
+        return $this->createStorefrontHighlightAsyncWithHttpInfo($create_storefront_highlight_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class StorefrontApi
      *
      * Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store.
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontHighlightRequest $create_storefront_highlight_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createStorefrontHighlightAsyncWithHttpInfo()
+    public function createStorefrontHighlightAsyncWithHttpInfo($create_storefront_highlight_request = null)
     {
         $returnType = '\Crossly\Model\Storefront\CreateStorefrontHighlightResponse';
-        $request = $this->createStorefrontHighlightRequest();
+        $request = $this->createStorefrontHighlightRequest($create_storefront_highlight_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,11 +416,12 @@ class StorefrontApi
     /**
      * Create request for operation 'createStorefrontHighlight'
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontHighlightRequest $create_storefront_highlight_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createStorefrontHighlightRequest()
+    public function createStorefrontHighlightRequest($create_storefront_highlight_request = null)
     {
 
         $resourcePath = '/v1/storefront/highlights';
@@ -437,12 +442,18 @@ class StorefrontApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_storefront_highlight_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_storefront_highlight_request));
+            } else {
+                $httpBody = $create_storefront_highlight_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -497,14 +508,15 @@ class StorefrontApi
      * Save stories into a highlight (appended in the order given). Each is copied, so it stays after the story expires. A story already in the highlight is skipped.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Storefront\CreateStorefrontHighlightItemRequest $create_storefront_highlight_item_request create_storefront_highlight_item_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\StorefrontHighlightResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createStorefrontHighlightItem($id)
+    public function createStorefrontHighlightItem($id, $create_storefront_highlight_item_request = null)
     {
-        list($response) = $this->createStorefrontHighlightItemWithHttpInfo($id);
+        list($response) = $this->createStorefrontHighlightItemWithHttpInfo($id, $create_storefront_highlight_item_request);
         return $response;
     }
 
@@ -514,14 +526,15 @@ class StorefrontApi
      * Save stories into a highlight (appended in the order given). Each is copied, so it stays after the story expires. A story already in the highlight is skipped.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Storefront\CreateStorefrontHighlightItemRequest $create_storefront_highlight_item_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\StorefrontHighlightResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createStorefrontHighlightItemWithHttpInfo($id)
+    public function createStorefrontHighlightItemWithHttpInfo($id, $create_storefront_highlight_item_request = null)
     {
-        $request = $this->createStorefrontHighlightItemRequest($id);
+        $request = $this->createStorefrontHighlightItemRequest($id, $create_storefront_highlight_item_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -727,13 +740,14 @@ class StorefrontApi
      * Save stories into a highlight (appended in the order given). Each is copied, so it stays after the story expires. A story already in the highlight is skipped.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Storefront\CreateStorefrontHighlightItemRequest $create_storefront_highlight_item_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createStorefrontHighlightItemAsync($id)
+    public function createStorefrontHighlightItemAsync($id, $create_storefront_highlight_item_request = null)
     {
-        return $this->createStorefrontHighlightItemAsyncWithHttpInfo($id)
+        return $this->createStorefrontHighlightItemAsyncWithHttpInfo($id, $create_storefront_highlight_item_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -747,14 +761,15 @@ class StorefrontApi
      * Save stories into a highlight (appended in the order given). Each is copied, so it stays after the story expires. A story already in the highlight is skipped.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Storefront\CreateStorefrontHighlightItemRequest $create_storefront_highlight_item_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createStorefrontHighlightItemAsyncWithHttpInfo($id)
+    public function createStorefrontHighlightItemAsyncWithHttpInfo($id, $create_storefront_highlight_item_request = null)
     {
         $returnType = '\Crossly\Model\Common\StorefrontHighlightResponse';
-        $request = $this->createStorefrontHighlightItemRequest($id);
+        $request = $this->createStorefrontHighlightItemRequest($id, $create_storefront_highlight_item_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -793,11 +808,12 @@ class StorefrontApi
      * Create request for operation 'createStorefrontHighlightItem'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Storefront\CreateStorefrontHighlightItemRequest $create_storefront_highlight_item_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createStorefrontHighlightItemRequest($id)
+    public function createStorefrontHighlightItemRequest($id, $create_storefront_highlight_item_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -832,12 +848,18 @@ class StorefrontApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_storefront_highlight_item_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_storefront_highlight_item_request));
+            } else {
+                $httpBody = $create_storefront_highlight_item_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1267,14 +1289,15 @@ class StorefrontApi
      *
      * Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config.
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontSectionRequest $create_storefront_section_request create_storefront_section_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\StorefrontSectionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createStorefrontSection()
+    public function createStorefrontSection($create_storefront_section_request = null)
     {
-        list($response) = $this->createStorefrontSectionWithHttpInfo();
+        list($response) = $this->createStorefrontSectionWithHttpInfo($create_storefront_section_request);
         return $response;
     }
 
@@ -1283,14 +1306,15 @@ class StorefrontApi
      *
      * Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config.
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontSectionRequest $create_storefront_section_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\StorefrontSectionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createStorefrontSectionWithHttpInfo()
+    public function createStorefrontSectionWithHttpInfo($create_storefront_section_request = null)
     {
-        $request = $this->createStorefrontSectionRequest();
+        $request = $this->createStorefrontSectionRequest($create_storefront_section_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1495,13 +1519,14 @@ class StorefrontApi
      *
      * Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config.
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontSectionRequest $create_storefront_section_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createStorefrontSectionAsync()
+    public function createStorefrontSectionAsync($create_storefront_section_request = null)
     {
-        return $this->createStorefrontSectionAsyncWithHttpInfo()
+        return $this->createStorefrontSectionAsyncWithHttpInfo($create_storefront_section_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1514,14 +1539,15 @@ class StorefrontApi
      *
      * Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config.
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontSectionRequest $create_storefront_section_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createStorefrontSectionAsyncWithHttpInfo()
+    public function createStorefrontSectionAsyncWithHttpInfo($create_storefront_section_request = null)
     {
         $returnType = '\Crossly\Model\Common\StorefrontSectionResponse';
-        $request = $this->createStorefrontSectionRequest();
+        $request = $this->createStorefrontSectionRequest($create_storefront_section_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1559,11 +1585,12 @@ class StorefrontApi
     /**
      * Create request for operation 'createStorefrontSection'
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontSectionRequest $create_storefront_section_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createStorefrontSectionRequest()
+    public function createStorefrontSectionRequest($create_storefront_section_request = null)
     {
 
         $resourcePath = '/v1/storefront/sections';
@@ -1584,12 +1611,18 @@ class StorefrontApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_storefront_section_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_storefront_section_request));
+            } else {
+                $httpBody = $create_storefront_section_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3918,14 +3951,15 @@ class StorefrontApi
      *
      * Publish the trade site draft (a version is kept).
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontTradeSitePublishRequest $create_storefront_trade_site_publish_request create_storefront_trade_site_publish_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\StorefrontResponse2|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createStorefrontTradeSitePublish()
+    public function createStorefrontTradeSitePublish($create_storefront_trade_site_publish_request = null)
     {
-        list($response) = $this->createStorefrontTradeSitePublishWithHttpInfo();
+        list($response) = $this->createStorefrontTradeSitePublishWithHttpInfo($create_storefront_trade_site_publish_request);
         return $response;
     }
 
@@ -3934,14 +3968,15 @@ class StorefrontApi
      *
      * Publish the trade site draft (a version is kept).
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontTradeSitePublishRequest $create_storefront_trade_site_publish_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\StorefrontResponse2|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createStorefrontTradeSitePublishWithHttpInfo()
+    public function createStorefrontTradeSitePublishWithHttpInfo($create_storefront_trade_site_publish_request = null)
     {
-        $request = $this->createStorefrontTradeSitePublishRequest();
+        $request = $this->createStorefrontTradeSitePublishRequest($create_storefront_trade_site_publish_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4146,13 +4181,14 @@ class StorefrontApi
      *
      * Publish the trade site draft (a version is kept).
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontTradeSitePublishRequest $create_storefront_trade_site_publish_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createStorefrontTradeSitePublishAsync()
+    public function createStorefrontTradeSitePublishAsync($create_storefront_trade_site_publish_request = null)
     {
-        return $this->createStorefrontTradeSitePublishAsyncWithHttpInfo()
+        return $this->createStorefrontTradeSitePublishAsyncWithHttpInfo($create_storefront_trade_site_publish_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4165,14 +4201,15 @@ class StorefrontApi
      *
      * Publish the trade site draft (a version is kept).
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontTradeSitePublishRequest $create_storefront_trade_site_publish_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createStorefrontTradeSitePublishAsyncWithHttpInfo()
+    public function createStorefrontTradeSitePublishAsyncWithHttpInfo($create_storefront_trade_site_publish_request = null)
     {
         $returnType = '\Crossly\Model\Common\StorefrontResponse2';
-        $request = $this->createStorefrontTradeSitePublishRequest();
+        $request = $this->createStorefrontTradeSitePublishRequest($create_storefront_trade_site_publish_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4210,11 +4247,12 @@ class StorefrontApi
     /**
      * Create request for operation 'createStorefrontTradeSitePublish'
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontTradeSitePublishRequest $create_storefront_trade_site_publish_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createStorefrontTradeSitePublishRequest()
+    public function createStorefrontTradeSitePublishRequest($create_storefront_trade_site_publish_request = null)
     {
 
         $resourcePath = '/v1/storefront/trade-site/publish';
@@ -4235,12 +4273,18 @@ class StorefrontApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_storefront_trade_site_publish_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_storefront_trade_site_publish_request));
+            } else {
+                $httpBody = $create_storefront_trade_site_publish_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4294,14 +4338,15 @@ class StorefrontApi
      *
      * The listings a ListingSource selects on your trade site: only items in your active wholesale catalogs (narrowed further by source.catalogIds), and how many match.
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontTradeSiteResolveRequest $create_storefront_trade_site_resolve_request create_storefront_trade_site_resolve_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Storefront\CreateStorefrontSiteResolveResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createStorefrontTradeSiteResolve()
+    public function createStorefrontTradeSiteResolve($create_storefront_trade_site_resolve_request = null)
     {
-        list($response) = $this->createStorefrontTradeSiteResolveWithHttpInfo();
+        list($response) = $this->createStorefrontTradeSiteResolveWithHttpInfo($create_storefront_trade_site_resolve_request);
         return $response;
     }
 
@@ -4310,14 +4355,15 @@ class StorefrontApi
      *
      * The listings a ListingSource selects on your trade site: only items in your active wholesale catalogs (narrowed further by source.catalogIds), and how many match.
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontTradeSiteResolveRequest $create_storefront_trade_site_resolve_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Storefront\CreateStorefrontSiteResolveResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createStorefrontTradeSiteResolveWithHttpInfo()
+    public function createStorefrontTradeSiteResolveWithHttpInfo($create_storefront_trade_site_resolve_request = null)
     {
-        $request = $this->createStorefrontTradeSiteResolveRequest();
+        $request = $this->createStorefrontTradeSiteResolveRequest($create_storefront_trade_site_resolve_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4522,13 +4568,14 @@ class StorefrontApi
      *
      * The listings a ListingSource selects on your trade site: only items in your active wholesale catalogs (narrowed further by source.catalogIds), and how many match.
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontTradeSiteResolveRequest $create_storefront_trade_site_resolve_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createStorefrontTradeSiteResolveAsync()
+    public function createStorefrontTradeSiteResolveAsync($create_storefront_trade_site_resolve_request = null)
     {
-        return $this->createStorefrontTradeSiteResolveAsyncWithHttpInfo()
+        return $this->createStorefrontTradeSiteResolveAsyncWithHttpInfo($create_storefront_trade_site_resolve_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4541,14 +4588,15 @@ class StorefrontApi
      *
      * The listings a ListingSource selects on your trade site: only items in your active wholesale catalogs (narrowed further by source.catalogIds), and how many match.
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontTradeSiteResolveRequest $create_storefront_trade_site_resolve_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createStorefrontTradeSiteResolveAsyncWithHttpInfo()
+    public function createStorefrontTradeSiteResolveAsyncWithHttpInfo($create_storefront_trade_site_resolve_request = null)
     {
         $returnType = '\Crossly\Model\Storefront\CreateStorefrontSiteResolveResponse';
-        $request = $this->createStorefrontTradeSiteResolveRequest();
+        $request = $this->createStorefrontTradeSiteResolveRequest($create_storefront_trade_site_resolve_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4586,11 +4634,12 @@ class StorefrontApi
     /**
      * Create request for operation 'createStorefrontTradeSiteResolve'
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontTradeSiteResolveRequest $create_storefront_trade_site_resolve_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createStorefrontTradeSiteResolveRequest()
+    public function createStorefrontTradeSiteResolveRequest($create_storefront_trade_site_resolve_request = null)
     {
 
         $resourcePath = '/v1/storefront/trade-site/resolve';
@@ -4611,12 +4660,18 @@ class StorefrontApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_storefront_trade_site_resolve_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_storefront_trade_site_resolve_request));
+            } else {
+                $httpBody = $create_storefront_trade_site_resolve_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4670,14 +4725,15 @@ class StorefrontApi
      *
      * Replace the trade site draft with a trade starter (trade_classic, trade_line_sheet, trade_brand_house, trade_apply_first). The current draft is kept as a version first.
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontTradeSiteStarterRequest $create_storefront_trade_site_starter_request create_storefront_trade_site_starter_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\StorefrontResponse2|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createStorefrontTradeSiteStarter()
+    public function createStorefrontTradeSiteStarter($create_storefront_trade_site_starter_request = null)
     {
-        list($response) = $this->createStorefrontTradeSiteStarterWithHttpInfo();
+        list($response) = $this->createStorefrontTradeSiteStarterWithHttpInfo($create_storefront_trade_site_starter_request);
         return $response;
     }
 
@@ -4686,14 +4742,15 @@ class StorefrontApi
      *
      * Replace the trade site draft with a trade starter (trade_classic, trade_line_sheet, trade_brand_house, trade_apply_first). The current draft is kept as a version first.
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontTradeSiteStarterRequest $create_storefront_trade_site_starter_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\StorefrontResponse2|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createStorefrontTradeSiteStarterWithHttpInfo()
+    public function createStorefrontTradeSiteStarterWithHttpInfo($create_storefront_trade_site_starter_request = null)
     {
-        $request = $this->createStorefrontTradeSiteStarterRequest();
+        $request = $this->createStorefrontTradeSiteStarterRequest($create_storefront_trade_site_starter_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4898,13 +4955,14 @@ class StorefrontApi
      *
      * Replace the trade site draft with a trade starter (trade_classic, trade_line_sheet, trade_brand_house, trade_apply_first). The current draft is kept as a version first.
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontTradeSiteStarterRequest $create_storefront_trade_site_starter_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createStorefrontTradeSiteStarterAsync()
+    public function createStorefrontTradeSiteStarterAsync($create_storefront_trade_site_starter_request = null)
     {
-        return $this->createStorefrontTradeSiteStarterAsyncWithHttpInfo()
+        return $this->createStorefrontTradeSiteStarterAsyncWithHttpInfo($create_storefront_trade_site_starter_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4917,14 +4975,15 @@ class StorefrontApi
      *
      * Replace the trade site draft with a trade starter (trade_classic, trade_line_sheet, trade_brand_house, trade_apply_first). The current draft is kept as a version first.
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontTradeSiteStarterRequest $create_storefront_trade_site_starter_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createStorefrontTradeSiteStarterAsyncWithHttpInfo()
+    public function createStorefrontTradeSiteStarterAsyncWithHttpInfo($create_storefront_trade_site_starter_request = null)
     {
         $returnType = '\Crossly\Model\Common\StorefrontResponse2';
-        $request = $this->createStorefrontTradeSiteStarterRequest();
+        $request = $this->createStorefrontTradeSiteStarterRequest($create_storefront_trade_site_starter_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4962,11 +5021,12 @@ class StorefrontApi
     /**
      * Create request for operation 'createStorefrontTradeSiteStarter'
      *
+     * @param  \Crossly\Model\Storefront\CreateStorefrontTradeSiteStarterRequest $create_storefront_trade_site_starter_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createStorefrontTradeSiteStarterRequest()
+    public function createStorefrontTradeSiteStarterRequest($create_storefront_trade_site_starter_request = null)
     {
 
         $resourcePath = '/v1/storefront/trade-site/starter';
@@ -4987,12 +5047,18 @@ class StorefrontApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_storefront_trade_site_starter_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_storefront_trade_site_starter_request));
+            } else {
+                $httpBody = $create_storefront_trade_site_starter_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -7752,7 +7818,7 @@ class StorefrontApi
     /**
      * Operation getStorefrontShipping
      *
-     * Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
+     * Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
      *
      *
      * @throws \Crossly\ApiException on non-2xx response
@@ -7768,7 +7834,7 @@ class StorefrontApi
     /**
      * Operation getStorefrontShippingWithHttpInfo
      *
-     * Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
+     * Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
      *
      *
      * @throws \Crossly\ApiException on non-2xx response
@@ -7980,7 +8046,7 @@ class StorefrontApi
     /**
      * Operation getStorefrontShippingAsync
      *
-     * Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
+     * Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
      *
      *
      * @throws \InvalidArgumentException
@@ -7999,7 +8065,7 @@ class StorefrontApi
     /**
      * Operation getStorefrontShippingAsyncWithHttpInfo
      *
-     * Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
+     * Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
      *
      *
      * @throws \InvalidArgumentException
@@ -10010,14 +10076,16 @@ class StorefrontApi
      *
      * Your stories, live and expired, newest first: what can be saved to a highlight. Paginated: pass before &#x3D; meta.nextCursor of the previous page.
      *
+     * @param  string $before before (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Storefront\ListStorefrontStoryArchiveResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listStorefrontStoryArchive()
+    public function listStorefrontStoryArchive($before = null, $limit = null)
     {
-        list($response) = $this->listStorefrontStoryArchiveWithHttpInfo();
+        list($response) = $this->listStorefrontStoryArchiveWithHttpInfo($before, $limit);
         return $response;
     }
 
@@ -10026,14 +10094,16 @@ class StorefrontApi
      *
      * Your stories, live and expired, newest first: what can be saved to a highlight. Paginated: pass before &#x3D; meta.nextCursor of the previous page.
      *
+     * @param  string $before (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Storefront\ListStorefrontStoryArchiveResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listStorefrontStoryArchiveWithHttpInfo()
+    public function listStorefrontStoryArchiveWithHttpInfo($before = null, $limit = null)
     {
-        $request = $this->listStorefrontStoryArchiveRequest();
+        $request = $this->listStorefrontStoryArchiveRequest($before, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10238,13 +10308,15 @@ class StorefrontApi
      *
      * Your stories, live and expired, newest first: what can be saved to a highlight. Paginated: pass before &#x3D; meta.nextCursor of the previous page.
      *
+     * @param  string $before (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listStorefrontStoryArchiveAsync()
+    public function listStorefrontStoryArchiveAsync($before = null, $limit = null)
     {
-        return $this->listStorefrontStoryArchiveAsyncWithHttpInfo()
+        return $this->listStorefrontStoryArchiveAsyncWithHttpInfo($before, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10257,14 +10329,16 @@ class StorefrontApi
      *
      * Your stories, live and expired, newest first: what can be saved to a highlight. Paginated: pass before &#x3D; meta.nextCursor of the previous page.
      *
+     * @param  string $before (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listStorefrontStoryArchiveAsyncWithHttpInfo()
+    public function listStorefrontStoryArchiveAsyncWithHttpInfo($before = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Storefront\ListStorefrontStoryArchiveResponse';
-        $request = $this->listStorefrontStoryArchiveRequest();
+        $request = $this->listStorefrontStoryArchiveRequest($before, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -10302,11 +10376,13 @@ class StorefrontApi
     /**
      * Create request for operation 'listStorefrontStoryArchive'
      *
+     * @param  string $before (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listStorefrontStoryArchiveRequest()
+    public function listStorefrontStoryArchiveRequest($before = null, $limit = null)
     {
 
         $resourcePath = '/v1/storefront/stories/archive';
@@ -10316,6 +10392,28 @@ class StorefrontApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($before !== null) {
+            if('form' === 'form' && is_array($before)) {
+                foreach($before as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['before'] = $before;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -10386,14 +10484,15 @@ class StorefrontApi
      *
      * Update your storefront design. Omitted fields are unchanged, null clears. published&#x3D;false keeps the design as a draft and buyers see the standard storefront.
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontRequest $update_storefront_request update_storefront_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Storefront\GetStorefrontResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateStorefront()
+    public function updateStorefront($update_storefront_request = null)
     {
-        list($response) = $this->updateStorefrontWithHttpInfo();
+        list($response) = $this->updateStorefrontWithHttpInfo($update_storefront_request);
         return $response;
     }
 
@@ -10402,14 +10501,15 @@ class StorefrontApi
      *
      * Update your storefront design. Omitted fields are unchanged, null clears. published&#x3D;false keeps the design as a draft and buyers see the standard storefront.
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontRequest $update_storefront_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Storefront\GetStorefrontResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateStorefrontWithHttpInfo()
+    public function updateStorefrontWithHttpInfo($update_storefront_request = null)
     {
-        $request = $this->updateStorefrontRequest();
+        $request = $this->updateStorefrontRequest($update_storefront_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10614,13 +10714,14 @@ class StorefrontApi
      *
      * Update your storefront design. Omitted fields are unchanged, null clears. published&#x3D;false keeps the design as a draft and buyers see the standard storefront.
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontRequest $update_storefront_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontAsync()
+    public function updateStorefrontAsync($update_storefront_request = null)
     {
-        return $this->updateStorefrontAsyncWithHttpInfo()
+        return $this->updateStorefrontAsyncWithHttpInfo($update_storefront_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10633,14 +10734,15 @@ class StorefrontApi
      *
      * Update your storefront design. Omitted fields are unchanged, null clears. published&#x3D;false keeps the design as a draft and buyers see the standard storefront.
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontRequest $update_storefront_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontAsyncWithHttpInfo()
+    public function updateStorefrontAsyncWithHttpInfo($update_storefront_request = null)
     {
         $returnType = '\Crossly\Model\Storefront\GetStorefrontResponse';
-        $request = $this->updateStorefrontRequest();
+        $request = $this->updateStorefrontRequest($update_storefront_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -10678,11 +10780,12 @@ class StorefrontApi
     /**
      * Create request for operation 'updateStorefront'
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontRequest $update_storefront_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateStorefrontRequest()
+    public function updateStorefrontRequest($update_storefront_request = null)
     {
 
         $resourcePath = '/v1/storefront';
@@ -10703,12 +10806,18 @@ class StorefrontApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_storefront_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_storefront_request));
+            } else {
+                $httpBody = $update_storefront_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -10763,14 +10872,15 @@ class StorefrontApi
      * Rename a highlight or change its cover (coverUrl null &#x3D; use the first story).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontHighlightRequest $update_storefront_highlight_request update_storefront_highlight_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\StorefrontHighlightResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateStorefrontHighlight($id)
+    public function updateStorefrontHighlight($id, $update_storefront_highlight_request = null)
     {
-        list($response) = $this->updateStorefrontHighlightWithHttpInfo($id);
+        list($response) = $this->updateStorefrontHighlightWithHttpInfo($id, $update_storefront_highlight_request);
         return $response;
     }
 
@@ -10780,14 +10890,15 @@ class StorefrontApi
      * Rename a highlight or change its cover (coverUrl null &#x3D; use the first story).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontHighlightRequest $update_storefront_highlight_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\StorefrontHighlightResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateStorefrontHighlightWithHttpInfo($id)
+    public function updateStorefrontHighlightWithHttpInfo($id, $update_storefront_highlight_request = null)
     {
-        $request = $this->updateStorefrontHighlightRequest($id);
+        $request = $this->updateStorefrontHighlightRequest($id, $update_storefront_highlight_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10993,13 +11104,14 @@ class StorefrontApi
      * Rename a highlight or change its cover (coverUrl null &#x3D; use the first story).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontHighlightRequest $update_storefront_highlight_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontHighlightAsync($id)
+    public function updateStorefrontHighlightAsync($id, $update_storefront_highlight_request = null)
     {
-        return $this->updateStorefrontHighlightAsyncWithHttpInfo($id)
+        return $this->updateStorefrontHighlightAsyncWithHttpInfo($id, $update_storefront_highlight_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11013,14 +11125,15 @@ class StorefrontApi
      * Rename a highlight or change its cover (coverUrl null &#x3D; use the first story).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontHighlightRequest $update_storefront_highlight_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontHighlightAsyncWithHttpInfo($id)
+    public function updateStorefrontHighlightAsyncWithHttpInfo($id, $update_storefront_highlight_request = null)
     {
         $returnType = '\Crossly\Model\Common\StorefrontHighlightResponse';
-        $request = $this->updateStorefrontHighlightRequest($id);
+        $request = $this->updateStorefrontHighlightRequest($id, $update_storefront_highlight_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11059,11 +11172,12 @@ class StorefrontApi
      * Create request for operation 'updateStorefrontHighlight'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontHighlightRequest $update_storefront_highlight_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateStorefrontHighlightRequest($id)
+    public function updateStorefrontHighlightRequest($id, $update_storefront_highlight_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -11098,12 +11212,18 @@ class StorefrontApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_storefront_highlight_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_storefront_highlight_request));
+            } else {
+                $httpBody = $update_storefront_highlight_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -11158,14 +11278,15 @@ class StorefrontApi
      * Set the order of a highlight’s saved stories: every item id, first to last.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request create_listing_by_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\StorefrontHighlightResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateStorefrontHighlightItemOrder($id)
+    public function updateStorefrontHighlightItemOrder($id, $create_listing_by_id_request = null)
     {
-        list($response) = $this->updateStorefrontHighlightItemOrderWithHttpInfo($id);
+        list($response) = $this->updateStorefrontHighlightItemOrderWithHttpInfo($id, $create_listing_by_id_request);
         return $response;
     }
 
@@ -11175,14 +11296,15 @@ class StorefrontApi
      * Set the order of a highlight’s saved stories: every item id, first to last.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\StorefrontHighlightResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateStorefrontHighlightItemOrderWithHttpInfo($id)
+    public function updateStorefrontHighlightItemOrderWithHttpInfo($id, $create_listing_by_id_request = null)
     {
-        $request = $this->updateStorefrontHighlightItemOrderRequest($id);
+        $request = $this->updateStorefrontHighlightItemOrderRequest($id, $create_listing_by_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11388,13 +11510,14 @@ class StorefrontApi
      * Set the order of a highlight’s saved stories: every item id, first to last.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontHighlightItemOrderAsync($id)
+    public function updateStorefrontHighlightItemOrderAsync($id, $create_listing_by_id_request = null)
     {
-        return $this->updateStorefrontHighlightItemOrderAsyncWithHttpInfo($id)
+        return $this->updateStorefrontHighlightItemOrderAsyncWithHttpInfo($id, $create_listing_by_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11408,14 +11531,15 @@ class StorefrontApi
      * Set the order of a highlight’s saved stories: every item id, first to last.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontHighlightItemOrderAsyncWithHttpInfo($id)
+    public function updateStorefrontHighlightItemOrderAsyncWithHttpInfo($id, $create_listing_by_id_request = null)
     {
         $returnType = '\Crossly\Model\Common\StorefrontHighlightResponse';
-        $request = $this->updateStorefrontHighlightItemOrderRequest($id);
+        $request = $this->updateStorefrontHighlightItemOrderRequest($id, $create_listing_by_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11454,11 +11578,12 @@ class StorefrontApi
      * Create request for operation 'updateStorefrontHighlightItemOrder'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateStorefrontHighlightItemOrderRequest($id)
+    public function updateStorefrontHighlightItemOrderRequest($id, $create_listing_by_id_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -11493,12 +11618,18 @@ class StorefrontApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_by_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_by_id_request));
+            } else {
+                $httpBody = $create_listing_by_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -11552,14 +11683,15 @@ class StorefrontApi
      *
      * Set the highlight order in one call: every highlight id, first to last.
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request create_listing_by_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Storefront\ListStorefrontHighlightsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateStorefrontHighlightOrder()
+    public function updateStorefrontHighlightOrder($create_listing_by_id_request = null)
     {
-        list($response) = $this->updateStorefrontHighlightOrderWithHttpInfo();
+        list($response) = $this->updateStorefrontHighlightOrderWithHttpInfo($create_listing_by_id_request);
         return $response;
     }
 
@@ -11568,14 +11700,15 @@ class StorefrontApi
      *
      * Set the highlight order in one call: every highlight id, first to last.
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Storefront\ListStorefrontHighlightsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateStorefrontHighlightOrderWithHttpInfo()
+    public function updateStorefrontHighlightOrderWithHttpInfo($create_listing_by_id_request = null)
     {
-        $request = $this->updateStorefrontHighlightOrderRequest();
+        $request = $this->updateStorefrontHighlightOrderRequest($create_listing_by_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11780,13 +11913,14 @@ class StorefrontApi
      *
      * Set the highlight order in one call: every highlight id, first to last.
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontHighlightOrderAsync()
+    public function updateStorefrontHighlightOrderAsync($create_listing_by_id_request = null)
     {
-        return $this->updateStorefrontHighlightOrderAsyncWithHttpInfo()
+        return $this->updateStorefrontHighlightOrderAsyncWithHttpInfo($create_listing_by_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11799,14 +11933,15 @@ class StorefrontApi
      *
      * Set the highlight order in one call: every highlight id, first to last.
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontHighlightOrderAsyncWithHttpInfo()
+    public function updateStorefrontHighlightOrderAsyncWithHttpInfo($create_listing_by_id_request = null)
     {
         $returnType = '\Crossly\Model\Storefront\ListStorefrontHighlightsResponse';
-        $request = $this->updateStorefrontHighlightOrderRequest();
+        $request = $this->updateStorefrontHighlightOrderRequest($create_listing_by_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11844,11 +11979,12 @@ class StorefrontApi
     /**
      * Create request for operation 'updateStorefrontHighlightOrder'
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateStorefrontHighlightOrderRequest()
+    public function updateStorefrontHighlightOrderRequest($create_listing_by_id_request = null)
     {
 
         $resourcePath = '/v1/storefront/highlights/order';
@@ -11869,12 +12005,18 @@ class StorefrontApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_by_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_by_id_request));
+            } else {
+                $httpBody = $create_listing_by_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -12305,14 +12447,15 @@ class StorefrontApi
      * Rename, show/hide, refill (listings shelves) or reconfigure a section.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontSectionRequest $update_storefront_section_request update_storefront_section_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\StorefrontSectionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateStorefrontSection($id)
+    public function updateStorefrontSection($id, $update_storefront_section_request = null)
     {
-        list($response) = $this->updateStorefrontSectionWithHttpInfo($id);
+        list($response) = $this->updateStorefrontSectionWithHttpInfo($id, $update_storefront_section_request);
         return $response;
     }
 
@@ -12322,14 +12465,15 @@ class StorefrontApi
      * Rename, show/hide, refill (listings shelves) or reconfigure a section.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontSectionRequest $update_storefront_section_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\StorefrontSectionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateStorefrontSectionWithHttpInfo($id)
+    public function updateStorefrontSectionWithHttpInfo($id, $update_storefront_section_request = null)
     {
-        $request = $this->updateStorefrontSectionRequest($id);
+        $request = $this->updateStorefrontSectionRequest($id, $update_storefront_section_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -12535,13 +12679,14 @@ class StorefrontApi
      * Rename, show/hide, refill (listings shelves) or reconfigure a section.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontSectionRequest $update_storefront_section_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontSectionAsync($id)
+    public function updateStorefrontSectionAsync($id, $update_storefront_section_request = null)
     {
-        return $this->updateStorefrontSectionAsyncWithHttpInfo($id)
+        return $this->updateStorefrontSectionAsyncWithHttpInfo($id, $update_storefront_section_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -12555,14 +12700,15 @@ class StorefrontApi
      * Rename, show/hide, refill (listings shelves) or reconfigure a section.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontSectionRequest $update_storefront_section_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontSectionAsyncWithHttpInfo($id)
+    public function updateStorefrontSectionAsyncWithHttpInfo($id, $update_storefront_section_request = null)
     {
         $returnType = '\Crossly\Model\Common\StorefrontSectionResponse';
-        $request = $this->updateStorefrontSectionRequest($id);
+        $request = $this->updateStorefrontSectionRequest($id, $update_storefront_section_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -12601,11 +12747,12 @@ class StorefrontApi
      * Create request for operation 'updateStorefrontSection'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontSectionRequest $update_storefront_section_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateStorefrontSectionRequest($id)
+    public function updateStorefrontSectionRequest($id, $update_storefront_section_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -12640,12 +12787,18 @@ class StorefrontApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_storefront_section_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_storefront_section_request));
+            } else {
+                $httpBody = $update_storefront_section_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -12699,14 +12852,15 @@ class StorefrontApi
      *
      * Set the section order in one atomic call: every section id, top to bottom.
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request create_listing_by_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\StorefrontResponse4|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateStorefrontSectionReorder()
+    public function updateStorefrontSectionReorder($create_listing_by_id_request)
     {
-        list($response) = $this->updateStorefrontSectionReorderWithHttpInfo();
+        list($response) = $this->updateStorefrontSectionReorderWithHttpInfo($create_listing_by_id_request);
         return $response;
     }
 
@@ -12715,14 +12869,15 @@ class StorefrontApi
      *
      * Set the section order in one atomic call: every section id, top to bottom.
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\StorefrontResponse4|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateStorefrontSectionReorderWithHttpInfo()
+    public function updateStorefrontSectionReorderWithHttpInfo($create_listing_by_id_request)
     {
-        $request = $this->updateStorefrontSectionReorderRequest();
+        $request = $this->updateStorefrontSectionReorderRequest($create_listing_by_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -12927,13 +13082,14 @@ class StorefrontApi
      *
      * Set the section order in one atomic call: every section id, top to bottom.
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontSectionReorderAsync()
+    public function updateStorefrontSectionReorderAsync($create_listing_by_id_request)
     {
-        return $this->updateStorefrontSectionReorderAsyncWithHttpInfo()
+        return $this->updateStorefrontSectionReorderAsyncWithHttpInfo($create_listing_by_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -12946,14 +13102,15 @@ class StorefrontApi
      *
      * Set the section order in one atomic call: every section id, top to bottom.
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontSectionReorderAsyncWithHttpInfo()
+    public function updateStorefrontSectionReorderAsyncWithHttpInfo($create_listing_by_id_request)
     {
         $returnType = '\Crossly\Model\Common\StorefrontResponse4';
-        $request = $this->updateStorefrontSectionReorderRequest();
+        $request = $this->updateStorefrontSectionReorderRequest($create_listing_by_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -12991,12 +13148,19 @@ class StorefrontApi
     /**
      * Create request for operation 'updateStorefrontSectionReorder'
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateStorefrontSectionReorderRequest()
+    public function updateStorefrontSectionReorderRequest($create_listing_by_id_request)
     {
+        // verify the required parameter 'create_listing_by_id_request' is set
+        if ($create_listing_by_id_request === null || (is_array($create_listing_by_id_request) && count($create_listing_by_id_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_listing_by_id_request when calling updateStorefrontSectionReorder'
+            );
+        }
 
         $resourcePath = '/v1/storefront/sections/reorder';
         $formParams = [];
@@ -13016,12 +13180,18 @@ class StorefrontApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_by_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_by_id_request));
+            } else {
+                $httpBody = $create_listing_by_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -13073,32 +13243,34 @@ class StorefrontApi
     /**
      * Operation updateStorefrontShipping
      *
-     * Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
+     * Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontShippingRequest $update_storefront_shipping_request update_storefront_shipping_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Storefront\GetStorefrontShippingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateStorefrontShipping()
+    public function updateStorefrontShipping($update_storefront_shipping_request)
     {
-        list($response) = $this->updateStorefrontShippingWithHttpInfo();
+        list($response) = $this->updateStorefrontShippingWithHttpInfo($update_storefront_shipping_request);
         return $response;
     }
 
     /**
      * Operation updateStorefrontShippingWithHttpInfo
      *
-     * Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
+     * Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontShippingRequest $update_storefront_shipping_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Storefront\GetStorefrontShippingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateStorefrontShippingWithHttpInfo()
+    public function updateStorefrontShippingWithHttpInfo($update_storefront_shipping_request)
     {
-        $request = $this->updateStorefrontShippingRequest();
+        $request = $this->updateStorefrontShippingRequest($update_storefront_shipping_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -13301,15 +13473,16 @@ class StorefrontApi
     /**
      * Operation updateStorefrontShippingAsync
      *
-     * Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
+     * Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontShippingRequest $update_storefront_shipping_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontShippingAsync()
+    public function updateStorefrontShippingAsync($update_storefront_shipping_request)
     {
-        return $this->updateStorefrontShippingAsyncWithHttpInfo()
+        return $this->updateStorefrontShippingAsyncWithHttpInfo($update_storefront_shipping_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -13320,16 +13493,17 @@ class StorefrontApi
     /**
      * Operation updateStorefrontShippingAsyncWithHttpInfo
      *
-     * Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
+     * Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontShippingRequest $update_storefront_shipping_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontShippingAsyncWithHttpInfo()
+    public function updateStorefrontShippingAsyncWithHttpInfo($update_storefront_shipping_request)
     {
         $returnType = '\Crossly\Model\Storefront\GetStorefrontShippingResponse';
-        $request = $this->updateStorefrontShippingRequest();
+        $request = $this->updateStorefrontShippingRequest($update_storefront_shipping_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -13367,12 +13541,19 @@ class StorefrontApi
     /**
      * Create request for operation 'updateStorefrontShipping'
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontShippingRequest $update_storefront_shipping_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateStorefrontShippingRequest()
+    public function updateStorefrontShippingRequest($update_storefront_shipping_request)
     {
+        // verify the required parameter 'update_storefront_shipping_request' is set
+        if ($update_storefront_shipping_request === null || (is_array($update_storefront_shipping_request) && count($update_storefront_shipping_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_storefront_shipping_request when calling updateStorefrontShipping'
+            );
+        }
 
         $resourcePath = '/v1/storefront/shipping';
         $formParams = [];
@@ -13392,12 +13573,18 @@ class StorefrontApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_storefront_shipping_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_storefront_shipping_request));
+            } else {
+                $httpBody = $update_storefront_shipping_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -14203,14 +14390,15 @@ class StorefrontApi
      *
      * Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontTradeSiteDraftRequest $update_storefront_trade_site_draft_request update_storefront_trade_site_draft_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\StorefrontResponse2|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateStorefrontTradeSiteDraft()
+    public function updateStorefrontTradeSiteDraft($update_storefront_trade_site_draft_request = null)
     {
-        list($response) = $this->updateStorefrontTradeSiteDraftWithHttpInfo();
+        list($response) = $this->updateStorefrontTradeSiteDraftWithHttpInfo($update_storefront_trade_site_draft_request);
         return $response;
     }
 
@@ -14219,14 +14407,15 @@ class StorefrontApi
      *
      * Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontTradeSiteDraftRequest $update_storefront_trade_site_draft_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\StorefrontResponse2|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateStorefrontTradeSiteDraftWithHttpInfo()
+    public function updateStorefrontTradeSiteDraftWithHttpInfo($update_storefront_trade_site_draft_request = null)
     {
-        $request = $this->updateStorefrontTradeSiteDraftRequest();
+        $request = $this->updateStorefrontTradeSiteDraftRequest($update_storefront_trade_site_draft_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -14431,13 +14620,14 @@ class StorefrontApi
      *
      * Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontTradeSiteDraftRequest $update_storefront_trade_site_draft_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontTradeSiteDraftAsync()
+    public function updateStorefrontTradeSiteDraftAsync($update_storefront_trade_site_draft_request = null)
     {
-        return $this->updateStorefrontTradeSiteDraftAsyncWithHttpInfo()
+        return $this->updateStorefrontTradeSiteDraftAsyncWithHttpInfo($update_storefront_trade_site_draft_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -14450,14 +14640,15 @@ class StorefrontApi
      *
      * Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontTradeSiteDraftRequest $update_storefront_trade_site_draft_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontTradeSiteDraftAsyncWithHttpInfo()
+    public function updateStorefrontTradeSiteDraftAsyncWithHttpInfo($update_storefront_trade_site_draft_request = null)
     {
         $returnType = '\Crossly\Model\Common\StorefrontResponse2';
-        $request = $this->updateStorefrontTradeSiteDraftRequest();
+        $request = $this->updateStorefrontTradeSiteDraftRequest($update_storefront_trade_site_draft_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -14495,11 +14686,12 @@ class StorefrontApi
     /**
      * Create request for operation 'updateStorefrontTradeSiteDraft'
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontTradeSiteDraftRequest $update_storefront_trade_site_draft_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateStorefrontTradeSiteDraftRequest()
+    public function updateStorefrontTradeSiteDraftRequest($update_storefront_trade_site_draft_request = null)
     {
 
         $resourcePath = '/v1/storefront/trade-site/draft';
@@ -14520,12 +14712,18 @@ class StorefrontApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_storefront_trade_site_draft_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_storefront_trade_site_draft_request));
+            } else {
+                $httpBody = $update_storefront_trade_site_draft_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -14579,14 +14777,15 @@ class StorefrontApi
      *
      * Switch the trade site on (needs a publish first) or off.
      *
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request enabled_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\StorefrontResponse3|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateStorefrontTradeSiteEnabled()
+    public function updateStorefrontTradeSiteEnabled($enabled_request = null)
     {
-        list($response) = $this->updateStorefrontTradeSiteEnabledWithHttpInfo();
+        list($response) = $this->updateStorefrontTradeSiteEnabledWithHttpInfo($enabled_request);
         return $response;
     }
 
@@ -14595,14 +14794,15 @@ class StorefrontApi
      *
      * Switch the trade site on (needs a publish first) or off.
      *
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\StorefrontResponse3|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateStorefrontTradeSiteEnabledWithHttpInfo()
+    public function updateStorefrontTradeSiteEnabledWithHttpInfo($enabled_request = null)
     {
-        $request = $this->updateStorefrontTradeSiteEnabledRequest();
+        $request = $this->updateStorefrontTradeSiteEnabledRequest($enabled_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -14807,13 +15007,14 @@ class StorefrontApi
      *
      * Switch the trade site on (needs a publish first) or off.
      *
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontTradeSiteEnabledAsync()
+    public function updateStorefrontTradeSiteEnabledAsync($enabled_request = null)
     {
-        return $this->updateStorefrontTradeSiteEnabledAsyncWithHttpInfo()
+        return $this->updateStorefrontTradeSiteEnabledAsyncWithHttpInfo($enabled_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -14826,14 +15027,15 @@ class StorefrontApi
      *
      * Switch the trade site on (needs a publish first) or off.
      *
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontTradeSiteEnabledAsyncWithHttpInfo()
+    public function updateStorefrontTradeSiteEnabledAsyncWithHttpInfo($enabled_request = null)
     {
         $returnType = '\Crossly\Model\Common\StorefrontResponse3';
-        $request = $this->updateStorefrontTradeSiteEnabledRequest();
+        $request = $this->updateStorefrontTradeSiteEnabledRequest($enabled_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -14871,11 +15073,12 @@ class StorefrontApi
     /**
      * Create request for operation 'updateStorefrontTradeSiteEnabled'
      *
+     * @param  \Crossly\Model\Common\EnabledRequest $enabled_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateStorefrontTradeSiteEnabledRequest()
+    public function updateStorefrontTradeSiteEnabledRequest($enabled_request = null)
     {
 
         $resourcePath = '/v1/storefront/trade-site/enabled';
@@ -14896,12 +15099,18 @@ class StorefrontApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($enabled_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($enabled_request));
+            } else {
+                $httpBody = $enabled_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -14955,14 +15164,15 @@ class StorefrontApi
      *
      * Who sees the trade site: public (everyone, with prices), prices_private (everyone, prices for approved buyers) or approved_only (approved buyers; others get the apply page).
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontTradeSiteGatingRequest $update_storefront_trade_site_gating_request update_storefront_trade_site_gating_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\StorefrontResponse3|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateStorefrontTradeSiteGating()
+    public function updateStorefrontTradeSiteGating($update_storefront_trade_site_gating_request = null)
     {
-        list($response) = $this->updateStorefrontTradeSiteGatingWithHttpInfo();
+        list($response) = $this->updateStorefrontTradeSiteGatingWithHttpInfo($update_storefront_trade_site_gating_request);
         return $response;
     }
 
@@ -14971,14 +15181,15 @@ class StorefrontApi
      *
      * Who sees the trade site: public (everyone, with prices), prices_private (everyone, prices for approved buyers) or approved_only (approved buyers; others get the apply page).
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontTradeSiteGatingRequest $update_storefront_trade_site_gating_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\StorefrontResponse3|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateStorefrontTradeSiteGatingWithHttpInfo()
+    public function updateStorefrontTradeSiteGatingWithHttpInfo($update_storefront_trade_site_gating_request = null)
     {
-        $request = $this->updateStorefrontTradeSiteGatingRequest();
+        $request = $this->updateStorefrontTradeSiteGatingRequest($update_storefront_trade_site_gating_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -15183,13 +15394,14 @@ class StorefrontApi
      *
      * Who sees the trade site: public (everyone, with prices), prices_private (everyone, prices for approved buyers) or approved_only (approved buyers; others get the apply page).
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontTradeSiteGatingRequest $update_storefront_trade_site_gating_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontTradeSiteGatingAsync()
+    public function updateStorefrontTradeSiteGatingAsync($update_storefront_trade_site_gating_request = null)
     {
-        return $this->updateStorefrontTradeSiteGatingAsyncWithHttpInfo()
+        return $this->updateStorefrontTradeSiteGatingAsyncWithHttpInfo($update_storefront_trade_site_gating_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -15202,14 +15414,15 @@ class StorefrontApi
      *
      * Who sees the trade site: public (everyone, with prices), prices_private (everyone, prices for approved buyers) or approved_only (approved buyers; others get the apply page).
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontTradeSiteGatingRequest $update_storefront_trade_site_gating_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStorefrontTradeSiteGatingAsyncWithHttpInfo()
+    public function updateStorefrontTradeSiteGatingAsyncWithHttpInfo($update_storefront_trade_site_gating_request = null)
     {
         $returnType = '\Crossly\Model\Common\StorefrontResponse3';
-        $request = $this->updateStorefrontTradeSiteGatingRequest();
+        $request = $this->updateStorefrontTradeSiteGatingRequest($update_storefront_trade_site_gating_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -15247,11 +15460,12 @@ class StorefrontApi
     /**
      * Create request for operation 'updateStorefrontTradeSiteGating'
      *
+     * @param  \Crossly\Model\Storefront\UpdateStorefrontTradeSiteGatingRequest $update_storefront_trade_site_gating_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateStorefrontTradeSiteGatingRequest()
+    public function updateStorefrontTradeSiteGatingRequest($update_storefront_trade_site_gating_request = null)
     {
 
         $resourcePath = '/v1/storefront/trade-site/gating';
@@ -15272,12 +15486,18 @@ class StorefrontApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_storefront_trade_site_gating_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_storefront_trade_site_gating_request));
+            } else {
+                $httpBody = $update_storefront_trade_site_gating_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

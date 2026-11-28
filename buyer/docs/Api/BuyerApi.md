@@ -47,6 +47,7 @@ Method | HTTP request | Description
 [**createBuyerListingSplit()**](BuyerApi.md#createBuyerListingSplit) | **POST** /v1/buyer/listings/{slug}/split | Split a purchase: one pay link per person; nobody is charged until all have paid.
 [**createBuyerListingSubscribe()**](BuyerApi.md#createBuyerListingSubscribe) | **POST** /v1/buyer/listings/{slug}/subscribe | Subscribe &amp; save: a standing order charged to your saved card every interval. Checked against this key’s spending controls; send an Idempotency-Key.
 [**createBuyerListingTryOn()**](BuyerApi.md#createBuyerListingTryOn) | **POST** /v1/buyer/listings/{slug}/try-on | Render an AI try-on of this listing on the buyer’s own photo (base64 &#x60;photo&#x60;, or &#x60;reuseLastPhoto&#x60;). &#x60;confirmSelfAdult&#x60; must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
+[**createBuyerLoyaltyRewardRedeem()**](BuyerApi.md#createBuyerLoyaltyRewardRedeem) | **POST** /v1/buyer/loyalty/{clubId}/rewards/{rewardId}/redeem | Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
 [**createBuyerMarketBid()**](BuyerApi.md#createBuyerMarketBid) | **POST** /v1/buyer/market/bids | Place a fixed-price market bid. SPENDS MONEY: it fills against the lowest ask at or under your price and charges your saved card (plus the fast-ship premium when fastShip is set and it fills from vault stock). deliverTo vault keeps it in your Crossly vault; gradeWith sends a raw card to a Grading run first. Checked against this key’s spending controls; send an Idempotency-Key.
 [**createBuyerMarketWatch()**](BuyerApi.md#createBuyerMarketWatch) | **POST** /v1/buyer/market/watches | Watch a market variant: alert at or below a price, or on any drop.
 [**createBuyerOffer()**](BuyerApi.md#createBuyerOffer) | **POST** /v1/buyer/offers | Offer a price on a listing.
@@ -137,7 +138,7 @@ Method | HTTP request | Description
 [**getBuyerCase()**](BuyerApi.md#getBuyerCase) | **GET** /v1/buyer/cases/{id} | One case — its state, the message thread, and the return parcel if there is one.
 [**getBuyerCatalogListingMySize()**](BuyerApi.md#getBuyerCatalogListingMySize) | **GET** /v1/buyer/catalog/listings/{slug}/my-size | This item against your size: the size you keep in this kind of item (and in this brand), whether this one is your size, smaller or larger, a warning if this brand and size ran small or large on you before, and how other buyers say the brand runs. null for an unsized item.
 [**getBuyerCatalogListingPrice()**](BuyerApi.md#getBuyerCatalogListingPrice) | **GET** /v1/buyer/catalog/listings/{slug}/price | The price today. When the seller has the same item live on another marketplace for less, this IS that price (&#x60;priceMatch&#x60; says where from), and &#x60;lowestAnywhere&#x60; lists the marketplaces it is guaranteed not to be cheaper on. &#x60;priceCheck&#x60; rates it against real sales of the same catalog item in the same condition over the last 180 days (great / good / fair / high, with the median and middle-half range in cents); null until there are 3+ sales from 2+ sellers.
-[**getBuyerCatalogListingRental()**](BuyerApi.md#getBuyerCatalogListingRental) | **GET** /v1/buyer/catalog/listings/{slug}/rental | Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+[**getBuyerCatalogListingRental()**](BuyerApi.md#getBuyerCatalogListingRental) | **GET** /v1/buyer/catalog/listings/{slug}/rental | Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and &#x60;policy&#x60;: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
 [**getBuyerCheckoutUsdc()**](BuyerApi.md#getBuyerCheckoutUsdc) | **GET** /v1/buyer/checkout/usdc | Whether Crossly takes USDC (Stripe stablecoin payments: Solana, Ethereum, Base, Polygon), and its per-order limit. Paying needs the buyer’s wallet, so it happens in the browser checkout, never unattended.
 [**getBuyerCollectionOffer()**](BuyerApi.md#getBuyerCollectionOffer) | **GET** /v1/buyer/collection/{id}/offer | What an item in your collection would fetch now: the top open bid on the market for the same variant, condition and grade, and Crossly’s instant offer in store credit when that is switched on (a quote valid for a limited time).
 [**getBuyerCollectionSet()**](BuyerApi.md#getBuyerCollectionSet) | **GET** /v1/buyer/collection/sets/{category}/{brand}/{model} | One set: every piece (owned or missing, with its lowest ask on the market), what completing it would cost now, and the leaderboard of collectors who opted in, with your rank.
@@ -147,7 +148,9 @@ Method | HTTP request | Description
 [**getBuyerEvent()**](BuyerApi.md#getBuyerEvent) | **GET** /v1/buyer/events/{slug} | A seller event: schedule, location, host, linked listings, live show, promo code, RSVP counts and your own RSVP.
 [**getBuyerFitVocabulary()**](BuyerApi.md#getBuyerFitVocabulary) | **GET** /v1/buyer/fit/vocabulary | Garment kinds and the measurements each takes.
 [**getBuyerGiftFinderOption()**](BuyerApi.md#getBuyerGiftFinderOption) | **GET** /v1/buyer/gift-finder/options | The gift finder’s questions: recipients, interests, budgets.
+[**getBuyerGroupBuyShareLink()**](BuyerApi.md#getBuyerGroupBuyShareLink) | **GET** /v1/buyer/group-buys/{id}/share-link | Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
 [**getBuyerHome()**](BuyerApi.md#getBuyerHome) | **GET** /v1/buyer/home | Your home in Crossly World (made on first read).
+[**getBuyerHomePet()**](BuyerApi.md#getBuyerHomePet) | **GET** /v1/buyer/home/pets | Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
 [**getBuyerHomePlaceable()**](BuyerApi.md#getBuyerHomePlaceable) | **GET** /v1/buyer/home/placeable | What you could place in your home: your items and delivered furniture.
 [**getBuyerImpact()**](BuyerApi.md#getBuyerImpact) | **GET** /v1/buyer/impact | The sourced footprint your secondhand purchases avoided.
 [**getBuyerLayaway()**](BuyerApi.md#getBuyerLayaway) | **GET** /v1/buyer/layaways/{id} | One layaway and its schedule.
@@ -162,6 +165,7 @@ Method | HTTP request | Description
 [**getBuyerListingSubscribeOffer()**](BuyerApi.md#getBuyerListingSubscribeOffer) | **GET** /v1/buyer/listings/{slug}/subscribe-offer | The subscribe &amp; save discount and intervals on a listing; null when the seller has none.
 [**getBuyerListingTryOn()**](BuyerApi.md#getBuyerListingTryOn) | **GET** /v1/buyer/listings/{slug}/try-on | Whether an AI try-on is offered for this listing (a wearable with a photo) and whether the image model is configured.
 [**getBuyerLiveStreamAuction()**](BuyerApi.md#getBuyerLiveStreamAuction) | **GET** /v1/buyer/live-streams/{id}/auction | The auction running on a live stream right now, if any. Bid on it by its &#x60;slug&#x60; at POST /v1/buyer/auctions/:slug/bids.
+[**getBuyerLoyaltyReward()**](BuyerApi.md#getBuyerLoyaltyReward) | **GET** /v1/buyer/loyalty/{clubId}/rewards | A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
 [**getBuyerMarketPurchaseOption()**](BuyerApi.md#getBuyerMarketPurchaseOption) | **GET** /v1/buyer/market/purchase-options | Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
 [**getBuyerOrderEligibility()**](BuyerApi.md#getBuyerOrderEligibility) | **GET** /v1/buyer/orders/{id}/eligibility | What you can do with one order right now — cancel, confirm receipt, report not received, leave feedback.
 [**getBuyerOrderExport()**](BuyerApi.md#getBuyerOrderExport) | **GET** /v1/buyer/orders/export | Your order history as CSV text (up to 5,000 orders).
@@ -248,6 +252,7 @@ Method | HTTP request | Description
 [**listBuyerLiveShipments()**](BuyerApi.md#listBuyerLiveShipments) | **GET** /v1/buyer/live-shipments | Your one-box-per-show shipments: every order won in a show ships together, and postage is charged once (the rest refunded when it ships).
 [**listBuyerLiveStreamLineup()**](BuyerApi.md#listBuyerLiveStreamLineup) | **GET** /v1/buyer/live-streams/{id}/lineup | What a live show will sell, in order: each item, its price, and whether it is still available.
 [**listBuyerLoyalty()**](BuyerApi.md#listBuyerLoyalty) | **GET** /v1/buyer/loyalty | Your loyalty clubs: the tier you hold, progress and how to reach the next tier, the typed perks you hold now, and your history.
+[**listBuyerLoyaltyPoints()**](BuyerApi.md#listBuyerLoyaltyPoints) | **GET** /v1/buyer/loyalty/{clubId}/points | Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
 [**listBuyerMarketBids()**](BuyerApi.md#listBuyerMarketBids) | **GET** /v1/buyer/market/bids | Your resting market bids.
 [**listBuyerMarketWatches()**](BuyerApi.md#listBuyerMarketWatches) | **GET** /v1/buyer/market/watches | Market variants you watch, with the price you are waiting for.
 [**listBuyerOffers()**](BuyerApi.md#listBuyerOffers) | **GET** /v1/buyer/offers | Offers you have made, newest first (last 100).
@@ -312,6 +317,7 @@ Method | HTTP request | Description
 [**updateBuyerHome()**](BuyerApi.md#updateBuyerHome) | **PATCH** /v1/buyer/home | Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
 [**updateBuyerHomeBuilder()**](BuyerApi.md#updateBuyerHomeBuilder) | **PUT** /v1/buyer/home/builders | Set your co-builders (friends only, at most 4).
 [**updateBuyerHomeLayout()**](BuyerApi.md#updateBuyerHomeLayout) | **PUT** /v1/buyer/home/layout | Arrange your home: the whole layout, checked against what you own.
+[**updateBuyerHomePetActive()**](BuyerApi.md#updateBuyerHomePetActive) | **PUT** /v1/buyer/home/pets/active | Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
 [**updateBuyerHunt()**](BuyerApi.md#updateBuyerHunt) | **PATCH** /v1/buyer/hunts/{id} | Pause, resume or stop a hunt.
 [**updateBuyerPaymentMethodDefault()**](BuyerApi.md#updateBuyerPaymentMethodDefault) | **PUT** /v1/buyer/payment-methods/{id}/default | Make one of your saved cards the default.
 [**updateBuyerPurchaseStory()**](BuyerApi.md#updateBuyerPurchaseStory) | **PUT** /v1/buyer/purchases/{id}/story | Write your owner story (280 characters); it travels with the item if you resell it.
@@ -566,7 +572,7 @@ Name | Type | Description  | Notes
 ## `createBuyerBoard()`
 
 ```php
-createBuyerBoard(): \Crossly\Buyer\Model\Common\CreateBuyerBoardResponse
+createBuyerBoard($create_buyer_board_request): \Crossly\Buyer\Model\Board\CreateBuyerBoardResponse
 ```
 
 Create an outfit board.
@@ -588,9 +594,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_buyer_board_request = new \Crossly\Buyer\Model\Board\CreateBuyerBoardRequest(); // \Crossly\Buyer\Model\Board\CreateBuyerBoardRequest
 
 try {
-    $result = $apiInstance->createBuyerBoard();
+    $result = $apiInstance->createBuyerBoard($create_buyer_board_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerBoard: ', $e->getMessage(), PHP_EOL;
@@ -599,11 +606,13 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_board_request** | **\Crossly\Buyer\Model\Board\CreateBuyerBoardRequest**|  |
 
 ### Return type
 
-**\Crossly\Buyer\Model\Common\CreateBuyerBoardResponse**
+**\Crossly\Buyer\Model\Board\CreateBuyerBoardResponse**
 
 ### Authorization
 
@@ -611,7 +620,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -620,7 +629,7 @@ This endpoint does not need any parameter.
 ## `createBuyerBoardItem()`
 
 ```php
-createBuyerBoardItem($id): \Crossly\Buyer\Model\Common\BuyerResponse
+createBuyerBoardItem($id, $create_buyer_board_item_request): \Crossly\Buyer\Model\Common\BuyerResponse
 ```
 
 Add a listing (by slug) to a board, at the next free spot.
@@ -643,9 +652,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $id = 'id_example'; // string
+$create_buyer_board_item_request = new \Crossly\Buyer\Model\Board\CreateBuyerBoardItemRequest(); // \Crossly\Buyer\Model\Board\CreateBuyerBoardItemRequest
 
 try {
-    $result = $apiInstance->createBuyerBoardItem($id);
+    $result = $apiInstance->createBuyerBoardItem($id, $create_buyer_board_item_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerBoardItem: ', $e->getMessage(), PHP_EOL;
@@ -657,6 +667,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_buyer_board_item_request** | **\Crossly\Buyer\Model\Board\CreateBuyerBoardItemRequest**|  |
 
 ### Return type
 
@@ -668,7 +679,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -909,7 +920,7 @@ Name | Type | Description  | Notes
 ## `createBuyerCartOptimizer()`
 
 ```php
-createBuyerCartOptimizer(): \Crossly\Buyer\Model\Cart\CreateBuyerCartOptimizerResponse
+createBuyerCartOptimizer($create_buyer_cart_optimizer_request): \Crossly\Buyer\Model\Cart\CreateBuyerCartOptimizerResponse
 ```
 
 Cart optimizer: send a shopping list (one item per line, \"2 Charizard Base Set\") and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
@@ -931,9 +942,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_buyer_cart_optimizer_request = new \Crossly\Buyer\Model\Cart\CreateBuyerCartOptimizerRequest(); // \Crossly\Buyer\Model\Cart\CreateBuyerCartOptimizerRequest
 
 try {
-    $result = $apiInstance->createBuyerCartOptimizer();
+    $result = $apiInstance->createBuyerCartOptimizer($create_buyer_cart_optimizer_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerCartOptimizer: ', $e->getMessage(), PHP_EOL;
@@ -942,7 +954,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_cart_optimizer_request** | **\Crossly\Buyer\Model\Cart\CreateBuyerCartOptimizerRequest**|  |
 
 ### Return type
 
@@ -954,7 +968,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -963,7 +977,7 @@ This endpoint does not need any parameter.
 ## `createBuyerCartQuote()`
 
 ```php
-createBuyerCartQuote(): \Crossly\Buyer\Model\Cart\CreateBuyerCartQuoteResponse
+createBuyerCartQuote($create_buyer_cart_quote_request): \Crossly\Buyer\Model\Cart\CreateBuyerCartQuoteResponse
 ```
 
 Price the cart, delivered — item, shipping, tax, total.
@@ -987,9 +1001,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_buyer_cart_quote_request = new \Crossly\Buyer\Model\Cart\CreateBuyerCartQuoteRequest(); // \Crossly\Buyer\Model\Cart\CreateBuyerCartQuoteRequest
 
 try {
-    $result = $apiInstance->createBuyerCartQuote();
+    $result = $apiInstance->createBuyerCartQuote($create_buyer_cart_quote_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerCartQuote: ', $e->getMessage(), PHP_EOL;
@@ -998,7 +1013,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_cart_quote_request** | **\Crossly\Buyer\Model\Cart\CreateBuyerCartQuoteRequest**|  | [optional]
 
 ### Return type
 
@@ -1010,7 +1027,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1377,7 +1394,7 @@ Name | Type | Description  | Notes
 ## `createBuyerCatalogListingRental()`
 
 ```php
-createBuyerCatalogListingRental($slug): \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalResponse
+createBuyerCatalogListingRental($slug, $create_buyer_catalog_listing_rental_request): \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalResponse
 ```
 
 Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping both ways + deposit; the dates are held 30 minutes for payment. Crossly buys both labels; the deposit comes back after the item does.
@@ -1400,9 +1417,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $slug = 'slug_example'; // string
+$create_buyer_catalog_listing_rental_request = new \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalRequest(); // \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalRequest
 
 try {
-    $result = $apiInstance->createBuyerCatalogListingRental($slug);
+    $result = $apiInstance->createBuyerCatalogListingRental($slug, $create_buyer_catalog_listing_rental_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerCatalogListingRental: ', $e->getMessage(), PHP_EOL;
@@ -1414,6 +1432,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **string**|  |
+ **create_buyer_catalog_listing_rental_request** | **\Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalRequest**|  |
 
 ### Return type
 
@@ -1425,7 +1444,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1434,7 +1453,7 @@ Name | Type | Description  | Notes
 ## `createBuyerCatalogListingRentalQuote()`
 
 ```php
-createBuyerCatalogListingRentalQuote($slug): \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalQuoteResponse
+createBuyerCatalogListingRentalQuote($slug, $create_buyer_catalog_listing_rental_request): \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalQuoteResponse
 ```
 
 Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping legs once a ship-to is given, and the deposit. `problem` says why the dates can’t be booked.
@@ -1457,9 +1476,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $slug = 'slug_example'; // string
+$create_buyer_catalog_listing_rental_request = new \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalRequest(); // \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalRequest
 
 try {
-    $result = $apiInstance->createBuyerCatalogListingRentalQuote($slug);
+    $result = $apiInstance->createBuyerCatalogListingRentalQuote($slug, $create_buyer_catalog_listing_rental_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerCatalogListingRentalQuote: ', $e->getMessage(), PHP_EOL;
@@ -1471,6 +1491,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **string**|  |
+ **create_buyer_catalog_listing_rental_request** | **\Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalRequest**|  |
 
 ### Return type
 
@@ -1482,7 +1503,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1491,7 +1512,7 @@ Name | Type | Description  | Notes
 ## `createBuyerCatalogListingVideoRequest()`
 
 ```php
-createBuyerCatalogListingVideoRequest($slug): \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingVideoRequestResponse
+createBuyerCatalogListingVideoRequest($slug, $create_buyer_catalog_listing_video_request_request): \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingVideoRequestResponse
 ```
 
 Ask the seller for a video of an item (one open request per item). The seller is notified; their answer appears on the listing for every buyer.
@@ -1514,9 +1535,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $slug = 'slug_example'; // string
+$create_buyer_catalog_listing_video_request_request = new \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingVideoRequestRequest(); // \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingVideoRequestRequest
 
 try {
-    $result = $apiInstance->createBuyerCatalogListingVideoRequest($slug);
+    $result = $apiInstance->createBuyerCatalogListingVideoRequest($slug, $create_buyer_catalog_listing_video_request_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerCatalogListingVideoRequest: ', $e->getMessage(), PHP_EOL;
@@ -1528,6 +1550,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **string**|  |
+ **create_buyer_catalog_listing_video_request_request** | **\Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingVideoRequestRequest**|  | [optional]
 
 ### Return type
 
@@ -1539,7 +1562,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1881,7 +1904,7 @@ Name | Type | Description  | Notes
 ## `createBuyerEventRsvp()`
 
 ```php
-createBuyerEventRsvp($slug): \Crossly\Buyer\Model\Event\CreateBuyerEventRsvpResponse
+createBuyerEventRsvp($slug, $create_buyer_event_rsvp_request): \Crossly\Buyer\Model\Event\CreateBuyerEventRsvpResponse
 ```
 
 RSVP to an event: going (counts against its capacity) or interested.
@@ -1904,9 +1927,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $slug = 'slug_example'; // string
+$create_buyer_event_rsvp_request = new \Crossly\Buyer\Model\Event\CreateBuyerEventRsvpRequest(); // \Crossly\Buyer\Model\Event\CreateBuyerEventRsvpRequest
 
 try {
-    $result = $apiInstance->createBuyerEventRsvp($slug);
+    $result = $apiInstance->createBuyerEventRsvp($slug, $create_buyer_event_rsvp_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerEventRsvp: ', $e->getMessage(), PHP_EOL;
@@ -1918,6 +1942,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **string**|  |
+ **create_buyer_event_rsvp_request** | **\Crossly\Buyer\Model\Event\CreateBuyerEventRsvpRequest**|  | [optional]
 
 ### Return type
 
@@ -1929,7 +1954,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2508,7 +2533,7 @@ Name | Type | Description  | Notes
 ## `createBuyerLayawayPay()`
 
 ```php
-createBuyerLayawayPay($id): \Crossly\Buyer\Model\Common\BuyerLayawayResponse
+createBuyerLayawayPay($id, $create_buyer_layaway_pay_request): \Crossly\Buyer\Model\Common\BuyerLayawayResponse
 ```
 
 Pay some (at least $1) or all of what is left now, on the saved card. Paid in full, it ships.
@@ -2531,9 +2556,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $id = 'id_example'; // string
+$create_buyer_layaway_pay_request = new \Crossly\Buyer\Model\Common\CreateBuyerLayawayPayRequest(); // \Crossly\Buyer\Model\Common\CreateBuyerLayawayPayRequest
 
 try {
-    $result = $apiInstance->createBuyerLayawayPay($id);
+    $result = $apiInstance->createBuyerLayawayPay($id, $create_buyer_layaway_pay_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerLayawayPay: ', $e->getMessage(), PHP_EOL;
@@ -2545,6 +2571,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_buyer_layaway_pay_request** | **\Crossly\Buyer\Model\Common\CreateBuyerLayawayPayRequest**|  | [optional]
 
 ### Return type
 
@@ -2556,7 +2583,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2736,7 +2763,7 @@ Name | Type | Description  | Notes
 ## `createBuyerListingTryOn()`
 
 ```php
-createBuyerListingTryOn($slug): \Crossly\Buyer\Model\Listing\CreateBuyerListingTryOnResponse
+createBuyerListingTryOn($slug, $create_buyer_listing_try_on_request): \Crossly\Buyer\Model\Listing\CreateBuyerListingTryOnResponse
 ```
 
 Render an AI try-on of this listing on the buyer’s own photo (base64 `photo`, or `reuseLastPhoto`). `confirmSelfAdult` must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
@@ -2759,9 +2786,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $slug = 'slug_example'; // string
+$create_buyer_listing_try_on_request = new \Crossly\Buyer\Model\Listing\CreateBuyerListingTryOnRequest(); // \Crossly\Buyer\Model\Listing\CreateBuyerListingTryOnRequest
 
 try {
-    $result = $apiInstance->createBuyerListingTryOn($slug);
+    $result = $apiInstance->createBuyerListingTryOn($slug, $create_buyer_listing_try_on_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerListingTryOn: ', $e->getMessage(), PHP_EOL;
@@ -2773,10 +2801,70 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **string**|  |
+ **create_buyer_listing_try_on_request** | **\Crossly\Buyer\Model\Listing\CreateBuyerListingTryOnRequest**|  |
 
 ### Return type
 
 **\Crossly\Buyer\Model\Listing\CreateBuyerListingTryOnResponse**
+
+### Authorization
+
+[BuyerOAuth](../../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createBuyerLoyaltyRewardRedeem()`
+
+```php
+createBuyerLoyaltyRewardRedeem($club_id, $reward_id): \Crossly\Buyer\Model\Loyalty\CreateBuyerLoyaltyRewardRedeemResponse
+```
+
+Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BuyerOAuth
+$config = Crossly\Buyer\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Buyer\Api\BuyerApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$club_id = 'club_id_example'; // string
+$reward_id = 'reward_id_example'; // string
+
+try {
+    $result = $apiInstance->createBuyerLoyaltyRewardRedeem($club_id, $reward_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling BuyerApi->createBuyerLoyaltyRewardRedeem: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **club_id** | **string**|  |
+ **reward_id** | **string**|  |
+
+### Return type
+
+**\Crossly\Buyer\Model\Loyalty\CreateBuyerLoyaltyRewardRedeemResponse**
 
 ### Authorization
 
@@ -3257,7 +3345,7 @@ Name | Type | Description  | Notes
 ## `createBuyerPackFairnessRotate()`
 
 ```php
-createBuyerPackFairnessRotate(): \Crossly\Buyer\Model\Pack\GetBuyerPackFairnessResponse
+createBuyerPackFairnessRotate($create_buyer_pack_fairness_rotate_request): \Crossly\Buyer\Model\Pack\GetBuyerPackFairnessResponse
 ```
 
 Reveal your current server seed and start a new one (optionally with your own client seed). Refused while an opening is awaiting payment.
@@ -3279,9 +3367,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_buyer_pack_fairness_rotate_request = new \Crossly\Buyer\Model\Pack\CreateBuyerPackFairnessRotateRequest(); // \Crossly\Buyer\Model\Pack\CreateBuyerPackFairnessRotateRequest
 
 try {
-    $result = $apiInstance->createBuyerPackFairnessRotate();
+    $result = $apiInstance->createBuyerPackFairnessRotate($create_buyer_pack_fairness_rotate_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerPackFairnessRotate: ', $e->getMessage(), PHP_EOL;
@@ -3290,7 +3379,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_pack_fairness_rotate_request** | **\Crossly\Buyer\Model\Pack\CreateBuyerPackFairnessRotateRequest**|  | [optional]
 
 ### Return type
 
@@ -3302,7 +3393,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3311,7 +3402,7 @@ This endpoint does not need any parameter.
 ## `createBuyerPackOpen()`
 
 ```php
-createBuyerPackOpen($slug): \Crossly\Buyer\Model\Pack\CreateBuyerPackOpenResponse
+createBuyerPackOpen($slug, $create_buyer_pack_open_request): \Crossly\Buyer\Model\Pack\CreateBuyerPackOpenResponse
 ```
 
 Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls one real item by the published odds (provably fair: see /buyer/packs/fairness) into your Crossly vault. confirmAdult must be true. Checked against this key’s spending controls; send an Idempotency-Key.
@@ -3334,9 +3425,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $slug = 'slug_example'; // string
+$create_buyer_pack_open_request = new \Crossly\Buyer\Model\Pack\CreateBuyerPackOpenRequest(); // \Crossly\Buyer\Model\Pack\CreateBuyerPackOpenRequest
 
 try {
-    $result = $apiInstance->createBuyerPackOpen($slug);
+    $result = $apiInstance->createBuyerPackOpen($slug, $create_buyer_pack_open_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerPackOpen: ', $e->getMessage(), PHP_EOL;
@@ -3348,6 +3440,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **string**|  |
+ **create_buyer_pack_open_request** | **\Crossly\Buyer\Model\Pack\CreateBuyerPackOpenRequest**|  |
 
 ### Return type
 
@@ -3359,7 +3452,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3425,7 +3518,7 @@ Name | Type | Description  | Notes
 ## `createBuyerPassportClaim()`
 
 ```php
-createBuyerPassportClaim($code): \Crossly\Buyer\Model\Passport\GetBuyerPassportResponse
+createBuyerPassportClaim($code, $create_buyer_passport_claim_request): \Crossly\Buyer\Model\Passport\GetBuyerPassportResponse
 ```
 
 Claim a passport as the item’s current owner — the buyer of its latest Crossly sale, or (after a sale on another marketplace) with the transfer code from the card in the box — shown as “in its owner’s hands” until it sells again.
@@ -3448,9 +3541,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $code = 'code_example'; // string
+$create_buyer_passport_claim_request = new \Crossly\Buyer\Model\Passport\CreateBuyerPassportClaimRequest(); // \Crossly\Buyer\Model\Passport\CreateBuyerPassportClaimRequest
 
 try {
-    $result = $apiInstance->createBuyerPassportClaim($code);
+    $result = $apiInstance->createBuyerPassportClaim($code, $create_buyer_passport_claim_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerPassportClaim: ', $e->getMessage(), PHP_EOL;
@@ -3462,6 +3556,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **code** | **string**|  |
+ **create_buyer_passport_claim_request** | **\Crossly\Buyer\Model\Passport\CreateBuyerPassportClaimRequest**|  | [optional]
 
 ### Return type
 
@@ -3473,7 +3568,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3539,7 +3634,7 @@ Name | Type | Description  | Notes
 ## `createBuyerPurchaseFit()`
 
 ```php
-createBuyerPurchaseFit($id): \Crossly\Buyer\Model\Common\BuyerResponse
+createBuyerPurchaseFit($id, $create_buyer_purchase_fit_request): \Crossly\Buyer\Model\Common\BuyerResponse
 ```
 
 Say how a delivered purchase fit: true_to_size, small or large. It teaches your size memory and, pooled with other buyers, how the brand runs.
@@ -3562,9 +3657,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $id = 'id_example'; // string
+$create_buyer_purchase_fit_request = new \Crossly\Buyer\Model\Purchase\CreateBuyerPurchaseFitRequest(); // \Crossly\Buyer\Model\Purchase\CreateBuyerPurchaseFitRequest
 
 try {
-    $result = $apiInstance->createBuyerPurchaseFit($id);
+    $result = $apiInstance->createBuyerPurchaseFit($id, $create_buyer_purchase_fit_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerPurchaseFit: ', $e->getMessage(), PHP_EOL;
@@ -3576,6 +3672,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_buyer_purchase_fit_request** | **\Crossly\Buyer\Model\Purchase\CreateBuyerPurchaseFitRequest**|  |
 
 ### Return type
 
@@ -3587,7 +3684,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3653,7 +3750,7 @@ Name | Type | Description  | Notes
 ## `createBuyerRegistry()`
 
 ```php
-createBuyerRegistry(): \Crossly\Buyer\Model\Registry\CreateBuyerRegistryResponse
+createBuyerRegistry($create_buyer_registry_request): \Crossly\Buyer\Model\Registry\CreateBuyerRegistryResponse
 ```
 
 Start a gift registry (wedding, baby, birthday, housewarming, graduation, other). Items are added like any wishlist item; set shipAddressId to one of your saved addresses so guests can buy — they never see it.
@@ -3675,9 +3772,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_buyer_registry_request = new \Crossly\Buyer\Model\Registry\CreateBuyerRegistryRequest(); // \Crossly\Buyer\Model\Registry\CreateBuyerRegistryRequest
 
 try {
-    $result = $apiInstance->createBuyerRegistry();
+    $result = $apiInstance->createBuyerRegistry($create_buyer_registry_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerRegistry: ', $e->getMessage(), PHP_EOL;
@@ -3686,7 +3784,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_registry_request** | **\Crossly\Buyer\Model\Registry\CreateBuyerRegistryRequest**|  | [optional]
 
 ### Return type
 
@@ -3698,7 +3798,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3707,7 +3807,7 @@ This endpoint does not need any parameter.
 ## `createBuyerRegistryGiftThanked()`
 
 ```php
-createBuyerRegistryGiftThanked($id, $gift_id): \Crossly\Buyer\Model\Registry\CreateBuyerRegistryGiftThankedResponse
+createBuyerRegistryGiftThanked($id, $gift_id, $create_buyer_registry_gift_thanked_request): \Crossly\Buyer\Model\Registry\CreateBuyerRegistryGiftThankedResponse
 ```
 
 Tick a gift as thanked (or untick it).
@@ -3731,9 +3831,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
 );
 $id = 'id_example'; // string
 $gift_id = 'gift_id_example'; // string
+$create_buyer_registry_gift_thanked_request = new \Crossly\Buyer\Model\Registry\CreateBuyerRegistryGiftThankedRequest(); // \Crossly\Buyer\Model\Registry\CreateBuyerRegistryGiftThankedRequest
 
 try {
-    $result = $apiInstance->createBuyerRegistryGiftThanked($id, $gift_id);
+    $result = $apiInstance->createBuyerRegistryGiftThanked($id, $gift_id, $create_buyer_registry_gift_thanked_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerRegistryGiftThanked: ', $e->getMessage(), PHP_EOL;
@@ -3746,6 +3847,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
  **gift_id** | **string**|  |
+ **create_buyer_registry_gift_thanked_request** | **\Crossly\Buyer\Model\Registry\CreateBuyerRegistryGiftThankedRequest**|  |
 
 ### Return type
 
@@ -3757,7 +3859,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3766,7 +3868,7 @@ Name | Type | Description  | Notes
 ## `createBuyerRentalArrivalPhoto()`
 
 ```php
-createBuyerRentalArrivalPhoto($id): \Crossly\Buyer\Model\Common\BuyerRentalResponse
+createBuyerRentalArrivalPhoto($id, $create_buyer_rental_arrival_photo_request): \Crossly\Buyer\Model\Common\BuyerRentalResponse
 ```
 
 Photograph a rental on arrival (URLs you uploaded): your side of the condition record.
@@ -3789,9 +3891,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $id = 'id_example'; // string
+$create_buyer_rental_arrival_photo_request = new \Crossly\Buyer\Model\Rental\CreateBuyerRentalArrivalPhotoRequest(); // \Crossly\Buyer\Model\Rental\CreateBuyerRentalArrivalPhotoRequest
 
 try {
-    $result = $apiInstance->createBuyerRentalArrivalPhoto($id);
+    $result = $apiInstance->createBuyerRentalArrivalPhoto($id, $create_buyer_rental_arrival_photo_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerRentalArrivalPhoto: ', $e->getMessage(), PHP_EOL;
@@ -3803,6 +3906,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_buyer_rental_arrival_photo_request** | **\Crossly\Buyer\Model\Rental\CreateBuyerRentalArrivalPhotoRequest**|  |
 
 ### Return type
 
@@ -3814,7 +3918,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3937,7 +4041,7 @@ Name | Type | Description  | Notes
 ## `createBuyerRentalClaimResponse()`
 
 ```php
-createBuyerRentalClaimResponse($id): \Crossly\Buyer\Model\Common\BuyerResponse
+createBuyerRentalClaimResponse($id, $create_buyer_rental_claim_response_request): \Crossly\Buyer\Model\Common\BuyerResponse
 ```
 
 Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute (Crossly decides).
@@ -3960,9 +4064,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $id = 'id_example'; // string
+$create_buyer_rental_claim_response_request = new \Crossly\Buyer\Model\Rental\CreateBuyerRentalClaimResponseRequest(); // \Crossly\Buyer\Model\Rental\CreateBuyerRentalClaimResponseRequest
 
 try {
-    $result = $apiInstance->createBuyerRentalClaimResponse($id);
+    $result = $apiInstance->createBuyerRentalClaimResponse($id, $create_buyer_rental_claim_response_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerRentalClaimResponse: ', $e->getMessage(), PHP_EOL;
@@ -3974,6 +4079,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_buyer_rental_claim_response_request** | **\Crossly\Buyer\Model\Rental\CreateBuyerRentalClaimResponseRequest**|  |
 
 ### Return type
 
@@ -3985,7 +4091,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -4051,7 +4157,7 @@ Name | Type | Description  | Notes
 ## `createBuyerRentalExtension()`
 
 ```php
-createBuyerRentalExtension($id): \Crossly\Buyer\Model\Rental\CreateBuyerRentalExtensionResponse
+createBuyerRentalExtension($id, $create_buyer_rental_extension_request): \Crossly\Buyer\Model\Rental\CreateBuyerRentalExtensionResponse
 ```
 
 Ask for more days. Auto-approved extensions return a clientSecret to pay with Stripe.
@@ -4074,9 +4180,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $id = 'id_example'; // string
+$create_buyer_rental_extension_request = new \Crossly\Buyer\Model\Rental\CreateBuyerRentalExtensionRequest(); // \Crossly\Buyer\Model\Rental\CreateBuyerRentalExtensionRequest
 
 try {
-    $result = $apiInstance->createBuyerRentalExtension($id);
+    $result = $apiInstance->createBuyerRentalExtension($id, $create_buyer_rental_extension_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerRentalExtension: ', $e->getMessage(), PHP_EOL;
@@ -4088,6 +4195,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_buyer_rental_extension_request** | **\Crossly\Buyer\Model\Rental\CreateBuyerRentalExtensionRequest**|  |
 
 ### Return type
 
@@ -4099,7 +4207,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -4221,7 +4329,7 @@ This endpoint does not need any parameter.
 ## `createBuyerRentalReturnShipped()`
 
 ```php
-createBuyerRentalReturnShipped($id): \Crossly\Buyer\Model\Common\BuyerRentalResponse
+createBuyerRentalReturnShipped($id, $create_buyer_rental_return_shipped_request): \Crossly\Buyer\Model\Common\BuyerRentalResponse
 ```
 
 Say you sent your rental back (optionally with photos).
@@ -4244,9 +4352,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $id = 'id_example'; // string
+$create_buyer_rental_return_shipped_request = new \Crossly\Buyer\Model\Rental\CreateBuyerRentalReturnShippedRequest(); // \Crossly\Buyer\Model\Rental\CreateBuyerRentalReturnShippedRequest
 
 try {
-    $result = $apiInstance->createBuyerRentalReturnShipped($id);
+    $result = $apiInstance->createBuyerRentalReturnShipped($id, $create_buyer_rental_return_shipped_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerRentalReturnShipped: ', $e->getMessage(), PHP_EOL;
@@ -4258,6 +4367,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_buyer_rental_return_shipped_request** | **\Crossly\Buyer\Model\Rental\CreateBuyerRentalReturnShippedRequest**|  | [optional]
 
 ### Return type
 
@@ -4269,7 +4379,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -5085,7 +5195,7 @@ Name | Type | Description  | Notes
 ## `createBuyerVaultList()`
 
 ```php
-createBuyerVaultList($id): \Crossly\Buyer\Model\Vault\CreateBuyerVaultListResponse
+createBuyerVaultList($id, $create_buyer_vault_list_request): \Crossly\Buyer\Model\Vault\CreateBuyerVaultListResponse
 ```
 
 Sell a vault item on the market at your price. It is already authenticated, so when it sells nothing ships in: the buyer keeps it vaulted or it ships straight to them.
@@ -5108,9 +5218,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $id = 'id_example'; // string
+$create_buyer_vault_list_request = new \Crossly\Buyer\Model\Vault\CreateBuyerVaultListRequest(); // \Crossly\Buyer\Model\Vault\CreateBuyerVaultListRequest
 
 try {
-    $result = $apiInstance->createBuyerVaultList($id);
+    $result = $apiInstance->createBuyerVaultList($id, $create_buyer_vault_list_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerVaultList: ', $e->getMessage(), PHP_EOL;
@@ -5122,6 +5233,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_buyer_vault_list_request** | **\Crossly\Buyer\Model\Vault\CreateBuyerVaultListRequest**|  |
 
 ### Return type
 
@@ -5133,7 +5245,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -5199,7 +5311,7 @@ Name | Type | Description  | Notes
 ## `createBuyerVaultWithdraw()`
 
 ```php
-createBuyerVaultWithdraw($id): \Crossly\Buyer\Model\Vault\CreateBuyerVaultWithdrawResponse
+createBuyerVaultWithdraw($id, $create_buyer_vault_withdraw_request): \Crossly\Buyer\Model\Vault\CreateBuyerVaultWithdrawResponse
 ```
 
 Ship a vault item home, standard or expedited. The shipping, any storage it owes and the early-withdrawal fee (within 90 days of arriving) are charged to your saved card now, all checked against this key’s spending controls; send an Idempotency-Key.
@@ -5222,9 +5334,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $id = 'id_example'; // string
+$create_buyer_vault_withdraw_request = new \Crossly\Buyer\Model\Vault\CreateBuyerVaultWithdrawRequest(); // \Crossly\Buyer\Model\Vault\CreateBuyerVaultWithdrawRequest
 
 try {
-    $result = $apiInstance->createBuyerVaultWithdraw($id);
+    $result = $apiInstance->createBuyerVaultWithdraw($id, $create_buyer_vault_withdraw_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createBuyerVaultWithdraw: ', $e->getMessage(), PHP_EOL;
@@ -5236,6 +5349,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_buyer_vault_withdraw_request** | **\Crossly\Buyer\Model\Vault\CreateBuyerVaultWithdrawRequest**|  | [optional]
 
 ### Return type
 
@@ -5247,7 +5361,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -7944,7 +8058,7 @@ Name | Type | Description  | Notes
 getBuyerCatalogListingRental($slug): \Crossly\Buyer\Model\Catalog\GetBuyerCatalogListingRentalResponse
 ```
 
-Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and `policy`: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
 
 ### Example
 
@@ -7998,7 +8112,7 @@ Name | Type | Description  | Notes
 ## `getBuyerCheckoutUsdc()`
 
 ```php
-getBuyerCheckoutUsdc(): \Crossly\Buyer\Model\Common\GetBuyerCheckoutUsdcResponse
+getBuyerCheckoutUsdc(): \Crossly\Buyer\Model\Checkout\GetBuyerCheckoutUsdcResponse
 ```
 
 Whether Crossly takes USDC (Stripe stablecoin payments: Solana, Ethereum, Base, Polygon), and its per-order limit. Paying needs the buyer’s wallet, so it happens in the browser checkout, never unattended.
@@ -8035,7 +8149,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**\Crossly\Buyer\Model\Common\GetBuyerCheckoutUsdcResponse**
+**\Crossly\Buyer\Model\Checkout\GetBuyerCheckoutUsdcResponse**
 
 ### Authorization
 
@@ -8502,6 +8616,63 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `getBuyerGroupBuyShareLink()`
+
+```php
+getBuyerGroupBuyShareLink($id): \Crossly\Buyer\Model\Common\GetBuyerGroupBuyShareLinkResponse
+```
+
+Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BuyerOAuth
+$config = Crossly\Buyer\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Buyer\Api\BuyerApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->getBuyerGroupBuyShareLink($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling BuyerApi->getBuyerGroupBuyShareLink: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Buyer\Model\Common\GetBuyerGroupBuyShareLinkResponse**
+
+### Authorization
+
+[BuyerOAuth](../../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `getBuyerHome()`
 
 ```php
@@ -8543,6 +8714,60 @@ This endpoint does not need any parameter.
 ### Return type
 
 **\Crossly\Buyer\Model\Common\BuyerHomeResponse**
+
+### Authorization
+
+[BuyerOAuth](../../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getBuyerHomePet()`
+
+```php
+getBuyerHomePet(): \Crossly\Buyer\Model\Home\GetBuyerHomePetResponse
+```
+
+Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BuyerOAuth
+$config = Crossly\Buyer\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Buyer\Api\BuyerApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getBuyerHomePet();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling BuyerApi->getBuyerHomePet: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Buyer\Model\Home\GetBuyerHomePetResponse**
 
 ### Authorization
 
@@ -9348,10 +9573,67 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `getBuyerLoyaltyReward()`
+
+```php
+getBuyerLoyaltyReward($club_id): \Crossly\Buyer\Model\Loyalty\GetBuyerLoyaltyRewardResponse
+```
+
+A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BuyerOAuth
+$config = Crossly\Buyer\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Buyer\Api\BuyerApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$club_id = 'club_id_example'; // string
+
+try {
+    $result = $apiInstance->getBuyerLoyaltyReward($club_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling BuyerApi->getBuyerLoyaltyReward: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **club_id** | **string**|  |
+
+### Return type
+
+**\Crossly\Buyer\Model\Loyalty\GetBuyerLoyaltyRewardResponse**
+
+### Authorization
+
+[BuyerOAuth](../../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `getBuyerMarketPurchaseOption()`
 
 ```php
-getBuyerMarketPurchaseOption(): \Crossly\Buyer\Model\Common\GetBuyerMarketPurchaseOptionResponse
+getBuyerMarketPurchaseOption($variant_id, $condition): \Crossly\Buyer\Model\Common\GetBuyerMarketPurchaseOptionResponse
 ```
 
 Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
@@ -9373,9 +9655,11 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     new GuzzleHttp\Client(),
     $config
 );
+$variant_id = 'variant_id_example'; // string
+$condition = 'condition_example'; // string
 
 try {
-    $result = $apiInstance->getBuyerMarketPurchaseOption();
+    $result = $apiInstance->getBuyerMarketPurchaseOption($variant_id, $condition);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->getBuyerMarketPurchaseOption: ', $e->getMessage(), PHP_EOL;
@@ -9384,7 +9668,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **variant_id** | **string**|  |
+ **condition** | **string**|  | [optional]
 
 ### Return type
 
@@ -9750,7 +10037,7 @@ Name | Type | Description  | Notes
 ## `getBuyerPassport()`
 
 ```php
-getBuyerPassport($code): \Crossly\Buyer\Model\Passport\GetBuyerPassportResponse
+getBuyerPassport($code, $uid): \Crossly\Buyer\Model\Passport\GetBuyerPassportResponse
 ```
 
 What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid=, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
@@ -9773,9 +10060,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $code = 'code_example'; // string
+$uid = 'uid_example'; // string
 
 try {
-    $result = $apiInstance->getBuyerPassport($code);
+    $result = $apiInstance->getBuyerPassport($code, $uid);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->getBuyerPassport: ', $e->getMessage(), PHP_EOL;
@@ -9787,6 +10075,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **code** | **string**|  |
+ **uid** | **string**|  | [optional]
 
 ### Return type
 
@@ -12282,7 +12571,7 @@ Name | Type | Description  | Notes
 ## `listBuyerBoards()`
 
 ```php
-listBuyerBoards(): \Crossly\Buyer\Model\Common\ListBuyerBoardsResponse
+listBuyerBoards(): \Crossly\Buyer\Model\Board\ListBuyerBoardsResponse
 ```
 
 Your outfit boards: collages of listings, each with a share link.
@@ -12319,7 +12608,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**\Crossly\Buyer\Model\Common\ListBuyerBoardsResponse**
+**\Crossly\Buyer\Model\Board\ListBuyerBoardsResponse**
 
 ### Authorization
 
@@ -13661,7 +13950,7 @@ This endpoint does not need any parameter.
 ## `listBuyerHotspots()`
 
 ```php
-listBuyerHotspots(): \Crossly\Buyer\Model\Common\ListBuyerHotspotsResponse
+listBuyerHotspots($target_type, $target_id): \Crossly\Buyer\Model\Common\ListBuyerHotspotsResponse
 ```
 
 Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
@@ -13683,9 +13972,11 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     new GuzzleHttp\Client(),
     $config
 );
+$target_type = 'target_type_example'; // string
+$target_id = 'target_id_example'; // string
 
 try {
-    $result = $apiInstance->listBuyerHotspots();
+    $result = $apiInstance->listBuyerHotspots($target_type, $target_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->listBuyerHotspots: ', $e->getMessage(), PHP_EOL;
@@ -13694,7 +13985,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **target_type** | **string**|  |
+ **target_id** | **string**|  |
 
 ### Return type
 
@@ -14102,7 +14396,7 @@ Name | Type | Description  | Notes
 ## `listBuyerLoyalty()`
 
 ```php
-listBuyerLoyalty(): \Crossly\Buyer\Model\Common\ListBuyerLoyaltyResponse
+listBuyerLoyalty(): \Crossly\Buyer\Model\Loyalty\ListBuyerLoyaltyResponse
 ```
 
 Your loyalty clubs: the tier you hold, progress and how to reach the next tier, the typed perks you hold now, and your history.
@@ -14139,7 +14433,64 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**\Crossly\Buyer\Model\Common\ListBuyerLoyaltyResponse**
+**\Crossly\Buyer\Model\Loyalty\ListBuyerLoyaltyResponse**
+
+### Authorization
+
+[BuyerOAuth](../../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `listBuyerLoyaltyPoints()`
+
+```php
+listBuyerLoyaltyPoints($club_id): \Crossly\Buyer\Model\Loyalty\ListBuyerLoyaltyPointsResponse
+```
+
+Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BuyerOAuth
+$config = Crossly\Buyer\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Buyer\Api\BuyerApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$club_id = 'club_id_example'; // string
+
+try {
+    $result = $apiInstance->listBuyerLoyaltyPoints($club_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling BuyerApi->listBuyerLoyaltyPoints: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **club_id** | **string**|  |
+
+### Return type
+
+**\Crossly\Buyer\Model\Loyalty\ListBuyerLoyaltyPointsResponse**
 
 ### Authorization
 
@@ -14876,7 +15227,7 @@ Name | Type | Description  | Notes
 ## `listBuyerRegistrySearch()`
 
 ```php
-listBuyerRegistrySearch(): \Crossly\Buyer\Model\Registry\ListBuyerRegistrySearchResponse
+listBuyerRegistrySearch($q): \Crossly\Buyer\Model\Registry\ListBuyerRegistrySearchResponse
 ```
 
 Find a registry by its name or the registrant’s name. Current and recent registries only.
@@ -14898,9 +15249,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     new GuzzleHttp\Client(),
     $config
 );
+$q = 'q_example'; // string
 
 try {
-    $result = $apiInstance->listBuyerRegistrySearch();
+    $result = $apiInstance->listBuyerRegistrySearch($q);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->listBuyerRegistrySearch: ', $e->getMessage(), PHP_EOL;
@@ -14909,7 +15261,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string**|  | [optional]
 
 ### Return type
 
@@ -15146,7 +15500,7 @@ This endpoint does not need any parameter.
 ## `listBuyerStoreListings()`
 
 ```php
-listBuyerStoreListings($slug): \Crossly\Buyer\Model\Common\ListBuyerStoreListingsResponse
+listBuyerStoreListings($slug, $tag, $category, $sub, $q, $sort, $f, $limit, $offset): \Crossly\Buyer\Model\Common\ListBuyerStoreListingsResponse
 ```
 
 A store's live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
@@ -15169,9 +15523,17 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $slug = 'slug_example'; // string
+$tag = 'tag_example'; // string
+$category = 'category_example'; // string
+$sub = 'sub_example'; // string
+$q = 'q_example'; // string
+$sort = 'sort_example'; // string
+$f = 'f_example'; // string
+$limit = 3.4; // float
+$offset = 3.4; // float
 
 try {
-    $result = $apiInstance->listBuyerStoreListings($slug);
+    $result = $apiInstance->listBuyerStoreListings($slug, $tag, $category, $sub, $q, $sort, $f, $limit, $offset);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->listBuyerStoreListings: ', $e->getMessage(), PHP_EOL;
@@ -15183,6 +15545,14 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **string**|  |
+ **tag** | **string**|  | [optional]
+ **category** | **string**|  | [optional]
+ **sub** | **string**|  | [optional]
+ **q** | **string**|  | [optional]
+ **sort** | **string**|  | [optional]
+ **f** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **offset** | **float**|  | [optional]
 
 ### Return type
 
@@ -17047,7 +17417,7 @@ This endpoint does not need any parameter.
 ## `updateBuyerBoard()`
 
 ```php
-updateBuyerBoard($id): \Crossly\Buyer\Model\Common\BuyerResponse
+updateBuyerBoard($id, $update_buyer_board_request): \Crossly\Buyer\Model\Common\BuyerResponse
 ```
 
 Rename a board, change its description, or make it public / private.
@@ -17070,9 +17440,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $id = 'id_example'; // string
+$update_buyer_board_request = new \Crossly\Buyer\Model\Board\UpdateBuyerBoardRequest(); // \Crossly\Buyer\Model\Board\UpdateBuyerBoardRequest
 
 try {
-    $result = $apiInstance->updateBuyerBoard($id);
+    $result = $apiInstance->updateBuyerBoard($id, $update_buyer_board_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->updateBuyerBoard: ', $e->getMessage(), PHP_EOL;
@@ -17084,6 +17455,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_buyer_board_request** | **\Crossly\Buyer\Model\Board\UpdateBuyerBoardRequest**|  |
 
 ### Return type
 
@@ -17095,7 +17467,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -17104,7 +17476,7 @@ Name | Type | Description  | Notes
 ## `updateBuyerBoardLayout()`
 
 ```php
-updateBuyerBoardLayout($id): \Crossly\Buyer\Model\Common\BuyerBoardResponse
+updateBuyerBoardLayout($id, $update_buyer_board_layout_request): \Crossly\Buyer\Model\Common\BuyerBoardResponse
 ```
 
 Replace a board’s layout: items by platform listing id or slug, with x, y, w (0–1) and z. At most 40.
@@ -17127,9 +17499,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $id = 'id_example'; // string
+$update_buyer_board_layout_request = new \Crossly\Buyer\Model\Board\UpdateBuyerBoardLayoutRequest(); // \Crossly\Buyer\Model\Board\UpdateBuyerBoardLayoutRequest
 
 try {
-    $result = $apiInstance->updateBuyerBoardLayout($id);
+    $result = $apiInstance->updateBuyerBoardLayout($id, $update_buyer_board_layout_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->updateBuyerBoardLayout: ', $e->getMessage(), PHP_EOL;
@@ -17141,6 +17514,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_buyer_board_layout_request** | **\Crossly\Buyer\Model\Board\UpdateBuyerBoardLayoutRequest**|  |
 
 ### Return type
 
@@ -17152,7 +17526,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -17161,7 +17535,7 @@ Name | Type | Description  | Notes
 ## `updateBuyerCollectionSetLeaderboard()`
 
 ```php
-updateBuyerCollectionSetLeaderboard(): \Crossly\Buyer\Model\Collection\UpdateBuyerCollectionSetLeaderboardResponse
+updateBuyerCollectionSetLeaderboard($update_buyer_collection_set_leaderboard_request): \Crossly\Buyer\Model\Collection\UpdateBuyerCollectionSetLeaderboardResponse
 ```
 
 Show or hide yourself (by your public handle) on set leaderboards.
@@ -17183,9 +17557,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_buyer_collection_set_leaderboard_request = new \Crossly\Buyer\Model\Collection\UpdateBuyerCollectionSetLeaderboardRequest(); // \Crossly\Buyer\Model\Collection\UpdateBuyerCollectionSetLeaderboardRequest
 
 try {
-    $result = $apiInstance->updateBuyerCollectionSetLeaderboard();
+    $result = $apiInstance->updateBuyerCollectionSetLeaderboard($update_buyer_collection_set_leaderboard_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->updateBuyerCollectionSetLeaderboard: ', $e->getMessage(), PHP_EOL;
@@ -17194,7 +17569,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_buyer_collection_set_leaderboard_request** | **\Crossly\Buyer\Model\Collection\UpdateBuyerCollectionSetLeaderboardRequest**|  |
 
 ### Return type
 
@@ -17206,7 +17583,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -17504,7 +17881,7 @@ Name | Type | Description  | Notes
 ## `updateBuyerHome()`
 
 ```php
-updateBuyerHome(): \Crossly\Buyer\Model\Common\BuyerHomeResponse
+updateBuyerHome($update_buyer_home_request): \Crossly\Buyer\Model\Common\BuyerHomeResponse
 ```
 
 Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
@@ -17526,9 +17903,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_buyer_home_request = new \Crossly\Buyer\Model\Home\UpdateBuyerHomeRequest(); // \Crossly\Buyer\Model\Home\UpdateBuyerHomeRequest
 
 try {
-    $result = $apiInstance->updateBuyerHome();
+    $result = $apiInstance->updateBuyerHome($update_buyer_home_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->updateBuyerHome: ', $e->getMessage(), PHP_EOL;
@@ -17537,7 +17915,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_buyer_home_request** | **\Crossly\Buyer\Model\Home\UpdateBuyerHomeRequest**|  | [optional]
 
 ### Return type
 
@@ -17549,7 +17929,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -17558,7 +17938,7 @@ This endpoint does not need any parameter.
 ## `updateBuyerHomeBuilder()`
 
 ```php
-updateBuyerHomeBuilder(): \Crossly\Buyer\Model\Home\ListBuyerHomeBuildersResponse
+updateBuyerHomeBuilder($update_buyer_home_builder_request): \Crossly\Buyer\Model\Home\ListBuyerHomeBuildersResponse
 ```
 
 Set your co-builders (friends only, at most 4).
@@ -17580,9 +17960,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_buyer_home_builder_request = new \Crossly\Buyer\Model\Home\UpdateBuyerHomeBuilderRequest(); // \Crossly\Buyer\Model\Home\UpdateBuyerHomeBuilderRequest
 
 try {
-    $result = $apiInstance->updateBuyerHomeBuilder();
+    $result = $apiInstance->updateBuyerHomeBuilder($update_buyer_home_builder_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->updateBuyerHomeBuilder: ', $e->getMessage(), PHP_EOL;
@@ -17591,7 +17972,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_buyer_home_builder_request** | **\Crossly\Buyer\Model\Home\UpdateBuyerHomeBuilderRequest**|  | [optional]
 
 ### Return type
 
@@ -17603,7 +17986,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -17612,7 +17995,7 @@ This endpoint does not need any parameter.
 ## `updateBuyerHomeLayout()`
 
 ```php
-updateBuyerHomeLayout(): \Crossly\Buyer\Model\Common\BuyerHomeResponse
+updateBuyerHomeLayout($update_buyer_home_layout_request): \Crossly\Buyer\Model\Common\BuyerHomeResponse
 ```
 
 Arrange your home: the whole layout, checked against what you own.
@@ -17634,9 +18017,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_buyer_home_layout_request = new \Crossly\Buyer\Model\Home\UpdateBuyerHomeLayoutRequest(); // \Crossly\Buyer\Model\Home\UpdateBuyerHomeLayoutRequest
 
 try {
-    $result = $apiInstance->updateBuyerHomeLayout();
+    $result = $apiInstance->updateBuyerHomeLayout($update_buyer_home_layout_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->updateBuyerHomeLayout: ', $e->getMessage(), PHP_EOL;
@@ -17645,7 +18029,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_buyer_home_layout_request** | **\Crossly\Buyer\Model\Home\UpdateBuyerHomeLayoutRequest**|  | [optional]
 
 ### Return type
 
@@ -17657,7 +18043,64 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateBuyerHomePetActive()`
+
+```php
+updateBuyerHomePetActive($update_buyer_home_pet_active_request): \Crossly\Buyer\Model\Home\UpdateBuyerHomePetActiveResponse
+```
+
+Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BuyerOAuth
+$config = Crossly\Buyer\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Buyer\Api\BuyerApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$update_buyer_home_pet_active_request = new \Crossly\Buyer\Model\Home\UpdateBuyerHomePetActiveRequest(); // \Crossly\Buyer\Model\Home\UpdateBuyerHomePetActiveRequest
+
+try {
+    $result = $apiInstance->updateBuyerHomePetActive($update_buyer_home_pet_active_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling BuyerApi->updateBuyerHomePetActive: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_buyer_home_pet_active_request** | **\Crossly\Buyer\Model\Home\UpdateBuyerHomePetActiveRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Buyer\Model\Home\UpdateBuyerHomePetActiveResponse**
+
+### Authorization
+
+[BuyerOAuth](../../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -17839,7 +18282,7 @@ Name | Type | Description  | Notes
 ## `updateBuyerRegistry()`
 
 ```php
-updateBuyerRegistry($id): \Crossly\Buyer\Model\Common\BuyerRegistryResponse
+updateBuyerRegistry($id, $create_buyer_registry_request): \Crossly\Buyer\Model\Common\BuyerRegistryResponse
 ```
 
 Edit a registry: title, kind, date, message, ship-to address.
@@ -17862,9 +18305,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
     $config
 );
 $id = 'id_example'; // string
+$create_buyer_registry_request = new \Crossly\Buyer\Model\Registry\CreateBuyerRegistryRequest(); // \Crossly\Buyer\Model\Registry\CreateBuyerRegistryRequest
 
 try {
-    $result = $apiInstance->updateBuyerRegistry($id);
+    $result = $apiInstance->updateBuyerRegistry($id, $create_buyer_registry_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->updateBuyerRegistry: ', $e->getMessage(), PHP_EOL;
@@ -17876,6 +18320,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_buyer_registry_request** | **\Crossly\Buyer\Model\Registry\CreateBuyerRegistryRequest**|  | [optional]
 
 ### Return type
 
@@ -17887,7 +18332,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -17896,7 +18341,7 @@ Name | Type | Description  | Notes
 ## `updateBuyerRegistryItem()`
 
 ```php
-updateBuyerRegistryItem($id, $platform_listing_id): \Crossly\Buyer\Model\Registry\UpdateBuyerRegistryItemResponse
+updateBuyerRegistryItem($id, $platform_listing_id, $update_buyer_registry_item_request): \Crossly\Buyer\Model\Registry\UpdateBuyerRegistryItemResponse
 ```
 
 How many of an item you want (1–50).
@@ -17920,9 +18365,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerApi(
 );
 $id = 'id_example'; // string
 $platform_listing_id = 'platform_listing_id_example'; // string
+$update_buyer_registry_item_request = new \Crossly\Buyer\Model\Registry\UpdateBuyerRegistryItemRequest(); // \Crossly\Buyer\Model\Registry\UpdateBuyerRegistryItemRequest
 
 try {
-    $result = $apiInstance->updateBuyerRegistryItem($id, $platform_listing_id);
+    $result = $apiInstance->updateBuyerRegistryItem($id, $platform_listing_id, $update_buyer_registry_item_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->updateBuyerRegistryItem: ', $e->getMessage(), PHP_EOL;
@@ -17935,6 +18381,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
  **platform_listing_id** | **string**|  |
+ **update_buyer_registry_item_request** | **\Crossly\Buyer\Model\Registry\UpdateBuyerRegistryItemRequest**|  |
 
 ### Return type
 
@@ -17946,7 +18393,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

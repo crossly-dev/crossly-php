@@ -67,7 +67,9 @@ class ListBillingPlansItemLimits implements ModelInterface, ArrayAccess, \JsonSe
         'email_sale_detection' => 'bool',
         'ai_enhancements' => 'float',
         'bulk_actions' => 'bool',
-        'team_mode' => 'bool'
+        'team_mode' => 'bool',
+        'vision_calls_per_month' => 'float',
+        'included_accounts' => 'float'
     ];
 
     /**
@@ -84,7 +86,9 @@ class ListBillingPlansItemLimits implements ModelInterface, ArrayAccess, \JsonSe
         'email_sale_detection' => null,
         'ai_enhancements' => null,
         'bulk_actions' => null,
-        'team_mode' => null
+        'team_mode' => null,
+        'vision_calls_per_month' => null,
+        'included_accounts' => null
     ];
 
     /**
@@ -120,7 +124,9 @@ class ListBillingPlansItemLimits implements ModelInterface, ArrayAccess, \JsonSe
         'email_sale_detection' => 'emailSaleDetection',
         'ai_enhancements' => 'aiEnhancements',
         'bulk_actions' => 'bulkActions',
-        'team_mode' => 'teamMode'
+        'team_mode' => 'teamMode',
+        'vision_calls_per_month' => 'visionCallsPerMonth',
+        'included_accounts' => 'includedAccounts'
     ];
 
     /**
@@ -135,7 +141,9 @@ class ListBillingPlansItemLimits implements ModelInterface, ArrayAccess, \JsonSe
         'email_sale_detection' => 'setEmailSaleDetection',
         'ai_enhancements' => 'setAiEnhancements',
         'bulk_actions' => 'setBulkActions',
-        'team_mode' => 'setTeamMode'
+        'team_mode' => 'setTeamMode',
+        'vision_calls_per_month' => 'setVisionCallsPerMonth',
+        'included_accounts' => 'setIncludedAccounts'
     ];
 
     /**
@@ -150,7 +158,9 @@ class ListBillingPlansItemLimits implements ModelInterface, ArrayAccess, \JsonSe
         'email_sale_detection' => 'getEmailSaleDetection',
         'ai_enhancements' => 'getAiEnhancements',
         'bulk_actions' => 'getBulkActions',
-        'team_mode' => 'getTeamMode'
+        'team_mode' => 'getTeamMode',
+        'vision_calls_per_month' => 'getVisionCallsPerMonth',
+        'included_accounts' => 'getIncludedAccounts'
     ];
 
     /**
@@ -217,6 +227,8 @@ class ListBillingPlansItemLimits implements ModelInterface, ArrayAccess, \JsonSe
         $this->container['ai_enhancements'] = $data['ai_enhancements'] ?? null;
         $this->container['bulk_actions'] = $data['bulk_actions'] ?? null;
         $this->container['team_mode'] = $data['team_mode'] ?? null;
+        $this->container['vision_calls_per_month'] = $data['vision_calls_per_month'] ?? null;
+        $this->container['included_accounts'] = $data['included_accounts'] ?? null;
     }
 
     /**
@@ -236,6 +248,9 @@ class ListBillingPlansItemLimits implements ModelInterface, ArrayAccess, \JsonSe
         }
         if ($this->container['team_mode'] === null) {
             $invalidProperties[] = "'team_mode' can't be null";
+        }
+        if ($this->container['included_accounts'] === null) {
+            $invalidProperties[] = "'included_accounts' can't be null";
         }
         return $invalidProperties;
     }
@@ -416,6 +431,54 @@ class ListBillingPlansItemLimits implements ModelInterface, ArrayAccess, \JsonSe
     public function setTeamMode($team_mode)
     {
         $this->container['team_mode'] = $team_mode;
+
+        return $this;
+    }
+
+    /**
+     * Gets vision_calls_per_month
+     *
+     * @return float|null
+     */
+    public function getVisionCallsPerMonth()
+    {
+        return $this->container['vision_calls_per_month'];
+    }
+
+    /**
+     * Sets vision_calls_per_month
+     *
+     * @param float|null $vision_calls_per_month Magic List photo identifications a month.
+     *
+     * @return self
+     */
+    public function setVisionCallsPerMonth($vision_calls_per_month)
+    {
+        $this->container['vision_calls_per_month'] = $vision_calls_per_month;
+
+        return $this;
+    }
+
+    /**
+     * Gets included_accounts
+     *
+     * @return float
+     */
+    public function getIncludedAccounts()
+    {
+        return $this->container['included_accounts'];
+    }
+
+    /**
+     * Sets included_accounts
+     *
+     * @param float $included_accounts Connection addresses (region slots) included before the extra-account add-on.
+     *
+     * @return self
+     */
+    public function setIncludedAccounts($included_accounts)
+    {
+        $this->container['included_accounts'] = $included_accounts;
 
         return $this;
     }

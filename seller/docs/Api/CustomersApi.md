@@ -13,7 +13,9 @@ Method | HTTP request | Description
 [**createLoyaltyAirdropSubmit()**](CustomersApi.md#createLoyaltyAirdropSubmit) | **POST** /v1/loyalty/airdrops/{id}/submit | Record the hash your wallet broadcast; Crossly reads the receipt (now, then on a schedule) and marks it sent or failed.
 [**createLoyaltyProgramInvite()**](CustomersApi.md#createLoyaltyProgramInvite) | **POST** /v1/loyalty/program/invite | Invite Crossly buyers to your loyalty program by user id (up to 500); returns how many were newly invited.
 [**createLoyaltyProgramMemberOverride()**](CustomersApi.md#createLoyaltyProgramMemberOverride) | **POST** /v1/loyalty/program/members/{id}/override | Pin a member to a tier (tierId null clears the pin), with a reason.
+[**createLoyaltyProgramMemberPoint()**](CustomersApi.md#createLoyaltyProgramMemberPoint) | **POST** /v1/loyalty/program/members/{id}/points | Give a member points by hand (Idempotency-Key required: the same key awards once). Fires loyalty.points_awarded.
 [**createLoyaltyTier()**](CustomersApi.md#createLoyaltyTier) | **POST** /v1/loyalty/tiers | Add a tier: name, look, threshold and typed perks (% off, free shipping, early access, members-only listings, wholesale access, token gates, airdrops, Bucks, World items, event tickets, …).
+[**deleteLoyaltyReward()**](CustomersApi.md#deleteLoyaltyReward) | **DELETE** /v1/loyalty/rewards/{rewardId} | Take a reward off the shelf. Perks already redeemed stay with their buyers.
 [**deleteLoyaltyTier()**](CustomersApi.md#deleteLoyaltyTier) | **DELETE** /v1/loyalty/tiers/{id} | Delete a tier; its members are re-evaluated.
 [**getCustomer()**](CustomersApi.md#getCustomer) | **GET** /v1/customers/{handle} | Get one customer: recent 50 orders, buyer profiles per platform, and stats over all of their orders.
 [**getCustomerNote()**](CustomersApi.md#getCustomerNote) | **GET** /v1/customers/{handle}/notes | Your private notes on a customer (empty when none). Works before their first order.
@@ -25,17 +27,21 @@ Method | HTTP request | Description
 [**listLoyaltyAirdrops()**](CustomersApi.md#listLoyaltyAirdrops) | **GET** /v1/loyalty/airdrops | NFT airdrops your loyalty tiers earned members: queued to send, submitted (waiting on the receipt), sent, failed (with why) or cancelled.
 [**listLoyaltyMembers()**](CustomersApi.md#listLoyaltyMembers) | **GET** /v1/loyalty/members | Your loyalty club’s members, by spend with you.
 [**listLoyaltyProgramInviteCandidates()**](CustomersApi.md#listLoyaltyProgramInviteCandidates) | **GET** /v1/loyalty/program/invite-candidates | Crossly buyers who bought from you and are not loyalty members yet (q searches by name): who you can invite.
+[**listLoyaltyProgramMemberPoints()**](CustomersApi.md#listLoyaltyProgramMemberPoints) | **GET** /v1/loyalty/program/members/{id}/points | A member’s points history: purchases, hunts, event check-ins, photo reviews, group buys, manual grants and redeemed rewards.
 [**listLoyaltyProgramMembers()**](CustomersApi.md#listLoyaltyProgramMembers) | **GET** /v1/loyalty/program/members | Your loyalty members with tier, standing, grace and overrides; search, tier, status and sort filters.
+[**listLoyaltyRewards()**](CustomersApi.md#listLoyaltyRewards) | **GET** /v1/loyalty/rewards | Your loyalty rewards shelf: typed perks members buy with points, each with its cost, stock left, per-member limit and how many were redeemed.
 [**updateCustomerNote()**](CustomersApi.md#updateCustomerNote) | **PUT** /v1/customers/{handle}/notes | Save your private notes on a customer (an empty string clears them).
 [**updateLoyaltyClub()**](CustomersApi.md#updateLoyaltyClub) | **PUT** /v1/loyalty/club | Create or update your loyalty club: name, on/off, and up to 6 spend tiers each with a discount (≤ 30%) and perks.
 [**updateLoyaltyProgram()**](CustomersApi.md#updateLoyaltyProgram) | **PUT** /v1/loyalty/program | Create or update your loyalty program settings.
+[**updateLoyaltyReward()**](CustomersApi.md#updateLoyaltyReward) | **PUT** /v1/loyalty/rewards | Replace the rewards shelf (up to 50 rewards). A price perk (% off, $ off, free shipping) is redeemed as a single-use code.
+[**updateLoyaltyRewardByRewardId()**](CustomersApi.md#updateLoyaltyRewardByRewardId) | **PUT** /v1/loyalty/rewards/{rewardId} | Add a reward to the shelf, or replace the one with this id.
 [**updateLoyaltyTier()**](CustomersApi.md#updateLoyaltyTier) | **PUT** /v1/loyalty/tiers/{id} | Replace a tier. Members holding it get the edited perks.
 
 
 ## `createCustomerBulkDelete()`
 
 ```php
-createCustomerBulkDelete(): \Crossly\Model\Customer\CreateCustomerBulkDeleteResponse
+createCustomerBulkDelete($create_customer_bulk_delete_request): \Crossly\Model\Customer\CreateCustomerBulkDeleteResponse
 ```
 
 Bulk blocklist customer handles.
@@ -57,9 +63,10 @@ $apiInstance = new Crossly\Api\CustomersApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_customer_bulk_delete_request = new \Crossly\Model\Customer\CreateCustomerBulkDeleteRequest(); // \Crossly\Model\Customer\CreateCustomerBulkDeleteRequest
 
 try {
-    $result = $apiInstance->createCustomerBulkDelete();
+    $result = $apiInstance->createCustomerBulkDelete($create_customer_bulk_delete_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CustomersApi->createCustomerBulkDelete: ', $e->getMessage(), PHP_EOL;
@@ -68,7 +75,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_customer_bulk_delete_request** | **\Crossly\Model\Customer\CreateCustomerBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -80,7 +89,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -89,7 +98,7 @@ This endpoint does not need any parameter.
 ## `createCustomerBulkExport()`
 
 ```php
-createCustomerBulkExport(): string
+createCustomerBulkExport($create_customer_bulk_delete_request): string
 ```
 
 Bulk export aggregated customers as CSV.
@@ -111,9 +120,10 @@ $apiInstance = new Crossly\Api\CustomersApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_customer_bulk_delete_request = new \Crossly\Model\Customer\CreateCustomerBulkDeleteRequest(); // \Crossly\Model\Customer\CreateCustomerBulkDeleteRequest
 
 try {
-    $result = $apiInstance->createCustomerBulkExport();
+    $result = $apiInstance->createCustomerBulkExport($create_customer_bulk_delete_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CustomersApi->createCustomerBulkExport: ', $e->getMessage(), PHP_EOL;
@@ -122,7 +132,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_customer_bulk_delete_request** | **\Crossly\Model\Customer\CreateCustomerBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -134,8 +146,8 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
+- **Content-Type**: `application/json`
+- **Accept**: `text/csv`, `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
@@ -371,7 +383,7 @@ Name | Type | Description  | Notes
 ## `createLoyaltyAirdropSubmit()`
 
 ```php
-createLoyaltyAirdropSubmit($id): \Crossly\Model\Common\LoyaltyAirdropResponse
+createLoyaltyAirdropSubmit($id, $create_loyalty_airdrop_submit_request): \Crossly\Model\Common\LoyaltyAirdropResponse
 ```
 
 Record the hash your wallet broadcast; Crossly reads the receipt (now, then on a schedule) and marks it sent or failed.
@@ -394,9 +406,10 @@ $apiInstance = new Crossly\Api\CustomersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_loyalty_airdrop_submit_request = new \Crossly\Model\Loyalty\CreateLoyaltyAirdropSubmitRequest(); // \Crossly\Model\Loyalty\CreateLoyaltyAirdropSubmitRequest
 
 try {
-    $result = $apiInstance->createLoyaltyAirdropSubmit($id);
+    $result = $apiInstance->createLoyaltyAirdropSubmit($id, $create_loyalty_airdrop_submit_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CustomersApi->createLoyaltyAirdropSubmit: ', $e->getMessage(), PHP_EOL;
@@ -408,6 +421,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_loyalty_airdrop_submit_request** | **\Crossly\Model\Loyalty\CreateLoyaltyAirdropSubmitRequest**|  |
 
 ### Return type
 
@@ -419,7 +433,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -428,7 +442,7 @@ Name | Type | Description  | Notes
 ## `createLoyaltyProgramInvite()`
 
 ```php
-createLoyaltyProgramInvite(): \Crossly\Model\Loyalty\CreateLoyaltyProgramInviteResponse
+createLoyaltyProgramInvite($create_loyalty_program_invite_request): \Crossly\Model\Loyalty\CreateLoyaltyProgramInviteResponse
 ```
 
 Invite Crossly buyers to your loyalty program by user id (up to 500); returns how many were newly invited.
@@ -450,9 +464,10 @@ $apiInstance = new Crossly\Api\CustomersApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_loyalty_program_invite_request = new \Crossly\Model\Loyalty\CreateLoyaltyProgramInviteRequest(); // \Crossly\Model\Loyalty\CreateLoyaltyProgramInviteRequest
 
 try {
-    $result = $apiInstance->createLoyaltyProgramInvite();
+    $result = $apiInstance->createLoyaltyProgramInvite($create_loyalty_program_invite_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CustomersApi->createLoyaltyProgramInvite: ', $e->getMessage(), PHP_EOL;
@@ -461,7 +476,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_loyalty_program_invite_request** | **\Crossly\Model\Loyalty\CreateLoyaltyProgramInviteRequest**|  |
 
 ### Return type
 
@@ -473,7 +490,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -482,7 +499,7 @@ This endpoint does not need any parameter.
 ## `createLoyaltyProgramMemberOverride()`
 
 ```php
-createLoyaltyProgramMemberOverride($id): \Crossly\Model\Loyalty\GetLoyaltyProgramMemberResponse
+createLoyaltyProgramMemberOverride($id, $create_loyalty_program_member_override_request): \Crossly\Model\Loyalty\GetLoyaltyProgramMemberResponse
 ```
 
 Pin a member to a tier (tierId null clears the pin), with a reason.
@@ -505,9 +522,10 @@ $apiInstance = new Crossly\Api\CustomersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_loyalty_program_member_override_request = new \Crossly\Model\Loyalty\CreateLoyaltyProgramMemberOverrideRequest(); // \Crossly\Model\Loyalty\CreateLoyaltyProgramMemberOverrideRequest
 
 try {
-    $result = $apiInstance->createLoyaltyProgramMemberOverride($id);
+    $result = $apiInstance->createLoyaltyProgramMemberOverride($id, $create_loyalty_program_member_override_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CustomersApi->createLoyaltyProgramMemberOverride: ', $e->getMessage(), PHP_EOL;
@@ -519,6 +537,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_loyalty_program_member_override_request** | **\Crossly\Model\Loyalty\CreateLoyaltyProgramMemberOverrideRequest**|  |
 
 ### Return type
 
@@ -530,7 +549,66 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createLoyaltyProgramMemberPoint()`
+
+```php
+createLoyaltyProgramMemberPoint($id, $create_loyalty_program_member_point_request): \Crossly\Model\Loyalty\CreateLoyaltyProgramMemberPointResponse
+```
+
+Give a member points by hand (Idempotency-Key required: the same key awards once). Fires loyalty.points_awarded.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\CustomersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$create_loyalty_program_member_point_request = new \Crossly\Model\Loyalty\CreateLoyaltyProgramMemberPointRequest(); // \Crossly\Model\Loyalty\CreateLoyaltyProgramMemberPointRequest
+
+try {
+    $result = $apiInstance->createLoyaltyProgramMemberPoint($id, $create_loyalty_program_member_point_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CustomersApi->createLoyaltyProgramMemberPoint: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **create_loyalty_program_member_point_request** | **\Crossly\Model\Loyalty\CreateLoyaltyProgramMemberPointRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Loyalty\CreateLoyaltyProgramMemberPointResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -577,6 +655,63 @@ This endpoint does not need any parameter.
 ### Return type
 
 **\Crossly\Model\Loyalty\CreateLoyaltyTierResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `deleteLoyaltyReward()`
+
+```php
+deleteLoyaltyReward($reward_id): \Crossly\Model\Group\UpdateGroupBuyResponse
+```
+
+Take a reward off the shelf. Perks already redeemed stay with their buyers.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\CustomersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$reward_id = 'reward_id_example'; // string
+
+try {
+    $result = $apiInstance->deleteLoyaltyReward($reward_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CustomersApi->deleteLoyaltyReward: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **reward_id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Group\UpdateGroupBuyResponse**
 
 ### Authorization
 
@@ -1040,7 +1175,7 @@ This endpoint does not need any parameter.
 ## `listLoyaltyAirdrops()`
 
 ```php
-listLoyaltyAirdrops(): \Crossly\Model\Loyalty\ListLoyaltyAirdropsResponse
+listLoyaltyAirdrops($status, $limit): \Crossly\Model\Loyalty\ListLoyaltyAirdropsResponse
 ```
 
 NFT airdrops your loyalty tiers earned members: queued to send, submitted (waiting on the receipt), sent, failed (with why) or cancelled.
@@ -1062,9 +1197,11 @@ $apiInstance = new Crossly\Api\CustomersApi(
     new GuzzleHttp\Client(),
     $config
 );
+$status = 'status_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listLoyaltyAirdrops();
+    $result = $apiInstance->listLoyaltyAirdrops($status, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CustomersApi->listLoyaltyAirdrops: ', $e->getMessage(), PHP_EOL;
@@ -1073,7 +1210,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -1199,6 +1339,63 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `listLoyaltyProgramMemberPoints()`
+
+```php
+listLoyaltyProgramMemberPoints($id): \Crossly\Model\Loyalty\ListLoyaltyProgramMemberPointsResponse
+```
+
+A member’s points history: purchases, hunts, event check-ins, photo reviews, group buys, manual grants and redeemed rewards.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\CustomersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->listLoyaltyProgramMemberPoints($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CustomersApi->listLoyaltyProgramMemberPoints: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Loyalty\ListLoyaltyProgramMemberPointsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `listLoyaltyProgramMembers()`
 
 ```php
@@ -1240,6 +1437,60 @@ This endpoint does not need any parameter.
 ### Return type
 
 **\Crossly\Model\Loyalty\ListLoyaltyProgramMembersResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `listLoyaltyRewards()`
+
+```php
+listLoyaltyRewards(): \Crossly\Model\Loyalty\ListLoyaltyRewardsResponse
+```
+
+Your loyalty rewards shelf: typed perks members buy with points, each with its cost, stock left, per-member limit and how many were redeemed.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\CustomersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->listLoyaltyRewards();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CustomersApi->listLoyaltyRewards: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Loyalty\ListLoyaltyRewardsResponse**
 
 ### Authorization
 
@@ -1315,7 +1566,7 @@ Name | Type | Description  | Notes
 ## `updateLoyaltyClub()`
 
 ```php
-updateLoyaltyClub(): \Crossly\Model\Loyalty\GetLoyaltyClubResponse
+updateLoyaltyClub($update_loyalty_club_request): \Crossly\Model\Loyalty\GetLoyaltyClubResponse
 ```
 
 Create or update your loyalty club: name, on/off, and up to 6 spend tiers each with a discount (≤ 30%) and perks.
@@ -1337,9 +1588,10 @@ $apiInstance = new Crossly\Api\CustomersApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_loyalty_club_request = new \Crossly\Model\Loyalty\UpdateLoyaltyClubRequest(); // \Crossly\Model\Loyalty\UpdateLoyaltyClubRequest
 
 try {
-    $result = $apiInstance->updateLoyaltyClub();
+    $result = $apiInstance->updateLoyaltyClub($update_loyalty_club_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CustomersApi->updateLoyaltyClub: ', $e->getMessage(), PHP_EOL;
@@ -1348,7 +1600,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_loyalty_club_request** | **\Crossly\Model\Loyalty\UpdateLoyaltyClubRequest**|  |
 
 ### Return type
 
@@ -1360,7 +1614,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1407,6 +1661,120 @@ This endpoint does not need any parameter.
 ### Return type
 
 **\Crossly\Model\Loyalty\UpdateLoyaltyProgramResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateLoyaltyReward()`
+
+```php
+updateLoyaltyReward($update_loyalty_reward_request): \Crossly\Model\Loyalty\ListLoyaltyRewardsResponse
+```
+
+Replace the rewards shelf (up to 50 rewards). A price perk (% off, $ off, free shipping) is redeemed as a single-use code.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\CustomersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$update_loyalty_reward_request = new \Crossly\Model\Loyalty\UpdateLoyaltyRewardRequest(); // \Crossly\Model\Loyalty\UpdateLoyaltyRewardRequest
+
+try {
+    $result = $apiInstance->updateLoyaltyReward($update_loyalty_reward_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CustomersApi->updateLoyaltyReward: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_loyalty_reward_request** | **\Crossly\Model\Loyalty\UpdateLoyaltyRewardRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Loyalty\ListLoyaltyRewardsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateLoyaltyRewardByRewardId()`
+
+```php
+updateLoyaltyRewardByRewardId($reward_id): \Crossly\Model\Loyalty\UpdateLoyaltyRewardByRewardIdResponse
+```
+
+Add a reward to the shelf, or replace the one with this id.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\CustomersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$reward_id = 'reward_id_example'; // string
+
+try {
+    $result = $apiInstance->updateLoyaltyRewardByRewardId($reward_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CustomersApi->updateLoyaltyRewardByRewardId: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **reward_id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Loyalty\UpdateLoyaltyRewardByRewardIdResponse**
 
 ### Authorization
 

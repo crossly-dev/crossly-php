@@ -65,9 +65,9 @@ class CreateBuyerCatalogListingVideoRequestResponseData implements ModelInterfac
         'status' => 'string',
         'video_url' => 'string',
         'platform_listing_id' => 'string',
+        'note' => 'string',
         'buyer_user_id' => 'string',
         'seller_user_id' => 'string',
-        'note' => 'string',
         'answered_at' => '\DateTime',
         'seller_note' => 'string'
     ];
@@ -85,9 +85,9 @@ class CreateBuyerCatalogListingVideoRequestResponseData implements ModelInterfac
         'status' => null,
         'video_url' => null,
         'platform_listing_id' => null,
+        'note' => null,
         'buyer_user_id' => null,
         'seller_user_id' => null,
-        'note' => null,
         'answered_at' => 'date-time',
         'seller_note' => null
     ];
@@ -124,9 +124,9 @@ class CreateBuyerCatalogListingVideoRequestResponseData implements ModelInterfac
         'status' => 'status',
         'video_url' => 'videoUrl',
         'platform_listing_id' => 'platformListingId',
+        'note' => 'note',
         'buyer_user_id' => 'buyerUserId',
         'seller_user_id' => 'sellerUserId',
-        'note' => 'note',
         'answered_at' => 'answeredAt',
         'seller_note' => 'sellerNote'
     ];
@@ -142,9 +142,9 @@ class CreateBuyerCatalogListingVideoRequestResponseData implements ModelInterfac
         'status' => 'setStatus',
         'video_url' => 'setVideoUrl',
         'platform_listing_id' => 'setPlatformListingId',
+        'note' => 'setNote',
         'buyer_user_id' => 'setBuyerUserId',
         'seller_user_id' => 'setSellerUserId',
-        'note' => 'setNote',
         'answered_at' => 'setAnsweredAt',
         'seller_note' => 'setSellerNote'
     ];
@@ -160,9 +160,9 @@ class CreateBuyerCatalogListingVideoRequestResponseData implements ModelInterfac
         'status' => 'getStatus',
         'video_url' => 'getVideoUrl',
         'platform_listing_id' => 'getPlatformListingId',
+        'note' => 'getNote',
         'buyer_user_id' => 'getBuyerUserId',
         'seller_user_id' => 'getSellerUserId',
-        'note' => 'getNote',
         'answered_at' => 'getAnsweredAt',
         'seller_note' => 'getSellerNote'
     ];
@@ -229,9 +229,9 @@ class CreateBuyerCatalogListingVideoRequestResponseData implements ModelInterfac
         $this->container['status'] = $data['status'] ?? null;
         $this->container['video_url'] = $data['video_url'] ?? null;
         $this->container['platform_listing_id'] = $data['platform_listing_id'] ?? null;
+        $this->container['note'] = $data['note'] ?? null;
         $this->container['buyer_user_id'] = $data['buyer_user_id'] ?? null;
         $this->container['seller_user_id'] = $data['seller_user_id'] ?? null;
-        $this->container['note'] = $data['note'] ?? null;
         $this->container['answered_at'] = $data['answered_at'] ?? null;
         $this->container['seller_note'] = $data['seller_note'] ?? null;
     }
@@ -399,6 +399,30 @@ class CreateBuyerCatalogListingVideoRequestResponseData implements ModelInterfac
     }
 
     /**
+     * Gets note
+     *
+     * @return string|null
+     */
+    public function getNote()
+    {
+        return $this->container['note'];
+    }
+
+    /**
+     * Sets note
+     *
+     * @param string|null $note note
+     *
+     * @return self
+     */
+    public function setNote($note)
+    {
+        $this->container['note'] = $note;
+
+        return $this;
+    }
+
+    /**
      * Gets buyer_user_id
      *
      * @return string
@@ -442,30 +466,6 @@ class CreateBuyerCatalogListingVideoRequestResponseData implements ModelInterfac
     public function setSellerUserId($seller_user_id)
     {
         $this->container['seller_user_id'] = $seller_user_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets note
-     *
-     * @return string|null
-     */
-    public function getNote()
-    {
-        return $this->container['note'];
-    }
-
-    /**
-     * Sets note
-     *
-     * @param string|null $note note
-     *
-     * @return self
-     */
-    public function setNote($note)
-    {
-        $this->container['note'] = $note;
 
         return $this;
     }

@@ -121,14 +121,15 @@ class WorldsBadgesApi
      * Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 &#x3D; the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
      *
      * @param  string $experience_id experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceBadgeRequest $create_world_experience_badge_request create_world_experience_badge_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldExperienceBadgeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldExperienceBadge($experience_id)
+    public function createWorldExperienceBadge($experience_id, $create_world_experience_badge_request = null)
     {
-        list($response) = $this->createWorldExperienceBadgeWithHttpInfo($experience_id);
+        list($response) = $this->createWorldExperienceBadgeWithHttpInfo($experience_id, $create_world_experience_badge_request);
         return $response;
     }
 
@@ -138,14 +139,15 @@ class WorldsBadgesApi
      * Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 &#x3D; the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceBadgeRequest $create_world_experience_badge_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldExperienceBadgeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldExperienceBadgeWithHttpInfo($experience_id)
+    public function createWorldExperienceBadgeWithHttpInfo($experience_id, $create_world_experience_badge_request = null)
     {
-        $request = $this->createWorldExperienceBadgeRequest($experience_id);
+        $request = $this->createWorldExperienceBadgeRequest($experience_id, $create_world_experience_badge_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -351,13 +353,14 @@ class WorldsBadgesApi
      * Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 &#x3D; the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceBadgeRequest $create_world_experience_badge_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperienceBadgeAsync($experience_id)
+    public function createWorldExperienceBadgeAsync($experience_id, $create_world_experience_badge_request = null)
     {
-        return $this->createWorldExperienceBadgeAsyncWithHttpInfo($experience_id)
+        return $this->createWorldExperienceBadgeAsyncWithHttpInfo($experience_id, $create_world_experience_badge_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -371,14 +374,15 @@ class WorldsBadgesApi
      * Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 &#x3D; the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceBadgeRequest $create_world_experience_badge_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperienceBadgeAsyncWithHttpInfo($experience_id)
+    public function createWorldExperienceBadgeAsyncWithHttpInfo($experience_id, $create_world_experience_badge_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldExperienceBadgeResponse';
-        $request = $this->createWorldExperienceBadgeRequest($experience_id);
+        $request = $this->createWorldExperienceBadgeRequest($experience_id, $create_world_experience_badge_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -417,11 +421,12 @@ class WorldsBadgesApi
      * Create request for operation 'createWorldExperienceBadge'
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceBadgeRequest $create_world_experience_badge_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldExperienceBadgeRequest($experience_id)
+    public function createWorldExperienceBadgeRequest($experience_id, $create_world_experience_badge_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -456,12 +461,18 @@ class WorldsBadgesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_experience_badge_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_experience_badge_request));
+            } else {
+                $httpBody = $create_world_experience_badge_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2076,14 +2087,15 @@ class WorldsBadgesApi
      *
      * Show (or hide) the game badges you hold on your person page. Off by default.
      *
+     * @param  \Crossly\Model\World\UpdateWorldBadgeProfileRequest $update_world_badge_profile_request update_world_badge_profile_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\UpdateWorldBadgeProfileResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldBadgeProfile()
+    public function updateWorldBadgeProfile($update_world_badge_profile_request = null)
     {
-        list($response) = $this->updateWorldBadgeProfileWithHttpInfo();
+        list($response) = $this->updateWorldBadgeProfileWithHttpInfo($update_world_badge_profile_request);
         return $response;
     }
 
@@ -2092,14 +2104,15 @@ class WorldsBadgesApi
      *
      * Show (or hide) the game badges you hold on your person page. Off by default.
      *
+     * @param  \Crossly\Model\World\UpdateWorldBadgeProfileRequest $update_world_badge_profile_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\UpdateWorldBadgeProfileResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldBadgeProfileWithHttpInfo()
+    public function updateWorldBadgeProfileWithHttpInfo($update_world_badge_profile_request = null)
     {
-        $request = $this->updateWorldBadgeProfileRequest();
+        $request = $this->updateWorldBadgeProfileRequest($update_world_badge_profile_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2304,13 +2317,14 @@ class WorldsBadgesApi
      *
      * Show (or hide) the game badges you hold on your person page. Off by default.
      *
+     * @param  \Crossly\Model\World\UpdateWorldBadgeProfileRequest $update_world_badge_profile_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldBadgeProfileAsync()
+    public function updateWorldBadgeProfileAsync($update_world_badge_profile_request = null)
     {
-        return $this->updateWorldBadgeProfileAsyncWithHttpInfo()
+        return $this->updateWorldBadgeProfileAsyncWithHttpInfo($update_world_badge_profile_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2323,14 +2337,15 @@ class WorldsBadgesApi
      *
      * Show (or hide) the game badges you hold on your person page. Off by default.
      *
+     * @param  \Crossly\Model\World\UpdateWorldBadgeProfileRequest $update_world_badge_profile_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldBadgeProfileAsyncWithHttpInfo()
+    public function updateWorldBadgeProfileAsyncWithHttpInfo($update_world_badge_profile_request = null)
     {
         $returnType = '\Crossly\Model\World\UpdateWorldBadgeProfileResponse';
-        $request = $this->updateWorldBadgeProfileRequest();
+        $request = $this->updateWorldBadgeProfileRequest($update_world_badge_profile_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2368,11 +2383,12 @@ class WorldsBadgesApi
     /**
      * Create request for operation 'updateWorldBadgeProfile'
      *
+     * @param  \Crossly\Model\World\UpdateWorldBadgeProfileRequest $update_world_badge_profile_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldBadgeProfileRequest()
+    public function updateWorldBadgeProfileRequest($update_world_badge_profile_request = null)
     {
 
         $resourcePath = '/v1/worlds/badges/profile';
@@ -2393,12 +2409,18 @@ class WorldsBadgesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_badge_profile_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_badge_profile_request));
+            } else {
+                $httpBody = $update_world_badge_profile_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2454,14 +2476,15 @@ class WorldsBadgesApi
      *
      * @param  string $experience_id experience_id (required)
      * @param  string $badge_id badge_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceBadgeRequest $update_world_experience_badge_request update_world_experience_badge_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldExperienceBadgeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldExperienceBadge($experience_id, $badge_id)
+    public function updateWorldExperienceBadge($experience_id, $badge_id, $update_world_experience_badge_request = null)
     {
-        list($response) = $this->updateWorldExperienceBadgeWithHttpInfo($experience_id, $badge_id);
+        list($response) = $this->updateWorldExperienceBadgeWithHttpInfo($experience_id, $badge_id, $update_world_experience_badge_request);
         return $response;
     }
 
@@ -2472,14 +2495,15 @@ class WorldsBadgesApi
      *
      * @param  string $experience_id (required)
      * @param  string $badge_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceBadgeRequest $update_world_experience_badge_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldExperienceBadgeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldExperienceBadgeWithHttpInfo($experience_id, $badge_id)
+    public function updateWorldExperienceBadgeWithHttpInfo($experience_id, $badge_id, $update_world_experience_badge_request = null)
     {
-        $request = $this->updateWorldExperienceBadgeRequest($experience_id, $badge_id);
+        $request = $this->updateWorldExperienceBadgeRequest($experience_id, $badge_id, $update_world_experience_badge_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2686,13 +2710,14 @@ class WorldsBadgesApi
      *
      * @param  string $experience_id (required)
      * @param  string $badge_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceBadgeRequest $update_world_experience_badge_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceBadgeAsync($experience_id, $badge_id)
+    public function updateWorldExperienceBadgeAsync($experience_id, $badge_id, $update_world_experience_badge_request = null)
     {
-        return $this->updateWorldExperienceBadgeAsyncWithHttpInfo($experience_id, $badge_id)
+        return $this->updateWorldExperienceBadgeAsyncWithHttpInfo($experience_id, $badge_id, $update_world_experience_badge_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2707,14 +2732,15 @@ class WorldsBadgesApi
      *
      * @param  string $experience_id (required)
      * @param  string $badge_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceBadgeRequest $update_world_experience_badge_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceBadgeAsyncWithHttpInfo($experience_id, $badge_id)
+    public function updateWorldExperienceBadgeAsyncWithHttpInfo($experience_id, $badge_id, $update_world_experience_badge_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldExperienceBadgeResponse';
-        $request = $this->updateWorldExperienceBadgeRequest($experience_id, $badge_id);
+        $request = $this->updateWorldExperienceBadgeRequest($experience_id, $badge_id, $update_world_experience_badge_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2754,11 +2780,12 @@ class WorldsBadgesApi
      *
      * @param  string $experience_id (required)
      * @param  string $badge_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceBadgeRequest $update_world_experience_badge_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldExperienceBadgeRequest($experience_id, $badge_id)
+    public function updateWorldExperienceBadgeRequest($experience_id, $badge_id, $update_world_experience_badge_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -2807,12 +2834,18 @@ class WorldsBadgesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_experience_badge_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_experience_badge_request));
+            } else {
+                $httpBody = $update_world_experience_badge_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

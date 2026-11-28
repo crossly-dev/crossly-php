@@ -65,7 +65,8 @@ class CreateDetectedEventRuleReorderResponseDataFilter implements ModelInterface
         'accounts' => 'string[]',
         'apps' => 'string[]',
         'tags' => 'string[]',
-        'item_ids' => 'string[]'
+        'item_ids' => 'string[]',
+        'storefronts' => 'string[]'
     ];
 
     /**
@@ -81,7 +82,8 @@ class CreateDetectedEventRuleReorderResponseDataFilter implements ModelInterface
         'accounts' => null,
         'apps' => null,
         'tags' => null,
-        'item_ids' => null
+        'item_ids' => null,
+        'storefronts' => null
     ];
 
     /**
@@ -116,7 +118,8 @@ class CreateDetectedEventRuleReorderResponseDataFilter implements ModelInterface
         'accounts' => 'accounts',
         'apps' => 'apps',
         'tags' => 'tags',
-        'item_ids' => 'itemIds'
+        'item_ids' => 'itemIds',
+        'storefronts' => 'storefronts'
     ];
 
     /**
@@ -130,7 +133,8 @@ class CreateDetectedEventRuleReorderResponseDataFilter implements ModelInterface
         'accounts' => 'setAccounts',
         'apps' => 'setApps',
         'tags' => 'setTags',
-        'item_ids' => 'setItemIds'
+        'item_ids' => 'setItemIds',
+        'storefronts' => 'setStorefronts'
     ];
 
     /**
@@ -144,7 +148,8 @@ class CreateDetectedEventRuleReorderResponseDataFilter implements ModelInterface
         'accounts' => 'getAccounts',
         'apps' => 'getApps',
         'tags' => 'getTags',
-        'item_ids' => 'getItemIds'
+        'item_ids' => 'getItemIds',
+        'storefronts' => 'getStorefronts'
     ];
 
     /**
@@ -210,6 +215,7 @@ class CreateDetectedEventRuleReorderResponseDataFilter implements ModelInterface
         $this->container['apps'] = $data['apps'] ?? null;
         $this->container['tags'] = $data['tags'] ?? null;
         $this->container['item_ids'] = $data['item_ids'] ?? null;
+        $this->container['storefronts'] = $data['storefronts'] ?? null;
     }
 
     /**
@@ -379,6 +385,30 @@ class CreateDetectedEventRuleReorderResponseDataFilter implements ModelInterface
     public function setItemIds($item_ids)
     {
         $this->container['item_ids'] = $item_ids;
+
+        return $this;
+    }
+
+    /**
+     * Gets storefronts
+     *
+     * @return string[]|null
+     */
+    public function getStorefronts()
+    {
+        return $this->container['storefronts'];
+    }
+
+    /**
+     * Sets storefronts
+     *
+     * @param string[]|null $storefronts The stores this rule applies in (storefront ids); unset = every store of the account. \"Copy to other stores…\" writes a copy limited to each target store (api-sale detected-events/copy-rule.ts).
+     *
+     * @return self
+     */
+    public function setStorefronts($storefronts)
+    {
+        $this->container['storefronts'] = $storefronts;
 
         return $this;
     }

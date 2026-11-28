@@ -120,14 +120,15 @@ class LookbooksApi
      *
      * Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
      *
+     * @param  \Crossly\Model\Lookbook\CreateLookbookRequest $create_lookbook_request create_lookbook_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Lookbook\CreateLookbookResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createLookbook()
+    public function createLookbook($create_lookbook_request = null)
     {
-        list($response) = $this->createLookbookWithHttpInfo();
+        list($response) = $this->createLookbookWithHttpInfo($create_lookbook_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class LookbooksApi
      *
      * Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
      *
+     * @param  \Crossly\Model\Lookbook\CreateLookbookRequest $create_lookbook_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Lookbook\CreateLookbookResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createLookbookWithHttpInfo()
+    public function createLookbookWithHttpInfo($create_lookbook_request = null)
     {
-        $request = $this->createLookbookRequest();
+        $request = $this->createLookbookRequest($create_lookbook_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class LookbooksApi
      *
      * Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
      *
+     * @param  \Crossly\Model\Lookbook\CreateLookbookRequest $create_lookbook_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createLookbookAsync()
+    public function createLookbookAsync($create_lookbook_request = null)
     {
-        return $this->createLookbookAsyncWithHttpInfo()
+        return $this->createLookbookAsyncWithHttpInfo($create_lookbook_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class LookbooksApi
      *
      * Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
      *
+     * @param  \Crossly\Model\Lookbook\CreateLookbookRequest $create_lookbook_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createLookbookAsyncWithHttpInfo()
+    public function createLookbookAsyncWithHttpInfo($create_lookbook_request = null)
     {
         $returnType = '\Crossly\Model\Lookbook\CreateLookbookResponse';
-        $request = $this->createLookbookRequest();
+        $request = $this->createLookbookRequest($create_lookbook_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,11 +416,12 @@ class LookbooksApi
     /**
      * Create request for operation 'createLookbook'
      *
+     * @param  \Crossly\Model\Lookbook\CreateLookbookRequest $create_lookbook_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createLookbookRequest()
+    public function createLookbookRequest($create_lookbook_request = null)
     {
 
         $resourcePath = '/v1/lookbooks';
@@ -437,12 +442,18 @@ class LookbooksApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_lookbook_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_lookbook_request));
+            } else {
+                $httpBody = $create_lookbook_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -496,14 +507,15 @@ class LookbooksApi
      *
      * Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
      *
+     * @param  \Crossly\Model\Lookbook\CreateLookbookCampaignRequest $create_lookbook_campaign_request create_lookbook_campaign_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\LookbookCampaignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createLookbookCampaign()
+    public function createLookbookCampaign($create_lookbook_campaign_request = null)
     {
-        list($response) = $this->createLookbookCampaignWithHttpInfo();
+        list($response) = $this->createLookbookCampaignWithHttpInfo($create_lookbook_campaign_request);
         return $response;
     }
 
@@ -512,14 +524,15 @@ class LookbooksApi
      *
      * Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
      *
+     * @param  \Crossly\Model\Lookbook\CreateLookbookCampaignRequest $create_lookbook_campaign_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\LookbookCampaignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createLookbookCampaignWithHttpInfo()
+    public function createLookbookCampaignWithHttpInfo($create_lookbook_campaign_request = null)
     {
-        $request = $this->createLookbookCampaignRequest();
+        $request = $this->createLookbookCampaignRequest($create_lookbook_campaign_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -724,13 +737,14 @@ class LookbooksApi
      *
      * Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
      *
+     * @param  \Crossly\Model\Lookbook\CreateLookbookCampaignRequest $create_lookbook_campaign_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createLookbookCampaignAsync()
+    public function createLookbookCampaignAsync($create_lookbook_campaign_request = null)
     {
-        return $this->createLookbookCampaignAsyncWithHttpInfo()
+        return $this->createLookbookCampaignAsyncWithHttpInfo($create_lookbook_campaign_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -743,14 +757,15 @@ class LookbooksApi
      *
      * Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
      *
+     * @param  \Crossly\Model\Lookbook\CreateLookbookCampaignRequest $create_lookbook_campaign_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createLookbookCampaignAsyncWithHttpInfo()
+    public function createLookbookCampaignAsyncWithHttpInfo($create_lookbook_campaign_request = null)
     {
         $returnType = '\Crossly\Model\Common\LookbookCampaignResponse';
-        $request = $this->createLookbookCampaignRequest();
+        $request = $this->createLookbookCampaignRequest($create_lookbook_campaign_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -788,11 +803,12 @@ class LookbooksApi
     /**
      * Create request for operation 'createLookbookCampaign'
      *
+     * @param  \Crossly\Model\Lookbook\CreateLookbookCampaignRequest $create_lookbook_campaign_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createLookbookCampaignRequest()
+    public function createLookbookCampaignRequest($create_lookbook_campaign_request = null)
     {
 
         $resourcePath = '/v1/lookbook-campaigns';
@@ -813,12 +829,18 @@ class LookbooksApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_lookbook_campaign_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_lookbook_campaign_request));
+            } else {
+                $httpBody = $create_lookbook_campaign_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1267,14 +1289,15 @@ class LookbooksApi
      *
      * Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
      *
+     * @param  \Crossly\Model\Lookbook\CreateLookbookCampaignRequest $create_lookbook_campaign_request create_lookbook_campaign_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Lookbook\CreateLookbookCampaignPreviewResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createLookbookCampaignPreview()
+    public function createLookbookCampaignPreview($create_lookbook_campaign_request = null)
     {
-        list($response) = $this->createLookbookCampaignPreviewWithHttpInfo();
+        list($response) = $this->createLookbookCampaignPreviewWithHttpInfo($create_lookbook_campaign_request);
         return $response;
     }
 
@@ -1283,14 +1306,15 @@ class LookbooksApi
      *
      * Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
      *
+     * @param  \Crossly\Model\Lookbook\CreateLookbookCampaignRequest $create_lookbook_campaign_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Lookbook\CreateLookbookCampaignPreviewResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createLookbookCampaignPreviewWithHttpInfo()
+    public function createLookbookCampaignPreviewWithHttpInfo($create_lookbook_campaign_request = null)
     {
-        $request = $this->createLookbookCampaignPreviewRequest();
+        $request = $this->createLookbookCampaignPreviewRequest($create_lookbook_campaign_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1495,13 +1519,14 @@ class LookbooksApi
      *
      * Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
      *
+     * @param  \Crossly\Model\Lookbook\CreateLookbookCampaignRequest $create_lookbook_campaign_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createLookbookCampaignPreviewAsync()
+    public function createLookbookCampaignPreviewAsync($create_lookbook_campaign_request = null)
     {
-        return $this->createLookbookCampaignPreviewAsyncWithHttpInfo()
+        return $this->createLookbookCampaignPreviewAsyncWithHttpInfo($create_lookbook_campaign_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1514,14 +1539,15 @@ class LookbooksApi
      *
      * Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
      *
+     * @param  \Crossly\Model\Lookbook\CreateLookbookCampaignRequest $create_lookbook_campaign_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createLookbookCampaignPreviewAsyncWithHttpInfo()
+    public function createLookbookCampaignPreviewAsyncWithHttpInfo($create_lookbook_campaign_request = null)
     {
         $returnType = '\Crossly\Model\Lookbook\CreateLookbookCampaignPreviewResponse';
-        $request = $this->createLookbookCampaignPreviewRequest();
+        $request = $this->createLookbookCampaignPreviewRequest($create_lookbook_campaign_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1559,11 +1585,12 @@ class LookbooksApi
     /**
      * Create request for operation 'createLookbookCampaignPreview'
      *
+     * @param  \Crossly\Model\Lookbook\CreateLookbookCampaignRequest $create_lookbook_campaign_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createLookbookCampaignPreviewRequest()
+    public function createLookbookCampaignPreviewRequest($create_lookbook_campaign_request = null)
     {
 
         $resourcePath = '/v1/lookbook-campaigns/preview';
@@ -1584,12 +1611,18 @@ class LookbooksApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_lookbook_campaign_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_lookbook_campaign_request));
+            } else {
+                $httpBody = $create_lookbook_campaign_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1644,14 +1677,15 @@ class LookbooksApi
      * Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Lookbook\CreateLookbookShareLinkRequest $create_lookbook_share_link_request create_lookbook_share_link_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Lookbook\CreateLookbookShareLinkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createLookbookShareLink($id)
+    public function createLookbookShareLink($id, $create_lookbook_share_link_request = null)
     {
-        list($response) = $this->createLookbookShareLinkWithHttpInfo($id);
+        list($response) = $this->createLookbookShareLinkWithHttpInfo($id, $create_lookbook_share_link_request);
         return $response;
     }
 
@@ -1661,14 +1695,15 @@ class LookbooksApi
      * Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Lookbook\CreateLookbookShareLinkRequest $create_lookbook_share_link_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Lookbook\CreateLookbookShareLinkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createLookbookShareLinkWithHttpInfo($id)
+    public function createLookbookShareLinkWithHttpInfo($id, $create_lookbook_share_link_request = null)
     {
-        $request = $this->createLookbookShareLinkRequest($id);
+        $request = $this->createLookbookShareLinkRequest($id, $create_lookbook_share_link_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1874,13 +1909,14 @@ class LookbooksApi
      * Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Lookbook\CreateLookbookShareLinkRequest $create_lookbook_share_link_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createLookbookShareLinkAsync($id)
+    public function createLookbookShareLinkAsync($id, $create_lookbook_share_link_request = null)
     {
-        return $this->createLookbookShareLinkAsyncWithHttpInfo($id)
+        return $this->createLookbookShareLinkAsyncWithHttpInfo($id, $create_lookbook_share_link_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1894,14 +1930,15 @@ class LookbooksApi
      * Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Lookbook\CreateLookbookShareLinkRequest $create_lookbook_share_link_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createLookbookShareLinkAsyncWithHttpInfo($id)
+    public function createLookbookShareLinkAsyncWithHttpInfo($id, $create_lookbook_share_link_request = null)
     {
         $returnType = '\Crossly\Model\Lookbook\CreateLookbookShareLinkResponse';
-        $request = $this->createLookbookShareLinkRequest($id);
+        $request = $this->createLookbookShareLinkRequest($id, $create_lookbook_share_link_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1940,11 +1977,12 @@ class LookbooksApi
      * Create request for operation 'createLookbookShareLink'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Lookbook\CreateLookbookShareLinkRequest $create_lookbook_share_link_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createLookbookShareLinkRequest($id)
+    public function createLookbookShareLinkRequest($id, $create_lookbook_share_link_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -1979,12 +2017,18 @@ class LookbooksApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_lookbook_share_link_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_lookbook_share_link_request));
+            } else {
+                $httpBody = $create_lookbook_share_link_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2038,14 +2082,15 @@ class LookbooksApi
      *
      * Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
      *
+     * @param  \Crossly\Model\Print\CreatePrintMailJobRequest $create_print_mail_job_request create_print_mail_job_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Print\CreatePrintMailJobResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createPrintMailJob()
+    public function createPrintMailJob($create_print_mail_job_request = null)
     {
-        list($response) = $this->createPrintMailJobWithHttpInfo();
+        list($response) = $this->createPrintMailJobWithHttpInfo($create_print_mail_job_request);
         return $response;
     }
 
@@ -2054,14 +2099,15 @@ class LookbooksApi
      *
      * Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
      *
+     * @param  \Crossly\Model\Print\CreatePrintMailJobRequest $create_print_mail_job_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Print\CreatePrintMailJobResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createPrintMailJobWithHttpInfo()
+    public function createPrintMailJobWithHttpInfo($create_print_mail_job_request = null)
     {
-        $request = $this->createPrintMailJobRequest();
+        $request = $this->createPrintMailJobRequest($create_print_mail_job_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2266,13 +2312,14 @@ class LookbooksApi
      *
      * Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
      *
+     * @param  \Crossly\Model\Print\CreatePrintMailJobRequest $create_print_mail_job_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createPrintMailJobAsync()
+    public function createPrintMailJobAsync($create_print_mail_job_request = null)
     {
-        return $this->createPrintMailJobAsyncWithHttpInfo()
+        return $this->createPrintMailJobAsyncWithHttpInfo($create_print_mail_job_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2285,14 +2332,15 @@ class LookbooksApi
      *
      * Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
      *
+     * @param  \Crossly\Model\Print\CreatePrintMailJobRequest $create_print_mail_job_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createPrintMailJobAsyncWithHttpInfo()
+    public function createPrintMailJobAsyncWithHttpInfo($create_print_mail_job_request = null)
     {
         $returnType = '\Crossly\Model\Print\CreatePrintMailJobResponse';
-        $request = $this->createPrintMailJobRequest();
+        $request = $this->createPrintMailJobRequest($create_print_mail_job_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2330,11 +2378,12 @@ class LookbooksApi
     /**
      * Create request for operation 'createPrintMailJob'
      *
+     * @param  \Crossly\Model\Print\CreatePrintMailJobRequest $create_print_mail_job_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createPrintMailJobRequest()
+    public function createPrintMailJobRequest($create_print_mail_job_request = null)
     {
 
         $resourcePath = '/v1/print-mail/jobs';
@@ -2355,12 +2404,18 @@ class LookbooksApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_print_mail_job_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_print_mail_job_request));
+            } else {
+                $httpBody = $create_print_mail_job_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2415,14 +2470,15 @@ class LookbooksApi
      * Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job&#39;s piece count. Your Lob or PostGrid account is billed.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Print\CreatePrintMailJobConfirmRequest $create_print_mail_job_confirm_request create_print_mail_job_confirm_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Print\CreatePrintMailJobConfirmResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createPrintMailJobConfirm($id)
+    public function createPrintMailJobConfirm($id, $create_print_mail_job_confirm_request = null)
     {
-        list($response) = $this->createPrintMailJobConfirmWithHttpInfo($id);
+        list($response) = $this->createPrintMailJobConfirmWithHttpInfo($id, $create_print_mail_job_confirm_request);
         return $response;
     }
 
@@ -2432,14 +2488,15 @@ class LookbooksApi
      * Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job&#39;s piece count. Your Lob or PostGrid account is billed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Print\CreatePrintMailJobConfirmRequest $create_print_mail_job_confirm_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Print\CreatePrintMailJobConfirmResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createPrintMailJobConfirmWithHttpInfo($id)
+    public function createPrintMailJobConfirmWithHttpInfo($id, $create_print_mail_job_confirm_request = null)
     {
-        $request = $this->createPrintMailJobConfirmRequest($id);
+        $request = $this->createPrintMailJobConfirmRequest($id, $create_print_mail_job_confirm_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2645,13 +2702,14 @@ class LookbooksApi
      * Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job&#39;s piece count. Your Lob or PostGrid account is billed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Print\CreatePrintMailJobConfirmRequest $create_print_mail_job_confirm_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createPrintMailJobConfirmAsync($id)
+    public function createPrintMailJobConfirmAsync($id, $create_print_mail_job_confirm_request = null)
     {
-        return $this->createPrintMailJobConfirmAsyncWithHttpInfo($id)
+        return $this->createPrintMailJobConfirmAsyncWithHttpInfo($id, $create_print_mail_job_confirm_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2665,14 +2723,15 @@ class LookbooksApi
      * Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job&#39;s piece count. Your Lob or PostGrid account is billed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Print\CreatePrintMailJobConfirmRequest $create_print_mail_job_confirm_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createPrintMailJobConfirmAsyncWithHttpInfo($id)
+    public function createPrintMailJobConfirmAsyncWithHttpInfo($id, $create_print_mail_job_confirm_request = null)
     {
         $returnType = '\Crossly\Model\Print\CreatePrintMailJobConfirmResponse';
-        $request = $this->createPrintMailJobConfirmRequest($id);
+        $request = $this->createPrintMailJobConfirmRequest($id, $create_print_mail_job_confirm_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2711,11 +2770,12 @@ class LookbooksApi
      * Create request for operation 'createPrintMailJobConfirm'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Print\CreatePrintMailJobConfirmRequest $create_print_mail_job_confirm_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createPrintMailJobConfirmRequest($id)
+    public function createPrintMailJobConfirmRequest($id, $create_print_mail_job_confirm_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -2750,12 +2810,18 @@ class LookbooksApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_print_mail_job_confirm_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_print_mail_job_confirm_request));
+            } else {
+                $httpBody = $create_print_mail_job_confirm_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3976,14 +4042,17 @@ class LookbooksApi
      * Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
      *
      * @param  string $id id (required)
+     * @param  string $status status (optional)
+     * @param  float $page page (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Lookbook\ListLookbookCampaignRecipientsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listLookbookCampaignRecipients($id)
+    public function listLookbookCampaignRecipients($id, $status = null, $page = null, $limit = null)
     {
-        list($response) = $this->listLookbookCampaignRecipientsWithHttpInfo($id);
+        list($response) = $this->listLookbookCampaignRecipientsWithHttpInfo($id, $status, $page, $limit);
         return $response;
     }
 
@@ -3993,14 +4062,17 @@ class LookbooksApi
      * Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
      *
      * @param  string $id (required)
+     * @param  string $status (optional)
+     * @param  float $page (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Lookbook\ListLookbookCampaignRecipientsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listLookbookCampaignRecipientsWithHttpInfo($id)
+    public function listLookbookCampaignRecipientsWithHttpInfo($id, $status = null, $page = null, $limit = null)
     {
-        $request = $this->listLookbookCampaignRecipientsRequest($id);
+        $request = $this->listLookbookCampaignRecipientsRequest($id, $status, $page, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4206,13 +4278,16 @@ class LookbooksApi
      * Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
      *
      * @param  string $id (required)
+     * @param  string $status (optional)
+     * @param  float $page (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listLookbookCampaignRecipientsAsync($id)
+    public function listLookbookCampaignRecipientsAsync($id, $status = null, $page = null, $limit = null)
     {
-        return $this->listLookbookCampaignRecipientsAsyncWithHttpInfo($id)
+        return $this->listLookbookCampaignRecipientsAsyncWithHttpInfo($id, $status, $page, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4226,14 +4301,17 @@ class LookbooksApi
      * Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
      *
      * @param  string $id (required)
+     * @param  string $status (optional)
+     * @param  float $page (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listLookbookCampaignRecipientsAsyncWithHttpInfo($id)
+    public function listLookbookCampaignRecipientsAsyncWithHttpInfo($id, $status = null, $page = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Lookbook\ListLookbookCampaignRecipientsResponse';
-        $request = $this->listLookbookCampaignRecipientsRequest($id);
+        $request = $this->listLookbookCampaignRecipientsRequest($id, $status, $page, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4272,11 +4350,14 @@ class LookbooksApi
      * Create request for operation 'listLookbookCampaignRecipients'
      *
      * @param  string $id (required)
+     * @param  string $status (optional)
+     * @param  float $page (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listLookbookCampaignRecipientsRequest($id)
+    public function listLookbookCampaignRecipientsRequest($id, $status = null, $page = null, $limit = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -4292,6 +4373,39 @@ class LookbooksApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($status !== null) {
+            if('form' === 'form' && is_array($status)) {
+                foreach($status as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['status'] = $status;
+            }
+        }
+        // query params
+        if ($page !== null) {
+            if('form' === 'form' && is_array($page)) {
+                foreach($page as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['page'] = $page;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
         // path params
@@ -4370,14 +4484,15 @@ class LookbooksApi
      *
      * Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
      *
+     * @param  string $collection_id collection_id (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Lookbook\ListLookbookCampaignsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listLookbookCampaigns()
+    public function listLookbookCampaigns($collection_id = null)
     {
-        list($response) = $this->listLookbookCampaignsWithHttpInfo();
+        list($response) = $this->listLookbookCampaignsWithHttpInfo($collection_id);
         return $response;
     }
 
@@ -4386,14 +4501,15 @@ class LookbooksApi
      *
      * Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
      *
+     * @param  string $collection_id (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Lookbook\ListLookbookCampaignsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listLookbookCampaignsWithHttpInfo()
+    public function listLookbookCampaignsWithHttpInfo($collection_id = null)
     {
-        $request = $this->listLookbookCampaignsRequest();
+        $request = $this->listLookbookCampaignsRequest($collection_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4598,13 +4714,14 @@ class LookbooksApi
      *
      * Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
      *
+     * @param  string $collection_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listLookbookCampaignsAsync()
+    public function listLookbookCampaignsAsync($collection_id = null)
     {
-        return $this->listLookbookCampaignsAsyncWithHttpInfo()
+        return $this->listLookbookCampaignsAsyncWithHttpInfo($collection_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4617,14 +4734,15 @@ class LookbooksApi
      *
      * Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
      *
+     * @param  string $collection_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listLookbookCampaignsAsyncWithHttpInfo()
+    public function listLookbookCampaignsAsyncWithHttpInfo($collection_id = null)
     {
         $returnType = '\Crossly\Model\Lookbook\ListLookbookCampaignsResponse';
-        $request = $this->listLookbookCampaignsRequest();
+        $request = $this->listLookbookCampaignsRequest($collection_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4662,11 +4780,12 @@ class LookbooksApi
     /**
      * Create request for operation 'listLookbookCampaigns'
      *
+     * @param  string $collection_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listLookbookCampaignsRequest()
+    public function listLookbookCampaignsRequest($collection_id = null)
     {
 
         $resourcePath = '/v1/lookbook-campaigns';
@@ -4676,6 +4795,17 @@ class LookbooksApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($collection_id !== null) {
+            if('form' === 'form' && is_array($collection_id)) {
+                foreach($collection_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['collectionId'] = $collection_id;
+            }
+        }
 
 
 
@@ -5494,19 +5624,426 @@ class LookbooksApi
     }
 
     /**
+     * Operation updateEmailProviderUs
+     *
+     * Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices &#x3D; wholesale invoices and quotes, receipts &#x3D; other buyer notices, sent from this address instead of from Crossly.
+     *
+     * @param  string $id id (required)
+     * @param  \Crossly\Model\Email\UpdateEmailProviderUsRequest $update_email_provider_us_request update_email_provider_us_request (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Email\UpdateEmailProviderUsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function updateEmailProviderUs($id, $update_email_provider_us_request = null)
+    {
+        list($response) = $this->updateEmailProviderUsWithHttpInfo($id, $update_email_provider_us_request);
+        return $response;
+    }
+
+    /**
+     * Operation updateEmailProviderUsWithHttpInfo
+     *
+     * Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices &#x3D; wholesale invoices and quotes, receipts &#x3D; other buyer notices, sent from this address instead of from Crossly.
+     *
+     * @param  string $id (required)
+     * @param  \Crossly\Model\Email\UpdateEmailProviderUsRequest $update_email_provider_us_request (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Email\UpdateEmailProviderUsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateEmailProviderUsWithHttpInfo($id, $update_email_provider_us_request = null)
+    {
+        $request = $this->updateEmailProviderUsRequest($id, $update_email_provider_us_request);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Email\UpdateEmailProviderUsResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Email\UpdateEmailProviderUsResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Email\UpdateEmailProviderUsResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Email\UpdateEmailProviderUsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateEmailProviderUsAsync
+     *
+     * Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices &#x3D; wholesale invoices and quotes, receipts &#x3D; other buyer notices, sent from this address instead of from Crossly.
+     *
+     * @param  string $id (required)
+     * @param  \Crossly\Model\Email\UpdateEmailProviderUsRequest $update_email_provider_us_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateEmailProviderUsAsync($id, $update_email_provider_us_request = null)
+    {
+        return $this->updateEmailProviderUsAsyncWithHttpInfo($id, $update_email_provider_us_request)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateEmailProviderUsAsyncWithHttpInfo
+     *
+     * Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices &#x3D; wholesale invoices and quotes, receipts &#x3D; other buyer notices, sent from this address instead of from Crossly.
+     *
+     * @param  string $id (required)
+     * @param  \Crossly\Model\Email\UpdateEmailProviderUsRequest $update_email_provider_us_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateEmailProviderUsAsyncWithHttpInfo($id, $update_email_provider_us_request = null)
+    {
+        $returnType = '\Crossly\Model\Email\UpdateEmailProviderUsResponse';
+        $request = $this->updateEmailProviderUsRequest($id, $update_email_provider_us_request);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateEmailProviderUs'
+     *
+     * @param  string $id (required)
+     * @param  \Crossly\Model\Email\UpdateEmailProviderUsRequest $update_email_provider_us_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateEmailProviderUsRequest($id, $update_email_provider_us_request = null)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling updateEmailProviderUs'
+            );
+        }
+
+        $resourcePath = '/v1/email-providers/{id}/uses';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($update_email_provider_us_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_email_provider_us_request));
+            } else {
+                $httpBody = $update_email_provider_us_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'PUT',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation updateLookbookDesign
      *
      * Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Lookbook\UpdateLookbookDesignRequest $update_lookbook_design_request update_lookbook_design_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Lookbook\UpdateLookbookDesignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateLookbookDesign($id)
+    public function updateLookbookDesign($id, $update_lookbook_design_request = null)
     {
-        list($response) = $this->updateLookbookDesignWithHttpInfo($id);
+        list($response) = $this->updateLookbookDesignWithHttpInfo($id, $update_lookbook_design_request);
         return $response;
     }
 
@@ -5516,14 +6053,15 @@ class LookbooksApi
      * Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Lookbook\UpdateLookbookDesignRequest $update_lookbook_design_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Lookbook\UpdateLookbookDesignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateLookbookDesignWithHttpInfo($id)
+    public function updateLookbookDesignWithHttpInfo($id, $update_lookbook_design_request = null)
     {
-        $request = $this->updateLookbookDesignRequest($id);
+        $request = $this->updateLookbookDesignRequest($id, $update_lookbook_design_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5729,13 +6267,14 @@ class LookbooksApi
      * Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Lookbook\UpdateLookbookDesignRequest $update_lookbook_design_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateLookbookDesignAsync($id)
+    public function updateLookbookDesignAsync($id, $update_lookbook_design_request = null)
     {
-        return $this->updateLookbookDesignAsyncWithHttpInfo($id)
+        return $this->updateLookbookDesignAsyncWithHttpInfo($id, $update_lookbook_design_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5749,14 +6288,15 @@ class LookbooksApi
      * Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Lookbook\UpdateLookbookDesignRequest $update_lookbook_design_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateLookbookDesignAsyncWithHttpInfo($id)
+    public function updateLookbookDesignAsyncWithHttpInfo($id, $update_lookbook_design_request = null)
     {
         $returnType = '\Crossly\Model\Lookbook\UpdateLookbookDesignResponse';
-        $request = $this->updateLookbookDesignRequest($id);
+        $request = $this->updateLookbookDesignRequest($id, $update_lookbook_design_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5795,11 +6335,12 @@ class LookbooksApi
      * Create request for operation 'updateLookbookDesign'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Lookbook\UpdateLookbookDesignRequest $update_lookbook_design_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateLookbookDesignRequest($id)
+    public function updateLookbookDesignRequest($id, $update_lookbook_design_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -5834,12 +6375,18 @@ class LookbooksApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_lookbook_design_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_lookbook_design_request));
+            } else {
+                $httpBody = $update_lookbook_design_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

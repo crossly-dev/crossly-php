@@ -8,7 +8,7 @@ Method | HTTP request | Description
 [**createMagicAutoItem()**](MagicApi.md#createMagicAutoItem) | **POST** /v1/magic/auto/items | Scan one item and match it automatically (drafts only, never publishes).
 [**createMagicAutoRun()**](MagicApi.md#createMagicAutoRun) | **POST** /v1/magic/auto/runs/{runId} | Score a Magic List run automatically; a confident match in auto mode becomes a draft.
 [**createMagicAutoRunSwipe()**](MagicApi.md#createMagicAutoRunSwipe) | **POST** /v1/magic/auto/runs/{runId}/swipes | Record a seller swipe session (kept and rejected match keys) for a Magic List run.
-[**createMagicScan()**](MagicApi.md#createMagicScan) | **POST** /v1/magic/scan | Run a Magic List image scan.
+[**createMagicScan()**](MagicApi.md#createMagicScan) | **POST** /v1/magic/scan | Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan&#39;s automated matching; omitted &#x3D; your remembered default.
 [**createMagicScanSynthesize()**](MagicApi.md#createMagicScanSynthesize) | **POST** /v1/magic/scan/{runId}/synthesize | Synthesize a draft from confirmed matches.
 [**getMagicAutoSetting()**](MagicApi.md#getMagicAutoSetting) | **GET** /v1/magic/auto/settings | The seller’s Magic List automated-matching mode.
 [**getMagicDraft()**](MagicApi.md#getMagicDraft) | **GET** /v1/magic/drafts/{draftId} | Get a synthesized Magic List draft.
@@ -77,7 +77,7 @@ Name | Type | Description  | Notes
 ## `createMagicAutoItem()`
 
 ```php
-createMagicAutoItem(): \Crossly\Model\Magic\CreateMagicAutoItemResponse
+createMagicAutoItem($create_magic_auto_item_request): \Crossly\Model\Magic\CreateMagicAutoItemResponse
 ```
 
 Scan one item and match it automatically (drafts only, never publishes).
@@ -99,9 +99,10 @@ $apiInstance = new Crossly\Api\MagicApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_magic_auto_item_request = new \Crossly\Model\Magic\CreateMagicAutoItemRequest(); // \Crossly\Model\Magic\CreateMagicAutoItemRequest
 
 try {
-    $result = $apiInstance->createMagicAutoItem();
+    $result = $apiInstance->createMagicAutoItem($create_magic_auto_item_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling MagicApi->createMagicAutoItem: ', $e->getMessage(), PHP_EOL;
@@ -110,7 +111,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_magic_auto_item_request** | **\Crossly\Model\Magic\CreateMagicAutoItemRequest**|  |
 
 ### Return type
 
@@ -122,7 +125,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -131,7 +134,7 @@ This endpoint does not need any parameter.
 ## `createMagicAutoRun()`
 
 ```php
-createMagicAutoRun($run_id): \Crossly\Model\Magic\CreateMagicAutoRunResponse
+createMagicAutoRun($run_id, $create_magic_auto_run_request): \Crossly\Model\Magic\CreateMagicAutoRunResponse
 ```
 
 Score a Magic List run automatically; a confident match in auto mode becomes a draft.
@@ -154,9 +157,10 @@ $apiInstance = new Crossly\Api\MagicApi(
     $config
 );
 $run_id = 'run_id_example'; // string
+$create_magic_auto_run_request = new \Crossly\Model\Magic\CreateMagicAutoRunRequest(); // \Crossly\Model\Magic\CreateMagicAutoRunRequest
 
 try {
-    $result = $apiInstance->createMagicAutoRun($run_id);
+    $result = $apiInstance->createMagicAutoRun($run_id, $create_magic_auto_run_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling MagicApi->createMagicAutoRun: ', $e->getMessage(), PHP_EOL;
@@ -168,6 +172,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **run_id** | **string**|  |
+ **create_magic_auto_run_request** | **\Crossly\Model\Magic\CreateMagicAutoRunRequest**|  | [optional]
 
 ### Return type
 
@@ -179,7 +184,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -188,7 +193,7 @@ Name | Type | Description  | Notes
 ## `createMagicAutoRunSwipe()`
 
 ```php
-createMagicAutoRunSwipe($run_id): \Crossly\Model\Magic\CreateMagicAutoRunSwipeResponse
+createMagicAutoRunSwipe($run_id, $create_magic_auto_run_swipe_request): \Crossly\Model\Magic\CreateMagicAutoRunSwipeResponse
 ```
 
 Record a seller swipe session (kept and rejected match keys) for a Magic List run.
@@ -211,9 +216,10 @@ $apiInstance = new Crossly\Api\MagicApi(
     $config
 );
 $run_id = 'run_id_example'; // string
+$create_magic_auto_run_swipe_request = new \Crossly\Model\Magic\CreateMagicAutoRunSwipeRequest(); // \Crossly\Model\Magic\CreateMagicAutoRunSwipeRequest
 
 try {
-    $result = $apiInstance->createMagicAutoRunSwipe($run_id);
+    $result = $apiInstance->createMagicAutoRunSwipe($run_id, $create_magic_auto_run_swipe_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling MagicApi->createMagicAutoRunSwipe: ', $e->getMessage(), PHP_EOL;
@@ -225,6 +231,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **run_id** | **string**|  |
+ **create_magic_auto_run_swipe_request** | **\Crossly\Model\Magic\CreateMagicAutoRunSwipeRequest**|  | [optional]
 
 ### Return type
 
@@ -236,7 +243,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -245,10 +252,10 @@ Name | Type | Description  | Notes
 ## `createMagicScan()`
 
 ```php
-createMagicScan(): \Crossly\Model\Magic\CreateMagicScanResponse
+createMagicScan($create_magic_scan_request): \Crossly\Model\Magic\CreateMagicScanResponse
 ```
 
-Run a Magic List image scan.
+Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default.
 
 ### Example
 
@@ -267,9 +274,10 @@ $apiInstance = new Crossly\Api\MagicApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_magic_scan_request = new \Crossly\Model\Magic\CreateMagicScanRequest(); // \Crossly\Model\Magic\CreateMagicScanRequest
 
 try {
-    $result = $apiInstance->createMagicScan();
+    $result = $apiInstance->createMagicScan($create_magic_scan_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling MagicApi->createMagicScan: ', $e->getMessage(), PHP_EOL;
@@ -278,7 +286,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_magic_scan_request** | **\Crossly\Model\Magic\CreateMagicScanRequest**|  |
 
 ### Return type
 
@@ -290,7 +300,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -299,7 +309,7 @@ This endpoint does not need any parameter.
 ## `createMagicScanSynthesize()`
 
 ```php
-createMagicScanSynthesize($run_id): \Crossly\Model\Magic\CreateMagicScanSynthesizeResponse
+createMagicScanSynthesize($run_id, $create_magic_scan_synthesize_request): \Crossly\Model\Magic\CreateMagicScanSynthesizeResponse
 ```
 
 Synthesize a draft from confirmed matches.
@@ -322,9 +332,10 @@ $apiInstance = new Crossly\Api\MagicApi(
     $config
 );
 $run_id = 'run_id_example'; // string
+$create_magic_scan_synthesize_request = new \Crossly\Model\Magic\CreateMagicScanSynthesizeRequest(); // \Crossly\Model\Magic\CreateMagicScanSynthesizeRequest
 
 try {
-    $result = $apiInstance->createMagicScanSynthesize($run_id);
+    $result = $apiInstance->createMagicScanSynthesize($run_id, $create_magic_scan_synthesize_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling MagicApi->createMagicScanSynthesize: ', $e->getMessage(), PHP_EOL;
@@ -336,6 +347,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **run_id** | **string**|  |
+ **create_magic_scan_synthesize_request** | **\Crossly\Model\Magic\CreateMagicScanSynthesizeRequest**|  |
 
 ### Return type
 
@@ -347,7 +359,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

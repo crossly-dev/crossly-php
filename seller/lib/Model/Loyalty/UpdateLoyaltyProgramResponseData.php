@@ -71,6 +71,8 @@ class UpdateLoyaltyProgramResponseData implements ModelInterface, ArrayAccess, \
         'downgrade' => 'string',
         'grace_days' => 'float',
         'paid_membership' => '\Crossly\Model\Loyalty\GetLoyaltyProgramResponseDataPaidMembership',
+        'earn_rules' => '\Crossly\Model\Loyalty\GetLoyaltyProgramResponseDataEarnRules',
+        'rewards' => '\Crossly\Model\Loyalty\GetLoyaltyProgramResponseDataRewards[]',
         'evaluated_at' => 'string',
         'member_count' => 'float',
         'tiers' => '\Crossly\Model\Loyalty\GetLoyaltyProgramResponseDataTiers[]'
@@ -95,6 +97,8 @@ class UpdateLoyaltyProgramResponseData implements ModelInterface, ArrayAccess, \
         'downgrade' => null,
         'grace_days' => null,
         'paid_membership' => null,
+        'earn_rules' => null,
+        'rewards' => null,
         'evaluated_at' => null,
         'member_count' => null,
         'tiers' => null
@@ -138,6 +142,8 @@ class UpdateLoyaltyProgramResponseData implements ModelInterface, ArrayAccess, \
         'downgrade' => 'downgrade',
         'grace_days' => 'graceDays',
         'paid_membership' => 'paidMembership',
+        'earn_rules' => 'earnRules',
+        'rewards' => 'rewards',
         'evaluated_at' => 'evaluatedAt',
         'member_count' => 'memberCount',
         'tiers' => 'tiers'
@@ -160,6 +166,8 @@ class UpdateLoyaltyProgramResponseData implements ModelInterface, ArrayAccess, \
         'downgrade' => 'setDowngrade',
         'grace_days' => 'setGraceDays',
         'paid_membership' => 'setPaidMembership',
+        'earn_rules' => 'setEarnRules',
+        'rewards' => 'setRewards',
         'evaluated_at' => 'setEvaluatedAt',
         'member_count' => 'setMemberCount',
         'tiers' => 'setTiers'
@@ -182,6 +190,8 @@ class UpdateLoyaltyProgramResponseData implements ModelInterface, ArrayAccess, \
         'downgrade' => 'getDowngrade',
         'grace_days' => 'getGraceDays',
         'paid_membership' => 'getPaidMembership',
+        'earn_rules' => 'getEarnRules',
+        'rewards' => 'getRewards',
         'evaluated_at' => 'getEvaluatedAt',
         'member_count' => 'getMemberCount',
         'tiers' => 'getTiers'
@@ -272,6 +282,8 @@ class UpdateLoyaltyProgramResponseData implements ModelInterface, ArrayAccess, \
         $this->container['downgrade'] = $data['downgrade'] ?? null;
         $this->container['grace_days'] = $data['grace_days'] ?? null;
         $this->container['paid_membership'] = $data['paid_membership'] ?? null;
+        $this->container['earn_rules'] = $data['earn_rules'] ?? null;
+        $this->container['rewards'] = $data['rewards'] ?? null;
         $this->container['evaluated_at'] = $data['evaluated_at'] ?? null;
         $this->container['member_count'] = $data['member_count'] ?? null;
         $this->container['tiers'] = $data['tiers'] ?? null;
@@ -324,6 +336,12 @@ class UpdateLoyaltyProgramResponseData implements ModelInterface, ArrayAccess, \
         }
         if ($this->container['paid_membership'] === null) {
             $invalidProperties[] = "'paid_membership' can't be null";
+        }
+        if ($this->container['earn_rules'] === null) {
+            $invalidProperties[] = "'earn_rules' can't be null";
+        }
+        if ($this->container['rewards'] === null) {
+            $invalidProperties[] = "'rewards' can't be null";
         }
         if ($this->container['member_count'] === null) {
             $invalidProperties[] = "'member_count' can't be null";
@@ -616,6 +634,54 @@ class UpdateLoyaltyProgramResponseData implements ModelInterface, ArrayAccess, \
     public function setPaidMembership($paid_membership)
     {
         $this->container['paid_membership'] = $paid_membership;
+
+        return $this;
+    }
+
+    /**
+     * Gets earn_rules
+     *
+     * @return \Crossly\Model\Loyalty\GetLoyaltyProgramResponseDataEarnRules
+     */
+    public function getEarnRules()
+    {
+        return $this->container['earn_rules'];
+    }
+
+    /**
+     * Sets earn_rules
+     *
+     * @param \Crossly\Model\Loyalty\GetLoyaltyProgramResponseDataEarnRules $earn_rules earn_rules
+     *
+     * @return self
+     */
+    public function setEarnRules($earn_rules)
+    {
+        $this->container['earn_rules'] = $earn_rules;
+
+        return $this;
+    }
+
+    /**
+     * Gets rewards
+     *
+     * @return \Crossly\Model\Loyalty\GetLoyaltyProgramResponseDataRewards[]
+     */
+    public function getRewards()
+    {
+        return $this->container['rewards'];
+    }
+
+    /**
+     * Sets rewards
+     *
+     * @param \Crossly\Model\Loyalty\GetLoyaltyProgramResponseDataRewards[] $rewards E3: the rewards shelf (edited on its own page, saved by ./rewards.ts).
+     *
+     * @return self
+     */
+    public function setRewards($rewards)
+    {
+        $this->container['rewards'] = $rewards;
 
         return $this;
     }

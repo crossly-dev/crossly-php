@@ -62,6 +62,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'app_share' => '\Crossly\Model\Order\GetOrderResponseAppShare',
         'trade' => '\Crossly\Model\Order\GetOrderResponseTrade',
+        'buyer_company' => '\Crossly\Model\Order\GetOrderResponseBuyerCompany',
         'sale_price' => 'float',
         'platform_fee' => 'float',
         'tax_collected' => 'float',
@@ -78,6 +79,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'platform_listing_id' => 'string',
         'platform' => 'string',
         'platform_order_id' => 'string',
+        'order_number' => 'string',
         'reported_by_app_id' => 'string',
         'storefront_id' => 'string',
         'buyer_username' => 'string',
@@ -120,6 +122,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'oversold_by' => 'float',
         'last_status_check_at' => '\DateTime',
         'last_chat_check_at' => '\DateTime',
+        'last_tracking_check_at' => '\DateTime',
         'is_disputed' => 'bool',
         'dispute_reason' => 'string',
         'dispute_platform_case_id' => 'string',
@@ -142,6 +145,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'fulfillment_method' => 'string',
         'source' => 'string',
         'platform_confirmed_at' => '\DateTime',
+        'assignee_member_id' => 'string',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime',
         'deleted_at' => '\DateTime'
@@ -157,6 +161,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'app_share' => null,
         'trade' => null,
+        'buyer_company' => null,
         'sale_price' => null,
         'platform_fee' => null,
         'tax_collected' => null,
@@ -173,6 +178,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'platform_listing_id' => null,
         'platform' => null,
         'platform_order_id' => null,
+        'order_number' => null,
         'reported_by_app_id' => null,
         'storefront_id' => null,
         'buyer_username' => null,
@@ -215,6 +221,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'oversold_by' => null,
         'last_status_check_at' => 'date-time',
         'last_chat_check_at' => 'date-time',
+        'last_tracking_check_at' => 'date-time',
         'is_disputed' => null,
         'dispute_reason' => null,
         'dispute_platform_case_id' => null,
@@ -237,6 +244,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'fulfillment_method' => null,
         'source' => null,
         'platform_confirmed_at' => 'date-time',
+        'assignee_member_id' => null,
         'created_at' => 'date-time',
         'updated_at' => 'date-time',
         'deleted_at' => 'date-time'
@@ -271,6 +279,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'app_share' => 'appShare',
         'trade' => 'trade',
+        'buyer_company' => 'buyerCompany',
         'sale_price' => 'salePrice',
         'platform_fee' => 'platformFee',
         'tax_collected' => 'taxCollected',
@@ -287,6 +296,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'platform_listing_id' => 'platformListingId',
         'platform' => 'platform',
         'platform_order_id' => 'platformOrderId',
+        'order_number' => 'orderNumber',
         'reported_by_app_id' => 'reportedByAppId',
         'storefront_id' => 'storefrontId',
         'buyer_username' => 'buyerUsername',
@@ -329,6 +339,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'oversold_by' => 'oversoldBy',
         'last_status_check_at' => 'lastStatusCheckAt',
         'last_chat_check_at' => 'lastChatCheckAt',
+        'last_tracking_check_at' => 'lastTrackingCheckAt',
         'is_disputed' => 'isDisputed',
         'dispute_reason' => 'disputeReason',
         'dispute_platform_case_id' => 'disputePlatformCaseId',
@@ -351,6 +362,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'fulfillment_method' => 'fulfillmentMethod',
         'source' => 'source',
         'platform_confirmed_at' => 'platformConfirmedAt',
+        'assignee_member_id' => 'assigneeMemberId',
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt',
         'deleted_at' => 'deletedAt'
@@ -364,6 +376,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'app_share' => 'setAppShare',
         'trade' => 'setTrade',
+        'buyer_company' => 'setBuyerCompany',
         'sale_price' => 'setSalePrice',
         'platform_fee' => 'setPlatformFee',
         'tax_collected' => 'setTaxCollected',
@@ -380,6 +393,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'platform_listing_id' => 'setPlatformListingId',
         'platform' => 'setPlatform',
         'platform_order_id' => 'setPlatformOrderId',
+        'order_number' => 'setOrderNumber',
         'reported_by_app_id' => 'setReportedByAppId',
         'storefront_id' => 'setStorefrontId',
         'buyer_username' => 'setBuyerUsername',
@@ -422,6 +436,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'oversold_by' => 'setOversoldBy',
         'last_status_check_at' => 'setLastStatusCheckAt',
         'last_chat_check_at' => 'setLastChatCheckAt',
+        'last_tracking_check_at' => 'setLastTrackingCheckAt',
         'is_disputed' => 'setIsDisputed',
         'dispute_reason' => 'setDisputeReason',
         'dispute_platform_case_id' => 'setDisputePlatformCaseId',
@@ -444,6 +459,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'fulfillment_method' => 'setFulfillmentMethod',
         'source' => 'setSource',
         'platform_confirmed_at' => 'setPlatformConfirmedAt',
+        'assignee_member_id' => 'setAssigneeMemberId',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt',
         'deleted_at' => 'setDeletedAt'
@@ -457,6 +473,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'app_share' => 'getAppShare',
         'trade' => 'getTrade',
+        'buyer_company' => 'getBuyerCompany',
         'sale_price' => 'getSalePrice',
         'platform_fee' => 'getPlatformFee',
         'tax_collected' => 'getTaxCollected',
@@ -473,6 +490,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'platform_listing_id' => 'getPlatformListingId',
         'platform' => 'getPlatform',
         'platform_order_id' => 'getPlatformOrderId',
+        'order_number' => 'getOrderNumber',
         'reported_by_app_id' => 'getReportedByAppId',
         'storefront_id' => 'getStorefrontId',
         'buyer_username' => 'getBuyerUsername',
@@ -515,6 +533,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'oversold_by' => 'getOversoldBy',
         'last_status_check_at' => 'getLastStatusCheckAt',
         'last_chat_check_at' => 'getLastChatCheckAt',
+        'last_tracking_check_at' => 'getLastTrackingCheckAt',
         'is_disputed' => 'getIsDisputed',
         'dispute_reason' => 'getDisputeReason',
         'dispute_platform_case_id' => 'getDisputePlatformCaseId',
@@ -537,6 +556,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'fulfillment_method' => 'getFulfillmentMethod',
         'source' => 'getSource',
         'platform_confirmed_at' => 'getPlatformConfirmedAt',
+        'assignee_member_id' => 'getAssigneeMemberId',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt',
         'deleted_at' => 'getDeletedAt'
@@ -601,6 +621,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->container['app_share'] = $data['app_share'] ?? null;
         $this->container['trade'] = $data['trade'] ?? null;
+        $this->container['buyer_company'] = $data['buyer_company'] ?? null;
         $this->container['sale_price'] = $data['sale_price'] ?? null;
         $this->container['platform_fee'] = $data['platform_fee'] ?? null;
         $this->container['tax_collected'] = $data['tax_collected'] ?? null;
@@ -617,6 +638,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->container['platform_listing_id'] = $data['platform_listing_id'] ?? null;
         $this->container['platform'] = $data['platform'] ?? null;
         $this->container['platform_order_id'] = $data['platform_order_id'] ?? null;
+        $this->container['order_number'] = $data['order_number'] ?? null;
         $this->container['reported_by_app_id'] = $data['reported_by_app_id'] ?? null;
         $this->container['storefront_id'] = $data['storefront_id'] ?? null;
         $this->container['buyer_username'] = $data['buyer_username'] ?? null;
@@ -659,6 +681,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->container['oversold_by'] = $data['oversold_by'] ?? null;
         $this->container['last_status_check_at'] = $data['last_status_check_at'] ?? null;
         $this->container['last_chat_check_at'] = $data['last_chat_check_at'] ?? null;
+        $this->container['last_tracking_check_at'] = $data['last_tracking_check_at'] ?? null;
         $this->container['is_disputed'] = $data['is_disputed'] ?? null;
         $this->container['dispute_reason'] = $data['dispute_reason'] ?? null;
         $this->container['dispute_platform_case_id'] = $data['dispute_platform_case_id'] ?? null;
@@ -681,6 +704,7 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->container['fulfillment_method'] = $data['fulfillment_method'] ?? null;
         $this->container['source'] = $data['source'] ?? null;
         $this->container['platform_confirmed_at'] = $data['platform_confirmed_at'] ?? null;
+        $this->container['assignee_member_id'] = $data['assignee_member_id'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['updated_at'] = $data['updated_at'] ?? null;
         $this->container['deleted_at'] = $data['deleted_at'] ?? null;
@@ -799,6 +823,30 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setTrade($trade)
     {
         $this->container['trade'] = $trade;
+
+        return $this;
+    }
+
+    /**
+     * Gets buyer_company
+     *
+     * @return \Crossly\Model\Order\GetOrderResponseBuyerCompany|null
+     */
+    public function getBuyerCompany()
+    {
+        return $this->container['buyer_company'];
+    }
+
+    /**
+     * Sets buyer_company
+     *
+     * @param \Crossly\Model\Order\GetOrderResponseBuyerCompany|null $buyer_company buyer_company
+     *
+     * @return self
+     */
+    public function setBuyerCompany($buyer_company)
+    {
+        $this->container['buyer_company'] = $buyer_company;
 
         return $this;
     }
@@ -1183,6 +1231,30 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setPlatformOrderId($platform_order_id)
     {
         $this->container['platform_order_id'] = $platform_order_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets order_number
+     *
+     * @return string|null
+     */
+    public function getOrderNumber()
+    {
+        return $this->container['order_number'];
+    }
+
+    /**
+     * Sets order_number
+     *
+     * @param string|null $order_number 1570: a Crossly sale's readable checkout number (services/order-numbers); null elsewhere. platformOrderId = pi id.
+     *
+     * @return self
+     */
+    public function setOrderNumber($order_number)
+    {
+        $this->container['order_number'] = $order_number;
 
         return $this;
     }
@@ -2196,6 +2268,30 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets last_tracking_check_at
+     *
+     * @return \DateTime|null
+     */
+    public function getLastTrackingCheckAt()
+    {
+        return $this->container['last_tracking_check_at'];
+    }
+
+    /**
+     * Sets last_tracking_check_at
+     *
+     * @param \DateTime|null $last_tracking_check_at Last time the shipping-tracking poller refreshed this order's tracking. NULL = never. The sweep's cursor (oldest first, NULLS FIRST) so in-transit orders past the batch size can't starve. See migration 1611.
+     *
+     * @return self
+     */
+    public function setLastTrackingCheckAt($last_tracking_check_at)
+    {
+        $this->container['last_tracking_check_at'] = $last_tracking_check_at;
+
+        return $this;
+    }
+
+    /**
      * Gets is_disputed
      *
      * @return bool
@@ -2719,6 +2815,30 @@ class ListOrdersItem implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setPlatformConfirmedAt($platform_confirmed_at)
     {
         $this->container['platform_confirmed_at'] = $platform_confirmed_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets assignee_member_id
+     *
+     * @return string|null
+     */
+    public function getAssigneeMemberId()
+    {
+        return $this->container['assignee_member_id'];
+    }
+
+    /**
+     * Sets assignee_member_id
+     *
+     * @param string|null $assignee_member_id The teammate this order is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.
+     *
+     * @return self
+     */
+    public function setAssigneeMemberId($assignee_member_id)
+    {
+        $this->container['assignee_member_id'] = $assignee_member_id;
 
         return $this;
     }

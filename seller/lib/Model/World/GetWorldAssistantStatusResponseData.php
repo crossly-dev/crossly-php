@@ -270,7 +270,7 @@ class GetWorldAssistantStatusResponseData implements ModelInterface, ArrayAccess
     /**
      * Sets own_key
      *
-     * @param bool $own_key The creator has a usable own AI key (Settings → AI).
+     * @param bool $own_key The creator has a usable own AI key (Settings › Account & notifications › Your AI key).
      *
      * @return self
      */

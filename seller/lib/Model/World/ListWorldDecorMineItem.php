@@ -254,8 +254,8 @@ class ListWorldDecorMineItem implements ModelInterface, ArrayAccess, \JsonSerial
     }
 
     const SURFACE_HOME = 'home';
-    const SURFACE_STREET = 'street';
     const SURFACE_SHOP = 'shop';
+    const SURFACE_STREET = 'street';
     const SURFACE_AVATAR = 'avatar';
     const SURFACE_STALL = 'stall';
     const MINT_STATE_HELD = 'held';
@@ -271,8 +271,8 @@ class ListWorldDecorMineItem implements ModelInterface, ArrayAccess, \JsonSerial
     {
         return [
             self::SURFACE_HOME,
-            self::SURFACE_STREET,
             self::SURFACE_SHOP,
+            self::SURFACE_STREET,
             self::SURFACE_AVATAR,
             self::SURFACE_STALL,
         ];

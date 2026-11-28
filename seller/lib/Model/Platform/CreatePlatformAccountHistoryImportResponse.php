@@ -61,8 +61,10 @@ class CreatePlatformAccountHistoryImportResponse implements ModelInterface, Arra
       */
     protected static $openAPITypes = [
         'pending_accounts' => 'float',
+        'account_ids' => 'string[]',
         'ledger_fired' => 'bool',
         'listings_fired' => 'bool',
+        'messages_fired' => 'bool',
         'ok' => 'bool'
     ];
 
@@ -75,8 +77,10 @@ class CreatePlatformAccountHistoryImportResponse implements ModelInterface, Arra
       */
     protected static $openAPIFormats = [
         'pending_accounts' => null,
+        'account_ids' => null,
         'ledger_fired' => null,
         'listings_fired' => null,
+        'messages_fired' => null,
         'ok' => null
     ];
 
@@ -108,8 +112,10 @@ class CreatePlatformAccountHistoryImportResponse implements ModelInterface, Arra
      */
     protected static $attributeMap = [
         'pending_accounts' => 'pendingAccounts',
+        'account_ids' => 'accountIds',
         'ledger_fired' => 'ledgerFired',
         'listings_fired' => 'listingsFired',
+        'messages_fired' => 'messagesFired',
         'ok' => 'ok'
     ];
 
@@ -120,8 +126,10 @@ class CreatePlatformAccountHistoryImportResponse implements ModelInterface, Arra
      */
     protected static $setters = [
         'pending_accounts' => 'setPendingAccounts',
+        'account_ids' => 'setAccountIds',
         'ledger_fired' => 'setLedgerFired',
         'listings_fired' => 'setListingsFired',
+        'messages_fired' => 'setMessagesFired',
         'ok' => 'setOk'
     ];
 
@@ -132,8 +140,10 @@ class CreatePlatformAccountHistoryImportResponse implements ModelInterface, Arra
      */
     protected static $getters = [
         'pending_accounts' => 'getPendingAccounts',
+        'account_ids' => 'getAccountIds',
         'ledger_fired' => 'getLedgerFired',
         'listings_fired' => 'getListingsFired',
+        'messages_fired' => 'getMessagesFired',
         'ok' => 'getOk'
     ];
 
@@ -195,8 +205,10 @@ class CreatePlatformAccountHistoryImportResponse implements ModelInterface, Arra
     public function __construct(array $data = null)
     {
         $this->container['pending_accounts'] = $data['pending_accounts'] ?? null;
+        $this->container['account_ids'] = $data['account_ids'] ?? null;
         $this->container['ledger_fired'] = $data['ledger_fired'] ?? null;
         $this->container['listings_fired'] = $data['listings_fired'] ?? null;
+        $this->container['messages_fired'] = $data['messages_fired'] ?? null;
         $this->container['ok'] = $data['ok'] ?? null;
     }
 
@@ -261,6 +273,30 @@ class CreatePlatformAccountHistoryImportResponse implements ModelInterface, Arra
     }
 
     /**
+     * Gets account_ids
+     *
+     * @return string[]|null
+     */
+    public function getAccountIds()
+    {
+        return $this->container['account_ids'];
+    }
+
+    /**
+     * Sets account_ids
+     *
+     * @param string[]|null $account_ids The account rows the window was saved on (user_platform_accounts / platform_connections ids).
+     *
+     * @return self
+     */
+    public function setAccountIds($account_ids)
+    {
+        $this->container['account_ids'] = $account_ids;
+
+        return $this;
+    }
+
+    /**
      * Gets ledger_fired
      *
      * @return bool
@@ -304,6 +340,30 @@ class CreatePlatformAccountHistoryImportResponse implements ModelInterface, Arra
     public function setListingsFired($listings_fired)
     {
         $this->container['listings_fired'] = $listings_fired;
+
+        return $this;
+    }
+
+    /**
+     * Gets messages_fired
+     *
+     * @return bool|null
+     */
+    public function getMessagesFired()
+    {
+        return $this->container['messages_fired'];
+    }
+
+    /**
+     * Sets messages_fired
+     *
+     * @param bool|null $messages_fired messages_fired
+     *
+     * @return self
+     */
+    public function setMessagesFired($messages_fired)
+    {
+        $this->container['messages_fired'] = $messages_fired;
 
         return $this;
     }

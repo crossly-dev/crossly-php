@@ -258,8 +258,8 @@ class GetVaultMarketUnitEvidenceResponseGrades implements ModelInterface, ArrayA
         return self::$openAPIModelName;
     }
 
-    const SOURCE_DEPOSIT = 'deposit';
     const SOURCE_OWNER = 'owner';
+    const SOURCE_DEPOSIT = 'deposit';
     const SOURCE_OPS = 'ops';
     const SOURCE_GRADE_TO_VAULT = 'grade_to_vault';
     const SOURCE_VAULT_GRADING = 'vault_grading';
@@ -273,8 +273,8 @@ class GetVaultMarketUnitEvidenceResponseGrades implements ModelInterface, ArrayA
     public function getSourceAllowableValues()
     {
         return [
-            self::SOURCE_DEPOSIT,
             self::SOURCE_OWNER,
+            self::SOURCE_DEPOSIT,
             self::SOURCE_OPS,
             self::SOURCE_GRADE_TO_VAULT,
             self::SOURCE_VAULT_GRADING,

@@ -60,7 +60,7 @@ class UpdateWorldConventionStatusResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $openAPITypes = [
-        'data' => '\Crossly\Model\World\UpdateWorldConventionStatusResponseData'
+        'data' => '\Crossly\Model\World\UpdateWorldConventionStatusRequest'
     ];
 
     /**
@@ -212,7 +212,7 @@ class UpdateWorldConventionStatusResponse implements ModelInterface, ArrayAccess
     /**
      * Gets data
      *
-     * @return \Crossly\Model\World\UpdateWorldConventionStatusResponseData
+     * @return \Crossly\Model\World\UpdateWorldConventionStatusRequest
      */
     public function getData()
     {
@@ -222,7 +222,7 @@ class UpdateWorldConventionStatusResponse implements ModelInterface, ArrayAccess
     /**
      * Sets data
      *
-     * @param \Crossly\Model\World\UpdateWorldConventionStatusResponseData $data data
+     * @param \Crossly\Model\World\UpdateWorldConventionStatusRequest $data data
      *
      * @return self
      */

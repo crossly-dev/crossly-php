@@ -62,8 +62,8 @@ class ListDiscountCodesItemRules implements ModelInterface, ArrayAccess, \JsonSe
     protected static $openAPITypes = [
         'value' => '\Crossly\Model\Discount\ListDiscountCodesItemRulesValue',
         'bxgy' => '\Crossly\Model\Discount\ListDiscountCodesItemRulesBxgy',
-        'spend_tiers' => '\Crossly\Model\Discount\ListDiscountCodesItemRulesSpendTiers[]',
-        'fixed_price_set' => '\Crossly\Model\Discount\ListDiscountCodesItemRulesFixedPriceSet',
+        'spend_tiers' => '\Crossly\Model\Discount\CreateDiscountCodeRequestRulesSpendTiers[]',
+        'fixed_price_set' => '\Crossly\Model\Discount\CreateDiscountCodeRequestRulesFixedPriceSet',
         'requirements' => '\Crossly\Model\Discount\ListDiscountCodesItemRulesRequirements',
         'applies_to' => '\Crossly\Model\Automatic\ListAutomaticDiscountsItemAppliesTo',
         'exclusions' => '\Crossly\Model\Automatic\ListAutomaticDiscountsItemExclusions',
@@ -388,7 +388,7 @@ class ListDiscountCodesItemRules implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets spend_tiers
      *
-     * @return \Crossly\Model\Discount\ListDiscountCodesItemRulesSpendTiers[]
+     * @return \Crossly\Model\Discount\CreateDiscountCodeRequestRulesSpendTiers[]
      */
     public function getSpendTiers()
     {
@@ -398,7 +398,7 @@ class ListDiscountCodesItemRules implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets spend_tiers
      *
-     * @param \Crossly\Model\Discount\ListDiscountCodesItemRulesSpendTiers[] $spend_tiers spend_tiers
+     * @param \Crossly\Model\Discount\CreateDiscountCodeRequestRulesSpendTiers[] $spend_tiers spend_tiers
      *
      * @return self
      */
@@ -412,7 +412,7 @@ class ListDiscountCodesItemRules implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets fixed_price_set
      *
-     * @return \Crossly\Model\Discount\ListDiscountCodesItemRulesFixedPriceSet|null
+     * @return \Crossly\Model\Discount\CreateDiscountCodeRequestRulesFixedPriceSet|null
      */
     public function getFixedPriceSet()
     {
@@ -422,7 +422,7 @@ class ListDiscountCodesItemRules implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets fixed_price_set
      *
-     * @param \Crossly\Model\Discount\ListDiscountCodesItemRulesFixedPriceSet|null $fixed_price_set fixed_price_set
+     * @param \Crossly\Model\Discount\CreateDiscountCodeRequestRulesFixedPriceSet|null $fixed_price_set fixed_price_set
      *
      * @return self
      */

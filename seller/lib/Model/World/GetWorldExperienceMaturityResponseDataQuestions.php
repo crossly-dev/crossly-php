@@ -178,12 +178,12 @@ class GetWorldExperienceMaturityResponseDataQuestions implements ModelInterface,
         return self::$openAPIModelName;
     }
 
+    const KEY_LANGUAGE = 'language';
     const KEY_PURCHASES = 'purchases';
     const KEY_VIOLENCE = 'violence';
     const KEY_BLOOD = 'blood';
     const KEY_FEAR = 'fear';
     const KEY_CRUDE_HUMOUR = 'crudeHumour';
-    const KEY_LANGUAGE = 'language';
     const KEY_ROMANCE = 'romance';
     const KEY_NUDITY = 'nudity';
     const KEY_SUBSTANCES = 'substances';
@@ -203,12 +203,12 @@ class GetWorldExperienceMaturityResponseDataQuestions implements ModelInterface,
     public function getKeyAllowableValues()
     {
         return [
+            self::KEY_LANGUAGE,
             self::KEY_PURCHASES,
             self::KEY_VIOLENCE,
             self::KEY_BLOOD,
             self::KEY_FEAR,
             self::KEY_CRUDE_HUMOUR,
-            self::KEY_LANGUAGE,
             self::KEY_ROMANCE,
             self::KEY_NUDITY,
             self::KEY_SUBSTANCES,

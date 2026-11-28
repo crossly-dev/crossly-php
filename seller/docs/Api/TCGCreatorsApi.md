@@ -21,7 +21,7 @@ Method | HTTP request | Description
 ## `createTcgCreatorGame()`
 
 ```php
-createTcgCreatorGame(): \Crossly\Model\Tcg\CreateTcgCreatorGameResponse
+createTcgCreatorGame($create_tcg_creator_game_request): \Crossly\Model\Tcg\CreateTcgCreatorGameResponse
 ```
 
 Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/_*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person.
@@ -43,9 +43,10 @@ $apiInstance = new Crossly\Api\TCGCreatorsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_tcg_creator_game_request = new \Crossly\Model\Tcg\CreateTcgCreatorGameRequest(); // \Crossly\Model\Tcg\CreateTcgCreatorGameRequest
 
 try {
-    $result = $apiInstance->createTcgCreatorGame();
+    $result = $apiInstance->createTcgCreatorGame($create_tcg_creator_game_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TCGCreatorsApi->createTcgCreatorGame: ', $e->getMessage(), PHP_EOL;
@@ -54,7 +55,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_tcg_creator_game_request** | **\Crossly\Model\Tcg\CreateTcgCreatorGameRequest**|  |
 
 ### Return type
 
@@ -66,7 +69,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -75,7 +78,7 @@ This endpoint does not need any parameter.
 ## `createTcgCreatorGameCheck()`
 
 ```php
-createTcgCreatorGameCheck(): \Crossly\Model\Tcg\CreateTcgCreatorGameCheckResponse
+createTcgCreatorGameCheck($create_tcg_creator_game_request): \Crossly\Model\Tcg\CreateTcgCreatorGameCheckResponse
 ```
 
 Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }.
@@ -97,9 +100,10 @@ $apiInstance = new Crossly\Api\TCGCreatorsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_tcg_creator_game_request = new \Crossly\Model\Tcg\CreateTcgCreatorGameRequest(); // \Crossly\Model\Tcg\CreateTcgCreatorGameRequest
 
 try {
-    $result = $apiInstance->createTcgCreatorGameCheck();
+    $result = $apiInstance->createTcgCreatorGameCheck($create_tcg_creator_game_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TCGCreatorsApi->createTcgCreatorGameCheck: ', $e->getMessage(), PHP_EOL;
@@ -108,7 +112,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_tcg_creator_game_request** | **\Crossly\Model\Tcg\CreateTcgCreatorGameRequest**|  |
 
 ### Return type
 
@@ -120,7 +126,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -188,7 +194,7 @@ Name | Type | Description  | Notes
 ## `createTcgCreatorGameStarter()`
 
 ```php
-createTcgCreatorGameStarter($id): \Crossly\Model\Tcg\CreateTcgStarterResponse
+createTcgCreatorGameStarter($id, $create_tcg_creator_game_starter_request): \Crossly\Model\Tcg\CreateTcgStarterResponse
 ```
 
 Claim a creator game's free starter deck by its key (once per account; account-bound, never tradeable).
@@ -211,9 +217,10 @@ $apiInstance = new Crossly\Api\TCGCreatorsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_tcg_creator_game_starter_request = new \Crossly\Model\Tcg\CreateTcgCreatorGameStarterRequest(); // \Crossly\Model\Tcg\CreateTcgCreatorGameStarterRequest
 
 try {
-    $result = $apiInstance->createTcgCreatorGameStarter($id);
+    $result = $apiInstance->createTcgCreatorGameStarter($id, $create_tcg_creator_game_starter_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TCGCreatorsApi->createTcgCreatorGameStarter: ', $e->getMessage(), PHP_EOL;
@@ -225,6 +232,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_tcg_creator_game_starter_request** | **\Crossly\Model\Tcg\CreateTcgCreatorGameStarterRequest**|  | [optional]
 
 ### Return type
 
@@ -236,7 +244,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

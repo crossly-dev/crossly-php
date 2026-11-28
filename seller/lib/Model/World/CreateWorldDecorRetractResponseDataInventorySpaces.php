@@ -179,8 +179,8 @@ class CreateWorldDecorRetractResponseDataInventorySpaces implements ModelInterfa
     }
 
     const KIND_HOME = 'home';
-    const KIND_STREET = 'street';
     const KIND_SHOP = 'shop';
+    const KIND_STREET = 'street';
     const KIND_STALL = 'stall';
 
     /**
@@ -192,8 +192,8 @@ class CreateWorldDecorRetractResponseDataInventorySpaces implements ModelInterfa
     {
         return [
             self::KIND_HOME,
-            self::KIND_STREET,
             self::KIND_SHOP,
+            self::KIND_STREET,
             self::KIND_STALL,
         ];
     }

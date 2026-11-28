@@ -208,9 +208,9 @@ class GetListingAdListingItem implements ModelInterface, ArrayAccess, \JsonSeria
         return self::$openAPIModelName;
     }
 
-    const STATUS_PENDING = 'pending';
     const STATUS_LIVE = 'live';
     const STATUS_PAUSED = 'paused';
+    const STATUS_PENDING = 'pending';
     const STATUS_FAILED = 'failed';
     const STATUS_ENDED = 'ended';
     const STATUS_REJECTED = 'rejected';
@@ -226,9 +226,9 @@ class GetListingAdListingItem implements ModelInterface, ArrayAccess, \JsonSeria
     public function getStatusAllowableValues()
     {
         return [
-            self::STATUS_PENDING,
             self::STATUS_LIVE,
             self::STATUS_PAUSED,
+            self::STATUS_PENDING,
             self::STATUS_FAILED,
             self::STATUS_ENDED,
             self::STATUS_REJECTED,

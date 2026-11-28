@@ -71,7 +71,7 @@ class CreateBuyerScanResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'match_method' => 'string',
         'comparable' => 'bool',
         'confidence' => 'float',
-        'identifier' => '\Crossly\Buyer\Model\Scan\CreateBuyerScanResponseIdentifier',
+        'identifier' => '\Crossly\Buyer\Model\Common\NsValue',
         'visual_matches' => 'mixed[]'
     ];
 
@@ -641,7 +641,7 @@ class CreateBuyerScanResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets identifier
      *
-     * @return \Crossly\Buyer\Model\Scan\CreateBuyerScanResponseIdentifier
+     * @return \Crossly\Buyer\Model\Common\NsValue
      */
     public function getIdentifier()
     {
@@ -651,7 +651,7 @@ class CreateBuyerScanResponse implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets identifier
      *
-     * @param \Crossly\Buyer\Model\Scan\CreateBuyerScanResponseIdentifier $identifier identifier
+     * @param \Crossly\Buyer\Model\Common\NsValue $identifier identifier
      *
      * @return self
      */

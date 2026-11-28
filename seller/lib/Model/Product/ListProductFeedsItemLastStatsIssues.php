@@ -67,7 +67,11 @@ class ListProductFeedsItemLastStatsIssues implements ModelInterface, ArrayAccess
         'missing_brand' => 'float',
         'missing_gtin' => 'float',
         'missing_category' => 'float',
-        'invalid_gtin' => 'float'
+        'invalid_gtin' => 'float',
+        'missing_link' => 'float',
+        'invalid_link' => 'float',
+        'title_too_long' => 'float',
+        'description_too_long' => 'float'
     ];
 
     /**
@@ -85,7 +89,11 @@ class ListProductFeedsItemLastStatsIssues implements ModelInterface, ArrayAccess
         'missing_brand' => null,
         'missing_gtin' => null,
         'missing_category' => null,
-        'invalid_gtin' => null
+        'invalid_gtin' => null,
+        'missing_link' => null,
+        'invalid_link' => null,
+        'title_too_long' => null,
+        'description_too_long' => null
     ];
 
     /**
@@ -122,7 +130,11 @@ class ListProductFeedsItemLastStatsIssues implements ModelInterface, ArrayAccess
         'missing_brand' => 'missing_brand',
         'missing_gtin' => 'missing_gtin',
         'missing_category' => 'missing_category',
-        'invalid_gtin' => 'invalid_gtin'
+        'invalid_gtin' => 'invalid_gtin',
+        'missing_link' => 'missing_link',
+        'invalid_link' => 'invalid_link',
+        'title_too_long' => 'title_too_long',
+        'description_too_long' => 'description_too_long'
     ];
 
     /**
@@ -138,7 +150,11 @@ class ListProductFeedsItemLastStatsIssues implements ModelInterface, ArrayAccess
         'missing_brand' => 'setMissingBrand',
         'missing_gtin' => 'setMissingGtin',
         'missing_category' => 'setMissingCategory',
-        'invalid_gtin' => 'setInvalidGtin'
+        'invalid_gtin' => 'setInvalidGtin',
+        'missing_link' => 'setMissingLink',
+        'invalid_link' => 'setInvalidLink',
+        'title_too_long' => 'setTitleTooLong',
+        'description_too_long' => 'setDescriptionTooLong'
     ];
 
     /**
@@ -154,7 +170,11 @@ class ListProductFeedsItemLastStatsIssues implements ModelInterface, ArrayAccess
         'missing_brand' => 'getMissingBrand',
         'missing_gtin' => 'getMissingGtin',
         'missing_category' => 'getMissingCategory',
-        'invalid_gtin' => 'getInvalidGtin'
+        'invalid_gtin' => 'getInvalidGtin',
+        'missing_link' => 'getMissingLink',
+        'invalid_link' => 'getInvalidLink',
+        'title_too_long' => 'getTitleTooLong',
+        'description_too_long' => 'getDescriptionTooLong'
     ];
 
     /**
@@ -222,6 +242,10 @@ class ListProductFeedsItemLastStatsIssues implements ModelInterface, ArrayAccess
         $this->container['missing_gtin'] = $data['missing_gtin'] ?? null;
         $this->container['missing_category'] = $data['missing_category'] ?? null;
         $this->container['invalid_gtin'] = $data['invalid_gtin'] ?? null;
+        $this->container['missing_link'] = $data['missing_link'] ?? null;
+        $this->container['invalid_link'] = $data['invalid_link'] ?? null;
+        $this->container['title_too_long'] = $data['title_too_long'] ?? null;
+        $this->container['description_too_long'] = $data['description_too_long'] ?? null;
     }
 
     /**
@@ -436,6 +460,102 @@ class ListProductFeedsItemLastStatsIssues implements ModelInterface, ArrayAccess
     public function setInvalidGtin($invalid_gtin)
     {
         $this->container['invalid_gtin'] = $invalid_gtin;
+
+        return $this;
+    }
+
+    /**
+     * Gets missing_link
+     *
+     * @return float|null
+     */
+    public function getMissingLink()
+    {
+        return $this->container['missing_link'];
+    }
+
+    /**
+     * Sets missing_link
+     *
+     * @param float|null $missing_link missing_link
+     *
+     * @return self
+     */
+    public function setMissingLink($missing_link)
+    {
+        $this->container['missing_link'] = $missing_link;
+
+        return $this;
+    }
+
+    /**
+     * Gets invalid_link
+     *
+     * @return float|null
+     */
+    public function getInvalidLink()
+    {
+        return $this->container['invalid_link'];
+    }
+
+    /**
+     * Sets invalid_link
+     *
+     * @param float|null $invalid_link invalid_link
+     *
+     * @return self
+     */
+    public function setInvalidLink($invalid_link)
+    {
+        $this->container['invalid_link'] = $invalid_link;
+
+        return $this;
+    }
+
+    /**
+     * Gets title_too_long
+     *
+     * @return float|null
+     */
+    public function getTitleTooLong()
+    {
+        return $this->container['title_too_long'];
+    }
+
+    /**
+     * Sets title_too_long
+     *
+     * @param float|null $title_too_long title_too_long
+     *
+     * @return self
+     */
+    public function setTitleTooLong($title_too_long)
+    {
+        $this->container['title_too_long'] = $title_too_long;
+
+        return $this;
+    }
+
+    /**
+     * Gets description_too_long
+     *
+     * @return float|null
+     */
+    public function getDescriptionTooLong()
+    {
+        return $this->container['description_too_long'];
+    }
+
+    /**
+     * Sets description_too_long
+     *
+     * @param float|null $description_too_long description_too_long
+     *
+     * @return self
+     */
+    public function setDescriptionTooLong($description_too_long)
+    {
+        $this->container['description_too_long'] = $description_too_long;
 
         return $this;
     }

@@ -120,14 +120,15 @@ class SavedViewsApi
      *
      * Create a saved view preset.
      *
+     * @param  \Crossly\Model\Common\CreateSavedViewRequest $create_saved_view_request create_saved_view_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\ListSavedViewsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSavedView()
+    public function createSavedView($create_saved_view_request)
     {
-        list($response) = $this->createSavedViewWithHttpInfo();
+        list($response) = $this->createSavedViewWithHttpInfo($create_saved_view_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class SavedViewsApi
      *
      * Create a saved view preset.
      *
+     * @param  \Crossly\Model\Common\CreateSavedViewRequest $create_saved_view_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\ListSavedViewsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSavedViewWithHttpInfo()
+    public function createSavedViewWithHttpInfo($create_saved_view_request)
     {
-        $request = $this->createSavedViewRequest();
+        $request = $this->createSavedViewRequest($create_saved_view_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class SavedViewsApi
      *
      * Create a saved view preset.
      *
+     * @param  \Crossly\Model\Common\CreateSavedViewRequest $create_saved_view_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSavedViewAsync()
+    public function createSavedViewAsync($create_saved_view_request)
     {
-        return $this->createSavedViewAsyncWithHttpInfo()
+        return $this->createSavedViewAsyncWithHttpInfo($create_saved_view_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class SavedViewsApi
      *
      * Create a saved view preset.
      *
+     * @param  \Crossly\Model\Common\CreateSavedViewRequest $create_saved_view_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSavedViewAsyncWithHttpInfo()
+    public function createSavedViewAsyncWithHttpInfo($create_saved_view_request)
     {
         $returnType = '\Crossly\Model\Common\ListSavedViewsItem';
-        $request = $this->createSavedViewRequest();
+        $request = $this->createSavedViewRequest($create_saved_view_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class SavedViewsApi
     /**
      * Create request for operation 'createSavedView'
      *
+     * @param  \Crossly\Model\Common\CreateSavedViewRequest $create_saved_view_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSavedViewRequest()
+    public function createSavedViewRequest($create_saved_view_request)
     {
+        // verify the required parameter 'create_saved_view_request' is set
+        if ($create_saved_view_request === null || (is_array($create_saved_view_request) && count($create_saved_view_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_saved_view_request when calling createSavedView'
+            );
+        }
 
         $resourcePath = '/v1/saved-views';
         $formParams = [];
@@ -437,12 +448,18 @@ class SavedViewsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_saved_view_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_saved_view_request));
+            } else {
+                $httpBody = $create_saved_view_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1284,14 +1301,15 @@ class SavedViewsApi
      * Update a saved view preset.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\UpdateSavedViewRequest $update_saved_view_request update_saved_view_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\ListSavedViewsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateSavedView($id)
+    public function updateSavedView($id, $update_saved_view_request)
     {
-        list($response) = $this->updateSavedViewWithHttpInfo($id);
+        list($response) = $this->updateSavedViewWithHttpInfo($id, $update_saved_view_request);
         return $response;
     }
 
@@ -1301,14 +1319,15 @@ class SavedViewsApi
      * Update a saved view preset.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\UpdateSavedViewRequest $update_saved_view_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\ListSavedViewsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateSavedViewWithHttpInfo($id)
+    public function updateSavedViewWithHttpInfo($id, $update_saved_view_request)
     {
-        $request = $this->updateSavedViewRequest($id);
+        $request = $this->updateSavedViewRequest($id, $update_saved_view_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1514,13 +1533,14 @@ class SavedViewsApi
      * Update a saved view preset.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\UpdateSavedViewRequest $update_saved_view_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSavedViewAsync($id)
+    public function updateSavedViewAsync($id, $update_saved_view_request)
     {
-        return $this->updateSavedViewAsyncWithHttpInfo($id)
+        return $this->updateSavedViewAsyncWithHttpInfo($id, $update_saved_view_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1534,14 +1554,15 @@ class SavedViewsApi
      * Update a saved view preset.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\UpdateSavedViewRequest $update_saved_view_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSavedViewAsyncWithHttpInfo($id)
+    public function updateSavedViewAsyncWithHttpInfo($id, $update_saved_view_request)
     {
         $returnType = '\Crossly\Model\Common\ListSavedViewsItem';
-        $request = $this->updateSavedViewRequest($id);
+        $request = $this->updateSavedViewRequest($id, $update_saved_view_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1580,16 +1601,23 @@ class SavedViewsApi
      * Create request for operation 'updateSavedView'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\UpdateSavedViewRequest $update_saved_view_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateSavedViewRequest($id)
+    public function updateSavedViewRequest($id, $update_saved_view_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateSavedView'
+            );
+        }
+        // verify the required parameter 'update_saved_view_request' is set
+        if ($update_saved_view_request === null || (is_array($update_saved_view_request) && count($update_saved_view_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_saved_view_request when calling updateSavedView'
             );
         }
 
@@ -1619,12 +1647,18 @@ class SavedViewsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_saved_view_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_saved_view_request));
+            } else {
+                $httpBody = $update_saved_view_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

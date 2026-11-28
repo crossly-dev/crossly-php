@@ -177,13 +177,13 @@ class GetTaxonomyRequiredFieldResponse implements ModelInterface, ArrayAccess, \
     const PLATFORM_ETSY = 'etsy';
     const PLATFORM_POSHMARK = 'poshmark';
     const PLATFORM_MERCARI = 'mercari';
+    const PLATFORM_FACEBOOK = 'facebook';
     const PLATFORM_DEPOP = 'depop';
     const PLATFORM_GRAILED = 'grailed';
     const PLATFORM_VINTED = 'vinted';
     const PLATFORM_WHATNOT = 'whatnot';
     const PLATFORM_VESTIAIRE = 'vestiaire';
     const PLATFORM_OFFERUP = 'offerup';
-    const PLATFORM_FACEBOOK = 'facebook';
     const PLATFORM_CURTSY = 'curtsy';
 
     /**
@@ -198,13 +198,13 @@ class GetTaxonomyRequiredFieldResponse implements ModelInterface, ArrayAccess, \
             self::PLATFORM_ETSY,
             self::PLATFORM_POSHMARK,
             self::PLATFORM_MERCARI,
+            self::PLATFORM_FACEBOOK,
             self::PLATFORM_DEPOP,
             self::PLATFORM_GRAILED,
             self::PLATFORM_VINTED,
             self::PLATFORM_WHATNOT,
             self::PLATFORM_VESTIAIRE,
             self::PLATFORM_OFFERUP,
-            self::PLATFORM_FACEBOOK,
             self::PLATFORM_CURTSY,
         ];
     }

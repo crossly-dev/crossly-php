@@ -63,8 +63,10 @@ class GetProductFeedReportResponse implements ModelInterface, ArrayAccess, \Json
         'stats' => '\Crossly\Model\Product\GetProductFeedReportResponseStats',
         'scanned' => 'float',
         'truncated' => 'bool',
-        'items' => '\Crossly\Model\Product\GetProductFeedReportResponseItems[]',
-        'sample' => '\Crossly\Model\Product\GetProductFeedReportResponseSample[]'
+        'items' => '\Crossly\Model\Product\GetProductFeedIssueResponseItems[]',
+        'sample' => '\Crossly\Model\Product\GetProductFeedReportResponseSample[]',
+        'store' => '\Crossly\Model\Product\GetProductFeedReportResponseStore',
+        'currency' => '\Crossly\Model\Product\GetProductFeedReportResponseCurrency'
     ];
 
     /**
@@ -79,7 +81,9 @@ class GetProductFeedReportResponse implements ModelInterface, ArrayAccess, \Json
         'scanned' => null,
         'truncated' => null,
         'items' => null,
-        'sample' => null
+        'sample' => null,
+        'store' => null,
+        'currency' => null
     ];
 
     /**
@@ -113,7 +117,9 @@ class GetProductFeedReportResponse implements ModelInterface, ArrayAccess, \Json
         'scanned' => 'scanned',
         'truncated' => 'truncated',
         'items' => 'items',
-        'sample' => 'sample'
+        'sample' => 'sample',
+        'store' => 'store',
+        'currency' => 'currency'
     ];
 
     /**
@@ -126,7 +132,9 @@ class GetProductFeedReportResponse implements ModelInterface, ArrayAccess, \Json
         'scanned' => 'setScanned',
         'truncated' => 'setTruncated',
         'items' => 'setItems',
-        'sample' => 'setSample'
+        'sample' => 'setSample',
+        'store' => 'setStore',
+        'currency' => 'setCurrency'
     ];
 
     /**
@@ -139,7 +147,9 @@ class GetProductFeedReportResponse implements ModelInterface, ArrayAccess, \Json
         'scanned' => 'getScanned',
         'truncated' => 'getTruncated',
         'items' => 'getItems',
-        'sample' => 'getSample'
+        'sample' => 'getSample',
+        'store' => 'getStore',
+        'currency' => 'getCurrency'
     ];
 
     /**
@@ -204,6 +214,8 @@ class GetProductFeedReportResponse implements ModelInterface, ArrayAccess, \Json
         $this->container['truncated'] = $data['truncated'] ?? null;
         $this->container['items'] = $data['items'] ?? null;
         $this->container['sample'] = $data['sample'] ?? null;
+        $this->container['store'] = $data['store'] ?? null;
+        $this->container['currency'] = $data['currency'] ?? null;
     }
 
     /**
@@ -229,6 +241,12 @@ class GetProductFeedReportResponse implements ModelInterface, ArrayAccess, \Json
         }
         if ($this->container['sample'] === null) {
             $invalidProperties[] = "'sample' can't be null";
+        }
+        if ($this->container['store'] === null) {
+            $invalidProperties[] = "'store' can't be null";
+        }
+        if ($this->container['currency'] === null) {
+            $invalidProperties[] = "'currency' can't be null";
         }
         return $invalidProperties;
     }
@@ -320,7 +338,7 @@ class GetProductFeedReportResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Gets items
      *
-     * @return \Crossly\Model\Product\GetProductFeedReportResponseItems[]
+     * @return \Crossly\Model\Product\GetProductFeedIssueResponseItems[]
      */
     public function getItems()
     {
@@ -330,7 +348,7 @@ class GetProductFeedReportResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets items
      *
-     * @param \Crossly\Model\Product\GetProductFeedReportResponseItems[] $items Items with at least one issue (errors first), capped.
+     * @param \Crossly\Model\Product\GetProductFeedIssueResponseItems[] $items Items with at least one issue (errors first), capped.
      *
      * @return self
      */
@@ -361,6 +379,54 @@ class GetProductFeedReportResponse implements ModelInterface, ArrayAccess, \Json
     public function setSample($sample)
     {
         $this->container['sample'] = $sample;
+
+        return $this;
+    }
+
+    /**
+     * Gets store
+     *
+     * @return \Crossly\Model\Product\GetProductFeedReportResponseStore
+     */
+    public function getStore()
+    {
+        return $this->container['store'];
+    }
+
+    /**
+     * Sets store
+     *
+     * @param \Crossly\Model\Product\GetProductFeedReportResponseStore $store store
+     *
+     * @return self
+     */
+    public function setStore($store)
+    {
+        $this->container['store'] = $store;
+
+        return $this;
+    }
+
+    /**
+     * Gets currency
+     *
+     * @return \Crossly\Model\Product\GetProductFeedReportResponseCurrency
+     */
+    public function getCurrency()
+    {
+        return $this->container['currency'];
+    }
+
+    /**
+     * Sets currency
+     *
+     * @param \Crossly\Model\Product\GetProductFeedReportResponseCurrency $currency currency
+     *
+     * @return self
+     */
+    public function setCurrency($currency)
+    {
+        $this->container['currency'] = $currency;
 
         return $this;
     }

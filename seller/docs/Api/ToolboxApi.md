@@ -25,7 +25,7 @@ Method | HTTP request | Description
 ## `createToolboxAsset()`
 
 ```php
-createToolboxAsset(): \Crossly\Model\Common\ToolboxAssetResponse
+createToolboxAsset($create_toolbox_asset_request): \Crossly\Model\Common\ToolboxAssetResponse
 ```
 
 Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
@@ -47,9 +47,10 @@ $apiInstance = new Crossly\Api\ToolboxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_toolbox_asset_request = new \Crossly\Model\Toolbox\CreateToolboxAssetRequest(); // \Crossly\Model\Toolbox\CreateToolboxAssetRequest
 
 try {
-    $result = $apiInstance->createToolboxAsset();
+    $result = $apiInstance->createToolboxAsset($create_toolbox_asset_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ToolboxApi->createToolboxAsset: ', $e->getMessage(), PHP_EOL;
@@ -58,7 +59,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_toolbox_asset_request** | **\Crossly\Model\Toolbox\CreateToolboxAssetRequest**|  | [optional]
 
 ### Return type
 
@@ -70,7 +73,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -193,7 +196,7 @@ Name | Type | Description  | Notes
 ## `createToolboxAssetUse()`
 
 ```php
-createToolboxAssetUse($asset_id): \Crossly\Model\Toolbox\CreateToolboxAssetUseResponse
+createToolboxAssetUse($asset_id, $create_toolbox_asset_use_request): \Crossly\Model\Toolbox\CreateToolboxAssetUseResponse
 ```
 
 Get the asset's nodes stamped with its id for a place you can edit; insert:true also inserts them into the place's live session. Paid assets need the experience owner's licence.
@@ -216,9 +219,10 @@ $apiInstance = new Crossly\Api\ToolboxApi(
     $config
 );
 $asset_id = 'asset_id_example'; // string
+$create_toolbox_asset_use_request = new \Crossly\Model\Toolbox\CreateToolboxAssetUseRequest(); // \Crossly\Model\Toolbox\CreateToolboxAssetUseRequest
 
 try {
-    $result = $apiInstance->createToolboxAssetUse($asset_id);
+    $result = $apiInstance->createToolboxAssetUse($asset_id, $create_toolbox_asset_use_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ToolboxApi->createToolboxAssetUse: ', $e->getMessage(), PHP_EOL;
@@ -230,6 +234,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **asset_id** | **string**|  |
+ **create_toolbox_asset_use_request** | **\Crossly\Model\Toolbox\CreateToolboxAssetUseRequest**|  | [optional]
 
 ### Return type
 
@@ -241,7 +246,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -250,7 +255,7 @@ Name | Type | Description  | Notes
 ## `createToolboxAssetVersion()`
 
 ```php
-createToolboxAssetVersion($asset_id): \Crossly\Model\Common\ToolboxAssetResponse
+createToolboxAssetVersion($asset_id, $create_toolbox_asset_version_request): \Crossly\Model\Common\ToolboxAssetResponse
 ```
 
 A new version (reviewed); the live one keeps serving until it is approved.
@@ -273,9 +278,10 @@ $apiInstance = new Crossly\Api\ToolboxApi(
     $config
 );
 $asset_id = 'asset_id_example'; // string
+$create_toolbox_asset_version_request = new \Crossly\Model\Toolbox\CreateToolboxAssetVersionRequest(); // \Crossly\Model\Toolbox\CreateToolboxAssetVersionRequest
 
 try {
-    $result = $apiInstance->createToolboxAssetVersion($asset_id);
+    $result = $apiInstance->createToolboxAssetVersion($asset_id, $create_toolbox_asset_version_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ToolboxApi->createToolboxAssetVersion: ', $e->getMessage(), PHP_EOL;
@@ -287,6 +293,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **asset_id** | **string**|  |
+ **create_toolbox_asset_version_request** | **\Crossly\Model\Toolbox\CreateToolboxAssetVersionRequest**|  | [optional]
 
 ### Return type
 
@@ -298,7 +305,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -307,7 +314,7 @@ Name | Type | Description  | Notes
 ## `createToolboxPurchaseRefund()`
 
 ```php
-createToolboxPurchaseRefund($purchase_id): \Crossly\Model\World\CreateWorldMeReceiptRefundResponse
+createToolboxPurchaseRefund($purchase_id, $reason_request2): \Crossly\Model\World\CreateWorldMeReceiptRefundResponse
 ```
 
 Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author's share is reversed.
@@ -330,9 +337,10 @@ $apiInstance = new Crossly\Api\ToolboxApi(
     $config
 );
 $purchase_id = 'purchase_id_example'; // string
+$reason_request2 = new \Crossly\Model\Common\ReasonRequest2(); // \Crossly\Model\Common\ReasonRequest2
 
 try {
-    $result = $apiInstance->createToolboxPurchaseRefund($purchase_id);
+    $result = $apiInstance->createToolboxPurchaseRefund($purchase_id, $reason_request2);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ToolboxApi->createToolboxPurchaseRefund: ', $e->getMessage(), PHP_EOL;
@@ -344,6 +352,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **purchase_id** | **string**|  |
+ **reason_request2** | **\Crossly\Model\Common\ReasonRequest2**|  | [optional]
 
 ### Return type
 
@@ -355,7 +364,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -592,7 +601,7 @@ Name | Type | Description  | Notes
 ## `listToolboxAssets()`
 
 ```php
-listToolboxAssets(): \Crossly\Model\Toolbox\ListToolboxAssetsResponse
+listToolboxAssets($q, $kind, $price, $sort, $min_rating, $cursor, $limit): \Crossly\Model\Toolbox\ListToolboxAssetsResponse
 ```
 
 Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; `owned` says whether you may insert it now.
@@ -614,9 +623,16 @@ $apiInstance = new Crossly\Api\ToolboxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$q = 'q_example'; // string
+$kind = 'kind_example'; // string
+$price = 'price_example'; // string
+$sort = 'sort_example'; // string
+$min_rating = 3.4; // float
+$cursor = 'cursor_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listToolboxAssets();
+    $result = $apiInstance->listToolboxAssets($q, $kind, $price, $sort, $min_rating, $cursor, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ToolboxApi->listToolboxAssets: ', $e->getMessage(), PHP_EOL;
@@ -625,7 +641,15 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string**|  | [optional]
+ **kind** | **string**|  | [optional]
+ **price** | **string**|  | [optional]
+ **sort** | **string**|  | [optional]
+ **min_rating** | **float**|  | [optional]
+ **cursor** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -754,7 +778,7 @@ This endpoint does not need any parameter.
 ## `listToolboxSales()`
 
 ```php
-listToolboxSales(): \Crossly\Model\Toolbox\ListToolboxSalesResponse
+listToolboxSales($cursor, $limit): \Crossly\Model\Toolbox\ListToolboxSalesResponse
 ```
 
 Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
@@ -776,9 +800,11 @@ $apiInstance = new Crossly\Api\ToolboxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$cursor = 'cursor_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listToolboxSales();
+    $result = $apiInstance->listToolboxSales($cursor, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ToolboxApi->listToolboxSales: ', $e->getMessage(), PHP_EOL;
@@ -787,7 +813,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -808,7 +837,7 @@ This endpoint does not need any parameter.
 ## `updateToolboxAsset()`
 
 ```php
-updateToolboxAsset($asset_id): \Crossly\Model\Common\ToolboxAssetResponse
+updateToolboxAsset($asset_id, $update_toolbox_asset_request): \Crossly\Model\Common\ToolboxAssetResponse
 ```
 
 Edit name, description, tags, thumbnail or price.
@@ -831,9 +860,10 @@ $apiInstance = new Crossly\Api\ToolboxApi(
     $config
 );
 $asset_id = 'asset_id_example'; // string
+$update_toolbox_asset_request = new \Crossly\Model\Toolbox\UpdateToolboxAssetRequest(); // \Crossly\Model\Toolbox\UpdateToolboxAssetRequest
 
 try {
-    $result = $apiInstance->updateToolboxAsset($asset_id);
+    $result = $apiInstance->updateToolboxAsset($asset_id, $update_toolbox_asset_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ToolboxApi->updateToolboxAsset: ', $e->getMessage(), PHP_EOL;
@@ -845,6 +875,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **asset_id** | **string**|  |
+ **update_toolbox_asset_request** | **\Crossly\Model\Toolbox\UpdateToolboxAssetRequest**|  | [optional]
 
 ### Return type
 
@@ -856,7 +887,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -865,7 +896,7 @@ Name | Type | Description  | Notes
 ## `updateToolboxAssetRatingMine()`
 
 ```php
-updateToolboxAssetRatingMine($asset_id): \Crossly\Model\Toolbox\UpdateToolboxAssetRatingMineResponse
+updateToolboxAssetRatingMine($asset_id, $update_toolbox_asset_rating_mine_request): \Crossly\Model\Toolbox\UpdateToolboxAssetRatingMineResponse
 ```
 
 Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
@@ -888,9 +919,10 @@ $apiInstance = new Crossly\Api\ToolboxApi(
     $config
 );
 $asset_id = 'asset_id_example'; // string
+$update_toolbox_asset_rating_mine_request = new \Crossly\Model\Toolbox\UpdateToolboxAssetRatingMineRequest(); // \Crossly\Model\Toolbox\UpdateToolboxAssetRatingMineRequest
 
 try {
-    $result = $apiInstance->updateToolboxAssetRatingMine($asset_id);
+    $result = $apiInstance->updateToolboxAssetRatingMine($asset_id, $update_toolbox_asset_rating_mine_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ToolboxApi->updateToolboxAssetRatingMine: ', $e->getMessage(), PHP_EOL;
@@ -902,6 +934,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **asset_id** | **string**|  |
+ **update_toolbox_asset_rating_mine_request** | **\Crossly\Model\Toolbox\UpdateToolboxAssetRatingMineRequest**|  | [optional]
 
 ### Return type
 
@@ -913,7 +946,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

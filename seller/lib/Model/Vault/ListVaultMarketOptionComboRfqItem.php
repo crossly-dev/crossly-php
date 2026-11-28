@@ -64,11 +64,11 @@ class ListVaultMarketOptionComboRfqItem implements ModelInterface, ArrayAccess, 
         'created_at' => '\DateTime',
         'expires_at' => '\DateTime',
         'status' => 'string',
-        'strategy' => 'string',
         'closed_at' => '\DateTime',
         'holder_account_id' => 'string',
         'side' => 'string',
         'series_id' => 'string',
+        'strategy' => 'string',
         'combo_key' => 'string',
         'legs' => '\Crossly\Model\Vault\ListVaultMarketOptionCombosItemLegs[]',
         'qty_milli' => 'float',
@@ -89,11 +89,11 @@ class ListVaultMarketOptionComboRfqItem implements ModelInterface, ArrayAccess, 
         'created_at' => 'date-time',
         'expires_at' => 'date-time',
         'status' => null,
-        'strategy' => null,
         'closed_at' => 'date-time',
         'holder_account_id' => null,
         'side' => null,
         'series_id' => null,
+        'strategy' => null,
         'combo_key' => null,
         'legs' => null,
         'qty_milli' => null,
@@ -133,11 +133,11 @@ class ListVaultMarketOptionComboRfqItem implements ModelInterface, ArrayAccess, 
         'created_at' => 'createdAt',
         'expires_at' => 'expiresAt',
         'status' => 'status',
-        'strategy' => 'strategy',
         'closed_at' => 'closedAt',
         'holder_account_id' => 'holderAccountId',
         'side' => 'side',
         'series_id' => 'seriesId',
+        'strategy' => 'strategy',
         'combo_key' => 'comboKey',
         'legs' => 'legs',
         'qty_milli' => 'qtyMilli',
@@ -156,11 +156,11 @@ class ListVaultMarketOptionComboRfqItem implements ModelInterface, ArrayAccess, 
         'created_at' => 'setCreatedAt',
         'expires_at' => 'setExpiresAt',
         'status' => 'setStatus',
-        'strategy' => 'setStrategy',
         'closed_at' => 'setClosedAt',
         'holder_account_id' => 'setHolderAccountId',
         'side' => 'setSide',
         'series_id' => 'setSeriesId',
+        'strategy' => 'setStrategy',
         'combo_key' => 'setComboKey',
         'legs' => 'setLegs',
         'qty_milli' => 'setQtyMilli',
@@ -179,11 +179,11 @@ class ListVaultMarketOptionComboRfqItem implements ModelInterface, ArrayAccess, 
         'created_at' => 'getCreatedAt',
         'expires_at' => 'getExpiresAt',
         'status' => 'getStatus',
-        'strategy' => 'getStrategy',
         'closed_at' => 'getClosedAt',
         'holder_account_id' => 'getHolderAccountId',
         'side' => 'getSide',
         'series_id' => 'getSeriesId',
+        'strategy' => 'getStrategy',
         'combo_key' => 'getComboKey',
         'legs' => 'getLegs',
         'qty_milli' => 'getQtyMilli',
@@ -233,9 +233,9 @@ class ListVaultMarketOptionComboRfqItem implements ModelInterface, ArrayAccess, 
         return self::$openAPIModelName;
     }
 
+    const STATUS_EXPIRED = 'expired';
     const STATUS_CANCELLED = 'cancelled';
     const STATUS_OPEN = 'open';
-    const STATUS_EXPIRED = 'expired';
     const STATUS_FILLED = 'filled';
     const SIDE_BUY = 'buy';
     const SIDE_SELL = 'sell';
@@ -248,9 +248,9 @@ class ListVaultMarketOptionComboRfqItem implements ModelInterface, ArrayAccess, 
     public function getStatusAllowableValues()
     {
         return [
+            self::STATUS_EXPIRED,
             self::STATUS_CANCELLED,
             self::STATUS_OPEN,
-            self::STATUS_EXPIRED,
             self::STATUS_FILLED,
         ];
     }
@@ -287,11 +287,11 @@ class ListVaultMarketOptionComboRfqItem implements ModelInterface, ArrayAccess, 
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['expires_at'] = $data['expires_at'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
-        $this->container['strategy'] = $data['strategy'] ?? null;
         $this->container['closed_at'] = $data['closed_at'] ?? null;
         $this->container['holder_account_id'] = $data['holder_account_id'] ?? null;
         $this->container['side'] = $data['side'] ?? null;
         $this->container['series_id'] = $data['series_id'] ?? null;
+        $this->container['strategy'] = $data['strategy'] ?? null;
         $this->container['combo_key'] = $data['combo_key'] ?? null;
         $this->container['legs'] = $data['legs'] ?? null;
         $this->container['qty_milli'] = $data['qty_milli'] ?? null;
@@ -330,9 +330,6 @@ class ListVaultMarketOptionComboRfqItem implements ModelInterface, ArrayAccess, 
             );
         }
 
-        if ($this->container['strategy'] === null) {
-            $invalidProperties[] = "'strategy' can't be null";
-        }
         if ($this->container['side'] === null) {
             $invalidProperties[] = "'side' can't be null";
         }
@@ -347,6 +344,9 @@ class ListVaultMarketOptionComboRfqItem implements ModelInterface, ArrayAccess, 
 
         if ($this->container['series_id'] === null) {
             $invalidProperties[] = "'series_id' can't be null";
+        }
+        if ($this->container['strategy'] === null) {
+            $invalidProperties[] = "'strategy' can't be null";
         }
         if ($this->container['combo_key'] === null) {
             $invalidProperties[] = "'combo_key' can't be null";
@@ -482,30 +482,6 @@ class ListVaultMarketOptionComboRfqItem implements ModelInterface, ArrayAccess, 
     }
 
     /**
-     * Gets strategy
-     *
-     * @return string
-     */
-    public function getStrategy()
-    {
-        return $this->container['strategy'];
-    }
-
-    /**
-     * Sets strategy
-     *
-     * @param string $strategy strategy
-     *
-     * @return self
-     */
-    public function setStrategy($strategy)
-    {
-        $this->container['strategy'] = $strategy;
-
-        return $this;
-    }
-
-    /**
      * Gets closed_at
      *
      * @return \DateTime|null
@@ -607,6 +583,30 @@ class ListVaultMarketOptionComboRfqItem implements ModelInterface, ArrayAccess, 
     public function setSeriesId($series_id)
     {
         $this->container['series_id'] = $series_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets strategy
+     *
+     * @return string
+     */
+    public function getStrategy()
+    {
+        return $this->container['strategy'];
+    }
+
+    /**
+     * Sets strategy
+     *
+     * @param string $strategy strategy
+     *
+     * @return self
+     */
+    public function setStrategy($strategy)
+    {
+        $this->container['strategy'] = $strategy;
 
         return $this;
     }

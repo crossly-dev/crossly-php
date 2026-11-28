@@ -65,13 +65,13 @@ class CreateWeb3OrderResponseOrder implements ModelInterface, ArrayAccess, \Json
         'updated_at' => '\DateTime',
         'user_id' => 'string',
         'status' => 'string',
-        'quantity' => 'float',
-        'inventory_item_id' => 'string',
         'currency' => 'string',
-        'bundle' => '\Crossly\Model\Web3\CreateWeb3OrderResponseOrderBundle[]',
-        'last_checked_at' => '\DateTime',
         'storefront_id' => 'string',
         'kind' => 'string',
+        'quantity' => 'float',
+        'inventory_item_id' => 'string',
+        'bundle' => '\Crossly\Model\Web3\CreateWeb3OrderResponseOrderBundle[]',
+        'last_checked_at' => '\DateTime',
         'marketplace' => 'string',
         'token_id' => 'string',
         'external_url' => 'string',
@@ -109,13 +109,13 @@ class CreateWeb3OrderResponseOrder implements ModelInterface, ArrayAccess, \Json
         'updated_at' => 'date-time',
         'user_id' => null,
         'status' => null,
-        'quantity' => null,
-        'inventory_item_id' => null,
         'currency' => null,
-        'bundle' => null,
-        'last_checked_at' => 'date-time',
         'storefront_id' => null,
         'kind' => null,
+        'quantity' => null,
+        'inventory_item_id' => null,
+        'bundle' => null,
+        'last_checked_at' => 'date-time',
         'marketplace' => null,
         'token_id' => null,
         'external_url' => null,
@@ -172,13 +172,13 @@ class CreateWeb3OrderResponseOrder implements ModelInterface, ArrayAccess, \Json
         'updated_at' => 'updatedAt',
         'user_id' => 'userId',
         'status' => 'status',
-        'quantity' => 'quantity',
-        'inventory_item_id' => 'inventoryItemId',
         'currency' => 'currency',
-        'bundle' => 'bundle',
-        'last_checked_at' => 'lastCheckedAt',
         'storefront_id' => 'storefrontId',
         'kind' => 'kind',
+        'quantity' => 'quantity',
+        'inventory_item_id' => 'inventoryItemId',
+        'bundle' => 'bundle',
+        'last_checked_at' => 'lastCheckedAt',
         'marketplace' => 'marketplace',
         'token_id' => 'tokenId',
         'external_url' => 'externalUrl',
@@ -214,13 +214,13 @@ class CreateWeb3OrderResponseOrder implements ModelInterface, ArrayAccess, \Json
         'updated_at' => 'setUpdatedAt',
         'user_id' => 'setUserId',
         'status' => 'setStatus',
-        'quantity' => 'setQuantity',
-        'inventory_item_id' => 'setInventoryItemId',
         'currency' => 'setCurrency',
-        'bundle' => 'setBundle',
-        'last_checked_at' => 'setLastCheckedAt',
         'storefront_id' => 'setStorefrontId',
         'kind' => 'setKind',
+        'quantity' => 'setQuantity',
+        'inventory_item_id' => 'setInventoryItemId',
+        'bundle' => 'setBundle',
+        'last_checked_at' => 'setLastCheckedAt',
         'marketplace' => 'setMarketplace',
         'token_id' => 'setTokenId',
         'external_url' => 'setExternalUrl',
@@ -256,13 +256,13 @@ class CreateWeb3OrderResponseOrder implements ModelInterface, ArrayAccess, \Json
         'updated_at' => 'getUpdatedAt',
         'user_id' => 'getUserId',
         'status' => 'getStatus',
-        'quantity' => 'getQuantity',
-        'inventory_item_id' => 'getInventoryItemId',
         'currency' => 'getCurrency',
-        'bundle' => 'getBundle',
-        'last_checked_at' => 'getLastCheckedAt',
         'storefront_id' => 'getStorefrontId',
         'kind' => 'getKind',
+        'quantity' => 'getQuantity',
+        'inventory_item_id' => 'getInventoryItemId',
+        'bundle' => 'getBundle',
+        'last_checked_at' => 'getLastCheckedAt',
         'marketplace' => 'getMarketplace',
         'token_id' => 'getTokenId',
         'external_url' => 'getExternalUrl',
@@ -328,14 +328,14 @@ class CreateWeb3OrderResponseOrder implements ModelInterface, ArrayAccess, \Json
         return self::$openAPIModelName;
     }
 
+    const STATUS_EXPIRED = 'expired';
     const STATUS_CANCELLED = 'cancelled';
     const STATUS_OPEN = 'open';
-    const STATUS_EXPIRED = 'expired';
     const STATUS_FILLED = 'filled';
     const STATUS_INVALID = 'invalid';
+    const KIND_LISTING = 'listing';
     const KIND_BUNDLE = 'bundle';
     const KIND_OFFER = 'offer';
-    const KIND_LISTING = 'listing';
     const KIND_PRIVATE_LISTING = 'private_listing';
     const KIND_COLLECTION_OFFER = 'collection_offer';
     const KIND_TRAIT_OFFER = 'trait_offer';
@@ -348,9 +348,9 @@ class CreateWeb3OrderResponseOrder implements ModelInterface, ArrayAccess, \Json
     public function getStatusAllowableValues()
     {
         return [
+            self::STATUS_EXPIRED,
             self::STATUS_CANCELLED,
             self::STATUS_OPEN,
-            self::STATUS_EXPIRED,
             self::STATUS_FILLED,
             self::STATUS_INVALID,
         ];
@@ -364,9 +364,9 @@ class CreateWeb3OrderResponseOrder implements ModelInterface, ArrayAccess, \Json
     public function getKindAllowableValues()
     {
         return [
+            self::KIND_LISTING,
             self::KIND_BUNDLE,
             self::KIND_OFFER,
-            self::KIND_LISTING,
             self::KIND_PRIVATE_LISTING,
             self::KIND_COLLECTION_OFFER,
             self::KIND_TRAIT_OFFER,
@@ -393,13 +393,13 @@ class CreateWeb3OrderResponseOrder implements ModelInterface, ArrayAccess, \Json
         $this->container['updated_at'] = $data['updated_at'] ?? null;
         $this->container['user_id'] = $data['user_id'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
-        $this->container['quantity'] = $data['quantity'] ?? null;
-        $this->container['inventory_item_id'] = $data['inventory_item_id'] ?? null;
         $this->container['currency'] = $data['currency'] ?? null;
-        $this->container['bundle'] = $data['bundle'] ?? null;
-        $this->container['last_checked_at'] = $data['last_checked_at'] ?? null;
         $this->container['storefront_id'] = $data['storefront_id'] ?? null;
         $this->container['kind'] = $data['kind'] ?? null;
+        $this->container['quantity'] = $data['quantity'] ?? null;
+        $this->container['inventory_item_id'] = $data['inventory_item_id'] ?? null;
+        $this->container['bundle'] = $data['bundle'] ?? null;
+        $this->container['last_checked_at'] = $data['last_checked_at'] ?? null;
         $this->container['marketplace'] = $data['marketplace'] ?? null;
         $this->container['token_id'] = $data['token_id'] ?? null;
         $this->container['external_url'] = $data['external_url'] ?? null;
@@ -454,9 +454,6 @@ class CreateWeb3OrderResponseOrder implements ModelInterface, ArrayAccess, \Json
             );
         }
 
-        if ($this->container['quantity'] === null) {
-            $invalidProperties[] = "'quantity' can't be null";
-        }
         if ($this->container['currency'] === null) {
             $invalidProperties[] = "'currency' can't be null";
         }
@@ -472,6 +469,9 @@ class CreateWeb3OrderResponseOrder implements ModelInterface, ArrayAccess, \Json
             );
         }
 
+        if ($this->container['quantity'] === null) {
+            $invalidProperties[] = "'quantity' can't be null";
+        }
         if ($this->container['marketplace'] === null) {
             $invalidProperties[] = "'marketplace' can't be null";
         }
@@ -645,54 +645,6 @@ class CreateWeb3OrderResponseOrder implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
-     * Gets quantity
-     *
-     * @return float
-     */
-    public function getQuantity()
-    {
-        return $this->container['quantity'];
-    }
-
-    /**
-     * Sets quantity
-     *
-     * @param float $quantity quantity
-     *
-     * @return self
-     */
-    public function setQuantity($quantity)
-    {
-        $this->container['quantity'] = $quantity;
-
-        return $this;
-    }
-
-    /**
-     * Gets inventory_item_id
-     *
-     * @return string|null
-     */
-    public function getInventoryItemId()
-    {
-        return $this->container['inventory_item_id'];
-    }
-
-    /**
-     * Sets inventory_item_id
-     *
-     * @param string|null $inventory_item_id inventory_item_id
-     *
-     * @return self
-     */
-    public function setInventoryItemId($inventory_item_id)
-    {
-        $this->container['inventory_item_id'] = $inventory_item_id;
-
-        return $this;
-    }
-
-    /**
      * Gets currency
      *
      * @return string
@@ -712,54 +664,6 @@ class CreateWeb3OrderResponseOrder implements ModelInterface, ArrayAccess, \Json
     public function setCurrency($currency)
     {
         $this->container['currency'] = $currency;
-
-        return $this;
-    }
-
-    /**
-     * Gets bundle
-     *
-     * @return \Crossly\Model\Web3\CreateWeb3OrderResponseOrderBundle[]|null
-     */
-    public function getBundle()
-    {
-        return $this->container['bundle'];
-    }
-
-    /**
-     * Sets bundle
-     *
-     * @param \Crossly\Model\Web3\CreateWeb3OrderResponseOrderBundle[]|null $bundle bundle
-     *
-     * @return self
-     */
-    public function setBundle($bundle)
-    {
-        $this->container['bundle'] = $bundle;
-
-        return $this;
-    }
-
-    /**
-     * Gets last_checked_at
-     *
-     * @return \DateTime|null
-     */
-    public function getLastCheckedAt()
-    {
-        return $this->container['last_checked_at'];
-    }
-
-    /**
-     * Sets last_checked_at
-     *
-     * @param \DateTime|null $last_checked_at last_checked_at
-     *
-     * @return self
-     */
-    public function setLastCheckedAt($last_checked_at)
-    {
-        $this->container['last_checked_at'] = $last_checked_at;
 
         return $this;
     }
@@ -818,6 +722,102 @@ class CreateWeb3OrderResponseOrder implements ModelInterface, ArrayAccess, \Json
             );
         }
         $this->container['kind'] = $kind;
+
+        return $this;
+    }
+
+    /**
+     * Gets quantity
+     *
+     * @return float
+     */
+    public function getQuantity()
+    {
+        return $this->container['quantity'];
+    }
+
+    /**
+     * Sets quantity
+     *
+     * @param float $quantity quantity
+     *
+     * @return self
+     */
+    public function setQuantity($quantity)
+    {
+        $this->container['quantity'] = $quantity;
+
+        return $this;
+    }
+
+    /**
+     * Gets inventory_item_id
+     *
+     * @return string|null
+     */
+    public function getInventoryItemId()
+    {
+        return $this->container['inventory_item_id'];
+    }
+
+    /**
+     * Sets inventory_item_id
+     *
+     * @param string|null $inventory_item_id inventory_item_id
+     *
+     * @return self
+     */
+    public function setInventoryItemId($inventory_item_id)
+    {
+        $this->container['inventory_item_id'] = $inventory_item_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets bundle
+     *
+     * @return \Crossly\Model\Web3\CreateWeb3OrderResponseOrderBundle[]|null
+     */
+    public function getBundle()
+    {
+        return $this->container['bundle'];
+    }
+
+    /**
+     * Sets bundle
+     *
+     * @param \Crossly\Model\Web3\CreateWeb3OrderResponseOrderBundle[]|null $bundle bundle
+     *
+     * @return self
+     */
+    public function setBundle($bundle)
+    {
+        $this->container['bundle'] = $bundle;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_checked_at
+     *
+     * @return \DateTime|null
+     */
+    public function getLastCheckedAt()
+    {
+        return $this->container['last_checked_at'];
+    }
+
+    /**
+     * Sets last_checked_at
+     *
+     * @param \DateTime|null $last_checked_at last_checked_at
+     *
+     * @return self
+     */
+    public function setLastCheckedAt($last_checked_at)
+    {
+        $this->container['last_checked_at'] = $last_checked_at;
 
         return $this;
     }

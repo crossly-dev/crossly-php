@@ -60,6 +60,7 @@ class CreateConnectionEmailImapResponse implements ModelInterface, ArrayAccess, 
       * @var string[]
       */
     protected static $openAPITypes = [
+        'data' => '\Crossly\Model\Connection\ListConnectionEmailItem',
         'success' => 'bool',
         'id' => 'string'
     ];
@@ -72,6 +73,7 @@ class CreateConnectionEmailImapResponse implements ModelInterface, ArrayAccess, 
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'data' => null,
         'success' => null,
         'id' => null
     ];
@@ -103,6 +105,7 @@ class CreateConnectionEmailImapResponse implements ModelInterface, ArrayAccess, 
      * @var string[]
      */
     protected static $attributeMap = [
+        'data' => 'data',
         'success' => 'success',
         'id' => 'id'
     ];
@@ -113,6 +116,7 @@ class CreateConnectionEmailImapResponse implements ModelInterface, ArrayAccess, 
      * @var string[]
      */
     protected static $setters = [
+        'data' => 'setData',
         'success' => 'setSuccess',
         'id' => 'setId'
     ];
@@ -123,6 +127,7 @@ class CreateConnectionEmailImapResponse implements ModelInterface, ArrayAccess, 
      * @var string[]
      */
     protected static $getters = [
+        'data' => 'getData',
         'success' => 'getSuccess',
         'id' => 'getId'
     ];
@@ -184,6 +189,7 @@ class CreateConnectionEmailImapResponse implements ModelInterface, ArrayAccess, 
      */
     public function __construct(array $data = null)
     {
+        $this->container['data'] = $data['data'] ?? null;
         $this->container['success'] = $data['success'] ?? null;
         $this->container['id'] = $data['id'] ?? null;
     }
@@ -197,6 +203,9 @@ class CreateConnectionEmailImapResponse implements ModelInterface, ArrayAccess, 
     {
         $invalidProperties = [];
 
+        if ($this->container['data'] === null) {
+            $invalidProperties[] = "'data' can't be null";
+        }
         if ($this->container['success'] === null) {
             $invalidProperties[] = "'success' can't be null";
         }
@@ -217,6 +226,30 @@ class CreateConnectionEmailImapResponse implements ModelInterface, ArrayAccess, 
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets data
+     *
+     * @return \Crossly\Model\Connection\ListConnectionEmailItem
+     */
+    public function getData()
+    {
+        return $this->container['data'];
+    }
+
+    /**
+     * Sets data
+     *
+     * @param \Crossly\Model\Connection\ListConnectionEmailItem $data data
+     *
+     * @return self
+     */
+    public function setData($data)
+    {
+        $this->container['data'] = $data;
+
+        return $this;
+    }
 
     /**
      * Gets success

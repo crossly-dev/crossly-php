@@ -288,7 +288,7 @@ Name | Type | Description  | Notes
 ## `updateNetworkPool()`
 
 ```php
-updateNetworkPool(): \Crossly\Model\Common\OkResponse
+updateNetworkPool($update_network_pool_request): \Crossly\Model\Common\OkResponse
 ```
 
 Update per-action toggles + platforms on pool membership.
@@ -310,9 +310,10 @@ $apiInstance = new Crossly\Api\NetworkApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_network_pool_request = new \Crossly\Model\Network\UpdateNetworkPoolRequest(); // \Crossly\Model\Network\UpdateNetworkPoolRequest
 
 try {
-    $result = $apiInstance->updateNetworkPool();
+    $result = $apiInstance->updateNetworkPool($update_network_pool_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling NetworkApi->updateNetworkPool: ', $e->getMessage(), PHP_EOL;
@@ -321,7 +322,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_network_pool_request** | **\Crossly\Model\Network\UpdateNetworkPoolRequest**|  |
 
 ### Return type
 
@@ -333,7 +336,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

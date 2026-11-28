@@ -120,14 +120,15 @@ class DAOApi
      *
      * Raise a proposal. Starts as a draft.
      *
+     * @param  \Crossly\Model\Dao\CreateDaoProposalRequest $create_dao_proposal_request create_dao_proposal_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Dao\CreateDaoProposalResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createDaoProposal()
+    public function createDaoProposal($create_dao_proposal_request)
     {
-        list($response) = $this->createDaoProposalWithHttpInfo();
+        list($response) = $this->createDaoProposalWithHttpInfo($create_dao_proposal_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class DAOApi
      *
      * Raise a proposal. Starts as a draft.
      *
+     * @param  \Crossly\Model\Dao\CreateDaoProposalRequest $create_dao_proposal_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Dao\CreateDaoProposalResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createDaoProposalWithHttpInfo()
+    public function createDaoProposalWithHttpInfo($create_dao_proposal_request)
     {
-        $request = $this->createDaoProposalRequest();
+        $request = $this->createDaoProposalRequest($create_dao_proposal_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class DAOApi
      *
      * Raise a proposal. Starts as a draft.
      *
+     * @param  \Crossly\Model\Dao\CreateDaoProposalRequest $create_dao_proposal_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDaoProposalAsync()
+    public function createDaoProposalAsync($create_dao_proposal_request)
     {
-        return $this->createDaoProposalAsyncWithHttpInfo()
+        return $this->createDaoProposalAsyncWithHttpInfo($create_dao_proposal_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class DAOApi
      *
      * Raise a proposal. Starts as a draft.
      *
+     * @param  \Crossly\Model\Dao\CreateDaoProposalRequest $create_dao_proposal_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDaoProposalAsyncWithHttpInfo()
+    public function createDaoProposalAsyncWithHttpInfo($create_dao_proposal_request)
     {
         $returnType = '\Crossly\Model\Dao\CreateDaoProposalResponse';
-        $request = $this->createDaoProposalRequest();
+        $request = $this->createDaoProposalRequest($create_dao_proposal_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class DAOApi
     /**
      * Create request for operation 'createDaoProposal'
      *
+     * @param  \Crossly\Model\Dao\CreateDaoProposalRequest $create_dao_proposal_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createDaoProposalRequest()
+    public function createDaoProposalRequest($create_dao_proposal_request)
     {
+        // verify the required parameter 'create_dao_proposal_request' is set
+        if ($create_dao_proposal_request === null || (is_array($create_dao_proposal_request) && count($create_dao_proposal_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_dao_proposal_request when calling createDaoProposal'
+            );
+        }
 
         $resourcePath = '/v1/dao/proposals';
         $formParams = [];
@@ -437,12 +448,18 @@ class DAOApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_dao_proposal_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_dao_proposal_request));
+            } else {
+                $httpBody = $create_dao_proposal_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -892,14 +909,15 @@ class DAOApi
      * Put your draft to a vote. Snapshots voting power.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Dao\CreateDaoProposalOpenRequest $create_dao_proposal_open_request create_dao_proposal_open_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Dao\CreateDaoProposalOpenResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createDaoProposalOpen($id)
+    public function createDaoProposalOpen($id, $create_dao_proposal_open_request)
     {
-        list($response) = $this->createDaoProposalOpenWithHttpInfo($id);
+        list($response) = $this->createDaoProposalOpenWithHttpInfo($id, $create_dao_proposal_open_request);
         return $response;
     }
 
@@ -909,14 +927,15 @@ class DAOApi
      * Put your draft to a vote. Snapshots voting power.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Dao\CreateDaoProposalOpenRequest $create_dao_proposal_open_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Dao\CreateDaoProposalOpenResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createDaoProposalOpenWithHttpInfo($id)
+    public function createDaoProposalOpenWithHttpInfo($id, $create_dao_proposal_open_request)
     {
-        $request = $this->createDaoProposalOpenRequest($id);
+        $request = $this->createDaoProposalOpenRequest($id, $create_dao_proposal_open_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1122,13 +1141,14 @@ class DAOApi
      * Put your draft to a vote. Snapshots voting power.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Dao\CreateDaoProposalOpenRequest $create_dao_proposal_open_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDaoProposalOpenAsync($id)
+    public function createDaoProposalOpenAsync($id, $create_dao_proposal_open_request)
     {
-        return $this->createDaoProposalOpenAsyncWithHttpInfo($id)
+        return $this->createDaoProposalOpenAsyncWithHttpInfo($id, $create_dao_proposal_open_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1142,14 +1162,15 @@ class DAOApi
      * Put your draft to a vote. Snapshots voting power.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Dao\CreateDaoProposalOpenRequest $create_dao_proposal_open_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDaoProposalOpenAsyncWithHttpInfo($id)
+    public function createDaoProposalOpenAsyncWithHttpInfo($id, $create_dao_proposal_open_request)
     {
         $returnType = '\Crossly\Model\Dao\CreateDaoProposalOpenResponse';
-        $request = $this->createDaoProposalOpenRequest($id);
+        $request = $this->createDaoProposalOpenRequest($id, $create_dao_proposal_open_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1188,16 +1209,23 @@ class DAOApi
      * Create request for operation 'createDaoProposalOpen'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Dao\CreateDaoProposalOpenRequest $create_dao_proposal_open_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createDaoProposalOpenRequest($id)
+    public function createDaoProposalOpenRequest($id, $create_dao_proposal_open_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createDaoProposalOpen'
+            );
+        }
+        // verify the required parameter 'create_dao_proposal_open_request' is set
+        if ($create_dao_proposal_open_request === null || (is_array($create_dao_proposal_open_request) && count($create_dao_proposal_open_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_dao_proposal_open_request when calling createDaoProposalOpen'
             );
         }
 
@@ -1227,12 +1255,18 @@ class DAOApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_dao_proposal_open_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_dao_proposal_open_request));
+            } else {
+                $httpBody = $create_dao_proposal_open_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1287,14 +1321,15 @@ class DAOApi
      * Operator block. There is no matching power to PASS.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Dao\CreateDaoProposalVetoRequest $create_dao_proposal_veto_request create_dao_proposal_veto_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Dao\CreateDaoProposalVetoResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createDaoProposalVeto($id)
+    public function createDaoProposalVeto($id, $create_dao_proposal_veto_request)
     {
-        list($response) = $this->createDaoProposalVetoWithHttpInfo($id);
+        list($response) = $this->createDaoProposalVetoWithHttpInfo($id, $create_dao_proposal_veto_request);
         return $response;
     }
 
@@ -1304,14 +1339,15 @@ class DAOApi
      * Operator block. There is no matching power to PASS.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Dao\CreateDaoProposalVetoRequest $create_dao_proposal_veto_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Dao\CreateDaoProposalVetoResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createDaoProposalVetoWithHttpInfo($id)
+    public function createDaoProposalVetoWithHttpInfo($id, $create_dao_proposal_veto_request)
     {
-        $request = $this->createDaoProposalVetoRequest($id);
+        $request = $this->createDaoProposalVetoRequest($id, $create_dao_proposal_veto_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1517,13 +1553,14 @@ class DAOApi
      * Operator block. There is no matching power to PASS.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Dao\CreateDaoProposalVetoRequest $create_dao_proposal_veto_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDaoProposalVetoAsync($id)
+    public function createDaoProposalVetoAsync($id, $create_dao_proposal_veto_request)
     {
-        return $this->createDaoProposalVetoAsyncWithHttpInfo($id)
+        return $this->createDaoProposalVetoAsyncWithHttpInfo($id, $create_dao_proposal_veto_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1537,14 +1574,15 @@ class DAOApi
      * Operator block. There is no matching power to PASS.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Dao\CreateDaoProposalVetoRequest $create_dao_proposal_veto_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDaoProposalVetoAsyncWithHttpInfo($id)
+    public function createDaoProposalVetoAsyncWithHttpInfo($id, $create_dao_proposal_veto_request)
     {
         $returnType = '\Crossly\Model\Dao\CreateDaoProposalVetoResponse';
-        $request = $this->createDaoProposalVetoRequest($id);
+        $request = $this->createDaoProposalVetoRequest($id, $create_dao_proposal_veto_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1583,16 +1621,23 @@ class DAOApi
      * Create request for operation 'createDaoProposalVeto'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Dao\CreateDaoProposalVetoRequest $create_dao_proposal_veto_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createDaoProposalVetoRequest($id)
+    public function createDaoProposalVetoRequest($id, $create_dao_proposal_veto_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createDaoProposalVeto'
+            );
+        }
+        // verify the required parameter 'create_dao_proposal_veto_request' is set
+        if ($create_dao_proposal_veto_request === null || (is_array($create_dao_proposal_veto_request) && count($create_dao_proposal_veto_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_dao_proposal_veto_request when calling createDaoProposalVeto'
             );
         }
 
@@ -1622,12 +1667,18 @@ class DAOApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_dao_proposal_veto_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_dao_proposal_veto_request));
+            } else {
+                $httpBody = $create_dao_proposal_veto_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1682,14 +1733,15 @@ class DAOApi
      * Cast or change a vote while the window is open.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Dao\CreateDaoProposalVoteRequest $create_dao_proposal_vote_request create_dao_proposal_vote_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Dao\CreateDaoProposalVoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createDaoProposalVote($id)
+    public function createDaoProposalVote($id, $create_dao_proposal_vote_request)
     {
-        list($response) = $this->createDaoProposalVoteWithHttpInfo($id);
+        list($response) = $this->createDaoProposalVoteWithHttpInfo($id, $create_dao_proposal_vote_request);
         return $response;
     }
 
@@ -1699,14 +1751,15 @@ class DAOApi
      * Cast or change a vote while the window is open.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Dao\CreateDaoProposalVoteRequest $create_dao_proposal_vote_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Dao\CreateDaoProposalVoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createDaoProposalVoteWithHttpInfo($id)
+    public function createDaoProposalVoteWithHttpInfo($id, $create_dao_proposal_vote_request)
     {
-        $request = $this->createDaoProposalVoteRequest($id);
+        $request = $this->createDaoProposalVoteRequest($id, $create_dao_proposal_vote_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1912,13 +1965,14 @@ class DAOApi
      * Cast or change a vote while the window is open.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Dao\CreateDaoProposalVoteRequest $create_dao_proposal_vote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDaoProposalVoteAsync($id)
+    public function createDaoProposalVoteAsync($id, $create_dao_proposal_vote_request)
     {
-        return $this->createDaoProposalVoteAsyncWithHttpInfo($id)
+        return $this->createDaoProposalVoteAsyncWithHttpInfo($id, $create_dao_proposal_vote_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1932,14 +1986,15 @@ class DAOApi
      * Cast or change a vote while the window is open.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Dao\CreateDaoProposalVoteRequest $create_dao_proposal_vote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDaoProposalVoteAsyncWithHttpInfo($id)
+    public function createDaoProposalVoteAsyncWithHttpInfo($id, $create_dao_proposal_vote_request)
     {
         $returnType = '\Crossly\Model\Dao\CreateDaoProposalVoteResponse';
-        $request = $this->createDaoProposalVoteRequest($id);
+        $request = $this->createDaoProposalVoteRequest($id, $create_dao_proposal_vote_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1978,16 +2033,23 @@ class DAOApi
      * Create request for operation 'createDaoProposalVote'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Dao\CreateDaoProposalVoteRequest $create_dao_proposal_vote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createDaoProposalVoteRequest($id)
+    public function createDaoProposalVoteRequest($id, $create_dao_proposal_vote_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createDaoProposalVote'
+            );
+        }
+        // verify the required parameter 'create_dao_proposal_vote_request' is set
+        if ($create_dao_proposal_vote_request === null || (is_array($create_dao_proposal_vote_request) && count($create_dao_proposal_vote_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_dao_proposal_vote_request when calling createDaoProposalVote'
             );
         }
 
@@ -2017,12 +2079,18 @@ class DAOApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_dao_proposal_vote_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_dao_proposal_vote_request));
+            } else {
+                $httpBody = $create_dao_proposal_vote_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2077,14 +2145,15 @@ class DAOApi
      * Withdraw your own DRAFT.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request subject_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Dao\DeleteDaoProposalResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function deleteDaoProposal($id)
+    public function deleteDaoProposal($id, $subject_id_request = null)
     {
-        list($response) = $this->deleteDaoProposalWithHttpInfo($id);
+        list($response) = $this->deleteDaoProposalWithHttpInfo($id, $subject_id_request);
         return $response;
     }
 
@@ -2094,14 +2163,15 @@ class DAOApi
      * Withdraw your own DRAFT.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Dao\DeleteDaoProposalResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function deleteDaoProposalWithHttpInfo($id)
+    public function deleteDaoProposalWithHttpInfo($id, $subject_id_request = null)
     {
-        $request = $this->deleteDaoProposalRequest($id);
+        $request = $this->deleteDaoProposalRequest($id, $subject_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2307,13 +2377,14 @@ class DAOApi
      * Withdraw your own DRAFT.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteDaoProposalAsync($id)
+    public function deleteDaoProposalAsync($id, $subject_id_request = null)
     {
-        return $this->deleteDaoProposalAsyncWithHttpInfo($id)
+        return $this->deleteDaoProposalAsyncWithHttpInfo($id, $subject_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2327,14 +2398,15 @@ class DAOApi
      * Withdraw your own DRAFT.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteDaoProposalAsyncWithHttpInfo($id)
+    public function deleteDaoProposalAsyncWithHttpInfo($id, $subject_id_request = null)
     {
         $returnType = '\Crossly\Model\Dao\DeleteDaoProposalResponse';
-        $request = $this->deleteDaoProposalRequest($id);
+        $request = $this->deleteDaoProposalRequest($id, $subject_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2373,11 +2445,12 @@ class DAOApi
      * Create request for operation 'deleteDaoProposal'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\SubjectIdRequest $subject_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function deleteDaoProposalRequest($id)
+    public function deleteDaoProposalRequest($id, $subject_id_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -2412,12 +2485,18 @@ class DAOApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($subject_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($subject_id_request));
+            } else {
+                $httpBody = $subject_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2862,18 +2941,415 @@ class DAOApi
     }
 
     /**
+     * Operation getDaoSubjectParticipation
+     *
+     * One holder&#39;s participation: votes, voting power over time, share.
+     *
+     * @param  string $subject_id subject_id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Dao\GetDaoSubjectParticipationResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function getDaoSubjectParticipation($subject_id)
+    {
+        list($response) = $this->getDaoSubjectParticipationWithHttpInfo($subject_id);
+        return $response;
+    }
+
+    /**
+     * Operation getDaoSubjectParticipationWithHttpInfo
+     *
+     * One holder&#39;s participation: votes, voting power over time, share.
+     *
+     * @param  string $subject_id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Dao\GetDaoSubjectParticipationResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getDaoSubjectParticipationWithHttpInfo($subject_id)
+    {
+        $request = $this->getDaoSubjectParticipationRequest($subject_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Dao\GetDaoSubjectParticipationResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Dao\GetDaoSubjectParticipationResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Dao\GetDaoSubjectParticipationResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Dao\GetDaoSubjectParticipationResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getDaoSubjectParticipationAsync
+     *
+     * One holder&#39;s participation: votes, voting power over time, share.
+     *
+     * @param  string $subject_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getDaoSubjectParticipationAsync($subject_id)
+    {
+        return $this->getDaoSubjectParticipationAsyncWithHttpInfo($subject_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getDaoSubjectParticipationAsyncWithHttpInfo
+     *
+     * One holder&#39;s participation: votes, voting power over time, share.
+     *
+     * @param  string $subject_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getDaoSubjectParticipationAsyncWithHttpInfo($subject_id)
+    {
+        $returnType = '\Crossly\Model\Dao\GetDaoSubjectParticipationResponse';
+        $request = $this->getDaoSubjectParticipationRequest($subject_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getDaoSubjectParticipation'
+     *
+     * @param  string $subject_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getDaoSubjectParticipationRequest($subject_id)
+    {
+        // verify the required parameter 'subject_id' is set
+        if ($subject_id === null || (is_array($subject_id) && count($subject_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $subject_id when calling getDaoSubjectParticipation'
+            );
+        }
+
+        $resourcePath = '/v1/dao/subjects/{subjectId}/participation';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($subject_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'subjectId' . '}',
+                ObjectSerializer::toPathValue($subject_id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation listDaoProposals
      *
      * The proposal queue.
      *
+     * @param  string $status status (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Dao\ListDaoProposalsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listDaoProposals()
+    public function listDaoProposals($status = null, $limit = null)
     {
-        list($response) = $this->listDaoProposalsWithHttpInfo();
+        list($response) = $this->listDaoProposalsWithHttpInfo($status, $limit);
         return $response;
     }
 
@@ -2882,14 +3358,16 @@ class DAOApi
      *
      * The proposal queue.
      *
+     * @param  string $status (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Dao\ListDaoProposalsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listDaoProposalsWithHttpInfo()
+    public function listDaoProposalsWithHttpInfo($status = null, $limit = null)
     {
-        $request = $this->listDaoProposalsRequest();
+        $request = $this->listDaoProposalsRequest($status, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3094,13 +3572,15 @@ class DAOApi
      *
      * The proposal queue.
      *
+     * @param  string $status (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listDaoProposalsAsync()
+    public function listDaoProposalsAsync($status = null, $limit = null)
     {
-        return $this->listDaoProposalsAsyncWithHttpInfo()
+        return $this->listDaoProposalsAsyncWithHttpInfo($status, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3113,14 +3593,16 @@ class DAOApi
      *
      * The proposal queue.
      *
+     * @param  string $status (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listDaoProposalsAsyncWithHttpInfo()
+    public function listDaoProposalsAsyncWithHttpInfo($status = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Dao\ListDaoProposalsResponse';
-        $request = $this->listDaoProposalsRequest();
+        $request = $this->listDaoProposalsRequest($status, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3158,11 +3640,13 @@ class DAOApi
     /**
      * Create request for operation 'listDaoProposals'
      *
+     * @param  string $status (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listDaoProposalsRequest()
+    public function listDaoProposalsRequest($status = null, $limit = null)
     {
 
         $resourcePath = '/v1/dao/proposals';
@@ -3172,6 +3656,28 @@ class DAOApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($status !== null) {
+            if('form' === 'form' && is_array($status)) {
+                foreach($status as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['status'] = $status;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 

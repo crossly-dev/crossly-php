@@ -200,6 +200,10 @@ class CreateInboxSendOfferRequest implements ModelInterface, ArrayAccess, \JsonS
         if ($this->container['amount'] === null) {
             $invalidProperties[] = "'amount' can't be null";
         }
+        if (($this->container['amount'] <= 0)) {
+            $invalidProperties[] = "invalid value for 'amount', must be bigger than 0.";
+        }
+
         if (!is_null($this->container['note']) && (mb_strlen($this->container['note']) > 1000)) {
             $invalidProperties[] = "invalid value for 'note', the character length must be smaller than or equal to 1000.";
         }
@@ -238,6 +242,11 @@ class CreateInboxSendOfferRequest implements ModelInterface, ArrayAccess, \JsonS
      */
     public function setAmount($amount)
     {
+
+        if (($amount <= 0)) {
+            throw new \InvalidArgumentException('invalid value for $amount when calling CreateInboxSendOfferRequest., must be bigger than 0.');
+        }
+
         $this->container['amount'] = $amount;
 
         return $this;

@@ -62,9 +62,9 @@ class ListVaultMarketProEventsItem implements ModelInterface, ArrayAccess, \Json
     protected static $openAPITypes = [
         'created_at' => '\DateTime',
         'user_id' => 'string',
+        'kind' => 'string',
         'quantity' => 'float',
         'order_id' => 'string',
-        'kind' => 'string',
         'price_cents' => 'float',
         'trade_id' => 'string',
         'detail' => 'array<string,mixed>',
@@ -81,9 +81,9 @@ class ListVaultMarketProEventsItem implements ModelInterface, ArrayAccess, \Json
     protected static $openAPIFormats = [
         'created_at' => 'date-time',
         'user_id' => null,
+        'kind' => null,
         'quantity' => null,
         'order_id' => null,
-        'kind' => null,
         'price_cents' => null,
         'trade_id' => null,
         'detail' => null,
@@ -119,9 +119,9 @@ class ListVaultMarketProEventsItem implements ModelInterface, ArrayAccess, \Json
     protected static $attributeMap = [
         'created_at' => 'createdAt',
         'user_id' => 'userId',
+        'kind' => 'kind',
         'quantity' => 'quantity',
         'order_id' => 'orderId',
-        'kind' => 'kind',
         'price_cents' => 'priceCents',
         'trade_id' => 'tradeId',
         'detail' => 'detail',
@@ -136,9 +136,9 @@ class ListVaultMarketProEventsItem implements ModelInterface, ArrayAccess, \Json
     protected static $setters = [
         'created_at' => 'setCreatedAt',
         'user_id' => 'setUserId',
+        'kind' => 'setKind',
         'quantity' => 'setQuantity',
         'order_id' => 'setOrderId',
-        'kind' => 'setKind',
         'price_cents' => 'setPriceCents',
         'trade_id' => 'setTradeId',
         'detail' => 'setDetail',
@@ -153,9 +153,9 @@ class ListVaultMarketProEventsItem implements ModelInterface, ArrayAccess, \Json
     protected static $getters = [
         'created_at' => 'getCreatedAt',
         'user_id' => 'getUserId',
+        'kind' => 'getKind',
         'quantity' => 'getQuantity',
         'order_id' => 'getOrderId',
-        'kind' => 'getKind',
         'price_cents' => 'getPriceCents',
         'trade_id' => 'getTradeId',
         'detail' => 'getDetail',
@@ -221,9 +221,9 @@ class ListVaultMarketProEventsItem implements ModelInterface, ArrayAccess, \Json
     {
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['user_id'] = $data['user_id'] ?? null;
+        $this->container['kind'] = $data['kind'] ?? null;
         $this->container['quantity'] = $data['quantity'] ?? null;
         $this->container['order_id'] = $data['order_id'] ?? null;
-        $this->container['kind'] = $data['kind'] ?? null;
         $this->container['price_cents'] = $data['price_cents'] ?? null;
         $this->container['trade_id'] = $data['trade_id'] ?? null;
         $this->container['detail'] = $data['detail'] ?? null;
@@ -245,11 +245,11 @@ class ListVaultMarketProEventsItem implements ModelInterface, ArrayAccess, \Json
         if ($this->container['user_id'] === null) {
             $invalidProperties[] = "'user_id' can't be null";
         }
-        if ($this->container['order_id'] === null) {
-            $invalidProperties[] = "'order_id' can't be null";
-        }
         if ($this->container['kind'] === null) {
             $invalidProperties[] = "'kind' can't be null";
+        }
+        if ($this->container['order_id'] === null) {
+            $invalidProperties[] = "'order_id' can't be null";
         }
         if ($this->container['seq'] === null) {
             $invalidProperties[] = "'seq' can't be null";
@@ -318,6 +318,30 @@ class ListVaultMarketProEventsItem implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
+     * Gets kind
+     *
+     * @return string
+     */
+    public function getKind()
+    {
+        return $this->container['kind'];
+    }
+
+    /**
+     * Sets kind
+     *
+     * @param string $kind kind
+     *
+     * @return self
+     */
+    public function setKind($kind)
+    {
+        $this->container['kind'] = $kind;
+
+        return $this;
+    }
+
+    /**
      * Gets quantity
      *
      * @return float|null
@@ -361,30 +385,6 @@ class ListVaultMarketProEventsItem implements ModelInterface, ArrayAccess, \Json
     public function setOrderId($order_id)
     {
         $this->container['order_id'] = $order_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets kind
-     *
-     * @return string
-     */
-    public function getKind()
-    {
-        return $this->container['kind'];
-    }
-
-    /**
-     * Sets kind
-     *
-     * @param string $kind kind
-     *
-     * @return self
-     */
-    public function setKind($kind)
-    {
-        $this->container['kind'] = $kind;
 
         return $this;
     }

@@ -215,8 +215,8 @@ class CreateOrderTakeOverResponse implements ModelInterface, ArrayAccess, \JsonS
 
     const MODE_FULL = 'full';
     const MODE_DIRECT = 'direct';
-    const EBAY_MODEL_TRADING = 'trading';
     const EBAY_MODEL_UNKNOWN = 'unknown';
+    const EBAY_MODEL_TRADING = 'trading';
     const EBAY_MODEL_INVENTORY_OWN = 'inventory_own';
     const EBAY_MODEL_INVENTORY_FOREIGN = 'inventory_foreign';
 
@@ -241,8 +241,8 @@ class CreateOrderTakeOverResponse implements ModelInterface, ArrayAccess, \JsonS
     public function getEbayModelAllowableValues()
     {
         return [
-            self::EBAY_MODEL_TRADING,
             self::EBAY_MODEL_UNKNOWN,
+            self::EBAY_MODEL_TRADING,
             self::EBAY_MODEL_INVENTORY_OWN,
             self::EBAY_MODEL_INVENTORY_FOREIGN,
         ];

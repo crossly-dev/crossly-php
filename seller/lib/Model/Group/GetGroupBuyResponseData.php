@@ -78,7 +78,7 @@ class GetGroupBuyResponseData implements ModelInterface, ArrayAccess, \JsonSeria
         'ms_left' => 'float',
         'opens_to_all_at' => 'string',
         'base_price_cents' => 'float',
-        'tiers' => '\Crossly\Model\Group\GetGroupBuyResponseDataTiers[]',
+        'tiers' => '\Crossly\Model\Common\MinQtyPriceCents[]',
         'progress' => '\Crossly\Model\Group\GetGroupBuyResponseDataProgress[]',
         'goal_qty' => 'float',
         'min_qty_to_proceed' => 'float',
@@ -947,7 +947,7 @@ class GetGroupBuyResponseData implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets tiers
      *
-     * @return \Crossly\Model\Group\GetGroupBuyResponseDataTiers[]
+     * @return \Crossly\Model\Common\MinQtyPriceCents[]
      */
     public function getTiers()
     {
@@ -957,7 +957,7 @@ class GetGroupBuyResponseData implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets tiers
      *
-     * @param \Crossly\Model\Group\GetGroupBuyResponseDataTiers[] $tiers tiers
+     * @param \Crossly\Model\Common\MinQtyPriceCents[] $tiers tiers
      *
      * @return self
      */

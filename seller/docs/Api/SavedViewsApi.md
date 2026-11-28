@@ -13,7 +13,7 @@ Method | HTTP request | Description
 ## `createSavedView()`
 
 ```php
-createSavedView(): \Crossly\Model\Common\ListSavedViewsItem
+createSavedView($create_saved_view_request): \Crossly\Model\Common\ListSavedViewsItem
 ```
 
 Create a saved view preset.
@@ -35,9 +35,10 @@ $apiInstance = new Crossly\Api\SavedViewsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_saved_view_request = new \Crossly\Model\Common\CreateSavedViewRequest(); // \Crossly\Model\Common\CreateSavedViewRequest
 
 try {
-    $result = $apiInstance->createSavedView();
+    $result = $apiInstance->createSavedView($create_saved_view_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SavedViewsApi->createSavedView: ', $e->getMessage(), PHP_EOL;
@@ -46,7 +47,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_saved_view_request** | **\Crossly\Model\Common\CreateSavedViewRequest**|  |
 
 ### Return type
 
@@ -58,7 +61,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -181,7 +184,7 @@ Name | Type | Description  | Notes
 ## `updateSavedView()`
 
 ```php
-updateSavedView($id): \Crossly\Model\Common\ListSavedViewsItem
+updateSavedView($id, $update_saved_view_request): \Crossly\Model\Common\ListSavedViewsItem
 ```
 
 Update a saved view preset.
@@ -204,9 +207,10 @@ $apiInstance = new Crossly\Api\SavedViewsApi(
     $config
 );
 $id = 'id_example'; // string
+$update_saved_view_request = new \Crossly\Model\Common\UpdateSavedViewRequest(); // \Crossly\Model\Common\UpdateSavedViewRequest
 
 try {
-    $result = $apiInstance->updateSavedView($id);
+    $result = $apiInstance->updateSavedView($id, $update_saved_view_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SavedViewsApi->updateSavedView: ', $e->getMessage(), PHP_EOL;
@@ -218,6 +222,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_saved_view_request** | **\Crossly\Model\Common\UpdateSavedViewRequest**|  |
 
 ### Return type
 
@@ -229,7 +234,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

@@ -5479,14 +5479,15 @@ class VaultMarketsApi
      *
      * Place a block buy for an entity: one order booked to the first sub-account in &#x60;plan&#x60; (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share&#39;s cash moves between the entity&#39;s own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketBlockRequest $create_vault_market_block_request create_vault_market_block_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketBlocksItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketBlock()
+    public function createVaultMarketBlock($create_vault_market_block_request)
     {
-        list($response) = $this->createVaultMarketBlockWithHttpInfo();
+        list($response) = $this->createVaultMarketBlockWithHttpInfo($create_vault_market_block_request);
         return $response;
     }
 
@@ -5495,14 +5496,15 @@ class VaultMarketsApi
      *
      * Place a block buy for an entity: one order booked to the first sub-account in &#x60;plan&#x60; (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share&#39;s cash moves between the entity&#39;s own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketBlockRequest $create_vault_market_block_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketBlocksItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketBlockWithHttpInfo()
+    public function createVaultMarketBlockWithHttpInfo($create_vault_market_block_request)
     {
-        $request = $this->createVaultMarketBlockRequest();
+        $request = $this->createVaultMarketBlockRequest($create_vault_market_block_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5707,13 +5709,14 @@ class VaultMarketsApi
      *
      * Place a block buy for an entity: one order booked to the first sub-account in &#x60;plan&#x60; (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share&#39;s cash moves between the entity&#39;s own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketBlockRequest $create_vault_market_block_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketBlockAsync()
+    public function createVaultMarketBlockAsync($create_vault_market_block_request)
     {
-        return $this->createVaultMarketBlockAsyncWithHttpInfo()
+        return $this->createVaultMarketBlockAsyncWithHttpInfo($create_vault_market_block_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5726,14 +5729,15 @@ class VaultMarketsApi
      *
      * Place a block buy for an entity: one order booked to the first sub-account in &#x60;plan&#x60; (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share&#39;s cash moves between the entity&#39;s own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketBlockRequest $create_vault_market_block_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketBlockAsyncWithHttpInfo()
+    public function createVaultMarketBlockAsyncWithHttpInfo($create_vault_market_block_request)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketBlocksItem';
-        $request = $this->createVaultMarketBlockRequest();
+        $request = $this->createVaultMarketBlockRequest($create_vault_market_block_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5771,12 +5775,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketBlock'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketBlockRequest $create_vault_market_block_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketBlockRequest()
+    public function createVaultMarketBlockRequest($create_vault_market_block_request)
     {
+        // verify the required parameter 'create_vault_market_block_request' is set
+        if ($create_vault_market_block_request === null || (is_array($create_vault_market_block_request) && count($create_vault_market_block_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_block_request when calling createVaultMarketBlock'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/blocks';
         $formParams = [];
@@ -5796,12 +5807,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_block_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_block_request));
+            } else {
+                $httpBody = $create_vault_market_block_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -8544,14 +8561,15 @@ class VaultMarketsApi
      *
      * Link a partner exchange account to your account (or to a firm sub-account you manage, &#x60;subaccountId&#x60;) so Crossly can show its positions: &#x60;accountRef&#x60; (the account id there) and &#x60;code&#x60; (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketDcmLinkRequest $create_vault_market_dcm_link_request create_vault_market_dcm_link_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketDcmLinkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketDcmLink()
+    public function createVaultMarketDcmLink($create_vault_market_dcm_link_request)
     {
-        list($response) = $this->createVaultMarketDcmLinkWithHttpInfo();
+        list($response) = $this->createVaultMarketDcmLinkWithHttpInfo($create_vault_market_dcm_link_request);
         return $response;
     }
 
@@ -8560,14 +8578,15 @@ class VaultMarketsApi
      *
      * Link a partner exchange account to your account (or to a firm sub-account you manage, &#x60;subaccountId&#x60;) so Crossly can show its positions: &#x60;accountRef&#x60; (the account id there) and &#x60;code&#x60; (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketDcmLinkRequest $create_vault_market_dcm_link_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketDcmLinkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketDcmLinkWithHttpInfo()
+    public function createVaultMarketDcmLinkWithHttpInfo($create_vault_market_dcm_link_request)
     {
-        $request = $this->createVaultMarketDcmLinkRequest();
+        $request = $this->createVaultMarketDcmLinkRequest($create_vault_market_dcm_link_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8772,13 +8791,14 @@ class VaultMarketsApi
      *
      * Link a partner exchange account to your account (or to a firm sub-account you manage, &#x60;subaccountId&#x60;) so Crossly can show its positions: &#x60;accountRef&#x60; (the account id there) and &#x60;code&#x60; (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketDcmLinkRequest $create_vault_market_dcm_link_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketDcmLinkAsync()
+    public function createVaultMarketDcmLinkAsync($create_vault_market_dcm_link_request)
     {
-        return $this->createVaultMarketDcmLinkAsyncWithHttpInfo()
+        return $this->createVaultMarketDcmLinkAsyncWithHttpInfo($create_vault_market_dcm_link_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8791,14 +8811,15 @@ class VaultMarketsApi
      *
      * Link a partner exchange account to your account (or to a firm sub-account you manage, &#x60;subaccountId&#x60;) so Crossly can show its positions: &#x60;accountRef&#x60; (the account id there) and &#x60;code&#x60; (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketDcmLinkRequest $create_vault_market_dcm_link_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketDcmLinkAsyncWithHttpInfo()
+    public function createVaultMarketDcmLinkAsyncWithHttpInfo($create_vault_market_dcm_link_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketDcmLinkResponse';
-        $request = $this->createVaultMarketDcmLinkRequest();
+        $request = $this->createVaultMarketDcmLinkRequest($create_vault_market_dcm_link_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8836,12 +8857,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketDcmLink'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketDcmLinkRequest $create_vault_market_dcm_link_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketDcmLinkRequest()
+    public function createVaultMarketDcmLinkRequest($create_vault_market_dcm_link_request)
     {
+        // verify the required parameter 'create_vault_market_dcm_link_request' is set
+        if ($create_vault_market_dcm_link_request === null || (is_array($create_vault_market_dcm_link_request) && count($create_vault_market_dcm_link_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_dcm_link_request when calling createVaultMarketDcmLink'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/dcm/link';
         $formParams = [];
@@ -8861,12 +8889,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_dcm_link_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_dcm_link_request));
+            } else {
+                $httpBody = $create_vault_market_dcm_link_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -8920,14 +8954,15 @@ class VaultMarketsApi
      *
      * Unlink the partner exchange account from your account (or the firm sub-account &#x60;subaccountId&#x60;): Crossly stops reading it and its hedges leave portfolio margin.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketDcmUnlinkRequest $create_vault_market_dcm_unlink_request create_vault_market_dcm_unlink_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketDcmUnlinkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketDcmUnlink()
+    public function createVaultMarketDcmUnlink($create_vault_market_dcm_unlink_request = null)
     {
-        list($response) = $this->createVaultMarketDcmUnlinkWithHttpInfo();
+        list($response) = $this->createVaultMarketDcmUnlinkWithHttpInfo($create_vault_market_dcm_unlink_request);
         return $response;
     }
 
@@ -8936,14 +8971,15 @@ class VaultMarketsApi
      *
      * Unlink the partner exchange account from your account (or the firm sub-account &#x60;subaccountId&#x60;): Crossly stops reading it and its hedges leave portfolio margin.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketDcmUnlinkRequest $create_vault_market_dcm_unlink_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketDcmUnlinkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketDcmUnlinkWithHttpInfo()
+    public function createVaultMarketDcmUnlinkWithHttpInfo($create_vault_market_dcm_unlink_request = null)
     {
-        $request = $this->createVaultMarketDcmUnlinkRequest();
+        $request = $this->createVaultMarketDcmUnlinkRequest($create_vault_market_dcm_unlink_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9148,13 +9184,14 @@ class VaultMarketsApi
      *
      * Unlink the partner exchange account from your account (or the firm sub-account &#x60;subaccountId&#x60;): Crossly stops reading it and its hedges leave portfolio margin.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketDcmUnlinkRequest $create_vault_market_dcm_unlink_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketDcmUnlinkAsync()
+    public function createVaultMarketDcmUnlinkAsync($create_vault_market_dcm_unlink_request = null)
     {
-        return $this->createVaultMarketDcmUnlinkAsyncWithHttpInfo()
+        return $this->createVaultMarketDcmUnlinkAsyncWithHttpInfo($create_vault_market_dcm_unlink_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9167,14 +9204,15 @@ class VaultMarketsApi
      *
      * Unlink the partner exchange account from your account (or the firm sub-account &#x60;subaccountId&#x60;): Crossly stops reading it and its hedges leave portfolio margin.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketDcmUnlinkRequest $create_vault_market_dcm_unlink_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketDcmUnlinkAsyncWithHttpInfo()
+    public function createVaultMarketDcmUnlinkAsyncWithHttpInfo($create_vault_market_dcm_unlink_request = null)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketDcmUnlinkResponse';
-        $request = $this->createVaultMarketDcmUnlinkRequest();
+        $request = $this->createVaultMarketDcmUnlinkRequest($create_vault_market_dcm_unlink_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9212,11 +9250,12 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketDcmUnlink'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketDcmUnlinkRequest $create_vault_market_dcm_unlink_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketDcmUnlinkRequest()
+    public function createVaultMarketDcmUnlinkRequest($create_vault_market_dcm_unlink_request = null)
     {
 
         $resourcePath = '/v1/vault-markets/dcm/unlink';
@@ -9237,12 +9276,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_dcm_unlink_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_dcm_unlink_request));
+            } else {
+                $httpBody = $create_vault_market_dcm_unlink_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -11947,14 +11992,15 @@ class VaultMarketsApi
      *
      * Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntityRequest $create_vault_market_entity_request create_vault_market_entity_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketEntityResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketEntity()
+    public function createVaultMarketEntity($create_vault_market_entity_request)
     {
-        list($response) = $this->createVaultMarketEntityWithHttpInfo();
+        list($response) = $this->createVaultMarketEntityWithHttpInfo($create_vault_market_entity_request);
         return $response;
     }
 
@@ -11963,14 +12009,15 @@ class VaultMarketsApi
      *
      * Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntityRequest $create_vault_market_entity_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketEntityResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketEntityWithHttpInfo()
+    public function createVaultMarketEntityWithHttpInfo($create_vault_market_entity_request)
     {
-        $request = $this->createVaultMarketEntityRequest();
+        $request = $this->createVaultMarketEntityRequest($create_vault_market_entity_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -12175,13 +12222,14 @@ class VaultMarketsApi
      *
      * Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntityRequest $create_vault_market_entity_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketEntityAsync()
+    public function createVaultMarketEntityAsync($create_vault_market_entity_request)
     {
-        return $this->createVaultMarketEntityAsyncWithHttpInfo()
+        return $this->createVaultMarketEntityAsyncWithHttpInfo($create_vault_market_entity_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -12194,14 +12242,15 @@ class VaultMarketsApi
      *
      * Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntityRequest $create_vault_market_entity_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketEntityAsyncWithHttpInfo()
+    public function createVaultMarketEntityAsyncWithHttpInfo($create_vault_market_entity_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketEntityResponse';
-        $request = $this->createVaultMarketEntityRequest();
+        $request = $this->createVaultMarketEntityRequest($create_vault_market_entity_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -12239,12 +12288,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketEntity'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntityRequest $create_vault_market_entity_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketEntityRequest()
+    public function createVaultMarketEntityRequest($create_vault_market_entity_request)
     {
+        // verify the required parameter 'create_vault_market_entity_request' is set
+        if ($create_vault_market_entity_request === null || (is_array($create_vault_market_entity_request) && count($create_vault_market_entity_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_entity_request when calling createVaultMarketEntity'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/entities';
         $formParams = [];
@@ -12264,12 +12320,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_entity_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_entity_request));
+            } else {
+                $httpBody = $create_vault_market_entity_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -12719,14 +12781,15 @@ class VaultMarketsApi
      * Admin or risk: the firm kill switch. Halts the entity (no &#x60;subaccountId&#x60;) or one sub-account: open orders on it are cancelled and no new ones are placed until cleared.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntityHaltRequest $create_vault_market_entity_halt_request create_vault_market_entity_halt_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketEntityHaltResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketEntityHalt($id)
+    public function createVaultMarketEntityHalt($id, $create_vault_market_entity_halt_request)
     {
-        list($response) = $this->createVaultMarketEntityHaltWithHttpInfo($id);
+        list($response) = $this->createVaultMarketEntityHaltWithHttpInfo($id, $create_vault_market_entity_halt_request);
         return $response;
     }
 
@@ -12736,14 +12799,15 @@ class VaultMarketsApi
      * Admin or risk: the firm kill switch. Halts the entity (no &#x60;subaccountId&#x60;) or one sub-account: open orders on it are cancelled and no new ones are placed until cleared.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntityHaltRequest $create_vault_market_entity_halt_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketEntityHaltResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketEntityHaltWithHttpInfo($id)
+    public function createVaultMarketEntityHaltWithHttpInfo($id, $create_vault_market_entity_halt_request)
     {
-        $request = $this->createVaultMarketEntityHaltRequest($id);
+        $request = $this->createVaultMarketEntityHaltRequest($id, $create_vault_market_entity_halt_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -12949,13 +13013,14 @@ class VaultMarketsApi
      * Admin or risk: the firm kill switch. Halts the entity (no &#x60;subaccountId&#x60;) or one sub-account: open orders on it are cancelled and no new ones are placed until cleared.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntityHaltRequest $create_vault_market_entity_halt_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketEntityHaltAsync($id)
+    public function createVaultMarketEntityHaltAsync($id, $create_vault_market_entity_halt_request)
     {
-        return $this->createVaultMarketEntityHaltAsyncWithHttpInfo($id)
+        return $this->createVaultMarketEntityHaltAsyncWithHttpInfo($id, $create_vault_market_entity_halt_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -12969,14 +13034,15 @@ class VaultMarketsApi
      * Admin or risk: the firm kill switch. Halts the entity (no &#x60;subaccountId&#x60;) or one sub-account: open orders on it are cancelled and no new ones are placed until cleared.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntityHaltRequest $create_vault_market_entity_halt_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketEntityHaltAsyncWithHttpInfo($id)
+    public function createVaultMarketEntityHaltAsyncWithHttpInfo($id, $create_vault_market_entity_halt_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketEntityHaltResponse';
-        $request = $this->createVaultMarketEntityHaltRequest($id);
+        $request = $this->createVaultMarketEntityHaltRequest($id, $create_vault_market_entity_halt_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -13015,16 +13081,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketEntityHalt'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntityHaltRequest $create_vault_market_entity_halt_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketEntityHaltRequest($id)
+    public function createVaultMarketEntityHaltRequest($id, $create_vault_market_entity_halt_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultMarketEntityHalt'
+            );
+        }
+        // verify the required parameter 'create_vault_market_entity_halt_request' is set
+        if ($create_vault_market_entity_halt_request === null || (is_array($create_vault_market_entity_halt_request) && count($create_vault_market_entity_halt_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_entity_halt_request when calling createVaultMarketEntityHalt'
             );
         }
 
@@ -13054,12 +13127,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_entity_halt_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_entity_halt_request));
+            } else {
+                $httpBody = $create_vault_market_entity_halt_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -13528,14 +13607,15 @@ class VaultMarketsApi
      * Accept or decline an invitation (&#x60;accept&#x60;). Trading, admin and risk roles need a verified ID to accept.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceRequestByUserIdRequest $create_world_space_request_by_user_id_request create_world_space_request_by_user_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\GetVaultMarketEntityResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketEntityInvitation($id)
+    public function createVaultMarketEntityInvitation($id, $create_world_space_request_by_user_id_request)
     {
-        list($response) = $this->createVaultMarketEntityInvitationWithHttpInfo($id);
+        list($response) = $this->createVaultMarketEntityInvitationWithHttpInfo($id, $create_world_space_request_by_user_id_request);
         return $response;
     }
 
@@ -13545,14 +13625,15 @@ class VaultMarketsApi
      * Accept or decline an invitation (&#x60;accept&#x60;). Trading, admin and risk roles need a verified ID to accept.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceRequestByUserIdRequest $create_world_space_request_by_user_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\GetVaultMarketEntityResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketEntityInvitationWithHttpInfo($id)
+    public function createVaultMarketEntityInvitationWithHttpInfo($id, $create_world_space_request_by_user_id_request)
     {
-        $request = $this->createVaultMarketEntityInvitationRequest($id);
+        $request = $this->createVaultMarketEntityInvitationRequest($id, $create_world_space_request_by_user_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -13758,13 +13839,14 @@ class VaultMarketsApi
      * Accept or decline an invitation (&#x60;accept&#x60;). Trading, admin and risk roles need a verified ID to accept.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceRequestByUserIdRequest $create_world_space_request_by_user_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketEntityInvitationAsync($id)
+    public function createVaultMarketEntityInvitationAsync($id, $create_world_space_request_by_user_id_request)
     {
-        return $this->createVaultMarketEntityInvitationAsyncWithHttpInfo($id)
+        return $this->createVaultMarketEntityInvitationAsyncWithHttpInfo($id, $create_world_space_request_by_user_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -13778,14 +13860,15 @@ class VaultMarketsApi
      * Accept or decline an invitation (&#x60;accept&#x60;). Trading, admin and risk roles need a verified ID to accept.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceRequestByUserIdRequest $create_world_space_request_by_user_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketEntityInvitationAsyncWithHttpInfo($id)
+    public function createVaultMarketEntityInvitationAsyncWithHttpInfo($id, $create_world_space_request_by_user_id_request)
     {
         $returnType = '\Crossly\Model\Vault\GetVaultMarketEntityResponse';
-        $request = $this->createVaultMarketEntityInvitationRequest($id);
+        $request = $this->createVaultMarketEntityInvitationRequest($id, $create_world_space_request_by_user_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -13824,16 +13907,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketEntityInvitation'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\World\CreateWorldSpaceRequestByUserIdRequest $create_world_space_request_by_user_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketEntityInvitationRequest($id)
+    public function createVaultMarketEntityInvitationRequest($id, $create_world_space_request_by_user_id_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultMarketEntityInvitation'
+            );
+        }
+        // verify the required parameter 'create_world_space_request_by_user_id_request' is set
+        if ($create_world_space_request_by_user_id_request === null || (is_array($create_world_space_request_by_user_id_request) && count($create_world_space_request_by_user_id_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_world_space_request_by_user_id_request when calling createVaultMarketEntityInvitation'
             );
         }
 
@@ -13863,12 +13953,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_space_request_by_user_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_space_request_by_user_id_request));
+            } else {
+                $httpBody = $create_world_space_request_by_user_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -14318,14 +14414,15 @@ class VaultMarketsApi
      * Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntityMemberRequest $create_vault_market_entity_member_request create_vault_market_entity_member_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketEntityMember($id)
+    public function createVaultMarketEntityMember($id, $create_vault_market_entity_member_request)
     {
-        list($response) = $this->createVaultMarketEntityMemberWithHttpInfo($id);
+        list($response) = $this->createVaultMarketEntityMemberWithHttpInfo($id, $create_vault_market_entity_member_request);
         return $response;
     }
 
@@ -14335,14 +14432,15 @@ class VaultMarketsApi
      * Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntityMemberRequest $create_vault_market_entity_member_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketEntityMemberWithHttpInfo($id)
+    public function createVaultMarketEntityMemberWithHttpInfo($id, $create_vault_market_entity_member_request)
     {
-        $request = $this->createVaultMarketEntityMemberRequest($id);
+        $request = $this->createVaultMarketEntityMemberRequest($id, $create_vault_market_entity_member_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -14548,13 +14646,14 @@ class VaultMarketsApi
      * Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntityMemberRequest $create_vault_market_entity_member_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketEntityMemberAsync($id)
+    public function createVaultMarketEntityMemberAsync($id, $create_vault_market_entity_member_request)
     {
-        return $this->createVaultMarketEntityMemberAsyncWithHttpInfo($id)
+        return $this->createVaultMarketEntityMemberAsyncWithHttpInfo($id, $create_vault_market_entity_member_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -14568,14 +14667,15 @@ class VaultMarketsApi
      * Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntityMemberRequest $create_vault_market_entity_member_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketEntityMemberAsyncWithHttpInfo($id)
+    public function createVaultMarketEntityMemberAsyncWithHttpInfo($id, $create_vault_market_entity_member_request)
     {
         $returnType = '\Crossly\Model\Vault\GetVaultMarketEntityByIdResponse';
-        $request = $this->createVaultMarketEntityMemberRequest($id);
+        $request = $this->createVaultMarketEntityMemberRequest($id, $create_vault_market_entity_member_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -14614,16 +14714,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketEntityMember'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntityMemberRequest $create_vault_market_entity_member_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketEntityMemberRequest($id)
+    public function createVaultMarketEntityMemberRequest($id, $create_vault_market_entity_member_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultMarketEntityMember'
+            );
+        }
+        // verify the required parameter 'create_vault_market_entity_member_request' is set
+        if ($create_vault_market_entity_member_request === null || (is_array($create_vault_market_entity_member_request) && count($create_vault_market_entity_member_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_entity_member_request when calling createVaultMarketEntityMember'
             );
         }
 
@@ -14653,12 +14760,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_entity_member_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_entity_member_request));
+            } else {
+                $httpBody = $create_vault_market_entity_member_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -14713,14 +14826,15 @@ class VaultMarketsApi
      * Admin: open a sub-account once the custodian approved the entity; its limits are held to the entity&#39;s caps.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntitySubaccountRequest $create_vault_market_entity_subaccount_request create_vault_market_entity_subaccount_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketEntitySubaccount($id)
+    public function createVaultMarketEntitySubaccount($id, $create_vault_market_entity_subaccount_request)
     {
-        list($response) = $this->createVaultMarketEntitySubaccountWithHttpInfo($id);
+        list($response) = $this->createVaultMarketEntitySubaccountWithHttpInfo($id, $create_vault_market_entity_subaccount_request);
         return $response;
     }
 
@@ -14730,14 +14844,15 @@ class VaultMarketsApi
      * Admin: open a sub-account once the custodian approved the entity; its limits are held to the entity&#39;s caps.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntitySubaccountRequest $create_vault_market_entity_subaccount_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketEntitySubaccountWithHttpInfo($id)
+    public function createVaultMarketEntitySubaccountWithHttpInfo($id, $create_vault_market_entity_subaccount_request)
     {
-        $request = $this->createVaultMarketEntitySubaccountRequest($id);
+        $request = $this->createVaultMarketEntitySubaccountRequest($id, $create_vault_market_entity_subaccount_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -14943,13 +15058,14 @@ class VaultMarketsApi
      * Admin: open a sub-account once the custodian approved the entity; its limits are held to the entity&#39;s caps.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntitySubaccountRequest $create_vault_market_entity_subaccount_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketEntitySubaccountAsync($id)
+    public function createVaultMarketEntitySubaccountAsync($id, $create_vault_market_entity_subaccount_request)
     {
-        return $this->createVaultMarketEntitySubaccountAsyncWithHttpInfo($id)
+        return $this->createVaultMarketEntitySubaccountAsyncWithHttpInfo($id, $create_vault_market_entity_subaccount_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -14963,14 +15079,15 @@ class VaultMarketsApi
      * Admin: open a sub-account once the custodian approved the entity; its limits are held to the entity&#39;s caps.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntitySubaccountRequest $create_vault_market_entity_subaccount_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketEntitySubaccountAsyncWithHttpInfo($id)
+    public function createVaultMarketEntitySubaccountAsyncWithHttpInfo($id, $create_vault_market_entity_subaccount_request)
     {
         $returnType = '\Crossly\Model\Vault\GetVaultMarketEntityByIdResponse';
-        $request = $this->createVaultMarketEntitySubaccountRequest($id);
+        $request = $this->createVaultMarketEntitySubaccountRequest($id, $create_vault_market_entity_subaccount_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -15009,16 +15126,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketEntitySubaccount'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketEntitySubaccountRequest $create_vault_market_entity_subaccount_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketEntitySubaccountRequest($id)
+    public function createVaultMarketEntitySubaccountRequest($id, $create_vault_market_entity_subaccount_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultMarketEntitySubaccount'
+            );
+        }
+        // verify the required parameter 'create_vault_market_entity_subaccount_request' is set
+        if ($create_vault_market_entity_subaccount_request === null || (is_array($create_vault_market_entity_subaccount_request) && count($create_vault_market_entity_subaccount_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_entity_subaccount_request when calling createVaultMarketEntitySubaccount'
             );
         }
 
@@ -15048,12 +15172,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_entity_subaccount_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_entity_subaccount_request));
+            } else {
+                $httpBody = $create_vault_market_entity_subaccount_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -17458,14 +17588,15 @@ class VaultMarketsApi
      *
      * Start Grade to Vault on one item (&#x60;source&#x60; inventory or vault_unit). With &#x60;runId&#x60; the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradeToVaultRequest $create_vault_market_grade_to_vault_request create_vault_market_grade_to_vault_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketGradeToVaultItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketGradeToVault()
+    public function createVaultMarketGradeToVault($create_vault_market_grade_to_vault_request = null)
     {
-        list($response) = $this->createVaultMarketGradeToVaultWithHttpInfo();
+        list($response) = $this->createVaultMarketGradeToVaultWithHttpInfo($create_vault_market_grade_to_vault_request);
         return $response;
     }
 
@@ -17474,14 +17605,15 @@ class VaultMarketsApi
      *
      * Start Grade to Vault on one item (&#x60;source&#x60; inventory or vault_unit). With &#x60;runId&#x60; the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradeToVaultRequest $create_vault_market_grade_to_vault_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketGradeToVaultItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketGradeToVaultWithHttpInfo()
+    public function createVaultMarketGradeToVaultWithHttpInfo($create_vault_market_grade_to_vault_request = null)
     {
-        $request = $this->createVaultMarketGradeToVaultRequest();
+        $request = $this->createVaultMarketGradeToVaultRequest($create_vault_market_grade_to_vault_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -17686,13 +17818,14 @@ class VaultMarketsApi
      *
      * Start Grade to Vault on one item (&#x60;source&#x60; inventory or vault_unit). With &#x60;runId&#x60; the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradeToVaultRequest $create_vault_market_grade_to_vault_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketGradeToVaultAsync()
+    public function createVaultMarketGradeToVaultAsync($create_vault_market_grade_to_vault_request = null)
     {
-        return $this->createVaultMarketGradeToVaultAsyncWithHttpInfo()
+        return $this->createVaultMarketGradeToVaultAsyncWithHttpInfo($create_vault_market_grade_to_vault_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -17705,14 +17838,15 @@ class VaultMarketsApi
      *
      * Start Grade to Vault on one item (&#x60;source&#x60; inventory or vault_unit). With &#x60;runId&#x60; the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradeToVaultRequest $create_vault_market_grade_to_vault_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketGradeToVaultAsyncWithHttpInfo()
+    public function createVaultMarketGradeToVaultAsyncWithHttpInfo($create_vault_market_grade_to_vault_request = null)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketGradeToVaultItem';
-        $request = $this->createVaultMarketGradeToVaultRequest();
+        $request = $this->createVaultMarketGradeToVaultRequest($create_vault_market_grade_to_vault_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -17750,11 +17884,12 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketGradeToVault'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradeToVaultRequest $create_vault_market_grade_to_vault_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketGradeToVaultRequest()
+    public function createVaultMarketGradeToVaultRequest($create_vault_market_grade_to_vault_request = null)
     {
 
         $resourcePath = '/v1/vault-markets/grade-to-vault';
@@ -17775,12 +17910,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_grade_to_vault_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_grade_to_vault_request));
+            } else {
+                $httpBody = $create_vault_market_grade_to_vault_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -17835,14 +17976,15 @@ class VaultMarketsApi
      * Book (or re-book) the grading slot of a flow still at \&quot;picked\&quot;. Answers 503 naming GRADING_HUB_ADDRESS when runs are not open.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradeToVaultBookRequest $create_vault_market_grade_to_vault_book_request create_vault_market_grade_to_vault_book_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketGradeToVaultItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketGradeToVaultBook($id)
+    public function createVaultMarketGradeToVaultBook($id, $create_vault_market_grade_to_vault_book_request = null)
     {
-        list($response) = $this->createVaultMarketGradeToVaultBookWithHttpInfo($id);
+        list($response) = $this->createVaultMarketGradeToVaultBookWithHttpInfo($id, $create_vault_market_grade_to_vault_book_request);
         return $response;
     }
 
@@ -17852,14 +17994,15 @@ class VaultMarketsApi
      * Book (or re-book) the grading slot of a flow still at \&quot;picked\&quot;. Answers 503 naming GRADING_HUB_ADDRESS when runs are not open.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradeToVaultBookRequest $create_vault_market_grade_to_vault_book_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketGradeToVaultItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketGradeToVaultBookWithHttpInfo($id)
+    public function createVaultMarketGradeToVaultBookWithHttpInfo($id, $create_vault_market_grade_to_vault_book_request = null)
     {
-        $request = $this->createVaultMarketGradeToVaultBookRequest($id);
+        $request = $this->createVaultMarketGradeToVaultBookRequest($id, $create_vault_market_grade_to_vault_book_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -18065,13 +18208,14 @@ class VaultMarketsApi
      * Book (or re-book) the grading slot of a flow still at \&quot;picked\&quot;. Answers 503 naming GRADING_HUB_ADDRESS when runs are not open.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradeToVaultBookRequest $create_vault_market_grade_to_vault_book_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketGradeToVaultBookAsync($id)
+    public function createVaultMarketGradeToVaultBookAsync($id, $create_vault_market_grade_to_vault_book_request = null)
     {
-        return $this->createVaultMarketGradeToVaultBookAsyncWithHttpInfo($id)
+        return $this->createVaultMarketGradeToVaultBookAsyncWithHttpInfo($id, $create_vault_market_grade_to_vault_book_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -18085,14 +18229,15 @@ class VaultMarketsApi
      * Book (or re-book) the grading slot of a flow still at \&quot;picked\&quot;. Answers 503 naming GRADING_HUB_ADDRESS when runs are not open.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradeToVaultBookRequest $create_vault_market_grade_to_vault_book_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketGradeToVaultBookAsyncWithHttpInfo($id)
+    public function createVaultMarketGradeToVaultBookAsyncWithHttpInfo($id, $create_vault_market_grade_to_vault_book_request = null)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketGradeToVaultItem';
-        $request = $this->createVaultMarketGradeToVaultBookRequest($id);
+        $request = $this->createVaultMarketGradeToVaultBookRequest($id, $create_vault_market_grade_to_vault_book_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -18131,11 +18276,12 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketGradeToVaultBook'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradeToVaultBookRequest $create_vault_market_grade_to_vault_book_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketGradeToVaultBookRequest($id)
+    public function createVaultMarketGradeToVaultBookRequest($id, $create_vault_market_grade_to_vault_book_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -18170,12 +18316,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_grade_to_vault_book_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_grade_to_vault_book_request));
+            } else {
+                $httpBody = $create_vault_market_grade_to_vault_book_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -19020,14 +19172,15 @@ class VaultMarketsApi
      * Confirm the price for the grade the unit came back with (&#x60;confirm: true&#x60;, &#x60;gradeKey&#x60; must match the unit). Pre-trade risk, the price band and the ID line apply, then one shelf ask is placed on the Crossly order book.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradeToVaultListRequest $create_vault_market_grade_to_vault_list_request create_vault_market_grade_to_vault_list_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketGradeToVaultItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketGradeToVaultList($id)
+    public function createVaultMarketGradeToVaultList($id, $create_vault_market_grade_to_vault_list_request = null)
     {
-        list($response) = $this->createVaultMarketGradeToVaultListWithHttpInfo($id);
+        list($response) = $this->createVaultMarketGradeToVaultListWithHttpInfo($id, $create_vault_market_grade_to_vault_list_request);
         return $response;
     }
 
@@ -19037,14 +19190,15 @@ class VaultMarketsApi
      * Confirm the price for the grade the unit came back with (&#x60;confirm: true&#x60;, &#x60;gradeKey&#x60; must match the unit). Pre-trade risk, the price band and the ID line apply, then one shelf ask is placed on the Crossly order book.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradeToVaultListRequest $create_vault_market_grade_to_vault_list_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketGradeToVaultItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketGradeToVaultListWithHttpInfo($id)
+    public function createVaultMarketGradeToVaultListWithHttpInfo($id, $create_vault_market_grade_to_vault_list_request = null)
     {
-        $request = $this->createVaultMarketGradeToVaultListRequest($id);
+        $request = $this->createVaultMarketGradeToVaultListRequest($id, $create_vault_market_grade_to_vault_list_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -19250,13 +19404,14 @@ class VaultMarketsApi
      * Confirm the price for the grade the unit came back with (&#x60;confirm: true&#x60;, &#x60;gradeKey&#x60; must match the unit). Pre-trade risk, the price band and the ID line apply, then one shelf ask is placed on the Crossly order book.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradeToVaultListRequest $create_vault_market_grade_to_vault_list_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketGradeToVaultListAsync($id)
+    public function createVaultMarketGradeToVaultListAsync($id, $create_vault_market_grade_to_vault_list_request = null)
     {
-        return $this->createVaultMarketGradeToVaultListAsyncWithHttpInfo($id)
+        return $this->createVaultMarketGradeToVaultListAsyncWithHttpInfo($id, $create_vault_market_grade_to_vault_list_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -19270,14 +19425,15 @@ class VaultMarketsApi
      * Confirm the price for the grade the unit came back with (&#x60;confirm: true&#x60;, &#x60;gradeKey&#x60; must match the unit). Pre-trade risk, the price band and the ID line apply, then one shelf ask is placed on the Crossly order book.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradeToVaultListRequest $create_vault_market_grade_to_vault_list_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketGradeToVaultListAsyncWithHttpInfo($id)
+    public function createVaultMarketGradeToVaultListAsyncWithHttpInfo($id, $create_vault_market_grade_to_vault_list_request = null)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketGradeToVaultItem';
-        $request = $this->createVaultMarketGradeToVaultListRequest($id);
+        $request = $this->createVaultMarketGradeToVaultListRequest($id, $create_vault_market_grade_to_vault_list_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -19316,11 +19472,12 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketGradeToVaultList'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradeToVaultListRequest $create_vault_market_grade_to_vault_list_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketGradeToVaultListRequest($id)
+    public function createVaultMarketGradeToVaultListRequest($id, $create_vault_market_grade_to_vault_list_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -19355,12 +19512,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_grade_to_vault_list_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_grade_to_vault_list_request));
+            } else {
+                $httpBody = $create_vault_market_grade_to_vault_list_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -19415,14 +19578,15 @@ class VaultMarketsApi
      * You mailed the card to the grading hub (an inventory card, once its run locked).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Grading\CreateGradingSubmissionShippedRequest $create_grading_submission_shipped_request create_grading_submission_shipped_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketGradeToVaultItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketGradeToVaultShipped($id)
+    public function createVaultMarketGradeToVaultShipped($id, $create_grading_submission_shipped_request = null)
     {
-        list($response) = $this->createVaultMarketGradeToVaultShippedWithHttpInfo($id);
+        list($response) = $this->createVaultMarketGradeToVaultShippedWithHttpInfo($id, $create_grading_submission_shipped_request);
         return $response;
     }
 
@@ -19432,14 +19596,15 @@ class VaultMarketsApi
      * You mailed the card to the grading hub (an inventory card, once its run locked).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Grading\CreateGradingSubmissionShippedRequest $create_grading_submission_shipped_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketGradeToVaultItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketGradeToVaultShippedWithHttpInfo($id)
+    public function createVaultMarketGradeToVaultShippedWithHttpInfo($id, $create_grading_submission_shipped_request = null)
     {
-        $request = $this->createVaultMarketGradeToVaultShippedRequest($id);
+        $request = $this->createVaultMarketGradeToVaultShippedRequest($id, $create_grading_submission_shipped_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -19645,13 +19810,14 @@ class VaultMarketsApi
      * You mailed the card to the grading hub (an inventory card, once its run locked).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Grading\CreateGradingSubmissionShippedRequest $create_grading_submission_shipped_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketGradeToVaultShippedAsync($id)
+    public function createVaultMarketGradeToVaultShippedAsync($id, $create_grading_submission_shipped_request = null)
     {
-        return $this->createVaultMarketGradeToVaultShippedAsyncWithHttpInfo($id)
+        return $this->createVaultMarketGradeToVaultShippedAsyncWithHttpInfo($id, $create_grading_submission_shipped_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -19665,14 +19831,15 @@ class VaultMarketsApi
      * You mailed the card to the grading hub (an inventory card, once its run locked).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Grading\CreateGradingSubmissionShippedRequest $create_grading_submission_shipped_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketGradeToVaultShippedAsyncWithHttpInfo($id)
+    public function createVaultMarketGradeToVaultShippedAsyncWithHttpInfo($id, $create_grading_submission_shipped_request = null)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketGradeToVaultItem';
-        $request = $this->createVaultMarketGradeToVaultShippedRequest($id);
+        $request = $this->createVaultMarketGradeToVaultShippedRequest($id, $create_grading_submission_shipped_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -19711,11 +19878,12 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketGradeToVaultShipped'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Grading\CreateGradingSubmissionShippedRequest $create_grading_submission_shipped_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketGradeToVaultShippedRequest($id)
+    public function createVaultMarketGradeToVaultShippedRequest($id, $create_grading_submission_shipped_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -19750,12 +19918,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_grading_submission_shipped_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_grading_submission_shipped_request));
+            } else {
+                $httpBody = $create_grading_submission_shipped_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -35419,14 +35593,15 @@ class VaultMarketsApi
      *
      * Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs&#39; own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionComboRequest $create_vault_market_option_combo_request create_vault_market_option_combo_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketOptionComboResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketOptionCombo()
+    public function createVaultMarketOptionCombo($create_vault_market_option_combo_request)
     {
-        list($response) = $this->createVaultMarketOptionComboWithHttpInfo();
+        list($response) = $this->createVaultMarketOptionComboWithHttpInfo($create_vault_market_option_combo_request);
         return $response;
     }
 
@@ -35435,14 +35610,15 @@ class VaultMarketsApi
      *
      * Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs&#39; own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionComboRequest $create_vault_market_option_combo_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketOptionComboResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketOptionComboWithHttpInfo()
+    public function createVaultMarketOptionComboWithHttpInfo($create_vault_market_option_combo_request)
     {
-        $request = $this->createVaultMarketOptionComboRequest();
+        $request = $this->createVaultMarketOptionComboRequest($create_vault_market_option_combo_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -35647,13 +35823,14 @@ class VaultMarketsApi
      *
      * Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs&#39; own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionComboRequest $create_vault_market_option_combo_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketOptionComboAsync()
+    public function createVaultMarketOptionComboAsync($create_vault_market_option_combo_request)
     {
-        return $this->createVaultMarketOptionComboAsyncWithHttpInfo()
+        return $this->createVaultMarketOptionComboAsyncWithHttpInfo($create_vault_market_option_combo_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -35666,14 +35843,15 @@ class VaultMarketsApi
      *
      * Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs&#39; own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionComboRequest $create_vault_market_option_combo_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketOptionComboAsyncWithHttpInfo()
+    public function createVaultMarketOptionComboAsyncWithHttpInfo($create_vault_market_option_combo_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketOptionComboResponse';
-        $request = $this->createVaultMarketOptionComboRequest();
+        $request = $this->createVaultMarketOptionComboRequest($create_vault_market_option_combo_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -35711,12 +35889,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketOptionCombo'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionComboRequest $create_vault_market_option_combo_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketOptionComboRequest()
+    public function createVaultMarketOptionComboRequest($create_vault_market_option_combo_request)
     {
+        // verify the required parameter 'create_vault_market_option_combo_request' is set
+        if ($create_vault_market_option_combo_request === null || (is_array($create_vault_market_option_combo_request) && count($create_vault_market_option_combo_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_option_combo_request when calling createVaultMarketOptionCombo'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/options/combos';
         $formParams = [];
@@ -35736,12 +35921,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_option_combo_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_option_combo_request));
+            } else {
+                $httpBody = $create_vault_market_option_combo_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -38146,14 +38337,15 @@ class VaultMarketsApi
      *
      * Write a covered call: lock a stored vault unit (&#x60;vaultItemId&#x60;) as collateral and sell up to one call on its own key (&#x60;contractId&#x60;, &#x60;quantity&#x60; &lt;&#x3D; 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionCoveredCallRequest $create_vault_market_option_covered_call_request create_vault_market_option_covered_call_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketOptionCoveredCallResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketOptionCoveredCall()
+    public function createVaultMarketOptionCoveredCall($create_vault_market_option_covered_call_request)
     {
-        list($response) = $this->createVaultMarketOptionCoveredCallWithHttpInfo();
+        list($response) = $this->createVaultMarketOptionCoveredCallWithHttpInfo($create_vault_market_option_covered_call_request);
         return $response;
     }
 
@@ -38162,14 +38354,15 @@ class VaultMarketsApi
      *
      * Write a covered call: lock a stored vault unit (&#x60;vaultItemId&#x60;) as collateral and sell up to one call on its own key (&#x60;contractId&#x60;, &#x60;quantity&#x60; &lt;&#x3D; 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionCoveredCallRequest $create_vault_market_option_covered_call_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketOptionCoveredCallResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketOptionCoveredCallWithHttpInfo()
+    public function createVaultMarketOptionCoveredCallWithHttpInfo($create_vault_market_option_covered_call_request)
     {
-        $request = $this->createVaultMarketOptionCoveredCallRequest();
+        $request = $this->createVaultMarketOptionCoveredCallRequest($create_vault_market_option_covered_call_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -38374,13 +38567,14 @@ class VaultMarketsApi
      *
      * Write a covered call: lock a stored vault unit (&#x60;vaultItemId&#x60;) as collateral and sell up to one call on its own key (&#x60;contractId&#x60;, &#x60;quantity&#x60; &lt;&#x3D; 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionCoveredCallRequest $create_vault_market_option_covered_call_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketOptionCoveredCallAsync()
+    public function createVaultMarketOptionCoveredCallAsync($create_vault_market_option_covered_call_request)
     {
-        return $this->createVaultMarketOptionCoveredCallAsyncWithHttpInfo()
+        return $this->createVaultMarketOptionCoveredCallAsyncWithHttpInfo($create_vault_market_option_covered_call_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -38393,14 +38587,15 @@ class VaultMarketsApi
      *
      * Write a covered call: lock a stored vault unit (&#x60;vaultItemId&#x60;) as collateral and sell up to one call on its own key (&#x60;contractId&#x60;, &#x60;quantity&#x60; &lt;&#x3D; 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionCoveredCallRequest $create_vault_market_option_covered_call_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketOptionCoveredCallAsyncWithHttpInfo()
+    public function createVaultMarketOptionCoveredCallAsyncWithHttpInfo($create_vault_market_option_covered_call_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketOptionCoveredCallResponse';
-        $request = $this->createVaultMarketOptionCoveredCallRequest();
+        $request = $this->createVaultMarketOptionCoveredCallRequest($create_vault_market_option_covered_call_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -38438,12 +38633,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketOptionCoveredCall'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionCoveredCallRequest $create_vault_market_option_covered_call_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketOptionCoveredCallRequest()
+    public function createVaultMarketOptionCoveredCallRequest($create_vault_market_option_covered_call_request)
     {
+        // verify the required parameter 'create_vault_market_option_covered_call_request' is set
+        if ($create_vault_market_option_covered_call_request === null || (is_array($create_vault_market_option_covered_call_request) && count($create_vault_market_option_covered_call_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_option_covered_call_request when calling createVaultMarketOptionCoveredCall'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/options/covered-calls';
         $formParams = [];
@@ -38463,12 +38665,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_option_covered_call_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_option_covered_call_request));
+            } else {
+                $httpBody = $create_vault_market_option_covered_call_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -40045,14 +40253,15 @@ class VaultMarketsApi
      *
      * Place an options order: &#x60;contractId&#x60;, &#x60;side&#x60;, &#x60;quantity&#x60; in contracts (three decimals), a &#x60;priceCents&#x60; or an &#x60;iv&#x60; (&#x60;quoteMode&#x60;), &#x60;tif&#x60; gtc / gtd (with &#x60;expiresAt&#x60;) / ioc, &#x60;postOnly&#x60;. Idempotent on &#x60;clientOrderId&#x60;. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its &#x60;termsVersion&#x60;). &#x60;subaccountId&#x60; trades for a firm sub-account you may trade.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionOrderRequest $create_vault_market_option_order_request create_vault_market_option_order_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketOptionOrderResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketOptionOrder()
+    public function createVaultMarketOptionOrder($create_vault_market_option_order_request)
     {
-        list($response) = $this->createVaultMarketOptionOrderWithHttpInfo();
+        list($response) = $this->createVaultMarketOptionOrderWithHttpInfo($create_vault_market_option_order_request);
         return $response;
     }
 
@@ -40061,14 +40270,15 @@ class VaultMarketsApi
      *
      * Place an options order: &#x60;contractId&#x60;, &#x60;side&#x60;, &#x60;quantity&#x60; in contracts (three decimals), a &#x60;priceCents&#x60; or an &#x60;iv&#x60; (&#x60;quoteMode&#x60;), &#x60;tif&#x60; gtc / gtd (with &#x60;expiresAt&#x60;) / ioc, &#x60;postOnly&#x60;. Idempotent on &#x60;clientOrderId&#x60;. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its &#x60;termsVersion&#x60;). &#x60;subaccountId&#x60; trades for a firm sub-account you may trade.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionOrderRequest $create_vault_market_option_order_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketOptionOrderResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketOptionOrderWithHttpInfo()
+    public function createVaultMarketOptionOrderWithHttpInfo($create_vault_market_option_order_request)
     {
-        $request = $this->createVaultMarketOptionOrderRequest();
+        $request = $this->createVaultMarketOptionOrderRequest($create_vault_market_option_order_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -40273,13 +40483,14 @@ class VaultMarketsApi
      *
      * Place an options order: &#x60;contractId&#x60;, &#x60;side&#x60;, &#x60;quantity&#x60; in contracts (three decimals), a &#x60;priceCents&#x60; or an &#x60;iv&#x60; (&#x60;quoteMode&#x60;), &#x60;tif&#x60; gtc / gtd (with &#x60;expiresAt&#x60;) / ioc, &#x60;postOnly&#x60;. Idempotent on &#x60;clientOrderId&#x60;. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its &#x60;termsVersion&#x60;). &#x60;subaccountId&#x60; trades for a firm sub-account you may trade.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionOrderRequest $create_vault_market_option_order_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketOptionOrderAsync()
+    public function createVaultMarketOptionOrderAsync($create_vault_market_option_order_request)
     {
-        return $this->createVaultMarketOptionOrderAsyncWithHttpInfo()
+        return $this->createVaultMarketOptionOrderAsyncWithHttpInfo($create_vault_market_option_order_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -40292,14 +40503,15 @@ class VaultMarketsApi
      *
      * Place an options order: &#x60;contractId&#x60;, &#x60;side&#x60;, &#x60;quantity&#x60; in contracts (three decimals), a &#x60;priceCents&#x60; or an &#x60;iv&#x60; (&#x60;quoteMode&#x60;), &#x60;tif&#x60; gtc / gtd (with &#x60;expiresAt&#x60;) / ioc, &#x60;postOnly&#x60;. Idempotent on &#x60;clientOrderId&#x60;. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its &#x60;termsVersion&#x60;). &#x60;subaccountId&#x60; trades for a firm sub-account you may trade.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionOrderRequest $create_vault_market_option_order_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketOptionOrderAsyncWithHttpInfo()
+    public function createVaultMarketOptionOrderAsyncWithHttpInfo($create_vault_market_option_order_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketOptionOrderResponse';
-        $request = $this->createVaultMarketOptionOrderRequest();
+        $request = $this->createVaultMarketOptionOrderRequest($create_vault_market_option_order_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -40337,12 +40549,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketOptionOrder'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionOrderRequest $create_vault_market_option_order_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketOptionOrderRequest()
+    public function createVaultMarketOptionOrderRequest($create_vault_market_option_order_request)
     {
+        // verify the required parameter 'create_vault_market_option_order_request' is set
+        if ($create_vault_market_option_order_request === null || (is_array($create_vault_market_option_order_request) && count($create_vault_market_option_order_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_option_order_request when calling createVaultMarketOptionOrder'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/options/orders';
         $formParams = [];
@@ -40362,12 +40581,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_option_order_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_option_order_request));
+            } else {
+                $httpBody = $create_vault_market_option_order_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -42339,14 +42564,15 @@ class VaultMarketsApi
      *
      * Price a ticket without placing it: give a price per contract or an implied vol (&#x60;quoteMode&#x60;), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionQuoteRequest $create_vault_market_option_quote_request create_vault_market_option_quote_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketOptionQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketOptionQuote()
+    public function createVaultMarketOptionQuote($create_vault_market_option_quote_request)
     {
-        list($response) = $this->createVaultMarketOptionQuoteWithHttpInfo();
+        list($response) = $this->createVaultMarketOptionQuoteWithHttpInfo($create_vault_market_option_quote_request);
         return $response;
     }
 
@@ -42355,14 +42581,15 @@ class VaultMarketsApi
      *
      * Price a ticket without placing it: give a price per contract or an implied vol (&#x60;quoteMode&#x60;), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionQuoteRequest $create_vault_market_option_quote_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketOptionQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketOptionQuoteWithHttpInfo()
+    public function createVaultMarketOptionQuoteWithHttpInfo($create_vault_market_option_quote_request)
     {
-        $request = $this->createVaultMarketOptionQuoteRequest();
+        $request = $this->createVaultMarketOptionQuoteRequest($create_vault_market_option_quote_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -42567,13 +42794,14 @@ class VaultMarketsApi
      *
      * Price a ticket without placing it: give a price per contract or an implied vol (&#x60;quoteMode&#x60;), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionQuoteRequest $create_vault_market_option_quote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketOptionQuoteAsync()
+    public function createVaultMarketOptionQuoteAsync($create_vault_market_option_quote_request)
     {
-        return $this->createVaultMarketOptionQuoteAsyncWithHttpInfo()
+        return $this->createVaultMarketOptionQuoteAsyncWithHttpInfo($create_vault_market_option_quote_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -42586,14 +42814,15 @@ class VaultMarketsApi
      *
      * Price a ticket without placing it: give a price per contract or an implied vol (&#x60;quoteMode&#x60;), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionQuoteRequest $create_vault_market_option_quote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketOptionQuoteAsyncWithHttpInfo()
+    public function createVaultMarketOptionQuoteAsyncWithHttpInfo($create_vault_market_option_quote_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketOptionQuoteResponse';
-        $request = $this->createVaultMarketOptionQuoteRequest();
+        $request = $this->createVaultMarketOptionQuoteRequest($create_vault_market_option_quote_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -42631,12 +42860,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketOptionQuote'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionQuoteRequest $create_vault_market_option_quote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketOptionQuoteRequest()
+    public function createVaultMarketOptionQuoteRequest($create_vault_market_option_quote_request)
     {
+        // verify the required parameter 'create_vault_market_option_quote_request' is set
+        if ($create_vault_market_option_quote_request === null || (is_array($create_vault_market_option_quote_request) && count($create_vault_market_option_quote_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_option_quote_request when calling createVaultMarketOptionQuote'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/options/quote';
         $formParams = [];
@@ -42656,12 +42892,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_option_quote_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_option_quote_request));
+            } else {
+                $httpBody = $create_vault_market_option_quote_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -44671,14 +44913,15 @@ class VaultMarketsApi
      *
      * Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. &#x60;practice&#x60; rolls a practice position.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionRollRequest $create_vault_market_option_roll_request create_vault_market_option_roll_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketOptionRollResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketOptionRoll()
+    public function createVaultMarketOptionRoll($create_vault_market_option_roll_request)
     {
-        list($response) = $this->createVaultMarketOptionRollWithHttpInfo();
+        list($response) = $this->createVaultMarketOptionRollWithHttpInfo($create_vault_market_option_roll_request);
         return $response;
     }
 
@@ -44687,14 +44930,15 @@ class VaultMarketsApi
      *
      * Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. &#x60;practice&#x60; rolls a practice position.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionRollRequest $create_vault_market_option_roll_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketOptionRollResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketOptionRollWithHttpInfo()
+    public function createVaultMarketOptionRollWithHttpInfo($create_vault_market_option_roll_request)
     {
-        $request = $this->createVaultMarketOptionRollRequest();
+        $request = $this->createVaultMarketOptionRollRequest($create_vault_market_option_roll_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -44899,13 +45143,14 @@ class VaultMarketsApi
      *
      * Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. &#x60;practice&#x60; rolls a practice position.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionRollRequest $create_vault_market_option_roll_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketOptionRollAsync()
+    public function createVaultMarketOptionRollAsync($create_vault_market_option_roll_request)
     {
-        return $this->createVaultMarketOptionRollAsyncWithHttpInfo()
+        return $this->createVaultMarketOptionRollAsyncWithHttpInfo($create_vault_market_option_roll_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -44918,14 +45163,15 @@ class VaultMarketsApi
      *
      * Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. &#x60;practice&#x60; rolls a practice position.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionRollRequest $create_vault_market_option_roll_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketOptionRollAsyncWithHttpInfo()
+    public function createVaultMarketOptionRollAsyncWithHttpInfo($create_vault_market_option_roll_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketOptionRollResponse';
-        $request = $this->createVaultMarketOptionRollRequest();
+        $request = $this->createVaultMarketOptionRollRequest($create_vault_market_option_roll_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -44963,12 +45209,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketOptionRoll'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketOptionRollRequest $create_vault_market_option_roll_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketOptionRollRequest()
+    public function createVaultMarketOptionRollRequest($create_vault_market_option_roll_request)
     {
+        // verify the required parameter 'create_vault_market_option_roll_request' is set
+        if ($create_vault_market_option_roll_request === null || (is_array($create_vault_market_option_roll_request) && count($create_vault_market_option_roll_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_option_roll_request when calling createVaultMarketOptionRoll'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/options/roll';
         $formParams = [];
@@ -44988,12 +45241,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_option_roll_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_option_roll_request));
+            } else {
+                $httpBody = $create_vault_market_option_roll_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -46214,14 +46473,15 @@ class VaultMarketsApi
      * Borrower: look for a cheaper lender. A refinancing auction runs for &#x60;hours&#x60; (1-72, default 24); the rate a new lender gets climbs from &#x60;startAprBps&#x60; (default half the loan rate) to just under the loan rate now. The first lender to take it pays your lender off and the loan carries on at that lower rate. Nobody by the end: nothing changes.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pLoanRefiAuctionRequest $create_vault_market_p2p_loan_refi_auction_request create_vault_market_p2p_loan_refi_auction_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\GetVaultMarketP2pLoanResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketP2pLoanRefiAuction($id)
+    public function createVaultMarketP2pLoanRefiAuction($id, $create_vault_market_p2p_loan_refi_auction_request = null)
     {
-        list($response) = $this->createVaultMarketP2pLoanRefiAuctionWithHttpInfo($id);
+        list($response) = $this->createVaultMarketP2pLoanRefiAuctionWithHttpInfo($id, $create_vault_market_p2p_loan_refi_auction_request);
         return $response;
     }
 
@@ -46231,14 +46491,15 @@ class VaultMarketsApi
      * Borrower: look for a cheaper lender. A refinancing auction runs for &#x60;hours&#x60; (1-72, default 24); the rate a new lender gets climbs from &#x60;startAprBps&#x60; (default half the loan rate) to just under the loan rate now. The first lender to take it pays your lender off and the loan carries on at that lower rate. Nobody by the end: nothing changes.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pLoanRefiAuctionRequest $create_vault_market_p2p_loan_refi_auction_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\GetVaultMarketP2pLoanResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketP2pLoanRefiAuctionWithHttpInfo($id)
+    public function createVaultMarketP2pLoanRefiAuctionWithHttpInfo($id, $create_vault_market_p2p_loan_refi_auction_request = null)
     {
-        $request = $this->createVaultMarketP2pLoanRefiAuctionRequest($id);
+        $request = $this->createVaultMarketP2pLoanRefiAuctionRequest($id, $create_vault_market_p2p_loan_refi_auction_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -46444,13 +46705,14 @@ class VaultMarketsApi
      * Borrower: look for a cheaper lender. A refinancing auction runs for &#x60;hours&#x60; (1-72, default 24); the rate a new lender gets climbs from &#x60;startAprBps&#x60; (default half the loan rate) to just under the loan rate now. The first lender to take it pays your lender off and the loan carries on at that lower rate. Nobody by the end: nothing changes.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pLoanRefiAuctionRequest $create_vault_market_p2p_loan_refi_auction_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketP2pLoanRefiAuctionAsync($id)
+    public function createVaultMarketP2pLoanRefiAuctionAsync($id, $create_vault_market_p2p_loan_refi_auction_request = null)
     {
-        return $this->createVaultMarketP2pLoanRefiAuctionAsyncWithHttpInfo($id)
+        return $this->createVaultMarketP2pLoanRefiAuctionAsyncWithHttpInfo($id, $create_vault_market_p2p_loan_refi_auction_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -46464,14 +46726,15 @@ class VaultMarketsApi
      * Borrower: look for a cheaper lender. A refinancing auction runs for &#x60;hours&#x60; (1-72, default 24); the rate a new lender gets climbs from &#x60;startAprBps&#x60; (default half the loan rate) to just under the loan rate now. The first lender to take it pays your lender off and the loan carries on at that lower rate. Nobody by the end: nothing changes.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pLoanRefiAuctionRequest $create_vault_market_p2p_loan_refi_auction_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketP2pLoanRefiAuctionAsyncWithHttpInfo($id)
+    public function createVaultMarketP2pLoanRefiAuctionAsyncWithHttpInfo($id, $create_vault_market_p2p_loan_refi_auction_request = null)
     {
         $returnType = '\Crossly\Model\Vault\GetVaultMarketP2pLoanResponse';
-        $request = $this->createVaultMarketP2pLoanRefiAuctionRequest($id);
+        $request = $this->createVaultMarketP2pLoanRefiAuctionRequest($id, $create_vault_market_p2p_loan_refi_auction_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -46510,11 +46773,12 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketP2pLoanRefiAuction'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pLoanRefiAuctionRequest $create_vault_market_p2p_loan_refi_auction_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketP2pLoanRefiAuctionRequest($id)
+    public function createVaultMarketP2pLoanRefiAuctionRequest($id, $create_vault_market_p2p_loan_refi_auction_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -46549,12 +46813,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_p2p_loan_refi_auction_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_p2p_loan_refi_auction_request));
+            } else {
+                $httpBody = $create_vault_market_p2p_loan_refi_auction_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -47004,14 +47274,15 @@ class VaultMarketsApi
      * Take over a loan in a refinancing auction (a lender call or a borrower search for a cheaper lender): you pay the old lender everything owed now (refused above &#x60;maxPayoffCents&#x60;), which becomes your loan to the same borrower at the auction rate now. Needs a verified ID, an active account and the current lending terms. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pLoanRefinanceRequest $create_vault_market_p2p_loan_refinance_request create_vault_market_p2p_loan_refinance_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\GetVaultMarketP2pLoanResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketP2pLoanRefinance($id)
+    public function createVaultMarketP2pLoanRefinance($id, $create_vault_market_p2p_loan_refinance_request = null)
     {
-        list($response) = $this->createVaultMarketP2pLoanRefinanceWithHttpInfo($id);
+        list($response) = $this->createVaultMarketP2pLoanRefinanceWithHttpInfo($id, $create_vault_market_p2p_loan_refinance_request);
         return $response;
     }
 
@@ -47021,14 +47292,15 @@ class VaultMarketsApi
      * Take over a loan in a refinancing auction (a lender call or a borrower search for a cheaper lender): you pay the old lender everything owed now (refused above &#x60;maxPayoffCents&#x60;), which becomes your loan to the same borrower at the auction rate now. Needs a verified ID, an active account and the current lending terms. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pLoanRefinanceRequest $create_vault_market_p2p_loan_refinance_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\GetVaultMarketP2pLoanResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketP2pLoanRefinanceWithHttpInfo($id)
+    public function createVaultMarketP2pLoanRefinanceWithHttpInfo($id, $create_vault_market_p2p_loan_refinance_request = null)
     {
-        $request = $this->createVaultMarketP2pLoanRefinanceRequest($id);
+        $request = $this->createVaultMarketP2pLoanRefinanceRequest($id, $create_vault_market_p2p_loan_refinance_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -47234,13 +47506,14 @@ class VaultMarketsApi
      * Take over a loan in a refinancing auction (a lender call or a borrower search for a cheaper lender): you pay the old lender everything owed now (refused above &#x60;maxPayoffCents&#x60;), which becomes your loan to the same borrower at the auction rate now. Needs a verified ID, an active account and the current lending terms. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pLoanRefinanceRequest $create_vault_market_p2p_loan_refinance_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketP2pLoanRefinanceAsync($id)
+    public function createVaultMarketP2pLoanRefinanceAsync($id, $create_vault_market_p2p_loan_refinance_request = null)
     {
-        return $this->createVaultMarketP2pLoanRefinanceAsyncWithHttpInfo($id)
+        return $this->createVaultMarketP2pLoanRefinanceAsyncWithHttpInfo($id, $create_vault_market_p2p_loan_refinance_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -47254,14 +47527,15 @@ class VaultMarketsApi
      * Take over a loan in a refinancing auction (a lender call or a borrower search for a cheaper lender): you pay the old lender everything owed now (refused above &#x60;maxPayoffCents&#x60;), which becomes your loan to the same borrower at the auction rate now. Needs a verified ID, an active account and the current lending terms. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pLoanRefinanceRequest $create_vault_market_p2p_loan_refinance_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketP2pLoanRefinanceAsyncWithHttpInfo($id)
+    public function createVaultMarketP2pLoanRefinanceAsyncWithHttpInfo($id, $create_vault_market_p2p_loan_refinance_request = null)
     {
         $returnType = '\Crossly\Model\Vault\GetVaultMarketP2pLoanResponse';
-        $request = $this->createVaultMarketP2pLoanRefinanceRequest($id);
+        $request = $this->createVaultMarketP2pLoanRefinanceRequest($id, $create_vault_market_p2p_loan_refinance_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -47300,11 +47574,12 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketP2pLoanRefinance'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pLoanRefinanceRequest $create_vault_market_p2p_loan_refinance_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketP2pLoanRefinanceRequest($id)
+    public function createVaultMarketP2pLoanRefinanceRequest($id, $create_vault_market_p2p_loan_refinance_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -47339,12 +47614,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_p2p_loan_refinance_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_p2p_loan_refinance_request));
+            } else {
+                $httpBody = $create_vault_market_p2p_loan_refinance_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -47399,14 +47680,15 @@ class VaultMarketsApi
      * Borrower: repay from your custodian account to the lender. Without &#x60;amountCents&#x60;, in full (principal plus interest to the second; the unit is free once the custodian has it). With &#x60;amountCents&#x60; below what is owed, a part payment: interest first, then principal, at least the interest owed now and at least $1; the loan stays open on the principal left. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pLoanRepayRequest $create_vault_market_p2p_loan_repay_request create_vault_market_p2p_loan_repay_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\GetVaultMarketP2pLoanResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketP2pLoanRepay($id)
+    public function createVaultMarketP2pLoanRepay($id, $create_vault_market_p2p_loan_repay_request = null)
     {
-        list($response) = $this->createVaultMarketP2pLoanRepayWithHttpInfo($id);
+        list($response) = $this->createVaultMarketP2pLoanRepayWithHttpInfo($id, $create_vault_market_p2p_loan_repay_request);
         return $response;
     }
 
@@ -47416,14 +47698,15 @@ class VaultMarketsApi
      * Borrower: repay from your custodian account to the lender. Without &#x60;amountCents&#x60;, in full (principal plus interest to the second; the unit is free once the custodian has it). With &#x60;amountCents&#x60; below what is owed, a part payment: interest first, then principal, at least the interest owed now and at least $1; the loan stays open on the principal left. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pLoanRepayRequest $create_vault_market_p2p_loan_repay_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\GetVaultMarketP2pLoanResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketP2pLoanRepayWithHttpInfo($id)
+    public function createVaultMarketP2pLoanRepayWithHttpInfo($id, $create_vault_market_p2p_loan_repay_request = null)
     {
-        $request = $this->createVaultMarketP2pLoanRepayRequest($id);
+        $request = $this->createVaultMarketP2pLoanRepayRequest($id, $create_vault_market_p2p_loan_repay_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -47629,13 +47912,14 @@ class VaultMarketsApi
      * Borrower: repay from your custodian account to the lender. Without &#x60;amountCents&#x60;, in full (principal plus interest to the second; the unit is free once the custodian has it). With &#x60;amountCents&#x60; below what is owed, a part payment: interest first, then principal, at least the interest owed now and at least $1; the loan stays open on the principal left. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pLoanRepayRequest $create_vault_market_p2p_loan_repay_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketP2pLoanRepayAsync($id)
+    public function createVaultMarketP2pLoanRepayAsync($id, $create_vault_market_p2p_loan_repay_request = null)
     {
-        return $this->createVaultMarketP2pLoanRepayAsyncWithHttpInfo($id)
+        return $this->createVaultMarketP2pLoanRepayAsyncWithHttpInfo($id, $create_vault_market_p2p_loan_repay_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -47649,14 +47933,15 @@ class VaultMarketsApi
      * Borrower: repay from your custodian account to the lender. Without &#x60;amountCents&#x60;, in full (principal plus interest to the second; the unit is free once the custodian has it). With &#x60;amountCents&#x60; below what is owed, a part payment: interest first, then principal, at least the interest owed now and at least $1; the loan stays open on the principal left. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pLoanRepayRequest $create_vault_market_p2p_loan_repay_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketP2pLoanRepayAsyncWithHttpInfo($id)
+    public function createVaultMarketP2pLoanRepayAsyncWithHttpInfo($id, $create_vault_market_p2p_loan_repay_request = null)
     {
         $returnType = '\Crossly\Model\Vault\GetVaultMarketP2pLoanResponse';
-        $request = $this->createVaultMarketP2pLoanRepayRequest($id);
+        $request = $this->createVaultMarketP2pLoanRepayRequest($id, $create_vault_market_p2p_loan_repay_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -47695,11 +47980,12 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketP2pLoanRepay'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pLoanRepayRequest $create_vault_market_p2p_loan_repay_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketP2pLoanRepayRequest($id)
+    public function createVaultMarketP2pLoanRepayRequest($id, $create_vault_market_p2p_loan_repay_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -47734,12 +48020,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_p2p_loan_repay_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_p2p_loan_repay_request));
+            } else {
+                $httpBody = $create_vault_market_p2p_loan_repay_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -47793,14 +48085,15 @@ class VaultMarketsApi
      *
      * Offer to lend: &#x60;principalCents&#x60; per loan at &#x60;aprBps&#x60; a year against an item (&#x60;bookKey&#x60;) or one unit (&#x60;vaultItemId&#x60;), for up to &#x60;maxLoans&#x60; loans, lasting &#x60;expiresInDays&#x60; (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pOfferRequest $create_vault_market_p2p_offer_request create_vault_market_p2p_offer_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketP2pOffersItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketP2pOffer()
+    public function createVaultMarketP2pOffer($create_vault_market_p2p_offer_request)
     {
-        list($response) = $this->createVaultMarketP2pOfferWithHttpInfo();
+        list($response) = $this->createVaultMarketP2pOfferWithHttpInfo($create_vault_market_p2p_offer_request);
         return $response;
     }
 
@@ -47809,14 +48102,15 @@ class VaultMarketsApi
      *
      * Offer to lend: &#x60;principalCents&#x60; per loan at &#x60;aprBps&#x60; a year against an item (&#x60;bookKey&#x60;) or one unit (&#x60;vaultItemId&#x60;), for up to &#x60;maxLoans&#x60; loans, lasting &#x60;expiresInDays&#x60; (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pOfferRequest $create_vault_market_p2p_offer_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketP2pOffersItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketP2pOfferWithHttpInfo()
+    public function createVaultMarketP2pOfferWithHttpInfo($create_vault_market_p2p_offer_request)
     {
-        $request = $this->createVaultMarketP2pOfferRequest();
+        $request = $this->createVaultMarketP2pOfferRequest($create_vault_market_p2p_offer_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -48021,13 +48315,14 @@ class VaultMarketsApi
      *
      * Offer to lend: &#x60;principalCents&#x60; per loan at &#x60;aprBps&#x60; a year against an item (&#x60;bookKey&#x60;) or one unit (&#x60;vaultItemId&#x60;), for up to &#x60;maxLoans&#x60; loans, lasting &#x60;expiresInDays&#x60; (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pOfferRequest $create_vault_market_p2p_offer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketP2pOfferAsync()
+    public function createVaultMarketP2pOfferAsync($create_vault_market_p2p_offer_request)
     {
-        return $this->createVaultMarketP2pOfferAsyncWithHttpInfo()
+        return $this->createVaultMarketP2pOfferAsyncWithHttpInfo($create_vault_market_p2p_offer_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -48040,14 +48335,15 @@ class VaultMarketsApi
      *
      * Offer to lend: &#x60;principalCents&#x60; per loan at &#x60;aprBps&#x60; a year against an item (&#x60;bookKey&#x60;) or one unit (&#x60;vaultItemId&#x60;), for up to &#x60;maxLoans&#x60; loans, lasting &#x60;expiresInDays&#x60; (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pOfferRequest $create_vault_market_p2p_offer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketP2pOfferAsyncWithHttpInfo()
+    public function createVaultMarketP2pOfferAsyncWithHttpInfo($create_vault_market_p2p_offer_request)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketP2pOffersItem';
-        $request = $this->createVaultMarketP2pOfferRequest();
+        $request = $this->createVaultMarketP2pOfferRequest($create_vault_market_p2p_offer_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -48085,12 +48381,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketP2pOffer'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pOfferRequest $create_vault_market_p2p_offer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketP2pOfferRequest()
+    public function createVaultMarketP2pOfferRequest($create_vault_market_p2p_offer_request)
     {
+        // verify the required parameter 'create_vault_market_p2p_offer_request' is set
+        if ($create_vault_market_p2p_offer_request === null || (is_array($create_vault_market_p2p_offer_request) && count($create_vault_market_p2p_offer_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_p2p_offer_request when calling createVaultMarketP2pOffer'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/p2p/offers';
         $formParams = [];
@@ -48110,12 +48413,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_p2p_offer_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_p2p_offer_request));
+            } else {
+                $httpBody = $create_vault_market_p2p_offer_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -48565,14 +48874,15 @@ class VaultMarketsApi
      * Borrow: take an offer against one of your stored vault units (&#x60;vaultItemId&#x60;). The unit is pledged (no listing, lending or withdrawal) and the principal is paid into your custodian account. Interest accrues by the second; repay any time. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pOfferTakeRequest $create_vault_market_p2p_offer_take_request create_vault_market_p2p_offer_take_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\GetVaultMarketP2pLoanResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketP2pOfferTake($id)
+    public function createVaultMarketP2pOfferTake($id, $create_vault_market_p2p_offer_take_request)
     {
-        list($response) = $this->createVaultMarketP2pOfferTakeWithHttpInfo($id);
+        list($response) = $this->createVaultMarketP2pOfferTakeWithHttpInfo($id, $create_vault_market_p2p_offer_take_request);
         return $response;
     }
 
@@ -48582,14 +48892,15 @@ class VaultMarketsApi
      * Borrow: take an offer against one of your stored vault units (&#x60;vaultItemId&#x60;). The unit is pledged (no listing, lending or withdrawal) and the principal is paid into your custodian account. Interest accrues by the second; repay any time. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pOfferTakeRequest $create_vault_market_p2p_offer_take_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\GetVaultMarketP2pLoanResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketP2pOfferTakeWithHttpInfo($id)
+    public function createVaultMarketP2pOfferTakeWithHttpInfo($id, $create_vault_market_p2p_offer_take_request)
     {
-        $request = $this->createVaultMarketP2pOfferTakeRequest($id);
+        $request = $this->createVaultMarketP2pOfferTakeRequest($id, $create_vault_market_p2p_offer_take_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -48795,13 +49106,14 @@ class VaultMarketsApi
      * Borrow: take an offer against one of your stored vault units (&#x60;vaultItemId&#x60;). The unit is pledged (no listing, lending or withdrawal) and the principal is paid into your custodian account. Interest accrues by the second; repay any time. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pOfferTakeRequest $create_vault_market_p2p_offer_take_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketP2pOfferTakeAsync($id)
+    public function createVaultMarketP2pOfferTakeAsync($id, $create_vault_market_p2p_offer_take_request)
     {
-        return $this->createVaultMarketP2pOfferTakeAsyncWithHttpInfo($id)
+        return $this->createVaultMarketP2pOfferTakeAsyncWithHttpInfo($id, $create_vault_market_p2p_offer_take_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -48815,14 +49127,15 @@ class VaultMarketsApi
      * Borrow: take an offer against one of your stored vault units (&#x60;vaultItemId&#x60;). The unit is pledged (no listing, lending or withdrawal) and the principal is paid into your custodian account. Interest accrues by the second; repay any time. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pOfferTakeRequest $create_vault_market_p2p_offer_take_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketP2pOfferTakeAsyncWithHttpInfo($id)
+    public function createVaultMarketP2pOfferTakeAsyncWithHttpInfo($id, $create_vault_market_p2p_offer_take_request)
     {
         $returnType = '\Crossly\Model\Vault\GetVaultMarketP2pLoanResponse';
-        $request = $this->createVaultMarketP2pOfferTakeRequest($id);
+        $request = $this->createVaultMarketP2pOfferTakeRequest($id, $create_vault_market_p2p_offer_take_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -48861,16 +49174,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketP2pOfferTake'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketP2pOfferTakeRequest $create_vault_market_p2p_offer_take_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketP2pOfferTakeRequest($id)
+    public function createVaultMarketP2pOfferTakeRequest($id, $create_vault_market_p2p_offer_take_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultMarketP2pOfferTake'
+            );
+        }
+        // verify the required parameter 'create_vault_market_p2p_offer_take_request' is set
+        if ($create_vault_market_p2p_offer_take_request === null || (is_array($create_vault_market_p2p_offer_take_request) && count($create_vault_market_p2p_offer_take_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_p2p_offer_take_request when calling createVaultMarketP2pOfferTake'
             );
         }
 
@@ -48900,12 +49220,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_p2p_offer_take_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_p2p_offer_take_request));
+            } else {
+                $httpBody = $create_vault_market_p2p_offer_take_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -52005,14 +52331,15 @@ class VaultMarketsApi
      *
      * Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveRequest $create_vault_market_portfolio_margin_leave_request create_vault_market_portfolio_margin_leave_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginEnrollResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketPortfolioMarginEnroll()
+    public function createVaultMarketPortfolioMarginEnroll($create_vault_market_portfolio_margin_leave_request)
     {
-        list($response) = $this->createVaultMarketPortfolioMarginEnrollWithHttpInfo();
+        list($response) = $this->createVaultMarketPortfolioMarginEnrollWithHttpInfo($create_vault_market_portfolio_margin_leave_request);
         return $response;
     }
 
@@ -52021,14 +52348,15 @@ class VaultMarketsApi
      *
      * Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveRequest $create_vault_market_portfolio_margin_leave_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginEnrollResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketPortfolioMarginEnrollWithHttpInfo()
+    public function createVaultMarketPortfolioMarginEnrollWithHttpInfo($create_vault_market_portfolio_margin_leave_request)
     {
-        $request = $this->createVaultMarketPortfolioMarginEnrollRequest();
+        $request = $this->createVaultMarketPortfolioMarginEnrollRequest($create_vault_market_portfolio_margin_leave_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -52233,13 +52561,14 @@ class VaultMarketsApi
      *
      * Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveRequest $create_vault_market_portfolio_margin_leave_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketPortfolioMarginEnrollAsync()
+    public function createVaultMarketPortfolioMarginEnrollAsync($create_vault_market_portfolio_margin_leave_request)
     {
-        return $this->createVaultMarketPortfolioMarginEnrollAsyncWithHttpInfo()
+        return $this->createVaultMarketPortfolioMarginEnrollAsyncWithHttpInfo($create_vault_market_portfolio_margin_leave_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -52252,14 +52581,15 @@ class VaultMarketsApi
      *
      * Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveRequest $create_vault_market_portfolio_margin_leave_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketPortfolioMarginEnrollAsyncWithHttpInfo()
+    public function createVaultMarketPortfolioMarginEnrollAsyncWithHttpInfo($create_vault_market_portfolio_margin_leave_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketPortfolioMarginEnrollResponse';
-        $request = $this->createVaultMarketPortfolioMarginEnrollRequest();
+        $request = $this->createVaultMarketPortfolioMarginEnrollRequest($create_vault_market_portfolio_margin_leave_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -52297,12 +52627,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketPortfolioMarginEnroll'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveRequest $create_vault_market_portfolio_margin_leave_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketPortfolioMarginEnrollRequest()
+    public function createVaultMarketPortfolioMarginEnrollRequest($create_vault_market_portfolio_margin_leave_request)
     {
+        // verify the required parameter 'create_vault_market_portfolio_margin_leave_request' is set
+        if ($create_vault_market_portfolio_margin_leave_request === null || (is_array($create_vault_market_portfolio_margin_leave_request) && count($create_vault_market_portfolio_margin_leave_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_portfolio_margin_leave_request when calling createVaultMarketPortfolioMarginEnroll'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/portfolio-margin/enroll';
         $formParams = [];
@@ -52322,12 +52659,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_portfolio_margin_leave_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_portfolio_margin_leave_request));
+            } else {
+                $httpBody = $create_vault_market_portfolio_margin_leave_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -52381,14 +52724,15 @@ class VaultMarketsApi
      *
      * Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveRequest $create_vault_market_portfolio_margin_leave_request create_vault_market_portfolio_margin_leave_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketPortfolioMarginLeave()
+    public function createVaultMarketPortfolioMarginLeave($create_vault_market_portfolio_margin_leave_request)
     {
-        list($response) = $this->createVaultMarketPortfolioMarginLeaveWithHttpInfo();
+        list($response) = $this->createVaultMarketPortfolioMarginLeaveWithHttpInfo($create_vault_market_portfolio_margin_leave_request);
         return $response;
     }
 
@@ -52397,14 +52741,15 @@ class VaultMarketsApi
      *
      * Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveRequest $create_vault_market_portfolio_margin_leave_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketPortfolioMarginLeaveWithHttpInfo()
+    public function createVaultMarketPortfolioMarginLeaveWithHttpInfo($create_vault_market_portfolio_margin_leave_request)
     {
-        $request = $this->createVaultMarketPortfolioMarginLeaveRequest();
+        $request = $this->createVaultMarketPortfolioMarginLeaveRequest($create_vault_market_portfolio_margin_leave_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -52609,13 +52954,14 @@ class VaultMarketsApi
      *
      * Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveRequest $create_vault_market_portfolio_margin_leave_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketPortfolioMarginLeaveAsync()
+    public function createVaultMarketPortfolioMarginLeaveAsync($create_vault_market_portfolio_margin_leave_request)
     {
-        return $this->createVaultMarketPortfolioMarginLeaveAsyncWithHttpInfo()
+        return $this->createVaultMarketPortfolioMarginLeaveAsyncWithHttpInfo($create_vault_market_portfolio_margin_leave_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -52628,14 +52974,15 @@ class VaultMarketsApi
      *
      * Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveRequest $create_vault_market_portfolio_margin_leave_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketPortfolioMarginLeaveAsyncWithHttpInfo()
+    public function createVaultMarketPortfolioMarginLeaveAsyncWithHttpInfo($create_vault_market_portfolio_margin_leave_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveResponse';
-        $request = $this->createVaultMarketPortfolioMarginLeaveRequest();
+        $request = $this->createVaultMarketPortfolioMarginLeaveRequest($create_vault_market_portfolio_margin_leave_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -52673,12 +53020,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketPortfolioMarginLeave'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketPortfolioMarginLeaveRequest $create_vault_market_portfolio_margin_leave_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketPortfolioMarginLeaveRequest()
+    public function createVaultMarketPortfolioMarginLeaveRequest($create_vault_market_portfolio_margin_leave_request)
     {
+        // verify the required parameter 'create_vault_market_portfolio_margin_leave_request' is set
+        if ($create_vault_market_portfolio_margin_leave_request === null || (is_array($create_vault_market_portfolio_margin_leave_request) && count($create_vault_market_portfolio_margin_leave_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_portfolio_margin_leave_request when calling createVaultMarketPortfolioMarginLeave'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/portfolio-margin/leave';
         $formParams = [];
@@ -52698,12 +53052,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_portfolio_margin_leave_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_portfolio_margin_leave_request));
+            } else {
+                $httpBody = $create_vault_market_portfolio_margin_leave_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -67311,14 +67671,15 @@ class VaultMarketsApi
      *
      * Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg &#x60;displayQuantity&#x60;; a TWAP or VWAP algo over a window. Idempotent on &#x60;clientOrderId&#x60;. &#x60;subaccountId&#x60; trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketProOrderRequest $create_vault_market_pro_order_request create_vault_market_pro_order_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketProOrderResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketProOrder()
+    public function createVaultMarketProOrder($create_vault_market_pro_order_request)
     {
-        list($response) = $this->createVaultMarketProOrderWithHttpInfo();
+        list($response) = $this->createVaultMarketProOrderWithHttpInfo($create_vault_market_pro_order_request);
         return $response;
     }
 
@@ -67327,14 +67688,15 @@ class VaultMarketsApi
      *
      * Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg &#x60;displayQuantity&#x60;; a TWAP or VWAP algo over a window. Idempotent on &#x60;clientOrderId&#x60;. &#x60;subaccountId&#x60; trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketProOrderRequest $create_vault_market_pro_order_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketProOrderResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketProOrderWithHttpInfo()
+    public function createVaultMarketProOrderWithHttpInfo($create_vault_market_pro_order_request)
     {
-        $request = $this->createVaultMarketProOrderRequest();
+        $request = $this->createVaultMarketProOrderRequest($create_vault_market_pro_order_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -67539,13 +67901,14 @@ class VaultMarketsApi
      *
      * Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg &#x60;displayQuantity&#x60;; a TWAP or VWAP algo over a window. Idempotent on &#x60;clientOrderId&#x60;. &#x60;subaccountId&#x60; trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketProOrderRequest $create_vault_market_pro_order_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketProOrderAsync()
+    public function createVaultMarketProOrderAsync($create_vault_market_pro_order_request)
     {
-        return $this->createVaultMarketProOrderAsyncWithHttpInfo()
+        return $this->createVaultMarketProOrderAsyncWithHttpInfo($create_vault_market_pro_order_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -67558,14 +67921,15 @@ class VaultMarketsApi
      *
      * Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg &#x60;displayQuantity&#x60;; a TWAP or VWAP algo over a window. Idempotent on &#x60;clientOrderId&#x60;. &#x60;subaccountId&#x60; trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketProOrderRequest $create_vault_market_pro_order_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketProOrderAsyncWithHttpInfo()
+    public function createVaultMarketProOrderAsyncWithHttpInfo($create_vault_market_pro_order_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketProOrderResponse';
-        $request = $this->createVaultMarketProOrderRequest();
+        $request = $this->createVaultMarketProOrderRequest($create_vault_market_pro_order_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -67603,12 +67967,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketProOrder'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketProOrderRequest $create_vault_market_pro_order_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketProOrderRequest()
+    public function createVaultMarketProOrderRequest($create_vault_market_pro_order_request)
     {
+        // verify the required parameter 'create_vault_market_pro_order_request' is set
+        if ($create_vault_market_pro_order_request === null || (is_array($create_vault_market_pro_order_request) && count($create_vault_market_pro_order_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_pro_order_request when calling createVaultMarketProOrder'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/pro/orders';
         $formParams = [];
@@ -67628,12 +67999,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_pro_order_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_pro_order_request));
+            } else {
+                $httpBody = $create_vault_market_pro_order_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -68082,14 +68459,15 @@ class VaultMarketsApi
      *
      * Cancel every open order, or every one on a book key. Returns &#x60;{ cancelled }&#x60;.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketProOrderCancelAllRequest $create_vault_market_pro_order_cancel_all_request create_vault_market_pro_order_cancel_all_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketProOrderCancelAllResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketProOrderCancelAll()
+    public function createVaultMarketProOrderCancelAll($create_vault_market_pro_order_cancel_all_request = null)
     {
-        list($response) = $this->createVaultMarketProOrderCancelAllWithHttpInfo();
+        list($response) = $this->createVaultMarketProOrderCancelAllWithHttpInfo($create_vault_market_pro_order_cancel_all_request);
         return $response;
     }
 
@@ -68098,14 +68476,15 @@ class VaultMarketsApi
      *
      * Cancel every open order, or every one on a book key. Returns &#x60;{ cancelled }&#x60;.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketProOrderCancelAllRequest $create_vault_market_pro_order_cancel_all_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketProOrderCancelAllResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketProOrderCancelAllWithHttpInfo()
+    public function createVaultMarketProOrderCancelAllWithHttpInfo($create_vault_market_pro_order_cancel_all_request = null)
     {
-        $request = $this->createVaultMarketProOrderCancelAllRequest();
+        $request = $this->createVaultMarketProOrderCancelAllRequest($create_vault_market_pro_order_cancel_all_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -68310,13 +68689,14 @@ class VaultMarketsApi
      *
      * Cancel every open order, or every one on a book key. Returns &#x60;{ cancelled }&#x60;.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketProOrderCancelAllRequest $create_vault_market_pro_order_cancel_all_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketProOrderCancelAllAsync()
+    public function createVaultMarketProOrderCancelAllAsync($create_vault_market_pro_order_cancel_all_request = null)
     {
-        return $this->createVaultMarketProOrderCancelAllAsyncWithHttpInfo()
+        return $this->createVaultMarketProOrderCancelAllAsyncWithHttpInfo($create_vault_market_pro_order_cancel_all_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -68329,14 +68709,15 @@ class VaultMarketsApi
      *
      * Cancel every open order, or every one on a book key. Returns &#x60;{ cancelled }&#x60;.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketProOrderCancelAllRequest $create_vault_market_pro_order_cancel_all_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketProOrderCancelAllAsyncWithHttpInfo()
+    public function createVaultMarketProOrderCancelAllAsyncWithHttpInfo($create_vault_market_pro_order_cancel_all_request = null)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketProOrderCancelAllResponse';
-        $request = $this->createVaultMarketProOrderCancelAllRequest();
+        $request = $this->createVaultMarketProOrderCancelAllRequest($create_vault_market_pro_order_cancel_all_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -68374,11 +68755,12 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketProOrderCancelAll'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketProOrderCancelAllRequest $create_vault_market_pro_order_cancel_all_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketProOrderCancelAllRequest()
+    public function createVaultMarketProOrderCancelAllRequest($create_vault_market_pro_order_cancel_all_request = null)
     {
 
         $resourcePath = '/v1/vault-markets/pro/orders/cancel-all';
@@ -68399,12 +68781,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_pro_order_cancel_all_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_pro_order_cancel_all_request));
+            } else {
+                $httpBody = $create_vault_market_pro_order_cancel_all_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -73874,14 +74262,15 @@ class VaultMarketsApi
      *
      * Start auto-invest: &#x60;amountCents&#x60; ($5-$10,000) &#x60;every&#x60; week or month into &#x60;seriesIds&#x60; (equal weights) or &#x60;targets&#x60; (seriesId + weightBps summing to 10,000) or a &#x60;basketId&#x60; (with &#x60;rebalance&#x60; to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to &#x60;maxPremiumBps&#x60; over the indicative value. &#x60;practice&#x60; runs it on paper.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareAutoInvestRequest $create_vault_market_share_auto_invest_request create_vault_market_share_auto_invest_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketShareAutoInvestItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketShareAutoInvest()
+    public function createVaultMarketShareAutoInvest($create_vault_market_share_auto_invest_request)
     {
-        list($response) = $this->createVaultMarketShareAutoInvestWithHttpInfo();
+        list($response) = $this->createVaultMarketShareAutoInvestWithHttpInfo($create_vault_market_share_auto_invest_request);
         return $response;
     }
 
@@ -73890,14 +74279,15 @@ class VaultMarketsApi
      *
      * Start auto-invest: &#x60;amountCents&#x60; ($5-$10,000) &#x60;every&#x60; week or month into &#x60;seriesIds&#x60; (equal weights) or &#x60;targets&#x60; (seriesId + weightBps summing to 10,000) or a &#x60;basketId&#x60; (with &#x60;rebalance&#x60; to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to &#x60;maxPremiumBps&#x60; over the indicative value. &#x60;practice&#x60; runs it on paper.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareAutoInvestRequest $create_vault_market_share_auto_invest_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketShareAutoInvestItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketShareAutoInvestWithHttpInfo()
+    public function createVaultMarketShareAutoInvestWithHttpInfo($create_vault_market_share_auto_invest_request)
     {
-        $request = $this->createVaultMarketShareAutoInvestRequest();
+        $request = $this->createVaultMarketShareAutoInvestRequest($create_vault_market_share_auto_invest_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -74102,13 +74492,14 @@ class VaultMarketsApi
      *
      * Start auto-invest: &#x60;amountCents&#x60; ($5-$10,000) &#x60;every&#x60; week or month into &#x60;seriesIds&#x60; (equal weights) or &#x60;targets&#x60; (seriesId + weightBps summing to 10,000) or a &#x60;basketId&#x60; (with &#x60;rebalance&#x60; to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to &#x60;maxPremiumBps&#x60; over the indicative value. &#x60;practice&#x60; runs it on paper.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareAutoInvestRequest $create_vault_market_share_auto_invest_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareAutoInvestAsync()
+    public function createVaultMarketShareAutoInvestAsync($create_vault_market_share_auto_invest_request)
     {
-        return $this->createVaultMarketShareAutoInvestAsyncWithHttpInfo()
+        return $this->createVaultMarketShareAutoInvestAsyncWithHttpInfo($create_vault_market_share_auto_invest_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -74121,14 +74512,15 @@ class VaultMarketsApi
      *
      * Start auto-invest: &#x60;amountCents&#x60; ($5-$10,000) &#x60;every&#x60; week or month into &#x60;seriesIds&#x60; (equal weights) or &#x60;targets&#x60; (seriesId + weightBps summing to 10,000) or a &#x60;basketId&#x60; (with &#x60;rebalance&#x60; to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to &#x60;maxPremiumBps&#x60; over the indicative value. &#x60;practice&#x60; runs it on paper.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareAutoInvestRequest $create_vault_market_share_auto_invest_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareAutoInvestAsyncWithHttpInfo()
+    public function createVaultMarketShareAutoInvestAsyncWithHttpInfo($create_vault_market_share_auto_invest_request)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketShareAutoInvestItem';
-        $request = $this->createVaultMarketShareAutoInvestRequest();
+        $request = $this->createVaultMarketShareAutoInvestRequest($create_vault_market_share_auto_invest_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -74166,12 +74558,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketShareAutoInvest'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareAutoInvestRequest $create_vault_market_share_auto_invest_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketShareAutoInvestRequest()
+    public function createVaultMarketShareAutoInvestRequest($create_vault_market_share_auto_invest_request)
     {
+        // verify the required parameter 'create_vault_market_share_auto_invest_request' is set
+        if ($create_vault_market_share_auto_invest_request === null || (is_array($create_vault_market_share_auto_invest_request) && count($create_vault_market_share_auto_invest_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_share_auto_invest_request when calling createVaultMarketShareAutoInvest'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/shares/auto-invest';
         $formParams = [];
@@ -74191,12 +74590,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_share_auto_invest_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_share_auto_invest_request));
+            } else {
+                $httpBody = $create_vault_market_share_auto_invest_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -74646,14 +75051,15 @@ class VaultMarketsApi
      * Change a plan (amount, cadence, series or weights, cap, rebalance) or set its &#x60;status&#x60; active, paused or cancelled.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareAutoInvestUpdateRequest $create_vault_market_share_auto_invest_update_request create_vault_market_share_auto_invest_update_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketShareAutoInvestItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketShareAutoInvestUpdate($id)
+    public function createVaultMarketShareAutoInvestUpdate($id, $create_vault_market_share_auto_invest_update_request)
     {
-        list($response) = $this->createVaultMarketShareAutoInvestUpdateWithHttpInfo($id);
+        list($response) = $this->createVaultMarketShareAutoInvestUpdateWithHttpInfo($id, $create_vault_market_share_auto_invest_update_request);
         return $response;
     }
 
@@ -74663,14 +75069,15 @@ class VaultMarketsApi
      * Change a plan (amount, cadence, series or weights, cap, rebalance) or set its &#x60;status&#x60; active, paused or cancelled.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareAutoInvestUpdateRequest $create_vault_market_share_auto_invest_update_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketShareAutoInvestItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketShareAutoInvestUpdateWithHttpInfo($id)
+    public function createVaultMarketShareAutoInvestUpdateWithHttpInfo($id, $create_vault_market_share_auto_invest_update_request)
     {
-        $request = $this->createVaultMarketShareAutoInvestUpdateRequest($id);
+        $request = $this->createVaultMarketShareAutoInvestUpdateRequest($id, $create_vault_market_share_auto_invest_update_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -74876,13 +75283,14 @@ class VaultMarketsApi
      * Change a plan (amount, cadence, series or weights, cap, rebalance) or set its &#x60;status&#x60; active, paused or cancelled.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareAutoInvestUpdateRequest $create_vault_market_share_auto_invest_update_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareAutoInvestUpdateAsync($id)
+    public function createVaultMarketShareAutoInvestUpdateAsync($id, $create_vault_market_share_auto_invest_update_request)
     {
-        return $this->createVaultMarketShareAutoInvestUpdateAsyncWithHttpInfo($id)
+        return $this->createVaultMarketShareAutoInvestUpdateAsyncWithHttpInfo($id, $create_vault_market_share_auto_invest_update_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -74896,14 +75304,15 @@ class VaultMarketsApi
      * Change a plan (amount, cadence, series or weights, cap, rebalance) or set its &#x60;status&#x60; active, paused or cancelled.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareAutoInvestUpdateRequest $create_vault_market_share_auto_invest_update_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareAutoInvestUpdateAsyncWithHttpInfo($id)
+    public function createVaultMarketShareAutoInvestUpdateAsyncWithHttpInfo($id, $create_vault_market_share_auto_invest_update_request)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketShareAutoInvestItem';
-        $request = $this->createVaultMarketShareAutoInvestUpdateRequest($id);
+        $request = $this->createVaultMarketShareAutoInvestUpdateRequest($id, $create_vault_market_share_auto_invest_update_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -74942,16 +75351,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketShareAutoInvestUpdate'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareAutoInvestUpdateRequest $create_vault_market_share_auto_invest_update_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketShareAutoInvestUpdateRequest($id)
+    public function createVaultMarketShareAutoInvestUpdateRequest($id, $create_vault_market_share_auto_invest_update_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultMarketShareAutoInvestUpdate'
+            );
+        }
+        // verify the required parameter 'create_vault_market_share_auto_invest_update_request' is set
+        if ($create_vault_market_share_auto_invest_update_request === null || (is_array($create_vault_market_share_auto_invest_update_request) && count($create_vault_market_share_auto_invest_update_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_share_auto_invest_update_request when calling createVaultMarketShareAutoInvestUpdate'
             );
         }
 
@@ -74981,12 +75397,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_share_auto_invest_update_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_share_auto_invest_update_request));
+            } else {
+                $httpBody = $create_vault_market_share_auto_invest_update_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -75041,14 +75463,15 @@ class VaultMarketsApi
      * Buy a basket once: &#x60;amountCents&#x60; split by its live weights into whole shares of each series, in your own name (offerings subscribed, trading books at the best ask up to &#x60;maxPremiumBps&#x60;). &#x60;practice&#x60; buys on paper.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareBasketBuyRequest $create_vault_market_share_basket_buy_request create_vault_market_share_basket_buy_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketShareBasketBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketShareBasketBuy($id)
+    public function createVaultMarketShareBasketBuy($id, $create_vault_market_share_basket_buy_request)
     {
-        list($response) = $this->createVaultMarketShareBasketBuyWithHttpInfo($id);
+        list($response) = $this->createVaultMarketShareBasketBuyWithHttpInfo($id, $create_vault_market_share_basket_buy_request);
         return $response;
     }
 
@@ -75058,14 +75481,15 @@ class VaultMarketsApi
      * Buy a basket once: &#x60;amountCents&#x60; split by its live weights into whole shares of each series, in your own name (offerings subscribed, trading books at the best ask up to &#x60;maxPremiumBps&#x60;). &#x60;practice&#x60; buys on paper.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareBasketBuyRequest $create_vault_market_share_basket_buy_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketShareBasketBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketShareBasketBuyWithHttpInfo($id)
+    public function createVaultMarketShareBasketBuyWithHttpInfo($id, $create_vault_market_share_basket_buy_request)
     {
-        $request = $this->createVaultMarketShareBasketBuyRequest($id);
+        $request = $this->createVaultMarketShareBasketBuyRequest($id, $create_vault_market_share_basket_buy_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -75271,13 +75695,14 @@ class VaultMarketsApi
      * Buy a basket once: &#x60;amountCents&#x60; split by its live weights into whole shares of each series, in your own name (offerings subscribed, trading books at the best ask up to &#x60;maxPremiumBps&#x60;). &#x60;practice&#x60; buys on paper.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareBasketBuyRequest $create_vault_market_share_basket_buy_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareBasketBuyAsync($id)
+    public function createVaultMarketShareBasketBuyAsync($id, $create_vault_market_share_basket_buy_request)
     {
-        return $this->createVaultMarketShareBasketBuyAsyncWithHttpInfo($id)
+        return $this->createVaultMarketShareBasketBuyAsyncWithHttpInfo($id, $create_vault_market_share_basket_buy_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -75291,14 +75716,15 @@ class VaultMarketsApi
      * Buy a basket once: &#x60;amountCents&#x60; split by its live weights into whole shares of each series, in your own name (offerings subscribed, trading books at the best ask up to &#x60;maxPremiumBps&#x60;). &#x60;practice&#x60; buys on paper.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareBasketBuyRequest $create_vault_market_share_basket_buy_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareBasketBuyAsyncWithHttpInfo($id)
+    public function createVaultMarketShareBasketBuyAsyncWithHttpInfo($id, $create_vault_market_share_basket_buy_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketShareBasketBuyResponse';
-        $request = $this->createVaultMarketShareBasketBuyRequest($id);
+        $request = $this->createVaultMarketShareBasketBuyRequest($id, $create_vault_market_share_basket_buy_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -75337,16 +75763,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketShareBasketBuy'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareBasketBuyRequest $create_vault_market_share_basket_buy_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketShareBasketBuyRequest($id)
+    public function createVaultMarketShareBasketBuyRequest($id, $create_vault_market_share_basket_buy_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultMarketShareBasketBuy'
+            );
+        }
+        // verify the required parameter 'create_vault_market_share_basket_buy_request' is set
+        if ($create_vault_market_share_basket_buy_request === null || (is_array($create_vault_market_share_basket_buy_request) && count($create_vault_market_share_basket_buy_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_share_basket_buy_request when calling createVaultMarketShareBasketBuy'
             );
         }
 
@@ -75376,12 +75809,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_share_basket_buy_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_share_basket_buy_request));
+            } else {
+                $httpBody = $create_vault_market_share_basket_buy_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -75831,14 +76270,15 @@ class VaultMarketsApi
      * Vote &#x60;yes&#x60; or &#x60;no&#x60; on a buyout with the shares you held when the vote opened. You can change your vote while it is open.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareBuyoutVoteRequest $create_vault_market_share_buyout_vote_request create_vault_market_share_buyout_vote_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketShareBuyoutFundResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketShareBuyoutVote($id)
+    public function createVaultMarketShareBuyoutVote($id, $create_vault_market_share_buyout_vote_request)
     {
-        list($response) = $this->createVaultMarketShareBuyoutVoteWithHttpInfo($id);
+        list($response) = $this->createVaultMarketShareBuyoutVoteWithHttpInfo($id, $create_vault_market_share_buyout_vote_request);
         return $response;
     }
 
@@ -75848,14 +76288,15 @@ class VaultMarketsApi
      * Vote &#x60;yes&#x60; or &#x60;no&#x60; on a buyout with the shares you held when the vote opened. You can change your vote while it is open.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareBuyoutVoteRequest $create_vault_market_share_buyout_vote_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketShareBuyoutFundResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketShareBuyoutVoteWithHttpInfo($id)
+    public function createVaultMarketShareBuyoutVoteWithHttpInfo($id, $create_vault_market_share_buyout_vote_request)
     {
-        $request = $this->createVaultMarketShareBuyoutVoteRequest($id);
+        $request = $this->createVaultMarketShareBuyoutVoteRequest($id, $create_vault_market_share_buyout_vote_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -76061,13 +76502,14 @@ class VaultMarketsApi
      * Vote &#x60;yes&#x60; or &#x60;no&#x60; on a buyout with the shares you held when the vote opened. You can change your vote while it is open.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareBuyoutVoteRequest $create_vault_market_share_buyout_vote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareBuyoutVoteAsync($id)
+    public function createVaultMarketShareBuyoutVoteAsync($id, $create_vault_market_share_buyout_vote_request)
     {
-        return $this->createVaultMarketShareBuyoutVoteAsyncWithHttpInfo($id)
+        return $this->createVaultMarketShareBuyoutVoteAsyncWithHttpInfo($id, $create_vault_market_share_buyout_vote_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -76081,14 +76523,15 @@ class VaultMarketsApi
      * Vote &#x60;yes&#x60; or &#x60;no&#x60; on a buyout with the shares you held when the vote opened. You can change your vote while it is open.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareBuyoutVoteRequest $create_vault_market_share_buyout_vote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareBuyoutVoteAsyncWithHttpInfo($id)
+    public function createVaultMarketShareBuyoutVoteAsyncWithHttpInfo($id, $create_vault_market_share_buyout_vote_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketShareBuyoutFundResponse';
-        $request = $this->createVaultMarketShareBuyoutVoteRequest($id);
+        $request = $this->createVaultMarketShareBuyoutVoteRequest($id, $create_vault_market_share_buyout_vote_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -76127,16 +76570,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketShareBuyoutVote'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareBuyoutVoteRequest $create_vault_market_share_buyout_vote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketShareBuyoutVoteRequest($id)
+    public function createVaultMarketShareBuyoutVoteRequest($id, $create_vault_market_share_buyout_vote_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultMarketShareBuyoutVote'
+            );
+        }
+        // verify the required parameter 'create_vault_market_share_buyout_vote_request' is set
+        if ($create_vault_market_share_buyout_vote_request === null || (is_array($create_vault_market_share_buyout_vote_request) && count($create_vault_market_share_buyout_vote_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_share_buyout_vote_request when calling createVaultMarketShareBuyoutVote'
             );
         }
 
@@ -76166,12 +76616,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_share_buyout_vote_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_share_buyout_vote_request));
+            } else {
+                $httpBody = $create_vault_market_share_buyout_vote_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -78181,14 +78637,15 @@ class VaultMarketsApi
      *
      * Open or update your investor account at the venue: accept the current investor terms (&#x60;acceptTerms&#x60;), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareInvestorRequest $create_vault_market_share_investor_request create_vault_market_share_investor_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\GetVaultMarketShareInvestorResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketShareInvestor()
+    public function createVaultMarketShareInvestor($create_vault_market_share_investor_request)
     {
-        list($response) = $this->createVaultMarketShareInvestorWithHttpInfo();
+        list($response) = $this->createVaultMarketShareInvestorWithHttpInfo($create_vault_market_share_investor_request);
         return $response;
     }
 
@@ -78197,14 +78654,15 @@ class VaultMarketsApi
      *
      * Open or update your investor account at the venue: accept the current investor terms (&#x60;acceptTerms&#x60;), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareInvestorRequest $create_vault_market_share_investor_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\GetVaultMarketShareInvestorResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketShareInvestorWithHttpInfo()
+    public function createVaultMarketShareInvestorWithHttpInfo($create_vault_market_share_investor_request)
     {
-        $request = $this->createVaultMarketShareInvestorRequest();
+        $request = $this->createVaultMarketShareInvestorRequest($create_vault_market_share_investor_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -78409,13 +78867,14 @@ class VaultMarketsApi
      *
      * Open or update your investor account at the venue: accept the current investor terms (&#x60;acceptTerms&#x60;), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareInvestorRequest $create_vault_market_share_investor_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareInvestorAsync()
+    public function createVaultMarketShareInvestorAsync($create_vault_market_share_investor_request)
     {
-        return $this->createVaultMarketShareInvestorAsyncWithHttpInfo()
+        return $this->createVaultMarketShareInvestorAsyncWithHttpInfo($create_vault_market_share_investor_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -78428,14 +78887,15 @@ class VaultMarketsApi
      *
      * Open or update your investor account at the venue: accept the current investor terms (&#x60;acceptTerms&#x60;), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareInvestorRequest $create_vault_market_share_investor_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareInvestorAsyncWithHttpInfo()
+    public function createVaultMarketShareInvestorAsyncWithHttpInfo($create_vault_market_share_investor_request)
     {
         $returnType = '\Crossly\Model\Vault\GetVaultMarketShareInvestorResponse';
-        $request = $this->createVaultMarketShareInvestorRequest();
+        $request = $this->createVaultMarketShareInvestorRequest($create_vault_market_share_investor_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -78473,12 +78933,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketShareInvestor'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareInvestorRequest $create_vault_market_share_investor_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketShareInvestorRequest()
+    public function createVaultMarketShareInvestorRequest($create_vault_market_share_investor_request)
     {
+        // verify the required parameter 'create_vault_market_share_investor_request' is set
+        if ($create_vault_market_share_investor_request === null || (is_array($create_vault_market_share_investor_request) && count($create_vault_market_share_investor_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_share_investor_request when calling createVaultMarketShareInvestor'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/shares/investor';
         $formParams = [];
@@ -78498,12 +78965,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_share_investor_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_share_investor_request));
+            } else {
+                $httpBody = $create_vault_market_share_investor_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -79724,14 +80197,15 @@ class VaultMarketsApi
      * Place a practice order (play money) with the same rules as the real share book.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryOrderRequest $create_vault_market_share_sery_order_request create_vault_market_share_sery_order_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketSharePaperSeryOrderResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketSharePaperSeryOrder($id)
+    public function createVaultMarketSharePaperSeryOrder($id, $create_vault_market_share_sery_order_request)
     {
-        list($response) = $this->createVaultMarketSharePaperSeryOrderWithHttpInfo($id);
+        list($response) = $this->createVaultMarketSharePaperSeryOrderWithHttpInfo($id, $create_vault_market_share_sery_order_request);
         return $response;
     }
 
@@ -79741,14 +80215,15 @@ class VaultMarketsApi
      * Place a practice order (play money) with the same rules as the real share book.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryOrderRequest $create_vault_market_share_sery_order_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketSharePaperSeryOrderResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketSharePaperSeryOrderWithHttpInfo($id)
+    public function createVaultMarketSharePaperSeryOrderWithHttpInfo($id, $create_vault_market_share_sery_order_request)
     {
-        $request = $this->createVaultMarketSharePaperSeryOrderRequest($id);
+        $request = $this->createVaultMarketSharePaperSeryOrderRequest($id, $create_vault_market_share_sery_order_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -79954,13 +80429,14 @@ class VaultMarketsApi
      * Place a practice order (play money) with the same rules as the real share book.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryOrderRequest $create_vault_market_share_sery_order_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketSharePaperSeryOrderAsync($id)
+    public function createVaultMarketSharePaperSeryOrderAsync($id, $create_vault_market_share_sery_order_request)
     {
-        return $this->createVaultMarketSharePaperSeryOrderAsyncWithHttpInfo($id)
+        return $this->createVaultMarketSharePaperSeryOrderAsyncWithHttpInfo($id, $create_vault_market_share_sery_order_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -79974,14 +80450,15 @@ class VaultMarketsApi
      * Place a practice order (play money) with the same rules as the real share book.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryOrderRequest $create_vault_market_share_sery_order_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketSharePaperSeryOrderAsyncWithHttpInfo($id)
+    public function createVaultMarketSharePaperSeryOrderAsyncWithHttpInfo($id, $create_vault_market_share_sery_order_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketSharePaperSeryOrderResponse';
-        $request = $this->createVaultMarketSharePaperSeryOrderRequest($id);
+        $request = $this->createVaultMarketSharePaperSeryOrderRequest($id, $create_vault_market_share_sery_order_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -80020,16 +80497,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketSharePaperSeryOrder'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryOrderRequest $create_vault_market_share_sery_order_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketSharePaperSeryOrderRequest($id)
+    public function createVaultMarketSharePaperSeryOrderRequest($id, $create_vault_market_share_sery_order_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultMarketSharePaperSeryOrder'
+            );
+        }
+        // verify the required parameter 'create_vault_market_share_sery_order_request' is set
+        if ($create_vault_market_share_sery_order_request === null || (is_array($create_vault_market_share_sery_order_request) && count($create_vault_market_share_sery_order_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_share_sery_order_request when calling createVaultMarketSharePaperSeryOrder'
             );
         }
 
@@ -80059,12 +80543,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_share_sery_order_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_share_sery_order_request));
+            } else {
+                $httpBody = $create_vault_market_share_sery_order_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -80119,14 +80609,15 @@ class VaultMarketsApi
      * Subscribe with play money to a practice series’ offering.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSharePaperSerySubscribeRequest $create_vault_market_share_paper_sery_subscribe_request create_vault_market_share_paper_sery_subscribe_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\GetVaultMarketSharePaperResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketSharePaperSerySubscribe($id)
+    public function createVaultMarketSharePaperSerySubscribe($id, $create_vault_market_share_paper_sery_subscribe_request)
     {
-        list($response) = $this->createVaultMarketSharePaperSerySubscribeWithHttpInfo($id);
+        list($response) = $this->createVaultMarketSharePaperSerySubscribeWithHttpInfo($id, $create_vault_market_share_paper_sery_subscribe_request);
         return $response;
     }
 
@@ -80136,14 +80627,15 @@ class VaultMarketsApi
      * Subscribe with play money to a practice series’ offering.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSharePaperSerySubscribeRequest $create_vault_market_share_paper_sery_subscribe_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\GetVaultMarketSharePaperResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketSharePaperSerySubscribeWithHttpInfo($id)
+    public function createVaultMarketSharePaperSerySubscribeWithHttpInfo($id, $create_vault_market_share_paper_sery_subscribe_request)
     {
-        $request = $this->createVaultMarketSharePaperSerySubscribeRequest($id);
+        $request = $this->createVaultMarketSharePaperSerySubscribeRequest($id, $create_vault_market_share_paper_sery_subscribe_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -80349,13 +80841,14 @@ class VaultMarketsApi
      * Subscribe with play money to a practice series’ offering.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSharePaperSerySubscribeRequest $create_vault_market_share_paper_sery_subscribe_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketSharePaperSerySubscribeAsync($id)
+    public function createVaultMarketSharePaperSerySubscribeAsync($id, $create_vault_market_share_paper_sery_subscribe_request)
     {
-        return $this->createVaultMarketSharePaperSerySubscribeAsyncWithHttpInfo($id)
+        return $this->createVaultMarketSharePaperSerySubscribeAsyncWithHttpInfo($id, $create_vault_market_share_paper_sery_subscribe_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -80369,14 +80862,15 @@ class VaultMarketsApi
      * Subscribe with play money to a practice series’ offering.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSharePaperSerySubscribeRequest $create_vault_market_share_paper_sery_subscribe_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketSharePaperSerySubscribeAsyncWithHttpInfo($id)
+    public function createVaultMarketSharePaperSerySubscribeAsyncWithHttpInfo($id, $create_vault_market_share_paper_sery_subscribe_request)
     {
         $returnType = '\Crossly\Model\Vault\GetVaultMarketSharePaperResponse';
-        $request = $this->createVaultMarketSharePaperSerySubscribeRequest($id);
+        $request = $this->createVaultMarketSharePaperSerySubscribeRequest($id, $create_vault_market_share_paper_sery_subscribe_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -80415,16 +80909,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketSharePaperSerySubscribe'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSharePaperSerySubscribeRequest $create_vault_market_share_paper_sery_subscribe_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketSharePaperSerySubscribeRequest($id)
+    public function createVaultMarketSharePaperSerySubscribeRequest($id, $create_vault_market_share_paper_sery_subscribe_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultMarketSharePaperSerySubscribe'
+            );
+        }
+        // verify the required parameter 'create_vault_market_share_paper_sery_subscribe_request' is set
+        if ($create_vault_market_share_paper_sery_subscribe_request === null || (is_array($create_vault_market_share_paper_sery_subscribe_request) && count($create_vault_market_share_paper_sery_subscribe_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_share_paper_sery_subscribe_request when calling createVaultMarketSharePaperSerySubscribe'
             );
         }
 
@@ -80454,12 +80955,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_share_paper_sery_subscribe_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_share_paper_sery_subscribe_request));
+            } else {
+                $httpBody = $create_vault_market_share_paper_sery_subscribe_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -80514,14 +81021,15 @@ class VaultMarketsApi
      * Take down one of your own holder-room posts (&#x60;reason&#x60;).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request reason_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketShareRoomHideResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketShareRoomHide($id)
+    public function createVaultMarketShareRoomHide($id, $reason_request)
     {
-        list($response) = $this->createVaultMarketShareRoomHideWithHttpInfo($id);
+        list($response) = $this->createVaultMarketShareRoomHideWithHttpInfo($id, $reason_request);
         return $response;
     }
 
@@ -80531,14 +81039,15 @@ class VaultMarketsApi
      * Take down one of your own holder-room posts (&#x60;reason&#x60;).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketShareRoomHideResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketShareRoomHideWithHttpInfo($id)
+    public function createVaultMarketShareRoomHideWithHttpInfo($id, $reason_request)
     {
-        $request = $this->createVaultMarketShareRoomHideRequest($id);
+        $request = $this->createVaultMarketShareRoomHideRequest($id, $reason_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -80744,13 +81253,14 @@ class VaultMarketsApi
      * Take down one of your own holder-room posts (&#x60;reason&#x60;).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareRoomHideAsync($id)
+    public function createVaultMarketShareRoomHideAsync($id, $reason_request)
     {
-        return $this->createVaultMarketShareRoomHideAsyncWithHttpInfo($id)
+        return $this->createVaultMarketShareRoomHideAsyncWithHttpInfo($id, $reason_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -80764,14 +81274,15 @@ class VaultMarketsApi
      * Take down one of your own holder-room posts (&#x60;reason&#x60;).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareRoomHideAsyncWithHttpInfo($id)
+    public function createVaultMarketShareRoomHideAsyncWithHttpInfo($id, $reason_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketShareRoomHideResponse';
-        $request = $this->createVaultMarketShareRoomHideRequest($id);
+        $request = $this->createVaultMarketShareRoomHideRequest($id, $reason_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -80810,16 +81321,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketShareRoomHide'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketShareRoomHideRequest($id)
+    public function createVaultMarketShareRoomHideRequest($id, $reason_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultMarketShareRoomHide'
+            );
+        }
+        // verify the required parameter 'reason_request' is set
+        if ($reason_request === null || (is_array($reason_request) && count($reason_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $reason_request when calling createVaultMarketShareRoomHide'
             );
         }
 
@@ -80849,12 +81367,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($reason_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($reason_request));
+            } else {
+                $httpBody = $reason_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -80908,14 +81432,15 @@ class VaultMarketsApi
      *
      * Propose a Vault Shares series for one of your units (&#x60;vaultItemId&#x60;), keeping &#x60;retainedShares&#x60; (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass &#x60;requestId&#x60; to make a retry safe.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryRequest $create_vault_market_share_sery_request create_vault_market_share_sery_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketShareSeriesItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketShareSery()
+    public function createVaultMarketShareSery($create_vault_market_share_sery_request)
     {
-        list($response) = $this->createVaultMarketShareSeryWithHttpInfo();
+        list($response) = $this->createVaultMarketShareSeryWithHttpInfo($create_vault_market_share_sery_request);
         return $response;
     }
 
@@ -80924,14 +81449,15 @@ class VaultMarketsApi
      *
      * Propose a Vault Shares series for one of your units (&#x60;vaultItemId&#x60;), keeping &#x60;retainedShares&#x60; (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass &#x60;requestId&#x60; to make a retry safe.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryRequest $create_vault_market_share_sery_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketShareSeriesItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketShareSeryWithHttpInfo()
+    public function createVaultMarketShareSeryWithHttpInfo($create_vault_market_share_sery_request)
     {
-        $request = $this->createVaultMarketShareSeryRequest();
+        $request = $this->createVaultMarketShareSeryRequest($create_vault_market_share_sery_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -81136,13 +81662,14 @@ class VaultMarketsApi
      *
      * Propose a Vault Shares series for one of your units (&#x60;vaultItemId&#x60;), keeping &#x60;retainedShares&#x60; (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass &#x60;requestId&#x60; to make a retry safe.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryRequest $create_vault_market_share_sery_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSeryAsync()
+    public function createVaultMarketShareSeryAsync($create_vault_market_share_sery_request)
     {
-        return $this->createVaultMarketShareSeryAsyncWithHttpInfo()
+        return $this->createVaultMarketShareSeryAsyncWithHttpInfo($create_vault_market_share_sery_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -81155,14 +81682,15 @@ class VaultMarketsApi
      *
      * Propose a Vault Shares series for one of your units (&#x60;vaultItemId&#x60;), keeping &#x60;retainedShares&#x60; (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass &#x60;requestId&#x60; to make a retry safe.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryRequest $create_vault_market_share_sery_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSeryAsyncWithHttpInfo()
+    public function createVaultMarketShareSeryAsyncWithHttpInfo($create_vault_market_share_sery_request)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketShareSeriesItem';
-        $request = $this->createVaultMarketShareSeryRequest();
+        $request = $this->createVaultMarketShareSeryRequest($create_vault_market_share_sery_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -81200,12 +81728,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketShareSery'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryRequest $create_vault_market_share_sery_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketShareSeryRequest()
+    public function createVaultMarketShareSeryRequest($create_vault_market_share_sery_request)
     {
+        // verify the required parameter 'create_vault_market_share_sery_request' is set
+        if ($create_vault_market_share_sery_request === null || (is_array($create_vault_market_share_sery_request) && count($create_vault_market_share_sery_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_share_sery_request when calling createVaultMarketShareSery'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/shares/series';
         $formParams = [];
@@ -81225,12 +81760,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_share_sery_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_share_sery_request));
+            } else {
+                $httpBody = $create_vault_market_share_sery_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -81285,14 +81826,15 @@ class VaultMarketsApi
      * Bid for the whole item (&#x60;offerCents&#x60;, at least the mark x 1.10). The bid is escrowed at the venue, then holders vote by shares: two-thirds yes accepts, a majority against rejects, 14 days with no majority against accepts. Accepted, the item is yours and the price is paid out pro rata after storage and insurance.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryBuyoutRequest $create_vault_market_share_sery_buyout_request create_vault_market_share_sery_buyout_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketShareBuyoutFundResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketShareSeryBuyout($id)
+    public function createVaultMarketShareSeryBuyout($id, $create_vault_market_share_sery_buyout_request)
     {
-        list($response) = $this->createVaultMarketShareSeryBuyoutWithHttpInfo($id);
+        list($response) = $this->createVaultMarketShareSeryBuyoutWithHttpInfo($id, $create_vault_market_share_sery_buyout_request);
         return $response;
     }
 
@@ -81302,14 +81844,15 @@ class VaultMarketsApi
      * Bid for the whole item (&#x60;offerCents&#x60;, at least the mark x 1.10). The bid is escrowed at the venue, then holders vote by shares: two-thirds yes accepts, a majority against rejects, 14 days with no majority against accepts. Accepted, the item is yours and the price is paid out pro rata after storage and insurance.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryBuyoutRequest $create_vault_market_share_sery_buyout_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketShareBuyoutFundResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketShareSeryBuyoutWithHttpInfo($id)
+    public function createVaultMarketShareSeryBuyoutWithHttpInfo($id, $create_vault_market_share_sery_buyout_request)
     {
-        $request = $this->createVaultMarketShareSeryBuyoutRequest($id);
+        $request = $this->createVaultMarketShareSeryBuyoutRequest($id, $create_vault_market_share_sery_buyout_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -81515,13 +82058,14 @@ class VaultMarketsApi
      * Bid for the whole item (&#x60;offerCents&#x60;, at least the mark x 1.10). The bid is escrowed at the venue, then holders vote by shares: two-thirds yes accepts, a majority against rejects, 14 days with no majority against accepts. Accepted, the item is yours and the price is paid out pro rata after storage and insurance.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryBuyoutRequest $create_vault_market_share_sery_buyout_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSeryBuyoutAsync($id)
+    public function createVaultMarketShareSeryBuyoutAsync($id, $create_vault_market_share_sery_buyout_request)
     {
-        return $this->createVaultMarketShareSeryBuyoutAsyncWithHttpInfo($id)
+        return $this->createVaultMarketShareSeryBuyoutAsyncWithHttpInfo($id, $create_vault_market_share_sery_buyout_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -81535,14 +82079,15 @@ class VaultMarketsApi
      * Bid for the whole item (&#x60;offerCents&#x60;, at least the mark x 1.10). The bid is escrowed at the venue, then holders vote by shares: two-thirds yes accepts, a majority against rejects, 14 days with no majority against accepts. Accepted, the item is yours and the price is paid out pro rata after storage and insurance.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryBuyoutRequest $create_vault_market_share_sery_buyout_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSeryBuyoutAsyncWithHttpInfo($id)
+    public function createVaultMarketShareSeryBuyoutAsyncWithHttpInfo($id, $create_vault_market_share_sery_buyout_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketShareBuyoutFundResponse';
-        $request = $this->createVaultMarketShareSeryBuyoutRequest($id);
+        $request = $this->createVaultMarketShareSeryBuyoutRequest($id, $create_vault_market_share_sery_buyout_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -81581,16 +82126,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketShareSeryBuyout'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryBuyoutRequest $create_vault_market_share_sery_buyout_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketShareSeryBuyoutRequest($id)
+    public function createVaultMarketShareSeryBuyoutRequest($id, $create_vault_market_share_sery_buyout_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultMarketShareSeryBuyout'
+            );
+        }
+        // verify the required parameter 'create_vault_market_share_sery_buyout_request' is set
+        if ($create_vault_market_share_sery_buyout_request === null || (is_array($create_vault_market_share_sery_buyout_request) && count($create_vault_market_share_sery_buyout_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_share_sery_buyout_request when calling createVaultMarketShareSeryBuyout'
             );
         }
 
@@ -81620,12 +82172,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_share_sery_buyout_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_share_sery_buyout_request));
+            } else {
+                $httpBody = $create_vault_market_share_sery_buyout_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -81680,14 +82238,15 @@ class VaultMarketsApi
      * Give whole &#x60;shares&#x60; of a series to someone (&#x60;to&#x60;: their @handle, email or user id), with an optional &#x60;message&#x60;. The shares are set aside until they accept (14 days). On acceptance the broker-dealer or transfer agent verifies them and moves the shares on the register: no money moves, and your cost basis and holding date carry over.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryGiftRequest $create_vault_market_share_sery_gift_request create_vault_market_share_sery_gift_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketShareGiftsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketShareSeryGift($id)
+    public function createVaultMarketShareSeryGift($id, $create_vault_market_share_sery_gift_request)
     {
-        list($response) = $this->createVaultMarketShareSeryGiftWithHttpInfo($id);
+        list($response) = $this->createVaultMarketShareSeryGiftWithHttpInfo($id, $create_vault_market_share_sery_gift_request);
         return $response;
     }
 
@@ -81697,14 +82256,15 @@ class VaultMarketsApi
      * Give whole &#x60;shares&#x60; of a series to someone (&#x60;to&#x60;: their @handle, email or user id), with an optional &#x60;message&#x60;. The shares are set aside until they accept (14 days). On acceptance the broker-dealer or transfer agent verifies them and moves the shares on the register: no money moves, and your cost basis and holding date carry over.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryGiftRequest $create_vault_market_share_sery_gift_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketShareGiftsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketShareSeryGiftWithHttpInfo($id)
+    public function createVaultMarketShareSeryGiftWithHttpInfo($id, $create_vault_market_share_sery_gift_request)
     {
-        $request = $this->createVaultMarketShareSeryGiftRequest($id);
+        $request = $this->createVaultMarketShareSeryGiftRequest($id, $create_vault_market_share_sery_gift_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -81910,13 +82470,14 @@ class VaultMarketsApi
      * Give whole &#x60;shares&#x60; of a series to someone (&#x60;to&#x60;: their @handle, email or user id), with an optional &#x60;message&#x60;. The shares are set aside until they accept (14 days). On acceptance the broker-dealer or transfer agent verifies them and moves the shares on the register: no money moves, and your cost basis and holding date carry over.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryGiftRequest $create_vault_market_share_sery_gift_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSeryGiftAsync($id)
+    public function createVaultMarketShareSeryGiftAsync($id, $create_vault_market_share_sery_gift_request)
     {
-        return $this->createVaultMarketShareSeryGiftAsyncWithHttpInfo($id)
+        return $this->createVaultMarketShareSeryGiftAsyncWithHttpInfo($id, $create_vault_market_share_sery_gift_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -81930,14 +82491,15 @@ class VaultMarketsApi
      * Give whole &#x60;shares&#x60; of a series to someone (&#x60;to&#x60;: their @handle, email or user id), with an optional &#x60;message&#x60;. The shares are set aside until they accept (14 days). On acceptance the broker-dealer or transfer agent verifies them and moves the shares on the register: no money moves, and your cost basis and holding date carry over.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryGiftRequest $create_vault_market_share_sery_gift_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSeryGiftAsyncWithHttpInfo($id)
+    public function createVaultMarketShareSeryGiftAsyncWithHttpInfo($id, $create_vault_market_share_sery_gift_request)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketShareGiftsItem';
-        $request = $this->createVaultMarketShareSeryGiftRequest($id);
+        $request = $this->createVaultMarketShareSeryGiftRequest($id, $create_vault_market_share_sery_gift_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -81976,16 +82538,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketShareSeryGift'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryGiftRequest $create_vault_market_share_sery_gift_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketShareSeryGiftRequest($id)
+    public function createVaultMarketShareSeryGiftRequest($id, $create_vault_market_share_sery_gift_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultMarketShareSeryGift'
+            );
+        }
+        // verify the required parameter 'create_vault_market_share_sery_gift_request' is set
+        if ($create_vault_market_share_sery_gift_request === null || (is_array($create_vault_market_share_sery_gift_request) && count($create_vault_market_share_sery_gift_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_share_sery_gift_request when calling createVaultMarketShareSeryGift'
             );
         }
 
@@ -82015,12 +82584,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_share_sery_gift_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_share_sery_gift_request));
+            } else {
+                $httpBody = $create_vault_market_share_sery_gift_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -82075,14 +82650,15 @@ class VaultMarketsApi
      * Place an order on a series’ share book: &#x60;side&#x60;, &#x60;type&#x60; limit or market (immediate-or-cancel inside a 10% band), &#x60;tif&#x60; gtc / gtd (&#x60;expiresAt&#x60;) / ioc, whole &#x60;shares&#x60; or a buy’s &#x60;amountCents&#x60; (turned into whole shares at the most it could pay), integer &#x60;limitCents&#x60; a share, &#x60;postOnly&#x60;. Fees: maker 0, taker 100 bps plus the broker-dealer pass-through. Self-trades are prevented. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryOrderRequest $create_vault_market_share_sery_order_request create_vault_market_share_sery_order_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketShareOrdersItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketShareSeryOrder($id)
+    public function createVaultMarketShareSeryOrder($id, $create_vault_market_share_sery_order_request)
     {
-        list($response) = $this->createVaultMarketShareSeryOrderWithHttpInfo($id);
+        list($response) = $this->createVaultMarketShareSeryOrderWithHttpInfo($id, $create_vault_market_share_sery_order_request);
         return $response;
     }
 
@@ -82092,14 +82668,15 @@ class VaultMarketsApi
      * Place an order on a series’ share book: &#x60;side&#x60;, &#x60;type&#x60; limit or market (immediate-or-cancel inside a 10% band), &#x60;tif&#x60; gtc / gtd (&#x60;expiresAt&#x60;) / ioc, whole &#x60;shares&#x60; or a buy’s &#x60;amountCents&#x60; (turned into whole shares at the most it could pay), integer &#x60;limitCents&#x60; a share, &#x60;postOnly&#x60;. Fees: maker 0, taker 100 bps plus the broker-dealer pass-through. Self-trades are prevented. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryOrderRequest $create_vault_market_share_sery_order_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketShareOrdersItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketShareSeryOrderWithHttpInfo($id)
+    public function createVaultMarketShareSeryOrderWithHttpInfo($id, $create_vault_market_share_sery_order_request)
     {
-        $request = $this->createVaultMarketShareSeryOrderRequest($id);
+        $request = $this->createVaultMarketShareSeryOrderRequest($id, $create_vault_market_share_sery_order_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -82305,13 +82882,14 @@ class VaultMarketsApi
      * Place an order on a series’ share book: &#x60;side&#x60;, &#x60;type&#x60; limit or market (immediate-or-cancel inside a 10% band), &#x60;tif&#x60; gtc / gtd (&#x60;expiresAt&#x60;) / ioc, whole &#x60;shares&#x60; or a buy’s &#x60;amountCents&#x60; (turned into whole shares at the most it could pay), integer &#x60;limitCents&#x60; a share, &#x60;postOnly&#x60;. Fees: maker 0, taker 100 bps plus the broker-dealer pass-through. Self-trades are prevented. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryOrderRequest $create_vault_market_share_sery_order_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSeryOrderAsync($id)
+    public function createVaultMarketShareSeryOrderAsync($id, $create_vault_market_share_sery_order_request)
     {
-        return $this->createVaultMarketShareSeryOrderAsyncWithHttpInfo($id)
+        return $this->createVaultMarketShareSeryOrderAsyncWithHttpInfo($id, $create_vault_market_share_sery_order_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -82325,14 +82903,15 @@ class VaultMarketsApi
      * Place an order on a series’ share book: &#x60;side&#x60;, &#x60;type&#x60; limit or market (immediate-or-cancel inside a 10% band), &#x60;tif&#x60; gtc / gtd (&#x60;expiresAt&#x60;) / ioc, whole &#x60;shares&#x60; or a buy’s &#x60;amountCents&#x60; (turned into whole shares at the most it could pay), integer &#x60;limitCents&#x60; a share, &#x60;postOnly&#x60;. Fees: maker 0, taker 100 bps plus the broker-dealer pass-through. Self-trades are prevented. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryOrderRequest $create_vault_market_share_sery_order_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSeryOrderAsyncWithHttpInfo($id)
+    public function createVaultMarketShareSeryOrderAsyncWithHttpInfo($id, $create_vault_market_share_sery_order_request)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketShareOrdersItem';
-        $request = $this->createVaultMarketShareSeryOrderRequest($id);
+        $request = $this->createVaultMarketShareSeryOrderRequest($id, $create_vault_market_share_sery_order_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -82371,16 +82950,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketShareSeryOrder'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryOrderRequest $create_vault_market_share_sery_order_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketShareSeryOrderRequest($id)
+    public function createVaultMarketShareSeryOrderRequest($id, $create_vault_market_share_sery_order_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultMarketShareSeryOrder'
+            );
+        }
+        // verify the required parameter 'create_vault_market_share_sery_order_request' is set
+        if ($create_vault_market_share_sery_order_request === null || (is_array($create_vault_market_share_sery_order_request) && count($create_vault_market_share_sery_order_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_share_sery_order_request when calling createVaultMarketShareSeryOrder'
             );
         }
 
@@ -82410,12 +82996,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_share_sery_order_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_share_sery_order_request));
+            } else {
+                $httpBody = $create_vault_market_share_sery_order_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -82470,14 +83062,15 @@ class VaultMarketsApi
      * You hold every share: take the item back whole. With &#x60;withdraw&#x60;, it ships home at once (any receipt token is burned as it leaves). Storage and insurance the series owed stay with the unit.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryRecombineRequest $create_vault_market_share_sery_recombine_request create_vault_market_share_sery_recombine_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketShareSeryRecombineResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketShareSeryRecombine($id)
+    public function createVaultMarketShareSeryRecombine($id, $create_vault_market_share_sery_recombine_request = null)
     {
-        list($response) = $this->createVaultMarketShareSeryRecombineWithHttpInfo($id);
+        list($response) = $this->createVaultMarketShareSeryRecombineWithHttpInfo($id, $create_vault_market_share_sery_recombine_request);
         return $response;
     }
 
@@ -82487,14 +83080,15 @@ class VaultMarketsApi
      * You hold every share: take the item back whole. With &#x60;withdraw&#x60;, it ships home at once (any receipt token is burned as it leaves). Storage and insurance the series owed stay with the unit.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryRecombineRequest $create_vault_market_share_sery_recombine_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketShareSeryRecombineResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketShareSeryRecombineWithHttpInfo($id)
+    public function createVaultMarketShareSeryRecombineWithHttpInfo($id, $create_vault_market_share_sery_recombine_request = null)
     {
-        $request = $this->createVaultMarketShareSeryRecombineRequest($id);
+        $request = $this->createVaultMarketShareSeryRecombineRequest($id, $create_vault_market_share_sery_recombine_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -82700,13 +83294,14 @@ class VaultMarketsApi
      * You hold every share: take the item back whole. With &#x60;withdraw&#x60;, it ships home at once (any receipt token is burned as it leaves). Storage and insurance the series owed stay with the unit.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryRecombineRequest $create_vault_market_share_sery_recombine_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSeryRecombineAsync($id)
+    public function createVaultMarketShareSeryRecombineAsync($id, $create_vault_market_share_sery_recombine_request = null)
     {
-        return $this->createVaultMarketShareSeryRecombineAsyncWithHttpInfo($id)
+        return $this->createVaultMarketShareSeryRecombineAsyncWithHttpInfo($id, $create_vault_market_share_sery_recombine_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -82720,14 +83315,15 @@ class VaultMarketsApi
      * You hold every share: take the item back whole. With &#x60;withdraw&#x60;, it ships home at once (any receipt token is burned as it leaves). Storage and insurance the series owed stay with the unit.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryRecombineRequest $create_vault_market_share_sery_recombine_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSeryRecombineAsyncWithHttpInfo($id)
+    public function createVaultMarketShareSeryRecombineAsyncWithHttpInfo($id, $create_vault_market_share_sery_recombine_request = null)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketShareSeryRecombineResponse';
-        $request = $this->createVaultMarketShareSeryRecombineRequest($id);
+        $request = $this->createVaultMarketShareSeryRecombineRequest($id, $create_vault_market_share_sery_recombine_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -82766,11 +83362,12 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketShareSeryRecombine'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryRecombineRequest $create_vault_market_share_sery_recombine_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketShareSeryRecombineRequest($id)
+    public function createVaultMarketShareSeryRecombineRequest($id, $create_vault_market_share_sery_recombine_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -82805,12 +83402,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_share_sery_recombine_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_share_sery_recombine_request));
+            } else {
+                $httpBody = $create_vault_market_share_sery_recombine_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -82865,14 +83468,15 @@ class VaultMarketsApi
      * Post in the holder room (shareholders only), up to 1,000 characters.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\BodyRequest $body_request body_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketShareSeryRoomResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketShareSeryRoom($id)
+    public function createVaultMarketShareSeryRoom($id, $body_request)
     {
-        list($response) = $this->createVaultMarketShareSeryRoomWithHttpInfo($id);
+        list($response) = $this->createVaultMarketShareSeryRoomWithHttpInfo($id, $body_request);
         return $response;
     }
 
@@ -82882,14 +83486,15 @@ class VaultMarketsApi
      * Post in the holder room (shareholders only), up to 1,000 characters.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\BodyRequest $body_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketShareSeryRoomResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketShareSeryRoomWithHttpInfo($id)
+    public function createVaultMarketShareSeryRoomWithHttpInfo($id, $body_request)
     {
-        $request = $this->createVaultMarketShareSeryRoomRequest($id);
+        $request = $this->createVaultMarketShareSeryRoomRequest($id, $body_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -83095,13 +83700,14 @@ class VaultMarketsApi
      * Post in the holder room (shareholders only), up to 1,000 characters.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\BodyRequest $body_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSeryRoomAsync($id)
+    public function createVaultMarketShareSeryRoomAsync($id, $body_request)
     {
-        return $this->createVaultMarketShareSeryRoomAsyncWithHttpInfo($id)
+        return $this->createVaultMarketShareSeryRoomAsyncWithHttpInfo($id, $body_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -83115,14 +83721,15 @@ class VaultMarketsApi
      * Post in the holder room (shareholders only), up to 1,000 characters.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\BodyRequest $body_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSeryRoomAsyncWithHttpInfo($id)
+    public function createVaultMarketShareSeryRoomAsyncWithHttpInfo($id, $body_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketShareSeryRoomResponse';
-        $request = $this->createVaultMarketShareSeryRoomRequest($id);
+        $request = $this->createVaultMarketShareSeryRoomRequest($id, $body_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -83161,16 +83768,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketShareSeryRoom'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\BodyRequest $body_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketShareSeryRoomRequest($id)
+    public function createVaultMarketShareSeryRoomRequest($id, $body_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultMarketShareSeryRoom'
+            );
+        }
+        // verify the required parameter 'body_request' is set
+        if ($body_request === null || (is_array($body_request) && count($body_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $body_request when calling createVaultMarketShareSeryRoom'
             );
         }
 
@@ -83200,12 +83814,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($body_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($body_request));
+            } else {
+                $httpBody = $body_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -83260,14 +83880,15 @@ class VaultMarketsApi
      * Subscribe for whole &#x60;shares&#x60; in an open offering at its fixed price. The money goes into the venue’s escrow in your own name and is refunded if the offering misses its minimum. Reg A+ limits apply. A joint vault member with trade rights may pass &#x60;jointVaultId&#x60;. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSerySubscribeRequest $create_vault_market_share_sery_subscribe_request create_vault_market_share_sery_subscribe_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketShareSubscriptionsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketShareSerySubscribe($id)
+    public function createVaultMarketShareSerySubscribe($id, $create_vault_market_share_sery_subscribe_request)
     {
-        list($response) = $this->createVaultMarketShareSerySubscribeWithHttpInfo($id);
+        list($response) = $this->createVaultMarketShareSerySubscribeWithHttpInfo($id, $create_vault_market_share_sery_subscribe_request);
         return $response;
     }
 
@@ -83277,14 +83898,15 @@ class VaultMarketsApi
      * Subscribe for whole &#x60;shares&#x60; in an open offering at its fixed price. The money goes into the venue’s escrow in your own name and is refunded if the offering misses its minimum. Reg A+ limits apply. A joint vault member with trade rights may pass &#x60;jointVaultId&#x60;. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSerySubscribeRequest $create_vault_market_share_sery_subscribe_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketShareSubscriptionsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketShareSerySubscribeWithHttpInfo($id)
+    public function createVaultMarketShareSerySubscribeWithHttpInfo($id, $create_vault_market_share_sery_subscribe_request)
     {
-        $request = $this->createVaultMarketShareSerySubscribeRequest($id);
+        $request = $this->createVaultMarketShareSerySubscribeRequest($id, $create_vault_market_share_sery_subscribe_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -83490,13 +84112,14 @@ class VaultMarketsApi
      * Subscribe for whole &#x60;shares&#x60; in an open offering at its fixed price. The money goes into the venue’s escrow in your own name and is refunded if the offering misses its minimum. Reg A+ limits apply. A joint vault member with trade rights may pass &#x60;jointVaultId&#x60;. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSerySubscribeRequest $create_vault_market_share_sery_subscribe_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSerySubscribeAsync($id)
+    public function createVaultMarketShareSerySubscribeAsync($id, $create_vault_market_share_sery_subscribe_request)
     {
-        return $this->createVaultMarketShareSerySubscribeAsyncWithHttpInfo($id)
+        return $this->createVaultMarketShareSerySubscribeAsyncWithHttpInfo($id, $create_vault_market_share_sery_subscribe_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -83510,14 +84133,15 @@ class VaultMarketsApi
      * Subscribe for whole &#x60;shares&#x60; in an open offering at its fixed price. The money goes into the venue’s escrow in your own name and is refunded if the offering misses its minimum. Reg A+ limits apply. A joint vault member with trade rights may pass &#x60;jointVaultId&#x60;. Pass &#x60;requestId&#x60; to make a retry safe.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSerySubscribeRequest $create_vault_market_share_sery_subscribe_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSerySubscribeAsyncWithHttpInfo($id)
+    public function createVaultMarketShareSerySubscribeAsyncWithHttpInfo($id, $create_vault_market_share_sery_subscribe_request)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketShareSubscriptionsItem';
-        $request = $this->createVaultMarketShareSerySubscribeRequest($id);
+        $request = $this->createVaultMarketShareSerySubscribeRequest($id, $create_vault_market_share_sery_subscribe_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -83556,16 +84180,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketShareSerySubscribe'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSerySubscribeRequest $create_vault_market_share_sery_subscribe_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketShareSerySubscribeRequest($id)
+    public function createVaultMarketShareSerySubscribeRequest($id, $create_vault_market_share_sery_subscribe_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultMarketShareSerySubscribe'
+            );
+        }
+        // verify the required parameter 'create_vault_market_share_sery_subscribe_request' is set
+        if ($create_vault_market_share_sery_subscribe_request === null || (is_array($create_vault_market_share_sery_subscribe_request) && count($create_vault_market_share_sery_subscribe_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_share_sery_subscribe_request when calling createVaultMarketShareSerySubscribe'
             );
         }
 
@@ -83595,12 +84226,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_share_sery_subscribe_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_share_sery_subscribe_request));
+            } else {
+                $httpBody = $create_vault_market_share_sery_subscribe_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -83655,14 +84292,15 @@ class VaultMarketsApi
      * Stop being told about a drop (&#x60;kind&#x60; notify) or leave its waitlist (&#x60;kind&#x60; waitlist).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryUnwatchRequest $create_vault_market_share_sery_unwatch_request create_vault_market_share_sery_unwatch_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketShareSeryWatchResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketShareSeryUnwatch($id)
+    public function createVaultMarketShareSeryUnwatch($id, $create_vault_market_share_sery_unwatch_request = null)
     {
-        list($response) = $this->createVaultMarketShareSeryUnwatchWithHttpInfo($id);
+        list($response) = $this->createVaultMarketShareSeryUnwatchWithHttpInfo($id, $create_vault_market_share_sery_unwatch_request);
         return $response;
     }
 
@@ -83672,14 +84310,15 @@ class VaultMarketsApi
      * Stop being told about a drop (&#x60;kind&#x60; notify) or leave its waitlist (&#x60;kind&#x60; waitlist).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryUnwatchRequest $create_vault_market_share_sery_unwatch_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketShareSeryWatchResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketShareSeryUnwatchWithHttpInfo($id)
+    public function createVaultMarketShareSeryUnwatchWithHttpInfo($id, $create_vault_market_share_sery_unwatch_request = null)
     {
-        $request = $this->createVaultMarketShareSeryUnwatchRequest($id);
+        $request = $this->createVaultMarketShareSeryUnwatchRequest($id, $create_vault_market_share_sery_unwatch_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -83885,13 +84524,14 @@ class VaultMarketsApi
      * Stop being told about a drop (&#x60;kind&#x60; notify) or leave its waitlist (&#x60;kind&#x60; waitlist).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryUnwatchRequest $create_vault_market_share_sery_unwatch_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSeryUnwatchAsync($id)
+    public function createVaultMarketShareSeryUnwatchAsync($id, $create_vault_market_share_sery_unwatch_request = null)
     {
-        return $this->createVaultMarketShareSeryUnwatchAsyncWithHttpInfo($id)
+        return $this->createVaultMarketShareSeryUnwatchAsyncWithHttpInfo($id, $create_vault_market_share_sery_unwatch_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -83905,14 +84545,15 @@ class VaultMarketsApi
      * Stop being told about a drop (&#x60;kind&#x60; notify) or leave its waitlist (&#x60;kind&#x60; waitlist).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryUnwatchRequest $create_vault_market_share_sery_unwatch_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSeryUnwatchAsyncWithHttpInfo($id)
+    public function createVaultMarketShareSeryUnwatchAsyncWithHttpInfo($id, $create_vault_market_share_sery_unwatch_request = null)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketShareSeryWatchResponse';
-        $request = $this->createVaultMarketShareSeryUnwatchRequest($id);
+        $request = $this->createVaultMarketShareSeryUnwatchRequest($id, $create_vault_market_share_sery_unwatch_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -83951,11 +84592,12 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketShareSeryUnwatch'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryUnwatchRequest $create_vault_market_share_sery_unwatch_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketShareSeryUnwatchRequest($id)
+    public function createVaultMarketShareSeryUnwatchRequest($id, $create_vault_market_share_sery_unwatch_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -83990,12 +84632,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_share_sery_unwatch_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_share_sery_unwatch_request));
+            } else {
+                $httpBody = $create_vault_market_share_sery_unwatch_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -84050,14 +84698,15 @@ class VaultMarketsApi
      * Post an update on your own item’s series (you are its originator): &#x60;kind&#x60; story, provenance, condition, appraisal, exhibition or event, a &#x60;title&#x60;, a &#x60;body&#x60;, an optional https &#x60;mediaUrl&#x60;, &#x60;holdersOnly&#x60;. Holders are told.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryUpdateRequest $create_vault_market_share_sery_update_request create_vault_market_share_sery_update_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\IdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketShareSeryUpdate($id)
+    public function createVaultMarketShareSeryUpdate($id, $create_vault_market_share_sery_update_request)
     {
-        list($response) = $this->createVaultMarketShareSeryUpdateWithHttpInfo($id);
+        list($response) = $this->createVaultMarketShareSeryUpdateWithHttpInfo($id, $create_vault_market_share_sery_update_request);
         return $response;
     }
 
@@ -84067,14 +84716,15 @@ class VaultMarketsApi
      * Post an update on your own item’s series (you are its originator): &#x60;kind&#x60; story, provenance, condition, appraisal, exhibition or event, a &#x60;title&#x60;, a &#x60;body&#x60;, an optional https &#x60;mediaUrl&#x60;, &#x60;holdersOnly&#x60;. Holders are told.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryUpdateRequest $create_vault_market_share_sery_update_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\IdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketShareSeryUpdateWithHttpInfo($id)
+    public function createVaultMarketShareSeryUpdateWithHttpInfo($id, $create_vault_market_share_sery_update_request)
     {
-        $request = $this->createVaultMarketShareSeryUpdateRequest($id);
+        $request = $this->createVaultMarketShareSeryUpdateRequest($id, $create_vault_market_share_sery_update_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -84280,13 +84930,14 @@ class VaultMarketsApi
      * Post an update on your own item’s series (you are its originator): &#x60;kind&#x60; story, provenance, condition, appraisal, exhibition or event, a &#x60;title&#x60;, a &#x60;body&#x60;, an optional https &#x60;mediaUrl&#x60;, &#x60;holdersOnly&#x60;. Holders are told.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryUpdateRequest $create_vault_market_share_sery_update_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSeryUpdateAsync($id)
+    public function createVaultMarketShareSeryUpdateAsync($id, $create_vault_market_share_sery_update_request)
     {
-        return $this->createVaultMarketShareSeryUpdateAsyncWithHttpInfo($id)
+        return $this->createVaultMarketShareSeryUpdateAsyncWithHttpInfo($id, $create_vault_market_share_sery_update_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -84300,14 +84951,15 @@ class VaultMarketsApi
      * Post an update on your own item’s series (you are its originator): &#x60;kind&#x60; story, provenance, condition, appraisal, exhibition or event, a &#x60;title&#x60;, a &#x60;body&#x60;, an optional https &#x60;mediaUrl&#x60;, &#x60;holdersOnly&#x60;. Holders are told.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryUpdateRequest $create_vault_market_share_sery_update_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSeryUpdateAsyncWithHttpInfo($id)
+    public function createVaultMarketShareSeryUpdateAsyncWithHttpInfo($id, $create_vault_market_share_sery_update_request)
     {
         $returnType = '\Crossly\Model\Common\IdResponse';
-        $request = $this->createVaultMarketShareSeryUpdateRequest($id);
+        $request = $this->createVaultMarketShareSeryUpdateRequest($id, $create_vault_market_share_sery_update_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -84346,16 +84998,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketShareSeryUpdate'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryUpdateRequest $create_vault_market_share_sery_update_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketShareSeryUpdateRequest($id)
+    public function createVaultMarketShareSeryUpdateRequest($id, $create_vault_market_share_sery_update_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultMarketShareSeryUpdate'
+            );
+        }
+        // verify the required parameter 'create_vault_market_share_sery_update_request' is set
+        if ($create_vault_market_share_sery_update_request === null || (is_array($create_vault_market_share_sery_update_request) && count($create_vault_market_share_sery_update_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_share_sery_update_request when calling createVaultMarketShareSeryUpdate'
             );
         }
 
@@ -84385,12 +85044,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_share_sery_update_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_share_sery_update_request));
+            } else {
+                $httpBody = $create_vault_market_share_sery_update_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -84445,14 +85110,15 @@ class VaultMarketsApi
      * Ask to be told about a drop (&#x60;kind&#x60; notify: when your early access opens and when it opens to everyone) or join the waitlist of a sold-out first-come offering (&#x60;kind&#x60; waitlist, with the &#x60;shares&#x60; you want).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryWatchRequest $create_vault_market_share_sery_watch_request create_vault_market_share_sery_watch_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketShareSeryWatchResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketShareSeryWatch($id)
+    public function createVaultMarketShareSeryWatch($id, $create_vault_market_share_sery_watch_request)
     {
-        list($response) = $this->createVaultMarketShareSeryWatchWithHttpInfo($id);
+        list($response) = $this->createVaultMarketShareSeryWatchWithHttpInfo($id, $create_vault_market_share_sery_watch_request);
         return $response;
     }
 
@@ -84462,14 +85128,15 @@ class VaultMarketsApi
      * Ask to be told about a drop (&#x60;kind&#x60; notify: when your early access opens and when it opens to everyone) or join the waitlist of a sold-out first-come offering (&#x60;kind&#x60; waitlist, with the &#x60;shares&#x60; you want).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryWatchRequest $create_vault_market_share_sery_watch_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketShareSeryWatchResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketShareSeryWatchWithHttpInfo($id)
+    public function createVaultMarketShareSeryWatchWithHttpInfo($id, $create_vault_market_share_sery_watch_request)
     {
-        $request = $this->createVaultMarketShareSeryWatchRequest($id);
+        $request = $this->createVaultMarketShareSeryWatchRequest($id, $create_vault_market_share_sery_watch_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -84675,13 +85342,14 @@ class VaultMarketsApi
      * Ask to be told about a drop (&#x60;kind&#x60; notify: when your early access opens and when it opens to everyone) or join the waitlist of a sold-out first-come offering (&#x60;kind&#x60; waitlist, with the &#x60;shares&#x60; you want).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryWatchRequest $create_vault_market_share_sery_watch_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSeryWatchAsync($id)
+    public function createVaultMarketShareSeryWatchAsync($id, $create_vault_market_share_sery_watch_request)
     {
-        return $this->createVaultMarketShareSeryWatchAsyncWithHttpInfo($id)
+        return $this->createVaultMarketShareSeryWatchAsyncWithHttpInfo($id, $create_vault_market_share_sery_watch_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -84695,14 +85363,15 @@ class VaultMarketsApi
      * Ask to be told about a drop (&#x60;kind&#x60; notify: when your early access opens and when it opens to everyone) or join the waitlist of a sold-out first-come offering (&#x60;kind&#x60; waitlist, with the &#x60;shares&#x60; you want).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryWatchRequest $create_vault_market_share_sery_watch_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareSeryWatchAsyncWithHttpInfo($id)
+    public function createVaultMarketShareSeryWatchAsyncWithHttpInfo($id, $create_vault_market_share_sery_watch_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketShareSeryWatchResponse';
-        $request = $this->createVaultMarketShareSeryWatchRequest($id);
+        $request = $this->createVaultMarketShareSeryWatchRequest($id, $create_vault_market_share_sery_watch_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -84741,16 +85410,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketShareSeryWatch'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareSeryWatchRequest $create_vault_market_share_sery_watch_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketShareSeryWatchRequest($id)
+    public function createVaultMarketShareSeryWatchRequest($id, $create_vault_market_share_sery_watch_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultMarketShareSeryWatch'
+            );
+        }
+        // verify the required parameter 'create_vault_market_share_sery_watch_request' is set
+        if ($create_vault_market_share_sery_watch_request === null || (is_array($create_vault_market_share_sery_watch_request) && count($create_vault_market_share_sery_watch_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_share_sery_watch_request when calling createVaultMarketShareSeryWatch'
             );
         }
 
@@ -84780,12 +85456,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_share_sery_watch_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_share_sery_watch_request));
+            } else {
+                $httpBody = $create_vault_market_share_sery_watch_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -85630,14 +86312,15 @@ class VaultMarketsApi
      * Book a place on a viewing day (shareholders only), with up to the day’s &#x60;guests&#x60;. Bookings close a day before; booking again changes your guests.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareViewingBookRequest $create_vault_market_share_viewing_book_request create_vault_market_share_viewing_book_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketShareViewingBookResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketShareViewingBook($id)
+    public function createVaultMarketShareViewingBook($id, $create_vault_market_share_viewing_book_request = null)
     {
-        list($response) = $this->createVaultMarketShareViewingBookWithHttpInfo($id);
+        list($response) = $this->createVaultMarketShareViewingBookWithHttpInfo($id, $create_vault_market_share_viewing_book_request);
         return $response;
     }
 
@@ -85647,14 +86330,15 @@ class VaultMarketsApi
      * Book a place on a viewing day (shareholders only), with up to the day’s &#x60;guests&#x60;. Bookings close a day before; booking again changes your guests.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareViewingBookRequest $create_vault_market_share_viewing_book_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketShareViewingBookResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketShareViewingBookWithHttpInfo($id)
+    public function createVaultMarketShareViewingBookWithHttpInfo($id, $create_vault_market_share_viewing_book_request = null)
     {
-        $request = $this->createVaultMarketShareViewingBookRequest($id);
+        $request = $this->createVaultMarketShareViewingBookRequest($id, $create_vault_market_share_viewing_book_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -85860,13 +86544,14 @@ class VaultMarketsApi
      * Book a place on a viewing day (shareholders only), with up to the day’s &#x60;guests&#x60;. Bookings close a day before; booking again changes your guests.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareViewingBookRequest $create_vault_market_share_viewing_book_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareViewingBookAsync($id)
+    public function createVaultMarketShareViewingBookAsync($id, $create_vault_market_share_viewing_book_request = null)
     {
-        return $this->createVaultMarketShareViewingBookAsyncWithHttpInfo($id)
+        return $this->createVaultMarketShareViewingBookAsyncWithHttpInfo($id, $create_vault_market_share_viewing_book_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -85880,14 +86565,15 @@ class VaultMarketsApi
      * Book a place on a viewing day (shareholders only), with up to the day’s &#x60;guests&#x60;. Bookings close a day before; booking again changes your guests.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareViewingBookRequest $create_vault_market_share_viewing_book_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketShareViewingBookAsyncWithHttpInfo($id)
+    public function createVaultMarketShareViewingBookAsyncWithHttpInfo($id, $create_vault_market_share_viewing_book_request = null)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketShareViewingBookResponse';
-        $request = $this->createVaultMarketShareViewingBookRequest($id);
+        $request = $this->createVaultMarketShareViewingBookRequest($id, $create_vault_market_share_viewing_book_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -85926,11 +86612,12 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketShareViewingBook'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketShareViewingBookRequest $create_vault_market_share_viewing_book_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketShareViewingBookRequest($id)
+    public function createVaultMarketShareViewingBookRequest($id, $create_vault_market_share_viewing_book_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -85965,12 +86652,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_share_viewing_book_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_share_viewing_book_request));
+            } else {
+                $httpBody = $create_vault_market_share_viewing_book_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -86796,14 +87489,15 @@ class VaultMarketsApi
      * Buy a box&#39;s prepaid label again after it failed (for example once a ship-from address is saved). A box that has a label keeps it.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSupplyBatchLabelRequest $create_vault_market_supply_batch_label_request create_vault_market_supply_batch_label_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\GetVaultMarketSupplyBatchResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketSupplyBatchLabel($id)
+    public function createVaultMarketSupplyBatchLabel($id, $create_vault_market_supply_batch_label_request = null)
     {
-        list($response) = $this->createVaultMarketSupplyBatchLabelWithHttpInfo($id);
+        list($response) = $this->createVaultMarketSupplyBatchLabelWithHttpInfo($id, $create_vault_market_supply_batch_label_request);
         return $response;
     }
 
@@ -86813,14 +87507,15 @@ class VaultMarketsApi
      * Buy a box&#39;s prepaid label again after it failed (for example once a ship-from address is saved). A box that has a label keeps it.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSupplyBatchLabelRequest $create_vault_market_supply_batch_label_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\GetVaultMarketSupplyBatchResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketSupplyBatchLabelWithHttpInfo($id)
+    public function createVaultMarketSupplyBatchLabelWithHttpInfo($id, $create_vault_market_supply_batch_label_request = null)
     {
-        $request = $this->createVaultMarketSupplyBatchLabelRequest($id);
+        $request = $this->createVaultMarketSupplyBatchLabelRequest($id, $create_vault_market_supply_batch_label_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -87026,13 +87721,14 @@ class VaultMarketsApi
      * Buy a box&#39;s prepaid label again after it failed (for example once a ship-from address is saved). A box that has a label keeps it.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSupplyBatchLabelRequest $create_vault_market_supply_batch_label_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketSupplyBatchLabelAsync($id)
+    public function createVaultMarketSupplyBatchLabelAsync($id, $create_vault_market_supply_batch_label_request = null)
     {
-        return $this->createVaultMarketSupplyBatchLabelAsyncWithHttpInfo($id)
+        return $this->createVaultMarketSupplyBatchLabelAsyncWithHttpInfo($id, $create_vault_market_supply_batch_label_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -87046,14 +87742,15 @@ class VaultMarketsApi
      * Buy a box&#39;s prepaid label again after it failed (for example once a ship-from address is saved). A box that has a label keeps it.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSupplyBatchLabelRequest $create_vault_market_supply_batch_label_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketSupplyBatchLabelAsyncWithHttpInfo($id)
+    public function createVaultMarketSupplyBatchLabelAsyncWithHttpInfo($id, $create_vault_market_supply_batch_label_request = null)
     {
         $returnType = '\Crossly\Model\Vault\GetVaultMarketSupplyBatchResponse';
-        $request = $this->createVaultMarketSupplyBatchLabelRequest($id);
+        $request = $this->createVaultMarketSupplyBatchLabelRequest($id, $create_vault_market_supply_batch_label_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -87092,11 +87789,12 @@ class VaultMarketsApi
      * Create request for operation 'createVaultMarketSupplyBatchLabel'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSupplyBatchLabelRequest $create_vault_market_supply_batch_label_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketSupplyBatchLabelRequest($id)
+    public function createVaultMarketSupplyBatchLabelRequest($id, $create_vault_market_supply_batch_label_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -87131,12 +87829,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_supply_batch_label_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_supply_batch_label_request));
+            } else {
+                $httpBody = $create_vault_market_supply_batch_label_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -87585,14 +88289,15 @@ class VaultMarketsApi
      *
      * Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSupplySendRequest $create_vault_market_supply_send_request create_vault_market_supply_send_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketSupplySendResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketSupplySend()
+    public function createVaultMarketSupplySend($create_vault_market_supply_send_request)
     {
-        list($response) = $this->createVaultMarketSupplySendWithHttpInfo();
+        list($response) = $this->createVaultMarketSupplySendWithHttpInfo($create_vault_market_supply_send_request);
         return $response;
     }
 
@@ -87601,14 +88306,15 @@ class VaultMarketsApi
      *
      * Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSupplySendRequest $create_vault_market_supply_send_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketSupplySendResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketSupplySendWithHttpInfo()
+    public function createVaultMarketSupplySendWithHttpInfo($create_vault_market_supply_send_request)
     {
-        $request = $this->createVaultMarketSupplySendRequest();
+        $request = $this->createVaultMarketSupplySendRequest($create_vault_market_supply_send_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -87813,13 +88519,14 @@ class VaultMarketsApi
      *
      * Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSupplySendRequest $create_vault_market_supply_send_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketSupplySendAsync()
+    public function createVaultMarketSupplySendAsync($create_vault_market_supply_send_request)
     {
-        return $this->createVaultMarketSupplySendAsyncWithHttpInfo()
+        return $this->createVaultMarketSupplySendAsyncWithHttpInfo($create_vault_market_supply_send_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -87832,14 +88539,15 @@ class VaultMarketsApi
      *
      * Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSupplySendRequest $create_vault_market_supply_send_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketSupplySendAsyncWithHttpInfo()
+    public function createVaultMarketSupplySendAsyncWithHttpInfo($create_vault_market_supply_send_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketSupplySendResponse';
-        $request = $this->createVaultMarketSupplySendRequest();
+        $request = $this->createVaultMarketSupplySendRequest($create_vault_market_supply_send_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -87877,12 +88585,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketSupplySend'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSupplySendRequest $create_vault_market_supply_send_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketSupplySendRequest()
+    public function createVaultMarketSupplySendRequest($create_vault_market_supply_send_request)
     {
+        // verify the required parameter 'create_vault_market_supply_send_request' is set
+        if ($create_vault_market_supply_send_request === null || (is_array($create_vault_market_supply_send_request) && count($create_vault_market_supply_send_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_supply_send_request when calling createVaultMarketSupplySend'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/supply/send';
         $formParams = [];
@@ -87902,12 +88617,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_supply_send_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_supply_send_request));
+            } else {
+                $httpBody = $create_vault_market_supply_send_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -87961,14 +88682,15 @@ class VaultMarketsApi
      *
      * Send inventory items to the vault: &#x60;method: label&#x60; (one box on a prepaid label) or &#x60;dropoff&#x60; at a partner (&#x60;partnerId&#x60;, from the finder; you get a counter code). Each item can carry its declared value; &#x60;insured&#x60; insures the box for it.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSupplySendInRequest $create_vault_market_supply_send_in_request create_vault_market_supply_send_in_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketSupplySendInResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketSupplySendIn()
+    public function createVaultMarketSupplySendIn($create_vault_market_supply_send_in_request)
     {
-        list($response) = $this->createVaultMarketSupplySendInWithHttpInfo();
+        list($response) = $this->createVaultMarketSupplySendInWithHttpInfo($create_vault_market_supply_send_in_request);
         return $response;
     }
 
@@ -87977,14 +88699,15 @@ class VaultMarketsApi
      *
      * Send inventory items to the vault: &#x60;method: label&#x60; (one box on a prepaid label) or &#x60;dropoff&#x60; at a partner (&#x60;partnerId&#x60;, from the finder; you get a counter code). Each item can carry its declared value; &#x60;insured&#x60; insures the box for it.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSupplySendInRequest $create_vault_market_supply_send_in_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketSupplySendInResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketSupplySendInWithHttpInfo()
+    public function createVaultMarketSupplySendInWithHttpInfo($create_vault_market_supply_send_in_request)
     {
-        $request = $this->createVaultMarketSupplySendInRequest();
+        $request = $this->createVaultMarketSupplySendInRequest($create_vault_market_supply_send_in_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -88189,13 +88912,14 @@ class VaultMarketsApi
      *
      * Send inventory items to the vault: &#x60;method: label&#x60; (one box on a prepaid label) or &#x60;dropoff&#x60; at a partner (&#x60;partnerId&#x60;, from the finder; you get a counter code). Each item can carry its declared value; &#x60;insured&#x60; insures the box for it.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSupplySendInRequest $create_vault_market_supply_send_in_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketSupplySendInAsync()
+    public function createVaultMarketSupplySendInAsync($create_vault_market_supply_send_in_request)
     {
-        return $this->createVaultMarketSupplySendInAsyncWithHttpInfo()
+        return $this->createVaultMarketSupplySendInAsyncWithHttpInfo($create_vault_market_supply_send_in_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -88208,14 +88932,15 @@ class VaultMarketsApi
      *
      * Send inventory items to the vault: &#x60;method: label&#x60; (one box on a prepaid label) or &#x60;dropoff&#x60; at a partner (&#x60;partnerId&#x60;, from the finder; you get a counter code). Each item can carry its declared value; &#x60;insured&#x60; insures the box for it.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSupplySendInRequest $create_vault_market_supply_send_in_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketSupplySendInAsyncWithHttpInfo()
+    public function createVaultMarketSupplySendInAsyncWithHttpInfo($create_vault_market_supply_send_in_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketSupplySendInResponse';
-        $request = $this->createVaultMarketSupplySendInRequest();
+        $request = $this->createVaultMarketSupplySendInRequest($create_vault_market_supply_send_in_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -88253,12 +88978,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketSupplySendIn'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketSupplySendInRequest $create_vault_market_supply_send_in_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketSupplySendInRequest()
+    public function createVaultMarketSupplySendInRequest($create_vault_market_supply_send_in_request)
     {
+        // verify the required parameter 'create_vault_market_supply_send_in_request' is set
+        if ($create_vault_market_supply_send_in_request === null || (is_array($create_vault_market_supply_send_in_request) && count($create_vault_market_supply_send_in_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_supply_send_in_request when calling createVaultMarketSupplySendIn'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/supply/send-in';
         $formParams = [];
@@ -88278,12 +89010,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_supply_send_in_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_supply_send_in_request));
+            } else {
+                $httpBody = $create_vault_market_supply_send_in_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -91835,14 +92573,15 @@ class VaultMarketsApi
      *
      * Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketValuationStatementRequest $create_vault_market_valuation_statement_request create_vault_market_valuation_statement_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketValuationStatementResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketValuationStatement()
+    public function createVaultMarketValuationStatement($create_vault_market_valuation_statement_request)
     {
-        list($response) = $this->createVaultMarketValuationStatementWithHttpInfo();
+        list($response) = $this->createVaultMarketValuationStatementWithHttpInfo($create_vault_market_valuation_statement_request);
         return $response;
     }
 
@@ -91851,14 +92590,15 @@ class VaultMarketsApi
      *
      * Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketValuationStatementRequest $create_vault_market_valuation_statement_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketValuationStatementResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketValuationStatementWithHttpInfo()
+    public function createVaultMarketValuationStatementWithHttpInfo($create_vault_market_valuation_statement_request)
     {
-        $request = $this->createVaultMarketValuationStatementRequest();
+        $request = $this->createVaultMarketValuationStatementRequest($create_vault_market_valuation_statement_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -92063,13 +92803,14 @@ class VaultMarketsApi
      *
      * Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketValuationStatementRequest $create_vault_market_valuation_statement_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketValuationStatementAsync()
+    public function createVaultMarketValuationStatementAsync($create_vault_market_valuation_statement_request)
     {
-        return $this->createVaultMarketValuationStatementAsyncWithHttpInfo()
+        return $this->createVaultMarketValuationStatementAsyncWithHttpInfo($create_vault_market_valuation_statement_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -92082,14 +92823,15 @@ class VaultMarketsApi
      *
      * Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketValuationStatementRequest $create_vault_market_valuation_statement_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketValuationStatementAsyncWithHttpInfo()
+    public function createVaultMarketValuationStatementAsyncWithHttpInfo($create_vault_market_valuation_statement_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketValuationStatementResponse';
-        $request = $this->createVaultMarketValuationStatementRequest();
+        $request = $this->createVaultMarketValuationStatementRequest($create_vault_market_valuation_statement_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -92127,12 +92869,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketValuationStatement'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketValuationStatementRequest $create_vault_market_valuation_statement_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketValuationStatementRequest()
+    public function createVaultMarketValuationStatementRequest($create_vault_market_valuation_statement_request)
     {
+        // verify the required parameter 'create_vault_market_valuation_statement_request' is set
+        if ($create_vault_market_valuation_statement_request === null || (is_array($create_vault_market_valuation_statement_request) && count($create_vault_market_valuation_statement_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_market_valuation_statement_request when calling createVaultMarketValuationStatement'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/valuation-statements';
         $formParams = [];
@@ -92152,12 +92901,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_valuation_statement_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_valuation_statement_request));
+            } else {
+                $httpBody = $create_vault_market_valuation_statement_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -92587,14 +93342,15 @@ class VaultMarketsApi
      *
      * Mint a widget token for one phone (&#x60;deviceName&#x60;, &#x60;installId&#x60;); minting again with the same pair replaces that phone token. The token reads the widget summary and nothing else, and is returned once. At most five phones.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketWidgetTokenRequest $create_vault_market_widget_token_request create_vault_market_widget_token_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketWidgetTokenResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketWidgetToken()
+    public function createVaultMarketWidgetToken($create_vault_market_widget_token_request = null)
     {
-        list($response) = $this->createVaultMarketWidgetTokenWithHttpInfo();
+        list($response) = $this->createVaultMarketWidgetTokenWithHttpInfo($create_vault_market_widget_token_request);
         return $response;
     }
 
@@ -92603,14 +93359,15 @@ class VaultMarketsApi
      *
      * Mint a widget token for one phone (&#x60;deviceName&#x60;, &#x60;installId&#x60;); minting again with the same pair replaces that phone token. The token reads the widget summary and nothing else, and is returned once. At most five phones.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketWidgetTokenRequest $create_vault_market_widget_token_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketWidgetTokenResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketWidgetTokenWithHttpInfo()
+    public function createVaultMarketWidgetTokenWithHttpInfo($create_vault_market_widget_token_request = null)
     {
-        $request = $this->createVaultMarketWidgetTokenRequest();
+        $request = $this->createVaultMarketWidgetTokenRequest($create_vault_market_widget_token_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -92815,13 +93572,14 @@ class VaultMarketsApi
      *
      * Mint a widget token for one phone (&#x60;deviceName&#x60;, &#x60;installId&#x60;); minting again with the same pair replaces that phone token. The token reads the widget summary and nothing else, and is returned once. At most five phones.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketWidgetTokenRequest $create_vault_market_widget_token_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketWidgetTokenAsync()
+    public function createVaultMarketWidgetTokenAsync($create_vault_market_widget_token_request = null)
     {
-        return $this->createVaultMarketWidgetTokenAsyncWithHttpInfo()
+        return $this->createVaultMarketWidgetTokenAsyncWithHttpInfo($create_vault_market_widget_token_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -92834,14 +93592,15 @@ class VaultMarketsApi
      *
      * Mint a widget token for one phone (&#x60;deviceName&#x60;, &#x60;installId&#x60;); minting again with the same pair replaces that phone token. The token reads the widget summary and nothing else, and is returned once. At most five phones.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketWidgetTokenRequest $create_vault_market_widget_token_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketWidgetTokenAsyncWithHttpInfo()
+    public function createVaultMarketWidgetTokenAsyncWithHttpInfo($create_vault_market_widget_token_request = null)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketWidgetTokenResponse';
-        $request = $this->createVaultMarketWidgetTokenRequest();
+        $request = $this->createVaultMarketWidgetTokenRequest($create_vault_market_widget_token_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -92879,11 +93638,12 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultMarketWidgetToken'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketWidgetTokenRequest $create_vault_market_widget_token_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketWidgetTokenRequest()
+    public function createVaultMarketWidgetTokenRequest($create_vault_market_widget_token_request = null)
     {
 
         $resourcePath = '/v1/vault-markets/widget/tokens';
@@ -92904,12 +93664,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_widget_token_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_widget_token_request));
+            } else {
+                $httpBody = $create_vault_market_widget_token_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -92964,14 +93730,15 @@ class VaultMarketsApi
      * After your wallet sent the export: read the chain and mark the token live once its one token exists. Pass the &#x60;signature&#x60; your wallet returned to record it (kept only if it landed).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenConfirmRequest $create_vault_receipt_token_confirm_request create_vault_receipt_token_confirm_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultReceiptTokenConfirmResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultReceiptTokenConfirm($id)
+    public function createVaultReceiptTokenConfirm($id, $create_vault_receipt_token_confirm_request = null)
     {
-        list($response) = $this->createVaultReceiptTokenConfirmWithHttpInfo($id);
+        list($response) = $this->createVaultReceiptTokenConfirmWithHttpInfo($id, $create_vault_receipt_token_confirm_request);
         return $response;
     }
 
@@ -92981,14 +93748,15 @@ class VaultMarketsApi
      * After your wallet sent the export: read the chain and mark the token live once its one token exists. Pass the &#x60;signature&#x60; your wallet returned to record it (kept only if it landed).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenConfirmRequest $create_vault_receipt_token_confirm_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultReceiptTokenConfirmResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultReceiptTokenConfirmWithHttpInfo($id)
+    public function createVaultReceiptTokenConfirmWithHttpInfo($id, $create_vault_receipt_token_confirm_request = null)
     {
-        $request = $this->createVaultReceiptTokenConfirmRequest($id);
+        $request = $this->createVaultReceiptTokenConfirmRequest($id, $create_vault_receipt_token_confirm_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -93194,13 +93962,14 @@ class VaultMarketsApi
      * After your wallet sent the export: read the chain and mark the token live once its one token exists. Pass the &#x60;signature&#x60; your wallet returned to record it (kept only if it landed).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenConfirmRequest $create_vault_receipt_token_confirm_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultReceiptTokenConfirmAsync($id)
+    public function createVaultReceiptTokenConfirmAsync($id, $create_vault_receipt_token_confirm_request = null)
     {
-        return $this->createVaultReceiptTokenConfirmAsyncWithHttpInfo($id)
+        return $this->createVaultReceiptTokenConfirmAsyncWithHttpInfo($id, $create_vault_receipt_token_confirm_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -93214,14 +93983,15 @@ class VaultMarketsApi
      * After your wallet sent the export: read the chain and mark the token live once its one token exists. Pass the &#x60;signature&#x60; your wallet returned to record it (kept only if it landed).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenConfirmRequest $create_vault_receipt_token_confirm_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultReceiptTokenConfirmAsyncWithHttpInfo($id)
+    public function createVaultReceiptTokenConfirmAsyncWithHttpInfo($id, $create_vault_receipt_token_confirm_request = null)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultReceiptTokenConfirmResponse';
-        $request = $this->createVaultReceiptTokenConfirmRequest($id);
+        $request = $this->createVaultReceiptTokenConfirmRequest($id, $create_vault_receipt_token_confirm_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -93260,11 +94030,12 @@ class VaultMarketsApi
      * Create request for operation 'createVaultReceiptTokenConfirm'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenConfirmRequest $create_vault_receipt_token_confirm_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultReceiptTokenConfirmRequest($id)
+    public function createVaultReceiptTokenConfirmRequest($id, $create_vault_receipt_token_confirm_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -93299,12 +94070,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_receipt_token_confirm_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_receipt_token_confirm_request));
+            } else {
+                $httpBody = $create_vault_receipt_token_confirm_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -93358,14 +94135,15 @@ class VaultMarketsApi
      *
      * Send one unit (&#x60;vaultItemId&#x60;) warehouse receipt to one of your verified Solana wallets (&#x60;wallet&#x60;) as a token, accepting the current terms (&#x60;acceptTerms&#x60;). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenExportRequest $create_vault_receipt_token_export_request create_vault_receipt_token_export_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultReceiptTokenExportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultReceiptTokenExport()
+    public function createVaultReceiptTokenExport($create_vault_receipt_token_export_request)
     {
-        list($response) = $this->createVaultReceiptTokenExportWithHttpInfo();
+        list($response) = $this->createVaultReceiptTokenExportWithHttpInfo($create_vault_receipt_token_export_request);
         return $response;
     }
 
@@ -93374,14 +94152,15 @@ class VaultMarketsApi
      *
      * Send one unit (&#x60;vaultItemId&#x60;) warehouse receipt to one of your verified Solana wallets (&#x60;wallet&#x60;) as a token, accepting the current terms (&#x60;acceptTerms&#x60;). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenExportRequest $create_vault_receipt_token_export_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultReceiptTokenExportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultReceiptTokenExportWithHttpInfo()
+    public function createVaultReceiptTokenExportWithHttpInfo($create_vault_receipt_token_export_request)
     {
-        $request = $this->createVaultReceiptTokenExportRequest();
+        $request = $this->createVaultReceiptTokenExportRequest($create_vault_receipt_token_export_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -93586,13 +94365,14 @@ class VaultMarketsApi
      *
      * Send one unit (&#x60;vaultItemId&#x60;) warehouse receipt to one of your verified Solana wallets (&#x60;wallet&#x60;) as a token, accepting the current terms (&#x60;acceptTerms&#x60;). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenExportRequest $create_vault_receipt_token_export_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultReceiptTokenExportAsync()
+    public function createVaultReceiptTokenExportAsync($create_vault_receipt_token_export_request)
     {
-        return $this->createVaultReceiptTokenExportAsyncWithHttpInfo()
+        return $this->createVaultReceiptTokenExportAsyncWithHttpInfo($create_vault_receipt_token_export_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -93605,14 +94385,15 @@ class VaultMarketsApi
      *
      * Send one unit (&#x60;vaultItemId&#x60;) warehouse receipt to one of your verified Solana wallets (&#x60;wallet&#x60;) as a token, accepting the current terms (&#x60;acceptTerms&#x60;). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenExportRequest $create_vault_receipt_token_export_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultReceiptTokenExportAsyncWithHttpInfo()
+    public function createVaultReceiptTokenExportAsyncWithHttpInfo($create_vault_receipt_token_export_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultReceiptTokenExportResponse';
-        $request = $this->createVaultReceiptTokenExportRequest();
+        $request = $this->createVaultReceiptTokenExportRequest($create_vault_receipt_token_export_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -93650,12 +94431,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultReceiptTokenExport'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenExportRequest $create_vault_receipt_token_export_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultReceiptTokenExportRequest()
+    public function createVaultReceiptTokenExportRequest($create_vault_receipt_token_export_request)
     {
+        // verify the required parameter 'create_vault_receipt_token_export_request' is set
+        if ($create_vault_receipt_token_export_request === null || (is_array($create_vault_receipt_token_export_request) && count($create_vault_receipt_token_export_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_receipt_token_export_request when calling createVaultReceiptTokenExport'
+            );
+        }
 
         $resourcePath = '/v1/vault/receipt-tokens/export';
         $formParams = [];
@@ -93675,12 +94463,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_receipt_token_export_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_receipt_token_export_request));
+            } else {
+                $httpBody = $create_vault_receipt_token_export_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -93735,14 +94529,15 @@ class VaultMarketsApi
      * Redeem a receipt token held in one of your verified Solana wallets (&#x60;wallet&#x60;): returns an unsigned base64 burn your wallet signs and sends (it also closes the token account and returns its rent to you). Once it lands, call redeem/confirm and the unit is yours in the vault. Refused while the token is frozen.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemRequest $create_vault_receipt_token_redeem_request create_vault_receipt_token_redeem_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultReceiptTokenRedeem($id)
+    public function createVaultReceiptTokenRedeem($id, $create_vault_receipt_token_redeem_request)
     {
-        list($response) = $this->createVaultReceiptTokenRedeemWithHttpInfo($id);
+        list($response) = $this->createVaultReceiptTokenRedeemWithHttpInfo($id, $create_vault_receipt_token_redeem_request);
         return $response;
     }
 
@@ -93752,14 +94547,15 @@ class VaultMarketsApi
      * Redeem a receipt token held in one of your verified Solana wallets (&#x60;wallet&#x60;): returns an unsigned base64 burn your wallet signs and sends (it also closes the token account and returns its rent to you). Once it lands, call redeem/confirm and the unit is yours in the vault. Refused while the token is frozen.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemRequest $create_vault_receipt_token_redeem_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultReceiptTokenRedeemWithHttpInfo($id)
+    public function createVaultReceiptTokenRedeemWithHttpInfo($id, $create_vault_receipt_token_redeem_request)
     {
-        $request = $this->createVaultReceiptTokenRedeemRequest($id);
+        $request = $this->createVaultReceiptTokenRedeemRequest($id, $create_vault_receipt_token_redeem_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -93965,13 +94761,14 @@ class VaultMarketsApi
      * Redeem a receipt token held in one of your verified Solana wallets (&#x60;wallet&#x60;): returns an unsigned base64 burn your wallet signs and sends (it also closes the token account and returns its rent to you). Once it lands, call redeem/confirm and the unit is yours in the vault. Refused while the token is frozen.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemRequest $create_vault_receipt_token_redeem_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultReceiptTokenRedeemAsync($id)
+    public function createVaultReceiptTokenRedeemAsync($id, $create_vault_receipt_token_redeem_request)
     {
-        return $this->createVaultReceiptTokenRedeemAsyncWithHttpInfo($id)
+        return $this->createVaultReceiptTokenRedeemAsyncWithHttpInfo($id, $create_vault_receipt_token_redeem_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -93985,14 +94782,15 @@ class VaultMarketsApi
      * Redeem a receipt token held in one of your verified Solana wallets (&#x60;wallet&#x60;): returns an unsigned base64 burn your wallet signs and sends (it also closes the token account and returns its rent to you). Once it lands, call redeem/confirm and the unit is yours in the vault. Refused while the token is frozen.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemRequest $create_vault_receipt_token_redeem_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultReceiptTokenRedeemAsyncWithHttpInfo($id)
+    public function createVaultReceiptTokenRedeemAsyncWithHttpInfo($id, $create_vault_receipt_token_redeem_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultReceiptTokenRedeemResponse';
-        $request = $this->createVaultReceiptTokenRedeemRequest($id);
+        $request = $this->createVaultReceiptTokenRedeemRequest($id, $create_vault_receipt_token_redeem_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -94031,16 +94829,23 @@ class VaultMarketsApi
      * Create request for operation 'createVaultReceiptTokenRedeem'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemRequest $create_vault_receipt_token_redeem_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultReceiptTokenRedeemRequest($id)
+    public function createVaultReceiptTokenRedeemRequest($id, $create_vault_receipt_token_redeem_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createVaultReceiptTokenRedeem'
+            );
+        }
+        // verify the required parameter 'create_vault_receipt_token_redeem_request' is set
+        if ($create_vault_receipt_token_redeem_request === null || (is_array($create_vault_receipt_token_redeem_request) && count($create_vault_receipt_token_redeem_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_receipt_token_redeem_request when calling createVaultReceiptTokenRedeem'
             );
         }
 
@@ -94070,12 +94875,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_receipt_token_redeem_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_receipt_token_redeem_request));
+            } else {
+                $httpBody = $create_vault_receipt_token_redeem_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -94130,14 +94941,15 @@ class VaultMarketsApi
      * After your wallet sent the redeem: read the chain; once the token is burned the unit moves into your vault (if it was not yours already). Pass the &#x60;signature&#x60; to record it.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenConfirmRequest $create_vault_receipt_token_confirm_request create_vault_receipt_token_confirm_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemConfirmResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultReceiptTokenRedeemConfirm($id)
+    public function createVaultReceiptTokenRedeemConfirm($id, $create_vault_receipt_token_confirm_request = null)
     {
-        list($response) = $this->createVaultReceiptTokenRedeemConfirmWithHttpInfo($id);
+        list($response) = $this->createVaultReceiptTokenRedeemConfirmWithHttpInfo($id, $create_vault_receipt_token_confirm_request);
         return $response;
     }
 
@@ -94147,14 +94959,15 @@ class VaultMarketsApi
      * After your wallet sent the redeem: read the chain; once the token is burned the unit moves into your vault (if it was not yours already). Pass the &#x60;signature&#x60; to record it.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenConfirmRequest $create_vault_receipt_token_confirm_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemConfirmResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultReceiptTokenRedeemConfirmWithHttpInfo($id)
+    public function createVaultReceiptTokenRedeemConfirmWithHttpInfo($id, $create_vault_receipt_token_confirm_request = null)
     {
-        $request = $this->createVaultReceiptTokenRedeemConfirmRequest($id);
+        $request = $this->createVaultReceiptTokenRedeemConfirmRequest($id, $create_vault_receipt_token_confirm_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -94360,13 +95173,14 @@ class VaultMarketsApi
      * After your wallet sent the redeem: read the chain; once the token is burned the unit moves into your vault (if it was not yours already). Pass the &#x60;signature&#x60; to record it.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenConfirmRequest $create_vault_receipt_token_confirm_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultReceiptTokenRedeemConfirmAsync($id)
+    public function createVaultReceiptTokenRedeemConfirmAsync($id, $create_vault_receipt_token_confirm_request = null)
     {
-        return $this->createVaultReceiptTokenRedeemConfirmAsyncWithHttpInfo($id)
+        return $this->createVaultReceiptTokenRedeemConfirmAsyncWithHttpInfo($id, $create_vault_receipt_token_confirm_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -94380,14 +95194,15 @@ class VaultMarketsApi
      * After your wallet sent the redeem: read the chain; once the token is burned the unit moves into your vault (if it was not yours already). Pass the &#x60;signature&#x60; to record it.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenConfirmRequest $create_vault_receipt_token_confirm_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultReceiptTokenRedeemConfirmAsyncWithHttpInfo($id)
+    public function createVaultReceiptTokenRedeemConfirmAsyncWithHttpInfo($id, $create_vault_receipt_token_confirm_request = null)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultReceiptTokenRedeemConfirmResponse';
-        $request = $this->createVaultReceiptTokenRedeemConfirmRequest($id);
+        $request = $this->createVaultReceiptTokenRedeemConfirmRequest($id, $create_vault_receipt_token_confirm_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -94426,11 +95241,12 @@ class VaultMarketsApi
      * Create request for operation 'createVaultReceiptTokenRedeemConfirm'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenConfirmRequest $create_vault_receipt_token_confirm_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultReceiptTokenRedeemConfirmRequest($id)
+    public function createVaultReceiptTokenRedeemConfirmRequest($id, $create_vault_receipt_token_confirm_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -94465,12 +95281,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_receipt_token_confirm_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_receipt_token_confirm_request));
+            } else {
+                $httpBody = $create_vault_receipt_token_confirm_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -94524,14 +95346,15 @@ class VaultMarketsApi
      *
      * Put one of your verified Solana wallets (&#x60;wallet&#x60;) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemRequest $create_vault_receipt_token_redeem_request create_vault_receipt_token_redeem_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultReceiptTokenWalletAllowResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultReceiptTokenWalletAllow()
+    public function createVaultReceiptTokenWalletAllow($create_vault_receipt_token_redeem_request)
     {
-        list($response) = $this->createVaultReceiptTokenWalletAllowWithHttpInfo();
+        list($response) = $this->createVaultReceiptTokenWalletAllowWithHttpInfo($create_vault_receipt_token_redeem_request);
         return $response;
     }
 
@@ -94540,14 +95363,15 @@ class VaultMarketsApi
      *
      * Put one of your verified Solana wallets (&#x60;wallet&#x60;) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemRequest $create_vault_receipt_token_redeem_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultReceiptTokenWalletAllowResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultReceiptTokenWalletAllowWithHttpInfo()
+    public function createVaultReceiptTokenWalletAllowWithHttpInfo($create_vault_receipt_token_redeem_request)
     {
-        $request = $this->createVaultReceiptTokenWalletAllowRequest();
+        $request = $this->createVaultReceiptTokenWalletAllowRequest($create_vault_receipt_token_redeem_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -94752,13 +95576,14 @@ class VaultMarketsApi
      *
      * Put one of your verified Solana wallets (&#x60;wallet&#x60;) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemRequest $create_vault_receipt_token_redeem_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultReceiptTokenWalletAllowAsync()
+    public function createVaultReceiptTokenWalletAllowAsync($create_vault_receipt_token_redeem_request)
     {
-        return $this->createVaultReceiptTokenWalletAllowAsyncWithHttpInfo()
+        return $this->createVaultReceiptTokenWalletAllowAsyncWithHttpInfo($create_vault_receipt_token_redeem_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -94771,14 +95596,15 @@ class VaultMarketsApi
      *
      * Put one of your verified Solana wallets (&#x60;wallet&#x60;) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemRequest $create_vault_receipt_token_redeem_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultReceiptTokenWalletAllowAsyncWithHttpInfo()
+    public function createVaultReceiptTokenWalletAllowAsyncWithHttpInfo($create_vault_receipt_token_redeem_request)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultReceiptTokenWalletAllowResponse';
-        $request = $this->createVaultReceiptTokenWalletAllowRequest();
+        $request = $this->createVaultReceiptTokenWalletAllowRequest($create_vault_receipt_token_redeem_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -94816,12 +95642,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'createVaultReceiptTokenWalletAllow'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultReceiptTokenRedeemRequest $create_vault_receipt_token_redeem_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultReceiptTokenWalletAllowRequest()
+    public function createVaultReceiptTokenWalletAllowRequest($create_vault_receipt_token_redeem_request)
     {
+        // verify the required parameter 'create_vault_receipt_token_redeem_request' is set
+        if ($create_vault_receipt_token_redeem_request === null || (is_array($create_vault_receipt_token_redeem_request) && count($create_vault_receipt_token_redeem_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_vault_receipt_token_redeem_request when calling createVaultReceiptTokenWalletAllow'
+            );
+        }
 
         $resourcePath = '/v1/vault/receipt-tokens/wallets/allow';
         $formParams = [];
@@ -94841,12 +95674,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_receipt_token_redeem_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_receipt_token_redeem_request));
+            } else {
+                $httpBody = $create_vault_receipt_token_redeem_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -126244,14 +127083,16 @@ class VaultMarketsApi
      * Reference funding for a perpetual-style future on the index: your premium &#x60;premiumBps&#x60; (TWAP of (impact mid - index)/index) through F &#x3D; P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.
      *
      * @param  string $slug slug (required)
+     * @param  float $premium_bps premium_bps (required)
+     * @param  float $interest_bps interest_bps (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\GetVaultMarketIndexFeedFundingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getVaultMarketIndexFeedFunding($slug)
+    public function getVaultMarketIndexFeedFunding($slug, $premium_bps, $interest_bps = null)
     {
-        list($response) = $this->getVaultMarketIndexFeedFundingWithHttpInfo($slug);
+        list($response) = $this->getVaultMarketIndexFeedFundingWithHttpInfo($slug, $premium_bps, $interest_bps);
         return $response;
     }
 
@@ -126261,14 +127102,16 @@ class VaultMarketsApi
      * Reference funding for a perpetual-style future on the index: your premium &#x60;premiumBps&#x60; (TWAP of (impact mid - index)/index) through F &#x3D; P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.
      *
      * @param  string $slug (required)
+     * @param  float $premium_bps (required)
+     * @param  float $interest_bps (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\GetVaultMarketIndexFeedFundingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getVaultMarketIndexFeedFundingWithHttpInfo($slug)
+    public function getVaultMarketIndexFeedFundingWithHttpInfo($slug, $premium_bps, $interest_bps = null)
     {
-        $request = $this->getVaultMarketIndexFeedFundingRequest($slug);
+        $request = $this->getVaultMarketIndexFeedFundingRequest($slug, $premium_bps, $interest_bps);
 
         try {
             $options = $this->createHttpClientOption();
@@ -126474,13 +127317,15 @@ class VaultMarketsApi
      * Reference funding for a perpetual-style future on the index: your premium &#x60;premiumBps&#x60; (TWAP of (impact mid - index)/index) through F &#x3D; P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.
      *
      * @param  string $slug (required)
+     * @param  float $premium_bps (required)
+     * @param  float $interest_bps (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getVaultMarketIndexFeedFundingAsync($slug)
+    public function getVaultMarketIndexFeedFundingAsync($slug, $premium_bps, $interest_bps = null)
     {
-        return $this->getVaultMarketIndexFeedFundingAsyncWithHttpInfo($slug)
+        return $this->getVaultMarketIndexFeedFundingAsyncWithHttpInfo($slug, $premium_bps, $interest_bps)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -126494,14 +127339,16 @@ class VaultMarketsApi
      * Reference funding for a perpetual-style future on the index: your premium &#x60;premiumBps&#x60; (TWAP of (impact mid - index)/index) through F &#x3D; P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.
      *
      * @param  string $slug (required)
+     * @param  float $premium_bps (required)
+     * @param  float $interest_bps (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getVaultMarketIndexFeedFundingAsyncWithHttpInfo($slug)
+    public function getVaultMarketIndexFeedFundingAsyncWithHttpInfo($slug, $premium_bps, $interest_bps = null)
     {
         $returnType = '\Crossly\Model\Vault\GetVaultMarketIndexFeedFundingResponse';
-        $request = $this->getVaultMarketIndexFeedFundingRequest($slug);
+        $request = $this->getVaultMarketIndexFeedFundingRequest($slug, $premium_bps, $interest_bps);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -126540,16 +127387,24 @@ class VaultMarketsApi
      * Create request for operation 'getVaultMarketIndexFeedFunding'
      *
      * @param  string $slug (required)
+     * @param  float $premium_bps (required)
+     * @param  float $interest_bps (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getVaultMarketIndexFeedFundingRequest($slug)
+    public function getVaultMarketIndexFeedFundingRequest($slug, $premium_bps, $interest_bps = null)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $slug when calling getVaultMarketIndexFeedFunding'
+            );
+        }
+        // verify the required parameter 'premium_bps' is set
+        if ($premium_bps === null || (is_array($premium_bps) && count($premium_bps) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $premium_bps when calling getVaultMarketIndexFeedFunding'
             );
         }
 
@@ -126560,6 +127415,28 @@ class VaultMarketsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($premium_bps !== null) {
+            if('form' === 'form' && is_array($premium_bps)) {
+                foreach($premium_bps as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['premiumBps'] = $premium_bps;
+            }
+        }
+        // query params
+        if ($interest_bps !== null) {
+            if('form' === 'form' && is_array($interest_bps)) {
+                foreach($interest_bps as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['interestBps'] = $interest_bps;
+            }
+        }
 
 
         // path params
@@ -126639,14 +127516,15 @@ class VaultMarketsApi
      * The frozen 7-day TWAP settlement series for a licensed index (written once a day, never restated), with the closes behind each value. Signed like the feed.
      *
      * @param  string $slug slug (required)
+     * @param  float $days days (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\GetVaultMarketIndexFeedSettlementResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getVaultMarketIndexFeedSettlement($slug)
+    public function getVaultMarketIndexFeedSettlement($slug, $days = null)
     {
-        list($response) = $this->getVaultMarketIndexFeedSettlementWithHttpInfo($slug);
+        list($response) = $this->getVaultMarketIndexFeedSettlementWithHttpInfo($slug, $days);
         return $response;
     }
 
@@ -126656,14 +127534,15 @@ class VaultMarketsApi
      * The frozen 7-day TWAP settlement series for a licensed index (written once a day, never restated), with the closes behind each value. Signed like the feed.
      *
      * @param  string $slug (required)
+     * @param  float $days (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\GetVaultMarketIndexFeedSettlementResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getVaultMarketIndexFeedSettlementWithHttpInfo($slug)
+    public function getVaultMarketIndexFeedSettlementWithHttpInfo($slug, $days = null)
     {
-        $request = $this->getVaultMarketIndexFeedSettlementRequest($slug);
+        $request = $this->getVaultMarketIndexFeedSettlementRequest($slug, $days);
 
         try {
             $options = $this->createHttpClientOption();
@@ -126869,13 +127748,14 @@ class VaultMarketsApi
      * The frozen 7-day TWAP settlement series for a licensed index (written once a day, never restated), with the closes behind each value. Signed like the feed.
      *
      * @param  string $slug (required)
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getVaultMarketIndexFeedSettlementAsync($slug)
+    public function getVaultMarketIndexFeedSettlementAsync($slug, $days = null)
     {
-        return $this->getVaultMarketIndexFeedSettlementAsyncWithHttpInfo($slug)
+        return $this->getVaultMarketIndexFeedSettlementAsyncWithHttpInfo($slug, $days)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -126889,14 +127769,15 @@ class VaultMarketsApi
      * The frozen 7-day TWAP settlement series for a licensed index (written once a day, never restated), with the closes behind each value. Signed like the feed.
      *
      * @param  string $slug (required)
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getVaultMarketIndexFeedSettlementAsyncWithHttpInfo($slug)
+    public function getVaultMarketIndexFeedSettlementAsyncWithHttpInfo($slug, $days = null)
     {
         $returnType = '\Crossly\Model\Vault\GetVaultMarketIndexFeedSettlementResponse';
-        $request = $this->getVaultMarketIndexFeedSettlementRequest($slug);
+        $request = $this->getVaultMarketIndexFeedSettlementRequest($slug, $days);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -126935,11 +127816,12 @@ class VaultMarketsApi
      * Create request for operation 'getVaultMarketIndexFeedSettlement'
      *
      * @param  string $slug (required)
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getVaultMarketIndexFeedSettlementRequest($slug)
+    public function getVaultMarketIndexFeedSettlementRequest($slug, $days = null)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
@@ -126955,6 +127837,17 @@ class VaultMarketsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($days !== null) {
+            if('form' === 'form' && is_array($days)) {
+                foreach($days as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['days'] = $days;
+            }
+        }
 
 
         // path params
@@ -158157,14 +159050,15 @@ class VaultMarketsApi
      *
      * A server-sent event stream for up to 50 markets (&#x60;markets&#x60;&#x3D;id,id): &#x60;ready&#x60;, then &#x60;pm_depth&#x60;, &#x60;pm_trades&#x60;, &#x60;pm_probability&#x60;, &#x60;pm_status&#x60; and &#x60;pm_settlement&#x60;, each carrying its marketId.
      *
+     * @param  string $markets markets (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return string|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getVaultMarketPredictionStream()
+    public function getVaultMarketPredictionStream($markets)
     {
-        list($response) = $this->getVaultMarketPredictionStreamWithHttpInfo();
+        list($response) = $this->getVaultMarketPredictionStreamWithHttpInfo($markets);
         return $response;
     }
 
@@ -158173,14 +159067,15 @@ class VaultMarketsApi
      *
      * A server-sent event stream for up to 50 markets (&#x60;markets&#x60;&#x3D;id,id): &#x60;ready&#x60;, then &#x60;pm_depth&#x60;, &#x60;pm_trades&#x60;, &#x60;pm_probability&#x60;, &#x60;pm_status&#x60; and &#x60;pm_settlement&#x60;, each carrying its marketId.
      *
+     * @param  string $markets (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of string|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getVaultMarketPredictionStreamWithHttpInfo()
+    public function getVaultMarketPredictionStreamWithHttpInfo($markets)
     {
-        $request = $this->getVaultMarketPredictionStreamRequest();
+        $request = $this->getVaultMarketPredictionStreamRequest($markets);
 
         try {
             $options = $this->createHttpClientOption();
@@ -158385,13 +159280,14 @@ class VaultMarketsApi
      *
      * A server-sent event stream for up to 50 markets (&#x60;markets&#x60;&#x3D;id,id): &#x60;ready&#x60;, then &#x60;pm_depth&#x60;, &#x60;pm_trades&#x60;, &#x60;pm_probability&#x60;, &#x60;pm_status&#x60; and &#x60;pm_settlement&#x60;, each carrying its marketId.
      *
+     * @param  string $markets (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getVaultMarketPredictionStreamAsync()
+    public function getVaultMarketPredictionStreamAsync($markets)
     {
-        return $this->getVaultMarketPredictionStreamAsyncWithHttpInfo()
+        return $this->getVaultMarketPredictionStreamAsyncWithHttpInfo($markets)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -158404,14 +159300,15 @@ class VaultMarketsApi
      *
      * A server-sent event stream for up to 50 markets (&#x60;markets&#x60;&#x3D;id,id): &#x60;ready&#x60;, then &#x60;pm_depth&#x60;, &#x60;pm_trades&#x60;, &#x60;pm_probability&#x60;, &#x60;pm_status&#x60; and &#x60;pm_settlement&#x60;, each carrying its marketId.
      *
+     * @param  string $markets (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getVaultMarketPredictionStreamAsyncWithHttpInfo()
+    public function getVaultMarketPredictionStreamAsyncWithHttpInfo($markets)
     {
         $returnType = 'string';
-        $request = $this->getVaultMarketPredictionStreamRequest();
+        $request = $this->getVaultMarketPredictionStreamRequest($markets);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -158449,12 +159346,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'getVaultMarketPredictionStream'
      *
+     * @param  string $markets (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getVaultMarketPredictionStreamRequest()
+    public function getVaultMarketPredictionStreamRequest($markets)
     {
+        // verify the required parameter 'markets' is set
+        if ($markets === null || (is_array($markets) && count($markets) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $markets when calling getVaultMarketPredictionStream'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/predictions/stream';
         $formParams = [];
@@ -158463,6 +159367,17 @@ class VaultMarketsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($markets !== null) {
+            if('form' === 'form' && is_array($markets)) {
+                foreach($markets as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['markets'] = $markets;
+            }
+        }
 
 
 
@@ -161579,14 +162494,15 @@ class VaultMarketsApi
      *
      * A long-lived text/event-stream for a book key: &#x60;snapshot&#x60; first, then &#x60;depth&#x60;, &#x60;trades&#x60;, &#x60;mark&#x60; and &#x60;halt&#x60; events as they change.
      *
+     * @param  string $book_key book_key (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return string|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getVaultMarketProStream()
+    public function getVaultMarketProStream($book_key)
     {
-        list($response) = $this->getVaultMarketProStreamWithHttpInfo();
+        list($response) = $this->getVaultMarketProStreamWithHttpInfo($book_key);
         return $response;
     }
 
@@ -161595,14 +162511,15 @@ class VaultMarketsApi
      *
      * A long-lived text/event-stream for a book key: &#x60;snapshot&#x60; first, then &#x60;depth&#x60;, &#x60;trades&#x60;, &#x60;mark&#x60; and &#x60;halt&#x60; events as they change.
      *
+     * @param  string $book_key (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of string|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getVaultMarketProStreamWithHttpInfo()
+    public function getVaultMarketProStreamWithHttpInfo($book_key)
     {
-        $request = $this->getVaultMarketProStreamRequest();
+        $request = $this->getVaultMarketProStreamRequest($book_key);
 
         try {
             $options = $this->createHttpClientOption();
@@ -161807,13 +162724,14 @@ class VaultMarketsApi
      *
      * A long-lived text/event-stream for a book key: &#x60;snapshot&#x60; first, then &#x60;depth&#x60;, &#x60;trades&#x60;, &#x60;mark&#x60; and &#x60;halt&#x60; events as they change.
      *
+     * @param  string $book_key (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getVaultMarketProStreamAsync()
+    public function getVaultMarketProStreamAsync($book_key)
     {
-        return $this->getVaultMarketProStreamAsyncWithHttpInfo()
+        return $this->getVaultMarketProStreamAsyncWithHttpInfo($book_key)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -161826,14 +162744,15 @@ class VaultMarketsApi
      *
      * A long-lived text/event-stream for a book key: &#x60;snapshot&#x60; first, then &#x60;depth&#x60;, &#x60;trades&#x60;, &#x60;mark&#x60; and &#x60;halt&#x60; events as they change.
      *
+     * @param  string $book_key (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getVaultMarketProStreamAsyncWithHttpInfo()
+    public function getVaultMarketProStreamAsyncWithHttpInfo($book_key)
     {
         $returnType = 'string';
-        $request = $this->getVaultMarketProStreamRequest();
+        $request = $this->getVaultMarketProStreamRequest($book_key);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -161871,12 +162790,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'getVaultMarketProStream'
      *
+     * @param  string $book_key (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getVaultMarketProStreamRequest()
+    public function getVaultMarketProStreamRequest($book_key)
     {
+        // verify the required parameter 'book_key' is set
+        if ($book_key === null || (is_array($book_key) && count($book_key) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $book_key when calling getVaultMarketProStream'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/pro/stream';
         $formParams = [];
@@ -161885,6 +162811,17 @@ class VaultMarketsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($book_key !== null) {
+            if('form' === 'form' && is_array($book_key)) {
+                foreach($book_key as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['bookKey'] = $book_key;
+            }
+        }
 
 
 
@@ -199506,14 +200443,15 @@ class VaultMarketsApi
      *
      * Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. &#x60;live&#x3D;1&#x60; for those still going.
      *
+     * @param  string $live live (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketGradeToVaultResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listVaultMarketGradeToVault()
+    public function listVaultMarketGradeToVault($live = null)
     {
-        list($response) = $this->listVaultMarketGradeToVaultWithHttpInfo();
+        list($response) = $this->listVaultMarketGradeToVaultWithHttpInfo($live);
         return $response;
     }
 
@@ -199522,14 +200460,15 @@ class VaultMarketsApi
      *
      * Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. &#x60;live&#x3D;1&#x60; for those still going.
      *
+     * @param  string $live (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketGradeToVaultResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listVaultMarketGradeToVaultWithHttpInfo()
+    public function listVaultMarketGradeToVaultWithHttpInfo($live = null)
     {
-        $request = $this->listVaultMarketGradeToVaultRequest();
+        $request = $this->listVaultMarketGradeToVaultRequest($live);
 
         try {
             $options = $this->createHttpClientOption();
@@ -199734,13 +200673,14 @@ class VaultMarketsApi
      *
      * Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. &#x60;live&#x3D;1&#x60; for those still going.
      *
+     * @param  string $live (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listVaultMarketGradeToVaultAsync()
+    public function listVaultMarketGradeToVaultAsync($live = null)
     {
-        return $this->listVaultMarketGradeToVaultAsyncWithHttpInfo()
+        return $this->listVaultMarketGradeToVaultAsyncWithHttpInfo($live)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -199753,14 +200693,15 @@ class VaultMarketsApi
      *
      * Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. &#x60;live&#x3D;1&#x60; for those still going.
      *
+     * @param  string $live (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listVaultMarketGradeToVaultAsyncWithHttpInfo()
+    public function listVaultMarketGradeToVaultAsyncWithHttpInfo($live = null)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketGradeToVaultResponse';
-        $request = $this->listVaultMarketGradeToVaultRequest();
+        $request = $this->listVaultMarketGradeToVaultRequest($live);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -199798,11 +200739,12 @@ class VaultMarketsApi
     /**
      * Create request for operation 'listVaultMarketGradeToVault'
      *
+     * @param  string $live (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listVaultMarketGradeToVaultRequest()
+    public function listVaultMarketGradeToVaultRequest($live = null)
     {
 
         $resourcePath = '/v1/vault-markets/grade-to-vault';
@@ -199812,6 +200754,17 @@ class VaultMarketsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($live !== null) {
+            if('form' === 'form' && is_array($live)) {
+                foreach($live as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['live'] = $live;
+            }
+        }
 
 
 
@@ -219567,14 +220520,16 @@ class VaultMarketsApi
      *
      * Vault drop-off partners near a &#x60;postalCode&#x60;, optionally offering a &#x60;service&#x60;: address, hours and services.
      *
+     * @param  string $postal_code postal_code (optional)
+     * @param  string $service service (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketPartnerFinderResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listVaultMarketPartnerFinder()
+    public function listVaultMarketPartnerFinder($postal_code = null, $service = null)
     {
-        list($response) = $this->listVaultMarketPartnerFinderWithHttpInfo();
+        list($response) = $this->listVaultMarketPartnerFinderWithHttpInfo($postal_code, $service);
         return $response;
     }
 
@@ -219583,14 +220538,16 @@ class VaultMarketsApi
      *
      * Vault drop-off partners near a &#x60;postalCode&#x60;, optionally offering a &#x60;service&#x60;: address, hours and services.
      *
+     * @param  string $postal_code (optional)
+     * @param  string $service (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketPartnerFinderResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listVaultMarketPartnerFinderWithHttpInfo()
+    public function listVaultMarketPartnerFinderWithHttpInfo($postal_code = null, $service = null)
     {
-        $request = $this->listVaultMarketPartnerFinderRequest();
+        $request = $this->listVaultMarketPartnerFinderRequest($postal_code, $service);
 
         try {
             $options = $this->createHttpClientOption();
@@ -219795,13 +220752,15 @@ class VaultMarketsApi
      *
      * Vault drop-off partners near a &#x60;postalCode&#x60;, optionally offering a &#x60;service&#x60;: address, hours and services.
      *
+     * @param  string $postal_code (optional)
+     * @param  string $service (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listVaultMarketPartnerFinderAsync()
+    public function listVaultMarketPartnerFinderAsync($postal_code = null, $service = null)
     {
-        return $this->listVaultMarketPartnerFinderAsyncWithHttpInfo()
+        return $this->listVaultMarketPartnerFinderAsyncWithHttpInfo($postal_code, $service)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -219814,14 +220773,16 @@ class VaultMarketsApi
      *
      * Vault drop-off partners near a &#x60;postalCode&#x60;, optionally offering a &#x60;service&#x60;: address, hours and services.
      *
+     * @param  string $postal_code (optional)
+     * @param  string $service (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listVaultMarketPartnerFinderAsyncWithHttpInfo()
+    public function listVaultMarketPartnerFinderAsyncWithHttpInfo($postal_code = null, $service = null)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketPartnerFinderResponse';
-        $request = $this->listVaultMarketPartnerFinderRequest();
+        $request = $this->listVaultMarketPartnerFinderRequest($postal_code, $service);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -219859,11 +220820,13 @@ class VaultMarketsApi
     /**
      * Create request for operation 'listVaultMarketPartnerFinder'
      *
+     * @param  string $postal_code (optional)
+     * @param  string $service (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listVaultMarketPartnerFinderRequest()
+    public function listVaultMarketPartnerFinderRequest($postal_code = null, $service = null)
     {
 
         $resourcePath = '/v1/vault-markets/partners/finder';
@@ -219873,6 +220836,28 @@ class VaultMarketsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($postal_code !== null) {
+            if('form' === 'form' && is_array($postal_code)) {
+                foreach($postal_code as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['postalCode'] = $postal_code;
+            }
+        }
+        // query params
+        if ($service !== null) {
+            if('form' === 'form' && is_array($service)) {
+                foreach($service as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['service'] = $service;
+            }
+        }
 
 
 
@@ -238895,14 +239880,15 @@ class VaultMarketsApi
      *
      * What each item&#39;s declared value starts at, by your insurance rule (market, cost or price). &#x60;inventoryItemIds&#x60; comma-separated.
      *
+     * @param  string $inventory_item_ids inventory_item_ids (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketSupplyDeclaredValuesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listVaultMarketSupplyDeclaredValues()
+    public function listVaultMarketSupplyDeclaredValues($inventory_item_ids = null)
     {
-        list($response) = $this->listVaultMarketSupplyDeclaredValuesWithHttpInfo();
+        list($response) = $this->listVaultMarketSupplyDeclaredValuesWithHttpInfo($inventory_item_ids);
         return $response;
     }
 
@@ -238911,14 +239897,15 @@ class VaultMarketsApi
      *
      * What each item&#39;s declared value starts at, by your insurance rule (market, cost or price). &#x60;inventoryItemIds&#x60; comma-separated.
      *
+     * @param  string $inventory_item_ids (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketSupplyDeclaredValuesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listVaultMarketSupplyDeclaredValuesWithHttpInfo()
+    public function listVaultMarketSupplyDeclaredValuesWithHttpInfo($inventory_item_ids = null)
     {
-        $request = $this->listVaultMarketSupplyDeclaredValuesRequest();
+        $request = $this->listVaultMarketSupplyDeclaredValuesRequest($inventory_item_ids);
 
         try {
             $options = $this->createHttpClientOption();
@@ -239123,13 +240110,14 @@ class VaultMarketsApi
      *
      * What each item&#39;s declared value starts at, by your insurance rule (market, cost or price). &#x60;inventoryItemIds&#x60; comma-separated.
      *
+     * @param  string $inventory_item_ids (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listVaultMarketSupplyDeclaredValuesAsync()
+    public function listVaultMarketSupplyDeclaredValuesAsync($inventory_item_ids = null)
     {
-        return $this->listVaultMarketSupplyDeclaredValuesAsyncWithHttpInfo()
+        return $this->listVaultMarketSupplyDeclaredValuesAsyncWithHttpInfo($inventory_item_ids)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -239142,14 +240130,15 @@ class VaultMarketsApi
      *
      * What each item&#39;s declared value starts at, by your insurance rule (market, cost or price). &#x60;inventoryItemIds&#x60; comma-separated.
      *
+     * @param  string $inventory_item_ids (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listVaultMarketSupplyDeclaredValuesAsyncWithHttpInfo()
+    public function listVaultMarketSupplyDeclaredValuesAsyncWithHttpInfo($inventory_item_ids = null)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketSupplyDeclaredValuesResponse';
-        $request = $this->listVaultMarketSupplyDeclaredValuesRequest();
+        $request = $this->listVaultMarketSupplyDeclaredValuesRequest($inventory_item_ids);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -239187,11 +240176,12 @@ class VaultMarketsApi
     /**
      * Create request for operation 'listVaultMarketSupplyDeclaredValues'
      *
+     * @param  string $inventory_item_ids (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listVaultMarketSupplyDeclaredValuesRequest()
+    public function listVaultMarketSupplyDeclaredValuesRequest($inventory_item_ids = null)
     {
 
         $resourcePath = '/v1/vault-markets/supply/declared-values';
@@ -239201,6 +240191,17 @@ class VaultMarketsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($inventory_item_ids !== null) {
+            if('form' === 'form' && is_array($inventory_item_ids)) {
+                foreach($inventory_item_ids as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['inventoryItemIds'] = $inventory_item_ids;
+            }
+        }
 
 
 
@@ -239271,14 +240272,15 @@ class VaultMarketsApi
      *
      * Your units sent to the vault, newest first, each with its state and its key&#39;s Instant Exit line (\&quot;Instant Exit now: $X (N% of mark)\&quot; or \&quot;No market yet\&quot;). Filter with &#x60;inventoryItemIds&#x60; (comma-separated).
      *
+     * @param  string $inventory_item_ids inventory_item_ids (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketSupplyDepositsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listVaultMarketSupplyDeposits()
+    public function listVaultMarketSupplyDeposits($inventory_item_ids = null)
     {
-        list($response) = $this->listVaultMarketSupplyDepositsWithHttpInfo();
+        list($response) = $this->listVaultMarketSupplyDepositsWithHttpInfo($inventory_item_ids);
         return $response;
     }
 
@@ -239287,14 +240289,15 @@ class VaultMarketsApi
      *
      * Your units sent to the vault, newest first, each with its state and its key&#39;s Instant Exit line (\&quot;Instant Exit now: $X (N% of mark)\&quot; or \&quot;No market yet\&quot;). Filter with &#x60;inventoryItemIds&#x60; (comma-separated).
      *
+     * @param  string $inventory_item_ids (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketSupplyDepositsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listVaultMarketSupplyDepositsWithHttpInfo()
+    public function listVaultMarketSupplyDepositsWithHttpInfo($inventory_item_ids = null)
     {
-        $request = $this->listVaultMarketSupplyDepositsRequest();
+        $request = $this->listVaultMarketSupplyDepositsRequest($inventory_item_ids);
 
         try {
             $options = $this->createHttpClientOption();
@@ -239499,13 +240502,14 @@ class VaultMarketsApi
      *
      * Your units sent to the vault, newest first, each with its state and its key&#39;s Instant Exit line (\&quot;Instant Exit now: $X (N% of mark)\&quot; or \&quot;No market yet\&quot;). Filter with &#x60;inventoryItemIds&#x60; (comma-separated).
      *
+     * @param  string $inventory_item_ids (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listVaultMarketSupplyDepositsAsync()
+    public function listVaultMarketSupplyDepositsAsync($inventory_item_ids = null)
     {
-        return $this->listVaultMarketSupplyDepositsAsyncWithHttpInfo()
+        return $this->listVaultMarketSupplyDepositsAsyncWithHttpInfo($inventory_item_ids)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -239518,14 +240522,15 @@ class VaultMarketsApi
      *
      * Your units sent to the vault, newest first, each with its state and its key&#39;s Instant Exit line (\&quot;Instant Exit now: $X (N% of mark)\&quot; or \&quot;No market yet\&quot;). Filter with &#x60;inventoryItemIds&#x60; (comma-separated).
      *
+     * @param  string $inventory_item_ids (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listVaultMarketSupplyDepositsAsyncWithHttpInfo()
+    public function listVaultMarketSupplyDepositsAsyncWithHttpInfo($inventory_item_ids = null)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketSupplyDepositsResponse';
-        $request = $this->listVaultMarketSupplyDepositsRequest();
+        $request = $this->listVaultMarketSupplyDepositsRequest($inventory_item_ids);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -239563,11 +240568,12 @@ class VaultMarketsApi
     /**
      * Create request for operation 'listVaultMarketSupplyDeposits'
      *
+     * @param  string $inventory_item_ids (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listVaultMarketSupplyDepositsRequest()
+    public function listVaultMarketSupplyDepositsRequest($inventory_item_ids = null)
     {
 
         $resourcePath = '/v1/vault-markets/supply/deposits';
@@ -239577,6 +240583,17 @@ class VaultMarketsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($inventory_item_ids !== null) {
+            if('form' === 'form' && is_array($inventory_item_ids)) {
+                foreach($inventory_item_ids as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['inventoryItemIds'] = $inventory_item_ids;
+            }
+        }
 
 
 
@@ -239647,14 +240664,16 @@ class VaultMarketsApi
      *
      * Can these inventory items (&#x60;inventoryItemIds&#x60;, comma-separated, or every item linked to &#x60;listingId&#x60;) be sent to the vault now? Each says why not.
      *
+     * @param  string $inventory_item_ids inventory_item_ids (optional)
+     * @param  string $listing_id listing_id (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketSupplyEligibilityResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listVaultMarketSupplyEligibility()
+    public function listVaultMarketSupplyEligibility($inventory_item_ids = null, $listing_id = null)
     {
-        list($response) = $this->listVaultMarketSupplyEligibilityWithHttpInfo();
+        list($response) = $this->listVaultMarketSupplyEligibilityWithHttpInfo($inventory_item_ids, $listing_id);
         return $response;
     }
 
@@ -239663,14 +240682,16 @@ class VaultMarketsApi
      *
      * Can these inventory items (&#x60;inventoryItemIds&#x60;, comma-separated, or every item linked to &#x60;listingId&#x60;) be sent to the vault now? Each says why not.
      *
+     * @param  string $inventory_item_ids (optional)
+     * @param  string $listing_id (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketSupplyEligibilityResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listVaultMarketSupplyEligibilityWithHttpInfo()
+    public function listVaultMarketSupplyEligibilityWithHttpInfo($inventory_item_ids = null, $listing_id = null)
     {
-        $request = $this->listVaultMarketSupplyEligibilityRequest();
+        $request = $this->listVaultMarketSupplyEligibilityRequest($inventory_item_ids, $listing_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -239875,13 +240896,15 @@ class VaultMarketsApi
      *
      * Can these inventory items (&#x60;inventoryItemIds&#x60;, comma-separated, or every item linked to &#x60;listingId&#x60;) be sent to the vault now? Each says why not.
      *
+     * @param  string $inventory_item_ids (optional)
+     * @param  string $listing_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listVaultMarketSupplyEligibilityAsync()
+    public function listVaultMarketSupplyEligibilityAsync($inventory_item_ids = null, $listing_id = null)
     {
-        return $this->listVaultMarketSupplyEligibilityAsyncWithHttpInfo()
+        return $this->listVaultMarketSupplyEligibilityAsyncWithHttpInfo($inventory_item_ids, $listing_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -239894,14 +240917,16 @@ class VaultMarketsApi
      *
      * Can these inventory items (&#x60;inventoryItemIds&#x60;, comma-separated, or every item linked to &#x60;listingId&#x60;) be sent to the vault now? Each says why not.
      *
+     * @param  string $inventory_item_ids (optional)
+     * @param  string $listing_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listVaultMarketSupplyEligibilityAsyncWithHttpInfo()
+    public function listVaultMarketSupplyEligibilityAsyncWithHttpInfo($inventory_item_ids = null, $listing_id = null)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketSupplyEligibilityResponse';
-        $request = $this->listVaultMarketSupplyEligibilityRequest();
+        $request = $this->listVaultMarketSupplyEligibilityRequest($inventory_item_ids, $listing_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -239939,11 +240964,13 @@ class VaultMarketsApi
     /**
      * Create request for operation 'listVaultMarketSupplyEligibility'
      *
+     * @param  string $inventory_item_ids (optional)
+     * @param  string $listing_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listVaultMarketSupplyEligibilityRequest()
+    public function listVaultMarketSupplyEligibilityRequest($inventory_item_ids = null, $listing_id = null)
     {
 
         $resourcePath = '/v1/vault-markets/supply/eligibility';
@@ -239953,6 +240980,28 @@ class VaultMarketsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($inventory_item_ids !== null) {
+            if('form' === 'form' && is_array($inventory_item_ids)) {
+                foreach($inventory_item_ids as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['inventoryItemIds'] = $inventory_item_ids;
+            }
+        }
+        // query params
+        if ($listing_id !== null) {
+            if('form' === 'form' && is_array($listing_id)) {
+                foreach($listing_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['listingId'] = $listing_id;
+            }
+        }
 
 
 
@@ -245287,14 +246336,15 @@ class VaultMarketsApi
      *
      * Set up or change Auto-buy with payouts: &#x60;shareBps&#x60; (1–50%) and the whole want list in order, each with an optional &#x60;maxPriceCents&#x60; (fee included).
      *
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketAutoBuyRequest $update_vault_market_auto_buy_request update_vault_market_auto_buy_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\UpdateVaultMarketAutoBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateVaultMarketAutoBuy()
+    public function updateVaultMarketAutoBuy($update_vault_market_auto_buy_request)
     {
-        list($response) = $this->updateVaultMarketAutoBuyWithHttpInfo();
+        list($response) = $this->updateVaultMarketAutoBuyWithHttpInfo($update_vault_market_auto_buy_request);
         return $response;
     }
 
@@ -245303,14 +246353,15 @@ class VaultMarketsApi
      *
      * Set up or change Auto-buy with payouts: &#x60;shareBps&#x60; (1–50%) and the whole want list in order, each with an optional &#x60;maxPriceCents&#x60; (fee included).
      *
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketAutoBuyRequest $update_vault_market_auto_buy_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\UpdateVaultMarketAutoBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateVaultMarketAutoBuyWithHttpInfo()
+    public function updateVaultMarketAutoBuyWithHttpInfo($update_vault_market_auto_buy_request)
     {
-        $request = $this->updateVaultMarketAutoBuyRequest();
+        $request = $this->updateVaultMarketAutoBuyRequest($update_vault_market_auto_buy_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -245515,13 +246566,14 @@ class VaultMarketsApi
      *
      * Set up or change Auto-buy with payouts: &#x60;shareBps&#x60; (1–50%) and the whole want list in order, each with an optional &#x60;maxPriceCents&#x60; (fee included).
      *
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketAutoBuyRequest $update_vault_market_auto_buy_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateVaultMarketAutoBuyAsync()
+    public function updateVaultMarketAutoBuyAsync($update_vault_market_auto_buy_request)
     {
-        return $this->updateVaultMarketAutoBuyAsyncWithHttpInfo()
+        return $this->updateVaultMarketAutoBuyAsyncWithHttpInfo($update_vault_market_auto_buy_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -245534,14 +246586,15 @@ class VaultMarketsApi
      *
      * Set up or change Auto-buy with payouts: &#x60;shareBps&#x60; (1–50%) and the whole want list in order, each with an optional &#x60;maxPriceCents&#x60; (fee included).
      *
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketAutoBuyRequest $update_vault_market_auto_buy_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateVaultMarketAutoBuyAsyncWithHttpInfo()
+    public function updateVaultMarketAutoBuyAsyncWithHttpInfo($update_vault_market_auto_buy_request)
     {
         $returnType = '\Crossly\Model\Vault\UpdateVaultMarketAutoBuyResponse';
-        $request = $this->updateVaultMarketAutoBuyRequest();
+        $request = $this->updateVaultMarketAutoBuyRequest($update_vault_market_auto_buy_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -245579,12 +246632,19 @@ class VaultMarketsApi
     /**
      * Create request for operation 'updateVaultMarketAutoBuy'
      *
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketAutoBuyRequest $update_vault_market_auto_buy_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateVaultMarketAutoBuyRequest()
+    public function updateVaultMarketAutoBuyRequest($update_vault_market_auto_buy_request)
     {
+        // verify the required parameter 'update_vault_market_auto_buy_request' is set
+        if ($update_vault_market_auto_buy_request === null || (is_array($update_vault_market_auto_buy_request) && count($update_vault_market_auto_buy_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_vault_market_auto_buy_request when calling updateVaultMarketAutoBuy'
+            );
+        }
 
         $resourcePath = '/v1/vault-markets/auto-buy';
         $formParams = [];
@@ -245604,12 +246664,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_vault_market_auto_buy_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_vault_market_auto_buy_request));
+            } else {
+                $httpBody = $update_vault_market_auto_buy_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -245664,14 +246730,15 @@ class VaultMarketsApi
      * Post-trade allocation: set or replace the plan for a buy you placed for one of the entity&#39;s sub-accounts (that sub-account leads). Refused once any share has moved.
      *
      * @param  string $order_id order_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketBlockAllocationRequest $update_vault_market_block_allocation_request update_vault_market_block_allocation_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketBlocksItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateVaultMarketBlockAllocation($order_id)
+    public function updateVaultMarketBlockAllocation($order_id, $update_vault_market_block_allocation_request)
     {
-        list($response) = $this->updateVaultMarketBlockAllocationWithHttpInfo($order_id);
+        list($response) = $this->updateVaultMarketBlockAllocationWithHttpInfo($order_id, $update_vault_market_block_allocation_request);
         return $response;
     }
 
@@ -245681,14 +246748,15 @@ class VaultMarketsApi
      * Post-trade allocation: set or replace the plan for a buy you placed for one of the entity&#39;s sub-accounts (that sub-account leads). Refused once any share has moved.
      *
      * @param  string $order_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketBlockAllocationRequest $update_vault_market_block_allocation_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketBlocksItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateVaultMarketBlockAllocationWithHttpInfo($order_id)
+    public function updateVaultMarketBlockAllocationWithHttpInfo($order_id, $update_vault_market_block_allocation_request)
     {
-        $request = $this->updateVaultMarketBlockAllocationRequest($order_id);
+        $request = $this->updateVaultMarketBlockAllocationRequest($order_id, $update_vault_market_block_allocation_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -245894,13 +246962,14 @@ class VaultMarketsApi
      * Post-trade allocation: set or replace the plan for a buy you placed for one of the entity&#39;s sub-accounts (that sub-account leads). Refused once any share has moved.
      *
      * @param  string $order_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketBlockAllocationRequest $update_vault_market_block_allocation_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateVaultMarketBlockAllocationAsync($order_id)
+    public function updateVaultMarketBlockAllocationAsync($order_id, $update_vault_market_block_allocation_request)
     {
-        return $this->updateVaultMarketBlockAllocationAsyncWithHttpInfo($order_id)
+        return $this->updateVaultMarketBlockAllocationAsyncWithHttpInfo($order_id, $update_vault_market_block_allocation_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -245914,14 +246983,15 @@ class VaultMarketsApi
      * Post-trade allocation: set or replace the plan for a buy you placed for one of the entity&#39;s sub-accounts (that sub-account leads). Refused once any share has moved.
      *
      * @param  string $order_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketBlockAllocationRequest $update_vault_market_block_allocation_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateVaultMarketBlockAllocationAsyncWithHttpInfo($order_id)
+    public function updateVaultMarketBlockAllocationAsyncWithHttpInfo($order_id, $update_vault_market_block_allocation_request)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketBlocksItem';
-        $request = $this->updateVaultMarketBlockAllocationRequest($order_id);
+        $request = $this->updateVaultMarketBlockAllocationRequest($order_id, $update_vault_market_block_allocation_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -245960,16 +247030,23 @@ class VaultMarketsApi
      * Create request for operation 'updateVaultMarketBlockAllocation'
      *
      * @param  string $order_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketBlockAllocationRequest $update_vault_market_block_allocation_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateVaultMarketBlockAllocationRequest($order_id)
+    public function updateVaultMarketBlockAllocationRequest($order_id, $update_vault_market_block_allocation_request)
     {
         // verify the required parameter 'order_id' is set
         if ($order_id === null || (is_array($order_id) && count($order_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $order_id when calling updateVaultMarketBlockAllocation'
+            );
+        }
+        // verify the required parameter 'update_vault_market_block_allocation_request' is set
+        if ($update_vault_market_block_allocation_request === null || (is_array($update_vault_market_block_allocation_request) && count($update_vault_market_block_allocation_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_vault_market_block_allocation_request when calling updateVaultMarketBlockAllocation'
             );
         }
 
@@ -245999,12 +247076,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_vault_market_block_allocation_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_vault_market_block_allocation_request));
+            } else {
+                $httpBody = $update_vault_market_block_allocation_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -247207,14 +248290,15 @@ class VaultMarketsApi
      *
      * @param  string $id id (required)
      * @param  string $member_id member_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketEntityMemberRequest $update_vault_market_entity_member_request update_vault_market_entity_member_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateVaultMarketEntityMember($id, $member_id)
+    public function updateVaultMarketEntityMember($id, $member_id, $update_vault_market_entity_member_request = null)
     {
-        list($response) = $this->updateVaultMarketEntityMemberWithHttpInfo($id, $member_id);
+        list($response) = $this->updateVaultMarketEntityMemberWithHttpInfo($id, $member_id, $update_vault_market_entity_member_request);
         return $response;
     }
 
@@ -247225,14 +248309,15 @@ class VaultMarketsApi
      *
      * @param  string $id (required)
      * @param  string $member_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketEntityMemberRequest $update_vault_market_entity_member_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateVaultMarketEntityMemberWithHttpInfo($id, $member_id)
+    public function updateVaultMarketEntityMemberWithHttpInfo($id, $member_id, $update_vault_market_entity_member_request = null)
     {
-        $request = $this->updateVaultMarketEntityMemberRequest($id, $member_id);
+        $request = $this->updateVaultMarketEntityMemberRequest($id, $member_id, $update_vault_market_entity_member_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -247439,13 +248524,14 @@ class VaultMarketsApi
      *
      * @param  string $id (required)
      * @param  string $member_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketEntityMemberRequest $update_vault_market_entity_member_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateVaultMarketEntityMemberAsync($id, $member_id)
+    public function updateVaultMarketEntityMemberAsync($id, $member_id, $update_vault_market_entity_member_request = null)
     {
-        return $this->updateVaultMarketEntityMemberAsyncWithHttpInfo($id, $member_id)
+        return $this->updateVaultMarketEntityMemberAsyncWithHttpInfo($id, $member_id, $update_vault_market_entity_member_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -247460,14 +248546,15 @@ class VaultMarketsApi
      *
      * @param  string $id (required)
      * @param  string $member_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketEntityMemberRequest $update_vault_market_entity_member_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateVaultMarketEntityMemberAsyncWithHttpInfo($id, $member_id)
+    public function updateVaultMarketEntityMemberAsyncWithHttpInfo($id, $member_id, $update_vault_market_entity_member_request = null)
     {
         $returnType = '\Crossly\Model\Vault\GetVaultMarketEntityByIdResponse';
-        $request = $this->updateVaultMarketEntityMemberRequest($id, $member_id);
+        $request = $this->updateVaultMarketEntityMemberRequest($id, $member_id, $update_vault_market_entity_member_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -247507,11 +248594,12 @@ class VaultMarketsApi
      *
      * @param  string $id (required)
      * @param  string $member_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketEntityMemberRequest $update_vault_market_entity_member_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateVaultMarketEntityMemberRequest($id, $member_id)
+    public function updateVaultMarketEntityMemberRequest($id, $member_id, $update_vault_market_entity_member_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -247560,12 +248648,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_vault_market_entity_member_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_vault_market_entity_member_request));
+            } else {
+                $httpBody = $update_vault_market_entity_member_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -247621,14 +248715,15 @@ class VaultMarketsApi
      *
      * @param  string $id id (required)
      * @param  string $sub_id sub_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketEntitySubaccountLimitRequest $update_vault_market_entity_subaccount_limit_request update_vault_market_entity_subaccount_limit_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateVaultMarketEntitySubaccountLimit($id, $sub_id)
+    public function updateVaultMarketEntitySubaccountLimit($id, $sub_id, $update_vault_market_entity_subaccount_limit_request)
     {
-        list($response) = $this->updateVaultMarketEntitySubaccountLimitWithHttpInfo($id, $sub_id);
+        list($response) = $this->updateVaultMarketEntitySubaccountLimitWithHttpInfo($id, $sub_id, $update_vault_market_entity_subaccount_limit_request);
         return $response;
     }
 
@@ -247639,14 +248734,15 @@ class VaultMarketsApi
      *
      * @param  string $id (required)
      * @param  string $sub_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketEntitySubaccountLimitRequest $update_vault_market_entity_subaccount_limit_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateVaultMarketEntitySubaccountLimitWithHttpInfo($id, $sub_id)
+    public function updateVaultMarketEntitySubaccountLimitWithHttpInfo($id, $sub_id, $update_vault_market_entity_subaccount_limit_request)
     {
-        $request = $this->updateVaultMarketEntitySubaccountLimitRequest($id, $sub_id);
+        $request = $this->updateVaultMarketEntitySubaccountLimitRequest($id, $sub_id, $update_vault_market_entity_subaccount_limit_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -247853,13 +248949,14 @@ class VaultMarketsApi
      *
      * @param  string $id (required)
      * @param  string $sub_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketEntitySubaccountLimitRequest $update_vault_market_entity_subaccount_limit_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateVaultMarketEntitySubaccountLimitAsync($id, $sub_id)
+    public function updateVaultMarketEntitySubaccountLimitAsync($id, $sub_id, $update_vault_market_entity_subaccount_limit_request)
     {
-        return $this->updateVaultMarketEntitySubaccountLimitAsyncWithHttpInfo($id, $sub_id)
+        return $this->updateVaultMarketEntitySubaccountLimitAsyncWithHttpInfo($id, $sub_id, $update_vault_market_entity_subaccount_limit_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -247874,14 +248971,15 @@ class VaultMarketsApi
      *
      * @param  string $id (required)
      * @param  string $sub_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketEntitySubaccountLimitRequest $update_vault_market_entity_subaccount_limit_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateVaultMarketEntitySubaccountLimitAsyncWithHttpInfo($id, $sub_id)
+    public function updateVaultMarketEntitySubaccountLimitAsyncWithHttpInfo($id, $sub_id, $update_vault_market_entity_subaccount_limit_request)
     {
         $returnType = '\Crossly\Model\Vault\GetVaultMarketEntityByIdResponse';
-        $request = $this->updateVaultMarketEntitySubaccountLimitRequest($id, $sub_id);
+        $request = $this->updateVaultMarketEntitySubaccountLimitRequest($id, $sub_id, $update_vault_market_entity_subaccount_limit_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -247921,11 +249019,12 @@ class VaultMarketsApi
      *
      * @param  string $id (required)
      * @param  string $sub_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketEntitySubaccountLimitRequest $update_vault_market_entity_subaccount_limit_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateVaultMarketEntitySubaccountLimitRequest($id, $sub_id)
+    public function updateVaultMarketEntitySubaccountLimitRequest($id, $sub_id, $update_vault_market_entity_subaccount_limit_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -247937,6 +249036,12 @@ class VaultMarketsApi
         if ($sub_id === null || (is_array($sub_id) && count($sub_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $sub_id when calling updateVaultMarketEntitySubaccountLimit'
+            );
+        }
+        // verify the required parameter 'update_vault_market_entity_subaccount_limit_request' is set
+        if ($update_vault_market_entity_subaccount_limit_request === null || (is_array($update_vault_market_entity_subaccount_limit_request) && count($update_vault_market_entity_subaccount_limit_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_vault_market_entity_subaccount_limit_request when calling updateVaultMarketEntitySubaccountLimit'
             );
         }
 
@@ -247974,12 +249079,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_vault_market_entity_subaccount_limit_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_vault_market_entity_subaccount_limit_request));
+            } else {
+                $httpBody = $update_vault_market_entity_subaccount_limit_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -248034,14 +249145,15 @@ class VaultMarketsApi
      * Admin: elect USD for the entity (&#x60;usdOnly&#x60;). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketEntityUsdElectionRequest $update_vault_market_entity_usd_election_request update_vault_market_entity_usd_election_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateVaultMarketEntityUsdElection($id)
+    public function updateVaultMarketEntityUsdElection($id, $update_vault_market_entity_usd_election_request)
     {
-        list($response) = $this->updateVaultMarketEntityUsdElectionWithHttpInfo($id);
+        list($response) = $this->updateVaultMarketEntityUsdElectionWithHttpInfo($id, $update_vault_market_entity_usd_election_request);
         return $response;
     }
 
@@ -248051,14 +249163,15 @@ class VaultMarketsApi
      * Admin: elect USD for the entity (&#x60;usdOnly&#x60;). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketEntityUsdElectionRequest $update_vault_market_entity_usd_election_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\GetVaultMarketEntityByIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateVaultMarketEntityUsdElectionWithHttpInfo($id)
+    public function updateVaultMarketEntityUsdElectionWithHttpInfo($id, $update_vault_market_entity_usd_election_request)
     {
-        $request = $this->updateVaultMarketEntityUsdElectionRequest($id);
+        $request = $this->updateVaultMarketEntityUsdElectionRequest($id, $update_vault_market_entity_usd_election_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -248264,13 +249377,14 @@ class VaultMarketsApi
      * Admin: elect USD for the entity (&#x60;usdOnly&#x60;). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketEntityUsdElectionRequest $update_vault_market_entity_usd_election_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateVaultMarketEntityUsdElectionAsync($id)
+    public function updateVaultMarketEntityUsdElectionAsync($id, $update_vault_market_entity_usd_election_request)
     {
-        return $this->updateVaultMarketEntityUsdElectionAsyncWithHttpInfo($id)
+        return $this->updateVaultMarketEntityUsdElectionAsyncWithHttpInfo($id, $update_vault_market_entity_usd_election_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -248284,14 +249398,15 @@ class VaultMarketsApi
      * Admin: elect USD for the entity (&#x60;usdOnly&#x60;). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketEntityUsdElectionRequest $update_vault_market_entity_usd_election_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateVaultMarketEntityUsdElectionAsyncWithHttpInfo($id)
+    public function updateVaultMarketEntityUsdElectionAsyncWithHttpInfo($id, $update_vault_market_entity_usd_election_request)
     {
         $returnType = '\Crossly\Model\Vault\GetVaultMarketEntityByIdResponse';
-        $request = $this->updateVaultMarketEntityUsdElectionRequest($id);
+        $request = $this->updateVaultMarketEntityUsdElectionRequest($id, $update_vault_market_entity_usd_election_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -248330,16 +249445,23 @@ class VaultMarketsApi
      * Create request for operation 'updateVaultMarketEntityUsdElection'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketEntityUsdElectionRequest $update_vault_market_entity_usd_election_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateVaultMarketEntityUsdElectionRequest($id)
+    public function updateVaultMarketEntityUsdElectionRequest($id, $update_vault_market_entity_usd_election_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateVaultMarketEntityUsdElection'
+            );
+        }
+        // verify the required parameter 'update_vault_market_entity_usd_election_request' is set
+        if ($update_vault_market_entity_usd_election_request === null || (is_array($update_vault_market_entity_usd_election_request) && count($update_vault_market_entity_usd_election_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_vault_market_entity_usd_election_request when calling updateVaultMarketEntityUsdElection'
             );
         }
 
@@ -248369,12 +249491,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_vault_market_entity_usd_election_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_vault_market_entity_usd_election_request));
+            } else {
+                $httpBody = $update_vault_market_entity_usd_election_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -249971,14 +251099,15 @@ class VaultMarketsApi
      * Set which unit a sale of this item ships first: &#x60;vault_first&#x60;, &#x60;warehouse_first&#x60; or &#x60;cheapest&#x60; (to ship); null &#x3D; your default. Quantities stay the same on every channel: only who ships changes.
      *
      * @param  string $inventory_item_id inventory_item_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketItemSellFromRequest $update_vault_market_item_sell_from_request update_vault_market_item_sell_from_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\GetVaultMarketItemLocationResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateVaultMarketItemSellFrom($inventory_item_id)
+    public function updateVaultMarketItemSellFrom($inventory_item_id, $update_vault_market_item_sell_from_request)
     {
-        list($response) = $this->updateVaultMarketItemSellFromWithHttpInfo($inventory_item_id);
+        list($response) = $this->updateVaultMarketItemSellFromWithHttpInfo($inventory_item_id, $update_vault_market_item_sell_from_request);
         return $response;
     }
 
@@ -249988,14 +251117,15 @@ class VaultMarketsApi
      * Set which unit a sale of this item ships first: &#x60;vault_first&#x60;, &#x60;warehouse_first&#x60; or &#x60;cheapest&#x60; (to ship); null &#x3D; your default. Quantities stay the same on every channel: only who ships changes.
      *
      * @param  string $inventory_item_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketItemSellFromRequest $update_vault_market_item_sell_from_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\GetVaultMarketItemLocationResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateVaultMarketItemSellFromWithHttpInfo($inventory_item_id)
+    public function updateVaultMarketItemSellFromWithHttpInfo($inventory_item_id, $update_vault_market_item_sell_from_request)
     {
-        $request = $this->updateVaultMarketItemSellFromRequest($inventory_item_id);
+        $request = $this->updateVaultMarketItemSellFromRequest($inventory_item_id, $update_vault_market_item_sell_from_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -250201,13 +251331,14 @@ class VaultMarketsApi
      * Set which unit a sale of this item ships first: &#x60;vault_first&#x60;, &#x60;warehouse_first&#x60; or &#x60;cheapest&#x60; (to ship); null &#x3D; your default. Quantities stay the same on every channel: only who ships changes.
      *
      * @param  string $inventory_item_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketItemSellFromRequest $update_vault_market_item_sell_from_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateVaultMarketItemSellFromAsync($inventory_item_id)
+    public function updateVaultMarketItemSellFromAsync($inventory_item_id, $update_vault_market_item_sell_from_request)
     {
-        return $this->updateVaultMarketItemSellFromAsyncWithHttpInfo($inventory_item_id)
+        return $this->updateVaultMarketItemSellFromAsyncWithHttpInfo($inventory_item_id, $update_vault_market_item_sell_from_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -250221,14 +251352,15 @@ class VaultMarketsApi
      * Set which unit a sale of this item ships first: &#x60;vault_first&#x60;, &#x60;warehouse_first&#x60; or &#x60;cheapest&#x60; (to ship); null &#x3D; your default. Quantities stay the same on every channel: only who ships changes.
      *
      * @param  string $inventory_item_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketItemSellFromRequest $update_vault_market_item_sell_from_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateVaultMarketItemSellFromAsyncWithHttpInfo($inventory_item_id)
+    public function updateVaultMarketItemSellFromAsyncWithHttpInfo($inventory_item_id, $update_vault_market_item_sell_from_request)
     {
         $returnType = '\Crossly\Model\Vault\GetVaultMarketItemLocationResponse';
-        $request = $this->updateVaultMarketItemSellFromRequest($inventory_item_id);
+        $request = $this->updateVaultMarketItemSellFromRequest($inventory_item_id, $update_vault_market_item_sell_from_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -250267,16 +251399,23 @@ class VaultMarketsApi
      * Create request for operation 'updateVaultMarketItemSellFrom'
      *
      * @param  string $inventory_item_id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketItemSellFromRequest $update_vault_market_item_sell_from_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateVaultMarketItemSellFromRequest($inventory_item_id)
+    public function updateVaultMarketItemSellFromRequest($inventory_item_id, $update_vault_market_item_sell_from_request)
     {
         // verify the required parameter 'inventory_item_id' is set
         if ($inventory_item_id === null || (is_array($inventory_item_id) && count($inventory_item_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $inventory_item_id when calling updateVaultMarketItemSellFrom'
+            );
+        }
+        // verify the required parameter 'update_vault_market_item_sell_from_request' is set
+        if ($update_vault_market_item_sell_from_request === null || (is_array($update_vault_market_item_sell_from_request) && count($update_vault_market_item_sell_from_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_vault_market_item_sell_from_request when calling updateVaultMarketItemSellFrom'
             );
         }
 
@@ -250306,12 +251445,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_vault_market_item_sell_from_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_vault_market_item_sell_from_request));
+            } else {
+                $httpBody = $update_vault_market_item_sell_from_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -252621,14 +253766,15 @@ class VaultMarketsApi
      *
      * Your drop-off partnership&#39;s finder profile: postal code, opening hours, services and whether you are listed.
      *
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketPartnerMeRequest $update_vault_market_partner_me_request update_vault_market_partner_me_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\UpdateVaultMarketPartnerMeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateVaultMarketPartnerMe()
+    public function updateVaultMarketPartnerMe($update_vault_market_partner_me_request = null)
     {
-        list($response) = $this->updateVaultMarketPartnerMeWithHttpInfo();
+        list($response) = $this->updateVaultMarketPartnerMeWithHttpInfo($update_vault_market_partner_me_request);
         return $response;
     }
 
@@ -252637,14 +253783,15 @@ class VaultMarketsApi
      *
      * Your drop-off partnership&#39;s finder profile: postal code, opening hours, services and whether you are listed.
      *
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketPartnerMeRequest $update_vault_market_partner_me_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\UpdateVaultMarketPartnerMeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateVaultMarketPartnerMeWithHttpInfo()
+    public function updateVaultMarketPartnerMeWithHttpInfo($update_vault_market_partner_me_request = null)
     {
-        $request = $this->updateVaultMarketPartnerMeRequest();
+        $request = $this->updateVaultMarketPartnerMeRequest($update_vault_market_partner_me_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -252849,13 +253996,14 @@ class VaultMarketsApi
      *
      * Your drop-off partnership&#39;s finder profile: postal code, opening hours, services and whether you are listed.
      *
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketPartnerMeRequest $update_vault_market_partner_me_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateVaultMarketPartnerMeAsync()
+    public function updateVaultMarketPartnerMeAsync($update_vault_market_partner_me_request = null)
     {
-        return $this->updateVaultMarketPartnerMeAsyncWithHttpInfo()
+        return $this->updateVaultMarketPartnerMeAsyncWithHttpInfo($update_vault_market_partner_me_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -252868,14 +254016,15 @@ class VaultMarketsApi
      *
      * Your drop-off partnership&#39;s finder profile: postal code, opening hours, services and whether you are listed.
      *
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketPartnerMeRequest $update_vault_market_partner_me_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateVaultMarketPartnerMeAsyncWithHttpInfo()
+    public function updateVaultMarketPartnerMeAsyncWithHttpInfo($update_vault_market_partner_me_request = null)
     {
         $returnType = '\Crossly\Model\Vault\UpdateVaultMarketPartnerMeResponse';
-        $request = $this->updateVaultMarketPartnerMeRequest();
+        $request = $this->updateVaultMarketPartnerMeRequest($update_vault_market_partner_me_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -252913,11 +254062,12 @@ class VaultMarketsApi
     /**
      * Create request for operation 'updateVaultMarketPartnerMe'
      *
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketPartnerMeRequest $update_vault_market_partner_me_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateVaultMarketPartnerMeRequest()
+    public function updateVaultMarketPartnerMeRequest($update_vault_market_partner_me_request = null)
     {
 
         $resourcePath = '/v1/vault-markets/partners/me';
@@ -252938,12 +254088,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_vault_market_partner_me_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_vault_market_partner_me_request));
+            } else {
+                $httpBody = $update_vault_market_partner_me_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -256100,14 +257256,15 @@ class VaultMarketsApi
      *
      * Change your vault defaults; send only the fields you change.
      *
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketSettingRequest $update_vault_market_setting_request update_vault_market_setting_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\GetVaultMarketSettingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateVaultMarketSetting()
+    public function updateVaultMarketSetting($update_vault_market_setting_request = null)
     {
-        list($response) = $this->updateVaultMarketSettingWithHttpInfo();
+        list($response) = $this->updateVaultMarketSettingWithHttpInfo($update_vault_market_setting_request);
         return $response;
     }
 
@@ -256116,14 +257273,15 @@ class VaultMarketsApi
      *
      * Change your vault defaults; send only the fields you change.
      *
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketSettingRequest $update_vault_market_setting_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\GetVaultMarketSettingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateVaultMarketSettingWithHttpInfo()
+    public function updateVaultMarketSettingWithHttpInfo($update_vault_market_setting_request = null)
     {
-        $request = $this->updateVaultMarketSettingRequest();
+        $request = $this->updateVaultMarketSettingRequest($update_vault_market_setting_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -256328,13 +257486,14 @@ class VaultMarketsApi
      *
      * Change your vault defaults; send only the fields you change.
      *
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketSettingRequest $update_vault_market_setting_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateVaultMarketSettingAsync()
+    public function updateVaultMarketSettingAsync($update_vault_market_setting_request = null)
     {
-        return $this->updateVaultMarketSettingAsyncWithHttpInfo()
+        return $this->updateVaultMarketSettingAsyncWithHttpInfo($update_vault_market_setting_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -256347,14 +257506,15 @@ class VaultMarketsApi
      *
      * Change your vault defaults; send only the fields you change.
      *
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketSettingRequest $update_vault_market_setting_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateVaultMarketSettingAsyncWithHttpInfo()
+    public function updateVaultMarketSettingAsyncWithHttpInfo($update_vault_market_setting_request = null)
     {
         $returnType = '\Crossly\Model\Vault\GetVaultMarketSettingResponse';
-        $request = $this->updateVaultMarketSettingRequest();
+        $request = $this->updateVaultMarketSettingRequest($update_vault_market_setting_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -256392,11 +257552,12 @@ class VaultMarketsApi
     /**
      * Create request for operation 'updateVaultMarketSetting'
      *
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketSettingRequest $update_vault_market_setting_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateVaultMarketSettingRequest()
+    public function updateVaultMarketSettingRequest($update_vault_market_setting_request = null)
     {
 
         $resourcePath = '/v1/vault-markets/settings';
@@ -256417,12 +257578,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_vault_market_setting_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_vault_market_setting_request));
+            } else {
+                $httpBody = $update_vault_market_setting_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -256872,14 +258039,15 @@ class VaultMarketsApi
      * Change a deposit&#39;s toggles: &#x60;autoListBps&#x60; (list at that share of the mark once stored; null &#x3D; do not) and &#x60;lendWhenIdle&#x60;.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketSupplyDepositRequest $update_vault_market_supply_deposit_request update_vault_market_supply_deposit_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\UpdateVaultMarketSupplyDepositResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateVaultMarketSupplyDeposit($id)
+    public function updateVaultMarketSupplyDeposit($id, $update_vault_market_supply_deposit_request)
     {
-        list($response) = $this->updateVaultMarketSupplyDepositWithHttpInfo($id);
+        list($response) = $this->updateVaultMarketSupplyDepositWithHttpInfo($id, $update_vault_market_supply_deposit_request);
         return $response;
     }
 
@@ -256889,14 +258057,15 @@ class VaultMarketsApi
      * Change a deposit&#39;s toggles: &#x60;autoListBps&#x60; (list at that share of the mark once stored; null &#x3D; do not) and &#x60;lendWhenIdle&#x60;.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketSupplyDepositRequest $update_vault_market_supply_deposit_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\UpdateVaultMarketSupplyDepositResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateVaultMarketSupplyDepositWithHttpInfo($id)
+    public function updateVaultMarketSupplyDepositWithHttpInfo($id, $update_vault_market_supply_deposit_request)
     {
-        $request = $this->updateVaultMarketSupplyDepositRequest($id);
+        $request = $this->updateVaultMarketSupplyDepositRequest($id, $update_vault_market_supply_deposit_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -257102,13 +258271,14 @@ class VaultMarketsApi
      * Change a deposit&#39;s toggles: &#x60;autoListBps&#x60; (list at that share of the mark once stored; null &#x3D; do not) and &#x60;lendWhenIdle&#x60;.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketSupplyDepositRequest $update_vault_market_supply_deposit_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateVaultMarketSupplyDepositAsync($id)
+    public function updateVaultMarketSupplyDepositAsync($id, $update_vault_market_supply_deposit_request)
     {
-        return $this->updateVaultMarketSupplyDepositAsyncWithHttpInfo($id)
+        return $this->updateVaultMarketSupplyDepositAsyncWithHttpInfo($id, $update_vault_market_supply_deposit_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -257122,14 +258292,15 @@ class VaultMarketsApi
      * Change a deposit&#39;s toggles: &#x60;autoListBps&#x60; (list at that share of the mark once stored; null &#x3D; do not) and &#x60;lendWhenIdle&#x60;.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketSupplyDepositRequest $update_vault_market_supply_deposit_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateVaultMarketSupplyDepositAsyncWithHttpInfo($id)
+    public function updateVaultMarketSupplyDepositAsyncWithHttpInfo($id, $update_vault_market_supply_deposit_request)
     {
         $returnType = '\Crossly\Model\Vault\UpdateVaultMarketSupplyDepositResponse';
-        $request = $this->updateVaultMarketSupplyDepositRequest($id);
+        $request = $this->updateVaultMarketSupplyDepositRequest($id, $update_vault_market_supply_deposit_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -257168,16 +258339,23 @@ class VaultMarketsApi
      * Create request for operation 'updateVaultMarketSupplyDeposit'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\UpdateVaultMarketSupplyDepositRequest $update_vault_market_supply_deposit_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateVaultMarketSupplyDepositRequest($id)
+    public function updateVaultMarketSupplyDepositRequest($id, $update_vault_market_supply_deposit_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateVaultMarketSupplyDeposit'
+            );
+        }
+        // verify the required parameter 'update_vault_market_supply_deposit_request' is set
+        if ($update_vault_market_supply_deposit_request === null || (is_array($update_vault_market_supply_deposit_request) && count($update_vault_market_supply_deposit_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_vault_market_supply_deposit_request when calling updateVaultMarketSupplyDeposit'
             );
         }
 
@@ -257207,12 +258385,18 @@ class VaultMarketsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_vault_market_supply_deposit_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_vault_market_supply_deposit_request));
+            } else {
+                $httpBody = $update_vault_market_supply_deposit_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

@@ -44,9 +44,9 @@ class ListBrandingDropsItemConfigWherePlacementsItem
     /**
      * Possible values of this enum
      */
-    const LIVE = 'live';
-
     const STOREFRONT = 'storefront';
+
+    const LIVE = 'live';
 
     const WHOLESALE = 'wholesale';
 
@@ -65,8 +65,8 @@ class ListBrandingDropsItemConfigWherePlacementsItem
     public static function getAllowableEnumValues()
     {
         return [
-            self::LIVE,
             self::STOREFRONT,
+            self::LIVE,
             self::WHOLESALE,
             self::WORLD,
             self::SHOP,

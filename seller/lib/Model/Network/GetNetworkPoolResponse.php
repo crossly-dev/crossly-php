@@ -191,9 +191,6 @@ class GetNetworkPoolResponse implements ModelInterface, ArrayAccess, \JsonSerial
     {
         $invalidProperties = [];
 
-        if ($this->container['member'] === null) {
-            $invalidProperties[] = "'member' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -212,7 +209,7 @@ class GetNetworkPoolResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets member
      *
-     * @return \Crossly\Model\Network\GetNetworkPoolResponseMember
+     * @return \Crossly\Model\Network\GetNetworkPoolResponseMember|null
      */
     public function getMember()
     {
@@ -222,7 +219,7 @@ class GetNetworkPoolResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets member
      *
-     * @param \Crossly\Model\Network\GetNetworkPoolResponseMember $member member
+     * @param \Crossly\Model\Network\GetNetworkPoolResponseMember|null $member member
      *
      * @return self
      */

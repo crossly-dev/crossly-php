@@ -199,8 +199,8 @@ class GetWorldAssistantStatusResponseDataAllowance implements ModelInterface, Ar
     }
 
     const REASON_MONTHLY = 'monthly';
-    const REASON_DAILY = 'daily';
     const REASON_PLAN = 'plan';
+    const REASON_DAILY = 'daily';
 
     /**
      * Gets allowable values of the enum
@@ -211,8 +211,8 @@ class GetWorldAssistantStatusResponseDataAllowance implements ModelInterface, Ar
     {
         return [
             self::REASON_MONTHLY,
-            self::REASON_DAILY,
             self::REASON_PLAN,
+            self::REASON_DAILY,
         ];
     }
 

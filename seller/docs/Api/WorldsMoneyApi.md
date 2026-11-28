@@ -87,7 +87,7 @@ This endpoint does not need any parameter.
 ## `createWorldExperienceDropTable()`
 
 ```php
-createWorldExperienceDropTable($experience_id): \Crossly\Model\World\CreateWorldExperienceDropTableResponse
+createWorldExperienceDropTable($experience_id, $create_world_experience_drop_table_request): \Crossly\Model\World\CreateWorldExperienceDropTableResponse
 ```
 
 Declare a drop table for a paid random item: cosmetic or in-experience outcomes only. Crossly pre-simulates and hashes it.
@@ -110,9 +110,10 @@ $apiInstance = new Crossly\Api\WorldsMoneyApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_drop_table_request = new \Crossly\Model\World\CreateWorldExperienceDropTableRequest(); // \Crossly\Model\World\CreateWorldExperienceDropTableRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceDropTable($experience_id);
+    $result = $apiInstance->createWorldExperienceDropTable($experience_id, $create_world_experience_drop_table_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsMoneyApi->createWorldExperienceDropTable: ', $e->getMessage(), PHP_EOL;
@@ -124,6 +125,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_drop_table_request** | **\Crossly\Model\World\CreateWorldExperienceDropTableRequest**|  | [optional]
 
 ### Return type
 
@@ -135,7 +137,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -144,7 +146,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceProduct()`
 
 ```php
-createWorldExperienceProduct($experience_id): \Crossly\Model\Common\WorldExperienceProductResponse
+createWorldExperienceProduct($experience_id, $create_world_experience_product_request): \Crossly\Model\Common\WorldExperienceProductResponse
 ```
 
 Create a product: price 50-100,000 cents (a private server may be free), optional per-country prices. Paid random items need an approved drop table and are never tradeable.
@@ -167,9 +169,10 @@ $apiInstance = new Crossly\Api\WorldsMoneyApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_product_request = new \Crossly\Model\World\CreateWorldExperienceProductRequest(); // \Crossly\Model\World\CreateWorldExperienceProductRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceProduct($experience_id);
+    $result = $apiInstance->createWorldExperienceProduct($experience_id, $create_world_experience_product_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsMoneyApi->createWorldExperienceProduct: ', $e->getMessage(), PHP_EOL;
@@ -181,6 +184,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_product_request** | **\Crossly\Model\World\CreateWorldExperienceProductRequest**|  | [optional]
 
 ### Return type
 
@@ -192,7 +196,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -260,7 +264,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperiencePurchase()`
 
 ```php
-createWorldExperiencePurchase($experience_id): \Crossly\Model\World\CreateWorldExperiencePurchaseResponse
+createWorldExperiencePurchase($experience_id, $create_world_experience_purchase_request): \Crossly\Model\World\CreateWorldExperiencePurchaseResponse
 ```
 
 Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPath: the player pays only in the Crossly checkout.
@@ -283,9 +287,10 @@ $apiInstance = new Crossly\Api\WorldsMoneyApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_purchase_request = new \Crossly\Model\World\CreateWorldExperiencePurchaseRequest(); // \Crossly\Model\World\CreateWorldExperiencePurchaseRequest
 
 try {
-    $result = $apiInstance->createWorldExperiencePurchase($experience_id);
+    $result = $apiInstance->createWorldExperiencePurchase($experience_id, $create_world_experience_purchase_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsMoneyApi->createWorldExperiencePurchase: ', $e->getMessage(), PHP_EOL;
@@ -297,6 +302,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_purchase_request** | **\Crossly\Model\World\CreateWorldExperiencePurchaseRequest**|  | [optional]
 
 ### Return type
 
@@ -308,7 +314,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -991,7 +997,7 @@ This endpoint does not need any parameter.
 ## `listWorldEarningLedger()`
 
 ```php
-listWorldEarningLedger(): \Crossly\Model\World\ListWorldEarningLedgerResponse
+listWorldEarningLedger($cursor, $limit): \Crossly\Model\World\ListWorldEarningLedgerResponse
 ```
 
 Your creator ledger, newest first: every earning and reversal. Cursor-paged.
@@ -1013,9 +1019,11 @@ $apiInstance = new Crossly\Api\WorldsMoneyApi(
     new GuzzleHttp\Client(),
     $config
 );
+$cursor = 'cursor_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listWorldEarningLedger();
+    $result = $apiInstance->listWorldEarningLedger($cursor, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsMoneyApi->listWorldEarningLedger: ', $e->getMessage(), PHP_EOL;
@@ -1024,7 +1032,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -1213,7 +1224,7 @@ Name | Type | Description  | Notes
 ## `listWorldExperienceReceipts()`
 
 ```php
-listWorldExperienceReceipts($experience_id): \Crossly\Model\World\ListWorldExperienceReceiptsResponse
+listWorldExperienceReceipts($experience_id, $cursor, $limit, $since): \Crossly\Model\World\ListWorldExperienceReceiptsResponse
 ```
 
 Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted/refunded/revoked). Cursor-paged; ?since=.
@@ -1236,9 +1247,12 @@ $apiInstance = new Crossly\Api\WorldsMoneyApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$cursor = 'cursor_example'; // string
+$limit = 3.4; // float
+$since = 'since_example'; // string
 
 try {
-    $result = $apiInstance->listWorldExperienceReceipts($experience_id);
+    $result = $apiInstance->listWorldExperienceReceipts($experience_id, $cursor, $limit, $since);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsMoneyApi->listWorldExperienceReceipts: ', $e->getMessage(), PHP_EOL;
@@ -1250,6 +1264,9 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **cursor** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **since** | **string**|  | [optional]
 
 ### Return type
 
@@ -1324,7 +1341,7 @@ This endpoint does not need any parameter.
 ## `updateWorldExperienceProduct()`
 
 ```php
-updateWorldExperienceProduct($experience_id, $product_id): \Crossly\Model\Common\WorldExperienceProductResponse
+updateWorldExperienceProduct($experience_id, $product_id, $update_world_experience_product_request): \Crossly\Model\Common\WorldExperienceProductResponse
 ```
 
 Edit a product: name, description, icon, price, regional prices, hourly limit, on/off sale. Kind and place never change.
@@ -1348,9 +1365,10 @@ $apiInstance = new Crossly\Api\WorldsMoneyApi(
 );
 $experience_id = 'experience_id_example'; // string
 $product_id = 'product_id_example'; // string
+$update_world_experience_product_request = new \Crossly\Model\World\UpdateWorldExperienceProductRequest(); // \Crossly\Model\World\UpdateWorldExperienceProductRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceProduct($experience_id, $product_id);
+    $result = $apiInstance->updateWorldExperienceProduct($experience_id, $product_id, $update_world_experience_product_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsMoneyApi->updateWorldExperienceProduct: ', $e->getMessage(), PHP_EOL;
@@ -1363,6 +1381,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **product_id** | **string**|  |
+ **update_world_experience_product_request** | **\Crossly\Model\World\UpdateWorldExperienceProductRequest**|  | [optional]
 
 ### Return type
 
@@ -1374,7 +1393,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

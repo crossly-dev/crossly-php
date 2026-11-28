@@ -282,8 +282,8 @@ class CreateStallBookResponseBooking implements ModelInterface, ArrayAccess, \Js
     const RAIL_CARD = 'card';
     const RAIL_CBX = 'cbx';
     const RAIL_BUCKS = 'bucks';
-    const BOOTH_KIND_BOOTH = 'booth';
     const BOOTH_KIND_CART = 'cart';
+    const BOOTH_KIND_BOOTH = 'booth';
     const BOOTH_KIND_PAVILION = 'pavilion';
 
     /**
@@ -336,8 +336,8 @@ class CreateStallBookResponseBooking implements ModelInterface, ArrayAccess, \Js
     public function getBoothKindAllowableValues()
     {
         return [
-            self::BOOTH_KIND_BOOTH,
             self::BOOTH_KIND_CART,
+            self::BOOTH_KIND_BOOTH,
             self::BOOTH_KIND_PAVILION,
         ];
     }

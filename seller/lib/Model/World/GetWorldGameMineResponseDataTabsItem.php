@@ -58,6 +58,8 @@ class GetWorldGameMineResponseDataTabsItem
 
     const PLACES = 'places';
 
+    const LOCALIZATION = 'localization';
+
     const VERSIONS = 'versions';
 
     const ASSETS = 'assets';
@@ -86,6 +88,7 @@ class GetWorldGameMineResponseDataTabsItem
             self::REWARDS,
             self::ACCESS,
             self::PLACES,
+            self::LOCALIZATION,
             self::VERSIONS,
             self::ASSETS,
             self::SAFETY,

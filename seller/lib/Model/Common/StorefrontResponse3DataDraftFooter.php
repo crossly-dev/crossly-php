@@ -209,8 +209,8 @@ class StorefrontResponse3DataDraftFooter implements ModelInterface, ArrayAccess,
     }
 
     const LAYOUT_COLUMNS = 'columns';
-    const LAYOUT_MINIMAL = 'minimal';
     const LAYOUT_CENTERED = 'centered';
+    const LAYOUT_MINIMAL = 'minimal';
 
     /**
      * Gets allowable values of the enum
@@ -221,8 +221,8 @@ class StorefrontResponse3DataDraftFooter implements ModelInterface, ArrayAccess,
     {
         return [
             self::LAYOUT_COLUMNS,
-            self::LAYOUT_MINIMAL,
             self::LAYOUT_CENTERED,
+            self::LAYOUT_MINIMAL,
         ];
     }
 

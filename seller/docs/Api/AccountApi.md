@@ -9,16 +9,20 @@ Method | HTTP request | Description
 [**createAccountLogoutAll()**](AccountApi.md#createAccountLogoutAll) | **POST** /v1/account/logout-all | Revoke every browser auth session for this user.
 [**createAccountReconfirmDeletion()**](AccountApi.md#createAccountReconfirmDeletion) | **POST** /v1/account/reconfirm-deletion | Confirm again a deletion paused because the account was in use.
 [**createAccountRequestDeletion()**](AccountApi.md#createAccountRequestDeletion) | **POST** /v1/account/request-deletion | Schedule account deletion after a grace period. Requires confirmEmail.
+[**createAuthSessionSignOut()**](AccountApi.md#createAuthSessionSignOut) | **POST** /v1/auth/sessions/sign-out | Sign out several sessions at once.
 [**deleteAuthSession()**](AccountApi.md#deleteAuthSession) | **DELETE** /v1/auth/sessions | Revoke all active browser sessions.
 [**deleteAuthSessionBySessionId()**](AccountApi.md#deleteAuthSessionBySessionId) | **DELETE** /v1/auth/sessions/{sessionId} | Revoke a single browser session by id.
 [**deleteConnectedApp()**](AccountApi.md#deleteConnectedApp) | **DELETE** /v1/connected-apps/{grantId} | Disconnect a third-party app. Its tokens stop working immediately.
 [**getAccountClosureChecklist()**](AccountApi.md#getAccountClosureChecklist) | **GET** /v1/account/closure-checklist | What closing the account will and will not do, before you request it.
 [**getAccountDeletionStatus()**](AccountApi.md#getAccountDeletionStatus) | **GET** /v1/account/deletion-status | Get the currently-pending deletion request, if any.
 [**getAccountIdentityVerification()**](AccountApi.md#getAccountIdentityVerification) | **GET** /v1/account/identity-verification | Your identity verification: one status for the whole account, read by every feature that needs ID.
+[**getAccountNotificationPreference()**](AccountApi.md#getAccountNotificationPreference) | **GET** /v1/account/notification-preferences | Which notifications reach you, per event and channel (email, push, in-app).
+[**getAccountSignInIdentity()**](AccountApi.md#getAccountSignInIdentity) | **GET** /v1/account/sign-in-identity | How you sign in (Atlas): linked providers, password, passkeys, two-step.
 [**getMe()**](AccountApi.md#getMe) | **GET** /v1/me | Identity check — authenticated user + PAT scopes + account state.
 [**getMembership()**](AccountApi.md#getMembership) | **GET** /v1/membership | The caller&#39;s Crossly One membership status and benefits.
-[**listAuthSessions()**](AccountApi.md#listAuthSessions) | **GET** /v1/auth/sessions | List active browser auth sessions.
-[**listConnectedApps()**](AccountApi.md#listConnectedApps) | **GET** /v1/connected-apps | List third-party OAuth apps with access to this account.
+[**listAuthSessions()**](AccountApi.md#listAuthSessions) | **GET** /v1/auth/sessions | List, search and filter your sign-in sessions.
+[**listConnectedApps()**](AccountApi.md#listConnectedApps) | **GET** /v1/connected-apps | List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
+[**updateAccountNotificationPreference()**](AccountApi.md#updateAccountNotificationPreference) | **PUT** /v1/account/notification-preferences | Turn notifications on or off per event and channel (email, push, in-app).
 
 
 ## `createAccountCancelDeletion()`
@@ -191,7 +195,7 @@ This endpoint does not need any parameter.
 ## `createAccountReconfirmDeletion()`
 
 ```php
-createAccountReconfirmDeletion(): \Crossly\Model\Account\CreateAccountReconfirmDeletionResponse
+createAccountReconfirmDeletion($create_account_reconfirm_deletion_request): \Crossly\Model\Account\CreateAccountReconfirmDeletionResponse
 ```
 
 Confirm again a deletion paused because the account was in use.
@@ -213,9 +217,10 @@ $apiInstance = new Crossly\Api\AccountApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_account_reconfirm_deletion_request = new \Crossly\Model\Account\CreateAccountReconfirmDeletionRequest(); // \Crossly\Model\Account\CreateAccountReconfirmDeletionRequest
 
 try {
-    $result = $apiInstance->createAccountReconfirmDeletion();
+    $result = $apiInstance->createAccountReconfirmDeletion($create_account_reconfirm_deletion_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AccountApi->createAccountReconfirmDeletion: ', $e->getMessage(), PHP_EOL;
@@ -224,7 +229,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_account_reconfirm_deletion_request** | **\Crossly\Model\Account\CreateAccountReconfirmDeletionRequest**|  | [optional]
 
 ### Return type
 
@@ -236,7 +243,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -245,7 +252,7 @@ This endpoint does not need any parameter.
 ## `createAccountRequestDeletion()`
 
 ```php
-createAccountRequestDeletion(): \Crossly\Model\Account\CreateAccountRequestDeletionResponse
+createAccountRequestDeletion($create_account_request_deletion_request): \Crossly\Model\Account\CreateAccountRequestDeletionResponse
 ```
 
 Schedule account deletion after a grace period. Requires confirmEmail.
@@ -267,9 +274,10 @@ $apiInstance = new Crossly\Api\AccountApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_account_request_deletion_request = new \Crossly\Model\Account\CreateAccountRequestDeletionRequest(); // \Crossly\Model\Account\CreateAccountRequestDeletionRequest
 
 try {
-    $result = $apiInstance->createAccountRequestDeletion();
+    $result = $apiInstance->createAccountRequestDeletion($create_account_request_deletion_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AccountApi->createAccountRequestDeletion: ', $e->getMessage(), PHP_EOL;
@@ -278,7 +286,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_account_request_deletion_request** | **\Crossly\Model\Account\CreateAccountRequestDeletionRequest**|  | [optional]
 
 ### Return type
 
@@ -290,7 +300,64 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createAuthSessionSignOut()`
+
+```php
+createAuthSessionSignOut($create_auth_session_sign_out_request): \Crossly\Model\Common\CreateAuthSessionSignOutResponse
+```
+
+Sign out several sessions at once.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_auth_session_sign_out_request = new \Crossly\Model\Common\CreateAuthSessionSignOutRequest(); // \Crossly\Model\Common\CreateAuthSessionSignOutRequest
+
+try {
+    $result = $apiInstance->createAuthSessionSignOut($create_auth_session_sign_out_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountApi->createAuthSessionSignOut: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_auth_session_sign_out_request** | **\Crossly\Model\Common\CreateAuthSessionSignOutRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Common\CreateAuthSessionSignOutResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -628,6 +695,114 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `getAccountNotificationPreference()`
+
+```php
+getAccountNotificationPreference(): \Crossly\Model\Account\GetAccountNotificationPreferenceResponse
+```
+
+Which notifications reach you, per event and channel (email, push, in-app).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getAccountNotificationPreference();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountApi->getAccountNotificationPreference: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Account\GetAccountNotificationPreferenceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getAccountSignInIdentity()`
+
+```php
+getAccountSignInIdentity(): \Crossly\Model\Account\GetAccountSignInIdentityResponse
+```
+
+How you sign in (Atlas): linked providers, password, passkeys, two-step.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getAccountSignInIdentity();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountApi->getAccountSignInIdentity: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Account\GetAccountSignInIdentityResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `getMe()`
 
 ```php
@@ -741,10 +916,10 @@ This endpoint does not need any parameter.
 ## `listAuthSessions()`
 
 ```php
-listAuthSessions(): \Crossly\Model\Common\ListAuthSessionsResponse
+listAuthSessions($q, $status, $device_type, $from, $to, $page, $limit): \Crossly\Model\Common\ListAuthSessionsResponse
 ```
 
-List active browser auth sessions.
+List, search and filter your sign-in sessions.
 
 ### Example
 
@@ -763,9 +938,16 @@ $apiInstance = new Crossly\Api\AccountApi(
     new GuzzleHttp\Client(),
     $config
 );
+$q = 'q_example'; // string
+$status = 'status_example'; // string
+$device_type = 'device_type_example'; // string
+$from = 'from_example'; // string
+$to = 'to_example'; // string
+$page = 56; // int
+$limit = 56; // int
 
 try {
-    $result = $apiInstance->listAuthSessions();
+    $result = $apiInstance->listAuthSessions($q, $status, $device_type, $from, $to, $page, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AccountApi->listAuthSessions: ', $e->getMessage(), PHP_EOL;
@@ -774,7 +956,15 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string**|  | [optional]
+ **status** | **string**|  | [optional]
+ **device_type** | **string**|  | [optional]
+ **from** | **string**|  | [optional]
+ **to** | **string**|  | [optional]
+ **page** | **int**|  | [optional]
+ **limit** | **int**|  | [optional]
 
 ### Return type
 
@@ -798,7 +988,7 @@ This endpoint does not need any parameter.
 listConnectedApps(): \Crossly\Model\Common\ListConnectedAppsResponse
 ```
 
-List third-party OAuth apps with access to this account.
+List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
 
 ### Example
 
@@ -841,6 +1031,63 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateAccountNotificationPreference()`
+
+```php
+updateAccountNotificationPreference($update_account_notification_preference_request): \Crossly\Model\Account\GetAccountNotificationPreferenceResponse
+```
+
+Turn notifications on or off per event and channel (email, push, in-app).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$update_account_notification_preference_request = new \Crossly\Model\Account\UpdateAccountNotificationPreferenceRequest(); // \Crossly\Model\Account\UpdateAccountNotificationPreferenceRequest
+
+try {
+    $result = $apiInstance->updateAccountNotificationPreference($update_account_notification_preference_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountApi->updateAccountNotificationPreference: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_account_notification_preference_request** | **\Crossly\Model\Account\UpdateAccountNotificationPreferenceRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Account\GetAccountNotificationPreferenceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

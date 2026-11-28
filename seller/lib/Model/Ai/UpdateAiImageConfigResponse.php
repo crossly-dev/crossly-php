@@ -61,7 +61,7 @@ class UpdateAiImageConfigResponse implements ModelInterface, ArrayAccess, \JsonS
       */
     protected static $openAPITypes = [
         'success' => 'bool',
-        'image' => '\Crossly\Model\Ai\GetAiStatusResponseImage'
+        'image' => '\Crossly\Model\Ai\GetAiRoutingResponseImage'
     ];
 
     /**
@@ -245,7 +245,7 @@ class UpdateAiImageConfigResponse implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets image
      *
-     * @return \Crossly\Model\Ai\GetAiStatusResponseImage
+     * @return \Crossly\Model\Ai\GetAiRoutingResponseImage
      */
     public function getImage()
     {
@@ -255,7 +255,7 @@ class UpdateAiImageConfigResponse implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets image
      *
-     * @param \Crossly\Model\Ai\GetAiStatusResponseImage $image image
+     * @param \Crossly\Model\Ai\GetAiRoutingResponseImage $image image
      *
      * @return self
      */

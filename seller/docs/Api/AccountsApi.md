@@ -6,26 +6,40 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createAccount()**](AccountsApi.md#createAccount) | **POST** /v1/accounts | Connect a new platform account (kicks off OAuth or extension handshake).
 [**createConnectionCardnexusApiKey()**](AccountsApi.md#createConnectionCardnexusApiKey) | **POST** /v1/connections/cardnexus/api-key | Connect CardNexus with a personal API key (validated live before it is stored).
-[**createConnectionEmailImap()**](AccountsApi.md#createConnectionEmailImap) | **POST** /v1/connections/email/imap | Add an IMAP mailbox connection.
-[**createConnectionEmailImapTest()**](AccountsApi.md#createConnectionEmailImapTest) | **POST** /v1/connections/email/imap/test | Validate IMAP credentials without persisting.
+[**createConnectionEmailCheck()**](AccountsApi.md#createConnectionEmailCheck) | **POST** /v1/connections/email/{id}/check | Check an email connection now: sign in to it live (IMAP login, or a working Gmail / Outlook token) and, when that works and it is not paused, scan it straight away. data.ok false carries a plain reason.
+[**createConnectionEmailImap()**](AccountsApi.md#createConnectionEmailImap) | **POST** /v1/connections/email/imap | Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null &#x3D; all).
+[**createConnectionEmailImapTest()**](AccountsApi.md#createConnectionEmailImapTest) | **POST** /v1/connections/email/imap/test | Check IMAP credentials without saving them. A failure is a 400 with a plain reason.
 [**createConnectionLightspeedXToken()**](AccountsApi.md#createConnectionLightspeedXToken) | **POST** /v1/connections/lightspeed_x/token | Connect Lightspeed X-Series with a personal token (Setup → Personal tokens, Plus plan) and the store prefix.
-[**createConnectionRequest()**](AccountsApi.md#createConnectionRequest) | **POST** /v1/connections/{platform}/request | Express interest in a request_only platform.
+[**createConnectionStoreAttach()**](AccountsApi.md#createConnectionStoreAttach) | **POST** /v1/connections/stores/attach | Let this store (X-Storefront-Id) use one of your marketplace accounts.
+[**createConnectionStoreCopy()**](AccountsApi.md#createConnectionStoreCopy) | **POST** /v1/connections/stores/copy | Let several of your stores use a marketplace account at once.
+[**createConnectionStoreDetach()**](AccountsApi.md#createConnectionStoreDetach) | **POST** /v1/connections/stores/detach | Stop this store using a marketplace account. The account stays connected for your other stores.
 [**createPlatformAccountConnect()**](AccountsApi.md#createPlatformAccountConnect) | **POST** /v1/platform-accounts/{platform}/connect | Revive or initiate connection for a cookie platform.
 [**createPlatformAccountDisconnect()**](AccountsApi.md#createPlatformAccountDisconnect) | **POST** /v1/platform-accounts/{platform}/disconnect | Disconnect every account of a platform (archives the rows and deletes their stored sessions).
-[**createPlatformAccountHistoryImport()**](AccountsApi.md#createPlatformAccountHistoryImport) | **POST** /v1/platform-accounts/{platform}/history-import | Set how far back to backfill order history + active listings for a platform, and run it now.
+[**createPlatformAccountHistoryImport()**](AccountsApi.md#createPlatformAccountHistoryImport) | **POST** /v1/platform-accounts/{platform}/history-import | Set how far back to backfill order history + active listings for a platform account (or every pending account of the platform), and run it now.
 [**createPlatformAccountRefreshStatus()**](AccountsApi.md#createPlatformAccountRefreshStatus) | **POST** /v1/platform-accounts/refresh-status | Run on-demand healthchecks across cookie accounts.
 [**deleteAccount()**](AccountsApi.md#deleteAccount) | **DELETE** /v1/accounts/{id} | Disconnect a platform account.
 [**deleteConnectionById()**](AccountsApi.md#deleteConnectionById) | **DELETE** /v1/connections/by-id/{id} | Disconnect a specific OAuth connection by id.
-[**deleteConnectionEmailImap()**](AccountsApi.md#deleteConnectionEmailImap) | **DELETE** /v1/connections/email/imap/{id} | Remove an IMAP mailbox connection.
-[**getConnectionEmail()**](AccountsApi.md#getConnectionEmail) | **GET** /v1/connections/email | List IMAP and email-OAuth connections.
+[**deleteConnectionEmail()**](AccountsApi.md#deleteConnectionEmail) | **DELETE** /v1/connections/email/{id} | Disconnect an email connection.
+[**deleteConnectionEmailImap()**](AccountsApi.md#deleteConnectionEmailImap) | **DELETE** /v1/connections/email/imap/{id} | Disconnect an email connection.
+[**deleteConnectionOwnApp()**](AccountsApi.md#deleteConnectionOwnApp) | **DELETE** /v1/connections/own-apps/{platform} | Remove your own developer app for a marketplace; the connections it authorized are switched off.
+[**getChannelAccountHistoryImport()**](AccountsApi.md#getChannelAccountHistoryImport) | **GET** /v1/channel-accounts/{accountId}/history-import | Get one platform account&#39;s order-history import window (how far back its past sales and active listings import): days null &#x3D; All time, 0 &#x3D; None, N &#x3D; the last N days; chosen&#x3D;false &#x3D; never chosen.
+[**getConnectionEmail()**](AccountsApi.md#getConnectionEmail) | **GET** /v1/connections/email/{id} | One email connection: health, last scan, the marketplaces it watches and its 7-day counts.
 [**getConnectionExtensionOnline()**](AccountsApi.md#getConnectionExtensionOnline) | **GET** /v1/connections/extension-online | Check if the browser extension is online.
 [**getConnectionPolicyManagementOption()**](AccountsApi.md#getConnectionPolicyManagementOption) | **GET** /v1/connections/policy-management/{connectionId}/options/{source} | List the live options a marketplace policy field offers (e.g. Allegro delivery methods).
+[**getConnectionStore()**](AccountsApi.md#getConnectionStore) | **GET** /v1/connections/stores | Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
 [**getOauthInit()**](AccountsApi.md#getOauthInit) | **GET** /v1/oauth/{platform}/init | Return the OAuth authorize URL for an API-track platform.
 [**getPlatformLimit()**](AccountsApi.md#getPlatformLimit) | **GET** /v1/platforms/limits | eBay free-tier + Etsy fees aggregate.
 [**listAccounts()**](AccountsApi.md#listAccounts) | **GET** /v1/accounts | List your connected platform accounts.
+[**listConnectionEmail()**](AccountsApi.md#listConnectionEmail) | **GET** /v1/connections/email | List email connections (mailboxes Crossly reads marketplace email from).
+[**listConnectionEmailEmails()**](AccountsApi.md#listConnectionEmailEmails) | **GET** /v1/connections/email/{id}/emails | An email connection&#39;s inbox: the marketplace emails Crossly picked up from it and what it did with each, newest first. Filter by platform, type, matched/unmatched and date; page with next_cursor.
+[**listConnectionOwnApps()**](AccountsApi.md#listConnectionOwnApps) | **GET** /v1/connections/own-apps | List the marketplaces you can connect with your own developer app, and what you&#39;ve saved.
 [**listConnectionPolicyManagement()**](AccountsApi.md#listConnectionPolicyManagement) | **GET** /v1/connections/policy-management | List eBay and Etsy accounts with whether Crossly manages their policies.
-[**listConnections()**](AccountsApi.md#listConnections) | **GET** /v1/connections | List OAuth-connected API platforms.
-[**updateConnectionEmailImap()**](AccountsApi.md#updateConnectionEmailImap) | **PATCH** /v1/connections/email/imap/{id} | Edit an IMAP mailbox connection.
+[**listConnections()**](AccountsApi.md#listConnections) | **GET** /v1/connections | List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it.
+[**listPlatforms()**](AccountsApi.md#listPlatforms) | **GET** /v1/platforms | List marketplaces with their availability (connect, own_app, coming_soon) and capability chips.
+[**updateChannelAccountHistoryImport()**](AccountsApi.md#updateChannelAccountHistoryImport) | **PUT** /v1/channel-accounts/{accountId}/history-import | Set one platform account&#39;s order-history import window (how far back its past sales and active listings import). Runs the one-time backfill now when the account has not had it yet.
+[**updateConnectionEmail()**](AccountsApi.md#updateConnectionEmail) | **PATCH** /v1/connections/email/{id} | Change an email connection: label, watchedPlatforms (null &#x3D; every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
+[**updateConnectionEmailImap()**](AccountsApi.md#updateConnectionEmailImap) | **PATCH** /v1/connections/email/imap/{id} | Change an email connection: label, watchedPlatforms (null &#x3D; every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
+[**updateConnectionOwnApp()**](AccountsApi.md#updateConnectionOwnApp) | **PUT** /v1/connections/own-apps/{platform} | Save your own developer app for a marketplace (client id, secret and any required parameters).
 [**updateConnectionPolicyManagement()**](AccountsApi.md#updateConnectionPolicyManagement) | **PUT** /v1/connections/policy-management/{connectionId} | Turn Crossly policy management on or off for one eBay or Etsy account.
 [**updatePlatformPreference()**](AccountsApi.md#updatePlatformPreference) | **PATCH** /v1/platforms/{platform}/preferences | Update per-platform connection preferences.
 
@@ -33,7 +47,7 @@ Method | HTTP request | Description
 ## `createAccount()`
 
 ```php
-createAccount(): \Crossly\Model\Account\CreateAccountResponse
+createAccount($create_account_request): \Crossly\Model\Account\CreateAccountResponse
 ```
 
 Connect a new platform account (kicks off OAuth or extension handshake).
@@ -55,9 +69,10 @@ $apiInstance = new Crossly\Api\AccountsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_account_request = new \Crossly\Model\Account\CreateAccountRequest(); // \Crossly\Model\Account\CreateAccountRequest
 
 try {
-    $result = $apiInstance->createAccount();
+    $result = $apiInstance->createAccount($create_account_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AccountsApi->createAccount: ', $e->getMessage(), PHP_EOL;
@@ -66,7 +81,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_account_request** | **\Crossly\Model\Account\CreateAccountRequest**|  |
 
 ### Return type
 
@@ -78,7 +95,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -87,7 +104,7 @@ This endpoint does not need any parameter.
 ## `createConnectionCardnexusApiKey()`
 
 ```php
-createConnectionCardnexusApiKey(): \Crossly\Model\Connection\CreateConnectionCardnexusApiKeyResponse
+createConnectionCardnexusApiKey($update_web3_marketplace_key_request): \Crossly\Model\Connection\CreateConnectionCardnexusApiKeyResponse
 ```
 
 Connect CardNexus with a personal API key (validated live before it is stored).
@@ -109,9 +126,10 @@ $apiInstance = new Crossly\Api\AccountsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_web3_marketplace_key_request = new \Crossly\Model\Web3\UpdateWeb3MarketplaceKeyRequest(); // \Crossly\Model\Web3\UpdateWeb3MarketplaceKeyRequest
 
 try {
-    $result = $apiInstance->createConnectionCardnexusApiKey();
+    $result = $apiInstance->createConnectionCardnexusApiKey($update_web3_marketplace_key_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AccountsApi->createConnectionCardnexusApiKey: ', $e->getMessage(), PHP_EOL;
@@ -120,11 +138,70 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_web3_marketplace_key_request** | **\Crossly\Model\Web3\UpdateWeb3MarketplaceKeyRequest**|  |
 
 ### Return type
 
 **\Crossly\Model\Connection\CreateConnectionCardnexusApiKeyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createConnectionEmailCheck()`
+
+```php
+createConnectionEmailCheck($id): \Crossly\Model\Connection\CreateConnectionEmailCheckResponse
+```
+
+Check an email connection now: sign in to it live (IMAP login, or a working Gmail / Outlook token) and, when that works and it is not paused, scan it straight away. data.ok false carries a plain reason.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->createConnectionEmailCheck($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountsApi->createConnectionEmailCheck: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Connection\CreateConnectionEmailCheckResponse**
 
 ### Authorization
 
@@ -141,10 +218,10 @@ This endpoint does not need any parameter.
 ## `createConnectionEmailImap()`
 
 ```php
-createConnectionEmailImap(): \Crossly\Model\Connection\CreateConnectionEmailImapResponse
+createConnectionEmailImap($create_connection_email_imap_request): \Crossly\Model\Connection\CreateConnectionEmailImapResponse
 ```
 
-Add an IMAP mailbox connection.
+Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null = all).
 
 ### Example
 
@@ -163,9 +240,10 @@ $apiInstance = new Crossly\Api\AccountsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_connection_email_imap_request = new \Crossly\Model\Connection\CreateConnectionEmailImapRequest(); // \Crossly\Model\Connection\CreateConnectionEmailImapRequest
 
 try {
-    $result = $apiInstance->createConnectionEmailImap();
+    $result = $apiInstance->createConnectionEmailImap($create_connection_email_imap_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AccountsApi->createConnectionEmailImap: ', $e->getMessage(), PHP_EOL;
@@ -174,7 +252,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_connection_email_imap_request** | **\Crossly\Model\Connection\CreateConnectionEmailImapRequest**|  |
 
 ### Return type
 
@@ -186,7 +266,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -195,10 +275,10 @@ This endpoint does not need any parameter.
 ## `createConnectionEmailImapTest()`
 
 ```php
-createConnectionEmailImapTest(): \Crossly\Model\Connection\CreateConnectionEmailImapTestResponse
+createConnectionEmailImapTest($create_connection_email_imap_test_request): \Crossly\Model\Connection\CreateConnectionEmailImapTestResponse
 ```
 
-Validate IMAP credentials without persisting.
+Check IMAP credentials without saving them. A failure is a 400 with a plain reason.
 
 ### Example
 
@@ -217,9 +297,10 @@ $apiInstance = new Crossly\Api\AccountsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_connection_email_imap_test_request = new \Crossly\Model\Connection\CreateConnectionEmailImapTestRequest(); // \Crossly\Model\Connection\CreateConnectionEmailImapTestRequest
 
 try {
-    $result = $apiInstance->createConnectionEmailImapTest();
+    $result = $apiInstance->createConnectionEmailImapTest($create_connection_email_imap_test_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AccountsApi->createConnectionEmailImapTest: ', $e->getMessage(), PHP_EOL;
@@ -228,7 +309,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_connection_email_imap_test_request** | **\Crossly\Model\Connection\CreateConnectionEmailImapTestRequest**|  |
 
 ### Return type
 
@@ -240,7 +323,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -303,13 +386,13 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
-## `createConnectionRequest()`
+## `createConnectionStoreAttach()`
 
 ```php
-createConnectionRequest($platform): \Crossly\Model\Common\OkResponse
+createConnectionStoreAttach($create_connection_store_attach_request): \Crossly\Model\Connection\CreateConnectionStoreAttachResponse
 ```
 
-Express interest in a request_only platform.
+Let this store (X-Storefront-Id) use one of your marketplace accounts.
 
 ### Example
 
@@ -328,13 +411,13 @@ $apiInstance = new Crossly\Api\AccountsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$platform = 'platform_example'; // string
+$create_connection_store_attach_request = new \Crossly\Model\Connection\CreateConnectionStoreAttachRequest(); // \Crossly\Model\Connection\CreateConnectionStoreAttachRequest
 
 try {
-    $result = $apiInstance->createConnectionRequest($platform);
+    $result = $apiInstance->createConnectionStoreAttach($create_connection_store_attach_request);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling AccountsApi->createConnectionRequest: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling AccountsApi->createConnectionStoreAttach: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -342,11 +425,11 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **platform** | **string**|  |
+ **create_connection_store_attach_request** | **\Crossly\Model\Connection\CreateConnectionStoreAttachRequest**|  | [optional]
 
 ### Return type
 
-**\Crossly\Model\Common\OkResponse**
+**\Crossly\Model\Connection\CreateConnectionStoreAttachResponse**
 
 ### Authorization
 
@@ -354,7 +437,121 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createConnectionStoreCopy()`
+
+```php
+createConnectionStoreCopy($create_connection_store_copy_request): \Crossly\Model\Connection\CreateConnectionStoreCopyResponse
+```
+
+Let several of your stores use a marketplace account at once.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_connection_store_copy_request = new \Crossly\Model\Connection\CreateConnectionStoreCopyRequest(); // \Crossly\Model\Connection\CreateConnectionStoreCopyRequest
+
+try {
+    $result = $apiInstance->createConnectionStoreCopy($create_connection_store_copy_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountsApi->createConnectionStoreCopy: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_connection_store_copy_request** | **\Crossly\Model\Connection\CreateConnectionStoreCopyRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Connection\CreateConnectionStoreCopyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createConnectionStoreDetach()`
+
+```php
+createConnectionStoreDetach($create_connection_store_attach_request): \Crossly\Model\Connection\CreateConnectionStoreDetachResponse
+```
+
+Stop this store using a marketplace account. The account stays connected for your other stores.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_connection_store_attach_request = new \Crossly\Model\Connection\CreateConnectionStoreAttachRequest(); // \Crossly\Model\Connection\CreateConnectionStoreAttachRequest
+
+try {
+    $result = $apiInstance->createConnectionStoreDetach($create_connection_store_attach_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountsApi->createConnectionStoreDetach: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_connection_store_attach_request** | **\Crossly\Model\Connection\CreateConnectionStoreAttachRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Connection\CreateConnectionStoreDetachResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -363,7 +560,7 @@ Name | Type | Description  | Notes
 ## `createPlatformAccountConnect()`
 
 ```php
-createPlatformAccountConnect($platform): \Crossly\Model\Platform\CreatePlatformAccountConnectResponse
+createPlatformAccountConnect($platform, $create_platform_account_connect_request): \Crossly\Model\Platform\CreatePlatformAccountConnectResponse
 ```
 
 Revive or initiate connection for a cookie platform.
@@ -386,9 +583,10 @@ $apiInstance = new Crossly\Api\AccountsApi(
     $config
 );
 $platform = 'platform_example'; // string
+$create_platform_account_connect_request = new \Crossly\Model\Platform\CreatePlatformAccountConnectRequest(); // \Crossly\Model\Platform\CreatePlatformAccountConnectRequest
 
 try {
-    $result = $apiInstance->createPlatformAccountConnect($platform);
+    $result = $apiInstance->createPlatformAccountConnect($platform, $create_platform_account_connect_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AccountsApi->createPlatformAccountConnect: ', $e->getMessage(), PHP_EOL;
@@ -400,6 +598,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **string**|  |
+ **create_platform_account_connect_request** | **\Crossly\Model\Platform\CreatePlatformAccountConnectRequest**|  | [optional]
 
 ### Return type
 
@@ -411,7 +610,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -480,7 +679,7 @@ Name | Type | Description  | Notes
 createPlatformAccountHistoryImport($platform, $create_platform_account_history_import_request): \Crossly\Model\Platform\CreatePlatformAccountHistoryImportResponse
 ```
 
-Set how far back to backfill order history + active listings for a platform, and run it now.
+Set how far back to backfill order history + active listings for a platform account (or every pending account of the platform), and run it now.
 
 ### Example
 
@@ -701,13 +900,70 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `deleteConnectionEmail()`
+
+```php
+deleteConnectionEmail($id): \Crossly\Model\Connection\DeleteConnectionEmailResponse
+```
+
+Disconnect an email connection.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->deleteConnectionEmail($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountsApi->deleteConnectionEmail: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Connection\DeleteConnectionEmailResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `deleteConnectionEmailImap()`
 
 ```php
-deleteConnectionEmailImap($id): \Crossly\Model\Common\SuccessResponse
+deleteConnectionEmailImap($id): \Crossly\Model\Connection\DeleteConnectionEmailResponse
 ```
 
-Remove an IMAP mailbox connection.
+Disconnect an email connection.
 
 ### Example
 
@@ -744,7 +1000,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Common\SuccessResponse**
+**\Crossly\Model\Connection\DeleteConnectionEmailResponse**
 
 ### Authorization
 
@@ -758,13 +1014,13 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
-## `getConnectionEmail()`
+## `deleteConnectionOwnApp()`
 
 ```php
-getConnectionEmail(): \Crossly\Model\Connection\GetConnectionEmailResponse
+deleteConnectionOwnApp($platform): \Crossly\Model\Connection\DeleteConnectionOwnAppResponse
 ```
 
-List IMAP and email-OAuth connections.
+Remove your own developer app for a marketplace; the connections it authorized are switched off.
 
 ### Example
 
@@ -783,9 +1039,124 @@ $apiInstance = new Crossly\Api\AccountsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$platform = 'platform_example'; // string
 
 try {
-    $result = $apiInstance->getConnectionEmail();
+    $result = $apiInstance->deleteConnectionOwnApp($platform);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountsApi->deleteConnectionOwnApp: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Connection\DeleteConnectionOwnAppResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getChannelAccountHistoryImport()`
+
+```php
+getChannelAccountHistoryImport($account_id): \Crossly\Model\Channel\GetChannelAccountHistoryImportResponse
+```
+
+Get one platform account's order-history import window (how far back its past sales and active listings import): days null = All time, 0 = None, N = the last N days; chosen=false = never chosen.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string
+
+try {
+    $result = $apiInstance->getChannelAccountHistoryImport($account_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountsApi->getChannelAccountHistoryImport: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **account_id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Channel\GetChannelAccountHistoryImportResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getConnectionEmail()`
+
+```php
+getConnectionEmail($id): \Crossly\Model\Connection\GetConnectionEmailResponse
+```
+
+One email connection: health, last scan, the marketplaces it watches and its 7-day counts.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->getConnectionEmail($id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AccountsApi->getConnectionEmail: ', $e->getMessage(), PHP_EOL;
@@ -794,7 +1165,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
 
 ### Return type
 
@@ -927,6 +1300,60 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `getConnectionStore()`
+
+```php
+getConnectionStore(): \Crossly\Model\Connection\GetConnectionStoreResponse
+```
+
+Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getConnectionStore();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountsApi->getConnectionStore: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Connection\GetConnectionStoreResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `getOauthInit()`
 
 ```php
@@ -935,7 +1362,7 @@ getOauthInit($platform, $shop, $region, $site_url): \Crossly\Model\Common\GetOau
 
 Return the OAuth authorize URL for an API-track platform.
 
-Most platforms return `{ url }` (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds `{ oneShot: true }`. WooCommerce requires `?siteUrl=...`. Walmart returns `{ status: \"request_only\", requestUrl, message }` instead of a URL because per-seller OAuth needs Solution Provider approval.
+Most platforms return `{ url }` (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds `{ oneShot: true }`. WooCommerce requires `?siteUrl=...`. Walmart (and CardNexus before its approval link) returns `{ status: \"own_credentials\", connectWith, docsUrl, message }`: connect with your own keys. An own_app marketplace (GET /api/v1/platforms) needs your app saved first (PUT /api/v1/connections/own-apps/:platform), else 400 own_app_required.
 
 ### Example
 
@@ -1100,6 +1527,187 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `listConnectionEmail()`
+
+```php
+listConnectionEmail(): \Crossly\Model\Connection\ListConnectionEmailResponse
+```
+
+List email connections (mailboxes Crossly reads marketplace email from).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->listConnectionEmail();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountsApi->listConnectionEmail: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Connection\ListConnectionEmailResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `listConnectionEmailEmails()`
+
+```php
+listConnectionEmailEmails($id, $q, $platform, $type, $match, $from, $to, $cursor, $limit): \Crossly\Model\Connection\ListConnectionEmailEmailsResponse
+```
+
+An email connection's inbox: the marketplace emails Crossly picked up from it and what it did with each, newest first. Filter by platform, type, matched/unmatched and date; page with next_cursor.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$q = 'q_example'; // string
+$platform = 'platform_example'; // string
+$type = 'type_example'; // string
+$match = 'match_example'; // string
+$from = new \DateTime("2013-10-20T19:20:30+01:00"); // \DateTime
+$to = new \DateTime("2013-10-20T19:20:30+01:00"); // \DateTime
+$cursor = 'cursor_example'; // string
+$limit = 25; // int
+
+try {
+    $result = $apiInstance->listConnectionEmailEmails($id, $q, $platform, $type, $match, $from, $to, $cursor, $limit);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountsApi->listConnectionEmailEmails: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **q** | **string**|  | [optional]
+ **platform** | **string**|  | [optional]
+ **type** | **string**|  | [optional]
+ **match** | **string**|  | [optional]
+ **from** | **\DateTime**|  | [optional]
+ **to** | **\DateTime**|  | [optional]
+ **cursor** | **string**|  | [optional]
+ **limit** | **int**|  | [optional] [default to 25]
+
+### Return type
+
+**\Crossly\Model\Connection\ListConnectionEmailEmailsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `listConnectionOwnApps()`
+
+```php
+listConnectionOwnApps(): \Crossly\Model\Connection\ListConnectionOwnAppsResponse
+```
+
+List the marketplaces you can connect with your own developer app, and what you've saved.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->listConnectionOwnApps();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountsApi->listConnectionOwnApps: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Connection\ListConnectionOwnAppsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `listConnectionPolicyManagement()`
 
 ```php
@@ -1162,7 +1770,7 @@ This endpoint does not need any parameter.
 listConnections(): \Crossly\Model\Connection\ListConnectionsResponse
 ```
 
-List OAuth-connected API platforms.
+List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it.
 
 ### Example
 
@@ -1210,13 +1818,126 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
-## `updateConnectionEmailImap()`
+## `listPlatforms()`
 
 ```php
-updateConnectionEmailImap($id): \Crossly\Model\Common\SuccessResponse
+listPlatforms(): \Crossly\Model\Platform\ListPlatformsResponse
 ```
 
-Edit an IMAP mailbox connection.
+List marketplaces with their availability (connect, own_app, coming_soon) and capability chips.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->listPlatforms();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountsApi->listPlatforms: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Platform\ListPlatformsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateChannelAccountHistoryImport()`
+
+```php
+updateChannelAccountHistoryImport($account_id, $update_channel_account_history_import_request): \Crossly\Model\Channel\UpdateChannelAccountHistoryImportResponse
+```
+
+Set one platform account's order-history import window (how far back its past sales and active listings import). Runs the one-time backfill now when the account has not had it yet.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string
+$update_channel_account_history_import_request = new \Crossly\Model\Channel\UpdateChannelAccountHistoryImportRequest(); // \Crossly\Model\Channel\UpdateChannelAccountHistoryImportRequest
+
+try {
+    $result = $apiInstance->updateChannelAccountHistoryImport($account_id, $update_channel_account_history_import_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountsApi->updateChannelAccountHistoryImport: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **account_id** | **string**|  |
+ **update_channel_account_history_import_request** | **\Crossly\Model\Channel\UpdateChannelAccountHistoryImportRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Channel\UpdateChannelAccountHistoryImportResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateConnectionEmail()`
+
+```php
+updateConnectionEmail($id, $update_connection_email_imap_request): \Crossly\Model\Connection\UpdateConnectionEmailResponse
+```
+
+Change an email connection: label, watchedPlatforms (null = every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
 
 ### Example
 
@@ -1236,9 +1957,69 @@ $apiInstance = new Crossly\Api\AccountsApi(
     $config
 );
 $id = 'id_example'; // string
+$update_connection_email_imap_request = new \Crossly\Model\Connection\UpdateConnectionEmailImapRequest(); // \Crossly\Model\Connection\UpdateConnectionEmailImapRequest
 
 try {
-    $result = $apiInstance->updateConnectionEmailImap($id);
+    $result = $apiInstance->updateConnectionEmail($id, $update_connection_email_imap_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountsApi->updateConnectionEmail: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **update_connection_email_imap_request** | **\Crossly\Model\Connection\UpdateConnectionEmailImapRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Connection\UpdateConnectionEmailResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateConnectionEmailImap()`
+
+```php
+updateConnectionEmailImap($id, $update_connection_email_imap_request): \Crossly\Model\Connection\UpdateConnectionEmailResponse
+```
+
+Change an email connection: label, watchedPlatforms (null = every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$update_connection_email_imap_request = new \Crossly\Model\Connection\UpdateConnectionEmailImapRequest(); // \Crossly\Model\Connection\UpdateConnectionEmailImapRequest
+
+try {
+    $result = $apiInstance->updateConnectionEmailImap($id, $update_connection_email_imap_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AccountsApi->updateConnectionEmailImap: ', $e->getMessage(), PHP_EOL;
@@ -1250,10 +2031,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_connection_email_imap_request** | **\Crossly\Model\Connection\UpdateConnectionEmailImapRequest**|  |
 
 ### Return type
 
-**\Crossly\Model\Common\SuccessResponse**
+**\Crossly\Model\Connection\UpdateConnectionEmailResponse**
 
 ### Authorization
 
@@ -1261,7 +2043,66 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateConnectionOwnApp()`
+
+```php
+updateConnectionOwnApp($platform, $update_connection_own_app_request): \Crossly\Model\Connection\UpdateConnectionOwnAppResponse
+```
+
+Save your own developer app for a marketplace (client id, secret and any required parameters).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$platform = 'platform_example'; // string
+$update_connection_own_app_request = new \Crossly\Model\Connection\UpdateConnectionOwnAppRequest(); // \Crossly\Model\Connection\UpdateConnectionOwnAppRequest
+
+try {
+    $result = $apiInstance->updateConnectionOwnApp($platform, $update_connection_own_app_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountsApi->updateConnectionOwnApp: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **string**|  |
+ **update_connection_own_app_request** | **\Crossly\Model\Connection\UpdateConnectionOwnAppRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Connection\UpdateConnectionOwnAppResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1270,7 +2111,7 @@ Name | Type | Description  | Notes
 ## `updateConnectionPolicyManagement()`
 
 ```php
-updateConnectionPolicyManagement($connection_id): \Crossly\Model\Connection\ListConnectionPolicyManagementItem
+updateConnectionPolicyManagement($connection_id, $update_connection_policy_management_request): \Crossly\Model\Connection\ListConnectionPolicyManagementItem
 ```
 
 Turn Crossly policy management on or off for one eBay or Etsy account.
@@ -1295,9 +2136,10 @@ $apiInstance = new Crossly\Api\AccountsApi(
     $config
 );
 $connection_id = 'connection_id_example'; // string
+$update_connection_policy_management_request = new \Crossly\Model\Connection\UpdateConnectionPolicyManagementRequest(); // \Crossly\Model\Connection\UpdateConnectionPolicyManagementRequest
 
 try {
-    $result = $apiInstance->updateConnectionPolicyManagement($connection_id);
+    $result = $apiInstance->updateConnectionPolicyManagement($connection_id, $update_connection_policy_management_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AccountsApi->updateConnectionPolicyManagement: ', $e->getMessage(), PHP_EOL;
@@ -1309,6 +2151,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **connection_id** | **string**|  |
+ **update_connection_policy_management_request** | **\Crossly\Model\Connection\UpdateConnectionPolicyManagementRequest**|  |
 
 ### Return type
 
@@ -1320,7 +2163,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1329,7 +2172,7 @@ Name | Type | Description  | Notes
 ## `updatePlatformPreference()`
 
 ```php
-updatePlatformPreference($platform, $connection_id): \Crossly\Model\Platform\UpdatePlatformPreferenceResponse
+updatePlatformPreference($platform, $update_platform_preference_request, $connection_id): \Crossly\Model\Platform\UpdatePlatformPreferenceResponse
 ```
 
 Update per-platform connection preferences.
@@ -1352,10 +2195,11 @@ $apiInstance = new Crossly\Api\AccountsApi(
     $config
 );
 $platform = 'platform_example'; // string
+$update_platform_preference_request = new \Crossly\Model\Platform\UpdatePlatformPreferenceRequest(); // \Crossly\Model\Platform\UpdatePlatformPreferenceRequest
 $connection_id = 'connection_id_example'; // string
 
 try {
-    $result = $apiInstance->updatePlatformPreference($platform, $connection_id);
+    $result = $apiInstance->updatePlatformPreference($platform, $update_platform_preference_request, $connection_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AccountsApi->updatePlatformPreference: ', $e->getMessage(), PHP_EOL;
@@ -1367,6 +2211,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **string**|  |
+ **update_platform_preference_request** | **\Crossly\Model\Platform\UpdatePlatformPreferenceRequest**|  |
  **connection_id** | **string**|  | [optional]
 
 ### Return type
@@ -1379,7 +2224,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

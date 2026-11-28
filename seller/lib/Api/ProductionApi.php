@@ -121,14 +121,15 @@ class ProductionApi
      * Accept a graduated design&#39;s production terms (edition size, cost, holder access).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Production\CreateProductionCandidateAcceptRequest $create_production_candidate_accept_request create_production_candidate_accept_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Production\CreateProductionCandidateAcceptResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createProductionCandidateAccept($id)
+    public function createProductionCandidateAccept($id, $create_production_candidate_accept_request)
     {
-        list($response) = $this->createProductionCandidateAcceptWithHttpInfo($id);
+        list($response) = $this->createProductionCandidateAcceptWithHttpInfo($id, $create_production_candidate_accept_request);
         return $response;
     }
 
@@ -138,14 +139,15 @@ class ProductionApi
      * Accept a graduated design&#39;s production terms (edition size, cost, holder access).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Production\CreateProductionCandidateAcceptRequest $create_production_candidate_accept_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Production\CreateProductionCandidateAcceptResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createProductionCandidateAcceptWithHttpInfo($id)
+    public function createProductionCandidateAcceptWithHttpInfo($id, $create_production_candidate_accept_request)
     {
-        $request = $this->createProductionCandidateAcceptRequest($id);
+        $request = $this->createProductionCandidateAcceptRequest($id, $create_production_candidate_accept_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -351,13 +353,14 @@ class ProductionApi
      * Accept a graduated design&#39;s production terms (edition size, cost, holder access).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Production\CreateProductionCandidateAcceptRequest $create_production_candidate_accept_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductionCandidateAcceptAsync($id)
+    public function createProductionCandidateAcceptAsync($id, $create_production_candidate_accept_request)
     {
-        return $this->createProductionCandidateAcceptAsyncWithHttpInfo($id)
+        return $this->createProductionCandidateAcceptAsyncWithHttpInfo($id, $create_production_candidate_accept_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -371,14 +374,15 @@ class ProductionApi
      * Accept a graduated design&#39;s production terms (edition size, cost, holder access).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Production\CreateProductionCandidateAcceptRequest $create_production_candidate_accept_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductionCandidateAcceptAsyncWithHttpInfo($id)
+    public function createProductionCandidateAcceptAsyncWithHttpInfo($id, $create_production_candidate_accept_request)
     {
         $returnType = '\Crossly\Model\Production\CreateProductionCandidateAcceptResponse';
-        $request = $this->createProductionCandidateAcceptRequest($id);
+        $request = $this->createProductionCandidateAcceptRequest($id, $create_production_candidate_accept_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -417,16 +421,23 @@ class ProductionApi
      * Create request for operation 'createProductionCandidateAccept'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Production\CreateProductionCandidateAcceptRequest $create_production_candidate_accept_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createProductionCandidateAcceptRequest($id)
+    public function createProductionCandidateAcceptRequest($id, $create_production_candidate_accept_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createProductionCandidateAccept'
+            );
+        }
+        // verify the required parameter 'create_production_candidate_accept_request' is set
+        if ($create_production_candidate_accept_request === null || (is_array($create_production_candidate_accept_request) && count($create_production_candidate_accept_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_production_candidate_accept_request when calling createProductionCandidateAccept'
             );
         }
 
@@ -456,12 +467,18 @@ class ProductionApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_production_candidate_accept_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_production_candidate_accept_request));
+            } else {
+                $httpBody = $create_production_candidate_accept_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -911,14 +928,15 @@ class ProductionApi
      * Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Production\CreateProductionCandidateVoteRequest $create_production_candidate_vote_request create_production_candidate_vote_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Production\CreateProductionCandidateVoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createProductionCandidateVote($id)
+    public function createProductionCandidateVote($id, $create_production_candidate_vote_request = null)
     {
-        list($response) = $this->createProductionCandidateVoteWithHttpInfo($id);
+        list($response) = $this->createProductionCandidateVoteWithHttpInfo($id, $create_production_candidate_vote_request);
         return $response;
     }
 
@@ -928,14 +946,15 @@ class ProductionApi
      * Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Production\CreateProductionCandidateVoteRequest $create_production_candidate_vote_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Production\CreateProductionCandidateVoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createProductionCandidateVoteWithHttpInfo($id)
+    public function createProductionCandidateVoteWithHttpInfo($id, $create_production_candidate_vote_request = null)
     {
-        $request = $this->createProductionCandidateVoteRequest($id);
+        $request = $this->createProductionCandidateVoteRequest($id, $create_production_candidate_vote_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1141,13 +1160,14 @@ class ProductionApi
      * Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Production\CreateProductionCandidateVoteRequest $create_production_candidate_vote_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductionCandidateVoteAsync($id)
+    public function createProductionCandidateVoteAsync($id, $create_production_candidate_vote_request = null)
     {
-        return $this->createProductionCandidateVoteAsyncWithHttpInfo($id)
+        return $this->createProductionCandidateVoteAsyncWithHttpInfo($id, $create_production_candidate_vote_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1161,14 +1181,15 @@ class ProductionApi
      * Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Production\CreateProductionCandidateVoteRequest $create_production_candidate_vote_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductionCandidateVoteAsyncWithHttpInfo($id)
+    public function createProductionCandidateVoteAsyncWithHttpInfo($id, $create_production_candidate_vote_request = null)
     {
         $returnType = '\Crossly\Model\Production\CreateProductionCandidateVoteResponse';
-        $request = $this->createProductionCandidateVoteRequest($id);
+        $request = $this->createProductionCandidateVoteRequest($id, $create_production_candidate_vote_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1207,11 +1228,12 @@ class ProductionApi
      * Create request for operation 'createProductionCandidateVote'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Production\CreateProductionCandidateVoteRequest $create_production_candidate_vote_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createProductionCandidateVoteRequest($id)
+    public function createProductionCandidateVoteRequest($id, $create_production_candidate_vote_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -1246,12 +1268,18 @@ class ProductionApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_production_candidate_vote_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_production_candidate_vote_request));
+            } else {
+                $httpBody = $create_production_candidate_vote_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1306,14 +1334,15 @@ class ProductionApi
      * Set a design&#39;s production brief (materials, finish, box, reference images).
      *
      * @param  string $cosmetic_id cosmetic_id (required)
+     * @param  \Crossly\Model\Production\CreateProductionDesignBriefRequest $create_production_design_brief_request create_production_design_brief_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Production\CreateProductionDesignSpecResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createProductionDesignBrief($cosmetic_id)
+    public function createProductionDesignBrief($cosmetic_id, $create_production_design_brief_request)
     {
-        list($response) = $this->createProductionDesignBriefWithHttpInfo($cosmetic_id);
+        list($response) = $this->createProductionDesignBriefWithHttpInfo($cosmetic_id, $create_production_design_brief_request);
         return $response;
     }
 
@@ -1323,14 +1352,15 @@ class ProductionApi
      * Set a design&#39;s production brief (materials, finish, box, reference images).
      *
      * @param  string $cosmetic_id (required)
+     * @param  \Crossly\Model\Production\CreateProductionDesignBriefRequest $create_production_design_brief_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Production\CreateProductionDesignSpecResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createProductionDesignBriefWithHttpInfo($cosmetic_id)
+    public function createProductionDesignBriefWithHttpInfo($cosmetic_id, $create_production_design_brief_request)
     {
-        $request = $this->createProductionDesignBriefRequest($cosmetic_id);
+        $request = $this->createProductionDesignBriefRequest($cosmetic_id, $create_production_design_brief_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1536,13 +1566,14 @@ class ProductionApi
      * Set a design&#39;s production brief (materials, finish, box, reference images).
      *
      * @param  string $cosmetic_id (required)
+     * @param  \Crossly\Model\Production\CreateProductionDesignBriefRequest $create_production_design_brief_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductionDesignBriefAsync($cosmetic_id)
+    public function createProductionDesignBriefAsync($cosmetic_id, $create_production_design_brief_request)
     {
-        return $this->createProductionDesignBriefAsyncWithHttpInfo($cosmetic_id)
+        return $this->createProductionDesignBriefAsyncWithHttpInfo($cosmetic_id, $create_production_design_brief_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1556,14 +1587,15 @@ class ProductionApi
      * Set a design&#39;s production brief (materials, finish, box, reference images).
      *
      * @param  string $cosmetic_id (required)
+     * @param  \Crossly\Model\Production\CreateProductionDesignBriefRequest $create_production_design_brief_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductionDesignBriefAsyncWithHttpInfo($cosmetic_id)
+    public function createProductionDesignBriefAsyncWithHttpInfo($cosmetic_id, $create_production_design_brief_request)
     {
         $returnType = '\Crossly\Model\Production\CreateProductionDesignSpecResponse';
-        $request = $this->createProductionDesignBriefRequest($cosmetic_id);
+        $request = $this->createProductionDesignBriefRequest($cosmetic_id, $create_production_design_brief_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1602,16 +1634,23 @@ class ProductionApi
      * Create request for operation 'createProductionDesignBrief'
      *
      * @param  string $cosmetic_id (required)
+     * @param  \Crossly\Model\Production\CreateProductionDesignBriefRequest $create_production_design_brief_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createProductionDesignBriefRequest($cosmetic_id)
+    public function createProductionDesignBriefRequest($cosmetic_id, $create_production_design_brief_request)
     {
         // verify the required parameter 'cosmetic_id' is set
         if ($cosmetic_id === null || (is_array($cosmetic_id) && count($cosmetic_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $cosmetic_id when calling createProductionDesignBrief'
+            );
+        }
+        // verify the required parameter 'create_production_design_brief_request' is set
+        if ($create_production_design_brief_request === null || (is_array($create_production_design_brief_request) && count($create_production_design_brief_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_production_design_brief_request when calling createProductionDesignBrief'
             );
         }
 
@@ -1641,12 +1680,18 @@ class ProductionApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_production_design_brief_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_production_design_brief_request));
+            } else {
+                $httpBody = $create_production_design_brief_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1701,14 +1746,15 @@ class ProductionApi
      * Opt a design in or out of physical production.
      *
      * @param  string $cosmetic_id cosmetic_id (required)
+     * @param  \Crossly\Model\Production\CreateProductionDesignConsentRequest $create_production_design_consent_request create_production_design_consent_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Production\CreateProductionDesignSpecResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createProductionDesignConsent($cosmetic_id)
+    public function createProductionDesignConsent($cosmetic_id, $create_production_design_consent_request)
     {
-        list($response) = $this->createProductionDesignConsentWithHttpInfo($cosmetic_id);
+        list($response) = $this->createProductionDesignConsentWithHttpInfo($cosmetic_id, $create_production_design_consent_request);
         return $response;
     }
 
@@ -1718,14 +1764,15 @@ class ProductionApi
      * Opt a design in or out of physical production.
      *
      * @param  string $cosmetic_id (required)
+     * @param  \Crossly\Model\Production\CreateProductionDesignConsentRequest $create_production_design_consent_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Production\CreateProductionDesignSpecResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createProductionDesignConsentWithHttpInfo($cosmetic_id)
+    public function createProductionDesignConsentWithHttpInfo($cosmetic_id, $create_production_design_consent_request)
     {
-        $request = $this->createProductionDesignConsentRequest($cosmetic_id);
+        $request = $this->createProductionDesignConsentRequest($cosmetic_id, $create_production_design_consent_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1931,13 +1978,14 @@ class ProductionApi
      * Opt a design in or out of physical production.
      *
      * @param  string $cosmetic_id (required)
+     * @param  \Crossly\Model\Production\CreateProductionDesignConsentRequest $create_production_design_consent_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductionDesignConsentAsync($cosmetic_id)
+    public function createProductionDesignConsentAsync($cosmetic_id, $create_production_design_consent_request)
     {
-        return $this->createProductionDesignConsentAsyncWithHttpInfo($cosmetic_id)
+        return $this->createProductionDesignConsentAsyncWithHttpInfo($cosmetic_id, $create_production_design_consent_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1951,14 +1999,15 @@ class ProductionApi
      * Opt a design in or out of physical production.
      *
      * @param  string $cosmetic_id (required)
+     * @param  \Crossly\Model\Production\CreateProductionDesignConsentRequest $create_production_design_consent_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductionDesignConsentAsyncWithHttpInfo($cosmetic_id)
+    public function createProductionDesignConsentAsyncWithHttpInfo($cosmetic_id, $create_production_design_consent_request)
     {
         $returnType = '\Crossly\Model\Production\CreateProductionDesignSpecResponse';
-        $request = $this->createProductionDesignConsentRequest($cosmetic_id);
+        $request = $this->createProductionDesignConsentRequest($cosmetic_id, $create_production_design_consent_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1997,16 +2046,23 @@ class ProductionApi
      * Create request for operation 'createProductionDesignConsent'
      *
      * @param  string $cosmetic_id (required)
+     * @param  \Crossly\Model\Production\CreateProductionDesignConsentRequest $create_production_design_consent_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createProductionDesignConsentRequest($cosmetic_id)
+    public function createProductionDesignConsentRequest($cosmetic_id, $create_production_design_consent_request)
     {
         // verify the required parameter 'cosmetic_id' is set
         if ($cosmetic_id === null || (is_array($cosmetic_id) && count($cosmetic_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $cosmetic_id when calling createProductionDesignConsent'
+            );
+        }
+        // verify the required parameter 'create_production_design_consent_request' is set
+        if ($create_production_design_consent_request === null || (is_array($create_production_design_consent_request) && count($create_production_design_consent_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_production_design_consent_request when calling createProductionDesignConsent'
             );
         }
 
@@ -2036,12 +2092,18 @@ class ProductionApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_production_design_consent_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_production_design_consent_request));
+            } else {
+                $httpBody = $create_production_design_consent_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2096,14 +2158,15 @@ class ProductionApi
      * Set a design&#39;s production spec (category, materials, complexity, packaging).
      *
      * @param  string $cosmetic_id cosmetic_id (required)
+     * @param  \Crossly\Model\Production\CreateProductionDesignSpecRequest $create_production_design_spec_request create_production_design_spec_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Production\CreateProductionDesignSpecResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createProductionDesignSpec($cosmetic_id)
+    public function createProductionDesignSpec($cosmetic_id, $create_production_design_spec_request)
     {
-        list($response) = $this->createProductionDesignSpecWithHttpInfo($cosmetic_id);
+        list($response) = $this->createProductionDesignSpecWithHttpInfo($cosmetic_id, $create_production_design_spec_request);
         return $response;
     }
 
@@ -2113,14 +2176,15 @@ class ProductionApi
      * Set a design&#39;s production spec (category, materials, complexity, packaging).
      *
      * @param  string $cosmetic_id (required)
+     * @param  \Crossly\Model\Production\CreateProductionDesignSpecRequest $create_production_design_spec_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Production\CreateProductionDesignSpecResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createProductionDesignSpecWithHttpInfo($cosmetic_id)
+    public function createProductionDesignSpecWithHttpInfo($cosmetic_id, $create_production_design_spec_request)
     {
-        $request = $this->createProductionDesignSpecRequest($cosmetic_id);
+        $request = $this->createProductionDesignSpecRequest($cosmetic_id, $create_production_design_spec_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2326,13 +2390,14 @@ class ProductionApi
      * Set a design&#39;s production spec (category, materials, complexity, packaging).
      *
      * @param  string $cosmetic_id (required)
+     * @param  \Crossly\Model\Production\CreateProductionDesignSpecRequest $create_production_design_spec_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductionDesignSpecAsync($cosmetic_id)
+    public function createProductionDesignSpecAsync($cosmetic_id, $create_production_design_spec_request)
     {
-        return $this->createProductionDesignSpecAsyncWithHttpInfo($cosmetic_id)
+        return $this->createProductionDesignSpecAsyncWithHttpInfo($cosmetic_id, $create_production_design_spec_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2346,14 +2411,15 @@ class ProductionApi
      * Set a design&#39;s production spec (category, materials, complexity, packaging).
      *
      * @param  string $cosmetic_id (required)
+     * @param  \Crossly\Model\Production\CreateProductionDesignSpecRequest $create_production_design_spec_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductionDesignSpecAsyncWithHttpInfo($cosmetic_id)
+    public function createProductionDesignSpecAsyncWithHttpInfo($cosmetic_id, $create_production_design_spec_request)
     {
         $returnType = '\Crossly\Model\Production\CreateProductionDesignSpecResponse';
-        $request = $this->createProductionDesignSpecRequest($cosmetic_id);
+        $request = $this->createProductionDesignSpecRequest($cosmetic_id, $create_production_design_spec_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2392,16 +2458,23 @@ class ProductionApi
      * Create request for operation 'createProductionDesignSpec'
      *
      * @param  string $cosmetic_id (required)
+     * @param  \Crossly\Model\Production\CreateProductionDesignSpecRequest $create_production_design_spec_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createProductionDesignSpecRequest($cosmetic_id)
+    public function createProductionDesignSpecRequest($cosmetic_id, $create_production_design_spec_request)
     {
         // verify the required parameter 'cosmetic_id' is set
         if ($cosmetic_id === null || (is_array($cosmetic_id) && count($cosmetic_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $cosmetic_id when calling createProductionDesignSpec'
+            );
+        }
+        // verify the required parameter 'create_production_design_spec_request' is set
+        if ($create_production_design_spec_request === null || (is_array($create_production_design_spec_request) && count($create_production_design_spec_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_production_design_spec_request when calling createProductionDesignSpec'
             );
         }
 
@@ -2431,12 +2504,18 @@ class ProductionApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_production_design_spec_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_production_design_spec_request));
+            } else {
+                $httpBody = $create_production_design_spec_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2490,14 +2569,15 @@ class ProductionApi
      *
      * Estimate a run&#39;s landed cost from a spec + edition size (overshoots for safety).
      *
+     * @param  \Crossly\Model\Production\CreateProductionEstimateRequest $create_production_estimate_request create_production_estimate_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Production\CreateProductionEstimateResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createProductionEstimate()
+    public function createProductionEstimate($create_production_estimate_request)
     {
-        list($response) = $this->createProductionEstimateWithHttpInfo();
+        list($response) = $this->createProductionEstimateWithHttpInfo($create_production_estimate_request);
         return $response;
     }
 
@@ -2506,14 +2586,15 @@ class ProductionApi
      *
      * Estimate a run&#39;s landed cost from a spec + edition size (overshoots for safety).
      *
+     * @param  \Crossly\Model\Production\CreateProductionEstimateRequest $create_production_estimate_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Production\CreateProductionEstimateResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createProductionEstimateWithHttpInfo()
+    public function createProductionEstimateWithHttpInfo($create_production_estimate_request)
     {
-        $request = $this->createProductionEstimateRequest();
+        $request = $this->createProductionEstimateRequest($create_production_estimate_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2718,13 +2799,14 @@ class ProductionApi
      *
      * Estimate a run&#39;s landed cost from a spec + edition size (overshoots for safety).
      *
+     * @param  \Crossly\Model\Production\CreateProductionEstimateRequest $create_production_estimate_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductionEstimateAsync()
+    public function createProductionEstimateAsync($create_production_estimate_request)
     {
-        return $this->createProductionEstimateAsyncWithHttpInfo()
+        return $this->createProductionEstimateAsyncWithHttpInfo($create_production_estimate_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2737,14 +2819,15 @@ class ProductionApi
      *
      * Estimate a run&#39;s landed cost from a spec + edition size (overshoots for safety).
      *
+     * @param  \Crossly\Model\Production\CreateProductionEstimateRequest $create_production_estimate_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductionEstimateAsyncWithHttpInfo()
+    public function createProductionEstimateAsyncWithHttpInfo($create_production_estimate_request)
     {
         $returnType = '\Crossly\Model\Production\CreateProductionEstimateResponse';
-        $request = $this->createProductionEstimateRequest();
+        $request = $this->createProductionEstimateRequest($create_production_estimate_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2782,12 +2865,19 @@ class ProductionApi
     /**
      * Create request for operation 'createProductionEstimate'
      *
+     * @param  \Crossly\Model\Production\CreateProductionEstimateRequest $create_production_estimate_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createProductionEstimateRequest()
+    public function createProductionEstimateRequest($create_production_estimate_request)
     {
+        // verify the required parameter 'create_production_estimate_request' is set
+        if ($create_production_estimate_request === null || (is_array($create_production_estimate_request) && count($create_production_estimate_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_production_estimate_request when calling createProductionEstimate'
+            );
+        }
 
         $resourcePath = '/v1/production/estimate';
         $formParams = [];
@@ -2807,12 +2897,18 @@ class ProductionApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_production_estimate_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_production_estimate_request));
+            } else {
+                $httpBody = $create_production_estimate_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2867,14 +2963,15 @@ class ProductionApi
      * Buy a limited-edition unit of a physical run (holder pricing applies).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Production\CreateProductionRunPurchaseRequest $create_production_run_purchase_request create_production_run_purchase_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Production\CreateProductionRunPurchaseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createProductionRunPurchase($id)
+    public function createProductionRunPurchase($id, $create_production_run_purchase_request = null)
     {
-        list($response) = $this->createProductionRunPurchaseWithHttpInfo($id);
+        list($response) = $this->createProductionRunPurchaseWithHttpInfo($id, $create_production_run_purchase_request);
         return $response;
     }
 
@@ -2884,14 +2981,15 @@ class ProductionApi
      * Buy a limited-edition unit of a physical run (holder pricing applies).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Production\CreateProductionRunPurchaseRequest $create_production_run_purchase_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Production\CreateProductionRunPurchaseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createProductionRunPurchaseWithHttpInfo($id)
+    public function createProductionRunPurchaseWithHttpInfo($id, $create_production_run_purchase_request = null)
     {
-        $request = $this->createProductionRunPurchaseRequest($id);
+        $request = $this->createProductionRunPurchaseRequest($id, $create_production_run_purchase_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3097,13 +3195,14 @@ class ProductionApi
      * Buy a limited-edition unit of a physical run (holder pricing applies).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Production\CreateProductionRunPurchaseRequest $create_production_run_purchase_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductionRunPurchaseAsync($id)
+    public function createProductionRunPurchaseAsync($id, $create_production_run_purchase_request = null)
     {
-        return $this->createProductionRunPurchaseAsyncWithHttpInfo($id)
+        return $this->createProductionRunPurchaseAsyncWithHttpInfo($id, $create_production_run_purchase_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3117,14 +3216,15 @@ class ProductionApi
      * Buy a limited-edition unit of a physical run (holder pricing applies).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Production\CreateProductionRunPurchaseRequest $create_production_run_purchase_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createProductionRunPurchaseAsyncWithHttpInfo($id)
+    public function createProductionRunPurchaseAsyncWithHttpInfo($id, $create_production_run_purchase_request = null)
     {
         $returnType = '\Crossly\Model\Production\CreateProductionRunPurchaseResponse';
-        $request = $this->createProductionRunPurchaseRequest($id);
+        $request = $this->createProductionRunPurchaseRequest($id, $create_production_run_purchase_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3163,11 +3263,12 @@ class ProductionApi
      * Create request for operation 'createProductionRunPurchase'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Production\CreateProductionRunPurchaseRequest $create_production_run_purchase_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createProductionRunPurchaseRequest($id)
+    public function createProductionRunPurchaseRequest($id, $create_production_run_purchase_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -3202,12 +3303,18 @@ class ProductionApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_production_run_purchase_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_production_run_purchase_request));
+            } else {
+                $httpBody = $create_production_run_purchase_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -7490,14 +7597,15 @@ class ProductionApi
      * Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
      *
      * @param  string $po_id po_id (required)
+     * @param  \Crossly\Model\Production\UpdateProductionPoRequest $update_production_po_request update_production_po_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Production\UpdateProductionPoResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateProductionPo($po_id)
+    public function updateProductionPo($po_id, $update_production_po_request)
     {
-        list($response) = $this->updateProductionPoWithHttpInfo($po_id);
+        list($response) = $this->updateProductionPoWithHttpInfo($po_id, $update_production_po_request);
         return $response;
     }
 
@@ -7507,14 +7615,15 @@ class ProductionApi
      * Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
      *
      * @param  string $po_id (required)
+     * @param  \Crossly\Model\Production\UpdateProductionPoRequest $update_production_po_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Production\UpdateProductionPoResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateProductionPoWithHttpInfo($po_id)
+    public function updateProductionPoWithHttpInfo($po_id, $update_production_po_request)
     {
-        $request = $this->updateProductionPoRequest($po_id);
+        $request = $this->updateProductionPoRequest($po_id, $update_production_po_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7720,13 +7829,14 @@ class ProductionApi
      * Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
      *
      * @param  string $po_id (required)
+     * @param  \Crossly\Model\Production\UpdateProductionPoRequest $update_production_po_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateProductionPoAsync($po_id)
+    public function updateProductionPoAsync($po_id, $update_production_po_request)
     {
-        return $this->updateProductionPoAsyncWithHttpInfo($po_id)
+        return $this->updateProductionPoAsyncWithHttpInfo($po_id, $update_production_po_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7740,14 +7850,15 @@ class ProductionApi
      * Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
      *
      * @param  string $po_id (required)
+     * @param  \Crossly\Model\Production\UpdateProductionPoRequest $update_production_po_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateProductionPoAsyncWithHttpInfo($po_id)
+    public function updateProductionPoAsyncWithHttpInfo($po_id, $update_production_po_request)
     {
         $returnType = '\Crossly\Model\Production\UpdateProductionPoResponse';
-        $request = $this->updateProductionPoRequest($po_id);
+        $request = $this->updateProductionPoRequest($po_id, $update_production_po_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7786,16 +7897,23 @@ class ProductionApi
      * Create request for operation 'updateProductionPo'
      *
      * @param  string $po_id (required)
+     * @param  \Crossly\Model\Production\UpdateProductionPoRequest $update_production_po_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateProductionPoRequest($po_id)
+    public function updateProductionPoRequest($po_id, $update_production_po_request)
     {
         // verify the required parameter 'po_id' is set
         if ($po_id === null || (is_array($po_id) && count($po_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $po_id when calling updateProductionPo'
+            );
+        }
+        // verify the required parameter 'update_production_po_request' is set
+        if ($update_production_po_request === null || (is_array($update_production_po_request) && count($update_production_po_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_production_po_request when calling updateProductionPo'
             );
         }
 
@@ -7825,12 +7943,18 @@ class ProductionApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_production_po_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_production_po_request));
+            } else {
+                $httpBody = $update_production_po_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

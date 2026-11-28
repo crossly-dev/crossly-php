@@ -120,14 +120,15 @@ class AIApi
      *
      * Taxonomy guess from a single image URL.
      *
+     * @param  \Crossly\Model\Ai\CreateAiCategorizeRequest $create_ai_categorize_request create_ai_categorize_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Ai\CreateAiCategorizeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createAiCategorize()
+    public function createAiCategorize($create_ai_categorize_request)
     {
-        list($response) = $this->createAiCategorizeWithHttpInfo();
+        list($response) = $this->createAiCategorizeWithHttpInfo($create_ai_categorize_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class AIApi
      *
      * Taxonomy guess from a single image URL.
      *
+     * @param  \Crossly\Model\Ai\CreateAiCategorizeRequest $create_ai_categorize_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Ai\CreateAiCategorizeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createAiCategorizeWithHttpInfo()
+    public function createAiCategorizeWithHttpInfo($create_ai_categorize_request)
     {
-        $request = $this->createAiCategorizeRequest();
+        $request = $this->createAiCategorizeRequest($create_ai_categorize_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class AIApi
      *
      * Taxonomy guess from a single image URL.
      *
+     * @param  \Crossly\Model\Ai\CreateAiCategorizeRequest $create_ai_categorize_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiCategorizeAsync()
+    public function createAiCategorizeAsync($create_ai_categorize_request)
     {
-        return $this->createAiCategorizeAsyncWithHttpInfo()
+        return $this->createAiCategorizeAsyncWithHttpInfo($create_ai_categorize_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class AIApi
      *
      * Taxonomy guess from a single image URL.
      *
+     * @param  \Crossly\Model\Ai\CreateAiCategorizeRequest $create_ai_categorize_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiCategorizeAsyncWithHttpInfo()
+    public function createAiCategorizeAsyncWithHttpInfo($create_ai_categorize_request)
     {
         $returnType = '\Crossly\Model\Ai\CreateAiCategorizeResponse';
-        $request = $this->createAiCategorizeRequest();
+        $request = $this->createAiCategorizeRequest($create_ai_categorize_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class AIApi
     /**
      * Create request for operation 'createAiCategorize'
      *
+     * @param  \Crossly\Model\Ai\CreateAiCategorizeRequest $create_ai_categorize_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createAiCategorizeRequest()
+    public function createAiCategorizeRequest($create_ai_categorize_request)
     {
+        // verify the required parameter 'create_ai_categorize_request' is set
+        if ($create_ai_categorize_request === null || (is_array($create_ai_categorize_request) && count($create_ai_categorize_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_ai_categorize_request when calling createAiCategorize'
+            );
+        }
 
         $resourcePath = '/v1/ai/categorize';
         $formParams = [];
@@ -437,12 +448,18 @@ class AIApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_ai_categorize_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_ai_categorize_request));
+            } else {
+                $httpBody = $create_ai_categorize_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -496,14 +513,15 @@ class AIApi
      *
      * Taxonomy guess from a single base64 image.
      *
+     * @param  \Crossly\Model\Ai\CreateAiExtractReceiptRequest $create_ai_extract_receipt_request create_ai_extract_receipt_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Ai\CreateAiCategorizeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createAiCategorizeFromImage()
+    public function createAiCategorizeFromImage($create_ai_extract_receipt_request)
     {
-        list($response) = $this->createAiCategorizeFromImageWithHttpInfo();
+        list($response) = $this->createAiCategorizeFromImageWithHttpInfo($create_ai_extract_receipt_request);
         return $response;
     }
 
@@ -512,14 +530,15 @@ class AIApi
      *
      * Taxonomy guess from a single base64 image.
      *
+     * @param  \Crossly\Model\Ai\CreateAiExtractReceiptRequest $create_ai_extract_receipt_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Ai\CreateAiCategorizeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createAiCategorizeFromImageWithHttpInfo()
+    public function createAiCategorizeFromImageWithHttpInfo($create_ai_extract_receipt_request)
     {
-        $request = $this->createAiCategorizeFromImageRequest();
+        $request = $this->createAiCategorizeFromImageRequest($create_ai_extract_receipt_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -724,13 +743,14 @@ class AIApi
      *
      * Taxonomy guess from a single base64 image.
      *
+     * @param  \Crossly\Model\Ai\CreateAiExtractReceiptRequest $create_ai_extract_receipt_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiCategorizeFromImageAsync()
+    public function createAiCategorizeFromImageAsync($create_ai_extract_receipt_request)
     {
-        return $this->createAiCategorizeFromImageAsyncWithHttpInfo()
+        return $this->createAiCategorizeFromImageAsyncWithHttpInfo($create_ai_extract_receipt_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -743,14 +763,15 @@ class AIApi
      *
      * Taxonomy guess from a single base64 image.
      *
+     * @param  \Crossly\Model\Ai\CreateAiExtractReceiptRequest $create_ai_extract_receipt_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiCategorizeFromImageAsyncWithHttpInfo()
+    public function createAiCategorizeFromImageAsyncWithHttpInfo($create_ai_extract_receipt_request)
     {
         $returnType = '\Crossly\Model\Ai\CreateAiCategorizeResponse';
-        $request = $this->createAiCategorizeFromImageRequest();
+        $request = $this->createAiCategorizeFromImageRequest($create_ai_extract_receipt_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -788,12 +809,19 @@ class AIApi
     /**
      * Create request for operation 'createAiCategorizeFromImage'
      *
+     * @param  \Crossly\Model\Ai\CreateAiExtractReceiptRequest $create_ai_extract_receipt_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createAiCategorizeFromImageRequest()
+    public function createAiCategorizeFromImageRequest($create_ai_extract_receipt_request)
     {
+        // verify the required parameter 'create_ai_extract_receipt_request' is set
+        if ($create_ai_extract_receipt_request === null || (is_array($create_ai_extract_receipt_request) && count($create_ai_extract_receipt_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_ai_extract_receipt_request when calling createAiCategorizeFromImage'
+            );
+        }
 
         $resourcePath = '/v1/ai/categorize-from-image';
         $formParams = [];
@@ -813,12 +841,405 @@ class AIApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_ai_extract_receipt_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_ai_extract_receipt_request));
+            } else {
+                $httpBody = $create_ai_extract_receipt_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation createAiCopy
+     *
+     * Draft store copy (ads, branding, policy wording, lookbook copy) from the facts you give, on your AI key.
+     *
+     * @param  \Crossly\Model\Ai\CreateAiCopyRequest $create_ai_copy_request create_ai_copy_request (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Ai\CreateAiCopyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function createAiCopy($create_ai_copy_request = null)
+    {
+        list($response) = $this->createAiCopyWithHttpInfo($create_ai_copy_request);
+        return $response;
+    }
+
+    /**
+     * Operation createAiCopyWithHttpInfo
+     *
+     * Draft store copy (ads, branding, policy wording, lookbook copy) from the facts you give, on your AI key.
+     *
+     * @param  \Crossly\Model\Ai\CreateAiCopyRequest $create_ai_copy_request (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Ai\CreateAiCopyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createAiCopyWithHttpInfo($create_ai_copy_request = null)
+    {
+        $request = $this->createAiCopyRequest($create_ai_copy_request);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Ai\CreateAiCopyResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Ai\CreateAiCopyResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Ai\CreateAiCopyResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Ai\CreateAiCopyResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createAiCopyAsync
+     *
+     * Draft store copy (ads, branding, policy wording, lookbook copy) from the facts you give, on your AI key.
+     *
+     * @param  \Crossly\Model\Ai\CreateAiCopyRequest $create_ai_copy_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createAiCopyAsync($create_ai_copy_request = null)
+    {
+        return $this->createAiCopyAsyncWithHttpInfo($create_ai_copy_request)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createAiCopyAsyncWithHttpInfo
+     *
+     * Draft store copy (ads, branding, policy wording, lookbook copy) from the facts you give, on your AI key.
+     *
+     * @param  \Crossly\Model\Ai\CreateAiCopyRequest $create_ai_copy_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createAiCopyAsyncWithHttpInfo($create_ai_copy_request = null)
+    {
+        $returnType = '\Crossly\Model\Ai\CreateAiCopyResponse';
+        $request = $this->createAiCopyRequest($create_ai_copy_request);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createAiCopy'
+     *
+     * @param  \Crossly\Model\Ai\CreateAiCopyRequest $create_ai_copy_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createAiCopyRequest($create_ai_copy_request = null)
+    {
+
+        $resourcePath = '/v1/ai/copy';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($create_ai_copy_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_ai_copy_request));
+            } else {
+                $httpBody = $create_ai_copy_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -872,14 +1293,15 @@ class AIApi
      *
      * SEO-rewrite a listing description.
      *
+     * @param  \Crossly\Model\Ai\CreateAiEnhanceDescriptionRequest $create_ai_enhance_description_request create_ai_enhance_description_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Ai\CreateAiEnhanceDescriptionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createAiEnhanceDescription()
+    public function createAiEnhanceDescription($create_ai_enhance_description_request)
     {
-        list($response) = $this->createAiEnhanceDescriptionWithHttpInfo();
+        list($response) = $this->createAiEnhanceDescriptionWithHttpInfo($create_ai_enhance_description_request);
         return $response;
     }
 
@@ -888,14 +1310,15 @@ class AIApi
      *
      * SEO-rewrite a listing description.
      *
+     * @param  \Crossly\Model\Ai\CreateAiEnhanceDescriptionRequest $create_ai_enhance_description_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Ai\CreateAiEnhanceDescriptionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createAiEnhanceDescriptionWithHttpInfo()
+    public function createAiEnhanceDescriptionWithHttpInfo($create_ai_enhance_description_request)
     {
-        $request = $this->createAiEnhanceDescriptionRequest();
+        $request = $this->createAiEnhanceDescriptionRequest($create_ai_enhance_description_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1100,13 +1523,14 @@ class AIApi
      *
      * SEO-rewrite a listing description.
      *
+     * @param  \Crossly\Model\Ai\CreateAiEnhanceDescriptionRequest $create_ai_enhance_description_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiEnhanceDescriptionAsync()
+    public function createAiEnhanceDescriptionAsync($create_ai_enhance_description_request)
     {
-        return $this->createAiEnhanceDescriptionAsyncWithHttpInfo()
+        return $this->createAiEnhanceDescriptionAsyncWithHttpInfo($create_ai_enhance_description_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1119,14 +1543,15 @@ class AIApi
      *
      * SEO-rewrite a listing description.
      *
+     * @param  \Crossly\Model\Ai\CreateAiEnhanceDescriptionRequest $create_ai_enhance_description_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiEnhanceDescriptionAsyncWithHttpInfo()
+    public function createAiEnhanceDescriptionAsyncWithHttpInfo($create_ai_enhance_description_request)
     {
         $returnType = '\Crossly\Model\Ai\CreateAiEnhanceDescriptionResponse';
-        $request = $this->createAiEnhanceDescriptionRequest();
+        $request = $this->createAiEnhanceDescriptionRequest($create_ai_enhance_description_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1164,12 +1589,19 @@ class AIApi
     /**
      * Create request for operation 'createAiEnhanceDescription'
      *
+     * @param  \Crossly\Model\Ai\CreateAiEnhanceDescriptionRequest $create_ai_enhance_description_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createAiEnhanceDescriptionRequest()
+    public function createAiEnhanceDescriptionRequest($create_ai_enhance_description_request)
     {
+        // verify the required parameter 'create_ai_enhance_description_request' is set
+        if ($create_ai_enhance_description_request === null || (is_array($create_ai_enhance_description_request) && count($create_ai_enhance_description_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_ai_enhance_description_request when calling createAiEnhanceDescription'
+            );
+        }
 
         $resourcePath = '/v1/ai/enhance-description';
         $formParams = [];
@@ -1189,12 +1621,18 @@ class AIApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_ai_enhance_description_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_ai_enhance_description_request));
+            } else {
+                $httpBody = $create_ai_enhance_description_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1248,14 +1686,15 @@ class AIApi
      *
      * Rewrite title + description + tags in one call.
      *
+     * @param  \Crossly\Model\Ai\CreateAiEnhanceListingRequest $create_ai_enhance_listing_request create_ai_enhance_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Ai\CreateAiEnhanceListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createAiEnhanceListing()
+    public function createAiEnhanceListing($create_ai_enhance_listing_request)
     {
-        list($response) = $this->createAiEnhanceListingWithHttpInfo();
+        list($response) = $this->createAiEnhanceListingWithHttpInfo($create_ai_enhance_listing_request);
         return $response;
     }
 
@@ -1264,14 +1703,15 @@ class AIApi
      *
      * Rewrite title + description + tags in one call.
      *
+     * @param  \Crossly\Model\Ai\CreateAiEnhanceListingRequest $create_ai_enhance_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Ai\CreateAiEnhanceListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createAiEnhanceListingWithHttpInfo()
+    public function createAiEnhanceListingWithHttpInfo($create_ai_enhance_listing_request)
     {
-        $request = $this->createAiEnhanceListingRequest();
+        $request = $this->createAiEnhanceListingRequest($create_ai_enhance_listing_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1476,13 +1916,14 @@ class AIApi
      *
      * Rewrite title + description + tags in one call.
      *
+     * @param  \Crossly\Model\Ai\CreateAiEnhanceListingRequest $create_ai_enhance_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiEnhanceListingAsync()
+    public function createAiEnhanceListingAsync($create_ai_enhance_listing_request)
     {
-        return $this->createAiEnhanceListingAsyncWithHttpInfo()
+        return $this->createAiEnhanceListingAsyncWithHttpInfo($create_ai_enhance_listing_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1495,14 +1936,15 @@ class AIApi
      *
      * Rewrite title + description + tags in one call.
      *
+     * @param  \Crossly\Model\Ai\CreateAiEnhanceListingRequest $create_ai_enhance_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiEnhanceListingAsyncWithHttpInfo()
+    public function createAiEnhanceListingAsyncWithHttpInfo($create_ai_enhance_listing_request)
     {
         $returnType = '\Crossly\Model\Ai\CreateAiEnhanceListingResponse';
-        $request = $this->createAiEnhanceListingRequest();
+        $request = $this->createAiEnhanceListingRequest($create_ai_enhance_listing_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1540,12 +1982,19 @@ class AIApi
     /**
      * Create request for operation 'createAiEnhanceListing'
      *
+     * @param  \Crossly\Model\Ai\CreateAiEnhanceListingRequest $create_ai_enhance_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createAiEnhanceListingRequest()
+    public function createAiEnhanceListingRequest($create_ai_enhance_listing_request)
     {
+        // verify the required parameter 'create_ai_enhance_listing_request' is set
+        if ($create_ai_enhance_listing_request === null || (is_array($create_ai_enhance_listing_request) && count($create_ai_enhance_listing_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_ai_enhance_listing_request when calling createAiEnhanceListing'
+            );
+        }
 
         $resourcePath = '/v1/ai/enhance-listing';
         $formParams = [];
@@ -1565,12 +2014,18 @@ class AIApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_ai_enhance_listing_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_ai_enhance_listing_request));
+            } else {
+                $httpBody = $create_ai_enhance_listing_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1624,14 +2079,15 @@ class AIApi
      *
      * SEO-rewrite a listing title.
      *
+     * @param  \Crossly\Model\Ai\CreateAiEnhanceTitleRequest $create_ai_enhance_title_request create_ai_enhance_title_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Ai\CreateAiEnhanceTitleResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createAiEnhanceTitle()
+    public function createAiEnhanceTitle($create_ai_enhance_title_request)
     {
-        list($response) = $this->createAiEnhanceTitleWithHttpInfo();
+        list($response) = $this->createAiEnhanceTitleWithHttpInfo($create_ai_enhance_title_request);
         return $response;
     }
 
@@ -1640,14 +2096,15 @@ class AIApi
      *
      * SEO-rewrite a listing title.
      *
+     * @param  \Crossly\Model\Ai\CreateAiEnhanceTitleRequest $create_ai_enhance_title_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Ai\CreateAiEnhanceTitleResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createAiEnhanceTitleWithHttpInfo()
+    public function createAiEnhanceTitleWithHttpInfo($create_ai_enhance_title_request)
     {
-        $request = $this->createAiEnhanceTitleRequest();
+        $request = $this->createAiEnhanceTitleRequest($create_ai_enhance_title_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1852,13 +2309,14 @@ class AIApi
      *
      * SEO-rewrite a listing title.
      *
+     * @param  \Crossly\Model\Ai\CreateAiEnhanceTitleRequest $create_ai_enhance_title_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiEnhanceTitleAsync()
+    public function createAiEnhanceTitleAsync($create_ai_enhance_title_request)
     {
-        return $this->createAiEnhanceTitleAsyncWithHttpInfo()
+        return $this->createAiEnhanceTitleAsyncWithHttpInfo($create_ai_enhance_title_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1871,14 +2329,15 @@ class AIApi
      *
      * SEO-rewrite a listing title.
      *
+     * @param  \Crossly\Model\Ai\CreateAiEnhanceTitleRequest $create_ai_enhance_title_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiEnhanceTitleAsyncWithHttpInfo()
+    public function createAiEnhanceTitleAsyncWithHttpInfo($create_ai_enhance_title_request)
     {
         $returnType = '\Crossly\Model\Ai\CreateAiEnhanceTitleResponse';
-        $request = $this->createAiEnhanceTitleRequest();
+        $request = $this->createAiEnhanceTitleRequest($create_ai_enhance_title_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1916,12 +2375,19 @@ class AIApi
     /**
      * Create request for operation 'createAiEnhanceTitle'
      *
+     * @param  \Crossly\Model\Ai\CreateAiEnhanceTitleRequest $create_ai_enhance_title_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createAiEnhanceTitleRequest()
+    public function createAiEnhanceTitleRequest($create_ai_enhance_title_request)
     {
+        // verify the required parameter 'create_ai_enhance_title_request' is set
+        if ($create_ai_enhance_title_request === null || (is_array($create_ai_enhance_title_request) && count($create_ai_enhance_title_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_ai_enhance_title_request when calling createAiEnhanceTitle'
+            );
+        }
 
         $resourcePath = '/v1/ai/enhance-title';
         $formParams = [];
@@ -1941,12 +2407,18 @@ class AIApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_ai_enhance_title_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_ai_enhance_title_request));
+            } else {
+                $httpBody = $create_ai_enhance_title_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2000,14 +2472,15 @@ class AIApi
      *
      * Structured data extraction from a receipt photo.
      *
+     * @param  \Crossly\Model\Ai\CreateAiExtractReceiptRequest $create_ai_extract_receipt_request create_ai_extract_receipt_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Ai\CreateAiExtractReceiptResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createAiExtractReceipt()
+    public function createAiExtractReceipt($create_ai_extract_receipt_request)
     {
-        list($response) = $this->createAiExtractReceiptWithHttpInfo();
+        list($response) = $this->createAiExtractReceiptWithHttpInfo($create_ai_extract_receipt_request);
         return $response;
     }
 
@@ -2016,14 +2489,15 @@ class AIApi
      *
      * Structured data extraction from a receipt photo.
      *
+     * @param  \Crossly\Model\Ai\CreateAiExtractReceiptRequest $create_ai_extract_receipt_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Ai\CreateAiExtractReceiptResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createAiExtractReceiptWithHttpInfo()
+    public function createAiExtractReceiptWithHttpInfo($create_ai_extract_receipt_request)
     {
-        $request = $this->createAiExtractReceiptRequest();
+        $request = $this->createAiExtractReceiptRequest($create_ai_extract_receipt_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2228,13 +2702,14 @@ class AIApi
      *
      * Structured data extraction from a receipt photo.
      *
+     * @param  \Crossly\Model\Ai\CreateAiExtractReceiptRequest $create_ai_extract_receipt_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiExtractReceiptAsync()
+    public function createAiExtractReceiptAsync($create_ai_extract_receipt_request)
     {
-        return $this->createAiExtractReceiptAsyncWithHttpInfo()
+        return $this->createAiExtractReceiptAsyncWithHttpInfo($create_ai_extract_receipt_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2247,14 +2722,15 @@ class AIApi
      *
      * Structured data extraction from a receipt photo.
      *
+     * @param  \Crossly\Model\Ai\CreateAiExtractReceiptRequest $create_ai_extract_receipt_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiExtractReceiptAsyncWithHttpInfo()
+    public function createAiExtractReceiptAsyncWithHttpInfo($create_ai_extract_receipt_request)
     {
         $returnType = '\Crossly\Model\Ai\CreateAiExtractReceiptResponse';
-        $request = $this->createAiExtractReceiptRequest();
+        $request = $this->createAiExtractReceiptRequest($create_ai_extract_receipt_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2292,12 +2768,19 @@ class AIApi
     /**
      * Create request for operation 'createAiExtractReceipt'
      *
+     * @param  \Crossly\Model\Ai\CreateAiExtractReceiptRequest $create_ai_extract_receipt_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createAiExtractReceiptRequest()
+    public function createAiExtractReceiptRequest($create_ai_extract_receipt_request)
     {
+        // verify the required parameter 'create_ai_extract_receipt_request' is set
+        if ($create_ai_extract_receipt_request === null || (is_array($create_ai_extract_receipt_request) && count($create_ai_extract_receipt_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_ai_extract_receipt_request when calling createAiExtractReceipt'
+            );
+        }
 
         $resourcePath = '/v1/ai/extract-receipt';
         $formParams = [];
@@ -2317,12 +2800,18 @@ class AIApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_ai_extract_receipt_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_ai_extract_receipt_request));
+            } else {
+                $httpBody = $create_ai_extract_receipt_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2376,14 +2865,15 @@ class AIApi
      *
      * Generate full listing fields from up to 4 image URLs.
      *
+     * @param  \Crossly\Model\Ai\CreateAiGenerateListingRequest $create_ai_generate_listing_request create_ai_generate_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Ai\CreateAiMagicListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createAiGenerateListing()
+    public function createAiGenerateListing($create_ai_generate_listing_request)
     {
-        list($response) = $this->createAiGenerateListingWithHttpInfo();
+        list($response) = $this->createAiGenerateListingWithHttpInfo($create_ai_generate_listing_request);
         return $response;
     }
 
@@ -2392,14 +2882,15 @@ class AIApi
      *
      * Generate full listing fields from up to 4 image URLs.
      *
+     * @param  \Crossly\Model\Ai\CreateAiGenerateListingRequest $create_ai_generate_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Ai\CreateAiMagicListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createAiGenerateListingWithHttpInfo()
+    public function createAiGenerateListingWithHttpInfo($create_ai_generate_listing_request)
     {
-        $request = $this->createAiGenerateListingRequest();
+        $request = $this->createAiGenerateListingRequest($create_ai_generate_listing_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2604,13 +3095,14 @@ class AIApi
      *
      * Generate full listing fields from up to 4 image URLs.
      *
+     * @param  \Crossly\Model\Ai\CreateAiGenerateListingRequest $create_ai_generate_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiGenerateListingAsync()
+    public function createAiGenerateListingAsync($create_ai_generate_listing_request)
     {
-        return $this->createAiGenerateListingAsyncWithHttpInfo()
+        return $this->createAiGenerateListingAsyncWithHttpInfo($create_ai_generate_listing_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2623,14 +3115,15 @@ class AIApi
      *
      * Generate full listing fields from up to 4 image URLs.
      *
+     * @param  \Crossly\Model\Ai\CreateAiGenerateListingRequest $create_ai_generate_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiGenerateListingAsyncWithHttpInfo()
+    public function createAiGenerateListingAsyncWithHttpInfo($create_ai_generate_listing_request)
     {
         $returnType = '\Crossly\Model\Ai\CreateAiMagicListingResponse';
-        $request = $this->createAiGenerateListingRequest();
+        $request = $this->createAiGenerateListingRequest($create_ai_generate_listing_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2668,12 +3161,19 @@ class AIApi
     /**
      * Create request for operation 'createAiGenerateListing'
      *
+     * @param  \Crossly\Model\Ai\CreateAiGenerateListingRequest $create_ai_generate_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createAiGenerateListingRequest()
+    public function createAiGenerateListingRequest($create_ai_generate_listing_request)
     {
+        // verify the required parameter 'create_ai_generate_listing_request' is set
+        if ($create_ai_generate_listing_request === null || (is_array($create_ai_generate_listing_request) && count($create_ai_generate_listing_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_ai_generate_listing_request when calling createAiGenerateListing'
+            );
+        }
 
         $resourcePath = '/v1/ai/generate-listing';
         $formParams = [];
@@ -2693,12 +3193,18 @@ class AIApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_ai_generate_listing_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_ai_generate_listing_request));
+            } else {
+                $httpBody = $create_ai_generate_listing_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2752,14 +3258,15 @@ class AIApi
      *
      * In-app help Q&amp;A grounded in supplied docs.
      *
+     * @param  \Crossly\Model\Ai\CreateAiHelpRequest $create_ai_help_request create_ai_help_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Ai\CreateAiHelpResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createAiHelp()
+    public function createAiHelp($create_ai_help_request)
     {
-        list($response) = $this->createAiHelpWithHttpInfo();
+        list($response) = $this->createAiHelpWithHttpInfo($create_ai_help_request);
         return $response;
     }
 
@@ -2768,14 +3275,15 @@ class AIApi
      *
      * In-app help Q&amp;A grounded in supplied docs.
      *
+     * @param  \Crossly\Model\Ai\CreateAiHelpRequest $create_ai_help_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Ai\CreateAiHelpResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createAiHelpWithHttpInfo()
+    public function createAiHelpWithHttpInfo($create_ai_help_request)
     {
-        $request = $this->createAiHelpRequest();
+        $request = $this->createAiHelpRequest($create_ai_help_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2980,13 +3488,14 @@ class AIApi
      *
      * In-app help Q&amp;A grounded in supplied docs.
      *
+     * @param  \Crossly\Model\Ai\CreateAiHelpRequest $create_ai_help_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiHelpAsync()
+    public function createAiHelpAsync($create_ai_help_request)
     {
-        return $this->createAiHelpAsyncWithHttpInfo()
+        return $this->createAiHelpAsyncWithHttpInfo($create_ai_help_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2999,14 +3508,15 @@ class AIApi
      *
      * In-app help Q&amp;A grounded in supplied docs.
      *
+     * @param  \Crossly\Model\Ai\CreateAiHelpRequest $create_ai_help_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiHelpAsyncWithHttpInfo()
+    public function createAiHelpAsyncWithHttpInfo($create_ai_help_request)
     {
         $returnType = '\Crossly\Model\Ai\CreateAiHelpResponse';
-        $request = $this->createAiHelpRequest();
+        $request = $this->createAiHelpRequest($create_ai_help_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3044,12 +3554,19 @@ class AIApi
     /**
      * Create request for operation 'createAiHelp'
      *
+     * @param  \Crossly\Model\Ai\CreateAiHelpRequest $create_ai_help_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createAiHelpRequest()
+    public function createAiHelpRequest($create_ai_help_request)
     {
+        // verify the required parameter 'create_ai_help_request' is set
+        if ($create_ai_help_request === null || (is_array($create_ai_help_request) && count($create_ai_help_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_ai_help_request when calling createAiHelp'
+            );
+        }
 
         $resourcePath = '/v1/ai/help';
         $formParams = [];
@@ -3060,6 +3577,1181 @@ class AIApi
 
 
 
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($create_ai_help_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_ai_help_request));
+            } else {
+                $httpBody = $create_ai_help_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation createAiKey
+     *
+     * Connect an AI provider key to the store, with scopes and priority.
+     *
+     * @param  \Crossly\Model\Ai\CreateAiKeyRequest $create_ai_key_request create_ai_key_request (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Ai\CreateAiKeyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function createAiKey($create_ai_key_request = null)
+    {
+        list($response) = $this->createAiKeyWithHttpInfo($create_ai_key_request);
+        return $response;
+    }
+
+    /**
+     * Operation createAiKeyWithHttpInfo
+     *
+     * Connect an AI provider key to the store, with scopes and priority.
+     *
+     * @param  \Crossly\Model\Ai\CreateAiKeyRequest $create_ai_key_request (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Ai\CreateAiKeyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createAiKeyWithHttpInfo($create_ai_key_request = null)
+    {
+        $request = $this->createAiKeyRequest($create_ai_key_request);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Ai\CreateAiKeyResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Ai\CreateAiKeyResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Ai\CreateAiKeyResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Ai\CreateAiKeyResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createAiKeyAsync
+     *
+     * Connect an AI provider key to the store, with scopes and priority.
+     *
+     * @param  \Crossly\Model\Ai\CreateAiKeyRequest $create_ai_key_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createAiKeyAsync($create_ai_key_request = null)
+    {
+        return $this->createAiKeyAsyncWithHttpInfo($create_ai_key_request)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createAiKeyAsyncWithHttpInfo
+     *
+     * Connect an AI provider key to the store, with scopes and priority.
+     *
+     * @param  \Crossly\Model\Ai\CreateAiKeyRequest $create_ai_key_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createAiKeyAsyncWithHttpInfo($create_ai_key_request = null)
+    {
+        $returnType = '\Crossly\Model\Ai\CreateAiKeyResponse';
+        $request = $this->createAiKeyRequest($create_ai_key_request);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createAiKey'
+     *
+     * @param  \Crossly\Model\Ai\CreateAiKeyRequest $create_ai_key_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createAiKeyRequest($create_ai_key_request = null)
+    {
+
+        $resourcePath = '/v1/ai/keys';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($create_ai_key_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_ai_key_request));
+            } else {
+                $httpBody = $create_ai_key_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation createAiKeyTest
+     *
+     * Test an AI provider key before saving it.
+     *
+     * @param  \Crossly\Model\Ai\CreateAiKeyTestRequest $create_ai_key_test_request create_ai_key_test_request (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Ai\CreateAiKeyTestResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function createAiKeyTest($create_ai_key_test_request = null)
+    {
+        list($response) = $this->createAiKeyTestWithHttpInfo($create_ai_key_test_request);
+        return $response;
+    }
+
+    /**
+     * Operation createAiKeyTestWithHttpInfo
+     *
+     * Test an AI provider key before saving it.
+     *
+     * @param  \Crossly\Model\Ai\CreateAiKeyTestRequest $create_ai_key_test_request (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Ai\CreateAiKeyTestResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createAiKeyTestWithHttpInfo($create_ai_key_test_request = null)
+    {
+        $request = $this->createAiKeyTestRequest($create_ai_key_test_request);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Ai\CreateAiKeyTestResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Ai\CreateAiKeyTestResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Ai\CreateAiKeyTestResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Ai\CreateAiKeyTestResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createAiKeyTestAsync
+     *
+     * Test an AI provider key before saving it.
+     *
+     * @param  \Crossly\Model\Ai\CreateAiKeyTestRequest $create_ai_key_test_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createAiKeyTestAsync($create_ai_key_test_request = null)
+    {
+        return $this->createAiKeyTestAsyncWithHttpInfo($create_ai_key_test_request)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createAiKeyTestAsyncWithHttpInfo
+     *
+     * Test an AI provider key before saving it.
+     *
+     * @param  \Crossly\Model\Ai\CreateAiKeyTestRequest $create_ai_key_test_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createAiKeyTestAsyncWithHttpInfo($create_ai_key_test_request = null)
+    {
+        $returnType = '\Crossly\Model\Ai\CreateAiKeyTestResponse';
+        $request = $this->createAiKeyTestRequest($create_ai_key_test_request);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createAiKeyTest'
+     *
+     * @param  \Crossly\Model\Ai\CreateAiKeyTestRequest $create_ai_key_test_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createAiKeyTestRequest($create_ai_key_test_request = null)
+    {
+
+        $resourcePath = '/v1/ai/keys/test';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($create_ai_key_test_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_ai_key_test_request));
+            } else {
+                $httpBody = $create_ai_key_test_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation createAiKeyTestById
+     *
+     * Re-test a saved AI key.
+     *
+     * @param  string $id id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Ai\CreateAiKeyTestResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function createAiKeyTestById($id)
+    {
+        list($response) = $this->createAiKeyTestByIdWithHttpInfo($id);
+        return $response;
+    }
+
+    /**
+     * Operation createAiKeyTestByIdWithHttpInfo
+     *
+     * Re-test a saved AI key.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Ai\CreateAiKeyTestResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createAiKeyTestByIdWithHttpInfo($id)
+    {
+        $request = $this->createAiKeyTestByIdRequest($id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Ai\CreateAiKeyTestResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Ai\CreateAiKeyTestResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Ai\CreateAiKeyTestResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Ai\CreateAiKeyTestResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createAiKeyTestByIdAsync
+     *
+     * Re-test a saved AI key.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createAiKeyTestByIdAsync($id)
+    {
+        return $this->createAiKeyTestByIdAsyncWithHttpInfo($id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createAiKeyTestByIdAsyncWithHttpInfo
+     *
+     * Re-test a saved AI key.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createAiKeyTestByIdAsyncWithHttpInfo($id)
+    {
+        $returnType = '\Crossly\Model\Ai\CreateAiKeyTestResponse';
+        $request = $this->createAiKeyTestByIdRequest($id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createAiKeyTestById'
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createAiKeyTestByIdRequest($id)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling createAiKeyTestById'
+            );
+        }
+
+        $resourcePath = '/v1/ai/keys/{id}/test';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
 
 
         if ($multipart) {
@@ -3128,14 +4820,15 @@ class AIApi
      *
      * Generate full listing fields from base64 photos.
      *
+     * @param  \Crossly\Model\Ai\CreateAiMagicListingRequest $create_ai_magic_listing_request create_ai_magic_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Ai\CreateAiMagicListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createAiMagicListing()
+    public function createAiMagicListing($create_ai_magic_listing_request)
     {
-        list($response) = $this->createAiMagicListingWithHttpInfo();
+        list($response) = $this->createAiMagicListingWithHttpInfo($create_ai_magic_listing_request);
         return $response;
     }
 
@@ -3144,14 +4837,15 @@ class AIApi
      *
      * Generate full listing fields from base64 photos.
      *
+     * @param  \Crossly\Model\Ai\CreateAiMagicListingRequest $create_ai_magic_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Ai\CreateAiMagicListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createAiMagicListingWithHttpInfo()
+    public function createAiMagicListingWithHttpInfo($create_ai_magic_listing_request)
     {
-        $request = $this->createAiMagicListingRequest();
+        $request = $this->createAiMagicListingRequest($create_ai_magic_listing_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3356,13 +5050,14 @@ class AIApi
      *
      * Generate full listing fields from base64 photos.
      *
+     * @param  \Crossly\Model\Ai\CreateAiMagicListingRequest $create_ai_magic_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiMagicListingAsync()
+    public function createAiMagicListingAsync($create_ai_magic_listing_request)
     {
-        return $this->createAiMagicListingAsyncWithHttpInfo()
+        return $this->createAiMagicListingAsyncWithHttpInfo($create_ai_magic_listing_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3375,14 +5070,15 @@ class AIApi
      *
      * Generate full listing fields from base64 photos.
      *
+     * @param  \Crossly\Model\Ai\CreateAiMagicListingRequest $create_ai_magic_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiMagicListingAsyncWithHttpInfo()
+    public function createAiMagicListingAsyncWithHttpInfo($create_ai_magic_listing_request)
     {
         $returnType = '\Crossly\Model\Ai\CreateAiMagicListingResponse';
-        $request = $this->createAiMagicListingRequest();
+        $request = $this->createAiMagicListingRequest($create_ai_magic_listing_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3420,12 +5116,19 @@ class AIApi
     /**
      * Create request for operation 'createAiMagicListing'
      *
+     * @param  \Crossly\Model\Ai\CreateAiMagicListingRequest $create_ai_magic_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createAiMagicListingRequest()
+    public function createAiMagicListingRequest($create_ai_magic_listing_request)
     {
+        // verify the required parameter 'create_ai_magic_listing_request' is set
+        if ($create_ai_magic_listing_request === null || (is_array($create_ai_magic_listing_request) && count($create_ai_magic_listing_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_ai_magic_listing_request when calling createAiMagicListing'
+            );
+        }
 
         $resourcePath = '/v1/ai/magic-listing';
         $formParams = [];
@@ -3445,12 +5148,18 @@ class AIApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_ai_magic_listing_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_ai_magic_listing_request));
+            } else {
+                $httpBody = $create_ai_magic_listing_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3504,14 +5213,15 @@ class AIApi
      *
      * Live-ping a candidate BYO-key.
      *
+     * @param  \Crossly\Model\Ai\UpdateAiKeyRequest $update_ai_key_request update_ai_key_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Ai\CreateAiTestKeyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createAiTestKey()
+    public function createAiTestKey($update_ai_key_request)
     {
-        list($response) = $this->createAiTestKeyWithHttpInfo();
+        list($response) = $this->createAiTestKeyWithHttpInfo($update_ai_key_request);
         return $response;
     }
 
@@ -3520,14 +5230,15 @@ class AIApi
      *
      * Live-ping a candidate BYO-key.
      *
+     * @param  \Crossly\Model\Ai\UpdateAiKeyRequest $update_ai_key_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Ai\CreateAiTestKeyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createAiTestKeyWithHttpInfo()
+    public function createAiTestKeyWithHttpInfo($update_ai_key_request)
     {
-        $request = $this->createAiTestKeyRequest();
+        $request = $this->createAiTestKeyRequest($update_ai_key_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3732,13 +5443,14 @@ class AIApi
      *
      * Live-ping a candidate BYO-key.
      *
+     * @param  \Crossly\Model\Ai\UpdateAiKeyRequest $update_ai_key_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiTestKeyAsync()
+    public function createAiTestKeyAsync($update_ai_key_request)
     {
-        return $this->createAiTestKeyAsyncWithHttpInfo()
+        return $this->createAiTestKeyAsyncWithHttpInfo($update_ai_key_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3751,14 +5463,15 @@ class AIApi
      *
      * Live-ping a candidate BYO-key.
      *
+     * @param  \Crossly\Model\Ai\UpdateAiKeyRequest $update_ai_key_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAiTestKeyAsyncWithHttpInfo()
+    public function createAiTestKeyAsyncWithHttpInfo($update_ai_key_request)
     {
         $returnType = '\Crossly\Model\Ai\CreateAiTestKeyResponse';
-        $request = $this->createAiTestKeyRequest();
+        $request = $this->createAiTestKeyRequest($update_ai_key_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3796,12 +5509,19 @@ class AIApi
     /**
      * Create request for operation 'createAiTestKey'
      *
+     * @param  \Crossly\Model\Ai\UpdateAiKeyRequest $update_ai_key_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createAiTestKeyRequest()
+    public function createAiTestKeyRequest($update_ai_key_request)
     {
+        // verify the required parameter 'update_ai_key_request' is set
+        if ($update_ai_key_request === null || (is_array($update_ai_key_request) && count($update_ai_key_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_ai_key_request when calling createAiTestKey'
+            );
+        }
 
         $resourcePath = '/v1/ai/test-key';
         $formParams = [];
@@ -3821,12 +5541,18 @@ class AIApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_ai_key_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_ai_key_request));
+            } else {
+                $httpBody = $update_ai_key_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3880,14 +5606,15 @@ class AIApi
      *
      * Generate a listing photo with the caller&#39;s own image-provider key; the result is marked AI-generated.
      *
+     * @param  \Crossly\Model\Listing\CreateListingAiImageRequest $create_listing_ai_image_request create_listing_ai_image_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Listing\CreateListingAiImageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createListingAiImage()
+    public function createListingAiImage($create_listing_ai_image_request = null)
     {
-        list($response) = $this->createListingAiImageWithHttpInfo();
+        list($response) = $this->createListingAiImageWithHttpInfo($create_listing_ai_image_request);
         return $response;
     }
 
@@ -3896,14 +5623,15 @@ class AIApi
      *
      * Generate a listing photo with the caller&#39;s own image-provider key; the result is marked AI-generated.
      *
+     * @param  \Crossly\Model\Listing\CreateListingAiImageRequest $create_listing_ai_image_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Listing\CreateListingAiImageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createListingAiImageWithHttpInfo()
+    public function createListingAiImageWithHttpInfo($create_listing_ai_image_request = null)
     {
-        $request = $this->createListingAiImageRequest();
+        $request = $this->createListingAiImageRequest($create_listing_ai_image_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4108,13 +5836,14 @@ class AIApi
      *
      * Generate a listing photo with the caller&#39;s own image-provider key; the result is marked AI-generated.
      *
+     * @param  \Crossly\Model\Listing\CreateListingAiImageRequest $create_listing_ai_image_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingAiImageAsync()
+    public function createListingAiImageAsync($create_listing_ai_image_request = null)
     {
-        return $this->createListingAiImageAsyncWithHttpInfo()
+        return $this->createListingAiImageAsyncWithHttpInfo($create_listing_ai_image_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4127,14 +5856,15 @@ class AIApi
      *
      * Generate a listing photo with the caller&#39;s own image-provider key; the result is marked AI-generated.
      *
+     * @param  \Crossly\Model\Listing\CreateListingAiImageRequest $create_listing_ai_image_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingAiImageAsyncWithHttpInfo()
+    public function createListingAiImageAsyncWithHttpInfo($create_listing_ai_image_request = null)
     {
         $returnType = '\Crossly\Model\Listing\CreateListingAiImageResponse';
-        $request = $this->createListingAiImageRequest();
+        $request = $this->createListingAiImageRequest($create_listing_ai_image_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4172,11 +5902,12 @@ class AIApi
     /**
      * Create request for operation 'createListingAiImage'
      *
+     * @param  \Crossly\Model\Listing\CreateListingAiImageRequest $create_listing_ai_image_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createListingAiImageRequest()
+    public function createListingAiImageRequest($create_listing_ai_image_request = null)
     {
 
         $resourcePath = '/v1/listings/ai-image';
@@ -4197,12 +5928,18 @@ class AIApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_ai_image_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_ai_image_request));
+            } else {
+                $httpBody = $create_listing_ai_image_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4256,14 +5993,15 @@ class AIApi
      *
      * Build the AI product-photo prompt for a listing (no image is generated).
      *
+     * @param  \Crossly\Model\Listing\CreateListingAiImagePromptRequest $create_listing_ai_image_prompt_request create_listing_ai_image_prompt_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Listing\CreateListingAiImagePromptResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createListingAiImagePrompt()
+    public function createListingAiImagePrompt($create_listing_ai_image_prompt_request = null)
     {
-        list($response) = $this->createListingAiImagePromptWithHttpInfo();
+        list($response) = $this->createListingAiImagePromptWithHttpInfo($create_listing_ai_image_prompt_request);
         return $response;
     }
 
@@ -4272,14 +6010,15 @@ class AIApi
      *
      * Build the AI product-photo prompt for a listing (no image is generated).
      *
+     * @param  \Crossly\Model\Listing\CreateListingAiImagePromptRequest $create_listing_ai_image_prompt_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Listing\CreateListingAiImagePromptResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createListingAiImagePromptWithHttpInfo()
+    public function createListingAiImagePromptWithHttpInfo($create_listing_ai_image_prompt_request = null)
     {
-        $request = $this->createListingAiImagePromptRequest();
+        $request = $this->createListingAiImagePromptRequest($create_listing_ai_image_prompt_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4484,13 +6223,14 @@ class AIApi
      *
      * Build the AI product-photo prompt for a listing (no image is generated).
      *
+     * @param  \Crossly\Model\Listing\CreateListingAiImagePromptRequest $create_listing_ai_image_prompt_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingAiImagePromptAsync()
+    public function createListingAiImagePromptAsync($create_listing_ai_image_prompt_request = null)
     {
-        return $this->createListingAiImagePromptAsyncWithHttpInfo()
+        return $this->createListingAiImagePromptAsyncWithHttpInfo($create_listing_ai_image_prompt_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4503,14 +6243,15 @@ class AIApi
      *
      * Build the AI product-photo prompt for a listing (no image is generated).
      *
+     * @param  \Crossly\Model\Listing\CreateListingAiImagePromptRequest $create_listing_ai_image_prompt_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingAiImagePromptAsyncWithHttpInfo()
+    public function createListingAiImagePromptAsyncWithHttpInfo($create_listing_ai_image_prompt_request = null)
     {
         $returnType = '\Crossly\Model\Listing\CreateListingAiImagePromptResponse';
-        $request = $this->createListingAiImagePromptRequest();
+        $request = $this->createListingAiImagePromptRequest($create_listing_ai_image_prompt_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4548,11 +6289,12 @@ class AIApi
     /**
      * Create request for operation 'createListingAiImagePrompt'
      *
+     * @param  \Crossly\Model\Listing\CreateListingAiImagePromptRequest $create_listing_ai_image_prompt_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createListingAiImagePromptRequest()
+    public function createListingAiImagePromptRequest($create_listing_ai_image_prompt_request = null)
     {
 
         $resourcePath = '/v1/listings/ai-image/prompt';
@@ -4573,12 +6315,18 @@ class AIApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_ai_image_prompt_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_ai_image_prompt_request));
+            } else {
+                $httpBody = $create_listing_ai_image_prompt_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4630,32 +6378,34 @@ class AIApi
     /**
      * Operation deleteAiKey
      *
-     * Remove the BYO-key for a provider.
+     * Remove the store&#39;s BYO-key for a provider.
      *
+     * @param  string $provider provider (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\SuccessResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function deleteAiKey()
+    public function deleteAiKey($provider = null)
     {
-        list($response) = $this->deleteAiKeyWithHttpInfo();
+        list($response) = $this->deleteAiKeyWithHttpInfo($provider);
         return $response;
     }
 
     /**
      * Operation deleteAiKeyWithHttpInfo
      *
-     * Remove the BYO-key for a provider.
+     * Remove the store&#39;s BYO-key for a provider.
      *
+     * @param  string $provider (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\SuccessResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function deleteAiKeyWithHttpInfo()
+    public function deleteAiKeyWithHttpInfo($provider = null)
     {
-        $request = $this->deleteAiKeyRequest();
+        $request = $this->deleteAiKeyRequest($provider);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4858,15 +6608,16 @@ class AIApi
     /**
      * Operation deleteAiKeyAsync
      *
-     * Remove the BYO-key for a provider.
+     * Remove the store&#39;s BYO-key for a provider.
      *
+     * @param  string $provider (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteAiKeyAsync()
+    public function deleteAiKeyAsync($provider = null)
     {
-        return $this->deleteAiKeyAsyncWithHttpInfo()
+        return $this->deleteAiKeyAsyncWithHttpInfo($provider)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4877,16 +6628,17 @@ class AIApi
     /**
      * Operation deleteAiKeyAsyncWithHttpInfo
      *
-     * Remove the BYO-key for a provider.
+     * Remove the store&#39;s BYO-key for a provider.
      *
+     * @param  string $provider (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function deleteAiKeyAsyncWithHttpInfo()
+    public function deleteAiKeyAsyncWithHttpInfo($provider = null)
     {
         $returnType = '\Crossly\Model\Common\SuccessResponse';
-        $request = $this->deleteAiKeyRequest();
+        $request = $this->deleteAiKeyRequest($provider);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4924,14 +6676,797 @@ class AIApi
     /**
      * Create request for operation 'deleteAiKey'
      *
+     * @param  string $provider (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function deleteAiKeyRequest()
+    public function deleteAiKeyRequest($provider = null)
     {
 
         $resourcePath = '/v1/ai/key';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        if ($provider !== null) {
+            if('form' === 'form' && is_array($provider)) {
+                foreach($provider as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['provider'] = $provider;
+            }
+        }
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'DELETE',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation deleteAiKeyById
+     *
+     * Disconnect an AI provider key.
+     *
+     * @param  string $id id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Common\SuccessResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function deleteAiKeyById($id)
+    {
+        list($response) = $this->deleteAiKeyByIdWithHttpInfo($id);
+        return $response;
+    }
+
+    /**
+     * Operation deleteAiKeyByIdWithHttpInfo
+     *
+     * Disconnect an AI provider key.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Common\SuccessResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function deleteAiKeyByIdWithHttpInfo($id)
+    {
+        $request = $this->deleteAiKeyByIdRequest($id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Common\SuccessResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\SuccessResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Common\SuccessResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\SuccessResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation deleteAiKeyByIdAsync
+     *
+     * Disconnect an AI provider key.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function deleteAiKeyByIdAsync($id)
+    {
+        return $this->deleteAiKeyByIdAsyncWithHttpInfo($id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation deleteAiKeyByIdAsyncWithHttpInfo
+     *
+     * Disconnect an AI provider key.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function deleteAiKeyByIdAsyncWithHttpInfo($id)
+    {
+        $returnType = '\Crossly\Model\Common\SuccessResponse';
+        $request = $this->deleteAiKeyByIdRequest($id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'deleteAiKeyById'
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function deleteAiKeyByIdRequest($id)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling deleteAiKeyById'
+            );
+        }
+
+        $resourcePath = '/v1/ai/keys/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'DELETE',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getAiKey
+     *
+     * The store&#39;s AI provider keys with their scopes and priority (never the key).
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Ai\GetAiKeyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function getAiKey()
+    {
+        list($response) = $this->getAiKeyWithHttpInfo();
+        return $response;
+    }
+
+    /**
+     * Operation getAiKeyWithHttpInfo
+     *
+     * The store&#39;s AI provider keys with their scopes and priority (never the key).
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Ai\GetAiKeyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getAiKeyWithHttpInfo()
+    {
+        $request = $this->getAiKeyRequest();
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Ai\GetAiKeyResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Ai\GetAiKeyResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Ai\GetAiKeyResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Ai\GetAiKeyResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getAiKeyAsync
+     *
+     * The store&#39;s AI provider keys with their scopes and priority (never the key).
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getAiKeyAsync()
+    {
+        return $this->getAiKeyAsyncWithHttpInfo()
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getAiKeyAsyncWithHttpInfo
+     *
+     * The store&#39;s AI provider keys with their scopes and priority (never the key).
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getAiKeyAsyncWithHttpInfo()
+    {
+        $returnType = '\Crossly\Model\Ai\GetAiKeyResponse';
+        $request = $this->getAiKeyRequest();
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getAiKey'
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getAiKeyRequest()
+    {
+
+        $resourcePath = '/v1/ai/keys';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -4996,7 +7531,7 @@ class AIApi
 
         $query = \GuzzleHttp\Psr7\Query::build($queryParams);
         return new Request(
-            'DELETE',
+            'GET',
             $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -5308,6 +7843,382 @@ class AIApi
     {
 
         $resourcePath = '/v1/ai/providers';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getAiRouting
+     *
+     * Which AI provider serves each feature of the store, in order, and whether it is on.
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Ai\GetAiRoutingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function getAiRouting()
+    {
+        list($response) = $this->getAiRoutingWithHttpInfo();
+        return $response;
+    }
+
+    /**
+     * Operation getAiRoutingWithHttpInfo
+     *
+     * Which AI provider serves each feature of the store, in order, and whether it is on.
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Ai\GetAiRoutingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getAiRoutingWithHttpInfo()
+    {
+        $request = $this->getAiRoutingRequest();
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Ai\GetAiRoutingResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Ai\GetAiRoutingResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Ai\GetAiRoutingResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Ai\GetAiRoutingResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getAiRoutingAsync
+     *
+     * Which AI provider serves each feature of the store, in order, and whether it is on.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getAiRoutingAsync()
+    {
+        return $this->getAiRoutingAsyncWithHttpInfo()
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getAiRoutingAsyncWithHttpInfo
+     *
+     * Which AI provider serves each feature of the store, in order, and whether it is on.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getAiRoutingAsyncWithHttpInfo()
+    {
+        $returnType = '\Crossly\Model\Ai\GetAiRoutingResponse';
+        $request = $this->getAiRoutingRequest();
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getAiRouting'
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getAiRoutingRequest()
+    {
+
+        $resourcePath = '/v1/ai/routing';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -5760,14 +8671,15 @@ class AIApi
      *
      * Choose the AI image provider/model, independently of the text provider.
      *
+     * @param  \Crossly\Model\Ai\UpdateAiImageConfigRequest $update_ai_image_config_request update_ai_image_config_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Ai\UpdateAiImageConfigResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateAiImageConfig()
+    public function updateAiImageConfig($update_ai_image_config_request = null)
     {
-        list($response) = $this->updateAiImageConfigWithHttpInfo();
+        list($response) = $this->updateAiImageConfigWithHttpInfo($update_ai_image_config_request);
         return $response;
     }
 
@@ -5776,14 +8688,15 @@ class AIApi
      *
      * Choose the AI image provider/model, independently of the text provider.
      *
+     * @param  \Crossly\Model\Ai\UpdateAiImageConfigRequest $update_ai_image_config_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Ai\UpdateAiImageConfigResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateAiImageConfigWithHttpInfo()
+    public function updateAiImageConfigWithHttpInfo($update_ai_image_config_request = null)
     {
-        $request = $this->updateAiImageConfigRequest();
+        $request = $this->updateAiImageConfigRequest($update_ai_image_config_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5988,13 +8901,14 @@ class AIApi
      *
      * Choose the AI image provider/model, independently of the text provider.
      *
+     * @param  \Crossly\Model\Ai\UpdateAiImageConfigRequest $update_ai_image_config_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateAiImageConfigAsync()
+    public function updateAiImageConfigAsync($update_ai_image_config_request = null)
     {
-        return $this->updateAiImageConfigAsyncWithHttpInfo()
+        return $this->updateAiImageConfigAsyncWithHttpInfo($update_ai_image_config_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6007,14 +8921,15 @@ class AIApi
      *
      * Choose the AI image provider/model, independently of the text provider.
      *
+     * @param  \Crossly\Model\Ai\UpdateAiImageConfigRequest $update_ai_image_config_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateAiImageConfigAsyncWithHttpInfo()
+    public function updateAiImageConfigAsyncWithHttpInfo($update_ai_image_config_request = null)
     {
         $returnType = '\Crossly\Model\Ai\UpdateAiImageConfigResponse';
-        $request = $this->updateAiImageConfigRequest();
+        $request = $this->updateAiImageConfigRequest($update_ai_image_config_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6052,11 +8967,12 @@ class AIApi
     /**
      * Create request for operation 'updateAiImageConfig'
      *
+     * @param  \Crossly\Model\Ai\UpdateAiImageConfigRequest $update_ai_image_config_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateAiImageConfigRequest()
+    public function updateAiImageConfigRequest($update_ai_image_config_request = null)
     {
 
         $resourcePath = '/v1/ai/image-config';
@@ -6077,12 +8993,18 @@ class AIApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_ai_image_config_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_ai_image_config_request));
+            } else {
+                $httpBody = $update_ai_image_config_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -6134,32 +9056,34 @@ class AIApi
     /**
      * Operation updateAiKey
      *
-     * Save an encrypted BYO-key for an AI provider.
+     * Save a BYO-key for an AI provider on the store and make it the store&#39;s default.
      *
+     * @param  \Crossly\Model\Ai\UpdateAiKeyRequest $update_ai_key_request update_ai_key_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\SuccessResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateAiKey()
+    public function updateAiKey($update_ai_key_request)
     {
-        list($response) = $this->updateAiKeyWithHttpInfo();
+        list($response) = $this->updateAiKeyWithHttpInfo($update_ai_key_request);
         return $response;
     }
 
     /**
      * Operation updateAiKeyWithHttpInfo
      *
-     * Save an encrypted BYO-key for an AI provider.
+     * Save a BYO-key for an AI provider on the store and make it the store&#39;s default.
      *
+     * @param  \Crossly\Model\Ai\UpdateAiKeyRequest $update_ai_key_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\SuccessResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateAiKeyWithHttpInfo()
+    public function updateAiKeyWithHttpInfo($update_ai_key_request)
     {
-        $request = $this->updateAiKeyRequest();
+        $request = $this->updateAiKeyRequest($update_ai_key_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6362,15 +9286,16 @@ class AIApi
     /**
      * Operation updateAiKeyAsync
      *
-     * Save an encrypted BYO-key for an AI provider.
+     * Save a BYO-key for an AI provider on the store and make it the store&#39;s default.
      *
+     * @param  \Crossly\Model\Ai\UpdateAiKeyRequest $update_ai_key_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateAiKeyAsync()
+    public function updateAiKeyAsync($update_ai_key_request)
     {
-        return $this->updateAiKeyAsyncWithHttpInfo()
+        return $this->updateAiKeyAsyncWithHttpInfo($update_ai_key_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6381,16 +9306,17 @@ class AIApi
     /**
      * Operation updateAiKeyAsyncWithHttpInfo
      *
-     * Save an encrypted BYO-key for an AI provider.
+     * Save a BYO-key for an AI provider on the store and make it the store&#39;s default.
      *
+     * @param  \Crossly\Model\Ai\UpdateAiKeyRequest $update_ai_key_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateAiKeyAsyncWithHttpInfo()
+    public function updateAiKeyAsyncWithHttpInfo($update_ai_key_request)
     {
         $returnType = '\Crossly\Model\Common\SuccessResponse';
-        $request = $this->updateAiKeyRequest();
+        $request = $this->updateAiKeyRequest($update_ai_key_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6428,12 +9354,19 @@ class AIApi
     /**
      * Create request for operation 'updateAiKey'
      *
+     * @param  \Crossly\Model\Ai\UpdateAiKeyRequest $update_ai_key_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateAiKeyRequest()
+    public function updateAiKeyRequest($update_ai_key_request)
     {
+        // verify the required parameter 'update_ai_key_request' is set
+        if ($update_ai_key_request === null || (is_array($update_ai_key_request) && count($update_ai_key_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_ai_key_request when calling updateAiKey'
+            );
+        }
 
         $resourcePath = '/v1/ai/key';
         $formParams = [];
@@ -6453,12 +9386,830 @@ class AIApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_ai_key_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_ai_key_request));
+            } else {
+                $httpBody = $update_ai_key_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'PUT',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateAiKeyById
+     *
+     * Edit an AI key: replace it, rename it, or change its scopes, priority and models.
+     *
+     * @param  string $id id (required)
+     * @param  \Crossly\Model\Ai\UpdateAiKeyByIdRequest $update_ai_key_by_id_request update_ai_key_by_id_request (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Ai\CreateAiKeyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function updateAiKeyById($id, $update_ai_key_by_id_request = null)
+    {
+        list($response) = $this->updateAiKeyByIdWithHttpInfo($id, $update_ai_key_by_id_request);
+        return $response;
+    }
+
+    /**
+     * Operation updateAiKeyByIdWithHttpInfo
+     *
+     * Edit an AI key: replace it, rename it, or change its scopes, priority and models.
+     *
+     * @param  string $id (required)
+     * @param  \Crossly\Model\Ai\UpdateAiKeyByIdRequest $update_ai_key_by_id_request (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Ai\CreateAiKeyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateAiKeyByIdWithHttpInfo($id, $update_ai_key_by_id_request = null)
+    {
+        $request = $this->updateAiKeyByIdRequest($id, $update_ai_key_by_id_request);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Ai\CreateAiKeyResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Ai\CreateAiKeyResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Ai\CreateAiKeyResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Ai\CreateAiKeyResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateAiKeyByIdAsync
+     *
+     * Edit an AI key: replace it, rename it, or change its scopes, priority and models.
+     *
+     * @param  string $id (required)
+     * @param  \Crossly\Model\Ai\UpdateAiKeyByIdRequest $update_ai_key_by_id_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateAiKeyByIdAsync($id, $update_ai_key_by_id_request = null)
+    {
+        return $this->updateAiKeyByIdAsyncWithHttpInfo($id, $update_ai_key_by_id_request)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateAiKeyByIdAsyncWithHttpInfo
+     *
+     * Edit an AI key: replace it, rename it, or change its scopes, priority and models.
+     *
+     * @param  string $id (required)
+     * @param  \Crossly\Model\Ai\UpdateAiKeyByIdRequest $update_ai_key_by_id_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateAiKeyByIdAsyncWithHttpInfo($id, $update_ai_key_by_id_request = null)
+    {
+        $returnType = '\Crossly\Model\Ai\CreateAiKeyResponse';
+        $request = $this->updateAiKeyByIdRequest($id, $update_ai_key_by_id_request);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateAiKeyById'
+     *
+     * @param  string $id (required)
+     * @param  \Crossly\Model\Ai\UpdateAiKeyByIdRequest $update_ai_key_by_id_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateAiKeyByIdRequest($id, $update_ai_key_by_id_request = null)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling updateAiKeyById'
+            );
+        }
+
+        $resourcePath = '/v1/ai/keys/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($update_ai_key_by_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_ai_key_by_id_request));
+            } else {
+                $httpBody = $update_ai_key_by_id_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'PATCH',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateAiRouting
+     *
+     * Set one AI feature&#39;s provider chain, model or on/off.
+     *
+     * @param  string $scope scope (required)
+     * @param  \Crossly\Model\Ai\UpdateAiRoutingRequest $update_ai_routing_request update_ai_routing_request (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Ai\UpdateAiRoutingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function updateAiRouting($scope, $update_ai_routing_request = null)
+    {
+        list($response) = $this->updateAiRoutingWithHttpInfo($scope, $update_ai_routing_request);
+        return $response;
+    }
+
+    /**
+     * Operation updateAiRoutingWithHttpInfo
+     *
+     * Set one AI feature&#39;s provider chain, model or on/off.
+     *
+     * @param  string $scope (required)
+     * @param  \Crossly\Model\Ai\UpdateAiRoutingRequest $update_ai_routing_request (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Ai\UpdateAiRoutingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateAiRoutingWithHttpInfo($scope, $update_ai_routing_request = null)
+    {
+        $request = $this->updateAiRoutingRequest($scope, $update_ai_routing_request);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Ai\UpdateAiRoutingResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Ai\UpdateAiRoutingResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Ai\UpdateAiRoutingResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Ai\UpdateAiRoutingResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateAiRoutingAsync
+     *
+     * Set one AI feature&#39;s provider chain, model or on/off.
+     *
+     * @param  string $scope (required)
+     * @param  \Crossly\Model\Ai\UpdateAiRoutingRequest $update_ai_routing_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateAiRoutingAsync($scope, $update_ai_routing_request = null)
+    {
+        return $this->updateAiRoutingAsyncWithHttpInfo($scope, $update_ai_routing_request)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateAiRoutingAsyncWithHttpInfo
+     *
+     * Set one AI feature&#39;s provider chain, model or on/off.
+     *
+     * @param  string $scope (required)
+     * @param  \Crossly\Model\Ai\UpdateAiRoutingRequest $update_ai_routing_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateAiRoutingAsyncWithHttpInfo($scope, $update_ai_routing_request = null)
+    {
+        $returnType = '\Crossly\Model\Ai\UpdateAiRoutingResponse';
+        $request = $this->updateAiRoutingRequest($scope, $update_ai_routing_request);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateAiRouting'
+     *
+     * @param  string $scope (required)
+     * @param  \Crossly\Model\Ai\UpdateAiRoutingRequest $update_ai_routing_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateAiRoutingRequest($scope, $update_ai_routing_request = null)
+    {
+        // verify the required parameter 'scope' is set
+        if ($scope === null || (is_array($scope) && count($scope) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $scope when calling updateAiRouting'
+            );
+        }
+
+        $resourcePath = '/v1/ai/routing/{scope}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($scope !== null) {
+            $resourcePath = str_replace(
+                '{' . 'scope' . '}',
+                ObjectSerializer::toPathValue($scope),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($update_ai_routing_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_ai_routing_request));
+            } else {
+                $httpBody = $update_ai_routing_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

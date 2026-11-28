@@ -183,9 +183,9 @@ class ListVaultMarketShareCardsItemChange implements ModelInterface, ArrayAccess
         return self::$openAPIModelName;
     }
 
+    const SINCE_FILL = 'fill';
     const SINCE_ENTRY = 'entry';
     const SINCE_COST = 'cost';
-    const SINCE_FILL = 'fill';
     const SINCE_INCEPTION = 'inception';
     const STATE_LIVE = 'live';
     const STATE_OPEN = 'open';
@@ -205,9 +205,9 @@ class ListVaultMarketShareCardsItemChange implements ModelInterface, ArrayAccess
     public function getSinceAllowableValues()
     {
         return [
+            self::SINCE_FILL,
             self::SINCE_ENTRY,
             self::SINCE_COST,
-            self::SINCE_FILL,
             self::SINCE_INCEPTION,
         ];
     }

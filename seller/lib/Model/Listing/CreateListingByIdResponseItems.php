@@ -133,6 +133,8 @@ class CreateListingByIdResponseItems implements ModelInterface, ArrayAccess, \Js
         'attributed_oauth_app_id' => 'string',
         'attributed_grant_id' => 'string',
         'quota_bucket' => 'string',
+        'storefront_id' => 'string',
+        'assignee_member_id' => 'string',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime'
     ];
@@ -218,6 +220,8 @@ class CreateListingByIdResponseItems implements ModelInterface, ArrayAccess, \Js
         'attributed_oauth_app_id' => null,
         'attributed_grant_id' => null,
         'quota_bucket' => null,
+        'storefront_id' => null,
+        'assignee_member_id' => null,
         'created_at' => 'date-time',
         'updated_at' => 'date-time'
     ];
@@ -322,6 +326,8 @@ class CreateListingByIdResponseItems implements ModelInterface, ArrayAccess, \Js
         'attributed_oauth_app_id' => 'attributedOauthAppId',
         'attributed_grant_id' => 'attributedGrantId',
         'quota_bucket' => 'quotaBucket',
+        'storefront_id' => 'storefrontId',
+        'assignee_member_id' => 'assigneeMemberId',
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt'
     ];
@@ -405,6 +411,8 @@ class CreateListingByIdResponseItems implements ModelInterface, ArrayAccess, \Js
         'attributed_oauth_app_id' => 'setAttributedOauthAppId',
         'attributed_grant_id' => 'setAttributedGrantId',
         'quota_bucket' => 'setQuotaBucket',
+        'storefront_id' => 'setStorefrontId',
+        'assignee_member_id' => 'setAssigneeMemberId',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt'
     ];
@@ -488,6 +496,8 @@ class CreateListingByIdResponseItems implements ModelInterface, ArrayAccess, \Js
         'attributed_oauth_app_id' => 'getAttributedOauthAppId',
         'attributed_grant_id' => 'getAttributedGrantId',
         'quota_bucket' => 'getQuotaBucket',
+        'storefront_id' => 'getStorefrontId',
+        'assignee_member_id' => 'getAssigneeMemberId',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt'
     ];
@@ -639,6 +649,8 @@ class CreateListingByIdResponseItems implements ModelInterface, ArrayAccess, \Js
         $this->container['attributed_oauth_app_id'] = $data['attributed_oauth_app_id'] ?? null;
         $this->container['attributed_grant_id'] = $data['attributed_grant_id'] ?? null;
         $this->container['quota_bucket'] = $data['quota_bucket'] ?? null;
+        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
+        $this->container['assignee_member_id'] = $data['assignee_member_id'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['updated_at'] = $data['updated_at'] ?? null;
     }
@@ -2515,6 +2527,54 @@ class CreateListingByIdResponseItems implements ModelInterface, ArrayAccess, \Js
     public function setQuotaBucket($quota_bucket)
     {
         $this->container['quota_bucket'] = $quota_bucket;
+
+        return $this;
+    }
+
+    /**
+     * Gets storefront_id
+     *
+     * @return string|null
+     */
+    public function getStorefrontId()
+    {
+        return $this->container['storefront_id'];
+    }
+
+    /**
+     * Sets storefront_id
+     *
+     * @param string|null $storefront_id The store this listing belongs to (STORE-SCOPE-PLAN D7, migration 1342): stamped at write time from the request store, the connection's home store or the default store. NULL = not stamped yet, which belongs to the owner's DEFAULT store (services/storefronts/scope.ts inStore) until backfill-store-usage.ts stamps it. Hot table: nullable, no default; the index is built CONCURRENTLY in 1343.
+     *
+     * @return self
+     */
+    public function setStorefrontId($storefront_id)
+    {
+        $this->container['storefront_id'] = $storefront_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets assignee_member_id
+     *
+     * @return string|null
+     */
+    public function getAssigneeMemberId()
+    {
+        return $this->container['assignee_member_id'];
+    }
+
+    /**
+     * Sets assignee_member_id
+     *
+     * @param string|null $assignee_member_id The teammate this listing (or draft) is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.
+     *
+     * @return self
+     */
+    public function setAssigneeMemberId($assignee_member_id)
+    {
+        $this->container['assignee_member_id'] = $assignee_member_id;
 
         return $this;
     }

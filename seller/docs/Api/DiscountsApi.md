@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**createAutomaticDiscountPreview()**](DiscountsApi.md#createAutomaticDiscountPreview) | **POST** /v1/automatic-discounts/preview | Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.
 [**createDiscountCode()**](DiscountsApi.md#createDiscountCode) | **POST** /v1/discount-codes | Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.
 [**createDiscountCodeGenerate()**](DiscountsApi.md#createDiscountCodeGenerate) | **POST** /v1/discount-codes/{id}/generate | Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
+[**createDiscountCodePauseAll()**](DiscountsApi.md#createDiscountCodePauseAll) | **POST** /v1/discount-codes/pause-all | Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
 [**createDiscountCodeStatus()**](DiscountsApi.md#createDiscountCodeStatus) | **POST** /v1/discount-codes/{id}/status | Pause, resume (active) or archive a discount code.
 [**createDiscountHolder()**](DiscountsApi.md#createDiscountHolder) | **POST** /v1/discounts/holders | Create a Collection holders deal in the store (X-Storefront-Id; default store when omitted).
 [**deleteAutomaticDiscount()**](DiscountsApi.md#deleteAutomaticDiscount) | **DELETE** /v1/automatic-discounts/{id} | Delete an automatic discount.
@@ -27,7 +28,7 @@ Method | HTTP request | Description
 ## `createAutomaticDiscount()`
 
 ```php
-createAutomaticDiscount(): \Crossly\Model\Automatic\CreateAutomaticDiscountResponse
+createAutomaticDiscount($create_automatic_discount_request): \Crossly\Model\Automatic\CreateAutomaticDiscountResponse
 ```
 
 Create an automatic discount.
@@ -49,9 +50,10 @@ $apiInstance = new Crossly\Api\DiscountsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_automatic_discount_request = new \Crossly\Model\Automatic\CreateAutomaticDiscountRequest(); // \Crossly\Model\Automatic\CreateAutomaticDiscountRequest
 
 try {
-    $result = $apiInstance->createAutomaticDiscount();
+    $result = $apiInstance->createAutomaticDiscount($create_automatic_discount_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DiscountsApi->createAutomaticDiscount: ', $e->getMessage(), PHP_EOL;
@@ -60,7 +62,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_automatic_discount_request** | **\Crossly\Model\Automatic\CreateAutomaticDiscountRequest**|  |
 
 ### Return type
 
@@ -72,7 +76,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -81,7 +85,7 @@ This endpoint does not need any parameter.
 ## `createAutomaticDiscountPreview()`
 
 ```php
-createAutomaticDiscountPreview(): \Crossly\Model\Automatic\CreateAutomaticDiscountPreviewResponse
+createAutomaticDiscountPreview($create_automatic_discount_preview_request): \Crossly\Model\Automatic\CreateAutomaticDiscountPreviewResponse
 ```
 
 Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.
@@ -103,9 +107,10 @@ $apiInstance = new Crossly\Api\DiscountsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_automatic_discount_preview_request = new \Crossly\Model\Automatic\CreateAutomaticDiscountPreviewRequest(); // \Crossly\Model\Automatic\CreateAutomaticDiscountPreviewRequest
 
 try {
-    $result = $apiInstance->createAutomaticDiscountPreview();
+    $result = $apiInstance->createAutomaticDiscountPreview($create_automatic_discount_preview_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DiscountsApi->createAutomaticDiscountPreview: ', $e->getMessage(), PHP_EOL;
@@ -114,7 +119,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_automatic_discount_preview_request** | **\Crossly\Model\Automatic\CreateAutomaticDiscountPreviewRequest**|  |
 
 ### Return type
 
@@ -126,7 +133,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -135,7 +142,7 @@ This endpoint does not need any parameter.
 ## `createDiscountCode()`
 
 ```php
-createDiscountCode(): \Crossly\Model\Common\DiscountCodeResponse
+createDiscountCode($create_discount_code_request): \Crossly\Model\Common\DiscountCodeResponse
 ```
 
 Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.
@@ -157,9 +164,10 @@ $apiInstance = new Crossly\Api\DiscountsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_discount_code_request = new \Crossly\Model\Discount\CreateDiscountCodeRequest(); // \Crossly\Model\Discount\CreateDiscountCodeRequest
 
 try {
-    $result = $apiInstance->createDiscountCode();
+    $result = $apiInstance->createDiscountCode($create_discount_code_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DiscountsApi->createDiscountCode: ', $e->getMessage(), PHP_EOL;
@@ -168,7 +176,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_discount_code_request** | **\Crossly\Model\Discount\CreateDiscountCodeRequest**|  |
 
 ### Return type
 
@@ -180,7 +190,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -189,7 +199,7 @@ This endpoint does not need any parameter.
 ## `createDiscountCodeGenerate()`
 
 ```php
-createDiscountCodeGenerate($id): \Crossly\Model\Discount\CreateDiscountCodeGenerateResponse
+createDiscountCodeGenerate($id, $create_discount_code_generate_request): \Crossly\Model\Discount\CreateDiscountCodeGenerateResponse
 ```
 
 Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
@@ -212,9 +222,10 @@ $apiInstance = new Crossly\Api\DiscountsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_discount_code_generate_request = new \Crossly\Model\Discount\CreateDiscountCodeGenerateRequest(); // \Crossly\Model\Discount\CreateDiscountCodeGenerateRequest
 
 try {
-    $result = $apiInstance->createDiscountCodeGenerate($id);
+    $result = $apiInstance->createDiscountCodeGenerate($id, $create_discount_code_generate_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DiscountsApi->createDiscountCodeGenerate: ', $e->getMessage(), PHP_EOL;
@@ -226,6 +237,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_discount_code_generate_request** | **\Crossly\Model\Discount\CreateDiscountCodeGenerateRequest**|  |
 
 ### Return type
 
@@ -237,7 +249,64 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createDiscountCodePauseAll()`
+
+```php
+createDiscountCodePauseAll($create_discount_code_pause_all_request): \Crossly\Model\Discount\CreateDiscountCodePauseAllResponse
+```
+
+Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\DiscountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_discount_code_pause_all_request = new \Crossly\Model\Discount\CreateDiscountCodePauseAllRequest(); // \Crossly\Model\Discount\CreateDiscountCodePauseAllRequest
+
+try {
+    $result = $apiInstance->createDiscountCodePauseAll($create_discount_code_pause_all_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DiscountsApi->createDiscountCodePauseAll: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_discount_code_pause_all_request** | **\Crossly\Model\Discount\CreateDiscountCodePauseAllRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Discount\CreateDiscountCodePauseAllResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -246,7 +315,7 @@ Name | Type | Description  | Notes
 ## `createDiscountCodeStatus()`
 
 ```php
-createDiscountCodeStatus($id): \Crossly\Model\Common\DiscountCodeResponse
+createDiscountCodeStatus($id, $create_discount_code_status_request): \Crossly\Model\Common\DiscountCodeResponse
 ```
 
 Pause, resume (active) or archive a discount code.
@@ -269,9 +338,10 @@ $apiInstance = new Crossly\Api\DiscountsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_discount_code_status_request = new \Crossly\Model\Discount\CreateDiscountCodeStatusRequest(); // \Crossly\Model\Discount\CreateDiscountCodeStatusRequest
 
 try {
-    $result = $apiInstance->createDiscountCodeStatus($id);
+    $result = $apiInstance->createDiscountCodeStatus($id, $create_discount_code_status_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DiscountsApi->createDiscountCodeStatus: ', $e->getMessage(), PHP_EOL;
@@ -283,6 +353,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_discount_code_status_request** | **\Crossly\Model\Discount\CreateDiscountCodeStatusRequest**|  |
 
 ### Return type
 
@@ -294,7 +365,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -696,7 +767,7 @@ This endpoint does not need any parameter.
 ## `listDiscountCodeRedemptions()`
 
 ```php
-listDiscountCodeRedemptions($id): \Crossly\Model\Discount\ListDiscountCodeRedemptionsResponse
+listDiscountCodeRedemptions($id, $limit, $offset): \Crossly\Model\Discount\ListDiscountCodeRedemptionsResponse
 ```
 
 A code’s usage history: orders, masked buyers, region, channel and the amount given, newest first.
@@ -719,9 +790,11 @@ $apiInstance = new Crossly\Api\DiscountsApi(
     $config
 );
 $id = 'id_example'; // string
+$limit = 3.4; // float
+$offset = 3.4; // float
 
 try {
-    $result = $apiInstance->listDiscountCodeRedemptions($id);
+    $result = $apiInstance->listDiscountCodeRedemptions($id, $limit, $offset);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DiscountsApi->listDiscountCodeRedemptions: ', $e->getMessage(), PHP_EOL;
@@ -733,6 +806,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **limit** | **float**|  | [optional]
+ **offset** | **float**|  | [optional]
 
 ### Return type
 
@@ -753,7 +828,7 @@ Name | Type | Description  | Notes
 ## `listDiscountCodes()`
 
 ```php
-listDiscountCodes(): \Crossly\Model\Discount\ListDiscountCodesResponse
+listDiscountCodes($archived): \Crossly\Model\Discount\ListDiscountCodesResponse
 ```
 
 Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage.
@@ -775,9 +850,10 @@ $apiInstance = new Crossly\Api\DiscountsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$archived = 'archived_example'; // string
 
 try {
-    $result = $apiInstance->listDiscountCodes();
+    $result = $apiInstance->listDiscountCodes($archived);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DiscountsApi->listDiscountCodes: ', $e->getMessage(), PHP_EOL;
@@ -786,7 +862,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **archived** | **string**|  | [optional]
 
 ### Return type
 
@@ -861,7 +939,7 @@ This endpoint does not need any parameter.
 ## `updateAutomaticDiscount()`
 
 ```php
-updateAutomaticDiscount($id): \Crossly\Model\Automatic\CreateAutomaticDiscountResponse
+updateAutomaticDiscount($id, $create_automatic_discount_request): \Crossly\Model\Automatic\CreateAutomaticDiscountResponse
 ```
 
 Replace an automatic discount.
@@ -884,9 +962,10 @@ $apiInstance = new Crossly\Api\DiscountsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_automatic_discount_request = new \Crossly\Model\Automatic\CreateAutomaticDiscountRequest(); // \Crossly\Model\Automatic\CreateAutomaticDiscountRequest
 
 try {
-    $result = $apiInstance->updateAutomaticDiscount($id);
+    $result = $apiInstance->updateAutomaticDiscount($id, $create_automatic_discount_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DiscountsApi->updateAutomaticDiscount: ', $e->getMessage(), PHP_EOL;
@@ -898,6 +977,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_automatic_discount_request** | **\Crossly\Model\Automatic\CreateAutomaticDiscountRequest**|  |
 
 ### Return type
 
@@ -909,7 +989,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -918,7 +998,7 @@ Name | Type | Description  | Notes
 ## `updateDiscountCode()`
 
 ```php
-updateDiscountCode($id): \Crossly\Model\Common\DiscountCodeResponse
+updateDiscountCode($id, $update_discount_code_request): \Crossly\Model\Common\DiscountCodeResponse
 ```
 
 Update a discount code. The code itself can be renamed only until it is first used.
@@ -941,9 +1021,10 @@ $apiInstance = new Crossly\Api\DiscountsApi(
     $config
 );
 $id = 'id_example'; // string
+$update_discount_code_request = new \Crossly\Model\Discount\UpdateDiscountCodeRequest(); // \Crossly\Model\Discount\UpdateDiscountCodeRequest
 
 try {
-    $result = $apiInstance->updateDiscountCode($id);
+    $result = $apiInstance->updateDiscountCode($id, $update_discount_code_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DiscountsApi->updateDiscountCode: ', $e->getMessage(), PHP_EOL;
@@ -955,6 +1036,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_discount_code_request** | **\Crossly\Model\Discount\UpdateDiscountCodeRequest**|  |
 
 ### Return type
 
@@ -966,7 +1048,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

@@ -220,11 +220,11 @@ class ListWorldTransferRequestsItem implements ModelInterface, ArrayAccess, \Jso
 
     const DIRECTION_INCOMING = 'incoming';
     const DIRECTION_OUTGOING = 'outgoing';
+    const STATUS_EXPIRED = 'expired';
     const STATUS_PENDING = 'pending';
     const STATUS_CANCELLED = 'cancelled';
     const STATUS_ACCEPTED = 'accepted';
     const STATUS_DECLINED = 'declined';
-    const STATUS_EXPIRED = 'expired';
 
     /**
      * Gets allowable values of the enum
@@ -247,11 +247,11 @@ class ListWorldTransferRequestsItem implements ModelInterface, ArrayAccess, \Jso
     public function getStatusAllowableValues()
     {
         return [
+            self::STATUS_EXPIRED,
             self::STATUS_PENDING,
             self::STATUS_CANCELLED,
             self::STATUS_ACCEPTED,
             self::STATUS_DECLINED,
-            self::STATUS_EXPIRED,
         ];
     }
 

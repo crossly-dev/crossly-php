@@ -121,14 +121,15 @@ class WorldsEngagementApi
      * Schedule an Experience Event shown on the game&#39;s card: title, description, start/end (5 min–14 days, ≤ 180 days ahead), thumbnail, place. With liveEventId it follows that live-ops event&#39;s schedule.
      *
      * @param  string $experience_id experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceExperienceEventRequest $create_world_experience_experience_event_request create_world_experience_experience_event_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WorldExperienceExperienceEventResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldExperienceExperienceEvent($experience_id)
+    public function createWorldExperienceExperienceEvent($experience_id, $create_world_experience_experience_event_request = null)
     {
-        list($response) = $this->createWorldExperienceExperienceEventWithHttpInfo($experience_id);
+        list($response) = $this->createWorldExperienceExperienceEventWithHttpInfo($experience_id, $create_world_experience_experience_event_request);
         return $response;
     }
 
@@ -138,14 +139,15 @@ class WorldsEngagementApi
      * Schedule an Experience Event shown on the game&#39;s card: title, description, start/end (5 min–14 days, ≤ 180 days ahead), thumbnail, place. With liveEventId it follows that live-ops event&#39;s schedule.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceExperienceEventRequest $create_world_experience_experience_event_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WorldExperienceExperienceEventResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldExperienceExperienceEventWithHttpInfo($experience_id)
+    public function createWorldExperienceExperienceEventWithHttpInfo($experience_id, $create_world_experience_experience_event_request = null)
     {
-        $request = $this->createWorldExperienceExperienceEventRequest($experience_id);
+        $request = $this->createWorldExperienceExperienceEventRequest($experience_id, $create_world_experience_experience_event_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -351,13 +353,14 @@ class WorldsEngagementApi
      * Schedule an Experience Event shown on the game&#39;s card: title, description, start/end (5 min–14 days, ≤ 180 days ahead), thumbnail, place. With liveEventId it follows that live-ops event&#39;s schedule.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceExperienceEventRequest $create_world_experience_experience_event_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperienceExperienceEventAsync($experience_id)
+    public function createWorldExperienceExperienceEventAsync($experience_id, $create_world_experience_experience_event_request = null)
     {
-        return $this->createWorldExperienceExperienceEventAsyncWithHttpInfo($experience_id)
+        return $this->createWorldExperienceExperienceEventAsyncWithHttpInfo($experience_id, $create_world_experience_experience_event_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -371,14 +374,15 @@ class WorldsEngagementApi
      * Schedule an Experience Event shown on the game&#39;s card: title, description, start/end (5 min–14 days, ≤ 180 days ahead), thumbnail, place. With liveEventId it follows that live-ops event&#39;s schedule.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceExperienceEventRequest $create_world_experience_experience_event_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperienceExperienceEventAsyncWithHttpInfo($experience_id)
+    public function createWorldExperienceExperienceEventAsyncWithHttpInfo($experience_id, $create_world_experience_experience_event_request = null)
     {
         $returnType = '\Crossly\Model\Common\WorldExperienceExperienceEventResponse';
-        $request = $this->createWorldExperienceExperienceEventRequest($experience_id);
+        $request = $this->createWorldExperienceExperienceEventRequest($experience_id, $create_world_experience_experience_event_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -417,11 +421,12 @@ class WorldsEngagementApi
      * Create request for operation 'createWorldExperienceExperienceEvent'
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceExperienceEventRequest $create_world_experience_experience_event_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldExperienceExperienceEventRequest($experience_id)
+    public function createWorldExperienceExperienceEventRequest($experience_id, $create_world_experience_experience_event_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -456,12 +461,18 @@ class WorldsEngagementApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_experience_experience_event_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_experience_experience_event_request));
+            } else {
+                $httpBody = $create_world_experience_experience_event_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -931,14 +942,15 @@ class WorldsEngagementApi
      *
      * @param  string $experience_id experience_id (required)
      * @param  string $event_id event_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceExperienceEventRsvpRequest $create_world_experience_experience_event_rsvp_request create_world_experience_experience_event_rsvp_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WorldExperienceExperienceEventResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldExperienceExperienceEventRsvp($experience_id, $event_id)
+    public function createWorldExperienceExperienceEventRsvp($experience_id, $event_id, $create_world_experience_experience_event_rsvp_request = null)
     {
-        list($response) = $this->createWorldExperienceExperienceEventRsvpWithHttpInfo($experience_id, $event_id);
+        list($response) = $this->createWorldExperienceExperienceEventRsvpWithHttpInfo($experience_id, $event_id, $create_world_experience_experience_event_rsvp_request);
         return $response;
     }
 
@@ -949,14 +961,15 @@ class WorldsEngagementApi
      *
      * @param  string $experience_id (required)
      * @param  string $event_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceExperienceEventRsvpRequest $create_world_experience_experience_event_rsvp_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WorldExperienceExperienceEventResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldExperienceExperienceEventRsvpWithHttpInfo($experience_id, $event_id)
+    public function createWorldExperienceExperienceEventRsvpWithHttpInfo($experience_id, $event_id, $create_world_experience_experience_event_rsvp_request = null)
     {
-        $request = $this->createWorldExperienceExperienceEventRsvpRequest($experience_id, $event_id);
+        $request = $this->createWorldExperienceExperienceEventRsvpRequest($experience_id, $event_id, $create_world_experience_experience_event_rsvp_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1163,13 +1176,14 @@ class WorldsEngagementApi
      *
      * @param  string $experience_id (required)
      * @param  string $event_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceExperienceEventRsvpRequest $create_world_experience_experience_event_rsvp_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperienceExperienceEventRsvpAsync($experience_id, $event_id)
+    public function createWorldExperienceExperienceEventRsvpAsync($experience_id, $event_id, $create_world_experience_experience_event_rsvp_request = null)
     {
-        return $this->createWorldExperienceExperienceEventRsvpAsyncWithHttpInfo($experience_id, $event_id)
+        return $this->createWorldExperienceExperienceEventRsvpAsyncWithHttpInfo($experience_id, $event_id, $create_world_experience_experience_event_rsvp_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1184,14 +1198,15 @@ class WorldsEngagementApi
      *
      * @param  string $experience_id (required)
      * @param  string $event_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceExperienceEventRsvpRequest $create_world_experience_experience_event_rsvp_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperienceExperienceEventRsvpAsyncWithHttpInfo($experience_id, $event_id)
+    public function createWorldExperienceExperienceEventRsvpAsyncWithHttpInfo($experience_id, $event_id, $create_world_experience_experience_event_rsvp_request = null)
     {
         $returnType = '\Crossly\Model\Common\WorldExperienceExperienceEventResponse';
-        $request = $this->createWorldExperienceExperienceEventRsvpRequest($experience_id, $event_id);
+        $request = $this->createWorldExperienceExperienceEventRsvpRequest($experience_id, $event_id, $create_world_experience_experience_event_rsvp_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1231,11 +1246,12 @@ class WorldsEngagementApi
      *
      * @param  string $experience_id (required)
      * @param  string $event_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceExperienceEventRsvpRequest $create_world_experience_experience_event_rsvp_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldExperienceExperienceEventRsvpRequest($experience_id, $event_id)
+    public function createWorldExperienceExperienceEventRsvpRequest($experience_id, $event_id, $create_world_experience_experience_event_rsvp_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -1284,12 +1300,18 @@ class WorldsEngagementApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_experience_experience_event_rsvp_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_experience_experience_event_rsvp_request));
+            } else {
+                $httpBody = $create_world_experience_experience_event_rsvp_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1344,14 +1366,15 @@ class WorldsEngagementApi
      * Send an approved template to one player (sub) or up to 100 (subs). Only players who turned notifications on, 13+, not banned, at most 2 a day per player and outside their quiet hours receive it; every other send is logged as suppressed with its reason.
      *
      * @param  string $experience_id experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceNotificationRequest $create_world_experience_notification_request create_world_experience_notification_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldExperienceNotificationResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldExperienceNotification($experience_id)
+    public function createWorldExperienceNotification($experience_id, $create_world_experience_notification_request = null)
     {
-        list($response) = $this->createWorldExperienceNotificationWithHttpInfo($experience_id);
+        list($response) = $this->createWorldExperienceNotificationWithHttpInfo($experience_id, $create_world_experience_notification_request);
         return $response;
     }
 
@@ -1361,14 +1384,15 @@ class WorldsEngagementApi
      * Send an approved template to one player (sub) or up to 100 (subs). Only players who turned notifications on, 13+, not banned, at most 2 a day per player and outside their quiet hours receive it; every other send is logged as suppressed with its reason.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceNotificationRequest $create_world_experience_notification_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldExperienceNotificationResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldExperienceNotificationWithHttpInfo($experience_id)
+    public function createWorldExperienceNotificationWithHttpInfo($experience_id, $create_world_experience_notification_request = null)
     {
-        $request = $this->createWorldExperienceNotificationRequest($experience_id);
+        $request = $this->createWorldExperienceNotificationRequest($experience_id, $create_world_experience_notification_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1574,13 +1598,14 @@ class WorldsEngagementApi
      * Send an approved template to one player (sub) or up to 100 (subs). Only players who turned notifications on, 13+, not banned, at most 2 a day per player and outside their quiet hours receive it; every other send is logged as suppressed with its reason.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceNotificationRequest $create_world_experience_notification_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperienceNotificationAsync($experience_id)
+    public function createWorldExperienceNotificationAsync($experience_id, $create_world_experience_notification_request = null)
     {
-        return $this->createWorldExperienceNotificationAsyncWithHttpInfo($experience_id)
+        return $this->createWorldExperienceNotificationAsyncWithHttpInfo($experience_id, $create_world_experience_notification_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1594,14 +1619,15 @@ class WorldsEngagementApi
      * Send an approved template to one player (sub) or up to 100 (subs). Only players who turned notifications on, 13+, not banned, at most 2 a day per player and outside their quiet hours receive it; every other send is logged as suppressed with its reason.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceNotificationRequest $create_world_experience_notification_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperienceNotificationAsyncWithHttpInfo($experience_id)
+    public function createWorldExperienceNotificationAsyncWithHttpInfo($experience_id, $create_world_experience_notification_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldExperienceNotificationResponse';
-        $request = $this->createWorldExperienceNotificationRequest($experience_id);
+        $request = $this->createWorldExperienceNotificationRequest($experience_id, $create_world_experience_notification_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1640,11 +1666,12 @@ class WorldsEngagementApi
      * Create request for operation 'createWorldExperienceNotification'
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceNotificationRequest $create_world_experience_notification_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldExperienceNotificationRequest($experience_id)
+    public function createWorldExperienceNotificationRequest($experience_id, $create_world_experience_notification_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -1679,12 +1706,18 @@ class WorldsEngagementApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_experience_notification_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_experience_notification_request));
+            } else {
+                $httpBody = $create_world_experience_notification_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2548,14 +2581,15 @@ class WorldsEngagementApi
      * Sends over the last N days (default 7, max 90): delivered, suppressed by reason, per template, and how many players turned notifications on.
      *
      * @param  string $experience_id experience_id (required)
+     * @param  float $days days (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\GetWorldExperienceNotificationReportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getWorldExperienceNotificationReport($experience_id)
+    public function getWorldExperienceNotificationReport($experience_id, $days = null)
     {
-        list($response) = $this->getWorldExperienceNotificationReportWithHttpInfo($experience_id);
+        list($response) = $this->getWorldExperienceNotificationReportWithHttpInfo($experience_id, $days);
         return $response;
     }
 
@@ -2565,14 +2599,15 @@ class WorldsEngagementApi
      * Sends over the last N days (default 7, max 90): delivered, suppressed by reason, per template, and how many players turned notifications on.
      *
      * @param  string $experience_id (required)
+     * @param  float $days (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\GetWorldExperienceNotificationReportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getWorldExperienceNotificationReportWithHttpInfo($experience_id)
+    public function getWorldExperienceNotificationReportWithHttpInfo($experience_id, $days = null)
     {
-        $request = $this->getWorldExperienceNotificationReportRequest($experience_id);
+        $request = $this->getWorldExperienceNotificationReportRequest($experience_id, $days);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2778,13 +2813,14 @@ class WorldsEngagementApi
      * Sends over the last N days (default 7, max 90): delivered, suppressed by reason, per template, and how many players turned notifications on.
      *
      * @param  string $experience_id (required)
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWorldExperienceNotificationReportAsync($experience_id)
+    public function getWorldExperienceNotificationReportAsync($experience_id, $days = null)
     {
-        return $this->getWorldExperienceNotificationReportAsyncWithHttpInfo($experience_id)
+        return $this->getWorldExperienceNotificationReportAsyncWithHttpInfo($experience_id, $days)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2798,14 +2834,15 @@ class WorldsEngagementApi
      * Sends over the last N days (default 7, max 90): delivered, suppressed by reason, per template, and how many players turned notifications on.
      *
      * @param  string $experience_id (required)
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getWorldExperienceNotificationReportAsyncWithHttpInfo($experience_id)
+    public function getWorldExperienceNotificationReportAsyncWithHttpInfo($experience_id, $days = null)
     {
         $returnType = '\Crossly\Model\World\GetWorldExperienceNotificationReportResponse';
-        $request = $this->getWorldExperienceNotificationReportRequest($experience_id);
+        $request = $this->getWorldExperienceNotificationReportRequest($experience_id, $days);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2844,11 +2881,12 @@ class WorldsEngagementApi
      * Create request for operation 'getWorldExperienceNotificationReport'
      *
      * @param  string $experience_id (required)
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getWorldExperienceNotificationReportRequest($experience_id)
+    public function getWorldExperienceNotificationReportRequest($experience_id, $days = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -2864,6 +2902,17 @@ class WorldsEngagementApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($days !== null) {
+            if('form' === 'form' && is_array($days)) {
+                foreach($days as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['days'] = $days;
+            }
+        }
 
 
         // path params
@@ -2942,14 +2991,15 @@ class WorldsEngagementApi
      *
      * Events across public experiences in the next 7 days (and live now), soonest first — the Carnival Plaza&#39;s \&quot;Coming up\&quot; board.
      *
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\ListWorldExperienceEventUpcomingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWorldExperienceEventUpcoming()
+    public function listWorldExperienceEventUpcoming($limit = null)
     {
-        list($response) = $this->listWorldExperienceEventUpcomingWithHttpInfo();
+        list($response) = $this->listWorldExperienceEventUpcomingWithHttpInfo($limit);
         return $response;
     }
 
@@ -2958,14 +3008,15 @@ class WorldsEngagementApi
      *
      * Events across public experiences in the next 7 days (and live now), soonest first — the Carnival Plaza&#39;s \&quot;Coming up\&quot; board.
      *
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\ListWorldExperienceEventUpcomingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWorldExperienceEventUpcomingWithHttpInfo()
+    public function listWorldExperienceEventUpcomingWithHttpInfo($limit = null)
     {
-        $request = $this->listWorldExperienceEventUpcomingRequest();
+        $request = $this->listWorldExperienceEventUpcomingRequest($limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3170,13 +3221,14 @@ class WorldsEngagementApi
      *
      * Events across public experiences in the next 7 days (and live now), soonest first — the Carnival Plaza&#39;s \&quot;Coming up\&quot; board.
      *
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldExperienceEventUpcomingAsync()
+    public function listWorldExperienceEventUpcomingAsync($limit = null)
     {
-        return $this->listWorldExperienceEventUpcomingAsyncWithHttpInfo()
+        return $this->listWorldExperienceEventUpcomingAsyncWithHttpInfo($limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3189,14 +3241,15 @@ class WorldsEngagementApi
      *
      * Events across public experiences in the next 7 days (and live now), soonest first — the Carnival Plaza&#39;s \&quot;Coming up\&quot; board.
      *
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldExperienceEventUpcomingAsyncWithHttpInfo()
+    public function listWorldExperienceEventUpcomingAsyncWithHttpInfo($limit = null)
     {
         $returnType = '\Crossly\Model\World\ListWorldExperienceEventUpcomingResponse';
-        $request = $this->listWorldExperienceEventUpcomingRequest();
+        $request = $this->listWorldExperienceEventUpcomingRequest($limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3234,11 +3287,12 @@ class WorldsEngagementApi
     /**
      * Create request for operation 'listWorldExperienceEventUpcoming'
      *
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWorldExperienceEventUpcomingRequest()
+    public function listWorldExperienceEventUpcomingRequest($limit = null)
     {
 
         $resourcePath = '/v1/worlds/experience-events/upcoming';
@@ -3248,6 +3302,17 @@ class WorldsEngagementApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -5257,14 +5322,15 @@ class WorldsEngagementApi
      *
      * @param  string $experience_id experience_id (required)
      * @param  string $event_id event_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceExperienceEventRequest $update_world_experience_experience_event_request update_world_experience_experience_event_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WorldExperienceExperienceEventResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldExperienceExperienceEvent($experience_id, $event_id)
+    public function updateWorldExperienceExperienceEvent($experience_id, $event_id, $update_world_experience_experience_event_request = null)
     {
-        list($response) = $this->updateWorldExperienceExperienceEventWithHttpInfo($experience_id, $event_id);
+        list($response) = $this->updateWorldExperienceExperienceEventWithHttpInfo($experience_id, $event_id, $update_world_experience_experience_event_request);
         return $response;
     }
 
@@ -5275,14 +5341,15 @@ class WorldsEngagementApi
      *
      * @param  string $experience_id (required)
      * @param  string $event_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceExperienceEventRequest $update_world_experience_experience_event_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WorldExperienceExperienceEventResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldExperienceExperienceEventWithHttpInfo($experience_id, $event_id)
+    public function updateWorldExperienceExperienceEventWithHttpInfo($experience_id, $event_id, $update_world_experience_experience_event_request = null)
     {
-        $request = $this->updateWorldExperienceExperienceEventRequest($experience_id, $event_id);
+        $request = $this->updateWorldExperienceExperienceEventRequest($experience_id, $event_id, $update_world_experience_experience_event_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5489,13 +5556,14 @@ class WorldsEngagementApi
      *
      * @param  string $experience_id (required)
      * @param  string $event_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceExperienceEventRequest $update_world_experience_experience_event_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceExperienceEventAsync($experience_id, $event_id)
+    public function updateWorldExperienceExperienceEventAsync($experience_id, $event_id, $update_world_experience_experience_event_request = null)
     {
-        return $this->updateWorldExperienceExperienceEventAsyncWithHttpInfo($experience_id, $event_id)
+        return $this->updateWorldExperienceExperienceEventAsyncWithHttpInfo($experience_id, $event_id, $update_world_experience_experience_event_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5510,14 +5578,15 @@ class WorldsEngagementApi
      *
      * @param  string $experience_id (required)
      * @param  string $event_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceExperienceEventRequest $update_world_experience_experience_event_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceExperienceEventAsyncWithHttpInfo($experience_id, $event_id)
+    public function updateWorldExperienceExperienceEventAsyncWithHttpInfo($experience_id, $event_id, $update_world_experience_experience_event_request = null)
     {
         $returnType = '\Crossly\Model\Common\WorldExperienceExperienceEventResponse';
-        $request = $this->updateWorldExperienceExperienceEventRequest($experience_id, $event_id);
+        $request = $this->updateWorldExperienceExperienceEventRequest($experience_id, $event_id, $update_world_experience_experience_event_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5557,11 +5626,12 @@ class WorldsEngagementApi
      *
      * @param  string $experience_id (required)
      * @param  string $event_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceExperienceEventRequest $update_world_experience_experience_event_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldExperienceExperienceEventRequest($experience_id, $event_id)
+    public function updateWorldExperienceExperienceEventRequest($experience_id, $event_id, $update_world_experience_experience_event_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -5610,12 +5680,18 @@ class WorldsEngagementApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_experience_experience_event_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_experience_experience_event_request));
+            } else {
+                $httpBody = $update_world_experience_experience_event_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -5670,14 +5746,15 @@ class WorldsEngagementApi
      * Turn this experience&#39;s notifications on or off for you. timeZone (IANA) keeps them out of your night.
      *
      * @param  string $experience_id experience_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceNotificationOptInRequest $update_world_experience_notification_opt_in_request update_world_experience_notification_opt_in_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\GetWorldExperienceNotificationOptInResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldExperienceNotificationOptIn($experience_id)
+    public function updateWorldExperienceNotificationOptIn($experience_id, $update_world_experience_notification_opt_in_request = null)
     {
-        list($response) = $this->updateWorldExperienceNotificationOptInWithHttpInfo($experience_id);
+        list($response) = $this->updateWorldExperienceNotificationOptInWithHttpInfo($experience_id, $update_world_experience_notification_opt_in_request);
         return $response;
     }
 
@@ -5687,14 +5764,15 @@ class WorldsEngagementApi
      * Turn this experience&#39;s notifications on or off for you. timeZone (IANA) keeps them out of your night.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceNotificationOptInRequest $update_world_experience_notification_opt_in_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\GetWorldExperienceNotificationOptInResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldExperienceNotificationOptInWithHttpInfo($experience_id)
+    public function updateWorldExperienceNotificationOptInWithHttpInfo($experience_id, $update_world_experience_notification_opt_in_request = null)
     {
-        $request = $this->updateWorldExperienceNotificationOptInRequest($experience_id);
+        $request = $this->updateWorldExperienceNotificationOptInRequest($experience_id, $update_world_experience_notification_opt_in_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5900,13 +5978,14 @@ class WorldsEngagementApi
      * Turn this experience&#39;s notifications on or off for you. timeZone (IANA) keeps them out of your night.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceNotificationOptInRequest $update_world_experience_notification_opt_in_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceNotificationOptInAsync($experience_id)
+    public function updateWorldExperienceNotificationOptInAsync($experience_id, $update_world_experience_notification_opt_in_request = null)
     {
-        return $this->updateWorldExperienceNotificationOptInAsyncWithHttpInfo($experience_id)
+        return $this->updateWorldExperienceNotificationOptInAsyncWithHttpInfo($experience_id, $update_world_experience_notification_opt_in_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5920,14 +5999,15 @@ class WorldsEngagementApi
      * Turn this experience&#39;s notifications on or off for you. timeZone (IANA) keeps them out of your night.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceNotificationOptInRequest $update_world_experience_notification_opt_in_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceNotificationOptInAsyncWithHttpInfo($experience_id)
+    public function updateWorldExperienceNotificationOptInAsyncWithHttpInfo($experience_id, $update_world_experience_notification_opt_in_request = null)
     {
         $returnType = '\Crossly\Model\World\GetWorldExperienceNotificationOptInResponse';
-        $request = $this->updateWorldExperienceNotificationOptInRequest($experience_id);
+        $request = $this->updateWorldExperienceNotificationOptInRequest($experience_id, $update_world_experience_notification_opt_in_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5966,11 +6046,12 @@ class WorldsEngagementApi
      * Create request for operation 'updateWorldExperienceNotificationOptIn'
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceNotificationOptInRequest $update_world_experience_notification_opt_in_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldExperienceNotificationOptInRequest($experience_id)
+    public function updateWorldExperienceNotificationOptInRequest($experience_id, $update_world_experience_notification_opt_in_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -6005,12 +6086,18 @@ class WorldsEngagementApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_experience_notification_opt_in_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_experience_notification_opt_in_request));
+            } else {
+                $httpBody = $update_world_experience_notification_opt_in_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -6066,14 +6153,15 @@ class WorldsEngagementApi
      *
      * @param  string $experience_id experience_id (required)
      * @param  string $key key (required)
+     * @param  \Crossly\Model\Group\CreateGroupBuyMessageRequest $create_group_buy_message_request create_group_buy_message_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\UpdateWorldExperienceNotificationTemplateResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldExperienceNotificationTemplate($experience_id, $key)
+    public function updateWorldExperienceNotificationTemplate($experience_id, $key, $create_group_buy_message_request = null)
     {
-        list($response) = $this->updateWorldExperienceNotificationTemplateWithHttpInfo($experience_id, $key);
+        list($response) = $this->updateWorldExperienceNotificationTemplateWithHttpInfo($experience_id, $key, $create_group_buy_message_request);
         return $response;
     }
 
@@ -6084,14 +6172,15 @@ class WorldsEngagementApi
      *
      * @param  string $experience_id (required)
      * @param  string $key (required)
+     * @param  \Crossly\Model\Group\CreateGroupBuyMessageRequest $create_group_buy_message_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\UpdateWorldExperienceNotificationTemplateResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldExperienceNotificationTemplateWithHttpInfo($experience_id, $key)
+    public function updateWorldExperienceNotificationTemplateWithHttpInfo($experience_id, $key, $create_group_buy_message_request = null)
     {
-        $request = $this->updateWorldExperienceNotificationTemplateRequest($experience_id, $key);
+        $request = $this->updateWorldExperienceNotificationTemplateRequest($experience_id, $key, $create_group_buy_message_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6298,13 +6387,14 @@ class WorldsEngagementApi
      *
      * @param  string $experience_id (required)
      * @param  string $key (required)
+     * @param  \Crossly\Model\Group\CreateGroupBuyMessageRequest $create_group_buy_message_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceNotificationTemplateAsync($experience_id, $key)
+    public function updateWorldExperienceNotificationTemplateAsync($experience_id, $key, $create_group_buy_message_request = null)
     {
-        return $this->updateWorldExperienceNotificationTemplateAsyncWithHttpInfo($experience_id, $key)
+        return $this->updateWorldExperienceNotificationTemplateAsyncWithHttpInfo($experience_id, $key, $create_group_buy_message_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6319,14 +6409,15 @@ class WorldsEngagementApi
      *
      * @param  string $experience_id (required)
      * @param  string $key (required)
+     * @param  \Crossly\Model\Group\CreateGroupBuyMessageRequest $create_group_buy_message_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceNotificationTemplateAsyncWithHttpInfo($experience_id, $key)
+    public function updateWorldExperienceNotificationTemplateAsyncWithHttpInfo($experience_id, $key, $create_group_buy_message_request = null)
     {
         $returnType = '\Crossly\Model\World\UpdateWorldExperienceNotificationTemplateResponse';
-        $request = $this->updateWorldExperienceNotificationTemplateRequest($experience_id, $key);
+        $request = $this->updateWorldExperienceNotificationTemplateRequest($experience_id, $key, $create_group_buy_message_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6366,11 +6457,12 @@ class WorldsEngagementApi
      *
      * @param  string $experience_id (required)
      * @param  string $key (required)
+     * @param  \Crossly\Model\Group\CreateGroupBuyMessageRequest $create_group_buy_message_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldExperienceNotificationTemplateRequest($experience_id, $key)
+    public function updateWorldExperienceNotificationTemplateRequest($experience_id, $key, $create_group_buy_message_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -6419,12 +6511,18 @@ class WorldsEngagementApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_group_buy_message_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_group_buy_message_request));
+            } else {
+                $httpBody = $create_group_buy_message_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

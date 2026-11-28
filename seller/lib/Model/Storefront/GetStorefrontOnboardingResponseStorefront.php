@@ -69,7 +69,8 @@ class GetStorefrontOnboardingResponseStorefront implements ModelInterface, Array
         'owner_user_id' => 'string',
         'slug' => 'string',
         'name_auto' => 'bool',
-        'onboarded_at' => '\DateTime'
+        'onboarded_at' => '\DateTime',
+        'currency' => 'string'
     ];
 
     /**
@@ -89,7 +90,8 @@ class GetStorefrontOnboardingResponseStorefront implements ModelInterface, Array
         'owner_user_id' => null,
         'slug' => null,
         'name_auto' => null,
-        'onboarded_at' => 'date-time'
+        'onboarded_at' => 'date-time',
+        'currency' => null
     ];
 
     /**
@@ -128,7 +130,8 @@ class GetStorefrontOnboardingResponseStorefront implements ModelInterface, Array
         'owner_user_id' => 'ownerUserId',
         'slug' => 'slug',
         'name_auto' => 'nameAuto',
-        'onboarded_at' => 'onboardedAt'
+        'onboarded_at' => 'onboardedAt',
+        'currency' => 'currency'
     ];
 
     /**
@@ -146,7 +149,8 @@ class GetStorefrontOnboardingResponseStorefront implements ModelInterface, Array
         'owner_user_id' => 'setOwnerUserId',
         'slug' => 'setSlug',
         'name_auto' => 'setNameAuto',
-        'onboarded_at' => 'setOnboardedAt'
+        'onboarded_at' => 'setOnboardedAt',
+        'currency' => 'setCurrency'
     ];
 
     /**
@@ -164,7 +168,8 @@ class GetStorefrontOnboardingResponseStorefront implements ModelInterface, Array
         'owner_user_id' => 'getOwnerUserId',
         'slug' => 'getSlug',
         'name_auto' => 'getNameAuto',
-        'onboarded_at' => 'getOnboardedAt'
+        'onboarded_at' => 'getOnboardedAt',
+        'currency' => 'getCurrency'
     ];
 
     /**
@@ -253,6 +258,7 @@ class GetStorefrontOnboardingResponseStorefront implements ModelInterface, Array
         $this->container['slug'] = $data['slug'] ?? null;
         $this->container['name_auto'] = $data['name_auto'] ?? null;
         $this->container['onboarded_at'] = $data['onboarded_at'] ?? null;
+        $this->container['currency'] = $data['currency'] ?? null;
     }
 
     /**
@@ -561,6 +567,30 @@ class GetStorefrontOnboardingResponseStorefront implements ModelInterface, Array
     public function setOnboardedAt($onboarded_at)
     {
         $this->container['onboarded_at'] = $onboarded_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets currency
+     *
+     * @return string|null
+     */
+    public function getCurrency()
+    {
+        return $this->container['currency'];
+    }
+
+    /**
+     * Sets currency
+     *
+     * @param string|null $currency currency
+     *
+     * @return self
+     */
+    public function setCurrency($currency)
+    {
+        $this->container['currency'] = $currency;
 
         return $this;
     }

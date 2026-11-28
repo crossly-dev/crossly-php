@@ -120,14 +120,15 @@ class BuyerCheckoutApi
      *
      * Buy a listing without being present.
      *
+     * @param  \Crossly\Buyer\Model\Checkout\CreateBuyerCheckoutRequest $create_buyer_checkout_request create_buyer_checkout_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Buyer\Model\Common\CreateBuyerCheckoutResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
+     * @return \Crossly\Buyer\Model\Checkout\CreateBuyerCheckoutResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerCheckout()
+    public function createBuyerCheckout($create_buyer_checkout_request)
     {
-        list($response) = $this->createBuyerCheckoutWithHttpInfo();
+        list($response) = $this->createBuyerCheckoutWithHttpInfo($create_buyer_checkout_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class BuyerCheckoutApi
      *
      * Buy a listing without being present.
      *
+     * @param  \Crossly\Buyer\Model\Checkout\CreateBuyerCheckoutRequest $create_buyer_checkout_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Buyer\Model\Common\CreateBuyerCheckoutResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Buyer\Model\Checkout\CreateBuyerCheckoutResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerCheckoutWithHttpInfo()
+    public function createBuyerCheckoutWithHttpInfo($create_buyer_checkout_request)
     {
-        $request = $this->createBuyerCheckoutRequest();
+        $request = $this->createBuyerCheckoutRequest($create_buyer_checkout_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -182,14 +184,14 @@ class BuyerCheckoutApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Buyer\Model\Common\CreateBuyerCheckoutResponse' === '\SplFileObject') {
+                    if ('\Crossly\Buyer\Model\Checkout\CreateBuyerCheckoutResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\CreateBuyerCheckoutResponse', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Checkout\CreateBuyerCheckoutResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -267,7 +269,7 @@ class BuyerCheckoutApi
                     ];
             }
 
-            $returnType = '\Crossly\Buyer\Model\Common\CreateBuyerCheckoutResponse';
+            $returnType = '\Crossly\Buyer\Model\Checkout\CreateBuyerCheckoutResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -285,7 +287,7 @@ class BuyerCheckoutApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Buyer\Model\Common\CreateBuyerCheckoutResponse',
+                        '\Crossly\Buyer\Model\Checkout\CreateBuyerCheckoutResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -348,13 +350,14 @@ class BuyerCheckoutApi
      *
      * Buy a listing without being present.
      *
+     * @param  \Crossly\Buyer\Model\Checkout\CreateBuyerCheckoutRequest $create_buyer_checkout_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerCheckoutAsync()
+    public function createBuyerCheckoutAsync($create_buyer_checkout_request)
     {
-        return $this->createBuyerCheckoutAsyncWithHttpInfo()
+        return $this->createBuyerCheckoutAsyncWithHttpInfo($create_buyer_checkout_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class BuyerCheckoutApi
      *
      * Buy a listing without being present.
      *
+     * @param  \Crossly\Buyer\Model\Checkout\CreateBuyerCheckoutRequest $create_buyer_checkout_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerCheckoutAsyncWithHttpInfo()
+    public function createBuyerCheckoutAsyncWithHttpInfo($create_buyer_checkout_request)
     {
-        $returnType = '\Crossly\Buyer\Model\Common\CreateBuyerCheckoutResponse';
-        $request = $this->createBuyerCheckoutRequest();
+        $returnType = '\Crossly\Buyer\Model\Checkout\CreateBuyerCheckoutResponse';
+        $request = $this->createBuyerCheckoutRequest($create_buyer_checkout_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class BuyerCheckoutApi
     /**
      * Create request for operation 'createBuyerCheckout'
      *
+     * @param  \Crossly\Buyer\Model\Checkout\CreateBuyerCheckoutRequest $create_buyer_checkout_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerCheckoutRequest()
+    public function createBuyerCheckoutRequest($create_buyer_checkout_request)
     {
+        // verify the required parameter 'create_buyer_checkout_request' is set
+        if ($create_buyer_checkout_request === null || (is_array($create_buyer_checkout_request) && count($create_buyer_checkout_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_checkout_request when calling createBuyerCheckout'
+            );
+        }
 
         $resourcePath = '/v1/buyer/checkout';
         $formParams = [];
@@ -437,12 +448,18 @@ class BuyerCheckoutApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_checkout_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_checkout_request));
+            } else {
+                $httpBody = $create_buyer_checkout_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -499,7 +516,7 @@ class BuyerCheckoutApi
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Buyer\Model\Common\GetBuyerCheckoutControlResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
+     * @return \Crossly\Buyer\Model\Checkout\GetBuyerCheckoutControlResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
     public function getBuyerCheckoutControl()
     {
@@ -515,7 +532,7 @@ class BuyerCheckoutApi
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Buyer\Model\Common\GetBuyerCheckoutControlResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Buyer\Model\Checkout\GetBuyerCheckoutControlResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBuyerCheckoutControlWithHttpInfo()
     {
@@ -558,14 +575,14 @@ class BuyerCheckoutApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Buyer\Model\Common\GetBuyerCheckoutControlResponse' === '\SplFileObject') {
+                    if ('\Crossly\Buyer\Model\Checkout\GetBuyerCheckoutControlResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\GetBuyerCheckoutControlResponse', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Checkout\GetBuyerCheckoutControlResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -643,7 +660,7 @@ class BuyerCheckoutApi
                     ];
             }
 
-            $returnType = '\Crossly\Buyer\Model\Common\GetBuyerCheckoutControlResponse';
+            $returnType = '\Crossly\Buyer\Model\Checkout\GetBuyerCheckoutControlResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -661,7 +678,7 @@ class BuyerCheckoutApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Buyer\Model\Common\GetBuyerCheckoutControlResponse',
+                        '\Crossly\Buyer\Model\Checkout\GetBuyerCheckoutControlResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -749,7 +766,7 @@ class BuyerCheckoutApi
      */
     public function getBuyerCheckoutControlAsyncWithHttpInfo()
     {
-        $returnType = '\Crossly\Buyer\Model\Common\GetBuyerCheckoutControlResponse';
+        $returnType = '\Crossly\Buyer\Model\Checkout\GetBuyerCheckoutControlResponse';
         $request = $this->getBuyerCheckoutControlRequest();
 
         return $this->client
@@ -872,14 +889,15 @@ class BuyerCheckoutApi
      *
      * Switch this key on for spending, and set its limits.
      *
+     * @param  \Crossly\Buyer\Model\Checkout\UpdateBuyerCheckoutControlRequest $update_buyer_checkout_control_request update_buyer_checkout_control_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Buyer\Model\Common\GetBuyerCheckoutControlResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
+     * @return \Crossly\Buyer\Model\Checkout\GetBuyerCheckoutControlResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function updateBuyerCheckoutControl()
+    public function updateBuyerCheckoutControl($update_buyer_checkout_control_request)
     {
-        list($response) = $this->updateBuyerCheckoutControlWithHttpInfo();
+        list($response) = $this->updateBuyerCheckoutControlWithHttpInfo($update_buyer_checkout_control_request);
         return $response;
     }
 
@@ -888,14 +906,15 @@ class BuyerCheckoutApi
      *
      * Switch this key on for spending, and set its limits.
      *
+     * @param  \Crossly\Buyer\Model\Checkout\UpdateBuyerCheckoutControlRequest $update_buyer_checkout_control_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Buyer\Model\Common\GetBuyerCheckoutControlResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Buyer\Model\Checkout\GetBuyerCheckoutControlResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateBuyerCheckoutControlWithHttpInfo()
+    public function updateBuyerCheckoutControlWithHttpInfo($update_buyer_checkout_control_request)
     {
-        $request = $this->updateBuyerCheckoutControlRequest();
+        $request = $this->updateBuyerCheckoutControlRequest($update_buyer_checkout_control_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -934,14 +953,14 @@ class BuyerCheckoutApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Buyer\Model\Common\GetBuyerCheckoutControlResponse' === '\SplFileObject') {
+                    if ('\Crossly\Buyer\Model\Checkout\GetBuyerCheckoutControlResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\GetBuyerCheckoutControlResponse', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Checkout\GetBuyerCheckoutControlResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -1019,7 +1038,7 @@ class BuyerCheckoutApi
                     ];
             }
 
-            $returnType = '\Crossly\Buyer\Model\Common\GetBuyerCheckoutControlResponse';
+            $returnType = '\Crossly\Buyer\Model\Checkout\GetBuyerCheckoutControlResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -1037,7 +1056,7 @@ class BuyerCheckoutApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Buyer\Model\Common\GetBuyerCheckoutControlResponse',
+                        '\Crossly\Buyer\Model\Checkout\GetBuyerCheckoutControlResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1100,13 +1119,14 @@ class BuyerCheckoutApi
      *
      * Switch this key on for spending, and set its limits.
      *
+     * @param  \Crossly\Buyer\Model\Checkout\UpdateBuyerCheckoutControlRequest $update_buyer_checkout_control_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerCheckoutControlAsync()
+    public function updateBuyerCheckoutControlAsync($update_buyer_checkout_control_request)
     {
-        return $this->updateBuyerCheckoutControlAsyncWithHttpInfo()
+        return $this->updateBuyerCheckoutControlAsyncWithHttpInfo($update_buyer_checkout_control_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1119,14 +1139,15 @@ class BuyerCheckoutApi
      *
      * Switch this key on for spending, and set its limits.
      *
+     * @param  \Crossly\Buyer\Model\Checkout\UpdateBuyerCheckoutControlRequest $update_buyer_checkout_control_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerCheckoutControlAsyncWithHttpInfo()
+    public function updateBuyerCheckoutControlAsyncWithHttpInfo($update_buyer_checkout_control_request)
     {
-        $returnType = '\Crossly\Buyer\Model\Common\GetBuyerCheckoutControlResponse';
-        $request = $this->updateBuyerCheckoutControlRequest();
+        $returnType = '\Crossly\Buyer\Model\Checkout\GetBuyerCheckoutControlResponse';
+        $request = $this->updateBuyerCheckoutControlRequest($update_buyer_checkout_control_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1164,12 +1185,19 @@ class BuyerCheckoutApi
     /**
      * Create request for operation 'updateBuyerCheckoutControl'
      *
+     * @param  \Crossly\Buyer\Model\Checkout\UpdateBuyerCheckoutControlRequest $update_buyer_checkout_control_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateBuyerCheckoutControlRequest()
+    public function updateBuyerCheckoutControlRequest($update_buyer_checkout_control_request)
     {
+        // verify the required parameter 'update_buyer_checkout_control_request' is set
+        if ($update_buyer_checkout_control_request === null || (is_array($update_buyer_checkout_control_request) && count($update_buyer_checkout_control_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_buyer_checkout_control_request when calling updateBuyerCheckoutControl'
+            );
+        }
 
         $resourcePath = '/v1/buyer/checkout/controls';
         $formParams = [];
@@ -1189,12 +1217,18 @@ class BuyerCheckoutApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_buyer_checkout_control_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_buyer_checkout_control_request));
+            } else {
+                $httpBody = $update_buyer_checkout_control_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

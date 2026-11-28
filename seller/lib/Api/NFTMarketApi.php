@@ -120,14 +120,15 @@ class NFTMarketApi
      *
      * Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
      *
+     * @param  \Crossly\Model\Nft\CreateNftMarketExternalResaleRequest $create_nft_market_external_resale_request create_nft_market_external_resale_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Model\Common\CreateNftMarketExternalResaleResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     * @return \Crossly\Model\Nft\CreateNftMarketExternalResaleResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createNftMarketExternalResale()
+    public function createNftMarketExternalResale($create_nft_market_external_resale_request)
     {
-        list($response) = $this->createNftMarketExternalResaleWithHttpInfo();
+        list($response) = $this->createNftMarketExternalResaleWithHttpInfo($create_nft_market_external_resale_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class NFTMarketApi
      *
      * Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
      *
+     * @param  \Crossly\Model\Nft\CreateNftMarketExternalResaleRequest $create_nft_market_external_resale_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Model\Common\CreateNftMarketExternalResaleResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Model\Nft\CreateNftMarketExternalResaleResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createNftMarketExternalResaleWithHttpInfo()
+    public function createNftMarketExternalResaleWithHttpInfo($create_nft_market_external_resale_request)
     {
-        $request = $this->createNftMarketExternalResaleRequest();
+        $request = $this->createNftMarketExternalResaleRequest($create_nft_market_external_resale_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -182,14 +184,14 @@ class NFTMarketApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Model\Common\CreateNftMarketExternalResaleResponse' === '\SplFileObject') {
+                    if ('\Crossly\Model\Nft\CreateNftMarketExternalResaleResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\CreateNftMarketExternalResaleResponse', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Nft\CreateNftMarketExternalResaleResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -267,7 +269,7 @@ class NFTMarketApi
                     ];
             }
 
-            $returnType = '\Crossly\Model\Common\CreateNftMarketExternalResaleResponse';
+            $returnType = '\Crossly\Model\Nft\CreateNftMarketExternalResaleResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -285,7 +287,7 @@ class NFTMarketApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Model\Common\CreateNftMarketExternalResaleResponse',
+                        '\Crossly\Model\Nft\CreateNftMarketExternalResaleResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -348,13 +350,14 @@ class NFTMarketApi
      *
      * Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
      *
+     * @param  \Crossly\Model\Nft\CreateNftMarketExternalResaleRequest $create_nft_market_external_resale_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createNftMarketExternalResaleAsync()
+    public function createNftMarketExternalResaleAsync($create_nft_market_external_resale_request)
     {
-        return $this->createNftMarketExternalResaleAsyncWithHttpInfo()
+        return $this->createNftMarketExternalResaleAsyncWithHttpInfo($create_nft_market_external_resale_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class NFTMarketApi
      *
      * Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
      *
+     * @param  \Crossly\Model\Nft\CreateNftMarketExternalResaleRequest $create_nft_market_external_resale_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createNftMarketExternalResaleAsyncWithHttpInfo()
+    public function createNftMarketExternalResaleAsyncWithHttpInfo($create_nft_market_external_resale_request)
     {
-        $returnType = '\Crossly\Model\Common\CreateNftMarketExternalResaleResponse';
-        $request = $this->createNftMarketExternalResaleRequest();
+        $returnType = '\Crossly\Model\Nft\CreateNftMarketExternalResaleResponse';
+        $request = $this->createNftMarketExternalResaleRequest($create_nft_market_external_resale_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class NFTMarketApi
     /**
      * Create request for operation 'createNftMarketExternalResale'
      *
+     * @param  \Crossly\Model\Nft\CreateNftMarketExternalResaleRequest $create_nft_market_external_resale_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createNftMarketExternalResaleRequest()
+    public function createNftMarketExternalResaleRequest($create_nft_market_external_resale_request)
     {
+        // verify the required parameter 'create_nft_market_external_resale_request' is set
+        if ($create_nft_market_external_resale_request === null || (is_array($create_nft_market_external_resale_request) && count($create_nft_market_external_resale_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_nft_market_external_resale_request when calling createNftMarketExternalResale'
+            );
+        }
 
         $resourcePath = '/v1/nft-market/external-resale';
         $formParams = [];
@@ -437,12 +448,18 @@ class NFTMarketApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_nft_market_external_resale_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_nft_market_external_resale_request));
+            } else {
+                $httpBody = $create_nft_market_external_resale_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -496,14 +513,15 @@ class NFTMarketApi
      *
      * List an NFT you own for resale on the Crossly marketplace.
      *
+     * @param  \Crossly\Model\Nft\CreateNftMarketListingRequest $create_nft_market_listing_request create_nft_market_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Model\Common\CreateNftMarketListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     * @return \Crossly\Model\Nft\CreateNftMarketListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createNftMarketListing()
+    public function createNftMarketListing($create_nft_market_listing_request)
     {
-        list($response) = $this->createNftMarketListingWithHttpInfo();
+        list($response) = $this->createNftMarketListingWithHttpInfo($create_nft_market_listing_request);
         return $response;
     }
 
@@ -512,14 +530,15 @@ class NFTMarketApi
      *
      * List an NFT you own for resale on the Crossly marketplace.
      *
+     * @param  \Crossly\Model\Nft\CreateNftMarketListingRequest $create_nft_market_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Model\Common\CreateNftMarketListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Model\Nft\CreateNftMarketListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createNftMarketListingWithHttpInfo()
+    public function createNftMarketListingWithHttpInfo($create_nft_market_listing_request)
     {
-        $request = $this->createNftMarketListingRequest();
+        $request = $this->createNftMarketListingRequest($create_nft_market_listing_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -558,14 +577,14 @@ class NFTMarketApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Model\Common\CreateNftMarketListingResponse' === '\SplFileObject') {
+                    if ('\Crossly\Model\Nft\CreateNftMarketListingResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\CreateNftMarketListingResponse', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Nft\CreateNftMarketListingResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -643,7 +662,7 @@ class NFTMarketApi
                     ];
             }
 
-            $returnType = '\Crossly\Model\Common\CreateNftMarketListingResponse';
+            $returnType = '\Crossly\Model\Nft\CreateNftMarketListingResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -661,7 +680,7 @@ class NFTMarketApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Model\Common\CreateNftMarketListingResponse',
+                        '\Crossly\Model\Nft\CreateNftMarketListingResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -724,13 +743,14 @@ class NFTMarketApi
      *
      * List an NFT you own for resale on the Crossly marketplace.
      *
+     * @param  \Crossly\Model\Nft\CreateNftMarketListingRequest $create_nft_market_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createNftMarketListingAsync()
+    public function createNftMarketListingAsync($create_nft_market_listing_request)
     {
-        return $this->createNftMarketListingAsyncWithHttpInfo()
+        return $this->createNftMarketListingAsyncWithHttpInfo($create_nft_market_listing_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -743,14 +763,15 @@ class NFTMarketApi
      *
      * List an NFT you own for resale on the Crossly marketplace.
      *
+     * @param  \Crossly\Model\Nft\CreateNftMarketListingRequest $create_nft_market_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createNftMarketListingAsyncWithHttpInfo()
+    public function createNftMarketListingAsyncWithHttpInfo($create_nft_market_listing_request)
     {
-        $returnType = '\Crossly\Model\Common\CreateNftMarketListingResponse';
-        $request = $this->createNftMarketListingRequest();
+        $returnType = '\Crossly\Model\Nft\CreateNftMarketListingResponse';
+        $request = $this->createNftMarketListingRequest($create_nft_market_listing_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -788,12 +809,19 @@ class NFTMarketApi
     /**
      * Create request for operation 'createNftMarketListing'
      *
+     * @param  \Crossly\Model\Nft\CreateNftMarketListingRequest $create_nft_market_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createNftMarketListingRequest()
+    public function createNftMarketListingRequest($create_nft_market_listing_request)
     {
+        // verify the required parameter 'create_nft_market_listing_request' is set
+        if ($create_nft_market_listing_request === null || (is_array($create_nft_market_listing_request) && count($create_nft_market_listing_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_nft_market_listing_request when calling createNftMarketListing'
+            );
+        }
 
         $resourcePath = '/v1/nft-market/listings';
         $formParams = [];
@@ -813,12 +841,18 @@ class NFTMarketApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_nft_market_listing_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_nft_market_listing_request));
+            } else {
+                $httpBody = $create_nft_market_listing_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1268,14 +1302,15 @@ class NFTMarketApi
      * Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Nft\CreateNftMarketListingConfirmSaleRequest $create_nft_market_listing_confirm_sale_request create_nft_market_listing_confirm_sale_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\OkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createNftMarketListingConfirmSale($id)
+    public function createNftMarketListingConfirmSale($id, $create_nft_market_listing_confirm_sale_request)
     {
-        list($response) = $this->createNftMarketListingConfirmSaleWithHttpInfo($id);
+        list($response) = $this->createNftMarketListingConfirmSaleWithHttpInfo($id, $create_nft_market_listing_confirm_sale_request);
         return $response;
     }
 
@@ -1285,14 +1320,15 @@ class NFTMarketApi
      * Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Nft\CreateNftMarketListingConfirmSaleRequest $create_nft_market_listing_confirm_sale_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\OkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createNftMarketListingConfirmSaleWithHttpInfo($id)
+    public function createNftMarketListingConfirmSaleWithHttpInfo($id, $create_nft_market_listing_confirm_sale_request)
     {
-        $request = $this->createNftMarketListingConfirmSaleRequest($id);
+        $request = $this->createNftMarketListingConfirmSaleRequest($id, $create_nft_market_listing_confirm_sale_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1498,13 +1534,14 @@ class NFTMarketApi
      * Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Nft\CreateNftMarketListingConfirmSaleRequest $create_nft_market_listing_confirm_sale_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createNftMarketListingConfirmSaleAsync($id)
+    public function createNftMarketListingConfirmSaleAsync($id, $create_nft_market_listing_confirm_sale_request)
     {
-        return $this->createNftMarketListingConfirmSaleAsyncWithHttpInfo($id)
+        return $this->createNftMarketListingConfirmSaleAsyncWithHttpInfo($id, $create_nft_market_listing_confirm_sale_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1518,14 +1555,15 @@ class NFTMarketApi
      * Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Nft\CreateNftMarketListingConfirmSaleRequest $create_nft_market_listing_confirm_sale_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createNftMarketListingConfirmSaleAsyncWithHttpInfo($id)
+    public function createNftMarketListingConfirmSaleAsyncWithHttpInfo($id, $create_nft_market_listing_confirm_sale_request)
     {
         $returnType = '\Crossly\Model\Common\OkResponse';
-        $request = $this->createNftMarketListingConfirmSaleRequest($id);
+        $request = $this->createNftMarketListingConfirmSaleRequest($id, $create_nft_market_listing_confirm_sale_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1564,16 +1602,23 @@ class NFTMarketApi
      * Create request for operation 'createNftMarketListingConfirmSale'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Nft\CreateNftMarketListingConfirmSaleRequest $create_nft_market_listing_confirm_sale_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createNftMarketListingConfirmSaleRequest($id)
+    public function createNftMarketListingConfirmSaleRequest($id, $create_nft_market_listing_confirm_sale_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createNftMarketListingConfirmSale'
+            );
+        }
+        // verify the required parameter 'create_nft_market_listing_confirm_sale_request' is set
+        if ($create_nft_market_listing_confirm_sale_request === null || (is_array($create_nft_market_listing_confirm_sale_request) && count($create_nft_market_listing_confirm_sale_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_nft_market_listing_confirm_sale_request when calling createNftMarketListingConfirmSale'
             );
         }
 
@@ -1603,12 +1648,18 @@ class NFTMarketApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_nft_market_listing_confirm_sale_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_nft_market_listing_confirm_sale_request));
+            } else {
+                $httpBody = $create_nft_market_listing_confirm_sale_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1665,7 +1716,7 @@ class NFTMarketApi
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Model\Common\GetNftMarketListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     * @return \Crossly\Model\Nft\GetNftMarketListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
     public function getNftMarketListing()
     {
@@ -1681,7 +1732,7 @@ class NFTMarketApi
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Model\Common\GetNftMarketListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Model\Nft\GetNftMarketListingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getNftMarketListingWithHttpInfo()
     {
@@ -1724,14 +1775,14 @@ class NFTMarketApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Model\Common\GetNftMarketListingResponse' === '\SplFileObject') {
+                    if ('\Crossly\Model\Nft\GetNftMarketListingResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\GetNftMarketListingResponse', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Nft\GetNftMarketListingResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -1809,7 +1860,7 @@ class NFTMarketApi
                     ];
             }
 
-            $returnType = '\Crossly\Model\Common\GetNftMarketListingResponse';
+            $returnType = '\Crossly\Model\Nft\GetNftMarketListingResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -1827,7 +1878,7 @@ class NFTMarketApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Model\Common\GetNftMarketListingResponse',
+                        '\Crossly\Model\Nft\GetNftMarketListingResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1915,7 +1966,7 @@ class NFTMarketApi
      */
     public function getNftMarketListingAsyncWithHttpInfo()
     {
-        $returnType = '\Crossly\Model\Common\GetNftMarketListingResponse';
+        $returnType = '\Crossly\Model\Nft\GetNftMarketListingResponse';
         $request = $this->getNftMarketListingRequest();
 
         return $this->client

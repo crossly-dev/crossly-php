@@ -16,7 +16,7 @@ Method | HTTP request | Description
 ## `createFieldRule()`
 
 ```php
-createFieldRule(): \Crossly\Model\Field\ListFieldRulesItem
+createFieldRule($create_field_rule_request): \Crossly\Model\Field\ListFieldRulesItem
 ```
 
 Create a per-channel field rule.
@@ -38,9 +38,10 @@ $apiInstance = new Crossly\Api\FieldRulesApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_field_rule_request = new \Crossly\Model\Field\CreateFieldRuleRequest(); // \Crossly\Model\Field\CreateFieldRuleRequest
 
 try {
-    $result = $apiInstance->createFieldRule();
+    $result = $apiInstance->createFieldRule($create_field_rule_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FieldRulesApi->createFieldRule: ', $e->getMessage(), PHP_EOL;
@@ -49,7 +50,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_field_rule_request** | **\Crossly\Model\Field\CreateFieldRuleRequest**|  |
 
 ### Return type
 
@@ -61,7 +64,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -70,7 +73,7 @@ This endpoint does not need any parameter.
 ## `createFieldRulePreview()`
 
 ```php
-createFieldRulePreview(): \Crossly\Model\Field\CreateFieldRulePreviewResponse
+createFieldRulePreview($create_field_rule_preview_request): \Crossly\Model\Field\CreateFieldRulePreviewResponse
 ```
 
 Preview field-rule output for a listing on one channel.
@@ -92,9 +95,10 @@ $apiInstance = new Crossly\Api\FieldRulesApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_field_rule_preview_request = new \Crossly\Model\Field\CreateFieldRulePreviewRequest(); // \Crossly\Model\Field\CreateFieldRulePreviewRequest
 
 try {
-    $result = $apiInstance->createFieldRulePreview();
+    $result = $apiInstance->createFieldRulePreview($create_field_rule_preview_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FieldRulesApi->createFieldRulePreview: ', $e->getMessage(), PHP_EOL;
@@ -103,7 +107,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_field_rule_preview_request** | **\Crossly\Model\Field\CreateFieldRulePreviewRequest**|  |
 
 ### Return type
 
@@ -115,7 +121,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -124,7 +130,7 @@ This endpoint does not need any parameter.
 ## `createFieldRuleReorder()`
 
 ```php
-createFieldRuleReorder(): \Crossly\Model\Common\OkResponse
+createFieldRuleReorder($create_field_rule_reorder_request): \Crossly\Model\Common\OkResponse
 ```
 
 Set the run order of several field rules.
@@ -146,9 +152,10 @@ $apiInstance = new Crossly\Api\FieldRulesApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_field_rule_reorder_request = new \Crossly\Model\Field\CreateFieldRuleReorderRequest(); // \Crossly\Model\Field\CreateFieldRuleReorderRequest
 
 try {
-    $result = $apiInstance->createFieldRuleReorder();
+    $result = $apiInstance->createFieldRuleReorder($create_field_rule_reorder_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FieldRulesApi->createFieldRuleReorder: ', $e->getMessage(), PHP_EOL;
@@ -157,7 +164,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_field_rule_reorder_request** | **\Crossly\Model\Field\CreateFieldRuleReorderRequest**|  |
 
 ### Return type
 
@@ -169,7 +178,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -349,7 +358,7 @@ Name | Type | Description  | Notes
 ## `updateFieldRule()`
 
 ```php
-updateFieldRule($id): \Crossly\Model\Field\ListFieldRulesItem
+updateFieldRule($id, $update_field_rule_request): \Crossly\Model\Field\ListFieldRulesItem
 ```
 
 Update a field rule.
@@ -372,9 +381,10 @@ $apiInstance = new Crossly\Api\FieldRulesApi(
     $config
 );
 $id = 'id_example'; // string
+$update_field_rule_request = new \Crossly\Model\Field\UpdateFieldRuleRequest(); // \Crossly\Model\Field\UpdateFieldRuleRequest
 
 try {
-    $result = $apiInstance->updateFieldRule($id);
+    $result = $apiInstance->updateFieldRule($id, $update_field_rule_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FieldRulesApi->updateFieldRule: ', $e->getMessage(), PHP_EOL;
@@ -386,6 +396,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_field_rule_request** | **\Crossly\Model\Field\UpdateFieldRuleRequest**|  |
 
 ### Return type
 
@@ -397,7 +408,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

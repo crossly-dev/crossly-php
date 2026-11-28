@@ -60,6 +60,8 @@ class CreateOfferRespondResponse implements ModelInterface, ArrayAccess, \JsonSe
       * @var string[]
       */
     protected static $openAPITypes = [
+        'floor_cents' => 'float',
+        'floor_source' => 'string',
         'ok' => 'bool',
         'status' => 'string'
     ];
@@ -72,6 +74,8 @@ class CreateOfferRespondResponse implements ModelInterface, ArrayAccess, \JsonSe
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'floor_cents' => null,
+        'floor_source' => null,
         'ok' => null,
         'status' => null
     ];
@@ -103,6 +107,8 @@ class CreateOfferRespondResponse implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $attributeMap = [
+        'floor_cents' => 'floorCents',
+        'floor_source' => 'floorSource',
         'ok' => 'ok',
         'status' => 'status'
     ];
@@ -113,6 +119,8 @@ class CreateOfferRespondResponse implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $setters = [
+        'floor_cents' => 'setFloorCents',
+        'floor_source' => 'setFloorSource',
         'ok' => 'setOk',
         'status' => 'setStatus'
     ];
@@ -123,6 +131,8 @@ class CreateOfferRespondResponse implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $getters = [
+        'floor_cents' => 'getFloorCents',
+        'floor_source' => 'getFloorSource',
         'ok' => 'getOk',
         'status' => 'getStatus'
     ];
@@ -168,6 +178,23 @@ class CreateOfferRespondResponse implements ModelInterface, ArrayAccess, \JsonSe
         return self::$openAPIModelName;
     }
 
+    const FLOOR_SOURCE_LISTING = 'listing';
+    const FLOOR_SOURCE_ITEM = 'item';
+    const FLOOR_SOURCE_BREAK_EVEN = 'break_even';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getFloorSourceAllowableValues()
+    {
+        return [
+            self::FLOOR_SOURCE_LISTING,
+            self::FLOOR_SOURCE_ITEM,
+            self::FLOOR_SOURCE_BREAK_EVEN,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -184,6 +211,8 @@ class CreateOfferRespondResponse implements ModelInterface, ArrayAccess, \JsonSe
      */
     public function __construct(array $data = null)
     {
+        $this->container['floor_cents'] = $data['floor_cents'] ?? null;
+        $this->container['floor_source'] = $data['floor_source'] ?? null;
         $this->container['ok'] = $data['ok'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
     }
@@ -196,6 +225,15 @@ class CreateOfferRespondResponse implements ModelInterface, ArrayAccess, \JsonSe
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getFloorSourceAllowableValues();
+        if (!is_null($this->container['floor_source']) && !in_array($this->container['floor_source'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'floor_source', must be one of '%s'",
+                $this->container['floor_source'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         if ($this->container['ok'] === null) {
             $invalidProperties[] = "'ok' can't be null";
@@ -217,6 +255,64 @@ class CreateOfferRespondResponse implements ModelInterface, ArrayAccess, \JsonSe
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets floor_cents
+     *
+     * @return float|null
+     */
+    public function getFloorCents()
+    {
+        return $this->container['floor_cents'];
+    }
+
+    /**
+     * Sets floor_cents
+     *
+     * @param float|null $floor_cents floor_cents
+     *
+     * @return self
+     */
+    public function setFloorCents($floor_cents)
+    {
+        $this->container['floor_cents'] = $floor_cents;
+
+        return $this;
+    }
+
+    /**
+     * Gets floor_source
+     *
+     * @return string|null
+     */
+    public function getFloorSource()
+    {
+        return $this->container['floor_source'];
+    }
+
+    /**
+     * Sets floor_source
+     *
+     * @param string|null $floor_source floor_source
+     *
+     * @return self
+     */
+    public function setFloorSource($floor_source)
+    {
+        $allowedValues = $this->getFloorSourceAllowableValues();
+        if (!is_null($floor_source) && !in_array($floor_source, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'floor_source', must be one of '%s'",
+                    $floor_source,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['floor_source'] = $floor_source;
+
+        return $this;
+    }
 
     /**
      * Gets ok

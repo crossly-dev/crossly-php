@@ -195,13 +195,13 @@ class GetCreatorImportResponseDataResultIssues implements ModelInterface, ArrayA
 
     const CODE_FORMAT = 'format';
     const CODE_ENUM = 'enum';
+    const CODE_PLAN = 'plan';
     const CODE_BUDGET = 'budget';
     const CODE_REQUIRED = 'required';
     const CODE_DUPLICATE = 'duplicate';
     const CODE_TOO_LARGE = 'too_large';
     const CODE_MISSING_FILE = 'missing_file';
     const CODE_MODERATION = 'moderation';
-    const CODE_PLAN = 'plan';
     const SEVERITY_WARNING = 'warning';
     const SEVERITY_ERROR = 'error';
 
@@ -215,13 +215,13 @@ class GetCreatorImportResponseDataResultIssues implements ModelInterface, ArrayA
         return [
             self::CODE_FORMAT,
             self::CODE_ENUM,
+            self::CODE_PLAN,
             self::CODE_BUDGET,
             self::CODE_REQUIRED,
             self::CODE_DUPLICATE,
             self::CODE_TOO_LARGE,
             self::CODE_MISSING_FILE,
             self::CODE_MODERATION,
-            self::CODE_PLAN,
         ];
     }
 

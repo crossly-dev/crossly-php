@@ -62,7 +62,8 @@ class GetLoyaltyProgramMemberResponseDataStanding implements ModelInterface, Arr
     protected static $openAPITypes = [
         'spend_cents' => 'float',
         'orders' => 'float',
-        'points' => 'float'
+        'points' => 'float',
+        'balance' => 'float'
     ];
 
     /**
@@ -75,7 +76,8 @@ class GetLoyaltyProgramMemberResponseDataStanding implements ModelInterface, Arr
     protected static $openAPIFormats = [
         'spend_cents' => null,
         'orders' => null,
-        'points' => null
+        'points' => null,
+        'balance' => null
     ];
 
     /**
@@ -107,7 +109,8 @@ class GetLoyaltyProgramMemberResponseDataStanding implements ModelInterface, Arr
     protected static $attributeMap = [
         'spend_cents' => 'spendCents',
         'orders' => 'orders',
-        'points' => 'points'
+        'points' => 'points',
+        'balance' => 'balance'
     ];
 
     /**
@@ -118,7 +121,8 @@ class GetLoyaltyProgramMemberResponseDataStanding implements ModelInterface, Arr
     protected static $setters = [
         'spend_cents' => 'setSpendCents',
         'orders' => 'setOrders',
-        'points' => 'setPoints'
+        'points' => 'setPoints',
+        'balance' => 'setBalance'
     ];
 
     /**
@@ -129,7 +133,8 @@ class GetLoyaltyProgramMemberResponseDataStanding implements ModelInterface, Arr
     protected static $getters = [
         'spend_cents' => 'getSpendCents',
         'orders' => 'getOrders',
-        'points' => 'getPoints'
+        'points' => 'getPoints',
+        'balance' => 'getBalance'
     ];
 
     /**
@@ -192,6 +197,7 @@ class GetLoyaltyProgramMemberResponseDataStanding implements ModelInterface, Arr
         $this->container['spend_cents'] = $data['spend_cents'] ?? null;
         $this->container['orders'] = $data['orders'] ?? null;
         $this->container['points'] = $data['points'] ?? null;
+        $this->container['balance'] = $data['balance'] ?? null;
     }
 
     /**
@@ -211,6 +217,9 @@ class GetLoyaltyProgramMemberResponseDataStanding implements ModelInterface, Arr
         }
         if ($this->container['points'] === null) {
             $invalidProperties[] = "'points' can't be null";
+        }
+        if ($this->container['balance'] === null) {
+            $invalidProperties[] = "'balance' can't be null";
         }
         return $invalidProperties;
     }
@@ -295,6 +304,30 @@ class GetLoyaltyProgramMemberResponseDataStanding implements ModelInterface, Arr
     public function setPoints($points)
     {
         $this->container['points'] = $points;
+
+        return $this;
+    }
+
+    /**
+     * Gets balance
+     *
+     * @return float
+     */
+    public function getBalance()
+    {
+        return $this->container['balance'];
+    }
+
+    /**
+     * Sets balance
+     *
+     * @param float $balance balance
+     *
+     * @return self
+     */
+    public function setBalance($balance)
+    {
+        $this->container['balance'] = $balance;
 
         return $this;
     }

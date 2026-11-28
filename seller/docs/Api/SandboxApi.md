@@ -73,7 +73,7 @@ This endpoint does not need any parameter.
 ## `createSandboxSimulateInventory()`
 
 ```php
-createSandboxSimulateInventory(): \Crossly\Model\Inbox\CreateInboxConversationBulkResponse
+createSandboxSimulateInventory($create_sandbox_simulate_inventory_request): \Crossly\Model\Inbox\CreateInboxConversationBulkResponse
 ```
 
 Change stock (set, increase or decrease); the new quantity is pushed to every channel.
@@ -95,9 +95,10 @@ $apiInstance = new Crossly\Api\SandboxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_sandbox_simulate_inventory_request = new \Crossly\Model\Sandbox\CreateSandboxSimulateInventoryRequest(); // \Crossly\Model\Sandbox\CreateSandboxSimulateInventoryRequest
 
 try {
-    $result = $apiInstance->createSandboxSimulateInventory();
+    $result = $apiInstance->createSandboxSimulateInventory($create_sandbox_simulate_inventory_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SandboxApi->createSandboxSimulateInventory: ', $e->getMessage(), PHP_EOL;
@@ -106,7 +107,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_sandbox_simulate_inventory_request** | **\Crossly\Model\Sandbox\CreateSandboxSimulateInventoryRequest**|  |
 
 ### Return type
 
@@ -118,7 +121,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -127,7 +130,7 @@ This endpoint does not need any parameter.
 ## `createSandboxSimulateListingSoldOut()`
 
 ```php
-createSandboxSimulateListingSoldOut(): \Crossly\Model\Sandbox\CreateSandboxSimulateListingSoldOutResponse
+createSandboxSimulateListingSoldOut($create_sandbox_simulate_listing_sold_out_request): \Crossly\Model\Sandbox\CreateSandboxSimulateListingSoldOutResponse
 ```
 
 A listing sells out on a marketplace with no order (stock moves, other channels delist).
@@ -149,9 +152,10 @@ $apiInstance = new Crossly\Api\SandboxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_sandbox_simulate_listing_sold_out_request = new \Crossly\Model\Sandbox\CreateSandboxSimulateListingSoldOutRequest(); // \Crossly\Model\Sandbox\CreateSandboxSimulateListingSoldOutRequest
 
 try {
-    $result = $apiInstance->createSandboxSimulateListingSoldOut();
+    $result = $apiInstance->createSandboxSimulateListingSoldOut($create_sandbox_simulate_listing_sold_out_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SandboxApi->createSandboxSimulateListingSoldOut: ', $e->getMessage(), PHP_EOL;
@@ -160,7 +164,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_sandbox_simulate_listing_sold_out_request** | **\Crossly\Model\Sandbox\CreateSandboxSimulateListingSoldOutRequest**|  |
 
 ### Return type
 
@@ -172,7 +178,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -181,7 +187,7 @@ This endpoint does not need any parameter.
 ## `createSandboxSimulateOrder()`
 
 ```php
-createSandboxSimulateOrder(): \Crossly\Model\Sandbox\CreateSandboxSimulateOrderResponse
+createSandboxSimulateOrder($create_sandbox_simulate_order_request): \Crossly\Model\Sandbox\CreateSandboxSimulateOrderResponse
 ```
 
 Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
@@ -203,9 +209,10 @@ $apiInstance = new Crossly\Api\SandboxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_sandbox_simulate_order_request = new \Crossly\Model\Sandbox\CreateSandboxSimulateOrderRequest(); // \Crossly\Model\Sandbox\CreateSandboxSimulateOrderRequest
 
 try {
-    $result = $apiInstance->createSandboxSimulateOrder();
+    $result = $apiInstance->createSandboxSimulateOrder($create_sandbox_simulate_order_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SandboxApi->createSandboxSimulateOrder: ', $e->getMessage(), PHP_EOL;
@@ -214,7 +221,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_sandbox_simulate_order_request** | **\Crossly\Model\Sandbox\CreateSandboxSimulateOrderRequest**|  |
 
 ### Return type
 
@@ -226,7 +235,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -235,7 +244,7 @@ This endpoint does not need any parameter.
 ## `createSandboxSimulateOrderAddress()`
 
 ```php
-createSandboxSimulateOrderAddress(): \Crossly\Model\Sandbox\CreateSandboxSimulateOrderAddressResponse
+createSandboxSimulateOrderAddress($create_sandbox_simulate_order_address_request): \Crossly\Model\Sandbox\CreateSandboxSimulateOrderAddressResponse
 ```
 
 The buyer address of an order simulated with address \"delayed\" arrives now (order.address_available).
@@ -257,9 +266,10 @@ $apiInstance = new Crossly\Api\SandboxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_sandbox_simulate_order_address_request = new \Crossly\Model\Sandbox\CreateSandboxSimulateOrderAddressRequest(); // \Crossly\Model\Sandbox\CreateSandboxSimulateOrderAddressRequest
 
 try {
-    $result = $apiInstance->createSandboxSimulateOrderAddress();
+    $result = $apiInstance->createSandboxSimulateOrderAddress($create_sandbox_simulate_order_address_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SandboxApi->createSandboxSimulateOrderAddress: ', $e->getMessage(), PHP_EOL;
@@ -268,7 +278,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_sandbox_simulate_order_address_request** | **\Crossly\Model\Sandbox\CreateSandboxSimulateOrderAddressRequest**|  |
 
 ### Return type
 
@@ -280,7 +292,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -289,7 +301,7 @@ This endpoint does not need any parameter.
 ## `createSandboxSimulateOrderCancelled()`
 
 ```php
-createSandboxSimulateOrderCancelled(): \Crossly\Model\Sandbox\CreateSandboxSimulateOrderCancelledResponse
+createSandboxSimulateOrderCancelled($order_id_reason_request): \Crossly\Model\Sandbox\CreateSandboxSimulateOrderCancelledResponse
 ```
 
 The buyer or the marketplace cancels an order (order.cancelled).
@@ -311,9 +323,10 @@ $apiInstance = new Crossly\Api\SandboxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$order_id_reason_request = new \Crossly\Model\Common\OrderIdReasonRequest(); // \Crossly\Model\Common\OrderIdReasonRequest
 
 try {
-    $result = $apiInstance->createSandboxSimulateOrderCancelled();
+    $result = $apiInstance->createSandboxSimulateOrderCancelled($order_id_reason_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SandboxApi->createSandboxSimulateOrderCancelled: ', $e->getMessage(), PHP_EOL;
@@ -322,7 +335,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **order_id_reason_request** | **\Crossly\Model\Common\OrderIdReasonRequest**|  |
 
 ### Return type
 
@@ -334,7 +349,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -343,7 +358,7 @@ This endpoint does not need any parameter.
 ## `createSandboxSimulateOrderDelivered()`
 
 ```php
-createSandboxSimulateOrderDelivered(): \Crossly\Model\Sandbox\CreateSandboxSimulateOrderDeliveredResponse
+createSandboxSimulateOrderDelivered($order_id_reason_request): \Crossly\Model\Sandbox\CreateSandboxSimulateOrderDeliveredResponse
 ```
 
 The carrier delivers a shipped order (order.delivered).
@@ -365,9 +380,10 @@ $apiInstance = new Crossly\Api\SandboxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$order_id_reason_request = new \Crossly\Model\Common\OrderIdReasonRequest(); // \Crossly\Model\Common\OrderIdReasonRequest
 
 try {
-    $result = $apiInstance->createSandboxSimulateOrderDelivered();
+    $result = $apiInstance->createSandboxSimulateOrderDelivered($order_id_reason_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SandboxApi->createSandboxSimulateOrderDelivered: ', $e->getMessage(), PHP_EOL;
@@ -376,7 +392,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **order_id_reason_request** | **\Crossly\Model\Common\OrderIdReasonRequest**|  |
 
 ### Return type
 
@@ -388,7 +406,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -397,7 +415,7 @@ This endpoint does not need any parameter.
 ## `createSandboxSimulateRefund()`
 
 ```php
-createSandboxSimulateRefund(): \Crossly\Model\Sandbox\CreateSandboxSimulateRefundResponse
+createSandboxSimulateRefund($create_sandbox_simulate_refund_request): \Crossly\Model\Sandbox\CreateSandboxSimulateRefundResponse
 ```
 
 Refund an order in full or in part (refund.issued).
@@ -419,9 +437,10 @@ $apiInstance = new Crossly\Api\SandboxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_sandbox_simulate_refund_request = new \Crossly\Model\Sandbox\CreateSandboxSimulateRefundRequest(); // \Crossly\Model\Sandbox\CreateSandboxSimulateRefundRequest
 
 try {
-    $result = $apiInstance->createSandboxSimulateRefund();
+    $result = $apiInstance->createSandboxSimulateRefund($create_sandbox_simulate_refund_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SandboxApi->createSandboxSimulateRefund: ', $e->getMessage(), PHP_EOL;
@@ -430,7 +449,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_sandbox_simulate_refund_request** | **\Crossly\Model\Sandbox\CreateSandboxSimulateRefundRequest**|  |
 
 ### Return type
 
@@ -442,7 +463,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -505,7 +526,7 @@ This endpoint does not need any parameter.
 ## `listSandboxEvents()`
 
 ```php
-listSandboxEvents(): \Crossly\Model\Sandbox\ListSandboxEventsResponse
+listSandboxEvents($limit): \Crossly\Model\Sandbox\ListSandboxEventsResponse
 ```
 
 The simulated marketplaces' call log: verb, channel, outcome, latency.
@@ -527,9 +548,10 @@ $apiInstance = new Crossly\Api\SandboxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listSandboxEvents();
+    $result = $apiInstance->listSandboxEvents($limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SandboxApi->listSandboxEvents: ', $e->getMessage(), PHP_EOL;
@@ -538,7 +560,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **float**|  | [optional]
 
 ### Return type
 

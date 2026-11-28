@@ -44,11 +44,11 @@ class ListAutomaticDiscountsItemChannelsItem
     /**
      * Possible values of this enum
      */
+    const STOREFRONT = 'storefront';
+
     const LIVE = 'live';
 
     const MARKETPLACE = 'marketplace';
-
-    const STOREFRONT = 'storefront';
 
     const RENTALS = 'rentals';
 
@@ -65,9 +65,9 @@ class ListAutomaticDiscountsItemChannelsItem
     public static function getAllowableEnumValues()
     {
         return [
+            self::STOREFRONT,
             self::LIVE,
             self::MARKETPLACE,
-            self::STOREFRONT,
             self::RENTALS,
             self::WORLD,
             self::WEBSITE,

@@ -186,14 +186,14 @@ class ListWholesaleSetupStepsItem implements ModelInterface, ArrayAccess, \JsonS
     const ID_LIVE = 'live';
     const ID_CATALOG = 'catalog';
     const ID_RETURNS = 'returns';
+    const ID_PROFILE = 'profile';
     const ID_VISIBILITY = 'visibility';
     const ID_PAYMENT = 'payment';
     const ID_SHIPS_FROM = 'ships_from';
-    const ID_PROFILE = 'profile';
     const TAB_INVOICES = 'invoices';
+    const TAB_PROFILE = 'profile';
     const TAB_BUYERS = 'buyers';
     const TAB_CATALOGS = 'catalogs';
-    const TAB_PROFILE = 'profile';
 
     /**
      * Gets allowable values of the enum
@@ -206,10 +206,10 @@ class ListWholesaleSetupStepsItem implements ModelInterface, ArrayAccess, \JsonS
             self::ID_LIVE,
             self::ID_CATALOG,
             self::ID_RETURNS,
+            self::ID_PROFILE,
             self::ID_VISIBILITY,
             self::ID_PAYMENT,
             self::ID_SHIPS_FROM,
-            self::ID_PROFILE,
         ];
     }
 
@@ -222,9 +222,9 @@ class ListWholesaleSetupStepsItem implements ModelInterface, ArrayAccess, \JsonS
     {
         return [
             self::TAB_INVOICES,
+            self::TAB_PROFILE,
             self::TAB_BUYERS,
             self::TAB_CATALOGS,
-            self::TAB_PROFILE,
         ];
     }
 

@@ -190,6 +190,7 @@ class GetWorldGameMineResponseDataNextSteps implements ModelInterface, ArrayAcce
     const TAB_REWARDS = 'rewards';
     const TAB_ACCESS = 'access';
     const TAB_PLACES = 'places';
+    const TAB_LOCALIZATION = 'localization';
     const TAB_VERSIONS = 'versions';
     const TAB_ASSETS = 'assets';
     const TAB_SAFETY = 'safety';
@@ -229,6 +230,7 @@ class GetWorldGameMineResponseDataNextSteps implements ModelInterface, ArrayAcce
             self::TAB_REWARDS,
             self::TAB_ACCESS,
             self::TAB_PLACES,
+            self::TAB_LOCALIZATION,
             self::TAB_VERSIONS,
             self::TAB_ASSETS,
             self::TAB_SAFETY,

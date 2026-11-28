@@ -120,14 +120,15 @@ class BuyerCatalogApi
      *
      * Identify a held object and return a HUD-ready answer.
      *
+     * @param  \Crossly\Buyer\Model\Common\CreateBuyerIdentifyRequest $create_buyer_identify_request create_buyer_identify_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Common\CreateBuyerIdentifyResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerIdentify()
+    public function createBuyerIdentify($create_buyer_identify_request)
     {
-        list($response) = $this->createBuyerIdentifyWithHttpInfo();
+        list($response) = $this->createBuyerIdentifyWithHttpInfo($create_buyer_identify_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class BuyerCatalogApi
      *
      * Identify a held object and return a HUD-ready answer.
      *
+     * @param  \Crossly\Buyer\Model\Common\CreateBuyerIdentifyRequest $create_buyer_identify_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Common\CreateBuyerIdentifyResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerIdentifyWithHttpInfo()
+    public function createBuyerIdentifyWithHttpInfo($create_buyer_identify_request)
     {
-        $request = $this->createBuyerIdentifyRequest();
+        $request = $this->createBuyerIdentifyRequest($create_buyer_identify_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class BuyerCatalogApi
      *
      * Identify a held object and return a HUD-ready answer.
      *
+     * @param  \Crossly\Buyer\Model\Common\CreateBuyerIdentifyRequest $create_buyer_identify_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerIdentifyAsync()
+    public function createBuyerIdentifyAsync($create_buyer_identify_request)
     {
-        return $this->createBuyerIdentifyAsyncWithHttpInfo()
+        return $this->createBuyerIdentifyAsyncWithHttpInfo($create_buyer_identify_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class BuyerCatalogApi
      *
      * Identify a held object and return a HUD-ready answer.
      *
+     * @param  \Crossly\Buyer\Model\Common\CreateBuyerIdentifyRequest $create_buyer_identify_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerIdentifyAsyncWithHttpInfo()
+    public function createBuyerIdentifyAsyncWithHttpInfo($create_buyer_identify_request)
     {
         $returnType = '\Crossly\Buyer\Model\Common\CreateBuyerIdentifyResponse';
-        $request = $this->createBuyerIdentifyRequest();
+        $request = $this->createBuyerIdentifyRequest($create_buyer_identify_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class BuyerCatalogApi
     /**
      * Create request for operation 'createBuyerIdentify'
      *
+     * @param  \Crossly\Buyer\Model\Common\CreateBuyerIdentifyRequest $create_buyer_identify_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerIdentifyRequest()
+    public function createBuyerIdentifyRequest($create_buyer_identify_request)
     {
+        // verify the required parameter 'create_buyer_identify_request' is set
+        if ($create_buyer_identify_request === null || (is_array($create_buyer_identify_request) && count($create_buyer_identify_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_identify_request when calling createBuyerIdentify'
+            );
+        }
 
         $resourcePath = '/v1/buyer/identify';
         $formParams = [];
@@ -437,12 +448,18 @@ class BuyerCatalogApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_identify_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_identify_request));
+            } else {
+                $httpBody = $create_buyer_identify_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -496,14 +513,15 @@ class BuyerCatalogApi
      *
      * Lock on to an object the buyer is holding.
      *
+     * @param  \Crossly\Buyer\Model\Lockon\CreateBuyerLockonRequest $create_buyer_lockon_request create_buyer_lockon_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Lockon\CreateBuyerLockonResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerLockon()
+    public function createBuyerLockon($create_buyer_lockon_request)
     {
-        list($response) = $this->createBuyerLockonWithHttpInfo();
+        list($response) = $this->createBuyerLockonWithHttpInfo($create_buyer_lockon_request);
         return $response;
     }
 
@@ -512,14 +530,15 @@ class BuyerCatalogApi
      *
      * Lock on to an object the buyer is holding.
      *
+     * @param  \Crossly\Buyer\Model\Lockon\CreateBuyerLockonRequest $create_buyer_lockon_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Lockon\CreateBuyerLockonResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerLockonWithHttpInfo()
+    public function createBuyerLockonWithHttpInfo($create_buyer_lockon_request)
     {
-        $request = $this->createBuyerLockonRequest();
+        $request = $this->createBuyerLockonRequest($create_buyer_lockon_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -724,13 +743,14 @@ class BuyerCatalogApi
      *
      * Lock on to an object the buyer is holding.
      *
+     * @param  \Crossly\Buyer\Model\Lockon\CreateBuyerLockonRequest $create_buyer_lockon_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerLockonAsync()
+    public function createBuyerLockonAsync($create_buyer_lockon_request)
     {
-        return $this->createBuyerLockonAsyncWithHttpInfo()
+        return $this->createBuyerLockonAsyncWithHttpInfo($create_buyer_lockon_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -743,14 +763,15 @@ class BuyerCatalogApi
      *
      * Lock on to an object the buyer is holding.
      *
+     * @param  \Crossly\Buyer\Model\Lockon\CreateBuyerLockonRequest $create_buyer_lockon_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerLockonAsyncWithHttpInfo()
+    public function createBuyerLockonAsyncWithHttpInfo($create_buyer_lockon_request)
     {
         $returnType = '\Crossly\Buyer\Model\Lockon\CreateBuyerLockonResponse';
-        $request = $this->createBuyerLockonRequest();
+        $request = $this->createBuyerLockonRequest($create_buyer_lockon_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -788,12 +809,19 @@ class BuyerCatalogApi
     /**
      * Create request for operation 'createBuyerLockon'
      *
+     * @param  \Crossly\Buyer\Model\Lockon\CreateBuyerLockonRequest $create_buyer_lockon_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerLockonRequest()
+    public function createBuyerLockonRequest($create_buyer_lockon_request)
     {
+        // verify the required parameter 'create_buyer_lockon_request' is set
+        if ($create_buyer_lockon_request === null || (is_array($create_buyer_lockon_request) && count($create_buyer_lockon_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_lockon_request when calling createBuyerLockon'
+            );
+        }
 
         $resourcePath = '/v1/buyer/lockons';
         $formParams = [];
@@ -813,12 +841,18 @@ class BuyerCatalogApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_lockon_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_lockon_request));
+            } else {
+                $httpBody = $create_buyer_lockon_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -873,14 +907,15 @@ class BuyerCatalogApi
      * The buyer picked one of the candidates.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Buyer\Model\Lockon\CreateBuyerLockonConfirmRequest $create_buyer_lockon_confirm_request create_buyer_lockon_confirm_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Lockon\CreateBuyerLockonConfirmResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerLockonConfirm($id)
+    public function createBuyerLockonConfirm($id, $create_buyer_lockon_confirm_request)
     {
-        list($response) = $this->createBuyerLockonConfirmWithHttpInfo($id);
+        list($response) = $this->createBuyerLockonConfirmWithHttpInfo($id, $create_buyer_lockon_confirm_request);
         return $response;
     }
 
@@ -890,14 +925,15 @@ class BuyerCatalogApi
      * The buyer picked one of the candidates.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Lockon\CreateBuyerLockonConfirmRequest $create_buyer_lockon_confirm_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Lockon\CreateBuyerLockonConfirmResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerLockonConfirmWithHttpInfo($id)
+    public function createBuyerLockonConfirmWithHttpInfo($id, $create_buyer_lockon_confirm_request)
     {
-        $request = $this->createBuyerLockonConfirmRequest($id);
+        $request = $this->createBuyerLockonConfirmRequest($id, $create_buyer_lockon_confirm_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1103,13 +1139,14 @@ class BuyerCatalogApi
      * The buyer picked one of the candidates.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Lockon\CreateBuyerLockonConfirmRequest $create_buyer_lockon_confirm_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerLockonConfirmAsync($id)
+    public function createBuyerLockonConfirmAsync($id, $create_buyer_lockon_confirm_request)
     {
-        return $this->createBuyerLockonConfirmAsyncWithHttpInfo($id)
+        return $this->createBuyerLockonConfirmAsyncWithHttpInfo($id, $create_buyer_lockon_confirm_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1123,14 +1160,15 @@ class BuyerCatalogApi
      * The buyer picked one of the candidates.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Lockon\CreateBuyerLockonConfirmRequest $create_buyer_lockon_confirm_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerLockonConfirmAsyncWithHttpInfo($id)
+    public function createBuyerLockonConfirmAsyncWithHttpInfo($id, $create_buyer_lockon_confirm_request)
     {
         $returnType = '\Crossly\Buyer\Model\Lockon\CreateBuyerLockonConfirmResponse';
-        $request = $this->createBuyerLockonConfirmRequest($id);
+        $request = $this->createBuyerLockonConfirmRequest($id, $create_buyer_lockon_confirm_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1169,16 +1207,23 @@ class BuyerCatalogApi
      * Create request for operation 'createBuyerLockonConfirm'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Lockon\CreateBuyerLockonConfirmRequest $create_buyer_lockon_confirm_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerLockonConfirmRequest($id)
+    public function createBuyerLockonConfirmRequest($id, $create_buyer_lockon_confirm_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createBuyerLockonConfirm'
+            );
+        }
+        // verify the required parameter 'create_buyer_lockon_confirm_request' is set
+        if ($create_buyer_lockon_confirm_request === null || (is_array($create_buyer_lockon_confirm_request) && count($create_buyer_lockon_confirm_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_lockon_confirm_request when calling createBuyerLockonConfirm'
             );
         }
 
@@ -1208,12 +1253,18 @@ class BuyerCatalogApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_lockon_confirm_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_lockon_confirm_request));
+            } else {
+                $httpBody = $create_buyer_lockon_confirm_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1268,14 +1319,15 @@ class BuyerCatalogApi
      * Add what this frame revealed, and get the current best answer.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Buyer\Model\Lockon\CreateBuyerLockonObserveRequest $create_buyer_lockon_observe_request create_buyer_lockon_observe_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Lockon\CreateBuyerLockonConfirmResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerLockonObserve($id)
+    public function createBuyerLockonObserve($id, $create_buyer_lockon_observe_request = null)
     {
-        list($response) = $this->createBuyerLockonObserveWithHttpInfo($id);
+        list($response) = $this->createBuyerLockonObserveWithHttpInfo($id, $create_buyer_lockon_observe_request);
         return $response;
     }
 
@@ -1285,14 +1337,15 @@ class BuyerCatalogApi
      * Add what this frame revealed, and get the current best answer.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Lockon\CreateBuyerLockonObserveRequest $create_buyer_lockon_observe_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Lockon\CreateBuyerLockonConfirmResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerLockonObserveWithHttpInfo($id)
+    public function createBuyerLockonObserveWithHttpInfo($id, $create_buyer_lockon_observe_request = null)
     {
-        $request = $this->createBuyerLockonObserveRequest($id);
+        $request = $this->createBuyerLockonObserveRequest($id, $create_buyer_lockon_observe_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1498,13 +1551,14 @@ class BuyerCatalogApi
      * Add what this frame revealed, and get the current best answer.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Lockon\CreateBuyerLockonObserveRequest $create_buyer_lockon_observe_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerLockonObserveAsync($id)
+    public function createBuyerLockonObserveAsync($id, $create_buyer_lockon_observe_request = null)
     {
-        return $this->createBuyerLockonObserveAsyncWithHttpInfo($id)
+        return $this->createBuyerLockonObserveAsyncWithHttpInfo($id, $create_buyer_lockon_observe_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1518,14 +1572,15 @@ class BuyerCatalogApi
      * Add what this frame revealed, and get the current best answer.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Lockon\CreateBuyerLockonObserveRequest $create_buyer_lockon_observe_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerLockonObserveAsyncWithHttpInfo($id)
+    public function createBuyerLockonObserveAsyncWithHttpInfo($id, $create_buyer_lockon_observe_request = null)
     {
         $returnType = '\Crossly\Buyer\Model\Lockon\CreateBuyerLockonConfirmResponse';
-        $request = $this->createBuyerLockonObserveRequest($id);
+        $request = $this->createBuyerLockonObserveRequest($id, $create_buyer_lockon_observe_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1564,11 +1619,12 @@ class BuyerCatalogApi
      * Create request for operation 'createBuyerLockonObserve'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Lockon\CreateBuyerLockonObserveRequest $create_buyer_lockon_observe_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerLockonObserveRequest($id)
+    public function createBuyerLockonObserveRequest($id, $create_buyer_lockon_observe_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -1603,12 +1659,18 @@ class BuyerCatalogApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_lockon_observe_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_lockon_observe_request));
+            } else {
+                $httpBody = $create_buyer_lockon_observe_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1662,14 +1724,15 @@ class BuyerCatalogApi
      *
      * Identify a physical item and find the cheapest place to buy it.
      *
+     * @param  \Crossly\Buyer\Model\Scan\CreateBuyerScanRequest $create_buyer_scan_request create_buyer_scan_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Scan\CreateBuyerScanResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerScan()
+    public function createBuyerScan($create_buyer_scan_request)
     {
-        list($response) = $this->createBuyerScanWithHttpInfo();
+        list($response) = $this->createBuyerScanWithHttpInfo($create_buyer_scan_request);
         return $response;
     }
 
@@ -1678,14 +1741,15 @@ class BuyerCatalogApi
      *
      * Identify a physical item and find the cheapest place to buy it.
      *
+     * @param  \Crossly\Buyer\Model\Scan\CreateBuyerScanRequest $create_buyer_scan_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Scan\CreateBuyerScanResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerScanWithHttpInfo()
+    public function createBuyerScanWithHttpInfo($create_buyer_scan_request)
     {
-        $request = $this->createBuyerScanRequest();
+        $request = $this->createBuyerScanRequest($create_buyer_scan_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1890,13 +1954,14 @@ class BuyerCatalogApi
      *
      * Identify a physical item and find the cheapest place to buy it.
      *
+     * @param  \Crossly\Buyer\Model\Scan\CreateBuyerScanRequest $create_buyer_scan_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerScanAsync()
+    public function createBuyerScanAsync($create_buyer_scan_request)
     {
-        return $this->createBuyerScanAsyncWithHttpInfo()
+        return $this->createBuyerScanAsyncWithHttpInfo($create_buyer_scan_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1909,14 +1974,15 @@ class BuyerCatalogApi
      *
      * Identify a physical item and find the cheapest place to buy it.
      *
+     * @param  \Crossly\Buyer\Model\Scan\CreateBuyerScanRequest $create_buyer_scan_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerScanAsyncWithHttpInfo()
+    public function createBuyerScanAsyncWithHttpInfo($create_buyer_scan_request)
     {
         $returnType = '\Crossly\Buyer\Model\Scan\CreateBuyerScanResponse';
-        $request = $this->createBuyerScanRequest();
+        $request = $this->createBuyerScanRequest($create_buyer_scan_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1954,12 +2020,19 @@ class BuyerCatalogApi
     /**
      * Create request for operation 'createBuyerScan'
      *
+     * @param  \Crossly\Buyer\Model\Scan\CreateBuyerScanRequest $create_buyer_scan_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerScanRequest()
+    public function createBuyerScanRequest($create_buyer_scan_request)
     {
+        // verify the required parameter 'create_buyer_scan_request' is set
+        if ($create_buyer_scan_request === null || (is_array($create_buyer_scan_request) && count($create_buyer_scan_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_scan_request when calling createBuyerScan'
+            );
+        }
 
         $resourcePath = '/v1/buyer/scan';
         $formParams = [];
@@ -1979,12 +2052,18 @@ class BuyerCatalogApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_scan_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_scan_request));
+            } else {
+                $httpBody = $create_buyer_scan_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2038,14 +2117,15 @@ class BuyerCatalogApi
      *
      * Open a Live Shop session.
      *
+     * @param  \Crossly\Buyer\Model\Scan\CreateBuyerScanSessionRequest $create_buyer_scan_session_request create_buyer_scan_session_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Scan\CreateBuyerScanSessionResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerScanSession()
+    public function createBuyerScanSession($create_buyer_scan_session_request = null)
     {
-        list($response) = $this->createBuyerScanSessionWithHttpInfo();
+        list($response) = $this->createBuyerScanSessionWithHttpInfo($create_buyer_scan_session_request);
         return $response;
     }
 
@@ -2054,14 +2134,15 @@ class BuyerCatalogApi
      *
      * Open a Live Shop session.
      *
+     * @param  \Crossly\Buyer\Model\Scan\CreateBuyerScanSessionRequest $create_buyer_scan_session_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Scan\CreateBuyerScanSessionResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerScanSessionWithHttpInfo()
+    public function createBuyerScanSessionWithHttpInfo($create_buyer_scan_session_request = null)
     {
-        $request = $this->createBuyerScanSessionRequest();
+        $request = $this->createBuyerScanSessionRequest($create_buyer_scan_session_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2266,13 +2347,14 @@ class BuyerCatalogApi
      *
      * Open a Live Shop session.
      *
+     * @param  \Crossly\Buyer\Model\Scan\CreateBuyerScanSessionRequest $create_buyer_scan_session_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerScanSessionAsync()
+    public function createBuyerScanSessionAsync($create_buyer_scan_session_request = null)
     {
-        return $this->createBuyerScanSessionAsyncWithHttpInfo()
+        return $this->createBuyerScanSessionAsyncWithHttpInfo($create_buyer_scan_session_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2285,14 +2367,15 @@ class BuyerCatalogApi
      *
      * Open a Live Shop session.
      *
+     * @param  \Crossly\Buyer\Model\Scan\CreateBuyerScanSessionRequest $create_buyer_scan_session_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerScanSessionAsyncWithHttpInfo()
+    public function createBuyerScanSessionAsyncWithHttpInfo($create_buyer_scan_session_request = null)
     {
         $returnType = '\Crossly\Buyer\Model\Scan\CreateBuyerScanSessionResponse';
-        $request = $this->createBuyerScanSessionRequest();
+        $request = $this->createBuyerScanSessionRequest($create_buyer_scan_session_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2330,11 +2413,12 @@ class BuyerCatalogApi
     /**
      * Create request for operation 'createBuyerScanSession'
      *
+     * @param  \Crossly\Buyer\Model\Scan\CreateBuyerScanSessionRequest $create_buyer_scan_session_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerScanSessionRequest()
+    public function createBuyerScanSessionRequest($create_buyer_scan_session_request = null)
     {
 
         $resourcePath = '/v1/buyer/scan/sessions';
@@ -2355,12 +2439,18 @@ class BuyerCatalogApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_scan_session_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_scan_session_request));
+            } else {
+                $httpBody = $create_buyer_scan_session_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2809,14 +2899,18 @@ class BuyerCatalogApi
      *
      * Cheapest source for an item — Crossly first, then other retailers.
      *
+     * @param  string $ns An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. (required)
+     * @param  string $value value (required)
+     * @param  float $page_price_cents What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT. (optional)
+     * @param  string $currency currency (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Common\GetBuyerAnywhereResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function getBuyerAnywhere()
+    public function getBuyerAnywhere($ns, $value, $page_price_cents = null, $currency = null)
     {
-        list($response) = $this->getBuyerAnywhereWithHttpInfo();
+        list($response) = $this->getBuyerAnywhereWithHttpInfo($ns, $value, $page_price_cents, $currency);
         return $response;
     }
 
@@ -2825,14 +2919,18 @@ class BuyerCatalogApi
      *
      * Cheapest source for an item — Crossly first, then other retailers.
      *
+     * @param  string $ns An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. (required)
+     * @param  string $value (required)
+     * @param  float $page_price_cents What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT. (optional)
+     * @param  string $currency (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Common\GetBuyerAnywhereResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getBuyerAnywhereWithHttpInfo()
+    public function getBuyerAnywhereWithHttpInfo($ns, $value, $page_price_cents = null, $currency = null)
     {
-        $request = $this->getBuyerAnywhereRequest();
+        $request = $this->getBuyerAnywhereRequest($ns, $value, $page_price_cents, $currency);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3037,13 +3135,17 @@ class BuyerCatalogApi
      *
      * Cheapest source for an item — Crossly first, then other retailers.
      *
+     * @param  string $ns An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. (required)
+     * @param  string $value (required)
+     * @param  float $page_price_cents What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT. (optional)
+     * @param  string $currency (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getBuyerAnywhereAsync()
+    public function getBuyerAnywhereAsync($ns, $value, $page_price_cents = null, $currency = null)
     {
-        return $this->getBuyerAnywhereAsyncWithHttpInfo()
+        return $this->getBuyerAnywhereAsyncWithHttpInfo($ns, $value, $page_price_cents, $currency)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3056,14 +3158,18 @@ class BuyerCatalogApi
      *
      * Cheapest source for an item — Crossly first, then other retailers.
      *
+     * @param  string $ns An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. (required)
+     * @param  string $value (required)
+     * @param  float $page_price_cents What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT. (optional)
+     * @param  string $currency (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getBuyerAnywhereAsyncWithHttpInfo()
+    public function getBuyerAnywhereAsyncWithHttpInfo($ns, $value, $page_price_cents = null, $currency = null)
     {
         $returnType = '\Crossly\Buyer\Model\Common\GetBuyerAnywhereResponse';
-        $request = $this->getBuyerAnywhereRequest();
+        $request = $this->getBuyerAnywhereRequest($ns, $value, $page_price_cents, $currency);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3101,12 +3207,28 @@ class BuyerCatalogApi
     /**
      * Create request for operation 'getBuyerAnywhere'
      *
+     * @param  string $ns An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. (required)
+     * @param  string $value (required)
+     * @param  float $page_price_cents What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT. (optional)
+     * @param  string $currency (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getBuyerAnywhereRequest()
+    public function getBuyerAnywhereRequest($ns, $value, $page_price_cents = null, $currency = null)
     {
+        // verify the required parameter 'ns' is set
+        if ($ns === null || (is_array($ns) && count($ns) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $ns when calling getBuyerAnywhere'
+            );
+        }
+        // verify the required parameter 'value' is set
+        if ($value === null || (is_array($value) && count($value) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $value when calling getBuyerAnywhere'
+            );
+        }
 
         $resourcePath = '/v1/buyer/anywhere';
         $formParams = [];
@@ -3115,6 +3237,50 @@ class BuyerCatalogApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($ns !== null) {
+            if('form' === 'form' && is_array($ns)) {
+                foreach($ns as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['ns'] = $ns;
+            }
+        }
+        // query params
+        if ($value !== null) {
+            if('form' === 'form' && is_array($value)) {
+                foreach($value as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['value'] = $value;
+            }
+        }
+        // query params
+        if ($page_price_cents !== null) {
+            if('form' === 'form' && is_array($page_price_cents)) {
+                foreach($page_price_cents as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['pagePriceCents'] = $page_price_cents;
+            }
+        }
+        // query params
+        if ($currency !== null) {
+            if('form' === 'form' && is_array($currency)) {
+                foreach($currency as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['currency'] = $currency;
+            }
+        }
 
 
 
@@ -6078,14 +6244,23 @@ class BuyerCatalogApi
      * @param  int $max_price_cents Highest price, in cents. (optional)
      * @param  int $page 1-indexed page. (optional, default to 1)
      * @param  int $limit Rows per page. (optional, default to 24)
+     * @param  string $brand brand (optional)
+     * @param  string $condition condition (optional)
+     * @param  string $category category (optional)
+     * @param  string $subcategory subcategory (optional)
+     * @param  string $free_shipping free_shipping (optional)
+     * @param  string $local_pickup local_pickup (optional)
+     * @param  string $deals deals (optional)
+     * @param  string $state state (optional)
+     * @param  string $zip zip (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Catalog\ListBuyerCatalogBrowseResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function listBuyerCatalogBrowse($q = null, $format = null, $returns = null, $sold = null, $size = null, $color = null, $ships_to = null, $sort = null, $min_price_cents = null, $max_price_cents = null, $page = 1, $limit = 24)
+    public function listBuyerCatalogBrowse($q = null, $format = null, $returns = null, $sold = null, $size = null, $color = null, $ships_to = null, $sort = null, $min_price_cents = null, $max_price_cents = null, $page = 1, $limit = 24, $brand = null, $condition = null, $category = null, $subcategory = null, $free_shipping = null, $local_pickup = null, $deals = null, $state = null, $zip = null)
     {
-        list($response) = $this->listBuyerCatalogBrowseWithHttpInfo($q, $format, $returns, $sold, $size, $color, $ships_to, $sort, $min_price_cents, $max_price_cents, $page, $limit);
+        list($response) = $this->listBuyerCatalogBrowseWithHttpInfo($q, $format, $returns, $sold, $size, $color, $ships_to, $sort, $min_price_cents, $max_price_cents, $page, $limit, $brand, $condition, $category, $subcategory, $free_shipping, $local_pickup, $deals, $state, $zip);
         return $response;
     }
 
@@ -6106,14 +6281,23 @@ class BuyerCatalogApi
      * @param  int $max_price_cents Highest price, in cents. (optional)
      * @param  int $page 1-indexed page. (optional, default to 1)
      * @param  int $limit Rows per page. (optional, default to 24)
+     * @param  string $brand (optional)
+     * @param  string $condition (optional)
+     * @param  string $category (optional)
+     * @param  string $subcategory (optional)
+     * @param  string $free_shipping (optional)
+     * @param  string $local_pickup (optional)
+     * @param  string $deals (optional)
+     * @param  string $state (optional)
+     * @param  string $zip (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Catalog\ListBuyerCatalogBrowseResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listBuyerCatalogBrowseWithHttpInfo($q = null, $format = null, $returns = null, $sold = null, $size = null, $color = null, $ships_to = null, $sort = null, $min_price_cents = null, $max_price_cents = null, $page = 1, $limit = 24)
+    public function listBuyerCatalogBrowseWithHttpInfo($q = null, $format = null, $returns = null, $sold = null, $size = null, $color = null, $ships_to = null, $sort = null, $min_price_cents = null, $max_price_cents = null, $page = 1, $limit = 24, $brand = null, $condition = null, $category = null, $subcategory = null, $free_shipping = null, $local_pickup = null, $deals = null, $state = null, $zip = null)
     {
-        $request = $this->listBuyerCatalogBrowseRequest($q, $format, $returns, $sold, $size, $color, $ships_to, $sort, $min_price_cents, $max_price_cents, $page, $limit);
+        $request = $this->listBuyerCatalogBrowseRequest($q, $format, $returns, $sold, $size, $color, $ships_to, $sort, $min_price_cents, $max_price_cents, $page, $limit, $brand, $condition, $category, $subcategory, $free_shipping, $local_pickup, $deals, $state, $zip);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6330,13 +6514,22 @@ class BuyerCatalogApi
      * @param  int $max_price_cents Highest price, in cents. (optional)
      * @param  int $page 1-indexed page. (optional, default to 1)
      * @param  int $limit Rows per page. (optional, default to 24)
+     * @param  string $brand (optional)
+     * @param  string $condition (optional)
+     * @param  string $category (optional)
+     * @param  string $subcategory (optional)
+     * @param  string $free_shipping (optional)
+     * @param  string $local_pickup (optional)
+     * @param  string $deals (optional)
+     * @param  string $state (optional)
+     * @param  string $zip (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listBuyerCatalogBrowseAsync($q = null, $format = null, $returns = null, $sold = null, $size = null, $color = null, $ships_to = null, $sort = null, $min_price_cents = null, $max_price_cents = null, $page = 1, $limit = 24)
+    public function listBuyerCatalogBrowseAsync($q = null, $format = null, $returns = null, $sold = null, $size = null, $color = null, $ships_to = null, $sort = null, $min_price_cents = null, $max_price_cents = null, $page = 1, $limit = 24, $brand = null, $condition = null, $category = null, $subcategory = null, $free_shipping = null, $local_pickup = null, $deals = null, $state = null, $zip = null)
     {
-        return $this->listBuyerCatalogBrowseAsyncWithHttpInfo($q, $format, $returns, $sold, $size, $color, $ships_to, $sort, $min_price_cents, $max_price_cents, $page, $limit)
+        return $this->listBuyerCatalogBrowseAsyncWithHttpInfo($q, $format, $returns, $sold, $size, $color, $ships_to, $sort, $min_price_cents, $max_price_cents, $page, $limit, $brand, $condition, $category, $subcategory, $free_shipping, $local_pickup, $deals, $state, $zip)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6361,14 +6554,23 @@ class BuyerCatalogApi
      * @param  int $max_price_cents Highest price, in cents. (optional)
      * @param  int $page 1-indexed page. (optional, default to 1)
      * @param  int $limit Rows per page. (optional, default to 24)
+     * @param  string $brand (optional)
+     * @param  string $condition (optional)
+     * @param  string $category (optional)
+     * @param  string $subcategory (optional)
+     * @param  string $free_shipping (optional)
+     * @param  string $local_pickup (optional)
+     * @param  string $deals (optional)
+     * @param  string $state (optional)
+     * @param  string $zip (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listBuyerCatalogBrowseAsyncWithHttpInfo($q = null, $format = null, $returns = null, $sold = null, $size = null, $color = null, $ships_to = null, $sort = null, $min_price_cents = null, $max_price_cents = null, $page = 1, $limit = 24)
+    public function listBuyerCatalogBrowseAsyncWithHttpInfo($q = null, $format = null, $returns = null, $sold = null, $size = null, $color = null, $ships_to = null, $sort = null, $min_price_cents = null, $max_price_cents = null, $page = 1, $limit = 24, $brand = null, $condition = null, $category = null, $subcategory = null, $free_shipping = null, $local_pickup = null, $deals = null, $state = null, $zip = null)
     {
         $returnType = '\Crossly\Buyer\Model\Catalog\ListBuyerCatalogBrowseResponse';
-        $request = $this->listBuyerCatalogBrowseRequest($q, $format, $returns, $sold, $size, $color, $ships_to, $sort, $min_price_cents, $max_price_cents, $page, $limit);
+        $request = $this->listBuyerCatalogBrowseRequest($q, $format, $returns, $sold, $size, $color, $ships_to, $sort, $min_price_cents, $max_price_cents, $page, $limit, $brand, $condition, $category, $subcategory, $free_shipping, $local_pickup, $deals, $state, $zip);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6418,11 +6620,20 @@ class BuyerCatalogApi
      * @param  int $max_price_cents Highest price, in cents. (optional)
      * @param  int $page 1-indexed page. (optional, default to 1)
      * @param  int $limit Rows per page. (optional, default to 24)
+     * @param  string $brand (optional)
+     * @param  string $condition (optional)
+     * @param  string $category (optional)
+     * @param  string $subcategory (optional)
+     * @param  string $free_shipping (optional)
+     * @param  string $local_pickup (optional)
+     * @param  string $deals (optional)
+     * @param  string $state (optional)
+     * @param  string $zip (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listBuyerCatalogBrowseRequest($q = null, $format = null, $returns = null, $sold = null, $size = null, $color = null, $ships_to = null, $sort = null, $min_price_cents = null, $max_price_cents = null, $page = 1, $limit = 24)
+    public function listBuyerCatalogBrowseRequest($q = null, $format = null, $returns = null, $sold = null, $size = null, $color = null, $ships_to = null, $sort = null, $min_price_cents = null, $max_price_cents = null, $page = 1, $limit = 24, $brand = null, $condition = null, $category = null, $subcategory = null, $free_shipping = null, $local_pickup = null, $deals = null, $state = null, $zip = null)
     {
         if ($min_price_cents !== null && $min_price_cents < 0) {
             throw new \InvalidArgumentException('invalid value for "$min_price_cents" when calling BuyerCatalogApi.listBuyerCatalogBrowse, must be bigger than or equal to 0.');
@@ -6584,6 +6795,105 @@ class BuyerCatalogApi
             }
             else {
                 $queryParams['limit'] = $limit;
+            }
+        }
+        // query params
+        if ($brand !== null) {
+            if('form' === 'form' && is_array($brand)) {
+                foreach($brand as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['brand'] = $brand;
+            }
+        }
+        // query params
+        if ($condition !== null) {
+            if('form' === 'form' && is_array($condition)) {
+                foreach($condition as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['condition'] = $condition;
+            }
+        }
+        // query params
+        if ($category !== null) {
+            if('form' === 'form' && is_array($category)) {
+                foreach($category as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['category'] = $category;
+            }
+        }
+        // query params
+        if ($subcategory !== null) {
+            if('form' === 'form' && is_array($subcategory)) {
+                foreach($subcategory as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['subcategory'] = $subcategory;
+            }
+        }
+        // query params
+        if ($free_shipping !== null) {
+            if('form' === 'form' && is_array($free_shipping)) {
+                foreach($free_shipping as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['freeShipping'] = $free_shipping;
+            }
+        }
+        // query params
+        if ($local_pickup !== null) {
+            if('form' === 'form' && is_array($local_pickup)) {
+                foreach($local_pickup as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['localPickup'] = $local_pickup;
+            }
+        }
+        // query params
+        if ($deals !== null) {
+            if('form' === 'form' && is_array($deals)) {
+                foreach($deals as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['deals'] = $deals;
+            }
+        }
+        // query params
+        if ($state !== null) {
+            if('form' === 'form' && is_array($state)) {
+                foreach($state as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['state'] = $state;
+            }
+        }
+        // query params
+        if ($zip !== null) {
+            if('form' === 'form' && is_array($zip)) {
+                foreach($zip as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['zip'] = $zip;
             }
         }
 
@@ -7051,14 +7361,26 @@ class BuyerCatalogApi
      *
      * Search the Crossly catalogue.
      *
+     * @param  string $q q (optional)
+     * @param  string $brand brand (optional)
+     * @param  string $category category (optional)
+     * @param  string $condition condition (optional)
+     * @param  string $seller seller (optional)
+     * @param  float $min_price_cents min_price_cents (optional)
+     * @param  float $max_price_cents max_price_cents (optional)
+     * @param  string $listed_after listed_after (optional)
+     * @param  string $in_stock_only in_stock_only (optional)
+     * @param  string $sort sort (optional)
+     * @param  float $limit limit (optional)
+     * @param  string $cursor cursor (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Catalog\ListBuyerCatalogSearchResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function listBuyerCatalogSearch()
+    public function listBuyerCatalogSearch($q = null, $brand = null, $category = null, $condition = null, $seller = null, $min_price_cents = null, $max_price_cents = null, $listed_after = null, $in_stock_only = null, $sort = null, $limit = null, $cursor = null)
     {
-        list($response) = $this->listBuyerCatalogSearchWithHttpInfo();
+        list($response) = $this->listBuyerCatalogSearchWithHttpInfo($q, $brand, $category, $condition, $seller, $min_price_cents, $max_price_cents, $listed_after, $in_stock_only, $sort, $limit, $cursor);
         return $response;
     }
 
@@ -7067,14 +7389,26 @@ class BuyerCatalogApi
      *
      * Search the Crossly catalogue.
      *
+     * @param  string $q (optional)
+     * @param  string $brand (optional)
+     * @param  string $category (optional)
+     * @param  string $condition (optional)
+     * @param  string $seller (optional)
+     * @param  float $min_price_cents (optional)
+     * @param  float $max_price_cents (optional)
+     * @param  string $listed_after (optional)
+     * @param  string $in_stock_only (optional)
+     * @param  string $sort (optional)
+     * @param  float $limit (optional)
+     * @param  string $cursor (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Catalog\ListBuyerCatalogSearchResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listBuyerCatalogSearchWithHttpInfo()
+    public function listBuyerCatalogSearchWithHttpInfo($q = null, $brand = null, $category = null, $condition = null, $seller = null, $min_price_cents = null, $max_price_cents = null, $listed_after = null, $in_stock_only = null, $sort = null, $limit = null, $cursor = null)
     {
-        $request = $this->listBuyerCatalogSearchRequest();
+        $request = $this->listBuyerCatalogSearchRequest($q, $brand, $category, $condition, $seller, $min_price_cents, $max_price_cents, $listed_after, $in_stock_only, $sort, $limit, $cursor);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7279,13 +7613,25 @@ class BuyerCatalogApi
      *
      * Search the Crossly catalogue.
      *
+     * @param  string $q (optional)
+     * @param  string $brand (optional)
+     * @param  string $category (optional)
+     * @param  string $condition (optional)
+     * @param  string $seller (optional)
+     * @param  float $min_price_cents (optional)
+     * @param  float $max_price_cents (optional)
+     * @param  string $listed_after (optional)
+     * @param  string $in_stock_only (optional)
+     * @param  string $sort (optional)
+     * @param  float $limit (optional)
+     * @param  string $cursor (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listBuyerCatalogSearchAsync()
+    public function listBuyerCatalogSearchAsync($q = null, $brand = null, $category = null, $condition = null, $seller = null, $min_price_cents = null, $max_price_cents = null, $listed_after = null, $in_stock_only = null, $sort = null, $limit = null, $cursor = null)
     {
-        return $this->listBuyerCatalogSearchAsyncWithHttpInfo()
+        return $this->listBuyerCatalogSearchAsyncWithHttpInfo($q, $brand, $category, $condition, $seller, $min_price_cents, $max_price_cents, $listed_after, $in_stock_only, $sort, $limit, $cursor)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7298,14 +7644,26 @@ class BuyerCatalogApi
      *
      * Search the Crossly catalogue.
      *
+     * @param  string $q (optional)
+     * @param  string $brand (optional)
+     * @param  string $category (optional)
+     * @param  string $condition (optional)
+     * @param  string $seller (optional)
+     * @param  float $min_price_cents (optional)
+     * @param  float $max_price_cents (optional)
+     * @param  string $listed_after (optional)
+     * @param  string $in_stock_only (optional)
+     * @param  string $sort (optional)
+     * @param  float $limit (optional)
+     * @param  string $cursor (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listBuyerCatalogSearchAsyncWithHttpInfo()
+    public function listBuyerCatalogSearchAsyncWithHttpInfo($q = null, $brand = null, $category = null, $condition = null, $seller = null, $min_price_cents = null, $max_price_cents = null, $listed_after = null, $in_stock_only = null, $sort = null, $limit = null, $cursor = null)
     {
         $returnType = '\Crossly\Buyer\Model\Catalog\ListBuyerCatalogSearchResponse';
-        $request = $this->listBuyerCatalogSearchRequest();
+        $request = $this->listBuyerCatalogSearchRequest($q, $brand, $category, $condition, $seller, $min_price_cents, $max_price_cents, $listed_after, $in_stock_only, $sort, $limit, $cursor);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7343,11 +7701,23 @@ class BuyerCatalogApi
     /**
      * Create request for operation 'listBuyerCatalogSearch'
      *
+     * @param  string $q (optional)
+     * @param  string $brand (optional)
+     * @param  string $category (optional)
+     * @param  string $condition (optional)
+     * @param  string $seller (optional)
+     * @param  float $min_price_cents (optional)
+     * @param  float $max_price_cents (optional)
+     * @param  string $listed_after (optional)
+     * @param  string $in_stock_only (optional)
+     * @param  string $sort (optional)
+     * @param  float $limit (optional)
+     * @param  string $cursor (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listBuyerCatalogSearchRequest()
+    public function listBuyerCatalogSearchRequest($q = null, $brand = null, $category = null, $condition = null, $seller = null, $min_price_cents = null, $max_price_cents = null, $listed_after = null, $in_stock_only = null, $sort = null, $limit = null, $cursor = null)
     {
 
         $resourcePath = '/v1/buyer/catalog/search';
@@ -7357,6 +7727,138 @@ class BuyerCatalogApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($q !== null) {
+            if('form' === 'form' && is_array($q)) {
+                foreach($q as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['q'] = $q;
+            }
+        }
+        // query params
+        if ($brand !== null) {
+            if('form' === 'form' && is_array($brand)) {
+                foreach($brand as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['brand'] = $brand;
+            }
+        }
+        // query params
+        if ($category !== null) {
+            if('form' === 'form' && is_array($category)) {
+                foreach($category as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['category'] = $category;
+            }
+        }
+        // query params
+        if ($condition !== null) {
+            if('form' === 'form' && is_array($condition)) {
+                foreach($condition as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['condition'] = $condition;
+            }
+        }
+        // query params
+        if ($seller !== null) {
+            if('form' === 'form' && is_array($seller)) {
+                foreach($seller as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['seller'] = $seller;
+            }
+        }
+        // query params
+        if ($min_price_cents !== null) {
+            if('form' === 'form' && is_array($min_price_cents)) {
+                foreach($min_price_cents as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['minPriceCents'] = $min_price_cents;
+            }
+        }
+        // query params
+        if ($max_price_cents !== null) {
+            if('form' === 'form' && is_array($max_price_cents)) {
+                foreach($max_price_cents as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['maxPriceCents'] = $max_price_cents;
+            }
+        }
+        // query params
+        if ($listed_after !== null) {
+            if('form' === 'form' && is_array($listed_after)) {
+                foreach($listed_after as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['listedAfter'] = $listed_after;
+            }
+        }
+        // query params
+        if ($in_stock_only !== null) {
+            if('form' === 'form' && is_array($in_stock_only)) {
+                foreach($in_stock_only as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['inStockOnly'] = $in_stock_only;
+            }
+        }
+        // query params
+        if ($sort !== null) {
+            if('form' === 'form' && is_array($sort)) {
+                foreach($sort as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['sort'] = $sort;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
+        // query params
+        if ($cursor !== null) {
+            if('form' === 'form' && is_array($cursor)) {
+                foreach($cursor as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['cursor'] = $cursor;
+            }
+        }
 
 
 

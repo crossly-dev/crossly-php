@@ -268,8 +268,8 @@ class ListVaultMarketAgentDraftsItem implements ModelInterface, ArrayAccess, \Js
     const FUNDING_VAULT = 'vault';
     const FUNDING_CARD = 'card';
     const FUNDING_CUSTODIAN = 'custodian';
-    const STATUS_CANCELLED = 'cancelled';
     const STATUS_EXPIRED = 'expired';
+    const STATUS_CANCELLED = 'cancelled';
     const STATUS_DRAFTED = 'drafted';
     const STATUS_REJECTED = 'rejected';
     const STATUS_PLACING = 'placing';
@@ -310,8 +310,8 @@ class ListVaultMarketAgentDraftsItem implements ModelInterface, ArrayAccess, \Js
     public function getStatusAllowableValues()
     {
         return [
-            self::STATUS_CANCELLED,
             self::STATUS_EXPIRED,
+            self::STATUS_CANCELLED,
             self::STATUS_DRAFTED,
             self::STATUS_REJECTED,
             self::STATUS_PLACING,

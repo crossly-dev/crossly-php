@@ -178,10 +178,10 @@ class UpdateShowroom2ResponseResults implements ModelInterface, ArrayAccess, \Js
         return self::$openAPIModelName;
     }
 
-    const OP_MOVE = 'move';
-    const OP_REMOVE = 'remove';
     const OP_SORT = 'sort';
     const OP_FILL = 'fill';
+    const OP_MOVE = 'move';
+    const OP_REMOVE = 'remove';
     const OP_PLACE = 'place';
     const OP_CLEAR = 'clear';
     const OP_ADD_FIXTURE = 'add_fixture';
@@ -198,10 +198,10 @@ class UpdateShowroom2ResponseResults implements ModelInterface, ArrayAccess, \Js
     public function getOpAllowableValues()
     {
         return [
-            self::OP_MOVE,
-            self::OP_REMOVE,
             self::OP_SORT,
             self::OP_FILL,
+            self::OP_MOVE,
+            self::OP_REMOVE,
             self::OP_PLACE,
             self::OP_CLEAR,
             self::OP_ADD_FIXTURE,

@@ -11,7 +11,7 @@ Method | HTTP request | Description
 ## `createSaleBulkDelete()`
 
 ```php
-createSaleBulkDelete(): \Crossly\Model\Common\CreateSaleBulkDeleteResponse
+createSaleBulkDelete($create_listing_by_id_request): \Crossly\Model\Common\CreateSaleBulkDeleteResponse
 ```
 
 Bulk soft-delete sales rows.
@@ -33,9 +33,10 @@ $apiInstance = new Crossly\Api\SalesApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_by_id_request = new \Crossly\Model\Listing\CreateListingByIdRequest(); // \Crossly\Model\Listing\CreateListingByIdRequest
 
 try {
-    $result = $apiInstance->createSaleBulkDelete();
+    $result = $apiInstance->createSaleBulkDelete($create_listing_by_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SalesApi->createSaleBulkDelete: ', $e->getMessage(), PHP_EOL;
@@ -44,7 +45,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_by_id_request** | **\Crossly\Model\Listing\CreateListingByIdRequest**|  |
 
 ### Return type
 
@@ -56,7 +59,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -65,7 +68,7 @@ This endpoint does not need any parameter.
 ## `listSales()`
 
 ```php
-listSales(): \Crossly\Model\Common\ListSalesResponse
+listSales($page, $limit): \Crossly\Model\Common\ListSalesResponse
 ```
 
 List sales (each unique sale event).
@@ -87,9 +90,11 @@ $apiInstance = new Crossly\Api\SalesApi(
     new GuzzleHttp\Client(),
     $config
 );
+$page = 1; // int
+$limit = 25; // int
 
 try {
-    $result = $apiInstance->listSales();
+    $result = $apiInstance->listSales($page, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SalesApi->listSales: ', $e->getMessage(), PHP_EOL;
@@ -98,7 +103,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **int**|  | [optional] [default to 1]
+ **limit** | **int**|  | [optional] [default to 25]
 
 ### Return type
 

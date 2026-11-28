@@ -121,14 +121,15 @@ class WorldsGalleryApi
      * Add an uploaded screenshot or video (your own upload&#39;s publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game&#39;s page once approved.
      *
      * @param  string $experience_id experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceGalleryRequest $create_world_experience_gallery_request create_world_experience_gallery_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WorldExperienceGalleryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldExperienceGallery($experience_id)
+    public function createWorldExperienceGallery($experience_id, $create_world_experience_gallery_request = null)
     {
-        list($response) = $this->createWorldExperienceGalleryWithHttpInfo($experience_id);
+        list($response) = $this->createWorldExperienceGalleryWithHttpInfo($experience_id, $create_world_experience_gallery_request);
         return $response;
     }
 
@@ -138,14 +139,15 @@ class WorldsGalleryApi
      * Add an uploaded screenshot or video (your own upload&#39;s publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game&#39;s page once approved.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceGalleryRequest $create_world_experience_gallery_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WorldExperienceGalleryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldExperienceGalleryWithHttpInfo($experience_id)
+    public function createWorldExperienceGalleryWithHttpInfo($experience_id, $create_world_experience_gallery_request = null)
     {
-        $request = $this->createWorldExperienceGalleryRequest($experience_id);
+        $request = $this->createWorldExperienceGalleryRequest($experience_id, $create_world_experience_gallery_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -351,13 +353,14 @@ class WorldsGalleryApi
      * Add an uploaded screenshot or video (your own upload&#39;s publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game&#39;s page once approved.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceGalleryRequest $create_world_experience_gallery_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperienceGalleryAsync($experience_id)
+    public function createWorldExperienceGalleryAsync($experience_id, $create_world_experience_gallery_request = null)
     {
-        return $this->createWorldExperienceGalleryAsyncWithHttpInfo($experience_id)
+        return $this->createWorldExperienceGalleryAsyncWithHttpInfo($experience_id, $create_world_experience_gallery_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -371,14 +374,15 @@ class WorldsGalleryApi
      * Add an uploaded screenshot or video (your own upload&#39;s publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game&#39;s page once approved.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceGalleryRequest $create_world_experience_gallery_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperienceGalleryAsyncWithHttpInfo($experience_id)
+    public function createWorldExperienceGalleryAsyncWithHttpInfo($experience_id, $create_world_experience_gallery_request = null)
     {
         $returnType = '\Crossly\Model\Common\WorldExperienceGalleryResponse';
-        $request = $this->createWorldExperienceGalleryRequest($experience_id);
+        $request = $this->createWorldExperienceGalleryRequest($experience_id, $create_world_experience_gallery_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -417,11 +421,12 @@ class WorldsGalleryApi
      * Create request for operation 'createWorldExperienceGallery'
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceGalleryRequest $create_world_experience_gallery_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldExperienceGalleryRequest($experience_id)
+    public function createWorldExperienceGalleryRequest($experience_id, $create_world_experience_gallery_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -456,12 +461,18 @@ class WorldsGalleryApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_experience_gallery_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_experience_gallery_request));
+            } else {
+                $httpBody = $create_world_experience_gallery_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -516,14 +527,15 @@ class WorldsGalleryApi
      * A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
      *
      * @param  string $experience_id experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceGalleryUploadUrlRequest $create_world_experience_gallery_upload_url_request create_world_experience_gallery_upload_url_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldExperienceGalleryUploadUrlResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldExperienceGalleryUploadUrl($experience_id)
+    public function createWorldExperienceGalleryUploadUrl($experience_id, $create_world_experience_gallery_upload_url_request = null)
     {
-        list($response) = $this->createWorldExperienceGalleryUploadUrlWithHttpInfo($experience_id);
+        list($response) = $this->createWorldExperienceGalleryUploadUrlWithHttpInfo($experience_id, $create_world_experience_gallery_upload_url_request);
         return $response;
     }
 
@@ -533,14 +545,15 @@ class WorldsGalleryApi
      * A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceGalleryUploadUrlRequest $create_world_experience_gallery_upload_url_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldExperienceGalleryUploadUrlResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldExperienceGalleryUploadUrlWithHttpInfo($experience_id)
+    public function createWorldExperienceGalleryUploadUrlWithHttpInfo($experience_id, $create_world_experience_gallery_upload_url_request = null)
     {
-        $request = $this->createWorldExperienceGalleryUploadUrlRequest($experience_id);
+        $request = $this->createWorldExperienceGalleryUploadUrlRequest($experience_id, $create_world_experience_gallery_upload_url_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -746,13 +759,14 @@ class WorldsGalleryApi
      * A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceGalleryUploadUrlRequest $create_world_experience_gallery_upload_url_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperienceGalleryUploadUrlAsync($experience_id)
+    public function createWorldExperienceGalleryUploadUrlAsync($experience_id, $create_world_experience_gallery_upload_url_request = null)
     {
-        return $this->createWorldExperienceGalleryUploadUrlAsyncWithHttpInfo($experience_id)
+        return $this->createWorldExperienceGalleryUploadUrlAsyncWithHttpInfo($experience_id, $create_world_experience_gallery_upload_url_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -766,14 +780,15 @@ class WorldsGalleryApi
      * A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceGalleryUploadUrlRequest $create_world_experience_gallery_upload_url_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperienceGalleryUploadUrlAsyncWithHttpInfo($experience_id)
+    public function createWorldExperienceGalleryUploadUrlAsyncWithHttpInfo($experience_id, $create_world_experience_gallery_upload_url_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldExperienceGalleryUploadUrlResponse';
-        $request = $this->createWorldExperienceGalleryUploadUrlRequest($experience_id);
+        $request = $this->createWorldExperienceGalleryUploadUrlRequest($experience_id, $create_world_experience_gallery_upload_url_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -812,11 +827,12 @@ class WorldsGalleryApi
      * Create request for operation 'createWorldExperienceGalleryUploadUrl'
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceGalleryUploadUrlRequest $create_world_experience_gallery_upload_url_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldExperienceGalleryUploadUrlRequest($experience_id)
+    public function createWorldExperienceGalleryUploadUrlRequest($experience_id, $create_world_experience_gallery_upload_url_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -851,12 +867,18 @@ class WorldsGalleryApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_experience_gallery_upload_url_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_experience_gallery_upload_url_request));
+            } else {
+                $httpBody = $create_world_experience_gallery_upload_url_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1721,14 +1743,15 @@ class WorldsGalleryApi
      *
      * @param  string $experience_id experience_id (required)
      * @param  string $media_id media_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceGalleryRequest $update_world_experience_gallery_request update_world_experience_gallery_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WorldExperienceGalleryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldExperienceGallery($experience_id, $media_id)
+    public function updateWorldExperienceGallery($experience_id, $media_id, $update_world_experience_gallery_request = null)
     {
-        list($response) = $this->updateWorldExperienceGalleryWithHttpInfo($experience_id, $media_id);
+        list($response) = $this->updateWorldExperienceGalleryWithHttpInfo($experience_id, $media_id, $update_world_experience_gallery_request);
         return $response;
     }
 
@@ -1739,14 +1762,15 @@ class WorldsGalleryApi
      *
      * @param  string $experience_id (required)
      * @param  string $media_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceGalleryRequest $update_world_experience_gallery_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WorldExperienceGalleryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldExperienceGalleryWithHttpInfo($experience_id, $media_id)
+    public function updateWorldExperienceGalleryWithHttpInfo($experience_id, $media_id, $update_world_experience_gallery_request = null)
     {
-        $request = $this->updateWorldExperienceGalleryRequest($experience_id, $media_id);
+        $request = $this->updateWorldExperienceGalleryRequest($experience_id, $media_id, $update_world_experience_gallery_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1953,13 +1977,14 @@ class WorldsGalleryApi
      *
      * @param  string $experience_id (required)
      * @param  string $media_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceGalleryRequest $update_world_experience_gallery_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceGalleryAsync($experience_id, $media_id)
+    public function updateWorldExperienceGalleryAsync($experience_id, $media_id, $update_world_experience_gallery_request = null)
     {
-        return $this->updateWorldExperienceGalleryAsyncWithHttpInfo($experience_id, $media_id)
+        return $this->updateWorldExperienceGalleryAsyncWithHttpInfo($experience_id, $media_id, $update_world_experience_gallery_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1974,14 +1999,15 @@ class WorldsGalleryApi
      *
      * @param  string $experience_id (required)
      * @param  string $media_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceGalleryRequest $update_world_experience_gallery_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceGalleryAsyncWithHttpInfo($experience_id, $media_id)
+    public function updateWorldExperienceGalleryAsyncWithHttpInfo($experience_id, $media_id, $update_world_experience_gallery_request = null)
     {
         $returnType = '\Crossly\Model\Common\WorldExperienceGalleryResponse';
-        $request = $this->updateWorldExperienceGalleryRequest($experience_id, $media_id);
+        $request = $this->updateWorldExperienceGalleryRequest($experience_id, $media_id, $update_world_experience_gallery_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2021,11 +2047,12 @@ class WorldsGalleryApi
      *
      * @param  string $experience_id (required)
      * @param  string $media_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceGalleryRequest $update_world_experience_gallery_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldExperienceGalleryRequest($experience_id, $media_id)
+    public function updateWorldExperienceGalleryRequest($experience_id, $media_id, $update_world_experience_gallery_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -2074,12 +2101,18 @@ class WorldsGalleryApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_experience_gallery_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_experience_gallery_request));
+            } else {
+                $httpBody = $update_world_experience_gallery_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2134,14 +2167,15 @@ class WorldsGalleryApi
      * Set the order on the game&#39;s page: the ids you list first, the rest after in their current order.
      *
      * @param  string $experience_id experience_id (required)
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request create_listing_by_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\UpdateWorldExperienceGalleryRoleResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldExperienceGalleryOrder($experience_id)
+    public function updateWorldExperienceGalleryOrder($experience_id, $create_listing_by_id_request = null)
     {
-        list($response) = $this->updateWorldExperienceGalleryOrderWithHttpInfo($experience_id);
+        list($response) = $this->updateWorldExperienceGalleryOrderWithHttpInfo($experience_id, $create_listing_by_id_request);
         return $response;
     }
 
@@ -2151,14 +2185,15 @@ class WorldsGalleryApi
      * Set the order on the game&#39;s page: the ids you list first, the rest after in their current order.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\UpdateWorldExperienceGalleryRoleResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldExperienceGalleryOrderWithHttpInfo($experience_id)
+    public function updateWorldExperienceGalleryOrderWithHttpInfo($experience_id, $create_listing_by_id_request = null)
     {
-        $request = $this->updateWorldExperienceGalleryOrderRequest($experience_id);
+        $request = $this->updateWorldExperienceGalleryOrderRequest($experience_id, $create_listing_by_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2364,13 +2399,14 @@ class WorldsGalleryApi
      * Set the order on the game&#39;s page: the ids you list first, the rest after in their current order.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceGalleryOrderAsync($experience_id)
+    public function updateWorldExperienceGalleryOrderAsync($experience_id, $create_listing_by_id_request = null)
     {
-        return $this->updateWorldExperienceGalleryOrderAsyncWithHttpInfo($experience_id)
+        return $this->updateWorldExperienceGalleryOrderAsyncWithHttpInfo($experience_id, $create_listing_by_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2384,14 +2420,15 @@ class WorldsGalleryApi
      * Set the order on the game&#39;s page: the ids you list first, the rest after in their current order.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceGalleryOrderAsyncWithHttpInfo($experience_id)
+    public function updateWorldExperienceGalleryOrderAsyncWithHttpInfo($experience_id, $create_listing_by_id_request = null)
     {
         $returnType = '\Crossly\Model\World\UpdateWorldExperienceGalleryRoleResponse';
-        $request = $this->updateWorldExperienceGalleryOrderRequest($experience_id);
+        $request = $this->updateWorldExperienceGalleryOrderRequest($experience_id, $create_listing_by_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2430,11 +2467,12 @@ class WorldsGalleryApi
      * Create request for operation 'updateWorldExperienceGalleryOrder'
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldExperienceGalleryOrderRequest($experience_id)
+    public function updateWorldExperienceGalleryOrderRequest($experience_id, $create_listing_by_id_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -2469,12 +2507,18 @@ class WorldsGalleryApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_by_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_by_id_request));
+            } else {
+                $httpBody = $create_listing_by_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2530,14 +2574,15 @@ class WorldsGalleryApi
      *
      * @param  string $experience_id experience_id (required)
      * @param  string $media_id media_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceGalleryRoleRequest $update_world_experience_gallery_role_request update_world_experience_gallery_role_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\UpdateWorldExperienceGalleryRoleResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldExperienceGalleryRole($experience_id, $media_id)
+    public function updateWorldExperienceGalleryRole($experience_id, $media_id, $update_world_experience_gallery_role_request = null)
     {
-        list($response) = $this->updateWorldExperienceGalleryRoleWithHttpInfo($experience_id, $media_id);
+        list($response) = $this->updateWorldExperienceGalleryRoleWithHttpInfo($experience_id, $media_id, $update_world_experience_gallery_role_request);
         return $response;
     }
 
@@ -2548,14 +2593,15 @@ class WorldsGalleryApi
      *
      * @param  string $experience_id (required)
      * @param  string $media_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceGalleryRoleRequest $update_world_experience_gallery_role_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\UpdateWorldExperienceGalleryRoleResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldExperienceGalleryRoleWithHttpInfo($experience_id, $media_id)
+    public function updateWorldExperienceGalleryRoleWithHttpInfo($experience_id, $media_id, $update_world_experience_gallery_role_request = null)
     {
-        $request = $this->updateWorldExperienceGalleryRoleRequest($experience_id, $media_id);
+        $request = $this->updateWorldExperienceGalleryRoleRequest($experience_id, $media_id, $update_world_experience_gallery_role_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2762,13 +2808,14 @@ class WorldsGalleryApi
      *
      * @param  string $experience_id (required)
      * @param  string $media_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceGalleryRoleRequest $update_world_experience_gallery_role_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceGalleryRoleAsync($experience_id, $media_id)
+    public function updateWorldExperienceGalleryRoleAsync($experience_id, $media_id, $update_world_experience_gallery_role_request = null)
     {
-        return $this->updateWorldExperienceGalleryRoleAsyncWithHttpInfo($experience_id, $media_id)
+        return $this->updateWorldExperienceGalleryRoleAsyncWithHttpInfo($experience_id, $media_id, $update_world_experience_gallery_role_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2783,14 +2830,15 @@ class WorldsGalleryApi
      *
      * @param  string $experience_id (required)
      * @param  string $media_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceGalleryRoleRequest $update_world_experience_gallery_role_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceGalleryRoleAsyncWithHttpInfo($experience_id, $media_id)
+    public function updateWorldExperienceGalleryRoleAsyncWithHttpInfo($experience_id, $media_id, $update_world_experience_gallery_role_request = null)
     {
         $returnType = '\Crossly\Model\World\UpdateWorldExperienceGalleryRoleResponse';
-        $request = $this->updateWorldExperienceGalleryRoleRequest($experience_id, $media_id);
+        $request = $this->updateWorldExperienceGalleryRoleRequest($experience_id, $media_id, $update_world_experience_gallery_role_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2830,11 +2878,12 @@ class WorldsGalleryApi
      *
      * @param  string $experience_id (required)
      * @param  string $media_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceGalleryRoleRequest $update_world_experience_gallery_role_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldExperienceGalleryRoleRequest($experience_id, $media_id)
+    public function updateWorldExperienceGalleryRoleRequest($experience_id, $media_id, $update_world_experience_gallery_role_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -2883,12 +2932,18 @@ class WorldsGalleryApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_experience_gallery_role_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_experience_gallery_role_request));
+            } else {
+                $httpBody = $update_world_experience_gallery_role_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2943,14 +2998,15 @@ class WorldsGalleryApi
      * Set the game&#39;s trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
      *
      * @param  string $experience_id experience_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceGalleryTrailerUrlRequest $update_world_experience_gallery_trailer_url_request update_world_experience_gallery_trailer_url_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WorldExperienceGalleryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldExperienceGalleryTrailerUrl($experience_id)
+    public function updateWorldExperienceGalleryTrailerUrl($experience_id, $update_world_experience_gallery_trailer_url_request = null)
     {
-        list($response) = $this->updateWorldExperienceGalleryTrailerUrlWithHttpInfo($experience_id);
+        list($response) = $this->updateWorldExperienceGalleryTrailerUrlWithHttpInfo($experience_id, $update_world_experience_gallery_trailer_url_request);
         return $response;
     }
 
@@ -2960,14 +3016,15 @@ class WorldsGalleryApi
      * Set the game&#39;s trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceGalleryTrailerUrlRequest $update_world_experience_gallery_trailer_url_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WorldExperienceGalleryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldExperienceGalleryTrailerUrlWithHttpInfo($experience_id)
+    public function updateWorldExperienceGalleryTrailerUrlWithHttpInfo($experience_id, $update_world_experience_gallery_trailer_url_request = null)
     {
-        $request = $this->updateWorldExperienceGalleryTrailerUrlRequest($experience_id);
+        $request = $this->updateWorldExperienceGalleryTrailerUrlRequest($experience_id, $update_world_experience_gallery_trailer_url_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3173,13 +3230,14 @@ class WorldsGalleryApi
      * Set the game&#39;s trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceGalleryTrailerUrlRequest $update_world_experience_gallery_trailer_url_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceGalleryTrailerUrlAsync($experience_id)
+    public function updateWorldExperienceGalleryTrailerUrlAsync($experience_id, $update_world_experience_gallery_trailer_url_request = null)
     {
-        return $this->updateWorldExperienceGalleryTrailerUrlAsyncWithHttpInfo($experience_id)
+        return $this->updateWorldExperienceGalleryTrailerUrlAsyncWithHttpInfo($experience_id, $update_world_experience_gallery_trailer_url_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3193,14 +3251,15 @@ class WorldsGalleryApi
      * Set the game&#39;s trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceGalleryTrailerUrlRequest $update_world_experience_gallery_trailer_url_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceGalleryTrailerUrlAsyncWithHttpInfo($experience_id)
+    public function updateWorldExperienceGalleryTrailerUrlAsyncWithHttpInfo($experience_id, $update_world_experience_gallery_trailer_url_request = null)
     {
         $returnType = '\Crossly\Model\Common\WorldExperienceGalleryResponse';
-        $request = $this->updateWorldExperienceGalleryTrailerUrlRequest($experience_id);
+        $request = $this->updateWorldExperienceGalleryTrailerUrlRequest($experience_id, $update_world_experience_gallery_trailer_url_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3239,11 +3298,12 @@ class WorldsGalleryApi
      * Create request for operation 'updateWorldExperienceGalleryTrailerUrl'
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceGalleryTrailerUrlRequest $update_world_experience_gallery_trailer_url_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldExperienceGalleryTrailerUrlRequest($experience_id)
+    public function updateWorldExperienceGalleryTrailerUrlRequest($experience_id, $update_world_experience_gallery_trailer_url_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -3278,12 +3338,18 @@ class WorldsGalleryApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_experience_gallery_trailer_url_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_experience_gallery_trailer_url_request));
+            } else {
+                $httpBody = $update_world_experience_gallery_trailer_url_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

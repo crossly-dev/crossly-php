@@ -20,7 +20,7 @@ Method | HTTP request | Description
 ## `createMeTemplate()`
 
 ```php
-createMeTemplate(): \Crossly\Model\Me\ListMeTemplatesItem
+createMeTemplate($create_me_template_request): \Crossly\Model\Me\ListMeTemplatesItem
 ```
 
 Create a template.
@@ -42,9 +42,10 @@ $apiInstance = new Crossly\Api\TemplatesApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_me_template_request = new \Crossly\Model\Me\CreateMeTemplateRequest(); // \Crossly\Model\Me\CreateMeTemplateRequest
 
 try {
-    $result = $apiInstance->createMeTemplate();
+    $result = $apiInstance->createMeTemplate($create_me_template_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TemplatesApi->createMeTemplate: ', $e->getMessage(), PHP_EOL;
@@ -53,7 +54,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_me_template_request** | **\Crossly\Model\Me\CreateMeTemplateRequest**|  |
 
 ### Return type
 
@@ -65,7 +68,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -130,7 +133,7 @@ This endpoint does not need any parameter.
 ## `createMeTemplateRender()`
 
 ```php
-createMeTemplateRender($id): \Crossly\Model\Me\CreateMeTemplateRenderResponse
+createMeTemplateRender($id, $create_me_template_render_request): \Crossly\Model\Me\CreateMeTemplateRenderResponse
 ```
 
 Render a template's title + description against a context.
@@ -153,9 +156,10 @@ $apiInstance = new Crossly\Api\TemplatesApi(
     $config
 );
 $id = 'id_example'; // string
+$create_me_template_render_request = new \Crossly\Model\Me\CreateMeTemplateRenderRequest(); // \Crossly\Model\Me\CreateMeTemplateRenderRequest
 
 try {
-    $result = $apiInstance->createMeTemplateRender($id);
+    $result = $apiInstance->createMeTemplateRender($id, $create_me_template_render_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TemplatesApi->createMeTemplateRender: ', $e->getMessage(), PHP_EOL;
@@ -167,6 +171,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_me_template_render_request** | **\Crossly\Model\Me\CreateMeTemplateRenderRequest**|  | [optional]
 
 ### Return type
 
@@ -178,7 +183,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -187,7 +192,7 @@ Name | Type | Description  | Notes
 ## `createMeTemplateShare()`
 
 ```php
-createMeTemplateShare($id): \Crossly\Model\Me\CreateMeTemplateShareResponse
+createMeTemplateShare($id): \Crossly\Model\Common\TokenObject
 ```
 
 Mint or return an existing share token for a template.
@@ -227,7 +232,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Me\CreateMeTemplateShareResponse**
+**\Crossly\Model\Common\TokenObject**
 
 ### Authorization
 
@@ -526,7 +531,7 @@ No authorization required
 ## `listMeTemplates()`
 
 ```php
-listMeTemplates(): \Crossly\Model\Me\ListMeTemplatesResponse
+listMeTemplates($scope, $category): \Crossly\Model\Me\ListMeTemplatesResponse
 ```
 
 List the seller's templates.
@@ -548,9 +553,11 @@ $apiInstance = new Crossly\Api\TemplatesApi(
     new GuzzleHttp\Client(),
     $config
 );
+$scope = 'scope_example'; // string
+$category = 'category_example'; // string
 
 try {
-    $result = $apiInstance->listMeTemplates();
+    $result = $apiInstance->listMeTemplates($scope, $category);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TemplatesApi->listMeTemplates: ', $e->getMessage(), PHP_EOL;
@@ -559,7 +566,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **string**|  | [optional]
+ **category** | **string**|  | [optional]
 
 ### Return type
 
@@ -580,7 +590,7 @@ This endpoint does not need any parameter.
 ## `updateMeTemplate()`
 
 ```php
-updateMeTemplate($id): \Crossly\Model\Me\ListMeTemplatesItem
+updateMeTemplate($id, $create_me_template_request): \Crossly\Model\Me\ListMeTemplatesItem
 ```
 
 Patch a template.
@@ -603,9 +613,10 @@ $apiInstance = new Crossly\Api\TemplatesApi(
     $config
 );
 $id = 'id_example'; // string
+$create_me_template_request = new \Crossly\Model\Me\CreateMeTemplateRequest(); // \Crossly\Model\Me\CreateMeTemplateRequest
 
 try {
-    $result = $apiInstance->updateMeTemplate($id);
+    $result = $apiInstance->updateMeTemplate($id, $create_me_template_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TemplatesApi->updateMeTemplate: ', $e->getMessage(), PHP_EOL;
@@ -617,6 +628,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_me_template_request** | **\Crossly\Model\Me\CreateMeTemplateRequest**|  |
 
 ### Return type
 
@@ -628,7 +640,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

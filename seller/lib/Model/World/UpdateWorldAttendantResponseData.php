@@ -69,7 +69,7 @@ class UpdateWorldAttendantResponseData implements ModelInterface, ArrayAccess, \
         'enabled' => 'bool',
         'appearance' => '\Crossly\Model\World\GetWorldAttendantResponseDataAttendantAppearance',
         'personality' => '\Crossly\Model\World\GetWorldAttendantResponseDataAttendantPersonality',
-        'knowledge' => '\Crossly\Model\World\UpdateWorldAttendantResponseDataKnowledge',
+        'knowledge' => '\Crossly\Model\World\UpdateWorldAttendantRequestKnowledge',
         'languages' => '\Crossly\Model\World\UpdateWorldAttendantResponseDataLanguagesItem[]',
         'hours' => '\Crossly\Model\World\UpdateWorldAttendantResponseDataHours',
         'allowed_actions' => '\Crossly\Model\World\GetWorldAttendantResponseDataAttendantAllowedActions',
@@ -575,7 +575,7 @@ class UpdateWorldAttendantResponseData implements ModelInterface, ArrayAccess, \
     /**
      * Gets knowledge
      *
-     * @return \Crossly\Model\World\UpdateWorldAttendantResponseDataKnowledge
+     * @return \Crossly\Model\World\UpdateWorldAttendantRequestKnowledge
      */
     public function getKnowledge()
     {
@@ -585,7 +585,7 @@ class UpdateWorldAttendantResponseData implements ModelInterface, ArrayAccess, \
     /**
      * Sets knowledge
      *
-     * @param \Crossly\Model\World\UpdateWorldAttendantResponseDataKnowledge $knowledge knowledge
+     * @param \Crossly\Model\World\UpdateWorldAttendantRequestKnowledge $knowledge knowledge
      *
      * @return self
      */

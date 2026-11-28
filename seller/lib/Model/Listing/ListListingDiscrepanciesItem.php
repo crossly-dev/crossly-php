@@ -67,9 +67,9 @@ class ListListingDiscrepanciesItem implements ModelInterface, ArrayAccess, \Json
         'platform' => 'string',
         'account_slot' => 'float',
         'marketplace_id' => 'string',
-        'last_error' => 'string',
         'source' => 'string',
         'listing_id' => 'string',
+        'last_error' => 'string',
         'field' => 'string',
         'our_value' => 'string',
         'remote_value' => 'string',
@@ -94,9 +94,9 @@ class ListListingDiscrepanciesItem implements ModelInterface, ArrayAccess, \Json
         'platform' => null,
         'account_slot' => null,
         'marketplace_id' => null,
-        'last_error' => null,
         'source' => null,
         'listing_id' => null,
+        'last_error' => null,
         'field' => null,
         'our_value' => null,
         'remote_value' => null,
@@ -140,9 +140,9 @@ class ListListingDiscrepanciesItem implements ModelInterface, ArrayAccess, \Json
         'platform' => 'platform',
         'account_slot' => 'accountSlot',
         'marketplace_id' => 'marketplaceId',
-        'last_error' => 'lastError',
         'source' => 'source',
         'listing_id' => 'listingId',
+        'last_error' => 'lastError',
         'field' => 'field',
         'our_value' => 'ourValue',
         'remote_value' => 'remoteValue',
@@ -165,9 +165,9 @@ class ListListingDiscrepanciesItem implements ModelInterface, ArrayAccess, \Json
         'platform' => 'setPlatform',
         'account_slot' => 'setAccountSlot',
         'marketplace_id' => 'setMarketplaceId',
-        'last_error' => 'setLastError',
         'source' => 'setSource',
         'listing_id' => 'setListingId',
+        'last_error' => 'setLastError',
         'field' => 'setField',
         'our_value' => 'setOurValue',
         'remote_value' => 'setRemoteValue',
@@ -190,9 +190,9 @@ class ListListingDiscrepanciesItem implements ModelInterface, ArrayAccess, \Json
         'platform' => 'getPlatform',
         'account_slot' => 'getAccountSlot',
         'marketplace_id' => 'getMarketplaceId',
-        'last_error' => 'getLastError',
         'source' => 'getSource',
         'listing_id' => 'getListingId',
+        'last_error' => 'getLastError',
         'field' => 'getField',
         'our_value' => 'getOurValue',
         'remote_value' => 'getRemoteValue',
@@ -266,9 +266,9 @@ class ListListingDiscrepanciesItem implements ModelInterface, ArrayAccess, \Json
         $this->container['platform'] = $data['platform'] ?? null;
         $this->container['account_slot'] = $data['account_slot'] ?? null;
         $this->container['marketplace_id'] = $data['marketplace_id'] ?? null;
-        $this->container['last_error'] = $data['last_error'] ?? null;
         $this->container['source'] = $data['source'] ?? null;
         $this->container['listing_id'] = $data['listing_id'] ?? null;
+        $this->container['last_error'] = $data['last_error'] ?? null;
         $this->container['field'] = $data['field'] ?? null;
         $this->container['our_value'] = $data['our_value'] ?? null;
         $this->container['remote_value'] = $data['remote_value'] ?? null;
@@ -507,30 +507,6 @@ class ListListingDiscrepanciesItem implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
-     * Gets last_error
-     *
-     * @return string|null
-     */
-    public function getLastError()
-    {
-        return $this->container['last_error'];
-    }
-
-    /**
-     * Sets last_error
-     *
-     * @param string|null $last_error last_error
-     *
-     * @return self
-     */
-    public function setLastError($last_error)
-    {
-        $this->container['last_error'] = $last_error;
-
-        return $this;
-    }
-
-    /**
      * Gets source
      *
      * @return string
@@ -574,6 +550,30 @@ class ListListingDiscrepanciesItem implements ModelInterface, ArrayAccess, \Json
     public function setListingId($listing_id)
     {
         $this->container['listing_id'] = $listing_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_error
+     *
+     * @return string|null
+     */
+    public function getLastError()
+    {
+        return $this->container['last_error'];
+    }
+
+    /**
+     * Sets last_error
+     *
+     * @param string|null $last_error last_error
+     *
+     * @return self
+     */
+    public function setLastError($last_error)
+    {
+        $this->container['last_error'] = $last_error;
 
         return $this;
     }

@@ -60,10 +60,10 @@ class CreateActionLogSearchTranslateResponse implements ModelInterface, ArrayAcc
       * @var string[]
       */
     protected static $openAPITypes = [
-        'q' => 'mixed',
+        'q' => 'string',
         'explanation' => 'string',
         'assumptions' => 'string[]',
-        'error' => 'mixed'
+        'error' => 'string'
     ];
 
     /**
@@ -239,7 +239,7 @@ class CreateActionLogSearchTranslateResponse implements ModelInterface, ArrayAcc
     /**
      * Gets q
      *
-     * @return mixed
+     * @return string
      */
     public function getQ()
     {
@@ -249,7 +249,7 @@ class CreateActionLogSearchTranslateResponse implements ModelInterface, ArrayAcc
     /**
      * Sets q
      *
-     * @param mixed $q The search for the list filter `q`; null when none parsed.
+     * @param string $q The search for the list filter `q`; null when none parsed.
      *
      * @return self
      */
@@ -311,7 +311,7 @@ class CreateActionLogSearchTranslateResponse implements ModelInterface, ArrayAcc
     /**
      * Gets error
      *
-     * @return mixed
+     * @return string
      */
     public function getError()
     {
@@ -321,7 +321,7 @@ class CreateActionLogSearchTranslateResponse implements ModelInterface, ArrayAcc
     /**
      * Sets error
      *
-     * @param mixed $error Why there is no `q`, when there is none.
+     * @param string $error Why there is no `q`, when there is none.
      *
      * @return self
      */

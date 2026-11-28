@@ -63,7 +63,7 @@ class ListAutomaticDiscountsItem implements ModelInterface, ArrayAccess, \JsonSe
         'id' => 'string',
         'name' => 'string',
         'kind' => 'string',
-        'tiers' => '\Crossly\Model\Automatic\ListAutomaticDiscountsItemTiers[]',
+        'tiers' => '\Crossly\Model\Common\MinQtyPercentBps[]',
         'applies_to' => '\Crossly\Model\Automatic\ListAutomaticDiscountsItemAppliesTo',
         'exclusions' => '\Crossly\Model\Automatic\ListAutomaticDiscountsItemExclusions',
         'channels' => '\Crossly\Model\Automatic\ListAutomaticDiscountsItemChannelsItem[]',
@@ -417,7 +417,7 @@ class ListAutomaticDiscountsItem implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets tiers
      *
-     * @return \Crossly\Model\Automatic\ListAutomaticDiscountsItemTiers[]
+     * @return \Crossly\Model\Common\MinQtyPercentBps[]
      */
     public function getTiers()
     {
@@ -427,7 +427,7 @@ class ListAutomaticDiscountsItem implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets tiers
      *
-     * @param \Crossly\Model\Automatic\ListAutomaticDiscountsItemTiers[] $tiers tiers
+     * @param \Crossly\Model\Common\MinQtyPercentBps[] $tiers tiers
      *
      * @return self
      */

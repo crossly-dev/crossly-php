@@ -60,7 +60,7 @@ class GetAnalyticDashboardResponseSellThroughCohort implements ModelInterface, A
       * @var string[]
       */
     protected static $openAPITypes = [
-        'window' => '\Crossly\Model\Common\FromTo2',
+        'window' => '\Crossly\Model\Listing\CreateListingTagRenameRequest',
         'maturity_days' => 'float',
         'rate' => 'float',
         'sold' => 'float',
@@ -269,7 +269,7 @@ class GetAnalyticDashboardResponseSellThroughCohort implements ModelInterface, A
     /**
      * Gets window
      *
-     * @return \Crossly\Model\Common\FromTo2
+     * @return \Crossly\Model\Listing\CreateListingTagRenameRequest
      */
     public function getWindow()
     {
@@ -279,7 +279,7 @@ class GetAnalyticDashboardResponseSellThroughCohort implements ModelInterface, A
     /**
      * Sets window
      *
-     * @param \Crossly\Model\Common\FromTo2 $window window
+     * @param \Crossly\Model\Listing\CreateListingTagRenameRequest $window window
      *
      * @return self
      */

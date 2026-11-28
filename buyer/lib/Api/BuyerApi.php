@@ -1732,14 +1732,15 @@ class BuyerApi
      *
      * Create an outfit board.
      *
+     * @param  \Crossly\Buyer\Model\Board\CreateBuyerBoardRequest $create_buyer_board_request create_buyer_board_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Buyer\Model\Common\CreateBuyerBoardResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
+     * @return \Crossly\Buyer\Model\Board\CreateBuyerBoardResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerBoard()
+    public function createBuyerBoard($create_buyer_board_request)
     {
-        list($response) = $this->createBuyerBoardWithHttpInfo();
+        list($response) = $this->createBuyerBoardWithHttpInfo($create_buyer_board_request);
         return $response;
     }
 
@@ -1748,14 +1749,15 @@ class BuyerApi
      *
      * Create an outfit board.
      *
+     * @param  \Crossly\Buyer\Model\Board\CreateBuyerBoardRequest $create_buyer_board_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Buyer\Model\Common\CreateBuyerBoardResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Buyer\Model\Board\CreateBuyerBoardResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerBoardWithHttpInfo()
+    public function createBuyerBoardWithHttpInfo($create_buyer_board_request)
     {
-        $request = $this->createBuyerBoardRequest();
+        $request = $this->createBuyerBoardRequest($create_buyer_board_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1794,14 +1796,14 @@ class BuyerApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Buyer\Model\Common\CreateBuyerBoardResponse' === '\SplFileObject') {
+                    if ('\Crossly\Buyer\Model\Board\CreateBuyerBoardResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\CreateBuyerBoardResponse', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Board\CreateBuyerBoardResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -1879,7 +1881,7 @@ class BuyerApi
                     ];
             }
 
-            $returnType = '\Crossly\Buyer\Model\Common\CreateBuyerBoardResponse';
+            $returnType = '\Crossly\Buyer\Model\Board\CreateBuyerBoardResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -1897,7 +1899,7 @@ class BuyerApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Buyer\Model\Common\CreateBuyerBoardResponse',
+                        '\Crossly\Buyer\Model\Board\CreateBuyerBoardResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1960,13 +1962,14 @@ class BuyerApi
      *
      * Create an outfit board.
      *
+     * @param  \Crossly\Buyer\Model\Board\CreateBuyerBoardRequest $create_buyer_board_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerBoardAsync()
+    public function createBuyerBoardAsync($create_buyer_board_request)
     {
-        return $this->createBuyerBoardAsyncWithHttpInfo()
+        return $this->createBuyerBoardAsyncWithHttpInfo($create_buyer_board_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1979,14 +1982,15 @@ class BuyerApi
      *
      * Create an outfit board.
      *
+     * @param  \Crossly\Buyer\Model\Board\CreateBuyerBoardRequest $create_buyer_board_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerBoardAsyncWithHttpInfo()
+    public function createBuyerBoardAsyncWithHttpInfo($create_buyer_board_request)
     {
-        $returnType = '\Crossly\Buyer\Model\Common\CreateBuyerBoardResponse';
-        $request = $this->createBuyerBoardRequest();
+        $returnType = '\Crossly\Buyer\Model\Board\CreateBuyerBoardResponse';
+        $request = $this->createBuyerBoardRequest($create_buyer_board_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2024,12 +2028,19 @@ class BuyerApi
     /**
      * Create request for operation 'createBuyerBoard'
      *
+     * @param  \Crossly\Buyer\Model\Board\CreateBuyerBoardRequest $create_buyer_board_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerBoardRequest()
+    public function createBuyerBoardRequest($create_buyer_board_request)
     {
+        // verify the required parameter 'create_buyer_board_request' is set
+        if ($create_buyer_board_request === null || (is_array($create_buyer_board_request) && count($create_buyer_board_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_board_request when calling createBuyerBoard'
+            );
+        }
 
         $resourcePath = '/v1/buyer/boards';
         $formParams = [];
@@ -2049,12 +2060,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_board_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_board_request));
+            } else {
+                $httpBody = $create_buyer_board_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2109,14 +2126,15 @@ class BuyerApi
      * Add a listing (by slug) to a board, at the next free spot.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Buyer\Model\Board\CreateBuyerBoardItemRequest $create_buyer_board_item_request create_buyer_board_item_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Common\BuyerResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerBoardItem($id)
+    public function createBuyerBoardItem($id, $create_buyer_board_item_request)
     {
-        list($response) = $this->createBuyerBoardItemWithHttpInfo($id);
+        list($response) = $this->createBuyerBoardItemWithHttpInfo($id, $create_buyer_board_item_request);
         return $response;
     }
 
@@ -2126,14 +2144,15 @@ class BuyerApi
      * Add a listing (by slug) to a board, at the next free spot.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Board\CreateBuyerBoardItemRequest $create_buyer_board_item_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Common\BuyerResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerBoardItemWithHttpInfo($id)
+    public function createBuyerBoardItemWithHttpInfo($id, $create_buyer_board_item_request)
     {
-        $request = $this->createBuyerBoardItemRequest($id);
+        $request = $this->createBuyerBoardItemRequest($id, $create_buyer_board_item_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2339,13 +2358,14 @@ class BuyerApi
      * Add a listing (by slug) to a board, at the next free spot.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Board\CreateBuyerBoardItemRequest $create_buyer_board_item_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerBoardItemAsync($id)
+    public function createBuyerBoardItemAsync($id, $create_buyer_board_item_request)
     {
-        return $this->createBuyerBoardItemAsyncWithHttpInfo($id)
+        return $this->createBuyerBoardItemAsyncWithHttpInfo($id, $create_buyer_board_item_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2359,14 +2379,15 @@ class BuyerApi
      * Add a listing (by slug) to a board, at the next free spot.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Board\CreateBuyerBoardItemRequest $create_buyer_board_item_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerBoardItemAsyncWithHttpInfo($id)
+    public function createBuyerBoardItemAsyncWithHttpInfo($id, $create_buyer_board_item_request)
     {
         $returnType = '\Crossly\Buyer\Model\Common\BuyerResponse';
-        $request = $this->createBuyerBoardItemRequest($id);
+        $request = $this->createBuyerBoardItemRequest($id, $create_buyer_board_item_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2405,16 +2426,23 @@ class BuyerApi
      * Create request for operation 'createBuyerBoardItem'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Board\CreateBuyerBoardItemRequest $create_buyer_board_item_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerBoardItemRequest($id)
+    public function createBuyerBoardItemRequest($id, $create_buyer_board_item_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createBuyerBoardItem'
+            );
+        }
+        // verify the required parameter 'create_buyer_board_item_request' is set
+        if ($create_buyer_board_item_request === null || (is_array($create_buyer_board_item_request) && count($create_buyer_board_item_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_board_item_request when calling createBuyerBoardItem'
             );
         }
 
@@ -2444,12 +2472,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_board_item_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_board_item_request));
+            } else {
+                $httpBody = $create_buyer_board_item_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4100,14 +4134,15 @@ class BuyerApi
      *
      * Cart optimizer: send a shopping list (one item per line, \&quot;2 Charizard Base Set\&quot;) and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
      *
+     * @param  \Crossly\Buyer\Model\Cart\CreateBuyerCartOptimizerRequest $create_buyer_cart_optimizer_request create_buyer_cart_optimizer_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Cart\CreateBuyerCartOptimizerResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerCartOptimizer()
+    public function createBuyerCartOptimizer($create_buyer_cart_optimizer_request)
     {
-        list($response) = $this->createBuyerCartOptimizerWithHttpInfo();
+        list($response) = $this->createBuyerCartOptimizerWithHttpInfo($create_buyer_cart_optimizer_request);
         return $response;
     }
 
@@ -4116,14 +4151,15 @@ class BuyerApi
      *
      * Cart optimizer: send a shopping list (one item per line, \&quot;2 Charizard Base Set\&quot;) and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
      *
+     * @param  \Crossly\Buyer\Model\Cart\CreateBuyerCartOptimizerRequest $create_buyer_cart_optimizer_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Cart\CreateBuyerCartOptimizerResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerCartOptimizerWithHttpInfo()
+    public function createBuyerCartOptimizerWithHttpInfo($create_buyer_cart_optimizer_request)
     {
-        $request = $this->createBuyerCartOptimizerRequest();
+        $request = $this->createBuyerCartOptimizerRequest($create_buyer_cart_optimizer_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4328,13 +4364,14 @@ class BuyerApi
      *
      * Cart optimizer: send a shopping list (one item per line, \&quot;2 Charizard Base Set\&quot;) and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
      *
+     * @param  \Crossly\Buyer\Model\Cart\CreateBuyerCartOptimizerRequest $create_buyer_cart_optimizer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerCartOptimizerAsync()
+    public function createBuyerCartOptimizerAsync($create_buyer_cart_optimizer_request)
     {
-        return $this->createBuyerCartOptimizerAsyncWithHttpInfo()
+        return $this->createBuyerCartOptimizerAsyncWithHttpInfo($create_buyer_cart_optimizer_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4347,14 +4384,15 @@ class BuyerApi
      *
      * Cart optimizer: send a shopping list (one item per line, \&quot;2 Charizard Base Set\&quot;) and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
      *
+     * @param  \Crossly\Buyer\Model\Cart\CreateBuyerCartOptimizerRequest $create_buyer_cart_optimizer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerCartOptimizerAsyncWithHttpInfo()
+    public function createBuyerCartOptimizerAsyncWithHttpInfo($create_buyer_cart_optimizer_request)
     {
         $returnType = '\Crossly\Buyer\Model\Cart\CreateBuyerCartOptimizerResponse';
-        $request = $this->createBuyerCartOptimizerRequest();
+        $request = $this->createBuyerCartOptimizerRequest($create_buyer_cart_optimizer_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4392,12 +4430,19 @@ class BuyerApi
     /**
      * Create request for operation 'createBuyerCartOptimizer'
      *
+     * @param  \Crossly\Buyer\Model\Cart\CreateBuyerCartOptimizerRequest $create_buyer_cart_optimizer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerCartOptimizerRequest()
+    public function createBuyerCartOptimizerRequest($create_buyer_cart_optimizer_request)
     {
+        // verify the required parameter 'create_buyer_cart_optimizer_request' is set
+        if ($create_buyer_cart_optimizer_request === null || (is_array($create_buyer_cart_optimizer_request) && count($create_buyer_cart_optimizer_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_cart_optimizer_request when calling createBuyerCartOptimizer'
+            );
+        }
 
         $resourcePath = '/v1/buyer/cart-optimizer';
         $formParams = [];
@@ -4417,12 +4462,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_cart_optimizer_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_cart_optimizer_request));
+            } else {
+                $httpBody = $create_buyer_cart_optimizer_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4476,14 +4527,15 @@ class BuyerApi
      *
      * Price the cart, delivered — item, shipping, tax, total.
      *
+     * @param  \Crossly\Buyer\Model\Cart\CreateBuyerCartQuoteRequest $create_buyer_cart_quote_request create_buyer_cart_quote_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Cart\CreateBuyerCartQuoteResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerCartQuote()
+    public function createBuyerCartQuote($create_buyer_cart_quote_request = null)
     {
-        list($response) = $this->createBuyerCartQuoteWithHttpInfo();
+        list($response) = $this->createBuyerCartQuoteWithHttpInfo($create_buyer_cart_quote_request);
         return $response;
     }
 
@@ -4492,14 +4544,15 @@ class BuyerApi
      *
      * Price the cart, delivered — item, shipping, tax, total.
      *
+     * @param  \Crossly\Buyer\Model\Cart\CreateBuyerCartQuoteRequest $create_buyer_cart_quote_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Cart\CreateBuyerCartQuoteResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerCartQuoteWithHttpInfo()
+    public function createBuyerCartQuoteWithHttpInfo($create_buyer_cart_quote_request = null)
     {
-        $request = $this->createBuyerCartQuoteRequest();
+        $request = $this->createBuyerCartQuoteRequest($create_buyer_cart_quote_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4704,13 +4757,14 @@ class BuyerApi
      *
      * Price the cart, delivered — item, shipping, tax, total.
      *
+     * @param  \Crossly\Buyer\Model\Cart\CreateBuyerCartQuoteRequest $create_buyer_cart_quote_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerCartQuoteAsync()
+    public function createBuyerCartQuoteAsync($create_buyer_cart_quote_request = null)
     {
-        return $this->createBuyerCartQuoteAsyncWithHttpInfo()
+        return $this->createBuyerCartQuoteAsyncWithHttpInfo($create_buyer_cart_quote_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4723,14 +4777,15 @@ class BuyerApi
      *
      * Price the cart, delivered — item, shipping, tax, total.
      *
+     * @param  \Crossly\Buyer\Model\Cart\CreateBuyerCartQuoteRequest $create_buyer_cart_quote_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerCartQuoteAsyncWithHttpInfo()
+    public function createBuyerCartQuoteAsyncWithHttpInfo($create_buyer_cart_quote_request = null)
     {
         $returnType = '\Crossly\Buyer\Model\Cart\CreateBuyerCartQuoteResponse';
-        $request = $this->createBuyerCartQuoteRequest();
+        $request = $this->createBuyerCartQuoteRequest($create_buyer_cart_quote_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4768,11 +4823,12 @@ class BuyerApi
     /**
      * Create request for operation 'createBuyerCartQuote'
      *
+     * @param  \Crossly\Buyer\Model\Cart\CreateBuyerCartQuoteRequest $create_buyer_cart_quote_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerCartQuoteRequest()
+    public function createBuyerCartQuoteRequest($create_buyer_cart_quote_request = null)
     {
 
         $resourcePath = '/v1/buyer/cart/quote';
@@ -4793,12 +4849,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_cart_quote_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_cart_quote_request));
+            } else {
+                $httpBody = $create_buyer_cart_quote_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -7274,14 +7336,15 @@ class BuyerApi
      * Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping both ways + deposit; the dates are held 30 minutes for payment. Crossly buys both labels; the deposit comes back after the item does.
      *
      * @param  string $slug slug (required)
+     * @param  \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalRequest $create_buyer_catalog_listing_rental_request create_buyer_catalog_listing_rental_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerCatalogListingRental($slug)
+    public function createBuyerCatalogListingRental($slug, $create_buyer_catalog_listing_rental_request)
     {
-        list($response) = $this->createBuyerCatalogListingRentalWithHttpInfo($slug);
+        list($response) = $this->createBuyerCatalogListingRentalWithHttpInfo($slug, $create_buyer_catalog_listing_rental_request);
         return $response;
     }
 
@@ -7291,14 +7354,15 @@ class BuyerApi
      * Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping both ways + deposit; the dates are held 30 minutes for payment. Crossly buys both labels; the deposit comes back after the item does.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalRequest $create_buyer_catalog_listing_rental_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerCatalogListingRentalWithHttpInfo($slug)
+    public function createBuyerCatalogListingRentalWithHttpInfo($slug, $create_buyer_catalog_listing_rental_request)
     {
-        $request = $this->createBuyerCatalogListingRentalRequest($slug);
+        $request = $this->createBuyerCatalogListingRentalRequest($slug, $create_buyer_catalog_listing_rental_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7504,13 +7568,14 @@ class BuyerApi
      * Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping both ways + deposit; the dates are held 30 minutes for payment. Crossly buys both labels; the deposit comes back after the item does.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalRequest $create_buyer_catalog_listing_rental_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerCatalogListingRentalAsync($slug)
+    public function createBuyerCatalogListingRentalAsync($slug, $create_buyer_catalog_listing_rental_request)
     {
-        return $this->createBuyerCatalogListingRentalAsyncWithHttpInfo($slug)
+        return $this->createBuyerCatalogListingRentalAsyncWithHttpInfo($slug, $create_buyer_catalog_listing_rental_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7524,14 +7589,15 @@ class BuyerApi
      * Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping both ways + deposit; the dates are held 30 minutes for payment. Crossly buys both labels; the deposit comes back after the item does.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalRequest $create_buyer_catalog_listing_rental_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerCatalogListingRentalAsyncWithHttpInfo($slug)
+    public function createBuyerCatalogListingRentalAsyncWithHttpInfo($slug, $create_buyer_catalog_listing_rental_request)
     {
         $returnType = '\Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalResponse';
-        $request = $this->createBuyerCatalogListingRentalRequest($slug);
+        $request = $this->createBuyerCatalogListingRentalRequest($slug, $create_buyer_catalog_listing_rental_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7570,16 +7636,23 @@ class BuyerApi
      * Create request for operation 'createBuyerCatalogListingRental'
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalRequest $create_buyer_catalog_listing_rental_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerCatalogListingRentalRequest($slug)
+    public function createBuyerCatalogListingRentalRequest($slug, $create_buyer_catalog_listing_rental_request)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $slug when calling createBuyerCatalogListingRental'
+            );
+        }
+        // verify the required parameter 'create_buyer_catalog_listing_rental_request' is set
+        if ($create_buyer_catalog_listing_rental_request === null || (is_array($create_buyer_catalog_listing_rental_request) && count($create_buyer_catalog_listing_rental_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_catalog_listing_rental_request when calling createBuyerCatalogListingRental'
             );
         }
 
@@ -7609,12 +7682,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_catalog_listing_rental_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_catalog_listing_rental_request));
+            } else {
+                $httpBody = $create_buyer_catalog_listing_rental_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -7669,14 +7748,15 @@ class BuyerApi
      * Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping legs once a ship-to is given, and the deposit. &#x60;problem&#x60; says why the dates can’t be booked.
      *
      * @param  string $slug slug (required)
+     * @param  \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalRequest $create_buyer_catalog_listing_rental_request create_buyer_catalog_listing_rental_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalQuoteResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerCatalogListingRentalQuote($slug)
+    public function createBuyerCatalogListingRentalQuote($slug, $create_buyer_catalog_listing_rental_request)
     {
-        list($response) = $this->createBuyerCatalogListingRentalQuoteWithHttpInfo($slug);
+        list($response) = $this->createBuyerCatalogListingRentalQuoteWithHttpInfo($slug, $create_buyer_catalog_listing_rental_request);
         return $response;
     }
 
@@ -7686,14 +7766,15 @@ class BuyerApi
      * Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping legs once a ship-to is given, and the deposit. &#x60;problem&#x60; says why the dates can’t be booked.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalRequest $create_buyer_catalog_listing_rental_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalQuoteResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerCatalogListingRentalQuoteWithHttpInfo($slug)
+    public function createBuyerCatalogListingRentalQuoteWithHttpInfo($slug, $create_buyer_catalog_listing_rental_request)
     {
-        $request = $this->createBuyerCatalogListingRentalQuoteRequest($slug);
+        $request = $this->createBuyerCatalogListingRentalQuoteRequest($slug, $create_buyer_catalog_listing_rental_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7899,13 +7980,14 @@ class BuyerApi
      * Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping legs once a ship-to is given, and the deposit. &#x60;problem&#x60; says why the dates can’t be booked.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalRequest $create_buyer_catalog_listing_rental_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerCatalogListingRentalQuoteAsync($slug)
+    public function createBuyerCatalogListingRentalQuoteAsync($slug, $create_buyer_catalog_listing_rental_request)
     {
-        return $this->createBuyerCatalogListingRentalQuoteAsyncWithHttpInfo($slug)
+        return $this->createBuyerCatalogListingRentalQuoteAsyncWithHttpInfo($slug, $create_buyer_catalog_listing_rental_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7919,14 +8001,15 @@ class BuyerApi
      * Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping legs once a ship-to is given, and the deposit. &#x60;problem&#x60; says why the dates can’t be booked.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalRequest $create_buyer_catalog_listing_rental_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerCatalogListingRentalQuoteAsyncWithHttpInfo($slug)
+    public function createBuyerCatalogListingRentalQuoteAsyncWithHttpInfo($slug, $create_buyer_catalog_listing_rental_request)
     {
         $returnType = '\Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalQuoteResponse';
-        $request = $this->createBuyerCatalogListingRentalQuoteRequest($slug);
+        $request = $this->createBuyerCatalogListingRentalQuoteRequest($slug, $create_buyer_catalog_listing_rental_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7965,16 +8048,23 @@ class BuyerApi
      * Create request for operation 'createBuyerCatalogListingRentalQuote'
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalRequest $create_buyer_catalog_listing_rental_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerCatalogListingRentalQuoteRequest($slug)
+    public function createBuyerCatalogListingRentalQuoteRequest($slug, $create_buyer_catalog_listing_rental_request)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $slug when calling createBuyerCatalogListingRentalQuote'
+            );
+        }
+        // verify the required parameter 'create_buyer_catalog_listing_rental_request' is set
+        if ($create_buyer_catalog_listing_rental_request === null || (is_array($create_buyer_catalog_listing_rental_request) && count($create_buyer_catalog_listing_rental_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_catalog_listing_rental_request when calling createBuyerCatalogListingRentalQuote'
             );
         }
 
@@ -8004,12 +8094,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_catalog_listing_rental_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_catalog_listing_rental_request));
+            } else {
+                $httpBody = $create_buyer_catalog_listing_rental_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -8064,14 +8160,15 @@ class BuyerApi
      * Ask the seller for a video of an item (one open request per item). The seller is notified; their answer appears on the listing for every buyer.
      *
      * @param  string $slug slug (required)
+     * @param  \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingVideoRequestRequest $create_buyer_catalog_listing_video_request_request create_buyer_catalog_listing_video_request_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingVideoRequestResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerCatalogListingVideoRequest($slug)
+    public function createBuyerCatalogListingVideoRequest($slug, $create_buyer_catalog_listing_video_request_request = null)
     {
-        list($response) = $this->createBuyerCatalogListingVideoRequestWithHttpInfo($slug);
+        list($response) = $this->createBuyerCatalogListingVideoRequestWithHttpInfo($slug, $create_buyer_catalog_listing_video_request_request);
         return $response;
     }
 
@@ -8081,14 +8178,15 @@ class BuyerApi
      * Ask the seller for a video of an item (one open request per item). The seller is notified; their answer appears on the listing for every buyer.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingVideoRequestRequest $create_buyer_catalog_listing_video_request_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingVideoRequestResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerCatalogListingVideoRequestWithHttpInfo($slug)
+    public function createBuyerCatalogListingVideoRequestWithHttpInfo($slug, $create_buyer_catalog_listing_video_request_request = null)
     {
-        $request = $this->createBuyerCatalogListingVideoRequestRequest($slug);
+        $request = $this->createBuyerCatalogListingVideoRequestRequest($slug, $create_buyer_catalog_listing_video_request_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8294,13 +8392,14 @@ class BuyerApi
      * Ask the seller for a video of an item (one open request per item). The seller is notified; their answer appears on the listing for every buyer.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingVideoRequestRequest $create_buyer_catalog_listing_video_request_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerCatalogListingVideoRequestAsync($slug)
+    public function createBuyerCatalogListingVideoRequestAsync($slug, $create_buyer_catalog_listing_video_request_request = null)
     {
-        return $this->createBuyerCatalogListingVideoRequestAsyncWithHttpInfo($slug)
+        return $this->createBuyerCatalogListingVideoRequestAsyncWithHttpInfo($slug, $create_buyer_catalog_listing_video_request_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8314,14 +8413,15 @@ class BuyerApi
      * Ask the seller for a video of an item (one open request per item). The seller is notified; their answer appears on the listing for every buyer.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingVideoRequestRequest $create_buyer_catalog_listing_video_request_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerCatalogListingVideoRequestAsyncWithHttpInfo($slug)
+    public function createBuyerCatalogListingVideoRequestAsyncWithHttpInfo($slug, $create_buyer_catalog_listing_video_request_request = null)
     {
         $returnType = '\Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingVideoRequestResponse';
-        $request = $this->createBuyerCatalogListingVideoRequestRequest($slug);
+        $request = $this->createBuyerCatalogListingVideoRequestRequest($slug, $create_buyer_catalog_listing_video_request_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8360,11 +8460,12 @@ class BuyerApi
      * Create request for operation 'createBuyerCatalogListingVideoRequest'
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingVideoRequestRequest $create_buyer_catalog_listing_video_request_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerCatalogListingVideoRequestRequest($slug)
+    public function createBuyerCatalogListingVideoRequestRequest($slug, $create_buyer_catalog_listing_video_request_request = null)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
@@ -8399,12 +8500,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_catalog_listing_video_request_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_catalog_listing_video_request_request));
+            } else {
+                $httpBody = $create_buyer_catalog_listing_video_request_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -10772,14 +10879,15 @@ class BuyerApi
      * RSVP to an event: going (counts against its capacity) or interested.
      *
      * @param  string $slug slug (required)
+     * @param  \Crossly\Buyer\Model\Event\CreateBuyerEventRsvpRequest $create_buyer_event_rsvp_request create_buyer_event_rsvp_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Event\CreateBuyerEventRsvpResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerEventRsvp($slug)
+    public function createBuyerEventRsvp($slug, $create_buyer_event_rsvp_request = null)
     {
-        list($response) = $this->createBuyerEventRsvpWithHttpInfo($slug);
+        list($response) = $this->createBuyerEventRsvpWithHttpInfo($slug, $create_buyer_event_rsvp_request);
         return $response;
     }
 
@@ -10789,14 +10897,15 @@ class BuyerApi
      * RSVP to an event: going (counts against its capacity) or interested.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Event\CreateBuyerEventRsvpRequest $create_buyer_event_rsvp_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Event\CreateBuyerEventRsvpResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerEventRsvpWithHttpInfo($slug)
+    public function createBuyerEventRsvpWithHttpInfo($slug, $create_buyer_event_rsvp_request = null)
     {
-        $request = $this->createBuyerEventRsvpRequest($slug);
+        $request = $this->createBuyerEventRsvpRequest($slug, $create_buyer_event_rsvp_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11002,13 +11111,14 @@ class BuyerApi
      * RSVP to an event: going (counts against its capacity) or interested.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Event\CreateBuyerEventRsvpRequest $create_buyer_event_rsvp_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerEventRsvpAsync($slug)
+    public function createBuyerEventRsvpAsync($slug, $create_buyer_event_rsvp_request = null)
     {
-        return $this->createBuyerEventRsvpAsyncWithHttpInfo($slug)
+        return $this->createBuyerEventRsvpAsyncWithHttpInfo($slug, $create_buyer_event_rsvp_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11022,14 +11132,15 @@ class BuyerApi
      * RSVP to an event: going (counts against its capacity) or interested.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Event\CreateBuyerEventRsvpRequest $create_buyer_event_rsvp_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerEventRsvpAsyncWithHttpInfo($slug)
+    public function createBuyerEventRsvpAsyncWithHttpInfo($slug, $create_buyer_event_rsvp_request = null)
     {
         $returnType = '\Crossly\Buyer\Model\Event\CreateBuyerEventRsvpResponse';
-        $request = $this->createBuyerEventRsvpRequest($slug);
+        $request = $this->createBuyerEventRsvpRequest($slug, $create_buyer_event_rsvp_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11068,11 +11179,12 @@ class BuyerApi
      * Create request for operation 'createBuyerEventRsvp'
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Event\CreateBuyerEventRsvpRequest $create_buyer_event_rsvp_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerEventRsvpRequest($slug)
+    public function createBuyerEventRsvpRequest($slug, $create_buyer_event_rsvp_request = null)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
@@ -11107,12 +11219,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_event_rsvp_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_event_rsvp_request));
+            } else {
+                $httpBody = $create_buyer_event_rsvp_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -15071,14 +15189,15 @@ class BuyerApi
      * Pay some (at least $1) or all of what is left now, on the saved card. Paid in full, it ships.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Buyer\Model\Common\CreateBuyerLayawayPayRequest $create_buyer_layaway_pay_request create_buyer_layaway_pay_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Common\BuyerLayawayResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerLayawayPay($id)
+    public function createBuyerLayawayPay($id, $create_buyer_layaway_pay_request = null)
     {
-        list($response) = $this->createBuyerLayawayPayWithHttpInfo($id);
+        list($response) = $this->createBuyerLayawayPayWithHttpInfo($id, $create_buyer_layaway_pay_request);
         return $response;
     }
 
@@ -15088,14 +15207,15 @@ class BuyerApi
      * Pay some (at least $1) or all of what is left now, on the saved card. Paid in full, it ships.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Common\CreateBuyerLayawayPayRequest $create_buyer_layaway_pay_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Common\BuyerLayawayResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerLayawayPayWithHttpInfo($id)
+    public function createBuyerLayawayPayWithHttpInfo($id, $create_buyer_layaway_pay_request = null)
     {
-        $request = $this->createBuyerLayawayPayRequest($id);
+        $request = $this->createBuyerLayawayPayRequest($id, $create_buyer_layaway_pay_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -15301,13 +15421,14 @@ class BuyerApi
      * Pay some (at least $1) or all of what is left now, on the saved card. Paid in full, it ships.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Common\CreateBuyerLayawayPayRequest $create_buyer_layaway_pay_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerLayawayPayAsync($id)
+    public function createBuyerLayawayPayAsync($id, $create_buyer_layaway_pay_request = null)
     {
-        return $this->createBuyerLayawayPayAsyncWithHttpInfo($id)
+        return $this->createBuyerLayawayPayAsyncWithHttpInfo($id, $create_buyer_layaway_pay_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -15321,14 +15442,15 @@ class BuyerApi
      * Pay some (at least $1) or all of what is left now, on the saved card. Paid in full, it ships.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Common\CreateBuyerLayawayPayRequest $create_buyer_layaway_pay_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerLayawayPayAsyncWithHttpInfo($id)
+    public function createBuyerLayawayPayAsyncWithHttpInfo($id, $create_buyer_layaway_pay_request = null)
     {
         $returnType = '\Crossly\Buyer\Model\Common\BuyerLayawayResponse';
-        $request = $this->createBuyerLayawayPayRequest($id);
+        $request = $this->createBuyerLayawayPayRequest($id, $create_buyer_layaway_pay_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -15367,11 +15489,12 @@ class BuyerApi
      * Create request for operation 'createBuyerLayawayPay'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Common\CreateBuyerLayawayPayRequest $create_buyer_layaway_pay_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerLayawayPayRequest($id)
+    public function createBuyerLayawayPayRequest($id, $create_buyer_layaway_pay_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -15406,12 +15529,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_layaway_pay_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_layaway_pay_request));
+            } else {
+                $httpBody = $create_buyer_layaway_pay_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -16651,14 +16780,15 @@ class BuyerApi
      * Render an AI try-on of this listing on the buyer’s own photo (base64 &#x60;photo&#x60;, or &#x60;reuseLastPhoto&#x60;). &#x60;confirmSelfAdult&#x60; must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
      *
      * @param  string $slug slug (required)
+     * @param  \Crossly\Buyer\Model\Listing\CreateBuyerListingTryOnRequest $create_buyer_listing_try_on_request create_buyer_listing_try_on_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Listing\CreateBuyerListingTryOnResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerListingTryOn($slug)
+    public function createBuyerListingTryOn($slug, $create_buyer_listing_try_on_request)
     {
-        list($response) = $this->createBuyerListingTryOnWithHttpInfo($slug);
+        list($response) = $this->createBuyerListingTryOnWithHttpInfo($slug, $create_buyer_listing_try_on_request);
         return $response;
     }
 
@@ -16668,14 +16798,15 @@ class BuyerApi
      * Render an AI try-on of this listing on the buyer’s own photo (base64 &#x60;photo&#x60;, or &#x60;reuseLastPhoto&#x60;). &#x60;confirmSelfAdult&#x60; must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Listing\CreateBuyerListingTryOnRequest $create_buyer_listing_try_on_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Listing\CreateBuyerListingTryOnResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerListingTryOnWithHttpInfo($slug)
+    public function createBuyerListingTryOnWithHttpInfo($slug, $create_buyer_listing_try_on_request)
     {
-        $request = $this->createBuyerListingTryOnRequest($slug);
+        $request = $this->createBuyerListingTryOnRequest($slug, $create_buyer_listing_try_on_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -16881,13 +17012,14 @@ class BuyerApi
      * Render an AI try-on of this listing on the buyer’s own photo (base64 &#x60;photo&#x60;, or &#x60;reuseLastPhoto&#x60;). &#x60;confirmSelfAdult&#x60; must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Listing\CreateBuyerListingTryOnRequest $create_buyer_listing_try_on_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerListingTryOnAsync($slug)
+    public function createBuyerListingTryOnAsync($slug, $create_buyer_listing_try_on_request)
     {
-        return $this->createBuyerListingTryOnAsyncWithHttpInfo($slug)
+        return $this->createBuyerListingTryOnAsyncWithHttpInfo($slug, $create_buyer_listing_try_on_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -16901,14 +17033,15 @@ class BuyerApi
      * Render an AI try-on of this listing on the buyer’s own photo (base64 &#x60;photo&#x60;, or &#x60;reuseLastPhoto&#x60;). &#x60;confirmSelfAdult&#x60; must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Listing\CreateBuyerListingTryOnRequest $create_buyer_listing_try_on_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerListingTryOnAsyncWithHttpInfo($slug)
+    public function createBuyerListingTryOnAsyncWithHttpInfo($slug, $create_buyer_listing_try_on_request)
     {
         $returnType = '\Crossly\Buyer\Model\Listing\CreateBuyerListingTryOnResponse';
-        $request = $this->createBuyerListingTryOnRequest($slug);
+        $request = $this->createBuyerListingTryOnRequest($slug, $create_buyer_listing_try_on_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -16947,16 +17080,23 @@ class BuyerApi
      * Create request for operation 'createBuyerListingTryOn'
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Listing\CreateBuyerListingTryOnRequest $create_buyer_listing_try_on_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerListingTryOnRequest($slug)
+    public function createBuyerListingTryOnRequest($slug, $create_buyer_listing_try_on_request)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $slug when calling createBuyerListingTryOn'
+            );
+        }
+        // verify the required parameter 'create_buyer_listing_try_on_request' is set
+        if ($create_buyer_listing_try_on_request === null || (is_array($create_buyer_listing_try_on_request) && count($create_buyer_listing_try_on_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_listing_try_on_request when calling createBuyerListingTryOn'
             );
         }
 
@@ -16974,6 +17114,426 @@ class BuyerApi
             $resourcePath = str_replace(
                 '{' . 'slug' . '}',
                 ObjectSerializer::toPathValue($slug),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($create_buyer_listing_try_on_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_listing_try_on_request));
+            } else {
+                $httpBody = $create_buyer_listing_try_on_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation createBuyerLoyaltyRewardRedeem
+     *
+     * Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+     *
+     * @param  string $club_id club_id (required)
+     * @param  string $reward_id reward_id (required)
+     *
+     * @throws \Crossly\Buyer\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Buyer\Model\Loyalty\CreateBuyerLoyaltyRewardRedeemResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
+     */
+    public function createBuyerLoyaltyRewardRedeem($club_id, $reward_id)
+    {
+        list($response) = $this->createBuyerLoyaltyRewardRedeemWithHttpInfo($club_id, $reward_id);
+        return $response;
+    }
+
+    /**
+     * Operation createBuyerLoyaltyRewardRedeemWithHttpInfo
+     *
+     * Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+     *
+     * @param  string $club_id (required)
+     * @param  string $reward_id (required)
+     *
+     * @throws \Crossly\Buyer\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Buyer\Model\Loyalty\CreateBuyerLoyaltyRewardRedeemResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createBuyerLoyaltyRewardRedeemWithHttpInfo($club_id, $reward_id)
+    {
+        $request = $this->createBuyerLoyaltyRewardRedeemRequest($club_id, $reward_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Buyer\Model\Loyalty\CreateBuyerLoyaltyRewardRedeemResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Loyalty\CreateBuyerLoyaltyRewardRedeemResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Buyer\Model\Loyalty\CreateBuyerLoyaltyRewardRedeemResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Loyalty\CreateBuyerLoyaltyRewardRedeemResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createBuyerLoyaltyRewardRedeemAsync
+     *
+     * Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+     *
+     * @param  string $club_id (required)
+     * @param  string $reward_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createBuyerLoyaltyRewardRedeemAsync($club_id, $reward_id)
+    {
+        return $this->createBuyerLoyaltyRewardRedeemAsyncWithHttpInfo($club_id, $reward_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createBuyerLoyaltyRewardRedeemAsyncWithHttpInfo
+     *
+     * Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+     *
+     * @param  string $club_id (required)
+     * @param  string $reward_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createBuyerLoyaltyRewardRedeemAsyncWithHttpInfo($club_id, $reward_id)
+    {
+        $returnType = '\Crossly\Buyer\Model\Loyalty\CreateBuyerLoyaltyRewardRedeemResponse';
+        $request = $this->createBuyerLoyaltyRewardRedeemRequest($club_id, $reward_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createBuyerLoyaltyRewardRedeem'
+     *
+     * @param  string $club_id (required)
+     * @param  string $reward_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createBuyerLoyaltyRewardRedeemRequest($club_id, $reward_id)
+    {
+        // verify the required parameter 'club_id' is set
+        if ($club_id === null || (is_array($club_id) && count($club_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $club_id when calling createBuyerLoyaltyRewardRedeem'
+            );
+        }
+        // verify the required parameter 'reward_id' is set
+        if ($reward_id === null || (is_array($reward_id) && count($reward_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $reward_id when calling createBuyerLoyaltyRewardRedeem'
+            );
+        }
+
+        $resourcePath = '/v1/buyer/loyalty/{clubId}/rewards/{rewardId}/redeem';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($club_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'clubId' . '}',
+                ObjectSerializer::toPathValue($club_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($reward_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'rewardId' . '}',
+                ObjectSerializer::toPathValue($reward_id),
                 $resourcePath
             );
         }
@@ -20199,14 +20759,15 @@ class BuyerApi
      *
      * Reveal your current server seed and start a new one (optionally with your own client seed). Refused while an opening is awaiting payment.
      *
+     * @param  \Crossly\Buyer\Model\Pack\CreateBuyerPackFairnessRotateRequest $create_buyer_pack_fairness_rotate_request create_buyer_pack_fairness_rotate_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Pack\GetBuyerPackFairnessResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerPackFairnessRotate()
+    public function createBuyerPackFairnessRotate($create_buyer_pack_fairness_rotate_request = null)
     {
-        list($response) = $this->createBuyerPackFairnessRotateWithHttpInfo();
+        list($response) = $this->createBuyerPackFairnessRotateWithHttpInfo($create_buyer_pack_fairness_rotate_request);
         return $response;
     }
 
@@ -20215,14 +20776,15 @@ class BuyerApi
      *
      * Reveal your current server seed and start a new one (optionally with your own client seed). Refused while an opening is awaiting payment.
      *
+     * @param  \Crossly\Buyer\Model\Pack\CreateBuyerPackFairnessRotateRequest $create_buyer_pack_fairness_rotate_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Pack\GetBuyerPackFairnessResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerPackFairnessRotateWithHttpInfo()
+    public function createBuyerPackFairnessRotateWithHttpInfo($create_buyer_pack_fairness_rotate_request = null)
     {
-        $request = $this->createBuyerPackFairnessRotateRequest();
+        $request = $this->createBuyerPackFairnessRotateRequest($create_buyer_pack_fairness_rotate_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -20427,13 +20989,14 @@ class BuyerApi
      *
      * Reveal your current server seed and start a new one (optionally with your own client seed). Refused while an opening is awaiting payment.
      *
+     * @param  \Crossly\Buyer\Model\Pack\CreateBuyerPackFairnessRotateRequest $create_buyer_pack_fairness_rotate_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerPackFairnessRotateAsync()
+    public function createBuyerPackFairnessRotateAsync($create_buyer_pack_fairness_rotate_request = null)
     {
-        return $this->createBuyerPackFairnessRotateAsyncWithHttpInfo()
+        return $this->createBuyerPackFairnessRotateAsyncWithHttpInfo($create_buyer_pack_fairness_rotate_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -20446,14 +21009,15 @@ class BuyerApi
      *
      * Reveal your current server seed and start a new one (optionally with your own client seed). Refused while an opening is awaiting payment.
      *
+     * @param  \Crossly\Buyer\Model\Pack\CreateBuyerPackFairnessRotateRequest $create_buyer_pack_fairness_rotate_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerPackFairnessRotateAsyncWithHttpInfo()
+    public function createBuyerPackFairnessRotateAsyncWithHttpInfo($create_buyer_pack_fairness_rotate_request = null)
     {
         $returnType = '\Crossly\Buyer\Model\Pack\GetBuyerPackFairnessResponse';
-        $request = $this->createBuyerPackFairnessRotateRequest();
+        $request = $this->createBuyerPackFairnessRotateRequest($create_buyer_pack_fairness_rotate_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -20491,11 +21055,12 @@ class BuyerApi
     /**
      * Create request for operation 'createBuyerPackFairnessRotate'
      *
+     * @param  \Crossly\Buyer\Model\Pack\CreateBuyerPackFairnessRotateRequest $create_buyer_pack_fairness_rotate_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerPackFairnessRotateRequest()
+    public function createBuyerPackFairnessRotateRequest($create_buyer_pack_fairness_rotate_request = null)
     {
 
         $resourcePath = '/v1/buyer/packs/fairness/rotate';
@@ -20516,12 +21081,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_pack_fairness_rotate_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_pack_fairness_rotate_request));
+            } else {
+                $httpBody = $create_buyer_pack_fairness_rotate_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -20576,14 +21147,15 @@ class BuyerApi
      * Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls one real item by the published odds (provably fair: see /buyer/packs/fairness) into your Crossly vault. confirmAdult must be true. Checked against this key’s spending controls; send an Idempotency-Key.
      *
      * @param  string $slug slug (required)
+     * @param  \Crossly\Buyer\Model\Pack\CreateBuyerPackOpenRequest $create_buyer_pack_open_request create_buyer_pack_open_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Pack\CreateBuyerPackOpenResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerPackOpen($slug)
+    public function createBuyerPackOpen($slug, $create_buyer_pack_open_request)
     {
-        list($response) = $this->createBuyerPackOpenWithHttpInfo($slug);
+        list($response) = $this->createBuyerPackOpenWithHttpInfo($slug, $create_buyer_pack_open_request);
         return $response;
     }
 
@@ -20593,14 +21165,15 @@ class BuyerApi
      * Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls one real item by the published odds (provably fair: see /buyer/packs/fairness) into your Crossly vault. confirmAdult must be true. Checked against this key’s spending controls; send an Idempotency-Key.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Pack\CreateBuyerPackOpenRequest $create_buyer_pack_open_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Pack\CreateBuyerPackOpenResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerPackOpenWithHttpInfo($slug)
+    public function createBuyerPackOpenWithHttpInfo($slug, $create_buyer_pack_open_request)
     {
-        $request = $this->createBuyerPackOpenRequest($slug);
+        $request = $this->createBuyerPackOpenRequest($slug, $create_buyer_pack_open_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -20806,13 +21379,14 @@ class BuyerApi
      * Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls one real item by the published odds (provably fair: see /buyer/packs/fairness) into your Crossly vault. confirmAdult must be true. Checked against this key’s spending controls; send an Idempotency-Key.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Pack\CreateBuyerPackOpenRequest $create_buyer_pack_open_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerPackOpenAsync($slug)
+    public function createBuyerPackOpenAsync($slug, $create_buyer_pack_open_request)
     {
-        return $this->createBuyerPackOpenAsyncWithHttpInfo($slug)
+        return $this->createBuyerPackOpenAsyncWithHttpInfo($slug, $create_buyer_pack_open_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -20826,14 +21400,15 @@ class BuyerApi
      * Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls one real item by the published odds (provably fair: see /buyer/packs/fairness) into your Crossly vault. confirmAdult must be true. Checked against this key’s spending controls; send an Idempotency-Key.
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Pack\CreateBuyerPackOpenRequest $create_buyer_pack_open_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerPackOpenAsyncWithHttpInfo($slug)
+    public function createBuyerPackOpenAsyncWithHttpInfo($slug, $create_buyer_pack_open_request)
     {
         $returnType = '\Crossly\Buyer\Model\Pack\CreateBuyerPackOpenResponse';
-        $request = $this->createBuyerPackOpenRequest($slug);
+        $request = $this->createBuyerPackOpenRequest($slug, $create_buyer_pack_open_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -20872,16 +21447,23 @@ class BuyerApi
      * Create request for operation 'createBuyerPackOpen'
      *
      * @param  string $slug (required)
+     * @param  \Crossly\Buyer\Model\Pack\CreateBuyerPackOpenRequest $create_buyer_pack_open_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerPackOpenRequest($slug)
+    public function createBuyerPackOpenRequest($slug, $create_buyer_pack_open_request)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $slug when calling createBuyerPackOpen'
+            );
+        }
+        // verify the required parameter 'create_buyer_pack_open_request' is set
+        if ($create_buyer_pack_open_request === null || (is_array($create_buyer_pack_open_request) && count($create_buyer_pack_open_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_pack_open_request when calling createBuyerPackOpen'
             );
         }
 
@@ -20911,12 +21493,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_pack_open_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_pack_open_request));
+            } else {
+                $httpBody = $create_buyer_pack_open_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -21366,14 +21954,15 @@ class BuyerApi
      * Claim a passport as the item’s current owner — the buyer of its latest Crossly sale, or (after a sale on another marketplace) with the transfer code from the card in the box — shown as “in its owner’s hands” until it sells again.
      *
      * @param  string $code code (required)
+     * @param  \Crossly\Buyer\Model\Passport\CreateBuyerPassportClaimRequest $create_buyer_passport_claim_request create_buyer_passport_claim_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Passport\GetBuyerPassportResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerPassportClaim($code)
+    public function createBuyerPassportClaim($code, $create_buyer_passport_claim_request = null)
     {
-        list($response) = $this->createBuyerPassportClaimWithHttpInfo($code);
+        list($response) = $this->createBuyerPassportClaimWithHttpInfo($code, $create_buyer_passport_claim_request);
         return $response;
     }
 
@@ -21383,14 +21972,15 @@ class BuyerApi
      * Claim a passport as the item’s current owner — the buyer of its latest Crossly sale, or (after a sale on another marketplace) with the transfer code from the card in the box — shown as “in its owner’s hands” until it sells again.
      *
      * @param  string $code (required)
+     * @param  \Crossly\Buyer\Model\Passport\CreateBuyerPassportClaimRequest $create_buyer_passport_claim_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Passport\GetBuyerPassportResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerPassportClaimWithHttpInfo($code)
+    public function createBuyerPassportClaimWithHttpInfo($code, $create_buyer_passport_claim_request = null)
     {
-        $request = $this->createBuyerPassportClaimRequest($code);
+        $request = $this->createBuyerPassportClaimRequest($code, $create_buyer_passport_claim_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -21596,13 +22186,14 @@ class BuyerApi
      * Claim a passport as the item’s current owner — the buyer of its latest Crossly sale, or (after a sale on another marketplace) with the transfer code from the card in the box — shown as “in its owner’s hands” until it sells again.
      *
      * @param  string $code (required)
+     * @param  \Crossly\Buyer\Model\Passport\CreateBuyerPassportClaimRequest $create_buyer_passport_claim_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerPassportClaimAsync($code)
+    public function createBuyerPassportClaimAsync($code, $create_buyer_passport_claim_request = null)
     {
-        return $this->createBuyerPassportClaimAsyncWithHttpInfo($code)
+        return $this->createBuyerPassportClaimAsyncWithHttpInfo($code, $create_buyer_passport_claim_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -21616,14 +22207,15 @@ class BuyerApi
      * Claim a passport as the item’s current owner — the buyer of its latest Crossly sale, or (after a sale on another marketplace) with the transfer code from the card in the box — shown as “in its owner’s hands” until it sells again.
      *
      * @param  string $code (required)
+     * @param  \Crossly\Buyer\Model\Passport\CreateBuyerPassportClaimRequest $create_buyer_passport_claim_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerPassportClaimAsyncWithHttpInfo($code)
+    public function createBuyerPassportClaimAsyncWithHttpInfo($code, $create_buyer_passport_claim_request = null)
     {
         $returnType = '\Crossly\Buyer\Model\Passport\GetBuyerPassportResponse';
-        $request = $this->createBuyerPassportClaimRequest($code);
+        $request = $this->createBuyerPassportClaimRequest($code, $create_buyer_passport_claim_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -21662,11 +22254,12 @@ class BuyerApi
      * Create request for operation 'createBuyerPassportClaim'
      *
      * @param  string $code (required)
+     * @param  \Crossly\Buyer\Model\Passport\CreateBuyerPassportClaimRequest $create_buyer_passport_claim_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerPassportClaimRequest($code)
+    public function createBuyerPassportClaimRequest($code, $create_buyer_passport_claim_request = null)
     {
         // verify the required parameter 'code' is set
         if ($code === null || (is_array($code) && count($code) === 0)) {
@@ -21701,12 +22294,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_passport_claim_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_passport_claim_request));
+            } else {
+                $httpBody = $create_buyer_passport_claim_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -22156,14 +22755,15 @@ class BuyerApi
      * Say how a delivered purchase fit: true_to_size, small or large. It teaches your size memory and, pooled with other buyers, how the brand runs.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Buyer\Model\Purchase\CreateBuyerPurchaseFitRequest $create_buyer_purchase_fit_request create_buyer_purchase_fit_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Common\BuyerResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerPurchaseFit($id)
+    public function createBuyerPurchaseFit($id, $create_buyer_purchase_fit_request)
     {
-        list($response) = $this->createBuyerPurchaseFitWithHttpInfo($id);
+        list($response) = $this->createBuyerPurchaseFitWithHttpInfo($id, $create_buyer_purchase_fit_request);
         return $response;
     }
 
@@ -22173,14 +22773,15 @@ class BuyerApi
      * Say how a delivered purchase fit: true_to_size, small or large. It teaches your size memory and, pooled with other buyers, how the brand runs.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Purchase\CreateBuyerPurchaseFitRequest $create_buyer_purchase_fit_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Common\BuyerResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerPurchaseFitWithHttpInfo($id)
+    public function createBuyerPurchaseFitWithHttpInfo($id, $create_buyer_purchase_fit_request)
     {
-        $request = $this->createBuyerPurchaseFitRequest($id);
+        $request = $this->createBuyerPurchaseFitRequest($id, $create_buyer_purchase_fit_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -22386,13 +22987,14 @@ class BuyerApi
      * Say how a delivered purchase fit: true_to_size, small or large. It teaches your size memory and, pooled with other buyers, how the brand runs.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Purchase\CreateBuyerPurchaseFitRequest $create_buyer_purchase_fit_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerPurchaseFitAsync($id)
+    public function createBuyerPurchaseFitAsync($id, $create_buyer_purchase_fit_request)
     {
-        return $this->createBuyerPurchaseFitAsyncWithHttpInfo($id)
+        return $this->createBuyerPurchaseFitAsyncWithHttpInfo($id, $create_buyer_purchase_fit_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -22406,14 +23008,15 @@ class BuyerApi
      * Say how a delivered purchase fit: true_to_size, small or large. It teaches your size memory and, pooled with other buyers, how the brand runs.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Purchase\CreateBuyerPurchaseFitRequest $create_buyer_purchase_fit_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerPurchaseFitAsyncWithHttpInfo($id)
+    public function createBuyerPurchaseFitAsyncWithHttpInfo($id, $create_buyer_purchase_fit_request)
     {
         $returnType = '\Crossly\Buyer\Model\Common\BuyerResponse';
-        $request = $this->createBuyerPurchaseFitRequest($id);
+        $request = $this->createBuyerPurchaseFitRequest($id, $create_buyer_purchase_fit_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -22452,16 +23055,23 @@ class BuyerApi
      * Create request for operation 'createBuyerPurchaseFit'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Purchase\CreateBuyerPurchaseFitRequest $create_buyer_purchase_fit_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerPurchaseFitRequest($id)
+    public function createBuyerPurchaseFitRequest($id, $create_buyer_purchase_fit_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createBuyerPurchaseFit'
+            );
+        }
+        // verify the required parameter 'create_buyer_purchase_fit_request' is set
+        if ($create_buyer_purchase_fit_request === null || (is_array($create_buyer_purchase_fit_request) && count($create_buyer_purchase_fit_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_purchase_fit_request when calling createBuyerPurchaseFit'
             );
         }
 
@@ -22491,12 +23101,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_purchase_fit_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_purchase_fit_request));
+            } else {
+                $httpBody = $create_buyer_purchase_fit_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -22945,14 +23561,15 @@ class BuyerApi
      *
      * Start a gift registry (wedding, baby, birthday, housewarming, graduation, other). Items are added like any wishlist item; set shipAddressId to one of your saved addresses so guests can buy — they never see it.
      *
+     * @param  \Crossly\Buyer\Model\Registry\CreateBuyerRegistryRequest $create_buyer_registry_request create_buyer_registry_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Registry\CreateBuyerRegistryResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerRegistry()
+    public function createBuyerRegistry($create_buyer_registry_request = null)
     {
-        list($response) = $this->createBuyerRegistryWithHttpInfo();
+        list($response) = $this->createBuyerRegistryWithHttpInfo($create_buyer_registry_request);
         return $response;
     }
 
@@ -22961,14 +23578,15 @@ class BuyerApi
      *
      * Start a gift registry (wedding, baby, birthday, housewarming, graduation, other). Items are added like any wishlist item; set shipAddressId to one of your saved addresses so guests can buy — they never see it.
      *
+     * @param  \Crossly\Buyer\Model\Registry\CreateBuyerRegistryRequest $create_buyer_registry_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Registry\CreateBuyerRegistryResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerRegistryWithHttpInfo()
+    public function createBuyerRegistryWithHttpInfo($create_buyer_registry_request = null)
     {
-        $request = $this->createBuyerRegistryRequest();
+        $request = $this->createBuyerRegistryRequest($create_buyer_registry_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -23173,13 +23791,14 @@ class BuyerApi
      *
      * Start a gift registry (wedding, baby, birthday, housewarming, graduation, other). Items are added like any wishlist item; set shipAddressId to one of your saved addresses so guests can buy — they never see it.
      *
+     * @param  \Crossly\Buyer\Model\Registry\CreateBuyerRegistryRequest $create_buyer_registry_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerRegistryAsync()
+    public function createBuyerRegistryAsync($create_buyer_registry_request = null)
     {
-        return $this->createBuyerRegistryAsyncWithHttpInfo()
+        return $this->createBuyerRegistryAsyncWithHttpInfo($create_buyer_registry_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -23192,14 +23811,15 @@ class BuyerApi
      *
      * Start a gift registry (wedding, baby, birthday, housewarming, graduation, other). Items are added like any wishlist item; set shipAddressId to one of your saved addresses so guests can buy — they never see it.
      *
+     * @param  \Crossly\Buyer\Model\Registry\CreateBuyerRegistryRequest $create_buyer_registry_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerRegistryAsyncWithHttpInfo()
+    public function createBuyerRegistryAsyncWithHttpInfo($create_buyer_registry_request = null)
     {
         $returnType = '\Crossly\Buyer\Model\Registry\CreateBuyerRegistryResponse';
-        $request = $this->createBuyerRegistryRequest();
+        $request = $this->createBuyerRegistryRequest($create_buyer_registry_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -23237,11 +23857,12 @@ class BuyerApi
     /**
      * Create request for operation 'createBuyerRegistry'
      *
+     * @param  \Crossly\Buyer\Model\Registry\CreateBuyerRegistryRequest $create_buyer_registry_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerRegistryRequest()
+    public function createBuyerRegistryRequest($create_buyer_registry_request = null)
     {
 
         $resourcePath = '/v1/buyer/registries';
@@ -23262,12 +23883,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_registry_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_registry_request));
+            } else {
+                $httpBody = $create_buyer_registry_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -23323,14 +23950,15 @@ class BuyerApi
      *
      * @param  string $id id (required)
      * @param  string $gift_id gift_id (required)
+     * @param  \Crossly\Buyer\Model\Registry\CreateBuyerRegistryGiftThankedRequest $create_buyer_registry_gift_thanked_request create_buyer_registry_gift_thanked_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Registry\CreateBuyerRegistryGiftThankedResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerRegistryGiftThanked($id, $gift_id)
+    public function createBuyerRegistryGiftThanked($id, $gift_id, $create_buyer_registry_gift_thanked_request)
     {
-        list($response) = $this->createBuyerRegistryGiftThankedWithHttpInfo($id, $gift_id);
+        list($response) = $this->createBuyerRegistryGiftThankedWithHttpInfo($id, $gift_id, $create_buyer_registry_gift_thanked_request);
         return $response;
     }
 
@@ -23341,14 +23969,15 @@ class BuyerApi
      *
      * @param  string $id (required)
      * @param  string $gift_id (required)
+     * @param  \Crossly\Buyer\Model\Registry\CreateBuyerRegistryGiftThankedRequest $create_buyer_registry_gift_thanked_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Registry\CreateBuyerRegistryGiftThankedResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerRegistryGiftThankedWithHttpInfo($id, $gift_id)
+    public function createBuyerRegistryGiftThankedWithHttpInfo($id, $gift_id, $create_buyer_registry_gift_thanked_request)
     {
-        $request = $this->createBuyerRegistryGiftThankedRequest($id, $gift_id);
+        $request = $this->createBuyerRegistryGiftThankedRequest($id, $gift_id, $create_buyer_registry_gift_thanked_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -23555,13 +24184,14 @@ class BuyerApi
      *
      * @param  string $id (required)
      * @param  string $gift_id (required)
+     * @param  \Crossly\Buyer\Model\Registry\CreateBuyerRegistryGiftThankedRequest $create_buyer_registry_gift_thanked_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerRegistryGiftThankedAsync($id, $gift_id)
+    public function createBuyerRegistryGiftThankedAsync($id, $gift_id, $create_buyer_registry_gift_thanked_request)
     {
-        return $this->createBuyerRegistryGiftThankedAsyncWithHttpInfo($id, $gift_id)
+        return $this->createBuyerRegistryGiftThankedAsyncWithHttpInfo($id, $gift_id, $create_buyer_registry_gift_thanked_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -23576,14 +24206,15 @@ class BuyerApi
      *
      * @param  string $id (required)
      * @param  string $gift_id (required)
+     * @param  \Crossly\Buyer\Model\Registry\CreateBuyerRegistryGiftThankedRequest $create_buyer_registry_gift_thanked_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerRegistryGiftThankedAsyncWithHttpInfo($id, $gift_id)
+    public function createBuyerRegistryGiftThankedAsyncWithHttpInfo($id, $gift_id, $create_buyer_registry_gift_thanked_request)
     {
         $returnType = '\Crossly\Buyer\Model\Registry\CreateBuyerRegistryGiftThankedResponse';
-        $request = $this->createBuyerRegistryGiftThankedRequest($id, $gift_id);
+        $request = $this->createBuyerRegistryGiftThankedRequest($id, $gift_id, $create_buyer_registry_gift_thanked_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -23623,11 +24254,12 @@ class BuyerApi
      *
      * @param  string $id (required)
      * @param  string $gift_id (required)
+     * @param  \Crossly\Buyer\Model\Registry\CreateBuyerRegistryGiftThankedRequest $create_buyer_registry_gift_thanked_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerRegistryGiftThankedRequest($id, $gift_id)
+    public function createBuyerRegistryGiftThankedRequest($id, $gift_id, $create_buyer_registry_gift_thanked_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -23639,6 +24271,12 @@ class BuyerApi
         if ($gift_id === null || (is_array($gift_id) && count($gift_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $gift_id when calling createBuyerRegistryGiftThanked'
+            );
+        }
+        // verify the required parameter 'create_buyer_registry_gift_thanked_request' is set
+        if ($create_buyer_registry_gift_thanked_request === null || (is_array($create_buyer_registry_gift_thanked_request) && count($create_buyer_registry_gift_thanked_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_registry_gift_thanked_request when calling createBuyerRegistryGiftThanked'
             );
         }
 
@@ -23676,12 +24314,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_registry_gift_thanked_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_registry_gift_thanked_request));
+            } else {
+                $httpBody = $create_buyer_registry_gift_thanked_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -23736,14 +24380,15 @@ class BuyerApi
      * Photograph a rental on arrival (URLs you uploaded): your side of the condition record.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalArrivalPhotoRequest $create_buyer_rental_arrival_photo_request create_buyer_rental_arrival_photo_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Common\BuyerRentalResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerRentalArrivalPhoto($id)
+    public function createBuyerRentalArrivalPhoto($id, $create_buyer_rental_arrival_photo_request)
     {
-        list($response) = $this->createBuyerRentalArrivalPhotoWithHttpInfo($id);
+        list($response) = $this->createBuyerRentalArrivalPhotoWithHttpInfo($id, $create_buyer_rental_arrival_photo_request);
         return $response;
     }
 
@@ -23753,14 +24398,15 @@ class BuyerApi
      * Photograph a rental on arrival (URLs you uploaded): your side of the condition record.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalArrivalPhotoRequest $create_buyer_rental_arrival_photo_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Common\BuyerRentalResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerRentalArrivalPhotoWithHttpInfo($id)
+    public function createBuyerRentalArrivalPhotoWithHttpInfo($id, $create_buyer_rental_arrival_photo_request)
     {
-        $request = $this->createBuyerRentalArrivalPhotoRequest($id);
+        $request = $this->createBuyerRentalArrivalPhotoRequest($id, $create_buyer_rental_arrival_photo_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -23966,13 +24612,14 @@ class BuyerApi
      * Photograph a rental on arrival (URLs you uploaded): your side of the condition record.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalArrivalPhotoRequest $create_buyer_rental_arrival_photo_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerRentalArrivalPhotoAsync($id)
+    public function createBuyerRentalArrivalPhotoAsync($id, $create_buyer_rental_arrival_photo_request)
     {
-        return $this->createBuyerRentalArrivalPhotoAsyncWithHttpInfo($id)
+        return $this->createBuyerRentalArrivalPhotoAsyncWithHttpInfo($id, $create_buyer_rental_arrival_photo_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -23986,14 +24633,15 @@ class BuyerApi
      * Photograph a rental on arrival (URLs you uploaded): your side of the condition record.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalArrivalPhotoRequest $create_buyer_rental_arrival_photo_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerRentalArrivalPhotoAsyncWithHttpInfo($id)
+    public function createBuyerRentalArrivalPhotoAsyncWithHttpInfo($id, $create_buyer_rental_arrival_photo_request)
     {
         $returnType = '\Crossly\Buyer\Model\Common\BuyerRentalResponse';
-        $request = $this->createBuyerRentalArrivalPhotoRequest($id);
+        $request = $this->createBuyerRentalArrivalPhotoRequest($id, $create_buyer_rental_arrival_photo_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -24032,16 +24680,23 @@ class BuyerApi
      * Create request for operation 'createBuyerRentalArrivalPhoto'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalArrivalPhotoRequest $create_buyer_rental_arrival_photo_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerRentalArrivalPhotoRequest($id)
+    public function createBuyerRentalArrivalPhotoRequest($id, $create_buyer_rental_arrival_photo_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createBuyerRentalArrivalPhoto'
+            );
+        }
+        // verify the required parameter 'create_buyer_rental_arrival_photo_request' is set
+        if ($create_buyer_rental_arrival_photo_request === null || (is_array($create_buyer_rental_arrival_photo_request) && count($create_buyer_rental_arrival_photo_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_rental_arrival_photo_request when calling createBuyerRentalArrivalPhoto'
             );
         }
 
@@ -24071,12 +24726,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_rental_arrival_photo_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_rental_arrival_photo_request));
+            } else {
+                $httpBody = $create_buyer_rental_arrival_photo_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -24921,14 +25582,15 @@ class BuyerApi
      * Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute (Crossly decides).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalClaimResponseRequest $create_buyer_rental_claim_response_request create_buyer_rental_claim_response_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Common\BuyerResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerRentalClaimResponse($id)
+    public function createBuyerRentalClaimResponse($id, $create_buyer_rental_claim_response_request)
     {
-        list($response) = $this->createBuyerRentalClaimResponseWithHttpInfo($id);
+        list($response) = $this->createBuyerRentalClaimResponseWithHttpInfo($id, $create_buyer_rental_claim_response_request);
         return $response;
     }
 
@@ -24938,14 +25600,15 @@ class BuyerApi
      * Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute (Crossly decides).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalClaimResponseRequest $create_buyer_rental_claim_response_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Common\BuyerResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerRentalClaimResponseWithHttpInfo($id)
+    public function createBuyerRentalClaimResponseWithHttpInfo($id, $create_buyer_rental_claim_response_request)
     {
-        $request = $this->createBuyerRentalClaimResponseRequest($id);
+        $request = $this->createBuyerRentalClaimResponseRequest($id, $create_buyer_rental_claim_response_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -25151,13 +25814,14 @@ class BuyerApi
      * Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute (Crossly decides).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalClaimResponseRequest $create_buyer_rental_claim_response_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerRentalClaimResponseAsync($id)
+    public function createBuyerRentalClaimResponseAsync($id, $create_buyer_rental_claim_response_request)
     {
-        return $this->createBuyerRentalClaimResponseAsyncWithHttpInfo($id)
+        return $this->createBuyerRentalClaimResponseAsyncWithHttpInfo($id, $create_buyer_rental_claim_response_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -25171,14 +25835,15 @@ class BuyerApi
      * Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute (Crossly decides).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalClaimResponseRequest $create_buyer_rental_claim_response_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerRentalClaimResponseAsyncWithHttpInfo($id)
+    public function createBuyerRentalClaimResponseAsyncWithHttpInfo($id, $create_buyer_rental_claim_response_request)
     {
         $returnType = '\Crossly\Buyer\Model\Common\BuyerResponse';
-        $request = $this->createBuyerRentalClaimResponseRequest($id);
+        $request = $this->createBuyerRentalClaimResponseRequest($id, $create_buyer_rental_claim_response_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -25217,16 +25882,23 @@ class BuyerApi
      * Create request for operation 'createBuyerRentalClaimResponse'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalClaimResponseRequest $create_buyer_rental_claim_response_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerRentalClaimResponseRequest($id)
+    public function createBuyerRentalClaimResponseRequest($id, $create_buyer_rental_claim_response_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createBuyerRentalClaimResponse'
+            );
+        }
+        // verify the required parameter 'create_buyer_rental_claim_response_request' is set
+        if ($create_buyer_rental_claim_response_request === null || (is_array($create_buyer_rental_claim_response_request) && count($create_buyer_rental_claim_response_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_rental_claim_response_request when calling createBuyerRentalClaimResponse'
             );
         }
 
@@ -25256,12 +25928,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_rental_claim_response_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_rental_claim_response_request));
+            } else {
+                $httpBody = $create_buyer_rental_claim_response_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -25711,14 +26389,15 @@ class BuyerApi
      * Ask for more days. Auto-approved extensions return a clientSecret to pay with Stripe.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalExtensionRequest $create_buyer_rental_extension_request create_buyer_rental_extension_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Rental\CreateBuyerRentalExtensionResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerRentalExtension($id)
+    public function createBuyerRentalExtension($id, $create_buyer_rental_extension_request)
     {
-        list($response) = $this->createBuyerRentalExtensionWithHttpInfo($id);
+        list($response) = $this->createBuyerRentalExtensionWithHttpInfo($id, $create_buyer_rental_extension_request);
         return $response;
     }
 
@@ -25728,14 +26407,15 @@ class BuyerApi
      * Ask for more days. Auto-approved extensions return a clientSecret to pay with Stripe.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalExtensionRequest $create_buyer_rental_extension_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Rental\CreateBuyerRentalExtensionResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerRentalExtensionWithHttpInfo($id)
+    public function createBuyerRentalExtensionWithHttpInfo($id, $create_buyer_rental_extension_request)
     {
-        $request = $this->createBuyerRentalExtensionRequest($id);
+        $request = $this->createBuyerRentalExtensionRequest($id, $create_buyer_rental_extension_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -25941,13 +26621,14 @@ class BuyerApi
      * Ask for more days. Auto-approved extensions return a clientSecret to pay with Stripe.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalExtensionRequest $create_buyer_rental_extension_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerRentalExtensionAsync($id)
+    public function createBuyerRentalExtensionAsync($id, $create_buyer_rental_extension_request)
     {
-        return $this->createBuyerRentalExtensionAsyncWithHttpInfo($id)
+        return $this->createBuyerRentalExtensionAsyncWithHttpInfo($id, $create_buyer_rental_extension_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -25961,14 +26642,15 @@ class BuyerApi
      * Ask for more days. Auto-approved extensions return a clientSecret to pay with Stripe.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalExtensionRequest $create_buyer_rental_extension_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerRentalExtensionAsyncWithHttpInfo($id)
+    public function createBuyerRentalExtensionAsyncWithHttpInfo($id, $create_buyer_rental_extension_request)
     {
         $returnType = '\Crossly\Buyer\Model\Rental\CreateBuyerRentalExtensionResponse';
-        $request = $this->createBuyerRentalExtensionRequest($id);
+        $request = $this->createBuyerRentalExtensionRequest($id, $create_buyer_rental_extension_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -26007,16 +26689,23 @@ class BuyerApi
      * Create request for operation 'createBuyerRentalExtension'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalExtensionRequest $create_buyer_rental_extension_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerRentalExtensionRequest($id)
+    public function createBuyerRentalExtensionRequest($id, $create_buyer_rental_extension_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createBuyerRentalExtension'
+            );
+        }
+        // verify the required parameter 'create_buyer_rental_extension_request' is set
+        if ($create_buyer_rental_extension_request === null || (is_array($create_buyer_rental_extension_request) && count($create_buyer_rental_extension_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_rental_extension_request when calling createBuyerRentalExtension'
             );
         }
 
@@ -26046,12 +26735,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_rental_extension_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_rental_extension_request));
+            } else {
+                $httpBody = $create_buyer_rental_extension_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -26896,14 +27591,15 @@ class BuyerApi
      * Say you sent your rental back (optionally with photos).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalReturnShippedRequest $create_buyer_rental_return_shipped_request create_buyer_rental_return_shipped_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Common\BuyerRentalResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerRentalReturnShipped($id)
+    public function createBuyerRentalReturnShipped($id, $create_buyer_rental_return_shipped_request = null)
     {
-        list($response) = $this->createBuyerRentalReturnShippedWithHttpInfo($id);
+        list($response) = $this->createBuyerRentalReturnShippedWithHttpInfo($id, $create_buyer_rental_return_shipped_request);
         return $response;
     }
 
@@ -26913,14 +27609,15 @@ class BuyerApi
      * Say you sent your rental back (optionally with photos).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalReturnShippedRequest $create_buyer_rental_return_shipped_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Common\BuyerRentalResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerRentalReturnShippedWithHttpInfo($id)
+    public function createBuyerRentalReturnShippedWithHttpInfo($id, $create_buyer_rental_return_shipped_request = null)
     {
-        $request = $this->createBuyerRentalReturnShippedRequest($id);
+        $request = $this->createBuyerRentalReturnShippedRequest($id, $create_buyer_rental_return_shipped_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -27126,13 +27823,14 @@ class BuyerApi
      * Say you sent your rental back (optionally with photos).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalReturnShippedRequest $create_buyer_rental_return_shipped_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerRentalReturnShippedAsync($id)
+    public function createBuyerRentalReturnShippedAsync($id, $create_buyer_rental_return_shipped_request = null)
     {
-        return $this->createBuyerRentalReturnShippedAsyncWithHttpInfo($id)
+        return $this->createBuyerRentalReturnShippedAsyncWithHttpInfo($id, $create_buyer_rental_return_shipped_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -27146,14 +27844,15 @@ class BuyerApi
      * Say you sent your rental back (optionally with photos).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalReturnShippedRequest $create_buyer_rental_return_shipped_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerRentalReturnShippedAsyncWithHttpInfo($id)
+    public function createBuyerRentalReturnShippedAsyncWithHttpInfo($id, $create_buyer_rental_return_shipped_request = null)
     {
         $returnType = '\Crossly\Buyer\Model\Common\BuyerRentalResponse';
-        $request = $this->createBuyerRentalReturnShippedRequest($id);
+        $request = $this->createBuyerRentalReturnShippedRequest($id, $create_buyer_rental_return_shipped_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -27192,11 +27891,12 @@ class BuyerApi
      * Create request for operation 'createBuyerRentalReturnShipped'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Rental\CreateBuyerRentalReturnShippedRequest $create_buyer_rental_return_shipped_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerRentalReturnShippedRequest($id)
+    public function createBuyerRentalReturnShippedRequest($id, $create_buyer_rental_return_shipped_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -27231,12 +27931,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_rental_return_shipped_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_rental_return_shipped_request));
+            } else {
+                $httpBody = $create_buyer_rental_return_shipped_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -32853,14 +33559,15 @@ class BuyerApi
      * Sell a vault item on the market at your price. It is already authenticated, so when it sells nothing ships in: the buyer keeps it vaulted or it ships straight to them.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Buyer\Model\Vault\CreateBuyerVaultListRequest $create_buyer_vault_list_request create_buyer_vault_list_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Vault\CreateBuyerVaultListResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerVaultList($id)
+    public function createBuyerVaultList($id, $create_buyer_vault_list_request)
     {
-        list($response) = $this->createBuyerVaultListWithHttpInfo($id);
+        list($response) = $this->createBuyerVaultListWithHttpInfo($id, $create_buyer_vault_list_request);
         return $response;
     }
 
@@ -32870,14 +33577,15 @@ class BuyerApi
      * Sell a vault item on the market at your price. It is already authenticated, so when it sells nothing ships in: the buyer keeps it vaulted or it ships straight to them.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Vault\CreateBuyerVaultListRequest $create_buyer_vault_list_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Vault\CreateBuyerVaultListResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerVaultListWithHttpInfo($id)
+    public function createBuyerVaultListWithHttpInfo($id, $create_buyer_vault_list_request)
     {
-        $request = $this->createBuyerVaultListRequest($id);
+        $request = $this->createBuyerVaultListRequest($id, $create_buyer_vault_list_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -33083,13 +33791,14 @@ class BuyerApi
      * Sell a vault item on the market at your price. It is already authenticated, so when it sells nothing ships in: the buyer keeps it vaulted or it ships straight to them.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Vault\CreateBuyerVaultListRequest $create_buyer_vault_list_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerVaultListAsync($id)
+    public function createBuyerVaultListAsync($id, $create_buyer_vault_list_request)
     {
-        return $this->createBuyerVaultListAsyncWithHttpInfo($id)
+        return $this->createBuyerVaultListAsyncWithHttpInfo($id, $create_buyer_vault_list_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -33103,14 +33812,15 @@ class BuyerApi
      * Sell a vault item on the market at your price. It is already authenticated, so when it sells nothing ships in: the buyer keeps it vaulted or it ships straight to them.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Vault\CreateBuyerVaultListRequest $create_buyer_vault_list_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerVaultListAsyncWithHttpInfo($id)
+    public function createBuyerVaultListAsyncWithHttpInfo($id, $create_buyer_vault_list_request)
     {
         $returnType = '\Crossly\Buyer\Model\Vault\CreateBuyerVaultListResponse';
-        $request = $this->createBuyerVaultListRequest($id);
+        $request = $this->createBuyerVaultListRequest($id, $create_buyer_vault_list_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -33149,16 +33859,23 @@ class BuyerApi
      * Create request for operation 'createBuyerVaultList'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Vault\CreateBuyerVaultListRequest $create_buyer_vault_list_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerVaultListRequest($id)
+    public function createBuyerVaultListRequest($id, $create_buyer_vault_list_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createBuyerVaultList'
+            );
+        }
+        // verify the required parameter 'create_buyer_vault_list_request' is set
+        if ($create_buyer_vault_list_request === null || (is_array($create_buyer_vault_list_request) && count($create_buyer_vault_list_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_vault_list_request when calling createBuyerVaultList'
             );
         }
 
@@ -33188,12 +33905,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_vault_list_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_vault_list_request));
+            } else {
+                $httpBody = $create_buyer_vault_list_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -33643,14 +34366,15 @@ class BuyerApi
      * Ship a vault item home, standard or expedited. The shipping, any storage it owes and the early-withdrawal fee (within 90 days of arriving) are charged to your saved card now, all checked against this key’s spending controls; send an Idempotency-Key.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Buyer\Model\Vault\CreateBuyerVaultWithdrawRequest $create_buyer_vault_withdraw_request create_buyer_vault_withdraw_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Vault\CreateBuyerVaultWithdrawResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerVaultWithdraw($id)
+    public function createBuyerVaultWithdraw($id, $create_buyer_vault_withdraw_request = null)
     {
-        list($response) = $this->createBuyerVaultWithdrawWithHttpInfo($id);
+        list($response) = $this->createBuyerVaultWithdrawWithHttpInfo($id, $create_buyer_vault_withdraw_request);
         return $response;
     }
 
@@ -33660,14 +34384,15 @@ class BuyerApi
      * Ship a vault item home, standard or expedited. The shipping, any storage it owes and the early-withdrawal fee (within 90 days of arriving) are charged to your saved card now, all checked against this key’s spending controls; send an Idempotency-Key.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Vault\CreateBuyerVaultWithdrawRequest $create_buyer_vault_withdraw_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Vault\CreateBuyerVaultWithdrawResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerVaultWithdrawWithHttpInfo($id)
+    public function createBuyerVaultWithdrawWithHttpInfo($id, $create_buyer_vault_withdraw_request = null)
     {
-        $request = $this->createBuyerVaultWithdrawRequest($id);
+        $request = $this->createBuyerVaultWithdrawRequest($id, $create_buyer_vault_withdraw_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -33873,13 +34598,14 @@ class BuyerApi
      * Ship a vault item home, standard or expedited. The shipping, any storage it owes and the early-withdrawal fee (within 90 days of arriving) are charged to your saved card now, all checked against this key’s spending controls; send an Idempotency-Key.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Vault\CreateBuyerVaultWithdrawRequest $create_buyer_vault_withdraw_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerVaultWithdrawAsync($id)
+    public function createBuyerVaultWithdrawAsync($id, $create_buyer_vault_withdraw_request = null)
     {
-        return $this->createBuyerVaultWithdrawAsyncWithHttpInfo($id)
+        return $this->createBuyerVaultWithdrawAsyncWithHttpInfo($id, $create_buyer_vault_withdraw_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -33893,14 +34619,15 @@ class BuyerApi
      * Ship a vault item home, standard or expedited. The shipping, any storage it owes and the early-withdrawal fee (within 90 days of arriving) are charged to your saved card now, all checked against this key’s spending controls; send an Idempotency-Key.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Vault\CreateBuyerVaultWithdrawRequest $create_buyer_vault_withdraw_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerVaultWithdrawAsyncWithHttpInfo($id)
+    public function createBuyerVaultWithdrawAsyncWithHttpInfo($id, $create_buyer_vault_withdraw_request = null)
     {
         $returnType = '\Crossly\Buyer\Model\Vault\CreateBuyerVaultWithdrawResponse';
-        $request = $this->createBuyerVaultWithdrawRequest($id);
+        $request = $this->createBuyerVaultWithdrawRequest($id, $create_buyer_vault_withdraw_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -33939,11 +34666,12 @@ class BuyerApi
      * Create request for operation 'createBuyerVaultWithdraw'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Vault\CreateBuyerVaultWithdrawRequest $create_buyer_vault_withdraw_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerVaultWithdrawRequest($id)
+    public function createBuyerVaultWithdrawRequest($id, $create_buyer_vault_withdraw_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -33978,12 +34706,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_vault_withdraw_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_vault_withdraw_request));
+            } else {
+                $httpBody = $create_buyer_vault_withdraw_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -52436,7 +53170,7 @@ class BuyerApi
     /**
      * Operation getBuyerCatalogListingRental
      *
-     * Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+     * Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and &#x60;policy&#x60;: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
      *
      * @param  string $slug slug (required)
      *
@@ -52453,7 +53187,7 @@ class BuyerApi
     /**
      * Operation getBuyerCatalogListingRentalWithHttpInfo
      *
-     * Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+     * Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and &#x60;policy&#x60;: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
      *
      * @param  string $slug (required)
      *
@@ -52666,7 +53400,7 @@ class BuyerApi
     /**
      * Operation getBuyerCatalogListingRentalAsync
      *
-     * Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+     * Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and &#x60;policy&#x60;: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
      *
      * @param  string $slug (required)
      *
@@ -52686,7 +53420,7 @@ class BuyerApi
     /**
      * Operation getBuyerCatalogListingRentalAsyncWithHttpInfo
      *
-     * Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+     * Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and &#x60;policy&#x60;: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
      *
      * @param  string $slug (required)
      *
@@ -52836,7 +53570,7 @@ class BuyerApi
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Buyer\Model\Common\GetBuyerCheckoutUsdcResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
+     * @return \Crossly\Buyer\Model\Checkout\GetBuyerCheckoutUsdcResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
     public function getBuyerCheckoutUsdc()
     {
@@ -52852,7 +53586,7 @@ class BuyerApi
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Buyer\Model\Common\GetBuyerCheckoutUsdcResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Buyer\Model\Checkout\GetBuyerCheckoutUsdcResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function getBuyerCheckoutUsdcWithHttpInfo()
     {
@@ -52895,14 +53629,14 @@ class BuyerApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Buyer\Model\Common\GetBuyerCheckoutUsdcResponse' === '\SplFileObject') {
+                    if ('\Crossly\Buyer\Model\Checkout\GetBuyerCheckoutUsdcResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\GetBuyerCheckoutUsdcResponse', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Checkout\GetBuyerCheckoutUsdcResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -52980,7 +53714,7 @@ class BuyerApi
                     ];
             }
 
-            $returnType = '\Crossly\Buyer\Model\Common\GetBuyerCheckoutUsdcResponse';
+            $returnType = '\Crossly\Buyer\Model\Checkout\GetBuyerCheckoutUsdcResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -52998,7 +53732,7 @@ class BuyerApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Buyer\Model\Common\GetBuyerCheckoutUsdcResponse',
+                        '\Crossly\Buyer\Model\Checkout\GetBuyerCheckoutUsdcResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -53086,7 +53820,7 @@ class BuyerApi
      */
     public function getBuyerCheckoutUsdcAsyncWithHttpInfo()
     {
-        $returnType = '\Crossly\Buyer\Model\Common\GetBuyerCheckoutUsdcResponse';
+        $returnType = '\Crossly\Buyer\Model\Checkout\GetBuyerCheckoutUsdcResponse';
         $request = $this->getBuyerCheckoutUsdcRequest();
 
         return $this->client
@@ -56365,6 +57099,401 @@ class BuyerApi
     }
 
     /**
+     * Operation getBuyerGroupBuyShareLink
+     *
+     * Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+     *
+     * @param  string $id id (required)
+     *
+     * @throws \Crossly\Buyer\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Buyer\Model\Common\GetBuyerGroupBuyShareLinkResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
+     */
+    public function getBuyerGroupBuyShareLink($id)
+    {
+        list($response) = $this->getBuyerGroupBuyShareLinkWithHttpInfo($id);
+        return $response;
+    }
+
+    /**
+     * Operation getBuyerGroupBuyShareLinkWithHttpInfo
+     *
+     * Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \Crossly\Buyer\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Buyer\Model\Common\GetBuyerGroupBuyShareLinkResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getBuyerGroupBuyShareLinkWithHttpInfo($id)
+    {
+        $request = $this->getBuyerGroupBuyShareLinkRequest($id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Buyer\Model\Common\GetBuyerGroupBuyShareLinkResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\GetBuyerGroupBuyShareLinkResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Buyer\Model\Common\GetBuyerGroupBuyShareLinkResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\GetBuyerGroupBuyShareLinkResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getBuyerGroupBuyShareLinkAsync
+     *
+     * Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getBuyerGroupBuyShareLinkAsync($id)
+    {
+        return $this->getBuyerGroupBuyShareLinkAsyncWithHttpInfo($id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getBuyerGroupBuyShareLinkAsyncWithHttpInfo
+     *
+     * Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getBuyerGroupBuyShareLinkAsyncWithHttpInfo($id)
+    {
+        $returnType = '\Crossly\Buyer\Model\Common\GetBuyerGroupBuyShareLinkResponse';
+        $request = $this->getBuyerGroupBuyShareLinkRequest($id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getBuyerGroupBuyShareLink'
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getBuyerGroupBuyShareLinkRequest($id)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling getBuyerGroupBuyShareLink'
+            );
+        }
+
+        $resourcePath = '/v1/buyer/group-buys/{id}/share-link';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation getBuyerHome
      *
      * Your home in Crossly World (made on first read).
@@ -56669,6 +57798,382 @@ class BuyerApi
     {
 
         $resourcePath = '/v1/buyer/home';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getBuyerHomePet
+     *
+     * Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+     *
+     *
+     * @throws \Crossly\Buyer\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Buyer\Model\Home\GetBuyerHomePetResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
+     */
+    public function getBuyerHomePet()
+    {
+        list($response) = $this->getBuyerHomePetWithHttpInfo();
+        return $response;
+    }
+
+    /**
+     * Operation getBuyerHomePetWithHttpInfo
+     *
+     * Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+     *
+     *
+     * @throws \Crossly\Buyer\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Buyer\Model\Home\GetBuyerHomePetResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getBuyerHomePetWithHttpInfo()
+    {
+        $request = $this->getBuyerHomePetRequest();
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Buyer\Model\Home\GetBuyerHomePetResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Home\GetBuyerHomePetResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Buyer\Model\Home\GetBuyerHomePetResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Home\GetBuyerHomePetResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getBuyerHomePetAsync
+     *
+     * Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getBuyerHomePetAsync()
+    {
+        return $this->getBuyerHomePetAsyncWithHttpInfo()
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getBuyerHomePetAsyncWithHttpInfo
+     *
+     * Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getBuyerHomePetAsyncWithHttpInfo()
+    {
+        $returnType = '\Crossly\Buyer\Model\Home\GetBuyerHomePetResponse';
+        $request = $this->getBuyerHomePetRequest();
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getBuyerHomePet'
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getBuyerHomePetRequest()
+    {
+
+        $resourcePath = '/v1/buyer/home/pets';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -62233,18 +63738,415 @@ class BuyerApi
     }
 
     /**
+     * Operation getBuyerLoyaltyReward
+     *
+     * A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
+     *
+     * @param  string $club_id club_id (required)
+     *
+     * @throws \Crossly\Buyer\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Buyer\Model\Loyalty\GetBuyerLoyaltyRewardResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
+     */
+    public function getBuyerLoyaltyReward($club_id)
+    {
+        list($response) = $this->getBuyerLoyaltyRewardWithHttpInfo($club_id);
+        return $response;
+    }
+
+    /**
+     * Operation getBuyerLoyaltyRewardWithHttpInfo
+     *
+     * A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
+     *
+     * @param  string $club_id (required)
+     *
+     * @throws \Crossly\Buyer\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Buyer\Model\Loyalty\GetBuyerLoyaltyRewardResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getBuyerLoyaltyRewardWithHttpInfo($club_id)
+    {
+        $request = $this->getBuyerLoyaltyRewardRequest($club_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Buyer\Model\Loyalty\GetBuyerLoyaltyRewardResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Loyalty\GetBuyerLoyaltyRewardResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Buyer\Model\Loyalty\GetBuyerLoyaltyRewardResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Loyalty\GetBuyerLoyaltyRewardResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getBuyerLoyaltyRewardAsync
+     *
+     * A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
+     *
+     * @param  string $club_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getBuyerLoyaltyRewardAsync($club_id)
+    {
+        return $this->getBuyerLoyaltyRewardAsyncWithHttpInfo($club_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getBuyerLoyaltyRewardAsyncWithHttpInfo
+     *
+     * A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
+     *
+     * @param  string $club_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getBuyerLoyaltyRewardAsyncWithHttpInfo($club_id)
+    {
+        $returnType = '\Crossly\Buyer\Model\Loyalty\GetBuyerLoyaltyRewardResponse';
+        $request = $this->getBuyerLoyaltyRewardRequest($club_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getBuyerLoyaltyReward'
+     *
+     * @param  string $club_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getBuyerLoyaltyRewardRequest($club_id)
+    {
+        // verify the required parameter 'club_id' is set
+        if ($club_id === null || (is_array($club_id) && count($club_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $club_id when calling getBuyerLoyaltyReward'
+            );
+        }
+
+        $resourcePath = '/v1/buyer/loyalty/{clubId}/rewards';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($club_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'clubId' . '}',
+                ObjectSerializer::toPathValue($club_id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation getBuyerMarketPurchaseOption
      *
      * Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
      *
+     * @param  string $variant_id variant_id (required)
+     * @param  string $condition condition (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Common\GetBuyerMarketPurchaseOptionResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function getBuyerMarketPurchaseOption()
+    public function getBuyerMarketPurchaseOption($variant_id, $condition = null)
     {
-        list($response) = $this->getBuyerMarketPurchaseOptionWithHttpInfo();
+        list($response) = $this->getBuyerMarketPurchaseOptionWithHttpInfo($variant_id, $condition);
         return $response;
     }
 
@@ -62253,14 +64155,16 @@ class BuyerApi
      *
      * Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
      *
+     * @param  string $variant_id (required)
+     * @param  string $condition (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Common\GetBuyerMarketPurchaseOptionResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getBuyerMarketPurchaseOptionWithHttpInfo()
+    public function getBuyerMarketPurchaseOptionWithHttpInfo($variant_id, $condition = null)
     {
-        $request = $this->getBuyerMarketPurchaseOptionRequest();
+        $request = $this->getBuyerMarketPurchaseOptionRequest($variant_id, $condition);
 
         try {
             $options = $this->createHttpClientOption();
@@ -62465,13 +64369,15 @@ class BuyerApi
      *
      * Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
      *
+     * @param  string $variant_id (required)
+     * @param  string $condition (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getBuyerMarketPurchaseOptionAsync()
+    public function getBuyerMarketPurchaseOptionAsync($variant_id, $condition = null)
     {
-        return $this->getBuyerMarketPurchaseOptionAsyncWithHttpInfo()
+        return $this->getBuyerMarketPurchaseOptionAsyncWithHttpInfo($variant_id, $condition)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -62484,14 +64390,16 @@ class BuyerApi
      *
      * Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
      *
+     * @param  string $variant_id (required)
+     * @param  string $condition (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getBuyerMarketPurchaseOptionAsyncWithHttpInfo()
+    public function getBuyerMarketPurchaseOptionAsyncWithHttpInfo($variant_id, $condition = null)
     {
         $returnType = '\Crossly\Buyer\Model\Common\GetBuyerMarketPurchaseOptionResponse';
-        $request = $this->getBuyerMarketPurchaseOptionRequest();
+        $request = $this->getBuyerMarketPurchaseOptionRequest($variant_id, $condition);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -62529,12 +64437,20 @@ class BuyerApi
     /**
      * Create request for operation 'getBuyerMarketPurchaseOption'
      *
+     * @param  string $variant_id (required)
+     * @param  string $condition (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getBuyerMarketPurchaseOptionRequest()
+    public function getBuyerMarketPurchaseOptionRequest($variant_id, $condition = null)
     {
+        // verify the required parameter 'variant_id' is set
+        if ($variant_id === null || (is_array($variant_id) && count($variant_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $variant_id when calling getBuyerMarketPurchaseOption'
+            );
+        }
 
         $resourcePath = '/v1/buyer/market/purchase-options';
         $formParams = [];
@@ -62543,6 +64459,28 @@ class BuyerApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($variant_id !== null) {
+            if('form' === 'form' && is_array($variant_id)) {
+                foreach($variant_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['variantId'] = $variant_id;
+            }
+        }
+        // query params
+        if ($condition !== null) {
+            if('form' === 'form' && is_array($condition)) {
+                foreach($condition as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['condition'] = $condition;
+            }
+        }
 
 
 
@@ -64978,14 +66916,15 @@ class BuyerApi
      * What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid&#x3D;, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
      *
      * @param  string $code code (required)
+     * @param  string $uid uid (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Passport\GetBuyerPassportResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function getBuyerPassport($code)
+    public function getBuyerPassport($code, $uid = null)
     {
-        list($response) = $this->getBuyerPassportWithHttpInfo($code);
+        list($response) = $this->getBuyerPassportWithHttpInfo($code, $uid);
         return $response;
     }
 
@@ -64995,14 +66934,15 @@ class BuyerApi
      * What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid&#x3D;, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
      *
      * @param  string $code (required)
+     * @param  string $uid (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Passport\GetBuyerPassportResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getBuyerPassportWithHttpInfo($code)
+    public function getBuyerPassportWithHttpInfo($code, $uid = null)
     {
-        $request = $this->getBuyerPassportRequest($code);
+        $request = $this->getBuyerPassportRequest($code, $uid);
 
         try {
             $options = $this->createHttpClientOption();
@@ -65208,13 +67148,14 @@ class BuyerApi
      * What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid&#x3D;, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
      *
      * @param  string $code (required)
+     * @param  string $uid (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getBuyerPassportAsync($code)
+    public function getBuyerPassportAsync($code, $uid = null)
     {
-        return $this->getBuyerPassportAsyncWithHttpInfo($code)
+        return $this->getBuyerPassportAsyncWithHttpInfo($code, $uid)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -65228,14 +67169,15 @@ class BuyerApi
      * What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid&#x3D;, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
      *
      * @param  string $code (required)
+     * @param  string $uid (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getBuyerPassportAsyncWithHttpInfo($code)
+    public function getBuyerPassportAsyncWithHttpInfo($code, $uid = null)
     {
         $returnType = '\Crossly\Buyer\Model\Passport\GetBuyerPassportResponse';
-        $request = $this->getBuyerPassportRequest($code);
+        $request = $this->getBuyerPassportRequest($code, $uid);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -65274,11 +67216,12 @@ class BuyerApi
      * Create request for operation 'getBuyerPassport'
      *
      * @param  string $code (required)
+     * @param  string $uid (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getBuyerPassportRequest($code)
+    public function getBuyerPassportRequest($code, $uid = null)
     {
         // verify the required parameter 'code' is set
         if ($code === null || (is_array($code) && count($code) === 0)) {
@@ -65294,6 +67237,17 @@ class BuyerApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($uid !== null) {
+            if('form' === 'form' && is_array($uid)) {
+                foreach($uid as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['uid'] = $uid;
+            }
+        }
 
 
         // path params
@@ -82524,7 +84478,7 @@ class BuyerApi
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Buyer\Model\Common\ListBuyerBoardsResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
+     * @return \Crossly\Buyer\Model\Board\ListBuyerBoardsResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
     public function listBuyerBoards()
     {
@@ -82540,7 +84494,7 @@ class BuyerApi
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Buyer\Model\Common\ListBuyerBoardsResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Buyer\Model\Board\ListBuyerBoardsResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBuyerBoardsWithHttpInfo()
     {
@@ -82583,14 +84537,14 @@ class BuyerApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Buyer\Model\Common\ListBuyerBoardsResponse' === '\SplFileObject') {
+                    if ('\Crossly\Buyer\Model\Board\ListBuyerBoardsResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\ListBuyerBoardsResponse', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Board\ListBuyerBoardsResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -82668,7 +84622,7 @@ class BuyerApi
                     ];
             }
 
-            $returnType = '\Crossly\Buyer\Model\Common\ListBuyerBoardsResponse';
+            $returnType = '\Crossly\Buyer\Model\Board\ListBuyerBoardsResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -82686,7 +84640,7 @@ class BuyerApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Buyer\Model\Common\ListBuyerBoardsResponse',
+                        '\Crossly\Buyer\Model\Board\ListBuyerBoardsResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -82774,7 +84728,7 @@ class BuyerApi
      */
     public function listBuyerBoardsAsyncWithHttpInfo()
     {
-        $returnType = '\Crossly\Buyer\Model\Common\ListBuyerBoardsResponse';
+        $returnType = '\Crossly\Buyer\Model\Board\ListBuyerBoardsResponse';
         $request = $this->listBuyerBoardsRequest();
 
         return $this->client
@@ -92050,14 +94004,16 @@ class BuyerApi
      *
      * Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
      *
+     * @param  string $target_type target_type (required)
+     * @param  string $target_id target_id (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Common\ListBuyerHotspotsResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function listBuyerHotspots()
+    public function listBuyerHotspots($target_type, $target_id)
     {
-        list($response) = $this->listBuyerHotspotsWithHttpInfo();
+        list($response) = $this->listBuyerHotspotsWithHttpInfo($target_type, $target_id);
         return $response;
     }
 
@@ -92066,14 +94022,16 @@ class BuyerApi
      *
      * Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
      *
+     * @param  string $target_type (required)
+     * @param  string $target_id (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Common\ListBuyerHotspotsResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listBuyerHotspotsWithHttpInfo()
+    public function listBuyerHotspotsWithHttpInfo($target_type, $target_id)
     {
-        $request = $this->listBuyerHotspotsRequest();
+        $request = $this->listBuyerHotspotsRequest($target_type, $target_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -92278,13 +94236,15 @@ class BuyerApi
      *
      * Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
      *
+     * @param  string $target_type (required)
+     * @param  string $target_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listBuyerHotspotsAsync()
+    public function listBuyerHotspotsAsync($target_type, $target_id)
     {
-        return $this->listBuyerHotspotsAsyncWithHttpInfo()
+        return $this->listBuyerHotspotsAsyncWithHttpInfo($target_type, $target_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -92297,14 +94257,16 @@ class BuyerApi
      *
      * Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
      *
+     * @param  string $target_type (required)
+     * @param  string $target_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listBuyerHotspotsAsyncWithHttpInfo()
+    public function listBuyerHotspotsAsyncWithHttpInfo($target_type, $target_id)
     {
         $returnType = '\Crossly\Buyer\Model\Common\ListBuyerHotspotsResponse';
-        $request = $this->listBuyerHotspotsRequest();
+        $request = $this->listBuyerHotspotsRequest($target_type, $target_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -92342,12 +94304,26 @@ class BuyerApi
     /**
      * Create request for operation 'listBuyerHotspots'
      *
+     * @param  string $target_type (required)
+     * @param  string $target_id (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listBuyerHotspotsRequest()
+    public function listBuyerHotspotsRequest($target_type, $target_id)
     {
+        // verify the required parameter 'target_type' is set
+        if ($target_type === null || (is_array($target_type) && count($target_type) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $target_type when calling listBuyerHotspots'
+            );
+        }
+        // verify the required parameter 'target_id' is set
+        if ($target_id === null || (is_array($target_id) && count($target_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $target_id when calling listBuyerHotspots'
+            );
+        }
 
         $resourcePath = '/v1/buyer/hotspots';
         $formParams = [];
@@ -92356,6 +94332,28 @@ class BuyerApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($target_type !== null) {
+            if('form' === 'form' && is_array($target_type)) {
+                foreach($target_type as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['targetType'] = $target_type;
+            }
+        }
+        // query params
+        if ($target_id !== null) {
+            if('form' === 'form' && is_array($target_id)) {
+                foreach($target_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['targetId'] = $target_id;
+            }
+        }
 
 
 
@@ -95118,7 +97116,7 @@ class BuyerApi
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Buyer\Model\Common\ListBuyerLoyaltyResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
+     * @return \Crossly\Buyer\Model\Loyalty\ListBuyerLoyaltyResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
     public function listBuyerLoyalty()
     {
@@ -95134,7 +97132,7 @@ class BuyerApi
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Buyer\Model\Common\ListBuyerLoyaltyResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Buyer\Model\Loyalty\ListBuyerLoyaltyResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBuyerLoyaltyWithHttpInfo()
     {
@@ -95177,14 +97175,14 @@ class BuyerApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Buyer\Model\Common\ListBuyerLoyaltyResponse' === '\SplFileObject') {
+                    if ('\Crossly\Buyer\Model\Loyalty\ListBuyerLoyaltyResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\ListBuyerLoyaltyResponse', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Loyalty\ListBuyerLoyaltyResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -95262,7 +97260,7 @@ class BuyerApi
                     ];
             }
 
-            $returnType = '\Crossly\Buyer\Model\Common\ListBuyerLoyaltyResponse';
+            $returnType = '\Crossly\Buyer\Model\Loyalty\ListBuyerLoyaltyResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -95280,7 +97278,7 @@ class BuyerApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Buyer\Model\Common\ListBuyerLoyaltyResponse',
+                        '\Crossly\Buyer\Model\Loyalty\ListBuyerLoyaltyResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -95368,7 +97366,7 @@ class BuyerApi
      */
     public function listBuyerLoyaltyAsyncWithHttpInfo()
     {
-        $returnType = '\Crossly\Buyer\Model\Common\ListBuyerLoyaltyResponse';
+        $returnType = '\Crossly\Buyer\Model\Loyalty\ListBuyerLoyaltyResponse';
         $request = $this->listBuyerLoyaltyRequest();
 
         return $this->client
@@ -95423,6 +97421,401 @@ class BuyerApi
 
 
 
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation listBuyerLoyaltyPoints
+     *
+     * Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+     *
+     * @param  string $club_id club_id (required)
+     *
+     * @throws \Crossly\Buyer\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Buyer\Model\Loyalty\ListBuyerLoyaltyPointsResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
+     */
+    public function listBuyerLoyaltyPoints($club_id)
+    {
+        list($response) = $this->listBuyerLoyaltyPointsWithHttpInfo($club_id);
+        return $response;
+    }
+
+    /**
+     * Operation listBuyerLoyaltyPointsWithHttpInfo
+     *
+     * Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+     *
+     * @param  string $club_id (required)
+     *
+     * @throws \Crossly\Buyer\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Buyer\Model\Loyalty\ListBuyerLoyaltyPointsResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listBuyerLoyaltyPointsWithHttpInfo($club_id)
+    {
+        $request = $this->listBuyerLoyaltyPointsRequest($club_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Buyer\Model\Loyalty\ListBuyerLoyaltyPointsResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Loyalty\ListBuyerLoyaltyPointsResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Buyer\Model\Loyalty\ListBuyerLoyaltyPointsResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Loyalty\ListBuyerLoyaltyPointsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listBuyerLoyaltyPointsAsync
+     *
+     * Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+     *
+     * @param  string $club_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listBuyerLoyaltyPointsAsync($club_id)
+    {
+        return $this->listBuyerLoyaltyPointsAsyncWithHttpInfo($club_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listBuyerLoyaltyPointsAsyncWithHttpInfo
+     *
+     * Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+     *
+     * @param  string $club_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listBuyerLoyaltyPointsAsyncWithHttpInfo($club_id)
+    {
+        $returnType = '\Crossly\Buyer\Model\Loyalty\ListBuyerLoyaltyPointsResponse';
+        $request = $this->listBuyerLoyaltyPointsRequest($club_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listBuyerLoyaltyPoints'
+     *
+     * @param  string $club_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listBuyerLoyaltyPointsRequest($club_id)
+    {
+        // verify the required parameter 'club_id' is set
+        if ($club_id === null || (is_array($club_id) && count($club_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $club_id when calling listBuyerLoyaltyPoints'
+            );
+        }
+
+        $resourcePath = '/v1/buyer/loyalty/{clubId}/points';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($club_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'clubId' . '}',
+                ObjectSerializer::toPathValue($club_id),
+                $resourcePath
+            );
+        }
 
 
         if ($multipart) {
@@ -100476,14 +102869,15 @@ class BuyerApi
      *
      * Find a registry by its name or the registrant’s name. Current and recent registries only.
      *
+     * @param  string $q q (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Registry\ListBuyerRegistrySearchResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function listBuyerRegistrySearch()
+    public function listBuyerRegistrySearch($q = null)
     {
-        list($response) = $this->listBuyerRegistrySearchWithHttpInfo();
+        list($response) = $this->listBuyerRegistrySearchWithHttpInfo($q);
         return $response;
     }
 
@@ -100492,14 +102886,15 @@ class BuyerApi
      *
      * Find a registry by its name or the registrant’s name. Current and recent registries only.
      *
+     * @param  string $q (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Registry\ListBuyerRegistrySearchResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listBuyerRegistrySearchWithHttpInfo()
+    public function listBuyerRegistrySearchWithHttpInfo($q = null)
     {
-        $request = $this->listBuyerRegistrySearchRequest();
+        $request = $this->listBuyerRegistrySearchRequest($q);
 
         try {
             $options = $this->createHttpClientOption();
@@ -100704,13 +103099,14 @@ class BuyerApi
      *
      * Find a registry by its name or the registrant’s name. Current and recent registries only.
      *
+     * @param  string $q (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listBuyerRegistrySearchAsync()
+    public function listBuyerRegistrySearchAsync($q = null)
     {
-        return $this->listBuyerRegistrySearchAsyncWithHttpInfo()
+        return $this->listBuyerRegistrySearchAsyncWithHttpInfo($q)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -100723,14 +103119,15 @@ class BuyerApi
      *
      * Find a registry by its name or the registrant’s name. Current and recent registries only.
      *
+     * @param  string $q (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listBuyerRegistrySearchAsyncWithHttpInfo()
+    public function listBuyerRegistrySearchAsyncWithHttpInfo($q = null)
     {
         $returnType = '\Crossly\Buyer\Model\Registry\ListBuyerRegistrySearchResponse';
-        $request = $this->listBuyerRegistrySearchRequest();
+        $request = $this->listBuyerRegistrySearchRequest($q);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -100768,11 +103165,12 @@ class BuyerApi
     /**
      * Create request for operation 'listBuyerRegistrySearch'
      *
+     * @param  string $q (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listBuyerRegistrySearchRequest()
+    public function listBuyerRegistrySearchRequest($q = null)
     {
 
         $resourcePath = '/v1/buyer/registries/search';
@@ -100782,6 +103180,17 @@ class BuyerApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($q !== null) {
+            if('form' === 'form' && is_array($q)) {
+                foreach($q as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['q'] = $q;
+            }
+        }
 
 
 
@@ -102357,14 +104766,22 @@ class BuyerApi
      * A store&#39;s live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
      *
      * @param  string $slug slug (required)
+     * @param  string $tag tag (optional)
+     * @param  string $category category (optional)
+     * @param  string $sub sub (optional)
+     * @param  string $q q (optional)
+     * @param  string $sort sort (optional)
+     * @param  string $f f (optional)
+     * @param  float $limit limit (optional)
+     * @param  float $offset offset (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Common\ListBuyerStoreListingsResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function listBuyerStoreListings($slug)
+    public function listBuyerStoreListings($slug, $tag = null, $category = null, $sub = null, $q = null, $sort = null, $f = null, $limit = null, $offset = null)
     {
-        list($response) = $this->listBuyerStoreListingsWithHttpInfo($slug);
+        list($response) = $this->listBuyerStoreListingsWithHttpInfo($slug, $tag, $category, $sub, $q, $sort, $f, $limit, $offset);
         return $response;
     }
 
@@ -102374,14 +104791,22 @@ class BuyerApi
      * A store&#39;s live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
      *
      * @param  string $slug (required)
+     * @param  string $tag (optional)
+     * @param  string $category (optional)
+     * @param  string $sub (optional)
+     * @param  string $q (optional)
+     * @param  string $sort (optional)
+     * @param  string $f (optional)
+     * @param  float $limit (optional)
+     * @param  float $offset (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Common\ListBuyerStoreListingsResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listBuyerStoreListingsWithHttpInfo($slug)
+    public function listBuyerStoreListingsWithHttpInfo($slug, $tag = null, $category = null, $sub = null, $q = null, $sort = null, $f = null, $limit = null, $offset = null)
     {
-        $request = $this->listBuyerStoreListingsRequest($slug);
+        $request = $this->listBuyerStoreListingsRequest($slug, $tag, $category, $sub, $q, $sort, $f, $limit, $offset);
 
         try {
             $options = $this->createHttpClientOption();
@@ -102587,13 +105012,21 @@ class BuyerApi
      * A store&#39;s live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
      *
      * @param  string $slug (required)
+     * @param  string $tag (optional)
+     * @param  string $category (optional)
+     * @param  string $sub (optional)
+     * @param  string $q (optional)
+     * @param  string $sort (optional)
+     * @param  string $f (optional)
+     * @param  float $limit (optional)
+     * @param  float $offset (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listBuyerStoreListingsAsync($slug)
+    public function listBuyerStoreListingsAsync($slug, $tag = null, $category = null, $sub = null, $q = null, $sort = null, $f = null, $limit = null, $offset = null)
     {
-        return $this->listBuyerStoreListingsAsyncWithHttpInfo($slug)
+        return $this->listBuyerStoreListingsAsyncWithHttpInfo($slug, $tag, $category, $sub, $q, $sort, $f, $limit, $offset)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -102607,14 +105040,22 @@ class BuyerApi
      * A store&#39;s live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
      *
      * @param  string $slug (required)
+     * @param  string $tag (optional)
+     * @param  string $category (optional)
+     * @param  string $sub (optional)
+     * @param  string $q (optional)
+     * @param  string $sort (optional)
+     * @param  string $f (optional)
+     * @param  float $limit (optional)
+     * @param  float $offset (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listBuyerStoreListingsAsyncWithHttpInfo($slug)
+    public function listBuyerStoreListingsAsyncWithHttpInfo($slug, $tag = null, $category = null, $sub = null, $q = null, $sort = null, $f = null, $limit = null, $offset = null)
     {
         $returnType = '\Crossly\Buyer\Model\Common\ListBuyerStoreListingsResponse';
-        $request = $this->listBuyerStoreListingsRequest($slug);
+        $request = $this->listBuyerStoreListingsRequest($slug, $tag, $category, $sub, $q, $sort, $f, $limit, $offset);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -102653,11 +105094,19 @@ class BuyerApi
      * Create request for operation 'listBuyerStoreListings'
      *
      * @param  string $slug (required)
+     * @param  string $tag (optional)
+     * @param  string $category (optional)
+     * @param  string $sub (optional)
+     * @param  string $q (optional)
+     * @param  string $sort (optional)
+     * @param  string $f (optional)
+     * @param  float $limit (optional)
+     * @param  float $offset (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listBuyerStoreListingsRequest($slug)
+    public function listBuyerStoreListingsRequest($slug, $tag = null, $category = null, $sub = null, $q = null, $sort = null, $f = null, $limit = null, $offset = null)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
@@ -102673,6 +105122,94 @@ class BuyerApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($tag !== null) {
+            if('form' === 'form' && is_array($tag)) {
+                foreach($tag as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['tag'] = $tag;
+            }
+        }
+        // query params
+        if ($category !== null) {
+            if('form' === 'form' && is_array($category)) {
+                foreach($category as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['category'] = $category;
+            }
+        }
+        // query params
+        if ($sub !== null) {
+            if('form' === 'form' && is_array($sub)) {
+                foreach($sub as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['sub'] = $sub;
+            }
+        }
+        // query params
+        if ($q !== null) {
+            if('form' === 'form' && is_array($q)) {
+                foreach($q as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['q'] = $q;
+            }
+        }
+        // query params
+        if ($sort !== null) {
+            if('form' === 'form' && is_array($sort)) {
+                foreach($sort as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['sort'] = $sort;
+            }
+        }
+        // query params
+        if ($f !== null) {
+            if('form' === 'form' && is_array($f)) {
+                foreach($f as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['f'] = $f;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
+        // query params
+        if ($offset !== null) {
+            if('form' === 'form' && is_array($offset)) {
+                foreach($offset as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['offset'] = $offset;
+            }
+        }
 
 
         // path params
@@ -115574,14 +118111,15 @@ class BuyerApi
      * Rename a board, change its description, or make it public / private.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Buyer\Model\Board\UpdateBuyerBoardRequest $update_buyer_board_request update_buyer_board_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Common\BuyerResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function updateBuyerBoard($id)
+    public function updateBuyerBoard($id, $update_buyer_board_request)
     {
-        list($response) = $this->updateBuyerBoardWithHttpInfo($id);
+        list($response) = $this->updateBuyerBoardWithHttpInfo($id, $update_buyer_board_request);
         return $response;
     }
 
@@ -115591,14 +118129,15 @@ class BuyerApi
      * Rename a board, change its description, or make it public / private.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Board\UpdateBuyerBoardRequest $update_buyer_board_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Common\BuyerResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateBuyerBoardWithHttpInfo($id)
+    public function updateBuyerBoardWithHttpInfo($id, $update_buyer_board_request)
     {
-        $request = $this->updateBuyerBoardRequest($id);
+        $request = $this->updateBuyerBoardRequest($id, $update_buyer_board_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -115804,13 +118343,14 @@ class BuyerApi
      * Rename a board, change its description, or make it public / private.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Board\UpdateBuyerBoardRequest $update_buyer_board_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerBoardAsync($id)
+    public function updateBuyerBoardAsync($id, $update_buyer_board_request)
     {
-        return $this->updateBuyerBoardAsyncWithHttpInfo($id)
+        return $this->updateBuyerBoardAsyncWithHttpInfo($id, $update_buyer_board_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -115824,14 +118364,15 @@ class BuyerApi
      * Rename a board, change its description, or make it public / private.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Board\UpdateBuyerBoardRequest $update_buyer_board_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerBoardAsyncWithHttpInfo($id)
+    public function updateBuyerBoardAsyncWithHttpInfo($id, $update_buyer_board_request)
     {
         $returnType = '\Crossly\Buyer\Model\Common\BuyerResponse';
-        $request = $this->updateBuyerBoardRequest($id);
+        $request = $this->updateBuyerBoardRequest($id, $update_buyer_board_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -115870,16 +118411,23 @@ class BuyerApi
      * Create request for operation 'updateBuyerBoard'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Board\UpdateBuyerBoardRequest $update_buyer_board_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateBuyerBoardRequest($id)
+    public function updateBuyerBoardRequest($id, $update_buyer_board_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateBuyerBoard'
+            );
+        }
+        // verify the required parameter 'update_buyer_board_request' is set
+        if ($update_buyer_board_request === null || (is_array($update_buyer_board_request) && count($update_buyer_board_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_buyer_board_request when calling updateBuyerBoard'
             );
         }
 
@@ -115909,12 +118457,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_buyer_board_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_buyer_board_request));
+            } else {
+                $httpBody = $update_buyer_board_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -115969,14 +118523,15 @@ class BuyerApi
      * Replace a board’s layout: items by platform listing id or slug, with x, y, w (0–1) and z. At most 40.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Buyer\Model\Board\UpdateBuyerBoardLayoutRequest $update_buyer_board_layout_request update_buyer_board_layout_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Common\BuyerBoardResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function updateBuyerBoardLayout($id)
+    public function updateBuyerBoardLayout($id, $update_buyer_board_layout_request)
     {
-        list($response) = $this->updateBuyerBoardLayoutWithHttpInfo($id);
+        list($response) = $this->updateBuyerBoardLayoutWithHttpInfo($id, $update_buyer_board_layout_request);
         return $response;
     }
 
@@ -115986,14 +118541,15 @@ class BuyerApi
      * Replace a board’s layout: items by platform listing id or slug, with x, y, w (0–1) and z. At most 40.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Board\UpdateBuyerBoardLayoutRequest $update_buyer_board_layout_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Common\BuyerBoardResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateBuyerBoardLayoutWithHttpInfo($id)
+    public function updateBuyerBoardLayoutWithHttpInfo($id, $update_buyer_board_layout_request)
     {
-        $request = $this->updateBuyerBoardLayoutRequest($id);
+        $request = $this->updateBuyerBoardLayoutRequest($id, $update_buyer_board_layout_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -116199,13 +118755,14 @@ class BuyerApi
      * Replace a board’s layout: items by platform listing id or slug, with x, y, w (0–1) and z. At most 40.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Board\UpdateBuyerBoardLayoutRequest $update_buyer_board_layout_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerBoardLayoutAsync($id)
+    public function updateBuyerBoardLayoutAsync($id, $update_buyer_board_layout_request)
     {
-        return $this->updateBuyerBoardLayoutAsyncWithHttpInfo($id)
+        return $this->updateBuyerBoardLayoutAsyncWithHttpInfo($id, $update_buyer_board_layout_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -116219,14 +118776,15 @@ class BuyerApi
      * Replace a board’s layout: items by platform listing id or slug, with x, y, w (0–1) and z. At most 40.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Board\UpdateBuyerBoardLayoutRequest $update_buyer_board_layout_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerBoardLayoutAsyncWithHttpInfo($id)
+    public function updateBuyerBoardLayoutAsyncWithHttpInfo($id, $update_buyer_board_layout_request)
     {
         $returnType = '\Crossly\Buyer\Model\Common\BuyerBoardResponse';
-        $request = $this->updateBuyerBoardLayoutRequest($id);
+        $request = $this->updateBuyerBoardLayoutRequest($id, $update_buyer_board_layout_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -116265,16 +118823,23 @@ class BuyerApi
      * Create request for operation 'updateBuyerBoardLayout'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Board\UpdateBuyerBoardLayoutRequest $update_buyer_board_layout_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateBuyerBoardLayoutRequest($id)
+    public function updateBuyerBoardLayoutRequest($id, $update_buyer_board_layout_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateBuyerBoardLayout'
+            );
+        }
+        // verify the required parameter 'update_buyer_board_layout_request' is set
+        if ($update_buyer_board_layout_request === null || (is_array($update_buyer_board_layout_request) && count($update_buyer_board_layout_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_buyer_board_layout_request when calling updateBuyerBoardLayout'
             );
         }
 
@@ -116304,12 +118869,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_buyer_board_layout_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_buyer_board_layout_request));
+            } else {
+                $httpBody = $update_buyer_board_layout_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -116363,14 +118934,15 @@ class BuyerApi
      *
      * Show or hide yourself (by your public handle) on set leaderboards.
      *
+     * @param  \Crossly\Buyer\Model\Collection\UpdateBuyerCollectionSetLeaderboardRequest $update_buyer_collection_set_leaderboard_request update_buyer_collection_set_leaderboard_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Collection\UpdateBuyerCollectionSetLeaderboardResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function updateBuyerCollectionSetLeaderboard()
+    public function updateBuyerCollectionSetLeaderboard($update_buyer_collection_set_leaderboard_request)
     {
-        list($response) = $this->updateBuyerCollectionSetLeaderboardWithHttpInfo();
+        list($response) = $this->updateBuyerCollectionSetLeaderboardWithHttpInfo($update_buyer_collection_set_leaderboard_request);
         return $response;
     }
 
@@ -116379,14 +118951,15 @@ class BuyerApi
      *
      * Show or hide yourself (by your public handle) on set leaderboards.
      *
+     * @param  \Crossly\Buyer\Model\Collection\UpdateBuyerCollectionSetLeaderboardRequest $update_buyer_collection_set_leaderboard_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Collection\UpdateBuyerCollectionSetLeaderboardResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateBuyerCollectionSetLeaderboardWithHttpInfo()
+    public function updateBuyerCollectionSetLeaderboardWithHttpInfo($update_buyer_collection_set_leaderboard_request)
     {
-        $request = $this->updateBuyerCollectionSetLeaderboardRequest();
+        $request = $this->updateBuyerCollectionSetLeaderboardRequest($update_buyer_collection_set_leaderboard_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -116591,13 +119164,14 @@ class BuyerApi
      *
      * Show or hide yourself (by your public handle) on set leaderboards.
      *
+     * @param  \Crossly\Buyer\Model\Collection\UpdateBuyerCollectionSetLeaderboardRequest $update_buyer_collection_set_leaderboard_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerCollectionSetLeaderboardAsync()
+    public function updateBuyerCollectionSetLeaderboardAsync($update_buyer_collection_set_leaderboard_request)
     {
-        return $this->updateBuyerCollectionSetLeaderboardAsyncWithHttpInfo()
+        return $this->updateBuyerCollectionSetLeaderboardAsyncWithHttpInfo($update_buyer_collection_set_leaderboard_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -116610,14 +119184,15 @@ class BuyerApi
      *
      * Show or hide yourself (by your public handle) on set leaderboards.
      *
+     * @param  \Crossly\Buyer\Model\Collection\UpdateBuyerCollectionSetLeaderboardRequest $update_buyer_collection_set_leaderboard_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerCollectionSetLeaderboardAsyncWithHttpInfo()
+    public function updateBuyerCollectionSetLeaderboardAsyncWithHttpInfo($update_buyer_collection_set_leaderboard_request)
     {
         $returnType = '\Crossly\Buyer\Model\Collection\UpdateBuyerCollectionSetLeaderboardResponse';
-        $request = $this->updateBuyerCollectionSetLeaderboardRequest();
+        $request = $this->updateBuyerCollectionSetLeaderboardRequest($update_buyer_collection_set_leaderboard_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -116655,12 +119230,19 @@ class BuyerApi
     /**
      * Create request for operation 'updateBuyerCollectionSetLeaderboard'
      *
+     * @param  \Crossly\Buyer\Model\Collection\UpdateBuyerCollectionSetLeaderboardRequest $update_buyer_collection_set_leaderboard_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateBuyerCollectionSetLeaderboardRequest()
+    public function updateBuyerCollectionSetLeaderboardRequest($update_buyer_collection_set_leaderboard_request)
     {
+        // verify the required parameter 'update_buyer_collection_set_leaderboard_request' is set
+        if ($update_buyer_collection_set_leaderboard_request === null || (is_array($update_buyer_collection_set_leaderboard_request) && count($update_buyer_collection_set_leaderboard_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_buyer_collection_set_leaderboard_request when calling updateBuyerCollectionSetLeaderboard'
+            );
+        }
 
         $resourcePath = '/v1/buyer/collection/sets/leaderboard';
         $formParams = [];
@@ -116680,12 +119262,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_buyer_collection_set_leaderboard_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_buyer_collection_set_leaderboard_request));
+            } else {
+                $httpBody = $update_buyer_collection_set_leaderboard_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -118729,14 +121317,15 @@ class BuyerApi
      *
      * Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
      *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomeRequest $update_buyer_home_request update_buyer_home_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Common\BuyerHomeResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function updateBuyerHome()
+    public function updateBuyerHome($update_buyer_home_request = null)
     {
-        list($response) = $this->updateBuyerHomeWithHttpInfo();
+        list($response) = $this->updateBuyerHomeWithHttpInfo($update_buyer_home_request);
         return $response;
     }
 
@@ -118745,14 +121334,15 @@ class BuyerApi
      *
      * Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
      *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomeRequest $update_buyer_home_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Common\BuyerHomeResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateBuyerHomeWithHttpInfo()
+    public function updateBuyerHomeWithHttpInfo($update_buyer_home_request = null)
     {
-        $request = $this->updateBuyerHomeRequest();
+        $request = $this->updateBuyerHomeRequest($update_buyer_home_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -118957,13 +121547,14 @@ class BuyerApi
      *
      * Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
      *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomeRequest $update_buyer_home_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerHomeAsync()
+    public function updateBuyerHomeAsync($update_buyer_home_request = null)
     {
-        return $this->updateBuyerHomeAsyncWithHttpInfo()
+        return $this->updateBuyerHomeAsyncWithHttpInfo($update_buyer_home_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -118976,14 +121567,15 @@ class BuyerApi
      *
      * Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
      *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomeRequest $update_buyer_home_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerHomeAsyncWithHttpInfo()
+    public function updateBuyerHomeAsyncWithHttpInfo($update_buyer_home_request = null)
     {
         $returnType = '\Crossly\Buyer\Model\Common\BuyerHomeResponse';
-        $request = $this->updateBuyerHomeRequest();
+        $request = $this->updateBuyerHomeRequest($update_buyer_home_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -119021,11 +121613,12 @@ class BuyerApi
     /**
      * Create request for operation 'updateBuyerHome'
      *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomeRequest $update_buyer_home_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateBuyerHomeRequest()
+    public function updateBuyerHomeRequest($update_buyer_home_request = null)
     {
 
         $resourcePath = '/v1/buyer/home';
@@ -119046,12 +121639,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_buyer_home_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_buyer_home_request));
+            } else {
+                $httpBody = $update_buyer_home_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -119105,14 +121704,15 @@ class BuyerApi
      *
      * Set your co-builders (friends only, at most 4).
      *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomeBuilderRequest $update_buyer_home_builder_request update_buyer_home_builder_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Home\ListBuyerHomeBuildersResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function updateBuyerHomeBuilder()
+    public function updateBuyerHomeBuilder($update_buyer_home_builder_request = null)
     {
-        list($response) = $this->updateBuyerHomeBuilderWithHttpInfo();
+        list($response) = $this->updateBuyerHomeBuilderWithHttpInfo($update_buyer_home_builder_request);
         return $response;
     }
 
@@ -119121,14 +121721,15 @@ class BuyerApi
      *
      * Set your co-builders (friends only, at most 4).
      *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomeBuilderRequest $update_buyer_home_builder_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Home\ListBuyerHomeBuildersResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateBuyerHomeBuilderWithHttpInfo()
+    public function updateBuyerHomeBuilderWithHttpInfo($update_buyer_home_builder_request = null)
     {
-        $request = $this->updateBuyerHomeBuilderRequest();
+        $request = $this->updateBuyerHomeBuilderRequest($update_buyer_home_builder_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -119333,13 +121934,14 @@ class BuyerApi
      *
      * Set your co-builders (friends only, at most 4).
      *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomeBuilderRequest $update_buyer_home_builder_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerHomeBuilderAsync()
+    public function updateBuyerHomeBuilderAsync($update_buyer_home_builder_request = null)
     {
-        return $this->updateBuyerHomeBuilderAsyncWithHttpInfo()
+        return $this->updateBuyerHomeBuilderAsyncWithHttpInfo($update_buyer_home_builder_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -119352,14 +121954,15 @@ class BuyerApi
      *
      * Set your co-builders (friends only, at most 4).
      *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomeBuilderRequest $update_buyer_home_builder_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerHomeBuilderAsyncWithHttpInfo()
+    public function updateBuyerHomeBuilderAsyncWithHttpInfo($update_buyer_home_builder_request = null)
     {
         $returnType = '\Crossly\Buyer\Model\Home\ListBuyerHomeBuildersResponse';
-        $request = $this->updateBuyerHomeBuilderRequest();
+        $request = $this->updateBuyerHomeBuilderRequest($update_buyer_home_builder_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -119397,11 +122000,12 @@ class BuyerApi
     /**
      * Create request for operation 'updateBuyerHomeBuilder'
      *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomeBuilderRequest $update_buyer_home_builder_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateBuyerHomeBuilderRequest()
+    public function updateBuyerHomeBuilderRequest($update_buyer_home_builder_request = null)
     {
 
         $resourcePath = '/v1/buyer/home/builders';
@@ -119422,12 +122026,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_buyer_home_builder_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_buyer_home_builder_request));
+            } else {
+                $httpBody = $update_buyer_home_builder_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -119481,14 +122091,15 @@ class BuyerApi
      *
      * Arrange your home: the whole layout, checked against what you own.
      *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomeLayoutRequest $update_buyer_home_layout_request update_buyer_home_layout_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Common\BuyerHomeResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function updateBuyerHomeLayout()
+    public function updateBuyerHomeLayout($update_buyer_home_layout_request = null)
     {
-        list($response) = $this->updateBuyerHomeLayoutWithHttpInfo();
+        list($response) = $this->updateBuyerHomeLayoutWithHttpInfo($update_buyer_home_layout_request);
         return $response;
     }
 
@@ -119497,14 +122108,15 @@ class BuyerApi
      *
      * Arrange your home: the whole layout, checked against what you own.
      *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomeLayoutRequest $update_buyer_home_layout_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Common\BuyerHomeResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateBuyerHomeLayoutWithHttpInfo()
+    public function updateBuyerHomeLayoutWithHttpInfo($update_buyer_home_layout_request = null)
     {
-        $request = $this->updateBuyerHomeLayoutRequest();
+        $request = $this->updateBuyerHomeLayoutRequest($update_buyer_home_layout_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -119709,13 +122321,14 @@ class BuyerApi
      *
      * Arrange your home: the whole layout, checked against what you own.
      *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomeLayoutRequest $update_buyer_home_layout_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerHomeLayoutAsync()
+    public function updateBuyerHomeLayoutAsync($update_buyer_home_layout_request = null)
     {
-        return $this->updateBuyerHomeLayoutAsyncWithHttpInfo()
+        return $this->updateBuyerHomeLayoutAsyncWithHttpInfo($update_buyer_home_layout_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -119728,14 +122341,15 @@ class BuyerApi
      *
      * Arrange your home: the whole layout, checked against what you own.
      *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomeLayoutRequest $update_buyer_home_layout_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerHomeLayoutAsyncWithHttpInfo()
+    public function updateBuyerHomeLayoutAsyncWithHttpInfo($update_buyer_home_layout_request = null)
     {
         $returnType = '\Crossly\Buyer\Model\Common\BuyerHomeResponse';
-        $request = $this->updateBuyerHomeLayoutRequest();
+        $request = $this->updateBuyerHomeLayoutRequest($update_buyer_home_layout_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -119773,11 +122387,12 @@ class BuyerApi
     /**
      * Create request for operation 'updateBuyerHomeLayout'
      *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomeLayoutRequest $update_buyer_home_layout_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateBuyerHomeLayoutRequest()
+    public function updateBuyerHomeLayoutRequest($update_buyer_home_layout_request = null)
     {
 
         $resourcePath = '/v1/buyer/home/layout';
@@ -119798,12 +122413,405 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_buyer_home_layout_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_buyer_home_layout_request));
+            } else {
+                $httpBody = $update_buyer_home_layout_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'PUT',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateBuyerHomePetActive
+     *
+     * Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+     *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomePetActiveRequest $update_buyer_home_pet_active_request update_buyer_home_pet_active_request (optional)
+     *
+     * @throws \Crossly\Buyer\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Buyer\Model\Home\UpdateBuyerHomePetActiveResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
+     */
+    public function updateBuyerHomePetActive($update_buyer_home_pet_active_request = null)
+    {
+        list($response) = $this->updateBuyerHomePetActiveWithHttpInfo($update_buyer_home_pet_active_request);
+        return $response;
+    }
+
+    /**
+     * Operation updateBuyerHomePetActiveWithHttpInfo
+     *
+     * Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+     *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomePetActiveRequest $update_buyer_home_pet_active_request (optional)
+     *
+     * @throws \Crossly\Buyer\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Buyer\Model\Home\UpdateBuyerHomePetActiveResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateBuyerHomePetActiveWithHttpInfo($update_buyer_home_pet_active_request = null)
+    {
+        $request = $this->updateBuyerHomePetActiveRequest($update_buyer_home_pet_active_request);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Buyer\Model\Home\UpdateBuyerHomePetActiveResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Home\UpdateBuyerHomePetActiveResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Buyer\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Buyer\Model\Home\UpdateBuyerHomePetActiveResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Home\UpdateBuyerHomePetActiveResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Buyer\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateBuyerHomePetActiveAsync
+     *
+     * Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+     *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomePetActiveRequest $update_buyer_home_pet_active_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateBuyerHomePetActiveAsync($update_buyer_home_pet_active_request = null)
+    {
+        return $this->updateBuyerHomePetActiveAsyncWithHttpInfo($update_buyer_home_pet_active_request)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateBuyerHomePetActiveAsyncWithHttpInfo
+     *
+     * Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+     *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomePetActiveRequest $update_buyer_home_pet_active_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateBuyerHomePetActiveAsyncWithHttpInfo($update_buyer_home_pet_active_request = null)
+    {
+        $returnType = '\Crossly\Buyer\Model\Home\UpdateBuyerHomePetActiveResponse';
+        $request = $this->updateBuyerHomePetActiveRequest($update_buyer_home_pet_active_request);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateBuyerHomePetActive'
+     *
+     * @param  \Crossly\Buyer\Model\Home\UpdateBuyerHomePetActiveRequest $update_buyer_home_pet_active_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateBuyerHomePetActiveRequest($update_buyer_home_pet_active_request = null)
+    {
+
+        $resourcePath = '/v1/buyer/home/pets/active';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($update_buyer_home_pet_active_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_buyer_home_pet_active_request));
+            } else {
+                $httpBody = $update_buyer_home_pet_active_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -121043,14 +124051,15 @@ class BuyerApi
      * Edit a registry: title, kind, date, message, ship-to address.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Buyer\Model\Registry\CreateBuyerRegistryRequest $create_buyer_registry_request create_buyer_registry_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Common\BuyerRegistryResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function updateBuyerRegistry($id)
+    public function updateBuyerRegistry($id, $create_buyer_registry_request = null)
     {
-        list($response) = $this->updateBuyerRegistryWithHttpInfo($id);
+        list($response) = $this->updateBuyerRegistryWithHttpInfo($id, $create_buyer_registry_request);
         return $response;
     }
 
@@ -121060,14 +124069,15 @@ class BuyerApi
      * Edit a registry: title, kind, date, message, ship-to address.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Registry\CreateBuyerRegistryRequest $create_buyer_registry_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Common\BuyerRegistryResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateBuyerRegistryWithHttpInfo($id)
+    public function updateBuyerRegistryWithHttpInfo($id, $create_buyer_registry_request = null)
     {
-        $request = $this->updateBuyerRegistryRequest($id);
+        $request = $this->updateBuyerRegistryRequest($id, $create_buyer_registry_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -121273,13 +124283,14 @@ class BuyerApi
      * Edit a registry: title, kind, date, message, ship-to address.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Registry\CreateBuyerRegistryRequest $create_buyer_registry_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerRegistryAsync($id)
+    public function updateBuyerRegistryAsync($id, $create_buyer_registry_request = null)
     {
-        return $this->updateBuyerRegistryAsyncWithHttpInfo($id)
+        return $this->updateBuyerRegistryAsyncWithHttpInfo($id, $create_buyer_registry_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -121293,14 +124304,15 @@ class BuyerApi
      * Edit a registry: title, kind, date, message, ship-to address.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Registry\CreateBuyerRegistryRequest $create_buyer_registry_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerRegistryAsyncWithHttpInfo($id)
+    public function updateBuyerRegistryAsyncWithHttpInfo($id, $create_buyer_registry_request = null)
     {
         $returnType = '\Crossly\Buyer\Model\Common\BuyerRegistryResponse';
-        $request = $this->updateBuyerRegistryRequest($id);
+        $request = $this->updateBuyerRegistryRequest($id, $create_buyer_registry_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -121339,11 +124351,12 @@ class BuyerApi
      * Create request for operation 'updateBuyerRegistry'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Registry\CreateBuyerRegistryRequest $create_buyer_registry_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateBuyerRegistryRequest($id)
+    public function updateBuyerRegistryRequest($id, $create_buyer_registry_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -121378,12 +124391,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_registry_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_registry_request));
+            } else {
+                $httpBody = $create_buyer_registry_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -121439,14 +124458,15 @@ class BuyerApi
      *
      * @param  string $id id (required)
      * @param  string $platform_listing_id platform_listing_id (required)
+     * @param  \Crossly\Buyer\Model\Registry\UpdateBuyerRegistryItemRequest $update_buyer_registry_item_request update_buyer_registry_item_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Buyer\Model\Registry\UpdateBuyerRegistryItemResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function updateBuyerRegistryItem($id, $platform_listing_id)
+    public function updateBuyerRegistryItem($id, $platform_listing_id, $update_buyer_registry_item_request)
     {
-        list($response) = $this->updateBuyerRegistryItemWithHttpInfo($id, $platform_listing_id);
+        list($response) = $this->updateBuyerRegistryItemWithHttpInfo($id, $platform_listing_id, $update_buyer_registry_item_request);
         return $response;
     }
 
@@ -121457,14 +124477,15 @@ class BuyerApi
      *
      * @param  string $id (required)
      * @param  string $platform_listing_id (required)
+     * @param  \Crossly\Buyer\Model\Registry\UpdateBuyerRegistryItemRequest $update_buyer_registry_item_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Buyer\Model\Registry\UpdateBuyerRegistryItemResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateBuyerRegistryItemWithHttpInfo($id, $platform_listing_id)
+    public function updateBuyerRegistryItemWithHttpInfo($id, $platform_listing_id, $update_buyer_registry_item_request)
     {
-        $request = $this->updateBuyerRegistryItemRequest($id, $platform_listing_id);
+        $request = $this->updateBuyerRegistryItemRequest($id, $platform_listing_id, $update_buyer_registry_item_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -121671,13 +124692,14 @@ class BuyerApi
      *
      * @param  string $id (required)
      * @param  string $platform_listing_id (required)
+     * @param  \Crossly\Buyer\Model\Registry\UpdateBuyerRegistryItemRequest $update_buyer_registry_item_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerRegistryItemAsync($id, $platform_listing_id)
+    public function updateBuyerRegistryItemAsync($id, $platform_listing_id, $update_buyer_registry_item_request)
     {
-        return $this->updateBuyerRegistryItemAsyncWithHttpInfo($id, $platform_listing_id)
+        return $this->updateBuyerRegistryItemAsyncWithHttpInfo($id, $platform_listing_id, $update_buyer_registry_item_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -121692,14 +124714,15 @@ class BuyerApi
      *
      * @param  string $id (required)
      * @param  string $platform_listing_id (required)
+     * @param  \Crossly\Buyer\Model\Registry\UpdateBuyerRegistryItemRequest $update_buyer_registry_item_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerRegistryItemAsyncWithHttpInfo($id, $platform_listing_id)
+    public function updateBuyerRegistryItemAsyncWithHttpInfo($id, $platform_listing_id, $update_buyer_registry_item_request)
     {
         $returnType = '\Crossly\Buyer\Model\Registry\UpdateBuyerRegistryItemResponse';
-        $request = $this->updateBuyerRegistryItemRequest($id, $platform_listing_id);
+        $request = $this->updateBuyerRegistryItemRequest($id, $platform_listing_id, $update_buyer_registry_item_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -121739,11 +124762,12 @@ class BuyerApi
      *
      * @param  string $id (required)
      * @param  string $platform_listing_id (required)
+     * @param  \Crossly\Buyer\Model\Registry\UpdateBuyerRegistryItemRequest $update_buyer_registry_item_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateBuyerRegistryItemRequest($id, $platform_listing_id)
+    public function updateBuyerRegistryItemRequest($id, $platform_listing_id, $update_buyer_registry_item_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -121755,6 +124779,12 @@ class BuyerApi
         if ($platform_listing_id === null || (is_array($platform_listing_id) && count($platform_listing_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $platform_listing_id when calling updateBuyerRegistryItem'
+            );
+        }
+        // verify the required parameter 'update_buyer_registry_item_request' is set
+        if ($update_buyer_registry_item_request === null || (is_array($update_buyer_registry_item_request) && count($update_buyer_registry_item_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_buyer_registry_item_request when calling updateBuyerRegistryItem'
             );
         }
 
@@ -121792,12 +124822,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_buyer_registry_item_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_buyer_registry_item_request));
+            } else {
+                $httpBody = $update_buyer_registry_item_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

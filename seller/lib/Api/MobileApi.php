@@ -496,14 +496,15 @@ class MobileApi
      *
      * Register an Expo push token for this user.
      *
+     * @param  \Crossly\Model\Common\CreateMobilePushTokenRequest $create_mobile_push_token_request create_mobile_push_token_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\OkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createMobilePushToken()
+    public function createMobilePushToken($create_mobile_push_token_request)
     {
-        list($response) = $this->createMobilePushTokenWithHttpInfo();
+        list($response) = $this->createMobilePushTokenWithHttpInfo($create_mobile_push_token_request);
         return $response;
     }
 
@@ -512,14 +513,15 @@ class MobileApi
      *
      * Register an Expo push token for this user.
      *
+     * @param  \Crossly\Model\Common\CreateMobilePushTokenRequest $create_mobile_push_token_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\OkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createMobilePushTokenWithHttpInfo()
+    public function createMobilePushTokenWithHttpInfo($create_mobile_push_token_request)
     {
-        $request = $this->createMobilePushTokenRequest();
+        $request = $this->createMobilePushTokenRequest($create_mobile_push_token_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -724,13 +726,14 @@ class MobileApi
      *
      * Register an Expo push token for this user.
      *
+     * @param  \Crossly\Model\Common\CreateMobilePushTokenRequest $create_mobile_push_token_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createMobilePushTokenAsync()
+    public function createMobilePushTokenAsync($create_mobile_push_token_request)
     {
-        return $this->createMobilePushTokenAsyncWithHttpInfo()
+        return $this->createMobilePushTokenAsyncWithHttpInfo($create_mobile_push_token_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -743,14 +746,15 @@ class MobileApi
      *
      * Register an Expo push token for this user.
      *
+     * @param  \Crossly\Model\Common\CreateMobilePushTokenRequest $create_mobile_push_token_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createMobilePushTokenAsyncWithHttpInfo()
+    public function createMobilePushTokenAsyncWithHttpInfo($create_mobile_push_token_request)
     {
         $returnType = '\Crossly\Model\Common\OkResponse';
-        $request = $this->createMobilePushTokenRequest();
+        $request = $this->createMobilePushTokenRequest($create_mobile_push_token_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -788,12 +792,19 @@ class MobileApi
     /**
      * Create request for operation 'createMobilePushToken'
      *
+     * @param  \Crossly\Model\Common\CreateMobilePushTokenRequest $create_mobile_push_token_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createMobilePushTokenRequest()
+    public function createMobilePushTokenRequest($create_mobile_push_token_request)
     {
+        // verify the required parameter 'create_mobile_push_token_request' is set
+        if ($create_mobile_push_token_request === null || (is_array($create_mobile_push_token_request) && count($create_mobile_push_token_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_mobile_push_token_request when calling createMobilePushToken'
+            );
+        }
 
         $resourcePath = '/v1/mobile/push-token';
         $formParams = [];
@@ -813,12 +824,18 @@ class MobileApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_mobile_push_token_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_mobile_push_token_request));
+            } else {
+                $httpBody = $create_mobile_push_token_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

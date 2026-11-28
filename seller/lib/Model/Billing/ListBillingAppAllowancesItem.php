@@ -69,7 +69,8 @@ class ListBillingAppAllowancesItem implements ModelInterface, ArrayAccess, \Json
         'platforms' => 'string[]',
         'limit_mode' => 'string',
         'limit_period' => 'string',
-        'resets_at' => 'string'
+        'resets_at' => 'string',
+        'store_used' => 'float'
     ];
 
     /**
@@ -89,7 +90,8 @@ class ListBillingAppAllowancesItem implements ModelInterface, ArrayAccess, \Json
         'platforms' => null,
         'limit_mode' => null,
         'limit_period' => null,
-        'resets_at' => null
+        'resets_at' => null,
+        'store_used' => null
     ];
 
     /**
@@ -128,7 +130,8 @@ class ListBillingAppAllowancesItem implements ModelInterface, ArrayAccess, \Json
         'platforms' => 'platforms',
         'limit_mode' => 'limitMode',
         'limit_period' => 'limitPeriod',
-        'resets_at' => 'resetsAt'
+        'resets_at' => 'resetsAt',
+        'store_used' => 'storeUsed'
     ];
 
     /**
@@ -146,7 +149,8 @@ class ListBillingAppAllowancesItem implements ModelInterface, ArrayAccess, \Json
         'platforms' => 'setPlatforms',
         'limit_mode' => 'setLimitMode',
         'limit_period' => 'setLimitPeriod',
-        'resets_at' => 'setResetsAt'
+        'resets_at' => 'setResetsAt',
+        'store_used' => 'setStoreUsed'
     ];
 
     /**
@@ -164,7 +168,8 @@ class ListBillingAppAllowancesItem implements ModelInterface, ArrayAccess, \Json
         'platforms' => 'getPlatforms',
         'limit_mode' => 'getLimitMode',
         'limit_period' => 'getLimitPeriod',
-        'resets_at' => 'getResetsAt'
+        'resets_at' => 'getResetsAt',
+        'store_used' => 'getStoreUsed'
     ];
 
     /**
@@ -264,6 +269,7 @@ class ListBillingAppAllowancesItem implements ModelInterface, ArrayAccess, \Json
         $this->container['limit_mode'] = $data['limit_mode'] ?? null;
         $this->container['limit_period'] = $data['limit_period'] ?? null;
         $this->container['resets_at'] = $data['resets_at'] ?? null;
+        $this->container['store_used'] = $data['store_used'] ?? null;
     }
 
     /**
@@ -591,6 +597,30 @@ class ListBillingAppAllowancesItem implements ModelInterface, ArrayAccess, \Json
     public function setResetsAt($resets_at)
     {
         $this->container['resets_at'] = $resets_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets store_used
+     *
+     * @return float|null
+     */
+    public function getStoreUsed()
+    {
+        return $this->container['store_used'];
+    }
+
+    /**
+     * Sets store_used
+     *
+     * @param float|null $store_used Of `used`, the units in the asked store's plan pool (STORE-SCOPE-PLAN §4.1); null when no store was asked.
+     *
+     * @return self
+     */
+    public function setStoreUsed($store_used)
+    {
+        $this->container['store_used'] = $store_used;
 
         return $this;
     }

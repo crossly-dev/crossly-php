@@ -71,7 +71,8 @@ class GetFundingLineResponseData implements ModelInterface, ArrayAccess, \JsonSe
         'next_due' => '\Crossly\Model\Funding\GetFundingLineResponseDataNextDue',
         'overdue' => '\Crossly\Model\Funding\GetFundingLineResponseDataOverdue',
         'schedule' => '\Crossly\Model\Funding\GetFundingLineResponseDataSchedule[]',
-        'autorepay_pct' => 'float'
+        'autorepay_pct' => 'float',
+        'late_rules' => '\Crossly\Model\Funding\GetFundingLineResponseDataLateRules'
     ];
 
     /**
@@ -93,7 +94,8 @@ class GetFundingLineResponseData implements ModelInterface, ArrayAccess, \JsonSe
         'next_due' => null,
         'overdue' => null,
         'schedule' => null,
-        'autorepay_pct' => null
+        'autorepay_pct' => null,
+        'late_rules' => null
     ];
 
     /**
@@ -134,7 +136,8 @@ class GetFundingLineResponseData implements ModelInterface, ArrayAccess, \JsonSe
         'next_due' => 'nextDue',
         'overdue' => 'overdue',
         'schedule' => 'schedule',
-        'autorepay_pct' => 'autorepayPct'
+        'autorepay_pct' => 'autorepayPct',
+        'late_rules' => 'lateRules'
     ];
 
     /**
@@ -154,7 +157,8 @@ class GetFundingLineResponseData implements ModelInterface, ArrayAccess, \JsonSe
         'next_due' => 'setNextDue',
         'overdue' => 'setOverdue',
         'schedule' => 'setSchedule',
-        'autorepay_pct' => 'setAutorepayPct'
+        'autorepay_pct' => 'setAutorepayPct',
+        'late_rules' => 'setLateRules'
     ];
 
     /**
@@ -174,7 +178,8 @@ class GetFundingLineResponseData implements ModelInterface, ArrayAccess, \JsonSe
         'next_due' => 'getNextDue',
         'overdue' => 'getOverdue',
         'schedule' => 'getSchedule',
-        'autorepay_pct' => 'getAutorepayPct'
+        'autorepay_pct' => 'getAutorepayPct',
+        'late_rules' => 'getLateRules'
     ];
 
     /**
@@ -246,6 +251,7 @@ class GetFundingLineResponseData implements ModelInterface, ArrayAccess, \JsonSe
         $this->container['overdue'] = $data['overdue'] ?? null;
         $this->container['schedule'] = $data['schedule'] ?? null;
         $this->container['autorepay_pct'] = $data['autorepay_pct'] ?? null;
+        $this->container['late_rules'] = $data['late_rules'] ?? null;
     }
 
     /**
@@ -283,6 +289,9 @@ class GetFundingLineResponseData implements ModelInterface, ArrayAccess, \JsonSe
         }
         if ($this->container['autorepay_pct'] === null) {
             $invalidProperties[] = "'autorepay_pct' can't be null";
+        }
+        if ($this->container['late_rules'] === null) {
+            $invalidProperties[] = "'late_rules' can't be null";
         }
         return $invalidProperties;
     }
@@ -583,6 +592,30 @@ class GetFundingLineResponseData implements ModelInterface, ArrayAccess, \JsonSe
     public function setAutorepayPct($autorepay_pct)
     {
         $this->container['autorepay_pct'] = $autorepay_pct;
+
+        return $this;
+    }
+
+    /**
+     * Gets late_rules
+     *
+     * @return \Crossly\Model\Funding\GetFundingLineResponseDataLateRules
+     */
+    public function getLateRules()
+    {
+        return $this->container['late_rules'];
+    }
+
+    /**
+     * Sets late_rules
+     *
+     * @param \Crossly\Model\Funding\GetFundingLineResponseDataLateRules $late_rules late_rules
+     *
+     * @return self
+     */
+    public function setLateRules($late_rules)
+    {
+        $this->container['late_rules'] = $late_rules;
 
         return $this;
     }

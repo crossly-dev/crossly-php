@@ -120,14 +120,15 @@ class SalesApi
      *
      * Bulk soft-delete sales rows.
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request create_listing_by_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\CreateSaleBulkDeleteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSaleBulkDelete()
+    public function createSaleBulkDelete($create_listing_by_id_request)
     {
-        list($response) = $this->createSaleBulkDeleteWithHttpInfo();
+        list($response) = $this->createSaleBulkDeleteWithHttpInfo($create_listing_by_id_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class SalesApi
      *
      * Bulk soft-delete sales rows.
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\CreateSaleBulkDeleteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSaleBulkDeleteWithHttpInfo()
+    public function createSaleBulkDeleteWithHttpInfo($create_listing_by_id_request)
     {
-        $request = $this->createSaleBulkDeleteRequest();
+        $request = $this->createSaleBulkDeleteRequest($create_listing_by_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class SalesApi
      *
      * Bulk soft-delete sales rows.
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSaleBulkDeleteAsync()
+    public function createSaleBulkDeleteAsync($create_listing_by_id_request)
     {
-        return $this->createSaleBulkDeleteAsyncWithHttpInfo()
+        return $this->createSaleBulkDeleteAsyncWithHttpInfo($create_listing_by_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class SalesApi
      *
      * Bulk soft-delete sales rows.
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSaleBulkDeleteAsyncWithHttpInfo()
+    public function createSaleBulkDeleteAsyncWithHttpInfo($create_listing_by_id_request)
     {
         $returnType = '\Crossly\Model\Common\CreateSaleBulkDeleteResponse';
-        $request = $this->createSaleBulkDeleteRequest();
+        $request = $this->createSaleBulkDeleteRequest($create_listing_by_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class SalesApi
     /**
      * Create request for operation 'createSaleBulkDelete'
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSaleBulkDeleteRequest()
+    public function createSaleBulkDeleteRequest($create_listing_by_id_request)
     {
+        // verify the required parameter 'create_listing_by_id_request' is set
+        if ($create_listing_by_id_request === null || (is_array($create_listing_by_id_request) && count($create_listing_by_id_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_listing_by_id_request when calling createSaleBulkDelete'
+            );
+        }
 
         $resourcePath = '/v1/sales/bulk-delete';
         $formParams = [];
@@ -437,12 +448,18 @@ class SalesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_by_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_by_id_request));
+            } else {
+                $httpBody = $create_listing_by_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -496,14 +513,16 @@ class SalesApi
      *
      * List sales (each unique sale event).
      *
+     * @param  int $page page (optional, default to 1)
+     * @param  int $limit limit (optional, default to 25)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\ListSalesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listSales()
+    public function listSales($page = 1, $limit = 25)
     {
-        list($response) = $this->listSalesWithHttpInfo();
+        list($response) = $this->listSalesWithHttpInfo($page, $limit);
         return $response;
     }
 
@@ -512,14 +531,16 @@ class SalesApi
      *
      * List sales (each unique sale event).
      *
+     * @param  int $page (optional, default to 1)
+     * @param  int $limit (optional, default to 25)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\ListSalesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listSalesWithHttpInfo()
+    public function listSalesWithHttpInfo($page = 1, $limit = 25)
     {
-        $request = $this->listSalesRequest();
+        $request = $this->listSalesRequest($page, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -724,13 +745,15 @@ class SalesApi
      *
      * List sales (each unique sale event).
      *
+     * @param  int $page (optional, default to 1)
+     * @param  int $limit (optional, default to 25)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listSalesAsync()
+    public function listSalesAsync($page = 1, $limit = 25)
     {
-        return $this->listSalesAsyncWithHttpInfo()
+        return $this->listSalesAsyncWithHttpInfo($page, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -743,14 +766,16 @@ class SalesApi
      *
      * List sales (each unique sale event).
      *
+     * @param  int $page (optional, default to 1)
+     * @param  int $limit (optional, default to 25)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listSalesAsyncWithHttpInfo()
+    public function listSalesAsyncWithHttpInfo($page = 1, $limit = 25)
     {
         $returnType = '\Crossly\Model\Common\ListSalesResponse';
-        $request = $this->listSalesRequest();
+        $request = $this->listSalesRequest($page, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -788,12 +813,25 @@ class SalesApi
     /**
      * Create request for operation 'listSales'
      *
+     * @param  int $page (optional, default to 1)
+     * @param  int $limit (optional, default to 25)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listSalesRequest()
+    public function listSalesRequest($page = 1, $limit = 25)
     {
+        if ($page !== null && $page < 1) {
+            throw new \InvalidArgumentException('invalid value for "$page" when calling SalesApi.listSales, must be bigger than or equal to 1.');
+        }
+
+        if ($limit !== null && $limit > 100) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling SalesApi.listSales, must be smaller than or equal to 100.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new \InvalidArgumentException('invalid value for "$limit" when calling SalesApi.listSales, must be bigger than or equal to 1.');
+        }
+
 
         $resourcePath = '/v1/sales';
         $formParams = [];
@@ -802,6 +840,28 @@ class SalesApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($page !== null) {
+            if('form' === 'form' && is_array($page)) {
+                foreach($page as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['page'] = $page;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 

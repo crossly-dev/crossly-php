@@ -63,7 +63,8 @@ class GetOauthInitResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'url' => 'string',
         'one_shot' => 'bool',
         'status' => 'string',
-        'request_url' => 'string',
+        'connect_with' => 'string',
+        'docs_url' => 'string',
         'message' => 'string'
     ];
 
@@ -78,7 +79,8 @@ class GetOauthInitResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'url' => null,
         'one_shot' => null,
         'status' => null,
-        'request_url' => null,
+        'connect_with' => null,
+        'docs_url' => null,
         'message' => null
     ];
 
@@ -112,7 +114,8 @@ class GetOauthInitResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'url' => 'url',
         'one_shot' => 'oneShot',
         'status' => 'status',
-        'request_url' => 'requestUrl',
+        'connect_with' => 'connectWith',
+        'docs_url' => 'docsUrl',
         'message' => 'message'
     ];
 
@@ -125,7 +128,8 @@ class GetOauthInitResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'url' => 'setUrl',
         'one_shot' => 'setOneShot',
         'status' => 'setStatus',
-        'request_url' => 'setRequestUrl',
+        'connect_with' => 'setConnectWith',
+        'docs_url' => 'setDocsUrl',
         'message' => 'setMessage'
     ];
 
@@ -138,7 +142,8 @@ class GetOauthInitResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         'url' => 'getUrl',
         'one_shot' => 'getOneShot',
         'status' => 'getStatus',
-        'request_url' => 'getRequestUrl',
+        'connect_with' => 'getConnectWith',
+        'docs_url' => 'getDocsUrl',
         'message' => 'getMessage'
     ];
 
@@ -202,7 +207,8 @@ class GetOauthInitResponse implements ModelInterface, ArrayAccess, \JsonSerializ
         $this->container['url'] = $data['url'] ?? null;
         $this->container['one_shot'] = $data['one_shot'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
-        $this->container['request_url'] = $data['request_url'] ?? null;
+        $this->container['connect_with'] = $data['connect_with'] ?? null;
+        $this->container['docs_url'] = $data['docs_url'] ?? null;
         $this->container['message'] = $data['message'] ?? null;
     }
 
@@ -303,25 +309,49 @@ class GetOauthInitResponse implements ModelInterface, ArrayAccess, \JsonSerializ
     }
 
     /**
-     * Gets request_url
+     * Gets connect_with
      *
      * @return string|null
      */
-    public function getRequestUrl()
+    public function getConnectWith()
     {
-        return $this->container['request_url'];
+        return $this->container['connect_with'];
     }
 
     /**
-     * Sets request_url
+     * Sets connect_with
      *
-     * @param string|null $request_url request_url
+     * @param string|null $connect_with Where the keys go: a v1 route (cardnexus) or the dashboard's connect dialog.
      *
      * @return self
      */
-    public function setRequestUrl($request_url)
+    public function setConnectWith($connect_with)
     {
-        $this->container['request_url'] = $request_url;
+        $this->container['connect_with'] = $connect_with;
+
+        return $this;
+    }
+
+    /**
+     * Gets docs_url
+     *
+     * @return string|null
+     */
+    public function getDocsUrl()
+    {
+        return $this->container['docs_url'];
+    }
+
+    /**
+     * Sets docs_url
+     *
+     * @param string|null $docs_url docs_url
+     *
+     * @return self
+     */
+    public function setDocsUrl($docs_url)
+    {
+        $this->container['docs_url'] = $docs_url;
 
         return $this;
     }

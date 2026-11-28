@@ -65,8 +65,8 @@ class CreateWorldConventionResponseData implements ModelInterface, ArrayAccess, 
         'updated_at' => '\DateTime',
         'description' => 'string',
         'status' => 'string',
-        'title' => 'string',
         'storefront_id' => 'string',
+        'title' => 'string',
         'ends_at' => '\DateTime',
         'starts_at' => '\DateTime',
         'timezone' => 'string',
@@ -100,8 +100,8 @@ class CreateWorldConventionResponseData implements ModelInterface, ArrayAccess, 
         'updated_at' => 'date-time',
         'description' => null,
         'status' => null,
-        'title' => null,
         'storefront_id' => null,
+        'title' => null,
         'ends_at' => 'date-time',
         'starts_at' => 'date-time',
         'timezone' => null,
@@ -154,8 +154,8 @@ class CreateWorldConventionResponseData implements ModelInterface, ArrayAccess, 
         'updated_at' => 'updatedAt',
         'description' => 'description',
         'status' => 'status',
-        'title' => 'title',
         'storefront_id' => 'storefrontId',
+        'title' => 'title',
         'ends_at' => 'endsAt',
         'starts_at' => 'startsAt',
         'timezone' => 'timezone',
@@ -187,8 +187,8 @@ class CreateWorldConventionResponseData implements ModelInterface, ArrayAccess, 
         'updated_at' => 'setUpdatedAt',
         'description' => 'setDescription',
         'status' => 'setStatus',
-        'title' => 'setTitle',
         'storefront_id' => 'setStorefrontId',
+        'title' => 'setTitle',
         'ends_at' => 'setEndsAt',
         'starts_at' => 'setStartsAt',
         'timezone' => 'setTimezone',
@@ -220,8 +220,8 @@ class CreateWorldConventionResponseData implements ModelInterface, ArrayAccess, 
         'updated_at' => 'getUpdatedAt',
         'description' => 'getDescription',
         'status' => 'getStatus',
-        'title' => 'getTitle',
         'storefront_id' => 'getStorefrontId',
+        'title' => 'getTitle',
         'ends_at' => 'getEndsAt',
         'starts_at' => 'getStartsAt',
         'timezone' => 'getTimezone',
@@ -344,8 +344,8 @@ class CreateWorldConventionResponseData implements ModelInterface, ArrayAccess, 
         $this->container['updated_at'] = $data['updated_at'] ?? null;
         $this->container['description'] = $data['description'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
-        $this->container['title'] = $data['title'] ?? null;
         $this->container['storefront_id'] = $data['storefront_id'] ?? null;
+        $this->container['title'] = $data['title'] ?? null;
         $this->container['ends_at'] = $data['ends_at'] ?? null;
         $this->container['starts_at'] = $data['starts_at'] ?? null;
         $this->container['timezone'] = $data['timezone'] ?? null;
@@ -593,30 +593,6 @@ class CreateWorldConventionResponseData implements ModelInterface, ArrayAccess, 
     }
 
     /**
-     * Gets title
-     *
-     * @return string
-     */
-    public function getTitle()
-    {
-        return $this->container['title'];
-    }
-
-    /**
-     * Sets title
-     *
-     * @param string $title title
-     *
-     * @return self
-     */
-    public function setTitle($title)
-    {
-        $this->container['title'] = $title;
-
-        return $this;
-    }
-
-    /**
      * Gets storefront_id
      *
      * @return string|null
@@ -636,6 +612,30 @@ class CreateWorldConventionResponseData implements ModelInterface, ArrayAccess, 
     public function setStorefrontId($storefront_id)
     {
         $this->container['storefront_id'] = $storefront_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets title
+     *
+     * @return string
+     */
+    public function getTitle()
+    {
+        return $this->container['title'];
+    }
+
+    /**
+     * Sets title
+     *
+     * @param string $title title
+     *
+     * @return self
+     */
+    public function setTitle($title)
+    {
+        $this->container['title'] = $title;
 
         return $this;
     }

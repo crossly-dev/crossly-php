@@ -12,7 +12,7 @@ Method | HTTP request | Description
 ## `createBuyerCheckout()`
 
 ```php
-createBuyerCheckout(): \Crossly\Buyer\Model\Common\CreateBuyerCheckoutResponse
+createBuyerCheckout($create_buyer_checkout_request): \Crossly\Buyer\Model\Checkout\CreateBuyerCheckoutResponse
 ```
 
 Buy a listing without being present.
@@ -36,9 +36,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerCheckoutApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_buyer_checkout_request = new \Crossly\Buyer\Model\Checkout\CreateBuyerCheckoutRequest(); // \Crossly\Buyer\Model\Checkout\CreateBuyerCheckoutRequest
 
 try {
-    $result = $apiInstance->createBuyerCheckout();
+    $result = $apiInstance->createBuyerCheckout($create_buyer_checkout_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerCheckoutApi->createBuyerCheckout: ', $e->getMessage(), PHP_EOL;
@@ -47,11 +48,13 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_buyer_checkout_request** | **\Crossly\Buyer\Model\Checkout\CreateBuyerCheckoutRequest**|  |
 
 ### Return type
 
-**\Crossly\Buyer\Model\Common\CreateBuyerCheckoutResponse**
+**\Crossly\Buyer\Model\Checkout\CreateBuyerCheckoutResponse**
 
 ### Authorization
 
@@ -59,7 +62,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -68,7 +71,7 @@ This endpoint does not need any parameter.
 ## `getBuyerCheckoutControl()`
 
 ```php
-getBuyerCheckoutControl(): \Crossly\Buyer\Model\Common\GetBuyerCheckoutControlResponse
+getBuyerCheckoutControl(): \Crossly\Buyer\Model\Checkout\GetBuyerCheckoutControlResponse
 ```
 
 What this key is allowed to spend.
@@ -107,7 +110,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**\Crossly\Buyer\Model\Common\GetBuyerCheckoutControlResponse**
+**\Crossly\Buyer\Model\Checkout\GetBuyerCheckoutControlResponse**
 
 ### Authorization
 
@@ -124,7 +127,7 @@ This endpoint does not need any parameter.
 ## `updateBuyerCheckoutControl()`
 
 ```php
-updateBuyerCheckoutControl(): \Crossly\Buyer\Model\Common\GetBuyerCheckoutControlResponse
+updateBuyerCheckoutControl($update_buyer_checkout_control_request): \Crossly\Buyer\Model\Checkout\GetBuyerCheckoutControlResponse
 ```
 
 Switch this key on for spending, and set its limits.
@@ -148,9 +151,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerCheckoutApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_buyer_checkout_control_request = new \Crossly\Buyer\Model\Checkout\UpdateBuyerCheckoutControlRequest(); // \Crossly\Buyer\Model\Checkout\UpdateBuyerCheckoutControlRequest
 
 try {
-    $result = $apiInstance->updateBuyerCheckoutControl();
+    $result = $apiInstance->updateBuyerCheckoutControl($update_buyer_checkout_control_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerCheckoutApi->updateBuyerCheckoutControl: ', $e->getMessage(), PHP_EOL;
@@ -159,11 +163,13 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_buyer_checkout_control_request** | **\Crossly\Buyer\Model\Checkout\UpdateBuyerCheckoutControlRequest**|  |
 
 ### Return type
 
-**\Crossly\Buyer\Model\Common\GetBuyerCheckoutControlResponse**
+**\Crossly\Buyer\Model\Checkout\GetBuyerCheckoutControlResponse**
 
 ### Authorization
 
@@ -171,7 +177,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

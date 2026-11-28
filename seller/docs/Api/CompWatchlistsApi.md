@@ -14,7 +14,7 @@ Method | HTTP request | Description
 ## `createCompWatchlist()`
 
 ```php
-createCompWatchlist(): \Crossly\Model\Common\ListCompWatchlistsItem
+createCompWatchlist($create_comp_watchlist_request): \Crossly\Model\Comp\ListCompWatchlistsItem
 ```
 
 Create a sold-comp watchlist.
@@ -36,9 +36,10 @@ $apiInstance = new Crossly\Api\CompWatchlistsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_comp_watchlist_request = new \Crossly\Model\Comp\CreateCompWatchlistRequest(); // \Crossly\Model\Comp\CreateCompWatchlistRequest
 
 try {
-    $result = $apiInstance->createCompWatchlist();
+    $result = $apiInstance->createCompWatchlist($create_comp_watchlist_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CompWatchlistsApi->createCompWatchlist: ', $e->getMessage(), PHP_EOL;
@@ -47,11 +48,13 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_comp_watchlist_request** | **\Crossly\Model\Comp\CreateCompWatchlistRequest**|  |
 
 ### Return type
 
-**\Crossly\Model\Common\ListCompWatchlistsItem**
+**\Crossly\Model\Comp\ListCompWatchlistsItem**
 
 ### Authorization
 
@@ -59,7 +62,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -68,7 +71,7 @@ This endpoint does not need any parameter.
 ## `createCompWatchlistScrape()`
 
 ```php
-createCompWatchlistScrape($id): \Crossly\Model\Common\CreateCompWatchlistScrapeResponse
+createCompWatchlistScrape($id): \Crossly\Model\Comp\CreateCompWatchlistScrapeResponse
 ```
 
 Manually trigger a watchlist scrape.
@@ -108,7 +111,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Common\CreateCompWatchlistScrapeResponse**
+**\Crossly\Model\Comp\CreateCompWatchlistScrapeResponse**
 
 ### Authorization
 
@@ -182,7 +185,7 @@ Name | Type | Description  | Notes
 ## `listCompWatchlistRecent()`
 
 ```php
-listCompWatchlistRecent($id): \Crossly\Model\Common\ListCompWatchlistRecentResponse
+listCompWatchlistRecent($id): \Crossly\Model\Comp\ListCompWatchlistRecentResponse
 ```
 
 Recent external sold comps matching this watchlist.
@@ -222,7 +225,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Common\ListCompWatchlistRecentResponse**
+**\Crossly\Model\Comp\ListCompWatchlistRecentResponse**
 
 ### Authorization
 
@@ -239,7 +242,7 @@ Name | Type | Description  | Notes
 ## `listCompWatchlists()`
 
 ```php
-listCompWatchlists(): \Crossly\Model\Common\ListCompWatchlistsResponse
+listCompWatchlists(): \Crossly\Model\Comp\ListCompWatchlistsResponse
 ```
 
 List the seller's sold-comp watchlists.
@@ -276,7 +279,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**\Crossly\Model\Common\ListCompWatchlistsResponse**
+**\Crossly\Model\Comp\ListCompWatchlistsResponse**
 
 ### Authorization
 

@@ -65,6 +65,7 @@ class GetConnectionHealthResponseAccounts implements ModelInterface, ArrayAccess
         'account_slot' => 'float',
         'label' => 'string',
         'platform_username' => 'string',
+        'account_status' => 'string',
         'summary' => 'string',
         'action' => 'string',
         'liveness' => '\Crossly\Model\Connection\GetConnectionHealthResponseAccountsLiveness',
@@ -90,6 +91,7 @@ class GetConnectionHealthResponseAccounts implements ModelInterface, ArrayAccess
         'account_slot' => null,
         'label' => null,
         'platform_username' => null,
+        'account_status' => null,
         'summary' => null,
         'action' => null,
         'liveness' => null,
@@ -134,6 +136,7 @@ class GetConnectionHealthResponseAccounts implements ModelInterface, ArrayAccess
         'account_slot' => 'accountSlot',
         'label' => 'label',
         'platform_username' => 'platformUsername',
+        'account_status' => 'accountStatus',
         'summary' => 'summary',
         'action' => 'action',
         'liveness' => 'liveness',
@@ -157,6 +160,7 @@ class GetConnectionHealthResponseAccounts implements ModelInterface, ArrayAccess
         'account_slot' => 'setAccountSlot',
         'label' => 'setLabel',
         'platform_username' => 'setPlatformUsername',
+        'account_status' => 'setAccountStatus',
         'summary' => 'setSummary',
         'action' => 'setAction',
         'liveness' => 'setLiveness',
@@ -180,6 +184,7 @@ class GetConnectionHealthResponseAccounts implements ModelInterface, ArrayAccess
         'account_slot' => 'getAccountSlot',
         'label' => 'getLabel',
         'platform_username' => 'getPlatformUsername',
+        'account_status' => 'getAccountStatus',
         'summary' => 'getSummary',
         'action' => 'getAction',
         'liveness' => 'getLiveness',
@@ -233,6 +238,9 @@ class GetConnectionHealthResponseAccounts implements ModelInterface, ArrayAccess
         return self::$openAPIModelName;
     }
 
+    const ACCOUNT_STATUS_ACTIVE = 'active';
+    const ACCOUNT_STATUS_ARCHIVED = 'archived';
+    const ACCOUNT_STATUS_NEEDS_REAUTH = 'needs_reauth';
     const STATE_UNKNOWN = 'unknown';
     const STATE_UNMONITORED = 'unmonitored';
     const STATE_DISCONNECTED = 'disconnected';
@@ -243,14 +251,28 @@ class GetConnectionHealthResponseAccounts implements ModelInterface, ArrayAccess
     const STATE_SIGNED_OUT = 'signed_out';
     const STATE_ANCHOR_DRIFT = 'anchor_drift';
     const STATE_NO_COOKIES = 'no_cookies';
-    const SEVERITY_INFO = 'info';
     const SEVERITY_UNKNOWN = 'unknown';
+    const SEVERITY_INFO = 'info';
+    const SEVERITY_OK = 'ok';
     const SEVERITY_ERROR = 'error';
     const SEVERITY_WARN = 'warn';
-    const SEVERITY_OK = 'ok';
-    const AUDIENCE_SELLER = 'seller';
     const AUDIENCE_CROSSLY = 'crossly';
+    const AUDIENCE_SELLER = 'seller';
     const AUDIENCE_NOBODY = 'nobody';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getAccountStatusAllowableValues()
+    {
+        return [
+            self::ACCOUNT_STATUS_ACTIVE,
+            self::ACCOUNT_STATUS_ARCHIVED,
+            self::ACCOUNT_STATUS_NEEDS_REAUTH,
+        ];
+    }
 
     /**
      * Gets allowable values of the enum
@@ -281,11 +303,11 @@ class GetConnectionHealthResponseAccounts implements ModelInterface, ArrayAccess
     public function getSeverityAllowableValues()
     {
         return [
-            self::SEVERITY_INFO,
             self::SEVERITY_UNKNOWN,
+            self::SEVERITY_INFO,
+            self::SEVERITY_OK,
             self::SEVERITY_ERROR,
             self::SEVERITY_WARN,
-            self::SEVERITY_OK,
         ];
     }
 
@@ -297,8 +319,8 @@ class GetConnectionHealthResponseAccounts implements ModelInterface, ArrayAccess
     public function getAudienceAllowableValues()
     {
         return [
-            self::AUDIENCE_SELLER,
             self::AUDIENCE_CROSSLY,
+            self::AUDIENCE_SELLER,
             self::AUDIENCE_NOBODY,
         ];
     }
@@ -323,6 +345,7 @@ class GetConnectionHealthResponseAccounts implements ModelInterface, ArrayAccess
         $this->container['account_slot'] = $data['account_slot'] ?? null;
         $this->container['label'] = $data['label'] ?? null;
         $this->container['platform_username'] = $data['platform_username'] ?? null;
+        $this->container['account_status'] = $data['account_status'] ?? null;
         $this->container['summary'] = $data['summary'] ?? null;
         $this->container['action'] = $data['action'] ?? null;
         $this->container['liveness'] = $data['liveness'] ?? null;
@@ -347,6 +370,15 @@ class GetConnectionHealthResponseAccounts implements ModelInterface, ArrayAccess
         if ($this->container['platform_name'] === null) {
             $invalidProperties[] = "'platform_name' can't be null";
         }
+        $allowedValues = $this->getAccountStatusAllowableValues();
+        if (!is_null($this->container['account_status']) && !in_array($this->container['account_status'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'account_status', must be one of '%s'",
+                $this->container['account_status'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         if ($this->container['summary'] === null) {
             $invalidProperties[] = "'summary' can't be null";
         }
@@ -529,6 +561,40 @@ class GetConnectionHealthResponseAccounts implements ModelInterface, ArrayAccess
     public function setPlatformUsername($platform_username)
     {
         $this->container['platform_username'] = $platform_username;
+
+        return $this;
+    }
+
+    /**
+     * Gets account_status
+     *
+     * @return string|null
+     */
+    public function getAccountStatus()
+    {
+        return $this->container['account_status'];
+    }
+
+    /**
+     * Sets account_status
+     *
+     * @param string|null $account_status The row's own status (null = never connected). The CN1 alert sweep reads it: only an `active` account alerts here, a needs_reauth one is connection_incidents'.
+     *
+     * @return self
+     */
+    public function setAccountStatus($account_status)
+    {
+        $allowedValues = $this->getAccountStatusAllowableValues();
+        if (!is_null($account_status) && !in_array($account_status, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'account_status', must be one of '%s'",
+                    $account_status,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['account_status'] = $account_status;
 
         return $this;
     }

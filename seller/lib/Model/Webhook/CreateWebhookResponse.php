@@ -62,11 +62,23 @@ class CreateWebhookResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $openAPITypes = [
         'secret' => 'string',
         'id' => 'string',
+        'name' => 'string',
         'created_at' => '\DateTime',
         'description' => 'string',
+        'storefront_id' => 'string',
+        'kind' => 'string',
+        'enabled' => 'bool',
+        'consecutive_failures' => 'float',
+        'last_error' => 'string',
+        'last_error_at' => '\DateTime',
         'events' => 'string[]',
         'url' => 'string',
-        'enabled' => 'bool'
+        'last_delivery_at' => '\DateTime',
+        'oauth_app_id' => 'string',
+        'destination' => 'array<string,mixed>',
+        'event_delivery' => 'bool',
+        'has_bot_token' => 'bool',
+        'header_names' => 'string[]'
     ];
 
     /**
@@ -79,11 +91,23 @@ class CreateWebhookResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $openAPIFormats = [
         'secret' => null,
         'id' => null,
+        'name' => null,
         'created_at' => 'date-time',
         'description' => null,
+        'storefront_id' => null,
+        'kind' => null,
+        'enabled' => null,
+        'consecutive_failures' => null,
+        'last_error' => null,
+        'last_error_at' => 'date-time',
         'events' => null,
         'url' => null,
-        'enabled' => null
+        'last_delivery_at' => 'date-time',
+        'oauth_app_id' => null,
+        'destination' => null,
+        'event_delivery' => null,
+        'has_bot_token' => null,
+        'header_names' => null
     ];
 
     /**
@@ -115,11 +139,23 @@ class CreateWebhookResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $attributeMap = [
         'secret' => 'secret',
         'id' => 'id',
+        'name' => 'name',
         'created_at' => 'createdAt',
         'description' => 'description',
+        'storefront_id' => 'storefrontId',
+        'kind' => 'kind',
+        'enabled' => 'enabled',
+        'consecutive_failures' => 'consecutiveFailures',
+        'last_error' => 'lastError',
+        'last_error_at' => 'lastErrorAt',
         'events' => 'events',
         'url' => 'url',
-        'enabled' => 'enabled'
+        'last_delivery_at' => 'lastDeliveryAt',
+        'oauth_app_id' => 'oauthAppId',
+        'destination' => 'destination',
+        'event_delivery' => 'eventDelivery',
+        'has_bot_token' => 'hasBotToken',
+        'header_names' => 'headerNames'
     ];
 
     /**
@@ -130,11 +166,23 @@ class CreateWebhookResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $setters = [
         'secret' => 'setSecret',
         'id' => 'setId',
+        'name' => 'setName',
         'created_at' => 'setCreatedAt',
         'description' => 'setDescription',
+        'storefront_id' => 'setStorefrontId',
+        'kind' => 'setKind',
+        'enabled' => 'setEnabled',
+        'consecutive_failures' => 'setConsecutiveFailures',
+        'last_error' => 'setLastError',
+        'last_error_at' => 'setLastErrorAt',
         'events' => 'setEvents',
         'url' => 'setUrl',
-        'enabled' => 'setEnabled'
+        'last_delivery_at' => 'setLastDeliveryAt',
+        'oauth_app_id' => 'setOauthAppId',
+        'destination' => 'setDestination',
+        'event_delivery' => 'setEventDelivery',
+        'has_bot_token' => 'setHasBotToken',
+        'header_names' => 'setHeaderNames'
     ];
 
     /**
@@ -145,11 +193,23 @@ class CreateWebhookResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $getters = [
         'secret' => 'getSecret',
         'id' => 'getId',
+        'name' => 'getName',
         'created_at' => 'getCreatedAt',
         'description' => 'getDescription',
+        'storefront_id' => 'getStorefrontId',
+        'kind' => 'getKind',
+        'enabled' => 'getEnabled',
+        'consecutive_failures' => 'getConsecutiveFailures',
+        'last_error' => 'getLastError',
+        'last_error_at' => 'getLastErrorAt',
         'events' => 'getEvents',
         'url' => 'getUrl',
-        'enabled' => 'getEnabled'
+        'last_delivery_at' => 'getLastDeliveryAt',
+        'oauth_app_id' => 'getOauthAppId',
+        'destination' => 'getDestination',
+        'event_delivery' => 'getEventDelivery',
+        'has_bot_token' => 'getHasBotToken',
+        'header_names' => 'getHeaderNames'
     ];
 
     /**
@@ -193,6 +253,33 @@ class CreateWebhookResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         return self::$openAPIModelName;
     }
 
+    const KIND_JSON = 'json';
+    const KIND_TEAMS = 'teams';
+    const KIND_DISCORD = 'discord';
+    const KIND_SLACK = 'slack';
+    const KIND_TELEGRAM = 'telegram';
+    const KIND_GOOGLE_CHAT = 'google_chat';
+    const KIND_MATTERMOST = 'mattermost';
+    const KIND_ZAPIER = 'zapier';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getKindAllowableValues()
+    {
+        return [
+            self::KIND_JSON,
+            self::KIND_TEAMS,
+            self::KIND_DISCORD,
+            self::KIND_SLACK,
+            self::KIND_TELEGRAM,
+            self::KIND_GOOGLE_CHAT,
+            self::KIND_MATTERMOST,
+            self::KIND_ZAPIER,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -211,11 +298,23 @@ class CreateWebhookResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     {
         $this->container['secret'] = $data['secret'] ?? null;
         $this->container['id'] = $data['id'] ?? null;
+        $this->container['name'] = $data['name'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['description'] = $data['description'] ?? null;
+        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
+        $this->container['kind'] = $data['kind'] ?? null;
+        $this->container['enabled'] = $data['enabled'] ?? null;
+        $this->container['consecutive_failures'] = $data['consecutive_failures'] ?? null;
+        $this->container['last_error'] = $data['last_error'] ?? null;
+        $this->container['last_error_at'] = $data['last_error_at'] ?? null;
         $this->container['events'] = $data['events'] ?? null;
         $this->container['url'] = $data['url'] ?? null;
-        $this->container['enabled'] = $data['enabled'] ?? null;
+        $this->container['last_delivery_at'] = $data['last_delivery_at'] ?? null;
+        $this->container['oauth_app_id'] = $data['oauth_app_id'] ?? null;
+        $this->container['destination'] = $data['destination'] ?? null;
+        $this->container['event_delivery'] = $data['event_delivery'] ?? null;
+        $this->container['has_bot_token'] = $data['has_bot_token'] ?? null;
+        $this->container['header_names'] = $data['header_names'] ?? null;
     }
 
     /**
@@ -227,14 +326,29 @@ class CreateWebhookResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     {
         $invalidProperties = [];
 
-        if ($this->container['secret'] === null) {
-            $invalidProperties[] = "'secret' can't be null";
-        }
         if ($this->container['id'] === null) {
             $invalidProperties[] = "'id' can't be null";
         }
         if ($this->container['created_at'] === null) {
             $invalidProperties[] = "'created_at' can't be null";
+        }
+        if ($this->container['kind'] === null) {
+            $invalidProperties[] = "'kind' can't be null";
+        }
+        $allowedValues = $this->getKindAllowableValues();
+        if (!is_null($this->container['kind']) && !in_array($this->container['kind'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'kind', must be one of '%s'",
+                $this->container['kind'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['enabled'] === null) {
+            $invalidProperties[] = "'enabled' can't be null";
+        }
+        if ($this->container['consecutive_failures'] === null) {
+            $invalidProperties[] = "'consecutive_failures' can't be null";
         }
         if ($this->container['events'] === null) {
             $invalidProperties[] = "'events' can't be null";
@@ -242,8 +356,17 @@ class CreateWebhookResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         if ($this->container['url'] === null) {
             $invalidProperties[] = "'url' can't be null";
         }
-        if ($this->container['enabled'] === null) {
-            $invalidProperties[] = "'enabled' can't be null";
+        if ($this->container['destination'] === null) {
+            $invalidProperties[] = "'destination' can't be null";
+        }
+        if ($this->container['event_delivery'] === null) {
+            $invalidProperties[] = "'event_delivery' can't be null";
+        }
+        if ($this->container['has_bot_token'] === null) {
+            $invalidProperties[] = "'has_bot_token' can't be null";
+        }
+        if ($this->container['header_names'] === null) {
+            $invalidProperties[] = "'header_names' can't be null";
         }
         return $invalidProperties;
     }
@@ -263,7 +386,7 @@ class CreateWebhookResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets secret
      *
-     * @return string
+     * @return string|null
      */
     public function getSecret()
     {
@@ -273,7 +396,7 @@ class CreateWebhookResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets secret
      *
-     * @param string $secret secret
+     * @param string|null $secret secret
      *
      * @return self
      */
@@ -304,6 +427,30 @@ class CreateWebhookResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     public function setId($id)
     {
         $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets name
+     *
+     * @return string|null
+     */
+    public function getName()
+    {
+        return $this->container['name'];
+    }
+
+    /**
+     * Sets name
+     *
+     * @param string|null $name name
+     *
+     * @return self
+     */
+    public function setName($name)
+    {
+        $this->container['name'] = $name;
 
         return $this;
     }
@@ -357,6 +504,160 @@ class CreateWebhookResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     }
 
     /**
+     * Gets storefront_id
+     *
+     * @return string|null
+     */
+    public function getStorefrontId()
+    {
+        return $this->container['storefront_id'];
+    }
+
+    /**
+     * Sets storefront_id
+     *
+     * @param string|null $storefront_id storefront_id
+     *
+     * @return self
+     */
+    public function setStorefrontId($storefront_id)
+    {
+        $this->container['storefront_id'] = $storefront_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets kind
+     *
+     * @return string
+     */
+    public function getKind()
+    {
+        return $this->container['kind'];
+    }
+
+    /**
+     * Sets kind
+     *
+     * @param string $kind kind
+     *
+     * @return self
+     */
+    public function setKind($kind)
+    {
+        $allowedValues = $this->getKindAllowableValues();
+        if (!in_array($kind, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'kind', must be one of '%s'",
+                    $kind,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['kind'] = $kind;
+
+        return $this;
+    }
+
+    /**
+     * Gets enabled
+     *
+     * @return bool
+     */
+    public function getEnabled()
+    {
+        return $this->container['enabled'];
+    }
+
+    /**
+     * Sets enabled
+     *
+     * @param bool $enabled enabled
+     *
+     * @return self
+     */
+    public function setEnabled($enabled)
+    {
+        $this->container['enabled'] = $enabled;
+
+        return $this;
+    }
+
+    /**
+     * Gets consecutive_failures
+     *
+     * @return float
+     */
+    public function getConsecutiveFailures()
+    {
+        return $this->container['consecutive_failures'];
+    }
+
+    /**
+     * Sets consecutive_failures
+     *
+     * @param float $consecutive_failures consecutive_failures
+     *
+     * @return self
+     */
+    public function setConsecutiveFailures($consecutive_failures)
+    {
+        $this->container['consecutive_failures'] = $consecutive_failures;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_error
+     *
+     * @return string|null
+     */
+    public function getLastError()
+    {
+        return $this->container['last_error'];
+    }
+
+    /**
+     * Sets last_error
+     *
+     * @param string|null $last_error last_error
+     *
+     * @return self
+     */
+    public function setLastError($last_error)
+    {
+        $this->container['last_error'] = $last_error;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_error_at
+     *
+     * @return \DateTime|null
+     */
+    public function getLastErrorAt()
+    {
+        return $this->container['last_error_at'];
+    }
+
+    /**
+     * Sets last_error_at
+     *
+     * @param \DateTime|null $last_error_at last_error_at
+     *
+     * @return self
+     */
+    public function setLastErrorAt($last_error_at)
+    {
+        $this->container['last_error_at'] = $last_error_at;
+
+        return $this;
+    }
+
+    /**
      * Gets events
      *
      * @return string[]
@@ -405,25 +706,145 @@ class CreateWebhookResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     }
 
     /**
-     * Gets enabled
+     * Gets last_delivery_at
      *
-     * @return bool
+     * @return \DateTime|null
      */
-    public function getEnabled()
+    public function getLastDeliveryAt()
     {
-        return $this->container['enabled'];
+        return $this->container['last_delivery_at'];
     }
 
     /**
-     * Sets enabled
+     * Sets last_delivery_at
      *
-     * @param bool $enabled enabled
+     * @param \DateTime|null $last_delivery_at last_delivery_at
      *
      * @return self
      */
-    public function setEnabled($enabled)
+    public function setLastDeliveryAt($last_delivery_at)
     {
-        $this->container['enabled'] = $enabled;
+        $this->container['last_delivery_at'] = $last_delivery_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets oauth_app_id
+     *
+     * @return string|null
+     */
+    public function getOauthAppId()
+    {
+        return $this->container['oauth_app_id'];
+    }
+
+    /**
+     * Sets oauth_app_id
+     *
+     * @param string|null $oauth_app_id oauth_app_id
+     *
+     * @return self
+     */
+    public function setOauthAppId($oauth_app_id)
+    {
+        $this->container['oauth_app_id'] = $oauth_app_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets destination
+     *
+     * @return array<string,mixed>
+     */
+    public function getDestination()
+    {
+        return $this->container['destination'];
+    }
+
+    /**
+     * Sets destination
+     *
+     * @param array<string,mixed> $destination destination
+     *
+     * @return self
+     */
+    public function setDestination($destination)
+    {
+        $this->container['destination'] = $destination;
+
+        return $this;
+    }
+
+    /**
+     * Gets event_delivery
+     *
+     * @return bool
+     */
+    public function getEventDelivery()
+    {
+        return $this->container['event_delivery'];
+    }
+
+    /**
+     * Sets event_delivery
+     *
+     * @param bool $event_delivery event_delivery
+     *
+     * @return self
+     */
+    public function setEventDelivery($event_delivery)
+    {
+        $this->container['event_delivery'] = $event_delivery;
+
+        return $this;
+    }
+
+    /**
+     * Gets has_bot_token
+     *
+     * @return bool
+     */
+    public function getHasBotToken()
+    {
+        return $this->container['has_bot_token'];
+    }
+
+    /**
+     * Sets has_bot_token
+     *
+     * @param bool $has_bot_token has_bot_token
+     *
+     * @return self
+     */
+    public function setHasBotToken($has_bot_token)
+    {
+        $this->container['has_bot_token'] = $has_bot_token;
+
+        return $this;
+    }
+
+    /**
+     * Gets header_names
+     *
+     * @return string[]
+     */
+    public function getHeaderNames()
+    {
+        return $this->container['header_names'];
+    }
+
+    /**
+     * Sets header_names
+     *
+     * @param string[] $header_names json: the custom header NAMES (values are credentials and never leave the api).
+     *
+     * @return self
+     */
+    public function setHeaderNames($header_names)
+    {
+        $this->container['header_names'] = $header_names;
 
         return $this;
     }

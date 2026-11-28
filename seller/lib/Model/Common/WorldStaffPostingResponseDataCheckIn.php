@@ -240,7 +240,7 @@ class WorldStaffPostingResponseDataCheckIn implements ModelInterface, ArrayAcces
     /**
      * Sets grace_minutes
      *
-     * @param float $grace_minutes How early a worker may check in, and how late before it counts as missed.
+     * @param float $grace_minutes grace_minutes
      *
      * @return self
      */
@@ -264,7 +264,7 @@ class WorldStaffPostingResponseDataCheckIn implements ModelInterface, ArrayAcces
     /**
      * Sets presence_ratio
      *
-     * @param float $presence_ratio Share of the shift (less unpaid breaks) the server must see the worker in the place.
+     * @param float $presence_ratio presence_ratio
      *
      * @return self
      */
@@ -288,7 +288,7 @@ class WorldStaffPostingResponseDataCheckIn implements ModelInterface, ArrayAcces
     /**
      * Sets require_check_in
      *
-     * @param bool $require_check_in In-world: the worker must check in at the place (true), or presence alone counts (false).
+     * @param bool $require_check_in require_check_in
      *
      * @return self
      */

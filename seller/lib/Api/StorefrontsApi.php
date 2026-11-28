@@ -4820,7 +4820,7 @@ class StorefrontsApi
     /**
      * Operation getStorefrontById
      *
-     * One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+     * One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null &#x3D; never chosen).
      *
      * @param  string $id id (required)
      *
@@ -4837,7 +4837,7 @@ class StorefrontsApi
     /**
      * Operation getStorefrontByIdWithHttpInfo
      *
-     * One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+     * One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null &#x3D; never chosen).
      *
      * @param  string $id (required)
      *
@@ -5050,7 +5050,7 @@ class StorefrontsApi
     /**
      * Operation getStorefrontByIdAsync
      *
-     * One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+     * One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null &#x3D; never chosen).
      *
      * @param  string $id (required)
      *
@@ -5070,7 +5070,7 @@ class StorefrontsApi
     /**
      * Operation getStorefrontByIdAsyncWithHttpInfo
      *
-     * One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+     * One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null &#x3D; never chosen).
      *
      * @param  string $id (required)
      *
@@ -6778,14 +6778,15 @@ class StorefrontsApi
      *
      * Is this store slug free? Checks shape, reserved words, current slugs and retired ones.
      *
+     * @param  string $slug slug (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Storefront\GetStorefrontSlugAvailableResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getStorefrontSlugAvailable()
+    public function getStorefrontSlugAvailable($slug)
     {
-        list($response) = $this->getStorefrontSlugAvailableWithHttpInfo();
+        list($response) = $this->getStorefrontSlugAvailableWithHttpInfo($slug);
         return $response;
     }
 
@@ -6794,14 +6795,15 @@ class StorefrontsApi
      *
      * Is this store slug free? Checks shape, reserved words, current slugs and retired ones.
      *
+     * @param  string $slug (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Storefront\GetStorefrontSlugAvailableResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getStorefrontSlugAvailableWithHttpInfo()
+    public function getStorefrontSlugAvailableWithHttpInfo($slug)
     {
-        $request = $this->getStorefrontSlugAvailableRequest();
+        $request = $this->getStorefrontSlugAvailableRequest($slug);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7006,13 +7008,14 @@ class StorefrontsApi
      *
      * Is this store slug free? Checks shape, reserved words, current slugs and retired ones.
      *
+     * @param  string $slug (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getStorefrontSlugAvailableAsync()
+    public function getStorefrontSlugAvailableAsync($slug)
     {
-        return $this->getStorefrontSlugAvailableAsyncWithHttpInfo()
+        return $this->getStorefrontSlugAvailableAsyncWithHttpInfo($slug)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7025,14 +7028,15 @@ class StorefrontsApi
      *
      * Is this store slug free? Checks shape, reserved words, current slugs and retired ones.
      *
+     * @param  string $slug (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getStorefrontSlugAvailableAsyncWithHttpInfo()
+    public function getStorefrontSlugAvailableAsyncWithHttpInfo($slug)
     {
         $returnType = '\Crossly\Model\Storefront\GetStorefrontSlugAvailableResponse';
-        $request = $this->getStorefrontSlugAvailableRequest();
+        $request = $this->getStorefrontSlugAvailableRequest($slug);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7070,12 +7074,19 @@ class StorefrontsApi
     /**
      * Create request for operation 'getStorefrontSlugAvailable'
      *
+     * @param  string $slug (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getStorefrontSlugAvailableRequest()
+    public function getStorefrontSlugAvailableRequest($slug)
     {
+        // verify the required parameter 'slug' is set
+        if ($slug === null || (is_array($slug) && count($slug) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $slug when calling getStorefrontSlugAvailable'
+            );
+        }
 
         $resourcePath = '/v1/storefronts/slug-available';
         $formParams = [];
@@ -7084,6 +7095,17 @@ class StorefrontsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($slug !== null) {
+            if('form' === 'form' && is_array($slug)) {
+                foreach($slug as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['slug'] = $slug;
+            }
+        }
 
 
 
@@ -7925,14 +7947,15 @@ class StorefrontsApi
      *
      * Your stores (default first). includeArchived&#x3D;true adds archived ones.
      *
+     * @param  string $include_archived include_archived (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Storefront\ListStorefrontsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listStorefronts()
+    public function listStorefronts($include_archived = null)
     {
-        list($response) = $this->listStorefrontsWithHttpInfo();
+        list($response) = $this->listStorefrontsWithHttpInfo($include_archived);
         return $response;
     }
 
@@ -7941,14 +7964,15 @@ class StorefrontsApi
      *
      * Your stores (default first). includeArchived&#x3D;true adds archived ones.
      *
+     * @param  string $include_archived (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Storefront\ListStorefrontsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listStorefrontsWithHttpInfo()
+    public function listStorefrontsWithHttpInfo($include_archived = null)
     {
-        $request = $this->listStorefrontsRequest();
+        $request = $this->listStorefrontsRequest($include_archived);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8153,13 +8177,14 @@ class StorefrontsApi
      *
      * Your stores (default first). includeArchived&#x3D;true adds archived ones.
      *
+     * @param  string $include_archived (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listStorefrontsAsync()
+    public function listStorefrontsAsync($include_archived = null)
     {
-        return $this->listStorefrontsAsyncWithHttpInfo()
+        return $this->listStorefrontsAsyncWithHttpInfo($include_archived)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8172,14 +8197,15 @@ class StorefrontsApi
      *
      * Your stores (default first). includeArchived&#x3D;true adds archived ones.
      *
+     * @param  string $include_archived (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listStorefrontsAsyncWithHttpInfo()
+    public function listStorefrontsAsyncWithHttpInfo($include_archived = null)
     {
         $returnType = '\Crossly\Model\Storefront\ListStorefrontsResponse';
-        $request = $this->listStorefrontsRequest();
+        $request = $this->listStorefrontsRequest($include_archived);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8217,11 +8243,12 @@ class StorefrontsApi
     /**
      * Create request for operation 'listStorefronts'
      *
+     * @param  string $include_archived (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listStorefrontsRequest()
+    public function listStorefrontsRequest($include_archived = null)
     {
 
         $resourcePath = '/v1/storefronts';
@@ -8231,6 +8258,17 @@ class StorefrontsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($include_archived !== null) {
+            if('form' === 'form' && is_array($include_archived)) {
+                foreach($include_archived as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['includeArchived'] = $include_archived;
+            }
+        }
 
 
 
@@ -8685,6 +8723,401 @@ class StorefrontsApi
         $query = \GuzzleHttp\Psr7\Query::build($queryParams);
         return new Request(
             'PATCH',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateStorefrontCurrency
+     *
+     * Set a store&#39;s currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
+     *
+     * @param  string $id id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Common\StorefrontResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function updateStorefrontCurrency($id)
+    {
+        list($response) = $this->updateStorefrontCurrencyWithHttpInfo($id);
+        return $response;
+    }
+
+    /**
+     * Operation updateStorefrontCurrencyWithHttpInfo
+     *
+     * Set a store&#39;s currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Common\StorefrontResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateStorefrontCurrencyWithHttpInfo($id)
+    {
+        $request = $this->updateStorefrontCurrencyRequest($id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Common\StorefrontResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\StorefrontResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Common\StorefrontResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\StorefrontResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateStorefrontCurrencyAsync
+     *
+     * Set a store&#39;s currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateStorefrontCurrencyAsync($id)
+    {
+        return $this->updateStorefrontCurrencyAsyncWithHttpInfo($id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateStorefrontCurrencyAsyncWithHttpInfo
+     *
+     * Set a store&#39;s currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateStorefrontCurrencyAsyncWithHttpInfo($id)
+    {
+        $returnType = '\Crossly\Model\Common\StorefrontResponse';
+        $request = $this->updateStorefrontCurrencyRequest($id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateStorefrontCurrency'
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateStorefrontCurrencyRequest($id)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling updateStorefrontCurrency'
+            );
+        }
+
+        $resourcePath = '/v1/storefronts/{id}/currency';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'PUT',
             $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

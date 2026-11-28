@@ -64,11 +64,19 @@ class ListProductFeedsItemFilters implements ModelInterface, ArrayAccess, \JsonS
         'exclude_categories' => 'string[]',
         'include_brands' => 'string[]',
         'exclude_brands' => 'string[]',
+        'include_tags' => 'string[]',
+        'exclude_tags' => 'string[]',
         'include_listing_ids' => 'string[]',
         'exclude_listing_ids' => 'string[]',
         'min_price' => 'float',
         'max_price' => 'float',
-        'include_out_of_stock' => 'bool'
+        'include_out_of_stock' => 'bool',
+        'min_quantity' => 'float',
+        'statuses' => '\Crossly\Model\Product\ListProductFeedsItemFiltersStatusesItem[]',
+        'conditions' => '\Crossly\Model\Product\ListProductFeedsItemFiltersConditionsItem[]',
+        'on_platforms' => 'string[]',
+        'not_on_platforms' => 'string[]',
+        'listed_within_days' => 'float'
     ];
 
     /**
@@ -83,11 +91,19 @@ class ListProductFeedsItemFilters implements ModelInterface, ArrayAccess, \JsonS
         'exclude_categories' => null,
         'include_brands' => null,
         'exclude_brands' => null,
+        'include_tags' => null,
+        'exclude_tags' => null,
         'include_listing_ids' => null,
         'exclude_listing_ids' => null,
         'min_price' => null,
         'max_price' => null,
-        'include_out_of_stock' => null
+        'include_out_of_stock' => null,
+        'min_quantity' => null,
+        'statuses' => null,
+        'conditions' => null,
+        'on_platforms' => null,
+        'not_on_platforms' => null,
+        'listed_within_days' => null
     ];
 
     /**
@@ -121,11 +137,19 @@ class ListProductFeedsItemFilters implements ModelInterface, ArrayAccess, \JsonS
         'exclude_categories' => 'excludeCategories',
         'include_brands' => 'includeBrands',
         'exclude_brands' => 'excludeBrands',
+        'include_tags' => 'includeTags',
+        'exclude_tags' => 'excludeTags',
         'include_listing_ids' => 'includeListingIds',
         'exclude_listing_ids' => 'excludeListingIds',
         'min_price' => 'minPrice',
         'max_price' => 'maxPrice',
-        'include_out_of_stock' => 'includeOutOfStock'
+        'include_out_of_stock' => 'includeOutOfStock',
+        'min_quantity' => 'minQuantity',
+        'statuses' => 'statuses',
+        'conditions' => 'conditions',
+        'on_platforms' => 'onPlatforms',
+        'not_on_platforms' => 'notOnPlatforms',
+        'listed_within_days' => 'listedWithinDays'
     ];
 
     /**
@@ -138,11 +162,19 @@ class ListProductFeedsItemFilters implements ModelInterface, ArrayAccess, \JsonS
         'exclude_categories' => 'setExcludeCategories',
         'include_brands' => 'setIncludeBrands',
         'exclude_brands' => 'setExcludeBrands',
+        'include_tags' => 'setIncludeTags',
+        'exclude_tags' => 'setExcludeTags',
         'include_listing_ids' => 'setIncludeListingIds',
         'exclude_listing_ids' => 'setExcludeListingIds',
         'min_price' => 'setMinPrice',
         'max_price' => 'setMaxPrice',
-        'include_out_of_stock' => 'setIncludeOutOfStock'
+        'include_out_of_stock' => 'setIncludeOutOfStock',
+        'min_quantity' => 'setMinQuantity',
+        'statuses' => 'setStatuses',
+        'conditions' => 'setConditions',
+        'on_platforms' => 'setOnPlatforms',
+        'not_on_platforms' => 'setNotOnPlatforms',
+        'listed_within_days' => 'setListedWithinDays'
     ];
 
     /**
@@ -155,11 +187,19 @@ class ListProductFeedsItemFilters implements ModelInterface, ArrayAccess, \JsonS
         'exclude_categories' => 'getExcludeCategories',
         'include_brands' => 'getIncludeBrands',
         'exclude_brands' => 'getExcludeBrands',
+        'include_tags' => 'getIncludeTags',
+        'exclude_tags' => 'getExcludeTags',
         'include_listing_ids' => 'getIncludeListingIds',
         'exclude_listing_ids' => 'getExcludeListingIds',
         'min_price' => 'getMinPrice',
         'max_price' => 'getMaxPrice',
-        'include_out_of_stock' => 'getIncludeOutOfStock'
+        'include_out_of_stock' => 'getIncludeOutOfStock',
+        'min_quantity' => 'getMinQuantity',
+        'statuses' => 'getStatuses',
+        'conditions' => 'getConditions',
+        'on_platforms' => 'getOnPlatforms',
+        'not_on_platforms' => 'getNotOnPlatforms',
+        'listed_within_days' => 'getListedWithinDays'
     ];
 
     /**
@@ -223,11 +263,19 @@ class ListProductFeedsItemFilters implements ModelInterface, ArrayAccess, \JsonS
         $this->container['exclude_categories'] = $data['exclude_categories'] ?? null;
         $this->container['include_brands'] = $data['include_brands'] ?? null;
         $this->container['exclude_brands'] = $data['exclude_brands'] ?? null;
+        $this->container['include_tags'] = $data['include_tags'] ?? null;
+        $this->container['exclude_tags'] = $data['exclude_tags'] ?? null;
         $this->container['include_listing_ids'] = $data['include_listing_ids'] ?? null;
         $this->container['exclude_listing_ids'] = $data['exclude_listing_ids'] ?? null;
         $this->container['min_price'] = $data['min_price'] ?? null;
         $this->container['max_price'] = $data['max_price'] ?? null;
         $this->container['include_out_of_stock'] = $data['include_out_of_stock'] ?? null;
+        $this->container['min_quantity'] = $data['min_quantity'] ?? null;
+        $this->container['statuses'] = $data['statuses'] ?? null;
+        $this->container['conditions'] = $data['conditions'] ?? null;
+        $this->container['on_platforms'] = $data['on_platforms'] ?? null;
+        $this->container['not_on_platforms'] = $data['not_on_platforms'] ?? null;
+        $this->container['listed_within_days'] = $data['listed_within_days'] ?? null;
     }
 
     /**
@@ -267,7 +315,7 @@ class ListProductFeedsItemFilters implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets include_categories
      *
-     * @param string[]|null $include_categories Only these top-level categories (listing category `main`).
+     * @param string[]|null $include_categories Only listings in one of these categories, at ANY level (main, sub or leaf name).
      *
      * @return self
      */
@@ -291,7 +339,7 @@ class ListProductFeedsItemFilters implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets exclude_categories
      *
-     * @param string[]|null $exclude_categories Never these top-level categories.
+     * @param string[]|null $exclude_categories Never listings in one of these categories, at any level.
      *
      * @return self
      */
@@ -351,6 +399,54 @@ class ListProductFeedsItemFilters implements ModelInterface, ArrayAccess, \JsonS
     }
 
     /**
+     * Gets include_tags
+     *
+     * @return string[]|null
+     */
+    public function getIncludeTags()
+    {
+        return $this->container['include_tags'];
+    }
+
+    /**
+     * Sets include_tags
+     *
+     * @param string[]|null $include_tags Only listings carrying at least one of these tags.
+     *
+     * @return self
+     */
+    public function setIncludeTags($include_tags)
+    {
+        $this->container['include_tags'] = $include_tags;
+
+        return $this;
+    }
+
+    /**
+     * Gets exclude_tags
+     *
+     * @return string[]|null
+     */
+    public function getExcludeTags()
+    {
+        return $this->container['exclude_tags'];
+    }
+
+    /**
+     * Sets exclude_tags
+     *
+     * @param string[]|null $exclude_tags Never listings carrying any of these tags.
+     *
+     * @return self
+     */
+    public function setExcludeTags($exclude_tags)
+    {
+        $this->container['exclude_tags'] = $exclude_tags;
+
+        return $this;
+    }
+
+    /**
      * Gets include_listing_ids
      *
      * @return string[]|null
@@ -387,7 +483,7 @@ class ListProductFeedsItemFilters implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets exclude_listing_ids
      *
-     * @param string[]|null $exclude_listing_ids Never these listings (listing ids) — the per-item \"block\" switch.
+     * @param string[]|null $exclude_listing_ids Never these listings (listing ids) — the per-item \"leave out\" switch.
      *
      * @return self
      */
@@ -411,7 +507,7 @@ class ListProductFeedsItemFilters implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets min_price
      *
-     * @param float|null $min_price Price floor in DOLLARS of the shop price (USD).
+     * @param float|null $min_price Price floor in the FEED's currency (settings.currency, USD when unset), on the shop price.
      *
      * @return self
      */
@@ -435,7 +531,7 @@ class ListProductFeedsItemFilters implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets max_price
      *
-     * @param float|null $max_price Price ceiling in DOLLARS of the shop price (USD).
+     * @param float|null $max_price Price ceiling in the feed's currency.
      *
      * @return self
      */
@@ -466,6 +562,150 @@ class ListProductFeedsItemFilters implements ModelInterface, ArrayAccess, \JsonS
     public function setIncludeOutOfStock($include_out_of_stock)
     {
         $this->container['include_out_of_stock'] = $include_out_of_stock;
+
+        return $this;
+    }
+
+    /**
+     * Gets min_quantity
+     *
+     * @return float|null
+     */
+    public function getMinQuantity()
+    {
+        return $this->container['min_quantity'];
+    }
+
+    /**
+     * Sets min_quantity
+     *
+     * @param float|null $min_quantity Only listings with at least this many in stock (0/absent = no floor).
+     *
+     * @return self
+     */
+    public function setMinQuantity($min_quantity)
+    {
+        $this->container['min_quantity'] = $min_quantity;
+
+        return $this;
+    }
+
+    /**
+     * Gets statuses
+     *
+     * @return \Crossly\Model\Product\ListProductFeedsItemFiltersStatusesItem[]|null
+     */
+    public function getStatuses()
+    {
+        return $this->container['statuses'];
+    }
+
+    /**
+     * Sets statuses
+     *
+     * @param \Crossly\Model\Product\ListProductFeedsItemFiltersStatusesItem[]|null $statuses Stock / sale status: empty = all. `on_sale` = a storefront sale is running on it.
+     *
+     * @return self
+     */
+    public function setStatuses($statuses)
+    {
+        $this->container['statuses'] = $statuses;
+
+        return $this;
+    }
+
+    /**
+     * Gets conditions
+     *
+     * @return \Crossly\Model\Product\ListProductFeedsItemFiltersConditionsItem[]|null
+     */
+    public function getConditions()
+    {
+        return $this->container['conditions'];
+    }
+
+    /**
+     * Sets conditions
+     *
+     * @param \Crossly\Model\Product\ListProductFeedsItemFiltersConditionsItem[]|null $conditions Item condition as the channels read it: empty = all.
+     *
+     * @return self
+     */
+    public function setConditions($conditions)
+    {
+        $this->container['conditions'] = $conditions;
+
+        return $this;
+    }
+
+    /**
+     * Gets on_platforms
+     *
+     * @return string[]|null
+     */
+    public function getOnPlatforms()
+    {
+        return $this->container['on_platforms'];
+    }
+
+    /**
+     * Sets on_platforms
+     *
+     * @param string[]|null $on_platforms Only listings ALSO live on one of these marketplaces (platform ids, e.g. 'ebay').
+     *
+     * @return self
+     */
+    public function setOnPlatforms($on_platforms)
+    {
+        $this->container['on_platforms'] = $on_platforms;
+
+        return $this;
+    }
+
+    /**
+     * Gets not_on_platforms
+     *
+     * @return string[]|null
+     */
+    public function getNotOnPlatforms()
+    {
+        return $this->container['not_on_platforms'];
+    }
+
+    /**
+     * Sets not_on_platforms
+     *
+     * @param string[]|null $not_on_platforms Never listings live on any of these marketplaces.
+     *
+     * @return self
+     */
+    public function setNotOnPlatforms($not_on_platforms)
+    {
+        $this->container['not_on_platforms'] = $not_on_platforms;
+
+        return $this;
+    }
+
+    /**
+     * Gets listed_within_days
+     *
+     * @return float|null
+     */
+    public function getListedWithinDays()
+    {
+        return $this->container['listed_within_days'];
+    }
+
+    /**
+     * Sets listed_within_days
+     *
+     * @param float|null $listed_within_days Only listings put on the storefront in the last N days (new arrivals).
+     *
+     * @return self
+     */
+    public function setListedWithinDays($listed_within_days)
+    {
+        $this->container['listed_within_days'] = $listed_within_days;
 
         return $this;
     }

@@ -178,8 +178,8 @@ class GetVaultMarketGradingOrderResponseOrderTimeline implements ModelInterface,
         return self::$openAPIModelName;
     }
 
-    const KEY_GRADING = 'grading';
     const KEY_DRAFT = 'draft';
+    const KEY_GRADING = 'grading';
     const KEY_CANCELLED = 'cancelled';
     const KEY_PAID = 'paid';
     const KEY_RECEIVED = 'received';
@@ -199,8 +199,8 @@ class GetVaultMarketGradingOrderResponseOrderTimeline implements ModelInterface,
     public function getKeyAllowableValues()
     {
         return [
-            self::KEY_GRADING,
             self::KEY_DRAFT,
+            self::KEY_GRADING,
             self::KEY_CANCELLED,
             self::KEY_PAID,
             self::KEY_RECEIVED,

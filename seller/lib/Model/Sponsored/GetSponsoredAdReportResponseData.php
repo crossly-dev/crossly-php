@@ -60,7 +60,7 @@ class GetSponsoredAdReportResponseData implements ModelInterface, ArrayAccess, \
       * @var string[]
       */
     protected static $openAPITypes = [
-        'range' => '\Crossly\Model\Common\FromTo2',
+        'range' => '\Crossly\Model\Listing\CreateListingTagRenameRequest',
         'totals' => '\Crossly\Model\Common\SponsoredAdCampaignResponseDataStats',
         'daily' => '\Crossly\Model\Sponsored\GetSponsoredAdReportResponseDataDaily[]',
         'campaigns' => '\Crossly\Model\Sponsored\GetSponsoredAdReportResponseDataCampaignsItem[]',
@@ -248,7 +248,7 @@ class GetSponsoredAdReportResponseData implements ModelInterface, ArrayAccess, \
     /**
      * Gets range
      *
-     * @return \Crossly\Model\Common\FromTo2
+     * @return \Crossly\Model\Listing\CreateListingTagRenameRequest
      */
     public function getRange()
     {
@@ -258,7 +258,7 @@ class GetSponsoredAdReportResponseData implements ModelInterface, ArrayAccess, \
     /**
      * Sets range
      *
-     * @param \Crossly\Model\Common\FromTo2 $range range
+     * @param \Crossly\Model\Listing\CreateListingTagRenameRequest $range range
      *
      * @return self
      */

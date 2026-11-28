@@ -60,12 +60,7 @@ class CreateTeamInviteResponse implements ModelInterface, ArrayAccess, \JsonSeri
       * @var string[]
       */
     protected static $openAPITypes = [
-        'id' => 'string',
-        'invitee_email' => 'string',
-        'role' => 'string',
-        'scopes' => 'string[]',
-        'expires_at' => 'string',
-        'accept_url' => 'string'
+        'data' => '\Crossly\Model\Team\CreateTeamInviteResponseData'
     ];
 
     /**
@@ -76,12 +71,7 @@ class CreateTeamInviteResponse implements ModelInterface, ArrayAccess, \JsonSeri
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'id' => null,
-        'invitee_email' => null,
-        'role' => null,
-        'scopes' => null,
-        'expires_at' => null,
-        'accept_url' => null
+        'data' => null
     ];
 
     /**
@@ -111,12 +101,7 @@ class CreateTeamInviteResponse implements ModelInterface, ArrayAccess, \JsonSeri
      * @var string[]
      */
     protected static $attributeMap = [
-        'id' => 'id',
-        'invitee_email' => 'inviteeEmail',
-        'role' => 'role',
-        'scopes' => 'scopes',
-        'expires_at' => 'expiresAt',
-        'accept_url' => 'acceptUrl'
+        'data' => 'data'
     ];
 
     /**
@@ -125,12 +110,7 @@ class CreateTeamInviteResponse implements ModelInterface, ArrayAccess, \JsonSeri
      * @var string[]
      */
     protected static $setters = [
-        'id' => 'setId',
-        'invitee_email' => 'setInviteeEmail',
-        'role' => 'setRole',
-        'scopes' => 'setScopes',
-        'expires_at' => 'setExpiresAt',
-        'accept_url' => 'setAcceptUrl'
+        'data' => 'setData'
     ];
 
     /**
@@ -139,12 +119,7 @@ class CreateTeamInviteResponse implements ModelInterface, ArrayAccess, \JsonSeri
      * @var string[]
      */
     protected static $getters = [
-        'id' => 'getId',
-        'invitee_email' => 'getInviteeEmail',
-        'role' => 'getRole',
-        'scopes' => 'getScopes',
-        'expires_at' => 'getExpiresAt',
-        'accept_url' => 'getAcceptUrl'
+        'data' => 'getData'
     ];
 
     /**
@@ -188,21 +163,6 @@ class CreateTeamInviteResponse implements ModelInterface, ArrayAccess, \JsonSeri
         return self::$openAPIModelName;
     }
 
-    const ROLE_VA = 'va';
-    const ROLE_ADMIN = 'admin';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getRoleAllowableValues()
-    {
-        return [
-            self::ROLE_VA,
-            self::ROLE_ADMIN,
-        ];
-    }
 
     /**
      * Associative array for storing property values
@@ -219,12 +179,7 @@ class CreateTeamInviteResponse implements ModelInterface, ArrayAccess, \JsonSeri
      */
     public function __construct(array $data = null)
     {
-        $this->container['id'] = $data['id'] ?? null;
-        $this->container['invitee_email'] = $data['invitee_email'] ?? null;
-        $this->container['role'] = $data['role'] ?? null;
-        $this->container['scopes'] = $data['scopes'] ?? null;
-        $this->container['expires_at'] = $data['expires_at'] ?? null;
-        $this->container['accept_url'] = $data['accept_url'] ?? null;
+        $this->container['data'] = $data['data'] ?? null;
     }
 
     /**
@@ -236,29 +191,8 @@ class CreateTeamInviteResponse implements ModelInterface, ArrayAccess, \JsonSeri
     {
         $invalidProperties = [];
 
-        if ($this->container['id'] === null) {
-            $invalidProperties[] = "'id' can't be null";
-        }
-        if ($this->container['invitee_email'] === null) {
-            $invalidProperties[] = "'invitee_email' can't be null";
-        }
-        if ($this->container['role'] === null) {
-            $invalidProperties[] = "'role' can't be null";
-        }
-        $allowedValues = $this->getRoleAllowableValues();
-        if (!is_null($this->container['role']) && !in_array($this->container['role'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'role', must be one of '%s'",
-                $this->container['role'],
-                implode("', '", $allowedValues)
-            );
-        }
-
-        if ($this->container['scopes'] === null) {
-            $invalidProperties[] = "'scopes' can't be null";
-        }
-        if ($this->container['expires_at'] === null) {
-            $invalidProperties[] = "'expires_at' can't be null";
+        if ($this->container['data'] === null) {
+            $invalidProperties[] = "'data' can't be null";
         }
         return $invalidProperties;
     }
@@ -276,155 +210,25 @@ class CreateTeamInviteResponse implements ModelInterface, ArrayAccess, \JsonSeri
 
 
     /**
-     * Gets id
+     * Gets data
      *
-     * @return string
+     * @return \Crossly\Model\Team\CreateTeamInviteResponseData
      */
-    public function getId()
+    public function getData()
     {
-        return $this->container['id'];
+        return $this->container['data'];
     }
 
     /**
-     * Sets id
+     * Sets data
      *
-     * @param string $id id
+     * @param \Crossly\Model\Team\CreateTeamInviteResponseData $data data
      *
      * @return self
      */
-    public function setId($id)
+    public function setData($data)
     {
-        $this->container['id'] = $id;
-
-        return $this;
-    }
-
-    /**
-     * Gets invitee_email
-     *
-     * @return string
-     */
-    public function getInviteeEmail()
-    {
-        return $this->container['invitee_email'];
-    }
-
-    /**
-     * Sets invitee_email
-     *
-     * @param string $invitee_email invitee_email
-     *
-     * @return self
-     */
-    public function setInviteeEmail($invitee_email)
-    {
-        $this->container['invitee_email'] = $invitee_email;
-
-        return $this;
-    }
-
-    /**
-     * Gets role
-     *
-     * @return string
-     */
-    public function getRole()
-    {
-        return $this->container['role'];
-    }
-
-    /**
-     * Sets role
-     *
-     * @param string $role role
-     *
-     * @return self
-     */
-    public function setRole($role)
-    {
-        $allowedValues = $this->getRoleAllowableValues();
-        if (!in_array($role, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'role', must be one of '%s'",
-                    $role,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
-        $this->container['role'] = $role;
-
-        return $this;
-    }
-
-    /**
-     * Gets scopes
-     *
-     * @return string[]
-     */
-    public function getScopes()
-    {
-        return $this->container['scopes'];
-    }
-
-    /**
-     * Sets scopes
-     *
-     * @param string[] $scopes scopes
-     *
-     * @return self
-     */
-    public function setScopes($scopes)
-    {
-        $this->container['scopes'] = $scopes;
-
-        return $this;
-    }
-
-    /**
-     * Gets expires_at
-     *
-     * @return string
-     */
-    public function getExpiresAt()
-    {
-        return $this->container['expires_at'];
-    }
-
-    /**
-     * Sets expires_at
-     *
-     * @param string $expires_at expires_at
-     *
-     * @return self
-     */
-    public function setExpiresAt($expires_at)
-    {
-        $this->container['expires_at'] = $expires_at;
-
-        return $this;
-    }
-
-    /**
-     * Gets accept_url
-     *
-     * @return string|null
-     */
-    public function getAcceptUrl()
-    {
-        return $this->container['accept_url'];
-    }
-
-    /**
-     * Sets accept_url
-     *
-     * @param string|null $accept_url accept_url
-     *
-     * @return self
-     */
-    public function setAcceptUrl($accept_url)
-    {
-        $this->container['accept_url'] = $accept_url;
+        $this->container['data'] = $data;
 
         return $this;
     }

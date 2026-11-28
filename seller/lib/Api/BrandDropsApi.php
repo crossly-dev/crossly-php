@@ -120,14 +120,15 @@ class BrandDropsApi
      *
      * Create a brand drop as a draft (name, dropAt in the future, optional description, cover image and Crossly platform-listing ids). Approved partners only (403 drop_partner_required); counts against your monthly allowance (403 drop_quota_exhausted).
      *
+     * @param  \Crossly\Model\Brand\CreateBrandDropRequest $create_brand_drop_request create_brand_drop_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\BrandDropResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createBrandDrop()
+    public function createBrandDrop($create_brand_drop_request)
     {
-        list($response) = $this->createBrandDropWithHttpInfo();
+        list($response) = $this->createBrandDropWithHttpInfo($create_brand_drop_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class BrandDropsApi
      *
      * Create a brand drop as a draft (name, dropAt in the future, optional description, cover image and Crossly platform-listing ids). Approved partners only (403 drop_partner_required); counts against your monthly allowance (403 drop_quota_exhausted).
      *
+     * @param  \Crossly\Model\Brand\CreateBrandDropRequest $create_brand_drop_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\BrandDropResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBrandDropWithHttpInfo()
+    public function createBrandDropWithHttpInfo($create_brand_drop_request)
     {
-        $request = $this->createBrandDropRequest();
+        $request = $this->createBrandDropRequest($create_brand_drop_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class BrandDropsApi
      *
      * Create a brand drop as a draft (name, dropAt in the future, optional description, cover image and Crossly platform-listing ids). Approved partners only (403 drop_partner_required); counts against your monthly allowance (403 drop_quota_exhausted).
      *
+     * @param  \Crossly\Model\Brand\CreateBrandDropRequest $create_brand_drop_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBrandDropAsync()
+    public function createBrandDropAsync($create_brand_drop_request)
     {
-        return $this->createBrandDropAsyncWithHttpInfo()
+        return $this->createBrandDropAsyncWithHttpInfo($create_brand_drop_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class BrandDropsApi
      *
      * Create a brand drop as a draft (name, dropAt in the future, optional description, cover image and Crossly platform-listing ids). Approved partners only (403 drop_partner_required); counts against your monthly allowance (403 drop_quota_exhausted).
      *
+     * @param  \Crossly\Model\Brand\CreateBrandDropRequest $create_brand_drop_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBrandDropAsyncWithHttpInfo()
+    public function createBrandDropAsyncWithHttpInfo($create_brand_drop_request)
     {
         $returnType = '\Crossly\Model\Common\BrandDropResponse';
-        $request = $this->createBrandDropRequest();
+        $request = $this->createBrandDropRequest($create_brand_drop_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class BrandDropsApi
     /**
      * Create request for operation 'createBrandDrop'
      *
+     * @param  \Crossly\Model\Brand\CreateBrandDropRequest $create_brand_drop_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBrandDropRequest()
+    public function createBrandDropRequest($create_brand_drop_request)
     {
+        // verify the required parameter 'create_brand_drop_request' is set
+        if ($create_brand_drop_request === null || (is_array($create_brand_drop_request) && count($create_brand_drop_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_brand_drop_request when calling createBrandDrop'
+            );
+        }
 
         $resourcePath = '/v1/brand-drops';
         $formParams = [];
@@ -437,12 +448,18 @@ class BrandDropsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_brand_drop_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_brand_drop_request));
+            } else {
+                $httpBody = $create_brand_drop_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1662,14 +1679,16 @@ class BrandDropsApi
      *
      * Your brand drops, newest start time first. Filter with ?status&#x3D;draft|pending_review|scheduled|live|sold_out|ended|cancelled. Empty when you are not a partner.
      *
+     * @param  string $status status (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Brand\ListBrandDropsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listBrandDrops()
+    public function listBrandDrops($status = null, $limit = null)
     {
-        list($response) = $this->listBrandDropsWithHttpInfo();
+        list($response) = $this->listBrandDropsWithHttpInfo($status, $limit);
         return $response;
     }
 
@@ -1678,14 +1697,16 @@ class BrandDropsApi
      *
      * Your brand drops, newest start time first. Filter with ?status&#x3D;draft|pending_review|scheduled|live|sold_out|ended|cancelled. Empty when you are not a partner.
      *
+     * @param  string $status (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Brand\ListBrandDropsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listBrandDropsWithHttpInfo()
+    public function listBrandDropsWithHttpInfo($status = null, $limit = null)
     {
-        $request = $this->listBrandDropsRequest();
+        $request = $this->listBrandDropsRequest($status, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1890,13 +1911,15 @@ class BrandDropsApi
      *
      * Your brand drops, newest start time first. Filter with ?status&#x3D;draft|pending_review|scheduled|live|sold_out|ended|cancelled. Empty when you are not a partner.
      *
+     * @param  string $status (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listBrandDropsAsync()
+    public function listBrandDropsAsync($status = null, $limit = null)
     {
-        return $this->listBrandDropsAsyncWithHttpInfo()
+        return $this->listBrandDropsAsyncWithHttpInfo($status, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1909,14 +1932,16 @@ class BrandDropsApi
      *
      * Your brand drops, newest start time first. Filter with ?status&#x3D;draft|pending_review|scheduled|live|sold_out|ended|cancelled. Empty when you are not a partner.
      *
+     * @param  string $status (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listBrandDropsAsyncWithHttpInfo()
+    public function listBrandDropsAsyncWithHttpInfo($status = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Brand\ListBrandDropsResponse';
-        $request = $this->listBrandDropsRequest();
+        $request = $this->listBrandDropsRequest($status, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1954,11 +1979,13 @@ class BrandDropsApi
     /**
      * Create request for operation 'listBrandDrops'
      *
+     * @param  string $status (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listBrandDropsRequest()
+    public function listBrandDropsRequest($status = null, $limit = null)
     {
 
         $resourcePath = '/v1/brand-drops';
@@ -1968,6 +1995,28 @@ class BrandDropsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($status !== null) {
+            if('form' === 'form' && is_array($status)) {
+                foreach($status as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['status'] = $status;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -2039,14 +2088,15 @@ class BrandDropsApi
      * Edit a brand drop and/or change its status: draft (withdraw / unschedule), pending_review (submit for review), scheduled (only with canSelfPublish — 403 drop_review_required otherwise), cancelled. Editing name, time or description of a reviewed drop sends it back to review. Live and finished drops cannot be changed.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropRequest $update_brand_drop_request update_brand_drop_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\BrandDropResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateBrandDrop($id)
+    public function updateBrandDrop($id, $update_brand_drop_request = null)
     {
-        list($response) = $this->updateBrandDropWithHttpInfo($id);
+        list($response) = $this->updateBrandDropWithHttpInfo($id, $update_brand_drop_request);
         return $response;
     }
 
@@ -2056,14 +2106,15 @@ class BrandDropsApi
      * Edit a brand drop and/or change its status: draft (withdraw / unschedule), pending_review (submit for review), scheduled (only with canSelfPublish — 403 drop_review_required otherwise), cancelled. Editing name, time or description of a reviewed drop sends it back to review. Live and finished drops cannot be changed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropRequest $update_brand_drop_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\BrandDropResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateBrandDropWithHttpInfo($id)
+    public function updateBrandDropWithHttpInfo($id, $update_brand_drop_request = null)
     {
-        $request = $this->updateBrandDropRequest($id);
+        $request = $this->updateBrandDropRequest($id, $update_brand_drop_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2269,13 +2320,14 @@ class BrandDropsApi
      * Edit a brand drop and/or change its status: draft (withdraw / unschedule), pending_review (submit for review), scheduled (only with canSelfPublish — 403 drop_review_required otherwise), cancelled. Editing name, time or description of a reviewed drop sends it back to review. Live and finished drops cannot be changed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropRequest $update_brand_drop_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBrandDropAsync($id)
+    public function updateBrandDropAsync($id, $update_brand_drop_request = null)
     {
-        return $this->updateBrandDropAsyncWithHttpInfo($id)
+        return $this->updateBrandDropAsyncWithHttpInfo($id, $update_brand_drop_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2289,14 +2341,15 @@ class BrandDropsApi
      * Edit a brand drop and/or change its status: draft (withdraw / unschedule), pending_review (submit for review), scheduled (only with canSelfPublish — 403 drop_review_required otherwise), cancelled. Editing name, time or description of a reviewed drop sends it back to review. Live and finished drops cannot be changed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropRequest $update_brand_drop_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBrandDropAsyncWithHttpInfo($id)
+    public function updateBrandDropAsyncWithHttpInfo($id, $update_brand_drop_request = null)
     {
         $returnType = '\Crossly\Model\Common\BrandDropResponse';
-        $request = $this->updateBrandDropRequest($id);
+        $request = $this->updateBrandDropRequest($id, $update_brand_drop_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2335,11 +2388,12 @@ class BrandDropsApi
      * Create request for operation 'updateBrandDrop'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropRequest $update_brand_drop_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateBrandDropRequest($id)
+    public function updateBrandDropRequest($id, $update_brand_drop_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -2374,12 +2428,18 @@ class BrandDropsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_brand_drop_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_brand_drop_request));
+            } else {
+                $httpBody = $update_brand_drop_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2434,14 +2494,15 @@ class BrandDropsApi
      * Replace the listings a brand drop releases, by master listing id (up to 100). Each must already be listed on Crossly — otherwise 400 listing_not_on_crossly naming them. Not allowed once the drop is live or finished.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropListingRequest $update_brand_drop_listing_request update_brand_drop_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Brand\ListBrandDropListingsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateBrandDropListing($id)
+    public function updateBrandDropListing($id, $update_brand_drop_listing_request)
     {
-        list($response) = $this->updateBrandDropListingWithHttpInfo($id);
+        list($response) = $this->updateBrandDropListingWithHttpInfo($id, $update_brand_drop_listing_request);
         return $response;
     }
 
@@ -2451,14 +2512,15 @@ class BrandDropsApi
      * Replace the listings a brand drop releases, by master listing id (up to 100). Each must already be listed on Crossly — otherwise 400 listing_not_on_crossly naming them. Not allowed once the drop is live or finished.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropListingRequest $update_brand_drop_listing_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Brand\ListBrandDropListingsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateBrandDropListingWithHttpInfo($id)
+    public function updateBrandDropListingWithHttpInfo($id, $update_brand_drop_listing_request)
     {
-        $request = $this->updateBrandDropListingRequest($id);
+        $request = $this->updateBrandDropListingRequest($id, $update_brand_drop_listing_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2664,13 +2726,14 @@ class BrandDropsApi
      * Replace the listings a brand drop releases, by master listing id (up to 100). Each must already be listed on Crossly — otherwise 400 listing_not_on_crossly naming them. Not allowed once the drop is live or finished.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropListingRequest $update_brand_drop_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBrandDropListingAsync($id)
+    public function updateBrandDropListingAsync($id, $update_brand_drop_listing_request)
     {
-        return $this->updateBrandDropListingAsyncWithHttpInfo($id)
+        return $this->updateBrandDropListingAsyncWithHttpInfo($id, $update_brand_drop_listing_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2684,14 +2747,15 @@ class BrandDropsApi
      * Replace the listings a brand drop releases, by master listing id (up to 100). Each must already be listed on Crossly — otherwise 400 listing_not_on_crossly naming them. Not allowed once the drop is live or finished.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropListingRequest $update_brand_drop_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBrandDropListingAsyncWithHttpInfo($id)
+    public function updateBrandDropListingAsyncWithHttpInfo($id, $update_brand_drop_listing_request)
     {
         $returnType = '\Crossly\Model\Brand\ListBrandDropListingsResponse';
-        $request = $this->updateBrandDropListingRequest($id);
+        $request = $this->updateBrandDropListingRequest($id, $update_brand_drop_listing_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2730,16 +2794,23 @@ class BrandDropsApi
      * Create request for operation 'updateBrandDropListing'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Brand\UpdateBrandDropListingRequest $update_brand_drop_listing_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateBrandDropListingRequest($id)
+    public function updateBrandDropListingRequest($id, $update_brand_drop_listing_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateBrandDropListing'
+            );
+        }
+        // verify the required parameter 'update_brand_drop_listing_request' is set
+        if ($update_brand_drop_listing_request === null || (is_array($update_brand_drop_listing_request) && count($update_brand_drop_listing_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_brand_drop_listing_request when calling updateBrandDropListing'
             );
         }
 
@@ -2769,12 +2840,18 @@ class BrandDropsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_brand_drop_listing_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_brand_drop_listing_request));
+            } else {
+                $httpBody = $update_brand_drop_listing_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

@@ -62,10 +62,10 @@ class CreateWorldSpaceEventResponseData implements ModelInterface, ArrayAccess, 
     protected static $openAPITypes = [
         'id' => 'string',
         'created_at' => '\DateTime',
+        'kind' => 'string',
         'title' => 'string',
         'ends_at' => '\DateTime',
         'cancelled_at' => '\DateTime',
-        'kind' => 'string',
         'starts_at' => '\DateTime',
         'created_by' => 'string',
         'about' => 'string',
@@ -84,10 +84,10 @@ class CreateWorldSpaceEventResponseData implements ModelInterface, ArrayAccess, 
     protected static $openAPIFormats = [
         'id' => null,
         'created_at' => 'date-time',
+        'kind' => null,
         'title' => null,
         'ends_at' => 'date-time',
         'cancelled_at' => 'date-time',
-        'kind' => null,
         'starts_at' => 'date-time',
         'created_by' => null,
         'about' => null,
@@ -125,10 +125,10 @@ class CreateWorldSpaceEventResponseData implements ModelInterface, ArrayAccess, 
     protected static $attributeMap = [
         'id' => 'id',
         'created_at' => 'createdAt',
+        'kind' => 'kind',
         'title' => 'title',
         'ends_at' => 'endsAt',
         'cancelled_at' => 'cancelledAt',
-        'kind' => 'kind',
         'starts_at' => 'startsAt',
         'created_by' => 'createdBy',
         'about' => 'about',
@@ -145,10 +145,10 @@ class CreateWorldSpaceEventResponseData implements ModelInterface, ArrayAccess, 
     protected static $setters = [
         'id' => 'setId',
         'created_at' => 'setCreatedAt',
+        'kind' => 'setKind',
         'title' => 'setTitle',
         'ends_at' => 'setEndsAt',
         'cancelled_at' => 'setCancelledAt',
-        'kind' => 'setKind',
         'starts_at' => 'setStartsAt',
         'created_by' => 'setCreatedBy',
         'about' => 'setAbout',
@@ -165,10 +165,10 @@ class CreateWorldSpaceEventResponseData implements ModelInterface, ArrayAccess, 
     protected static $getters = [
         'id' => 'getId',
         'created_at' => 'getCreatedAt',
+        'kind' => 'getKind',
         'title' => 'getTitle',
         'ends_at' => 'getEndsAt',
         'cancelled_at' => 'getCancelledAt',
-        'kind' => 'getKind',
         'starts_at' => 'getStartsAt',
         'created_by' => 'getCreatedBy',
         'about' => 'getAbout',
@@ -236,10 +236,10 @@ class CreateWorldSpaceEventResponseData implements ModelInterface, ArrayAccess, 
     {
         $this->container['id'] = $data['id'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
+        $this->container['kind'] = $data['kind'] ?? null;
         $this->container['title'] = $data['title'] ?? null;
         $this->container['ends_at'] = $data['ends_at'] ?? null;
         $this->container['cancelled_at'] = $data['cancelled_at'] ?? null;
-        $this->container['kind'] = $data['kind'] ?? null;
         $this->container['starts_at'] = $data['starts_at'] ?? null;
         $this->container['created_by'] = $data['created_by'] ?? null;
         $this->container['about'] = $data['about'] ?? null;
@@ -263,14 +263,14 @@ class CreateWorldSpaceEventResponseData implements ModelInterface, ArrayAccess, 
         if ($this->container['created_at'] === null) {
             $invalidProperties[] = "'created_at' can't be null";
         }
+        if ($this->container['kind'] === null) {
+            $invalidProperties[] = "'kind' can't be null";
+        }
         if ($this->container['title'] === null) {
             $invalidProperties[] = "'title' can't be null";
         }
         if ($this->container['ends_at'] === null) {
             $invalidProperties[] = "'ends_at' can't be null";
-        }
-        if ($this->container['kind'] === null) {
-            $invalidProperties[] = "'kind' can't be null";
         }
         if ($this->container['starts_at'] === null) {
             $invalidProperties[] = "'starts_at' can't be null";
@@ -345,6 +345,30 @@ class CreateWorldSpaceEventResponseData implements ModelInterface, ArrayAccess, 
     }
 
     /**
+     * Gets kind
+     *
+     * @return string
+     */
+    public function getKind()
+    {
+        return $this->container['kind'];
+    }
+
+    /**
+     * Sets kind
+     *
+     * @param string $kind kind
+     *
+     * @return self
+     */
+    public function setKind($kind)
+    {
+        $this->container['kind'] = $kind;
+
+        return $this;
+    }
+
+    /**
      * Gets title
      *
      * @return string
@@ -412,30 +436,6 @@ class CreateWorldSpaceEventResponseData implements ModelInterface, ArrayAccess, 
     public function setCancelledAt($cancelled_at)
     {
         $this->container['cancelled_at'] = $cancelled_at;
-
-        return $this;
-    }
-
-    /**
-     * Gets kind
-     *
-     * @return string
-     */
-    public function getKind()
-    {
-        return $this->container['kind'];
-    }
-
-    /**
-     * Sets kind
-     *
-     * @param string $kind kind
-     *
-     * @return self
-     */
-    public function setKind($kind)
-    {
-        $this->container['kind'] = $kind;
 
         return $this;
     }

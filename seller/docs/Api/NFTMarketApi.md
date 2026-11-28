@@ -14,7 +14,7 @@ Method | HTTP request | Description
 ## `createNftMarketExternalResale()`
 
 ```php
-createNftMarketExternalResale(): \Crossly\Model\Common\CreateNftMarketExternalResaleResponse
+createNftMarketExternalResale($create_nft_market_external_resale_request): \Crossly\Model\Nft\CreateNftMarketExternalResaleResponse
 ```
 
 Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
@@ -36,9 +36,10 @@ $apiInstance = new Crossly\Api\NFTMarketApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_nft_market_external_resale_request = new \Crossly\Model\Nft\CreateNftMarketExternalResaleRequest(); // \Crossly\Model\Nft\CreateNftMarketExternalResaleRequest
 
 try {
-    $result = $apiInstance->createNftMarketExternalResale();
+    $result = $apiInstance->createNftMarketExternalResale($create_nft_market_external_resale_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling NFTMarketApi->createNftMarketExternalResale: ', $e->getMessage(), PHP_EOL;
@@ -47,11 +48,13 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_nft_market_external_resale_request** | **\Crossly\Model\Nft\CreateNftMarketExternalResaleRequest**|  |
 
 ### Return type
 
-**\Crossly\Model\Common\CreateNftMarketExternalResaleResponse**
+**\Crossly\Model\Nft\CreateNftMarketExternalResaleResponse**
 
 ### Authorization
 
@@ -59,7 +62,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -68,7 +71,7 @@ This endpoint does not need any parameter.
 ## `createNftMarketListing()`
 
 ```php
-createNftMarketListing(): \Crossly\Model\Common\CreateNftMarketListingResponse
+createNftMarketListing($create_nft_market_listing_request): \Crossly\Model\Nft\CreateNftMarketListingResponse
 ```
 
 List an NFT you own for resale on the Crossly marketplace.
@@ -90,9 +93,10 @@ $apiInstance = new Crossly\Api\NFTMarketApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_nft_market_listing_request = new \Crossly\Model\Nft\CreateNftMarketListingRequest(); // \Crossly\Model\Nft\CreateNftMarketListingRequest
 
 try {
-    $result = $apiInstance->createNftMarketListing();
+    $result = $apiInstance->createNftMarketListing($create_nft_market_listing_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling NFTMarketApi->createNftMarketListing: ', $e->getMessage(), PHP_EOL;
@@ -101,11 +105,13 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_nft_market_listing_request** | **\Crossly\Model\Nft\CreateNftMarketListingRequest**|  |
 
 ### Return type
 
-**\Crossly\Model\Common\CreateNftMarketListingResponse**
+**\Crossly\Model\Nft\CreateNftMarketListingResponse**
 
 ### Authorization
 
@@ -113,7 +119,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -179,7 +185,7 @@ Name | Type | Description  | Notes
 ## `createNftMarketListingConfirmSale()`
 
 ```php
-createNftMarketListingConfirmSale($id): \Crossly\Model\Common\OkResponse
+createNftMarketListingConfirmSale($id, $create_nft_market_listing_confirm_sale_request): \Crossly\Model\Common\OkResponse
 ```
 
 Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
@@ -202,9 +208,10 @@ $apiInstance = new Crossly\Api\NFTMarketApi(
     $config
 );
 $id = 'id_example'; // string
+$create_nft_market_listing_confirm_sale_request = new \Crossly\Model\Nft\CreateNftMarketListingConfirmSaleRequest(); // \Crossly\Model\Nft\CreateNftMarketListingConfirmSaleRequest
 
 try {
-    $result = $apiInstance->createNftMarketListingConfirmSale($id);
+    $result = $apiInstance->createNftMarketListingConfirmSale($id, $create_nft_market_listing_confirm_sale_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling NFTMarketApi->createNftMarketListingConfirmSale: ', $e->getMessage(), PHP_EOL;
@@ -216,6 +223,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_nft_market_listing_confirm_sale_request** | **\Crossly\Model\Nft\CreateNftMarketListingConfirmSaleRequest**|  |
 
 ### Return type
 
@@ -227,7 +235,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -236,7 +244,7 @@ Name | Type | Description  | Notes
 ## `getNftMarketListing()`
 
 ```php
-getNftMarketListing(): \Crossly\Model\Common\GetNftMarketListingResponse
+getNftMarketListing(): \Crossly\Model\Nft\GetNftMarketListingResponse
 ```
 
 Browse open on-platform NFT listings (Crossly cosmetics for resale in CBX/SOL).
@@ -273,7 +281,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**\Crossly\Model\Common\GetNftMarketListingResponse**
+**\Crossly\Model\Nft\GetNftMarketListingResponse**
 
 ### Authorization
 

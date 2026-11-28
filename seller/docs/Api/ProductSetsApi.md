@@ -17,7 +17,7 @@ Method | HTTP request | Description
 ## `createProductSet()`
 
 ```php
-createProductSet(): \Crossly\Model\Product\ListProductSetsItem
+createProductSet($create_product_set_request): \Crossly\Model\Product\ListProductSetsItem
 ```
 
 Create a product set (filters, explicit picks, or both).
@@ -39,9 +39,10 @@ $apiInstance = new Crossly\Api\ProductSetsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_product_set_request = new \Crossly\Model\Product\CreateProductSetRequest(); // \Crossly\Model\Product\CreateProductSetRequest
 
 try {
-    $result = $apiInstance->createProductSet();
+    $result = $apiInstance->createProductSet($create_product_set_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProductSetsApi->createProductSet: ', $e->getMessage(), PHP_EOL;
@@ -50,7 +51,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_product_set_request** | **\Crossly\Model\Product\CreateProductSetRequest**|  |
 
 ### Return type
 
@@ -62,7 +65,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -71,7 +74,7 @@ This endpoint does not need any parameter.
 ## `createProductSetBulk()`
 
 ```php
-createProductSetBulk($id): \Crossly\Model\Product\CreateProductSetBulkResponse
+createProductSetBulk($id, $create_product_set_bulk_request): \Crossly\Model\Product\CreateProductSetBulkResponse
 ```
 
 Run a bulk action (delist / relist / check-status) against the set's current members.
@@ -94,9 +97,10 @@ $apiInstance = new Crossly\Api\ProductSetsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_product_set_bulk_request = new \Crossly\Model\Product\CreateProductSetBulkRequest(); // \Crossly\Model\Product\CreateProductSetBulkRequest
 
 try {
-    $result = $apiInstance->createProductSetBulk($id);
+    $result = $apiInstance->createProductSetBulk($id, $create_product_set_bulk_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProductSetsApi->createProductSetBulk: ', $e->getMessage(), PHP_EOL;
@@ -108,6 +112,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_product_set_bulk_request** | **\Crossly\Model\Product\CreateProductSetBulkRequest**|  |
 
 ### Return type
 
@@ -119,7 +124,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -128,7 +133,7 @@ Name | Type | Description  | Notes
 ## `createProductSetMember()`
 
 ```php
-createProductSetMember($id): \Crossly\Model\Product\ListProductSetsItem
+createProductSetMember($id, $create_product_set_member_request): \Crossly\Model\Product\ListProductSetsItem
 ```
 
 Add / exclude / remove explicit picks for a set.
@@ -151,9 +156,10 @@ $apiInstance = new Crossly\Api\ProductSetsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_product_set_member_request = new \Crossly\Model\Product\CreateProductSetMemberRequest(); // \Crossly\Model\Product\CreateProductSetMemberRequest
 
 try {
-    $result = $apiInstance->createProductSetMember($id);
+    $result = $apiInstance->createProductSetMember($id, $create_product_set_member_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProductSetsApi->createProductSetMember: ', $e->getMessage(), PHP_EOL;
@@ -165,6 +171,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_product_set_member_request** | **\Crossly\Model\Product\CreateProductSetMemberRequest**|  |
 
 ### Return type
 
@@ -176,7 +183,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -414,7 +421,7 @@ This endpoint does not need any parameter.
 ## `updateProductSet()`
 
 ```php
-updateProductSet($id): \Crossly\Model\Product\ListProductSetsItem
+updateProductSet($id, $update_product_set_request): \Crossly\Model\Product\ListProductSetsItem
 ```
 
 Update a set: rename, description, or replace its filters.
@@ -437,9 +444,10 @@ $apiInstance = new Crossly\Api\ProductSetsApi(
     $config
 );
 $id = 'id_example'; // string
+$update_product_set_request = new \Crossly\Model\Product\UpdateProductSetRequest(); // \Crossly\Model\Product\UpdateProductSetRequest
 
 try {
-    $result = $apiInstance->updateProductSet($id);
+    $result = $apiInstance->updateProductSet($id, $update_product_set_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProductSetsApi->updateProductSet: ', $e->getMessage(), PHP_EOL;
@@ -451,6 +459,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_product_set_request** | **\Crossly\Model\Product\UpdateProductSetRequest**|  |
 
 ### Return type
 
@@ -462,7 +471,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

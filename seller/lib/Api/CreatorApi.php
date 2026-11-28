@@ -120,14 +120,15 @@ class CreatorApi
      *
      * Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorExperienceKeyRequest $create_creator_experience_key_request create_creator_experience_key_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Creator\CreateCreatorExperienceKeyResponse|\Crossly\Model\Creator\CreateCreatorExperienceKeyResponseN201|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCreatorExperienceKey()
+    public function createCreatorExperienceKey($create_creator_experience_key_request = null)
     {
-        list($response) = $this->createCreatorExperienceKeyWithHttpInfo();
+        list($response) = $this->createCreatorExperienceKeyWithHttpInfo($create_creator_experience_key_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class CreatorApi
      *
      * Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorExperienceKeyRequest $create_creator_experience_key_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Creator\CreateCreatorExperienceKeyResponse|\Crossly\Model\Creator\CreateCreatorExperienceKeyResponseN201|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCreatorExperienceKeyWithHttpInfo()
+    public function createCreatorExperienceKeyWithHttpInfo($create_creator_experience_key_request = null)
     {
-        $request = $this->createCreatorExperienceKeyRequest();
+        $request = $this->createCreatorExperienceKeyRequest($create_creator_experience_key_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -368,13 +370,14 @@ class CreatorApi
      *
      * Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorExperienceKeyRequest $create_creator_experience_key_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorExperienceKeyAsync()
+    public function createCreatorExperienceKeyAsync($create_creator_experience_key_request = null)
     {
-        return $this->createCreatorExperienceKeyAsyncWithHttpInfo()
+        return $this->createCreatorExperienceKeyAsyncWithHttpInfo($create_creator_experience_key_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -387,14 +390,15 @@ class CreatorApi
      *
      * Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorExperienceKeyRequest $create_creator_experience_key_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorExperienceKeyAsyncWithHttpInfo()
+    public function createCreatorExperienceKeyAsyncWithHttpInfo($create_creator_experience_key_request = null)
     {
         $returnType = '\Crossly\Model\Creator\CreateCreatorExperienceKeyResponse';
-        $request = $this->createCreatorExperienceKeyRequest();
+        $request = $this->createCreatorExperienceKeyRequest($create_creator_experience_key_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -432,11 +436,12 @@ class CreatorApi
     /**
      * Create request for operation 'createCreatorExperienceKey'
      *
+     * @param  \Crossly\Model\Creator\CreateCreatorExperienceKeyRequest $create_creator_experience_key_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCreatorExperienceKeyRequest()
+    public function createCreatorExperienceKeyRequest($create_creator_experience_key_request = null)
     {
 
         $resourcePath = '/v1/creator/experience-keys';
@@ -457,12 +462,18 @@ class CreatorApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_creator_experience_key_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_creator_experience_key_request));
+            } else {
+                $httpBody = $create_creator_experience_key_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -517,14 +528,15 @@ class CreatorApi
      * Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 &#x3D; revoke now, max 168).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorExperienceKeyRotateRequest $create_creator_experience_key_rotate_request create_creator_experience_key_rotate_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Creator\CreateCreatorExperienceKeyRotateResponse|\Crossly\Model\Creator\CreateCreatorExperienceKeyRotateResponseN201|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCreatorExperienceKeyRotate($id)
+    public function createCreatorExperienceKeyRotate($id, $create_creator_experience_key_rotate_request = null)
     {
-        list($response) = $this->createCreatorExperienceKeyRotateWithHttpInfo($id);
+        list($response) = $this->createCreatorExperienceKeyRotateWithHttpInfo($id, $create_creator_experience_key_rotate_request);
         return $response;
     }
 
@@ -534,14 +546,15 @@ class CreatorApi
      * Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 &#x3D; revoke now, max 168).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorExperienceKeyRotateRequest $create_creator_experience_key_rotate_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Creator\CreateCreatorExperienceKeyRotateResponse|\Crossly\Model\Creator\CreateCreatorExperienceKeyRotateResponseN201|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCreatorExperienceKeyRotateWithHttpInfo($id)
+    public function createCreatorExperienceKeyRotateWithHttpInfo($id, $create_creator_experience_key_rotate_request = null)
     {
-        $request = $this->createCreatorExperienceKeyRotateRequest($id);
+        $request = $this->createCreatorExperienceKeyRotateRequest($id, $create_creator_experience_key_rotate_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -767,13 +780,14 @@ class CreatorApi
      * Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 &#x3D; revoke now, max 168).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorExperienceKeyRotateRequest $create_creator_experience_key_rotate_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorExperienceKeyRotateAsync($id)
+    public function createCreatorExperienceKeyRotateAsync($id, $create_creator_experience_key_rotate_request = null)
     {
-        return $this->createCreatorExperienceKeyRotateAsyncWithHttpInfo($id)
+        return $this->createCreatorExperienceKeyRotateAsyncWithHttpInfo($id, $create_creator_experience_key_rotate_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -787,14 +801,15 @@ class CreatorApi
      * Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 &#x3D; revoke now, max 168).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorExperienceKeyRotateRequest $create_creator_experience_key_rotate_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCreatorExperienceKeyRotateAsyncWithHttpInfo($id)
+    public function createCreatorExperienceKeyRotateAsyncWithHttpInfo($id, $create_creator_experience_key_rotate_request = null)
     {
         $returnType = '\Crossly\Model\Creator\CreateCreatorExperienceKeyRotateResponse';
-        $request = $this->createCreatorExperienceKeyRotateRequest($id);
+        $request = $this->createCreatorExperienceKeyRotateRequest($id, $create_creator_experience_key_rotate_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -833,11 +848,12 @@ class CreatorApi
      * Create request for operation 'createCreatorExperienceKeyRotate'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Creator\CreateCreatorExperienceKeyRotateRequest $create_creator_experience_key_rotate_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCreatorExperienceKeyRotateRequest($id)
+    public function createCreatorExperienceKeyRotateRequest($id, $create_creator_experience_key_rotate_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -872,12 +888,18 @@ class CreatorApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_creator_experience_key_rotate_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_creator_experience_key_rotate_request));
+            } else {
+                $httpBody = $create_creator_experience_key_rotate_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1702,14 +1724,16 @@ class CreatorApi
      *
      * Your experience API keys, newest first (never the secret). ?includeRevoked&#x3D;true for the history; ?experienceId&#x3D; for the keys that reach one game (a game&#39;s own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor&#x3D;.
      *
+     * @param  string $include_revoked include_revoked (optional)
+     * @param  string $experience_id experience_id (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Creator\ListCreatorExperienceKeysResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listCreatorExperienceKeys()
+    public function listCreatorExperienceKeys($include_revoked = null, $experience_id = null)
     {
-        list($response) = $this->listCreatorExperienceKeysWithHttpInfo();
+        list($response) = $this->listCreatorExperienceKeysWithHttpInfo($include_revoked, $experience_id);
         return $response;
     }
 
@@ -1718,14 +1742,16 @@ class CreatorApi
      *
      * Your experience API keys, newest first (never the secret). ?includeRevoked&#x3D;true for the history; ?experienceId&#x3D; for the keys that reach one game (a game&#39;s own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor&#x3D;.
      *
+     * @param  string $include_revoked (optional)
+     * @param  string $experience_id (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Creator\ListCreatorExperienceKeysResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listCreatorExperienceKeysWithHttpInfo()
+    public function listCreatorExperienceKeysWithHttpInfo($include_revoked = null, $experience_id = null)
     {
-        $request = $this->listCreatorExperienceKeysRequest();
+        $request = $this->listCreatorExperienceKeysRequest($include_revoked, $experience_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1930,13 +1956,15 @@ class CreatorApi
      *
      * Your experience API keys, newest first (never the secret). ?includeRevoked&#x3D;true for the history; ?experienceId&#x3D; for the keys that reach one game (a game&#39;s own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor&#x3D;.
      *
+     * @param  string $include_revoked (optional)
+     * @param  string $experience_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCreatorExperienceKeysAsync()
+    public function listCreatorExperienceKeysAsync($include_revoked = null, $experience_id = null)
     {
-        return $this->listCreatorExperienceKeysAsyncWithHttpInfo()
+        return $this->listCreatorExperienceKeysAsyncWithHttpInfo($include_revoked, $experience_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1949,14 +1977,16 @@ class CreatorApi
      *
      * Your experience API keys, newest first (never the secret). ?includeRevoked&#x3D;true for the history; ?experienceId&#x3D; for the keys that reach one game (a game&#39;s own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor&#x3D;.
      *
+     * @param  string $include_revoked (optional)
+     * @param  string $experience_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listCreatorExperienceKeysAsyncWithHttpInfo()
+    public function listCreatorExperienceKeysAsyncWithHttpInfo($include_revoked = null, $experience_id = null)
     {
         $returnType = '\Crossly\Model\Creator\ListCreatorExperienceKeysResponse';
-        $request = $this->listCreatorExperienceKeysRequest();
+        $request = $this->listCreatorExperienceKeysRequest($include_revoked, $experience_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1994,11 +2024,13 @@ class CreatorApi
     /**
      * Create request for operation 'listCreatorExperienceKeys'
      *
+     * @param  string $include_revoked (optional)
+     * @param  string $experience_id (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listCreatorExperienceKeysRequest()
+    public function listCreatorExperienceKeysRequest($include_revoked = null, $experience_id = null)
     {
 
         $resourcePath = '/v1/creator/experience-keys';
@@ -2008,6 +2040,28 @@ class CreatorApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($include_revoked !== null) {
+            if('form' === 'form' && is_array($include_revoked)) {
+                foreach($include_revoked as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['includeRevoked'] = $include_revoked;
+            }
+        }
+        // query params
+        if ($experience_id !== null) {
+            if('form' === 'form' && is_array($experience_id)) {
+                foreach($experience_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['experienceId'] = $experience_id;
+            }
+        }
 
 
 

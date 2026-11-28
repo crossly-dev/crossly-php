@@ -7,13 +7,13 @@ Method | HTTP request | Description
 [**createPat()**](PATApi.md#createPat) | **POST** /v1/pat | Mint a new PAT. Full token returned ONCE — store it on the client.
 [**deletePat()**](PATApi.md#deletePat) | **DELETE** /v1/pat/{id} | Revoke a PAT by id.
 [**getPatScope()**](PATApi.md#getPatScope) | **GET** /v1/pat/scopes | List the canonical scope catalog.
-[**listPat()**](PATApi.md#listPat) | **GET** /v1/pat | List the caller&#39;s PATs (preview only).
+[**listPat()**](PATApi.md#listPat) | **GET** /v1/pat | List the caller&#39;s PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
 
 
 ## `createPat()`
 
 ```php
-createPat(): \Crossly\Model\Common\CreatePatResponse
+createPat($create_pat_request): \Crossly\Model\Common\CreatePatResponse
 ```
 
 Mint a new PAT. Full token returned ONCE — store it on the client.
@@ -35,9 +35,10 @@ $apiInstance = new Crossly\Api\PATApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_pat_request = new \Crossly\Model\Common\CreatePatRequest(); // \Crossly\Model\Common\CreatePatRequest
 
 try {
-    $result = $apiInstance->createPat();
+    $result = $apiInstance->createPat($create_pat_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PATApi->createPat: ', $e->getMessage(), PHP_EOL;
@@ -46,7 +47,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_pat_request** | **\Crossly\Model\Common\CreatePatRequest**|  |
 
 ### Return type
 
@@ -58,7 +61,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -181,7 +184,7 @@ This endpoint does not need any parameter.
 listPat(): \Crossly\Model\Common\ListPatResponse
 ```
 
-List the caller's PATs (preview only).
+List the caller's PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
 
 ### Example
 

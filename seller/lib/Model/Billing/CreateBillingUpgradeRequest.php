@@ -61,7 +61,8 @@ class CreateBillingUpgradeRequest implements ModelInterface, ArrayAccess, \JsonS
       */
     protected static $openAPITypes = [
         'tier' => 'string',
-        'interval' => 'string'
+        'interval' => 'string',
+        'separate' => 'bool'
     ];
 
     /**
@@ -73,7 +74,8 @@ class CreateBillingUpgradeRequest implements ModelInterface, ArrayAccess, \JsonS
       */
     protected static $openAPIFormats = [
         'tier' => null,
-        'interval' => null
+        'interval' => null,
+        'separate' => null
     ];
 
     /**
@@ -104,7 +106,8 @@ class CreateBillingUpgradeRequest implements ModelInterface, ArrayAccess, \JsonS
      */
     protected static $attributeMap = [
         'tier' => 'tier',
-        'interval' => 'interval'
+        'interval' => 'interval',
+        'separate' => 'separate'
     ];
 
     /**
@@ -114,7 +117,8 @@ class CreateBillingUpgradeRequest implements ModelInterface, ArrayAccess, \JsonS
      */
     protected static $setters = [
         'tier' => 'setTier',
-        'interval' => 'setInterval'
+        'interval' => 'setInterval',
+        'separate' => 'setSeparate'
     ];
 
     /**
@@ -124,7 +128,8 @@ class CreateBillingUpgradeRequest implements ModelInterface, ArrayAccess, \JsonS
      */
     protected static $getters = [
         'tier' => 'getTier',
-        'interval' => 'getInterval'
+        'interval' => 'getInterval',
+        'separate' => 'getSeparate'
     ];
 
     /**
@@ -220,6 +225,7 @@ class CreateBillingUpgradeRequest implements ModelInterface, ArrayAccess, \JsonS
     {
         $this->container['tier'] = $data['tier'] ?? null;
         $this->container['interval'] = $data['interval'] ?? 'monthly';
+        $this->container['separate'] = $data['separate'] ?? false;
     }
 
     /**
@@ -331,6 +337,30 @@ class CreateBillingUpgradeRequest implements ModelInterface, ArrayAccess, \JsonS
             );
         }
         $this->container['interval'] = $interval;
+
+        return $this;
+    }
+
+    /**
+     * Gets separate
+     *
+     * @return bool|null
+     */
+    public function getSeparate()
+    {
+        return $this->container['separate'];
+    }
+
+    /**
+     * Sets separate
+     *
+     * @param bool|null $separate separate
+     *
+     * @return self
+     */
+    public function setSeparate($separate)
+    {
+        $this->container['separate'] = $separate;
 
         return $this;
     }

@@ -61,7 +61,9 @@ class GetAppEarningResponse implements ModelInterface, ArrayAccess, \JsonSeriali
       */
     protected static $openAPITypes = [
         'summary' => '\Crossly\Model\App\GetAppEarningResponseSummary',
-        'ledger' => '\Crossly\Model\App\GetAppEarningResponseLedger[]'
+        'ledger' => '\Crossly\Model\App\GetAppEarningResponseLedger[]',
+        'store' => '\Crossly\Model\Common\IdName2',
+        'held' => 'bool'
     ];
 
     /**
@@ -73,7 +75,9 @@ class GetAppEarningResponse implements ModelInterface, ArrayAccess, \JsonSeriali
       */
     protected static $openAPIFormats = [
         'summary' => null,
-        'ledger' => null
+        'ledger' => null,
+        'store' => null,
+        'held' => null
     ];
 
     /**
@@ -104,7 +108,9 @@ class GetAppEarningResponse implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     protected static $attributeMap = [
         'summary' => 'summary',
-        'ledger' => 'ledger'
+        'ledger' => 'ledger',
+        'store' => 'store',
+        'held' => 'held'
     ];
 
     /**
@@ -114,7 +120,9 @@ class GetAppEarningResponse implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     protected static $setters = [
         'summary' => 'setSummary',
-        'ledger' => 'setLedger'
+        'ledger' => 'setLedger',
+        'store' => 'setStore',
+        'held' => 'setHeld'
     ];
 
     /**
@@ -124,7 +132,9 @@ class GetAppEarningResponse implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     protected static $getters = [
         'summary' => 'getSummary',
-        'ledger' => 'getLedger'
+        'ledger' => 'getLedger',
+        'store' => 'getStore',
+        'held' => 'getHeld'
     ];
 
     /**
@@ -186,6 +196,8 @@ class GetAppEarningResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     {
         $this->container['summary'] = $data['summary'] ?? null;
         $this->container['ledger'] = $data['ledger'] ?? null;
+        $this->container['store'] = $data['store'] ?? null;
+        $this->container['held'] = $data['held'] ?? null;
     }
 
     /**
@@ -202,6 +214,9 @@ class GetAppEarningResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         }
         if ($this->container['ledger'] === null) {
             $invalidProperties[] = "'ledger' can't be null";
+        }
+        if ($this->container['held'] === null) {
+            $invalidProperties[] = "'held' can't be null";
         }
         return $invalidProperties;
     }
@@ -262,6 +277,54 @@ class GetAppEarningResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     public function setLedger($ledger)
     {
         $this->container['ledger'] = $ledger;
+
+        return $this;
+    }
+
+    /**
+     * Gets store
+     *
+     * @return \Crossly\Model\Common\IdName2|null
+     */
+    public function getStore()
+    {
+        return $this->container['store'];
+    }
+
+    /**
+     * Sets store
+     *
+     * @param \Crossly\Model\Common\IdName2|null $store store
+     *
+     * @return self
+     */
+    public function setStore($store)
+    {
+        $this->container['store'] = $store;
+
+        return $this;
+    }
+
+    /**
+     * Gets held
+     *
+     * @return bool
+     */
+    public function getHeld()
+    {
+        return $this->container['held'];
+    }
+
+    /**
+     * Sets held
+     *
+     * @param bool $held True while the app has no store: earnings keep accruing and wait here, never lost.
+     *
+     * @return self
+     */
+    public function setHeld($held)
+    {
+        $this->container['held'] = $held;
 
         return $this;
     }

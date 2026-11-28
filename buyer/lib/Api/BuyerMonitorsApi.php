@@ -120,14 +120,15 @@ class BuyerMonitorsApi
      *
      * Watch a search, and be told when it matches.
      *
+     * @param  \Crossly\Buyer\Model\Monitor\CreateBuyerMonitorRequest $create_buyer_monitor_request create_buyer_monitor_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Buyer\Model\Common\ListBuyerMonitorsItem|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
+     * @return \Crossly\Buyer\Model\Monitor\ListBuyerMonitorsItem|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function createBuyerMonitor()
+    public function createBuyerMonitor($create_buyer_monitor_request)
     {
-        list($response) = $this->createBuyerMonitorWithHttpInfo();
+        list($response) = $this->createBuyerMonitorWithHttpInfo($create_buyer_monitor_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class BuyerMonitorsApi
      *
      * Watch a search, and be told when it matches.
      *
+     * @param  \Crossly\Buyer\Model\Monitor\CreateBuyerMonitorRequest $create_buyer_monitor_request (required)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Buyer\Model\Common\ListBuyerMonitorsItem|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Buyer\Model\Monitor\ListBuyerMonitorsItem|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBuyerMonitorWithHttpInfo()
+    public function createBuyerMonitorWithHttpInfo($create_buyer_monitor_request)
     {
-        $request = $this->createBuyerMonitorRequest();
+        $request = $this->createBuyerMonitorRequest($create_buyer_monitor_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -182,14 +184,14 @@ class BuyerMonitorsApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Buyer\Model\Common\ListBuyerMonitorsItem' === '\SplFileObject') {
+                    if ('\Crossly\Buyer\Model\Monitor\ListBuyerMonitorsItem' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\ListBuyerMonitorsItem', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Monitor\ListBuyerMonitorsItem', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -267,7 +269,7 @@ class BuyerMonitorsApi
                     ];
             }
 
-            $returnType = '\Crossly\Buyer\Model\Common\ListBuyerMonitorsItem';
+            $returnType = '\Crossly\Buyer\Model\Monitor\ListBuyerMonitorsItem';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -285,7 +287,7 @@ class BuyerMonitorsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Buyer\Model\Common\ListBuyerMonitorsItem',
+                        '\Crossly\Buyer\Model\Monitor\ListBuyerMonitorsItem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -348,13 +350,14 @@ class BuyerMonitorsApi
      *
      * Watch a search, and be told when it matches.
      *
+     * @param  \Crossly\Buyer\Model\Monitor\CreateBuyerMonitorRequest $create_buyer_monitor_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerMonitorAsync()
+    public function createBuyerMonitorAsync($create_buyer_monitor_request)
     {
-        return $this->createBuyerMonitorAsyncWithHttpInfo()
+        return $this->createBuyerMonitorAsyncWithHttpInfo($create_buyer_monitor_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class BuyerMonitorsApi
      *
      * Watch a search, and be told when it matches.
      *
+     * @param  \Crossly\Buyer\Model\Monitor\CreateBuyerMonitorRequest $create_buyer_monitor_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBuyerMonitorAsyncWithHttpInfo()
+    public function createBuyerMonitorAsyncWithHttpInfo($create_buyer_monitor_request)
     {
-        $returnType = '\Crossly\Buyer\Model\Common\ListBuyerMonitorsItem';
-        $request = $this->createBuyerMonitorRequest();
+        $returnType = '\Crossly\Buyer\Model\Monitor\ListBuyerMonitorsItem';
+        $request = $this->createBuyerMonitorRequest($create_buyer_monitor_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class BuyerMonitorsApi
     /**
      * Create request for operation 'createBuyerMonitor'
      *
+     * @param  \Crossly\Buyer\Model\Monitor\CreateBuyerMonitorRequest $create_buyer_monitor_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBuyerMonitorRequest()
+    public function createBuyerMonitorRequest($create_buyer_monitor_request)
     {
+        // verify the required parameter 'create_buyer_monitor_request' is set
+        if ($create_buyer_monitor_request === null || (is_array($create_buyer_monitor_request) && count($create_buyer_monitor_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_buyer_monitor_request when calling createBuyerMonitor'
+            );
+        }
 
         $resourcePath = '/v1/buyer/monitors';
         $formParams = [];
@@ -437,12 +448,18 @@ class BuyerMonitorsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_buyer_monitor_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_buyer_monitor_request));
+            } else {
+                $httpBody = $create_buyer_monitor_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -778,7 +795,7 @@ class BuyerMonitorsApi
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Buyer\Model\Common\ListBuyerMonitorMatchesResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
+     * @return \Crossly\Buyer\Model\Monitor\ListBuyerMonitorMatchesResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
     public function listBuyerMonitorMatches($id)
     {
@@ -795,7 +812,7 @@ class BuyerMonitorsApi
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Buyer\Model\Common\ListBuyerMonitorMatchesResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Buyer\Model\Monitor\ListBuyerMonitorMatchesResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBuyerMonitorMatchesWithHttpInfo($id)
     {
@@ -838,14 +855,14 @@ class BuyerMonitorsApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Buyer\Model\Common\ListBuyerMonitorMatchesResponse' === '\SplFileObject') {
+                    if ('\Crossly\Buyer\Model\Monitor\ListBuyerMonitorMatchesResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\ListBuyerMonitorMatchesResponse', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Monitor\ListBuyerMonitorMatchesResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -923,7 +940,7 @@ class BuyerMonitorsApi
                     ];
             }
 
-            $returnType = '\Crossly\Buyer\Model\Common\ListBuyerMonitorMatchesResponse';
+            $returnType = '\Crossly\Buyer\Model\Monitor\ListBuyerMonitorMatchesResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -941,7 +958,7 @@ class BuyerMonitorsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Buyer\Model\Common\ListBuyerMonitorMatchesResponse',
+                        '\Crossly\Buyer\Model\Monitor\ListBuyerMonitorMatchesResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1031,7 +1048,7 @@ class BuyerMonitorsApi
      */
     public function listBuyerMonitorMatchesAsyncWithHttpInfo($id)
     {
-        $returnType = '\Crossly\Buyer\Model\Common\ListBuyerMonitorMatchesResponse';
+        $returnType = '\Crossly\Buyer\Model\Monitor\ListBuyerMonitorMatchesResponse';
         $request = $this->listBuyerMonitorMatchesRequest($id);
 
         return $this->client
@@ -1172,7 +1189,7 @@ class BuyerMonitorsApi
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Buyer\Model\Common\ListBuyerMonitorsResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
+     * @return \Crossly\Buyer\Model\Monitor\ListBuyerMonitorsResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
     public function listBuyerMonitors()
     {
@@ -1188,7 +1205,7 @@ class BuyerMonitorsApi
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Buyer\Model\Common\ListBuyerMonitorsResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Buyer\Model\Monitor\ListBuyerMonitorsResponse|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listBuyerMonitorsWithHttpInfo()
     {
@@ -1231,14 +1248,14 @@ class BuyerMonitorsApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Buyer\Model\Common\ListBuyerMonitorsResponse' === '\SplFileObject') {
+                    if ('\Crossly\Buyer\Model\Monitor\ListBuyerMonitorsResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\ListBuyerMonitorsResponse', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Monitor\ListBuyerMonitorsResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -1316,7 +1333,7 @@ class BuyerMonitorsApi
                     ];
             }
 
-            $returnType = '\Crossly\Buyer\Model\Common\ListBuyerMonitorsResponse';
+            $returnType = '\Crossly\Buyer\Model\Monitor\ListBuyerMonitorsResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -1334,7 +1351,7 @@ class BuyerMonitorsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Buyer\Model\Common\ListBuyerMonitorsResponse',
+                        '\Crossly\Buyer\Model\Monitor\ListBuyerMonitorsResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1422,7 +1439,7 @@ class BuyerMonitorsApi
      */
     public function listBuyerMonitorsAsyncWithHttpInfo()
     {
-        $returnType = '\Crossly\Buyer\Model\Common\ListBuyerMonitorsResponse';
+        $returnType = '\Crossly\Buyer\Model\Monitor\ListBuyerMonitorsResponse';
         $request = $this->listBuyerMonitorsRequest();
 
         return $this->client
@@ -1546,14 +1563,15 @@ class BuyerMonitorsApi
      * Pause, resume or rename a monitor.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Buyer\Model\Monitor\UpdateBuyerMonitorRequest $update_buyer_monitor_request update_buyer_monitor_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Buyer\Model\Common\ListBuyerMonitorsItem|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
+     * @return \Crossly\Buyer\Model\Monitor\ListBuyerMonitorsItem|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error
      */
-    public function updateBuyerMonitor($id)
+    public function updateBuyerMonitor($id, $update_buyer_monitor_request = null)
     {
-        list($response) = $this->updateBuyerMonitorWithHttpInfo($id);
+        list($response) = $this->updateBuyerMonitorWithHttpInfo($id, $update_buyer_monitor_request);
         return $response;
     }
 
@@ -1563,14 +1581,15 @@ class BuyerMonitorsApi
      * Pause, resume or rename a monitor.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Monitor\UpdateBuyerMonitorRequest $update_buyer_monitor_request (optional)
      *
      * @throws \Crossly\Buyer\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Buyer\Model\Common\ListBuyerMonitorsItem|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Buyer\Model\Monitor\ListBuyerMonitorsItem|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error|\Crossly\Buyer\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateBuyerMonitorWithHttpInfo($id)
+    public function updateBuyerMonitorWithHttpInfo($id, $update_buyer_monitor_request = null)
     {
-        $request = $this->updateBuyerMonitorRequest($id);
+        $request = $this->updateBuyerMonitorRequest($id, $update_buyer_monitor_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1609,14 +1628,14 @@ class BuyerMonitorsApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Buyer\Model\Common\ListBuyerMonitorsItem' === '\SplFileObject') {
+                    if ('\Crossly\Buyer\Model\Monitor\ListBuyerMonitorsItem' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Common\ListBuyerMonitorsItem', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Buyer\Model\Monitor\ListBuyerMonitorsItem', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -1694,7 +1713,7 @@ class BuyerMonitorsApi
                     ];
             }
 
-            $returnType = '\Crossly\Buyer\Model\Common\ListBuyerMonitorsItem';
+            $returnType = '\Crossly\Buyer\Model\Monitor\ListBuyerMonitorsItem';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -1712,7 +1731,7 @@ class BuyerMonitorsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Buyer\Model\Common\ListBuyerMonitorsItem',
+                        '\Crossly\Buyer\Model\Monitor\ListBuyerMonitorsItem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1776,13 +1795,14 @@ class BuyerMonitorsApi
      * Pause, resume or rename a monitor.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Monitor\UpdateBuyerMonitorRequest $update_buyer_monitor_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerMonitorAsync($id)
+    public function updateBuyerMonitorAsync($id, $update_buyer_monitor_request = null)
     {
-        return $this->updateBuyerMonitorAsyncWithHttpInfo($id)
+        return $this->updateBuyerMonitorAsyncWithHttpInfo($id, $update_buyer_monitor_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1796,14 +1816,15 @@ class BuyerMonitorsApi
      * Pause, resume or rename a monitor.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Monitor\UpdateBuyerMonitorRequest $update_buyer_monitor_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBuyerMonitorAsyncWithHttpInfo($id)
+    public function updateBuyerMonitorAsyncWithHttpInfo($id, $update_buyer_monitor_request = null)
     {
-        $returnType = '\Crossly\Buyer\Model\Common\ListBuyerMonitorsItem';
-        $request = $this->updateBuyerMonitorRequest($id);
+        $returnType = '\Crossly\Buyer\Model\Monitor\ListBuyerMonitorsItem';
+        $request = $this->updateBuyerMonitorRequest($id, $update_buyer_monitor_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1842,11 +1863,12 @@ class BuyerMonitorsApi
      * Create request for operation 'updateBuyerMonitor'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Buyer\Model\Monitor\UpdateBuyerMonitorRequest $update_buyer_monitor_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateBuyerMonitorRequest($id)
+    public function updateBuyerMonitorRequest($id, $update_buyer_monitor_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -1881,12 +1903,18 @@ class BuyerMonitorsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_buyer_monitor_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_buyer_monitor_request));
+            } else {
+                $httpBody = $update_buyer_monitor_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

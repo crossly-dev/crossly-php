@@ -17,7 +17,7 @@ Method | HTTP request | Description
 ## `createWorldExperienceGallery()`
 
 ```php
-createWorldExperienceGallery($experience_id): \Crossly\Model\Common\WorldExperienceGalleryResponse
+createWorldExperienceGallery($experience_id, $create_world_experience_gallery_request): \Crossly\Model\Common\WorldExperienceGalleryResponse
 ```
 
 Add an uploaded screenshot or video (your own upload's publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game's page once approved.
@@ -40,9 +40,10 @@ $apiInstance = new Crossly\Api\WorldsGalleryApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_gallery_request = new \Crossly\Model\World\CreateWorldExperienceGalleryRequest(); // \Crossly\Model\World\CreateWorldExperienceGalleryRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceGallery($experience_id);
+    $result = $apiInstance->createWorldExperienceGallery($experience_id, $create_world_experience_gallery_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsGalleryApi->createWorldExperienceGallery: ', $e->getMessage(), PHP_EOL;
@@ -54,6 +55,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_gallery_request** | **\Crossly\Model\World\CreateWorldExperienceGalleryRequest**|  | [optional]
 
 ### Return type
 
@@ -65,7 +67,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -74,7 +76,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperienceGalleryUploadUrl()`
 
 ```php
-createWorldExperienceGalleryUploadUrl($experience_id): \Crossly\Model\World\CreateWorldExperienceGalleryUploadUrlResponse
+createWorldExperienceGalleryUploadUrl($experience_id, $create_world_experience_gallery_upload_url_request): \Crossly\Model\World\CreateWorldExperienceGalleryUploadUrlResponse
 ```
 
 A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
@@ -97,9 +99,10 @@ $apiInstance = new Crossly\Api\WorldsGalleryApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_gallery_upload_url_request = new \Crossly\Model\World\CreateWorldExperienceGalleryUploadUrlRequest(); // \Crossly\Model\World\CreateWorldExperienceGalleryUploadUrlRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceGalleryUploadUrl($experience_id);
+    $result = $apiInstance->createWorldExperienceGalleryUploadUrl($experience_id, $create_world_experience_gallery_upload_url_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsGalleryApi->createWorldExperienceGalleryUploadUrl: ', $e->getMessage(), PHP_EOL;
@@ -111,6 +114,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_gallery_upload_url_request** | **\Crossly\Model\World\CreateWorldExperienceGalleryUploadUrlRequest**|  | [optional]
 
 ### Return type
 
@@ -122,7 +126,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -247,7 +251,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceGallery()`
 
 ```php
-updateWorldExperienceGallery($experience_id, $media_id): \Crossly\Model\Common\WorldExperienceGalleryResponse
+updateWorldExperienceGallery($experience_id, $media_id, $update_world_experience_gallery_request): \Crossly\Model\Common\WorldExperienceGalleryResponse
 ```
 
 Change an item's caption (filtered; an approved item with a new caption goes back to review).
@@ -271,9 +275,10 @@ $apiInstance = new Crossly\Api\WorldsGalleryApi(
 );
 $experience_id = 'experience_id_example'; // string
 $media_id = 'media_id_example'; // string
+$update_world_experience_gallery_request = new \Crossly\Model\World\UpdateWorldExperienceGalleryRequest(); // \Crossly\Model\World\UpdateWorldExperienceGalleryRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceGallery($experience_id, $media_id);
+    $result = $apiInstance->updateWorldExperienceGallery($experience_id, $media_id, $update_world_experience_gallery_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsGalleryApi->updateWorldExperienceGallery: ', $e->getMessage(), PHP_EOL;
@@ -286,6 +291,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **media_id** | **string**|  |
+ **update_world_experience_gallery_request** | **\Crossly\Model\World\UpdateWorldExperienceGalleryRequest**|  | [optional]
 
 ### Return type
 
@@ -297,7 +303,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -306,7 +312,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceGalleryOrder()`
 
 ```php
-updateWorldExperienceGalleryOrder($experience_id): \Crossly\Model\World\UpdateWorldExperienceGalleryRoleResponse
+updateWorldExperienceGalleryOrder($experience_id, $create_listing_by_id_request): \Crossly\Model\World\UpdateWorldExperienceGalleryRoleResponse
 ```
 
 Set the order on the game's page: the ids you list first, the rest after in their current order.
@@ -329,9 +335,10 @@ $apiInstance = new Crossly\Api\WorldsGalleryApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_listing_by_id_request = new \Crossly\Model\Listing\CreateListingByIdRequest(); // \Crossly\Model\Listing\CreateListingByIdRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceGalleryOrder($experience_id);
+    $result = $apiInstance->updateWorldExperienceGalleryOrder($experience_id, $create_listing_by_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsGalleryApi->updateWorldExperienceGalleryOrder: ', $e->getMessage(), PHP_EOL;
@@ -343,6 +350,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_listing_by_id_request** | **\Crossly\Model\Listing\CreateListingByIdRequest**|  | [optional]
 
 ### Return type
 
@@ -354,7 +362,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -363,7 +371,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceGalleryRole()`
 
 ```php
-updateWorldExperienceGalleryRole($experience_id, $media_id): \Crossly\Model\World\UpdateWorldExperienceGalleryRoleResponse
+updateWorldExperienceGalleryRole($experience_id, $media_id, $update_world_experience_gallery_role_request): \Crossly\Model\World\UpdateWorldExperienceGalleryRoleResponse
 ```
 
 Make an item the game's icon or thumbnail (an image), its trailer (a video), or put it back in the gallery. The previous holder of that role goes back to the gallery.
@@ -387,9 +395,10 @@ $apiInstance = new Crossly\Api\WorldsGalleryApi(
 );
 $experience_id = 'experience_id_example'; // string
 $media_id = 'media_id_example'; // string
+$update_world_experience_gallery_role_request = new \Crossly\Model\World\UpdateWorldExperienceGalleryRoleRequest(); // \Crossly\Model\World\UpdateWorldExperienceGalleryRoleRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceGalleryRole($experience_id, $media_id);
+    $result = $apiInstance->updateWorldExperienceGalleryRole($experience_id, $media_id, $update_world_experience_gallery_role_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsGalleryApi->updateWorldExperienceGalleryRole: ', $e->getMessage(), PHP_EOL;
@@ -402,6 +411,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **media_id** | **string**|  |
+ **update_world_experience_gallery_role_request** | **\Crossly\Model\World\UpdateWorldExperienceGalleryRoleRequest**|  | [optional]
 
 ### Return type
 
@@ -413,7 +423,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -422,7 +432,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceGalleryTrailerUrl()`
 
 ```php
-updateWorldExperienceGalleryTrailerUrl($experience_id): \Crossly\Model\Common\WorldExperienceGalleryResponse
+updateWorldExperienceGalleryTrailerUrl($experience_id, $update_world_experience_gallery_trailer_url_request): \Crossly\Model\Common\WorldExperienceGalleryResponse
 ```
 
 Set the game's trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
@@ -445,9 +455,10 @@ $apiInstance = new Crossly\Api\WorldsGalleryApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$update_world_experience_gallery_trailer_url_request = new \Crossly\Model\World\UpdateWorldExperienceGalleryTrailerUrlRequest(); // \Crossly\Model\World\UpdateWorldExperienceGalleryTrailerUrlRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceGalleryTrailerUrl($experience_id);
+    $result = $apiInstance->updateWorldExperienceGalleryTrailerUrl($experience_id, $update_world_experience_gallery_trailer_url_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsGalleryApi->updateWorldExperienceGalleryTrailerUrl: ', $e->getMessage(), PHP_EOL;
@@ -459,6 +470,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **update_world_experience_gallery_trailer_url_request** | **\Crossly\Model\World\UpdateWorldExperienceGalleryTrailerUrlRequest**|  | [optional]
 
 ### Return type
 
@@ -470,7 +482,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

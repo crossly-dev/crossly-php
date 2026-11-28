@@ -72,6 +72,10 @@ class ListDetectedEventEventsItem implements ModelInterface, ArrayAccess, \JsonS
         'can_undo' => 'bool',
         'candidate_titles' => 'array<string,mixed>',
         'title' => 'string',
+        'legacy' => 'bool',
+        'dismissed_at' => 'string',
+        'order_id' => 'string',
+        'listing_id' => 'string',
         'created_at' => 'string'
     ];
 
@@ -95,6 +99,10 @@ class ListDetectedEventEventsItem implements ModelInterface, ArrayAccess, \JsonS
         'can_undo' => null,
         'candidate_titles' => null,
         'title' => null,
+        'legacy' => null,
+        'dismissed_at' => null,
+        'order_id' => null,
+        'listing_id' => null,
         'created_at' => null
     ];
 
@@ -137,6 +145,10 @@ class ListDetectedEventEventsItem implements ModelInterface, ArrayAccess, \JsonS
         'can_undo' => 'canUndo',
         'candidate_titles' => 'candidateTitles',
         'title' => 'title',
+        'legacy' => 'legacy',
+        'dismissed_at' => 'dismissedAt',
+        'order_id' => 'orderId',
+        'listing_id' => 'listingId',
         'created_at' => 'createdAt'
     ];
 
@@ -158,6 +170,10 @@ class ListDetectedEventEventsItem implements ModelInterface, ArrayAccess, \JsonS
         'can_undo' => 'setCanUndo',
         'candidate_titles' => 'setCandidateTitles',
         'title' => 'setTitle',
+        'legacy' => 'setLegacy',
+        'dismissed_at' => 'setDismissedAt',
+        'order_id' => 'setOrderId',
+        'listing_id' => 'setListingId',
         'created_at' => 'setCreatedAt'
     ];
 
@@ -179,6 +195,10 @@ class ListDetectedEventEventsItem implements ModelInterface, ArrayAccess, \JsonS
         'can_undo' => 'getCanUndo',
         'candidate_titles' => 'getCandidateTitles',
         'title' => 'getTitle',
+        'legacy' => 'getLegacy',
+        'dismissed_at' => 'getDismissedAt',
+        'order_id' => 'getOrderId',
+        'listing_id' => 'getListingId',
         'created_at' => 'getCreatedAt'
     ];
 
@@ -224,6 +244,7 @@ class ListDetectedEventEventsItem implements ModelInterface, ArrayAccess, \JsonS
     }
 
     const STATUS_CONFIRMED = 'confirmed';
+    const STATUS_DISMISSED = 'dismissed';
     const STATUS_FAILED = 'failed';
     const STATUS_ACTED = 'acted';
     const STATUS_HELD = 'held';
@@ -240,6 +261,7 @@ class ListDetectedEventEventsItem implements ModelInterface, ArrayAccess, \JsonS
     {
         return [
             self::STATUS_CONFIRMED,
+            self::STATUS_DISMISSED,
             self::STATUS_FAILED,
             self::STATUS_ACTED,
             self::STATUS_HELD,
@@ -276,6 +298,10 @@ class ListDetectedEventEventsItem implements ModelInterface, ArrayAccess, \JsonS
         $this->container['can_undo'] = $data['can_undo'] ?? null;
         $this->container['candidate_titles'] = $data['candidate_titles'] ?? null;
         $this->container['title'] = $data['title'] ?? null;
+        $this->container['legacy'] = $data['legacy'] ?? null;
+        $this->container['dismissed_at'] = $data['dismissed_at'] ?? null;
+        $this->container['order_id'] = $data['order_id'] ?? null;
+        $this->container['listing_id'] = $data['listing_id'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
     }
 
@@ -633,6 +659,102 @@ class ListDetectedEventEventsItem implements ModelInterface, ArrayAccess, \JsonS
     public function setTitle($title)
     {
         $this->container['title'] = $title;
+
+        return $this;
+    }
+
+    /**
+     * Gets legacy
+     *
+     * @return bool|null
+     */
+    public function getLegacy()
+    {
+        return $this->container['legacy'];
+    }
+
+    /**
+     * Sets legacy
+     *
+     * @param bool|null $legacy A legacy event_policy_decisions row shown in History (read-only, no actions).
+     *
+     * @return self
+     */
+    public function setLegacy($legacy)
+    {
+        $this->container['legacy'] = $legacy;
+
+        return $this;
+    }
+
+    /**
+     * Gets dismissed_at
+     *
+     * @return string|null
+     */
+    public function getDismissedAt()
+    {
+        return $this->container['dismissed_at'];
+    }
+
+    /**
+     * Sets dismissed_at
+     *
+     * @param string|null $dismissed_at Dismiss on an ask (status dismissed).
+     *
+     * @return self
+     */
+    public function setDismissedAt($dismissed_at)
+    {
+        $this->container['dismissed_at'] = $dismissed_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets order_id
+     *
+     * @return string|null
+     */
+    public function getOrderId()
+    {
+        return $this->container['order_id'];
+    }
+
+    /**
+     * Sets order_id
+     *
+     * @param string|null $order_id orders.id the event is about (1460).
+     *
+     * @return self
+     */
+    public function setOrderId($order_id)
+    {
+        $this->container['order_id'] = $order_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets listing_id
+     *
+     * @return string|null
+     */
+    public function getListingId()
+    {
+        return $this->container['listing_id'];
+    }
+
+    /**
+     * Sets listing_id
+     *
+     * @param string|null $listing_id listings.id (the master listing, not the platform row) the event is about: the event page links to it.
+     *
+     * @return self
+     */
+    public function setListingId($listing_id)
+    {
+        $this->container['listing_id'] = $listing_id;
 
         return $this;
     }

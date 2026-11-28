@@ -193,9 +193,9 @@ class ListCreatorItemModelsItemReportLines implements ModelInterface, ArrayAcces
         return self::$openAPIModelName;
     }
 
+    const TIER_DESKTOP = 'desktop';
     const TIER_PHONE = 'phone';
     const TIER_ANY = 'any';
-    const TIER_DESKTOP = 'desktop';
     const UNIT_COUNT = 'count';
     const UNIT_BYTES = 'bytes';
     const UNIT_TRIANGLES = 'triangles';
@@ -211,9 +211,9 @@ class ListCreatorItemModelsItemReportLines implements ModelInterface, ArrayAcces
     public function getTierAllowableValues()
     {
         return [
+            self::TIER_DESKTOP,
             self::TIER_PHONE,
             self::TIER_ANY,
-            self::TIER_DESKTOP,
         ];
     }
 

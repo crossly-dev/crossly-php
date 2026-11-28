@@ -60,23 +60,23 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
       * @var string[]
       */
     protected static $openAPITypes = [
-        'account' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount',
-        'price' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount',
-        'fill' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount',
-        'auction' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount',
-        'prediction' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount',
-        'option_expiry' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount',
-        'margin_call' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount',
-        'adl' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount',
-        'p2p_loan' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount',
-        'market_open' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount',
-        'receipt_token' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount',
-        'set_goal' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount',
-        'follow' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount',
-        'share_offering' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount',
-        'share_vote' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount',
-        'option_settlement' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount',
-        'prediction_odds' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount'
+        'fill' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill',
+        'account' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill',
+        'price' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill',
+        'auction' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill',
+        'follow' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill',
+        'prediction' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill',
+        'option_expiry' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill',
+        'margin_call' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill',
+        'adl' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill',
+        'p2p_loan' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill',
+        'market_open' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill',
+        'receipt_token' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill',
+        'set_goal' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill',
+        'share_offering' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill',
+        'share_vote' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill',
+        'option_settlement' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill',
+        'prediction_odds' => '\Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill'
     ];
 
     /**
@@ -87,10 +87,11 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'fill' => null,
         'account' => null,
         'price' => null,
-        'fill' => null,
         'auction' => null,
+        'follow' => null,
         'prediction' => null,
         'option_expiry' => null,
         'margin_call' => null,
@@ -99,7 +100,6 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
         'market_open' => null,
         'receipt_token' => null,
         'set_goal' => null,
-        'follow' => null,
         'share_offering' => null,
         'share_vote' => null,
         'option_settlement' => null,
@@ -133,10 +133,11 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
      * @var string[]
      */
     protected static $attributeMap = [
+        'fill' => 'fill',
         'account' => 'account',
         'price' => 'price',
-        'fill' => 'fill',
         'auction' => 'auction',
+        'follow' => 'follow',
         'prediction' => 'prediction',
         'option_expiry' => 'option_expiry',
         'margin_call' => 'margin_call',
@@ -145,7 +146,6 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
         'market_open' => 'market_open',
         'receipt_token' => 'receipt_token',
         'set_goal' => 'set_goal',
-        'follow' => 'follow',
         'share_offering' => 'share_offering',
         'share_vote' => 'share_vote',
         'option_settlement' => 'option_settlement',
@@ -158,10 +158,11 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
      * @var string[]
      */
     protected static $setters = [
+        'fill' => 'setFill',
         'account' => 'setAccount',
         'price' => 'setPrice',
-        'fill' => 'setFill',
         'auction' => 'setAuction',
+        'follow' => 'setFollow',
         'prediction' => 'setPrediction',
         'option_expiry' => 'setOptionExpiry',
         'margin_call' => 'setMarginCall',
@@ -170,7 +171,6 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
         'market_open' => 'setMarketOpen',
         'receipt_token' => 'setReceiptToken',
         'set_goal' => 'setSetGoal',
-        'follow' => 'setFollow',
         'share_offering' => 'setShareOffering',
         'share_vote' => 'setShareVote',
         'option_settlement' => 'setOptionSettlement',
@@ -183,10 +183,11 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
      * @var string[]
      */
     protected static $getters = [
+        'fill' => 'getFill',
         'account' => 'getAccount',
         'price' => 'getPrice',
-        'fill' => 'getFill',
         'auction' => 'getAuction',
+        'follow' => 'getFollow',
         'prediction' => 'getPrediction',
         'option_expiry' => 'getOptionExpiry',
         'margin_call' => 'getMarginCall',
@@ -195,7 +196,6 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
         'market_open' => 'getMarketOpen',
         'receipt_token' => 'getReceiptToken',
         'set_goal' => 'getSetGoal',
-        'follow' => 'getFollow',
         'share_offering' => 'getShareOffering',
         'share_vote' => 'getShareVote',
         'option_settlement' => 'getOptionSettlement',
@@ -259,10 +259,11 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
      */
     public function __construct(array $data = null)
     {
+        $this->container['fill'] = $data['fill'] ?? null;
         $this->container['account'] = $data['account'] ?? null;
         $this->container['price'] = $data['price'] ?? null;
-        $this->container['fill'] = $data['fill'] ?? null;
         $this->container['auction'] = $data['auction'] ?? null;
+        $this->container['follow'] = $data['follow'] ?? null;
         $this->container['prediction'] = $data['prediction'] ?? null;
         $this->container['option_expiry'] = $data['option_expiry'] ?? null;
         $this->container['margin_call'] = $data['margin_call'] ?? null;
@@ -271,7 +272,6 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
         $this->container['market_open'] = $data['market_open'] ?? null;
         $this->container['receipt_token'] = $data['receipt_token'] ?? null;
         $this->container['set_goal'] = $data['set_goal'] ?? null;
-        $this->container['follow'] = $data['follow'] ?? null;
         $this->container['share_offering'] = $data['share_offering'] ?? null;
         $this->container['share_vote'] = $data['share_vote'] ?? null;
         $this->container['option_settlement'] = $data['option_settlement'] ?? null;
@@ -287,17 +287,20 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     {
         $invalidProperties = [];
 
+        if ($this->container['fill'] === null) {
+            $invalidProperties[] = "'fill' can't be null";
+        }
         if ($this->container['account'] === null) {
             $invalidProperties[] = "'account' can't be null";
         }
         if ($this->container['price'] === null) {
             $invalidProperties[] = "'price' can't be null";
         }
-        if ($this->container['fill'] === null) {
-            $invalidProperties[] = "'fill' can't be null";
-        }
         if ($this->container['auction'] === null) {
             $invalidProperties[] = "'auction' can't be null";
+        }
+        if ($this->container['follow'] === null) {
+            $invalidProperties[] = "'follow' can't be null";
         }
         if ($this->container['prediction'] === null) {
             $invalidProperties[] = "'prediction' can't be null";
@@ -322,9 +325,6 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
         }
         if ($this->container['set_goal'] === null) {
             $invalidProperties[] = "'set_goal' can't be null";
-        }
-        if ($this->container['follow'] === null) {
-            $invalidProperties[] = "'follow' can't be null";
         }
         if ($this->container['share_offering'] === null) {
             $invalidProperties[] = "'share_offering' can't be null";
@@ -354,9 +354,33 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
 
 
     /**
+     * Gets fill
+     *
+     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill
+     */
+    public function getFill()
+    {
+        return $this->container['fill'];
+    }
+
+    /**
+     * Sets fill
+     *
+     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill $fill fill
+     *
+     * @return self
+     */
+    public function setFill($fill)
+    {
+        $this->container['fill'] = $fill;
+
+        return $this;
+    }
+
+    /**
      * Gets account
      *
-     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount
+     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill
      */
     public function getAccount()
     {
@@ -366,7 +390,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Sets account
      *
-     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount $account account
+     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill $account account
      *
      * @return self
      */
@@ -380,7 +404,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Gets price
      *
-     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount
+     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill
      */
     public function getPrice()
     {
@@ -390,7 +414,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Sets price
      *
-     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount $price price
+     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill $price price
      *
      * @return self
      */
@@ -402,33 +426,9 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     }
 
     /**
-     * Gets fill
-     *
-     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount
-     */
-    public function getFill()
-    {
-        return $this->container['fill'];
-    }
-
-    /**
-     * Sets fill
-     *
-     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount $fill fill
-     *
-     * @return self
-     */
-    public function setFill($fill)
-    {
-        $this->container['fill'] = $fill;
-
-        return $this;
-    }
-
-    /**
      * Gets auction
      *
-     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount
+     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill
      */
     public function getAuction()
     {
@@ -438,7 +438,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Sets auction
      *
-     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount $auction auction
+     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill $auction auction
      *
      * @return self
      */
@@ -450,9 +450,33 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     }
 
     /**
+     * Gets follow
+     *
+     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill
+     */
+    public function getFollow()
+    {
+        return $this->container['follow'];
+    }
+
+    /**
+     * Sets follow
+     *
+     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill $follow follow
+     *
+     * @return self
+     */
+    public function setFollow($follow)
+    {
+        $this->container['follow'] = $follow;
+
+        return $this;
+    }
+
+    /**
      * Gets prediction
      *
-     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount
+     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill
      */
     public function getPrediction()
     {
@@ -462,7 +486,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Sets prediction
      *
-     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount $prediction prediction
+     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill $prediction prediction
      *
      * @return self
      */
@@ -476,7 +500,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Gets option_expiry
      *
-     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount
+     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill
      */
     public function getOptionExpiry()
     {
@@ -486,7 +510,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Sets option_expiry
      *
-     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount $option_expiry option_expiry
+     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill $option_expiry option_expiry
      *
      * @return self
      */
@@ -500,7 +524,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Gets margin_call
      *
-     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount
+     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill
      */
     public function getMarginCall()
     {
@@ -510,7 +534,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Sets margin_call
      *
-     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount $margin_call margin_call
+     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill $margin_call margin_call
      *
      * @return self
      */
@@ -524,7 +548,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Gets adl
      *
-     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount
+     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill
      */
     public function getAdl()
     {
@@ -534,7 +558,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Sets adl
      *
-     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount $adl adl
+     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill $adl adl
      *
      * @return self
      */
@@ -548,7 +572,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Gets p2p_loan
      *
-     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount
+     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill
      */
     public function getP2pLoan()
     {
@@ -558,7 +582,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Sets p2p_loan
      *
-     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount $p2p_loan p2p_loan
+     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill $p2p_loan p2p_loan
      *
      * @return self
      */
@@ -572,7 +596,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Gets market_open
      *
-     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount
+     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill
      */
     public function getMarketOpen()
     {
@@ -582,7 +606,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Sets market_open
      *
-     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount $market_open market_open
+     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill $market_open market_open
      *
      * @return self
      */
@@ -596,7 +620,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Gets receipt_token
      *
-     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount
+     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill
      */
     public function getReceiptToken()
     {
@@ -606,7 +630,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Sets receipt_token
      *
-     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount $receipt_token receipt_token
+     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill $receipt_token receipt_token
      *
      * @return self
      */
@@ -620,7 +644,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Gets set_goal
      *
-     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount
+     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill
      */
     public function getSetGoal()
     {
@@ -630,7 +654,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Sets set_goal
      *
-     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount $set_goal set_goal
+     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill $set_goal set_goal
      *
      * @return self
      */
@@ -642,33 +666,9 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     }
 
     /**
-     * Gets follow
-     *
-     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount
-     */
-    public function getFollow()
-    {
-        return $this->container['follow'];
-    }
-
-    /**
-     * Sets follow
-     *
-     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount $follow follow
-     *
-     * @return self
-     */
-    public function setFollow($follow)
-    {
-        $this->container['follow'] = $follow;
-
-        return $this;
-    }
-
-    /**
      * Gets share_offering
      *
-     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount
+     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill
      */
     public function getShareOffering()
     {
@@ -678,7 +678,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Sets share_offering
      *
-     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount $share_offering share_offering
+     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill $share_offering share_offering
      *
      * @return self
      */
@@ -692,7 +692,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Gets share_vote
      *
-     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount
+     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill
      */
     public function getShareVote()
     {
@@ -702,7 +702,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Sets share_vote
      *
-     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount $share_vote share_vote
+     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill $share_vote share_vote
      *
      * @return self
      */
@@ -716,7 +716,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Gets option_settlement
      *
-     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount
+     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill
      */
     public function getOptionSettlement()
     {
@@ -726,7 +726,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Sets option_settlement
      *
-     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount $option_settlement option_settlement
+     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill $option_settlement option_settlement
      *
      * @return self
      */
@@ -740,7 +740,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Gets prediction_odds
      *
-     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount
+     * @return \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill
      */
     public function getPredictionOdds()
     {
@@ -750,7 +750,7 @@ class GetVaultMarketAlertPrefResponseMatrix implements ModelInterface, ArrayAcce
     /**
      * Sets prediction_odds
      *
-     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixAccount $prediction_odds prediction_odds
+     * @param \Crossly\Model\Vault\GetVaultMarketAlertPrefResponseMatrixFill $prediction_odds prediction_odds
      *
      * @return self
      */

@@ -121,14 +121,15 @@ class BuyerApi
      * Bid on the lot currently up in a room.
      *
      * @param  string $scene_id scene_id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialAuctionRoomBidRequest $create_spatial_auction_room_bid_request create_spatial_auction_room_bid_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Spatial\CreateSpatialAuctionRoomBidResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSpatialAuctionRoomBid($scene_id)
+    public function createSpatialAuctionRoomBid($scene_id, $create_spatial_auction_room_bid_request)
     {
-        list($response) = $this->createSpatialAuctionRoomBidWithHttpInfo($scene_id);
+        list($response) = $this->createSpatialAuctionRoomBidWithHttpInfo($scene_id, $create_spatial_auction_room_bid_request);
         return $response;
     }
 
@@ -138,14 +139,15 @@ class BuyerApi
      * Bid on the lot currently up in a room.
      *
      * @param  string $scene_id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialAuctionRoomBidRequest $create_spatial_auction_room_bid_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Spatial\CreateSpatialAuctionRoomBidResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSpatialAuctionRoomBidWithHttpInfo($scene_id)
+    public function createSpatialAuctionRoomBidWithHttpInfo($scene_id, $create_spatial_auction_room_bid_request)
     {
-        $request = $this->createSpatialAuctionRoomBidRequest($scene_id);
+        $request = $this->createSpatialAuctionRoomBidRequest($scene_id, $create_spatial_auction_room_bid_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -351,13 +353,14 @@ class BuyerApi
      * Bid on the lot currently up in a room.
      *
      * @param  string $scene_id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialAuctionRoomBidRequest $create_spatial_auction_room_bid_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSpatialAuctionRoomBidAsync($scene_id)
+    public function createSpatialAuctionRoomBidAsync($scene_id, $create_spatial_auction_room_bid_request)
     {
-        return $this->createSpatialAuctionRoomBidAsyncWithHttpInfo($scene_id)
+        return $this->createSpatialAuctionRoomBidAsyncWithHttpInfo($scene_id, $create_spatial_auction_room_bid_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -371,14 +374,15 @@ class BuyerApi
      * Bid on the lot currently up in a room.
      *
      * @param  string $scene_id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialAuctionRoomBidRequest $create_spatial_auction_room_bid_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSpatialAuctionRoomBidAsyncWithHttpInfo($scene_id)
+    public function createSpatialAuctionRoomBidAsyncWithHttpInfo($scene_id, $create_spatial_auction_room_bid_request)
     {
         $returnType = '\Crossly\Model\Spatial\CreateSpatialAuctionRoomBidResponse';
-        $request = $this->createSpatialAuctionRoomBidRequest($scene_id);
+        $request = $this->createSpatialAuctionRoomBidRequest($scene_id, $create_spatial_auction_room_bid_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -417,16 +421,23 @@ class BuyerApi
      * Create request for operation 'createSpatialAuctionRoomBid'
      *
      * @param  string $scene_id (required)
+     * @param  \Crossly\Model\Spatial\CreateSpatialAuctionRoomBidRequest $create_spatial_auction_room_bid_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSpatialAuctionRoomBidRequest($scene_id)
+    public function createSpatialAuctionRoomBidRequest($scene_id, $create_spatial_auction_room_bid_request)
     {
         // verify the required parameter 'scene_id' is set
         if ($scene_id === null || (is_array($scene_id) && count($scene_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $scene_id when calling createSpatialAuctionRoomBid'
+            );
+        }
+        // verify the required parameter 'create_spatial_auction_room_bid_request' is set
+        if ($create_spatial_auction_room_bid_request === null || (is_array($create_spatial_auction_room_bid_request) && count($create_spatial_auction_room_bid_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_spatial_auction_room_bid_request when calling createSpatialAuctionRoomBid'
             );
         }
 
@@ -456,12 +467,18 @@ class BuyerApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_spatial_auction_room_bid_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_spatial_auction_room_bid_request));
+            } else {
+                $httpBody = $create_spatial_auction_room_bid_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

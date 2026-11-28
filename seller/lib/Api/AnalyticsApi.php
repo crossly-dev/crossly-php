@@ -1681,14 +1681,15 @@ class AnalyticsApi
      *
      * Monthly P&amp;L + per-platform breakdown for a calendar year.
      *
+     * @param  float $year year (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Analytic\GetAnalyticBookkeepingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getAnalyticBookkeeping()
+    public function getAnalyticBookkeeping($year = null)
     {
-        list($response) = $this->getAnalyticBookkeepingWithHttpInfo();
+        list($response) = $this->getAnalyticBookkeepingWithHttpInfo($year);
         return $response;
     }
 
@@ -1697,14 +1698,15 @@ class AnalyticsApi
      *
      * Monthly P&amp;L + per-platform breakdown for a calendar year.
      *
+     * @param  float $year (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Analytic\GetAnalyticBookkeepingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getAnalyticBookkeepingWithHttpInfo()
+    public function getAnalyticBookkeepingWithHttpInfo($year = null)
     {
-        $request = $this->getAnalyticBookkeepingRequest();
+        $request = $this->getAnalyticBookkeepingRequest($year);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1909,13 +1911,14 @@ class AnalyticsApi
      *
      * Monthly P&amp;L + per-platform breakdown for a calendar year.
      *
+     * @param  float $year (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getAnalyticBookkeepingAsync()
+    public function getAnalyticBookkeepingAsync($year = null)
     {
-        return $this->getAnalyticBookkeepingAsyncWithHttpInfo()
+        return $this->getAnalyticBookkeepingAsyncWithHttpInfo($year)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1928,14 +1931,15 @@ class AnalyticsApi
      *
      * Monthly P&amp;L + per-platform breakdown for a calendar year.
      *
+     * @param  float $year (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getAnalyticBookkeepingAsyncWithHttpInfo()
+    public function getAnalyticBookkeepingAsyncWithHttpInfo($year = null)
     {
         $returnType = '\Crossly\Model\Analytic\GetAnalyticBookkeepingResponse';
-        $request = $this->getAnalyticBookkeepingRequest();
+        $request = $this->getAnalyticBookkeepingRequest($year);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1973,11 +1977,12 @@ class AnalyticsApi
     /**
      * Create request for operation 'getAnalyticBookkeeping'
      *
+     * @param  float $year (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getAnalyticBookkeepingRequest()
+    public function getAnalyticBookkeepingRequest($year = null)
     {
 
         $resourcePath = '/v1/analytics/bookkeeping';
@@ -1987,6 +1992,17 @@ class AnalyticsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($year !== null) {
+            if('form' === 'form' && is_array($year)) {
+                foreach($year as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['year'] = $year;
+            }
+        }
 
 
 
@@ -2915,14 +2931,19 @@ class AnalyticsApi
      *
      * Composite dashboard: KPIs + breakdowns + recent activity.
      *
+     * @param  string $range range (optional)
+     * @param  string $start_date start_date (optional)
+     * @param  string $end_date end_date (optional)
+     * @param  string $labels labels (optional)
+     * @param  string $tz tz (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Analytic\GetAnalyticDashboardResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getAnalyticDashboard()
+    public function getAnalyticDashboard($range = null, $start_date = null, $end_date = null, $labels = null, $tz = null)
     {
-        list($response) = $this->getAnalyticDashboardWithHttpInfo();
+        list($response) = $this->getAnalyticDashboardWithHttpInfo($range, $start_date, $end_date, $labels, $tz);
         return $response;
     }
 
@@ -2931,14 +2952,19 @@ class AnalyticsApi
      *
      * Composite dashboard: KPIs + breakdowns + recent activity.
      *
+     * @param  string $range (optional)
+     * @param  string $start_date (optional)
+     * @param  string $end_date (optional)
+     * @param  string $labels (optional)
+     * @param  string $tz (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Analytic\GetAnalyticDashboardResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getAnalyticDashboardWithHttpInfo()
+    public function getAnalyticDashboardWithHttpInfo($range = null, $start_date = null, $end_date = null, $labels = null, $tz = null)
     {
-        $request = $this->getAnalyticDashboardRequest();
+        $request = $this->getAnalyticDashboardRequest($range, $start_date, $end_date, $labels, $tz);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3143,13 +3169,18 @@ class AnalyticsApi
      *
      * Composite dashboard: KPIs + breakdowns + recent activity.
      *
+     * @param  string $range (optional)
+     * @param  string $start_date (optional)
+     * @param  string $end_date (optional)
+     * @param  string $labels (optional)
+     * @param  string $tz (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getAnalyticDashboardAsync()
+    public function getAnalyticDashboardAsync($range = null, $start_date = null, $end_date = null, $labels = null, $tz = null)
     {
-        return $this->getAnalyticDashboardAsyncWithHttpInfo()
+        return $this->getAnalyticDashboardAsyncWithHttpInfo($range, $start_date, $end_date, $labels, $tz)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3162,14 +3193,19 @@ class AnalyticsApi
      *
      * Composite dashboard: KPIs + breakdowns + recent activity.
      *
+     * @param  string $range (optional)
+     * @param  string $start_date (optional)
+     * @param  string $end_date (optional)
+     * @param  string $labels (optional)
+     * @param  string $tz (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getAnalyticDashboardAsyncWithHttpInfo()
+    public function getAnalyticDashboardAsyncWithHttpInfo($range = null, $start_date = null, $end_date = null, $labels = null, $tz = null)
     {
         $returnType = '\Crossly\Model\Analytic\GetAnalyticDashboardResponse';
-        $request = $this->getAnalyticDashboardRequest();
+        $request = $this->getAnalyticDashboardRequest($range, $start_date, $end_date, $labels, $tz);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3207,11 +3243,16 @@ class AnalyticsApi
     /**
      * Create request for operation 'getAnalyticDashboard'
      *
+     * @param  string $range (optional)
+     * @param  string $start_date (optional)
+     * @param  string $end_date (optional)
+     * @param  string $labels (optional)
+     * @param  string $tz (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getAnalyticDashboardRequest()
+    public function getAnalyticDashboardRequest($range = null, $start_date = null, $end_date = null, $labels = null, $tz = null)
     {
 
         $resourcePath = '/v1/analytics/dashboard';
@@ -3221,6 +3262,61 @@ class AnalyticsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($range !== null) {
+            if('form' === 'form' && is_array($range)) {
+                foreach($range as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['range'] = $range;
+            }
+        }
+        // query params
+        if ($start_date !== null) {
+            if('form' === 'form' && is_array($start_date)) {
+                foreach($start_date as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['startDate'] = $start_date;
+            }
+        }
+        // query params
+        if ($end_date !== null) {
+            if('form' === 'form' && is_array($end_date)) {
+                foreach($end_date as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['endDate'] = $end_date;
+            }
+        }
+        // query params
+        if ($labels !== null) {
+            if('form' === 'form' && is_array($labels)) {
+                foreach($labels as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['labels'] = $labels;
+            }
+        }
+        // query params
+        if ($tz !== null) {
+            if('form' === 'form' && is_array($tz)) {
+                foreach($tz as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['tz'] = $tz;
+            }
+        }
 
 
 
@@ -4689,14 +4785,18 @@ class AnalyticsApi
      *
      * Per-item P&amp;L for sold inventory.
      *
+     * @param  float $page page (optional)
+     * @param  float $limit limit (optional)
+     * @param  string $sort_by sort_by (optional)
+     * @param  string $sort_order sort_order (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Analytic\GetAnalyticItemResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getAnalyticItem()
+    public function getAnalyticItem($page = null, $limit = null, $sort_by = null, $sort_order = null)
     {
-        list($response) = $this->getAnalyticItemWithHttpInfo();
+        list($response) = $this->getAnalyticItemWithHttpInfo($page, $limit, $sort_by, $sort_order);
         return $response;
     }
 
@@ -4705,14 +4805,18 @@ class AnalyticsApi
      *
      * Per-item P&amp;L for sold inventory.
      *
+     * @param  float $page (optional)
+     * @param  float $limit (optional)
+     * @param  string $sort_by (optional)
+     * @param  string $sort_order (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Analytic\GetAnalyticItemResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getAnalyticItemWithHttpInfo()
+    public function getAnalyticItemWithHttpInfo($page = null, $limit = null, $sort_by = null, $sort_order = null)
     {
-        $request = $this->getAnalyticItemRequest();
+        $request = $this->getAnalyticItemRequest($page, $limit, $sort_by, $sort_order);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4917,13 +5021,17 @@ class AnalyticsApi
      *
      * Per-item P&amp;L for sold inventory.
      *
+     * @param  float $page (optional)
+     * @param  float $limit (optional)
+     * @param  string $sort_by (optional)
+     * @param  string $sort_order (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getAnalyticItemAsync()
+    public function getAnalyticItemAsync($page = null, $limit = null, $sort_by = null, $sort_order = null)
     {
-        return $this->getAnalyticItemAsyncWithHttpInfo()
+        return $this->getAnalyticItemAsyncWithHttpInfo($page, $limit, $sort_by, $sort_order)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4936,14 +5044,18 @@ class AnalyticsApi
      *
      * Per-item P&amp;L for sold inventory.
      *
+     * @param  float $page (optional)
+     * @param  float $limit (optional)
+     * @param  string $sort_by (optional)
+     * @param  string $sort_order (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getAnalyticItemAsyncWithHttpInfo()
+    public function getAnalyticItemAsyncWithHttpInfo($page = null, $limit = null, $sort_by = null, $sort_order = null)
     {
         $returnType = '\Crossly\Model\Analytic\GetAnalyticItemResponse';
-        $request = $this->getAnalyticItemRequest();
+        $request = $this->getAnalyticItemRequest($page, $limit, $sort_by, $sort_order);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4981,11 +5093,15 @@ class AnalyticsApi
     /**
      * Create request for operation 'getAnalyticItem'
      *
+     * @param  float $page (optional)
+     * @param  float $limit (optional)
+     * @param  string $sort_by (optional)
+     * @param  string $sort_order (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getAnalyticItemRequest()
+    public function getAnalyticItemRequest($page = null, $limit = null, $sort_by = null, $sort_order = null)
     {
 
         $resourcePath = '/v1/analytics/items';
@@ -4995,6 +5111,50 @@ class AnalyticsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($page !== null) {
+            if('form' === 'form' && is_array($page)) {
+                foreach($page as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['page'] = $page;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
+        // query params
+        if ($sort_by !== null) {
+            if('form' === 'form' && is_array($sort_by)) {
+                foreach($sort_by as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['sortBy'] = $sort_by;
+            }
+        }
+        // query params
+        if ($sort_order !== null) {
+            if('form' === 'form' && is_array($sort_order)) {
+                foreach($sort_order as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['sortOrder'] = $sort_order;
+            }
+        }
 
 
 

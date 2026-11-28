@@ -87,6 +87,8 @@ class CreateBrandingDropResponseDataDrop implements ModelInterface, ArrayAccess,
         'units_available' => 'float',
         'current_price_cents' => 'float',
         'href' => 'string',
+        'linked_group_buy' => '\Crossly\Model\Branding\ListBrandingDropsItemLinkedGroupBuy',
+        'restock_listings' => 'array<string,mixed>[]',
         'created_at' => 'string',
         'updated_at' => 'string'
     ];
@@ -126,6 +128,8 @@ class CreateBrandingDropResponseDataDrop implements ModelInterface, ArrayAccess,
         'units_available' => null,
         'current_price_cents' => null,
         'href' => null,
+        'linked_group_buy' => null,
+        'restock_listings' => null,
         'created_at' => null,
         'updated_at' => null
     ];
@@ -184,6 +188,8 @@ class CreateBrandingDropResponseDataDrop implements ModelInterface, ArrayAccess,
         'units_available' => 'unitsAvailable',
         'current_price_cents' => 'currentPriceCents',
         'href' => 'href',
+        'linked_group_buy' => 'linkedGroupBuy',
+        'restock_listings' => 'restockListings',
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt'
     ];
@@ -221,6 +227,8 @@ class CreateBrandingDropResponseDataDrop implements ModelInterface, ArrayAccess,
         'units_available' => 'setUnitsAvailable',
         'current_price_cents' => 'setCurrentPriceCents',
         'href' => 'setHref',
+        'linked_group_buy' => 'setLinkedGroupBuy',
+        'restock_listings' => 'setRestockListings',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt'
     ];
@@ -258,6 +266,8 @@ class CreateBrandingDropResponseDataDrop implements ModelInterface, ArrayAccess,
         'units_available' => 'getUnitsAvailable',
         'current_price_cents' => 'getCurrentPriceCents',
         'href' => 'getHref',
+        'linked_group_buy' => 'getLinkedGroupBuy',
+        'restock_listings' => 'getRestockListings',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt'
     ];
@@ -369,6 +379,8 @@ class CreateBrandingDropResponseDataDrop implements ModelInterface, ArrayAccess,
         $this->container['units_available'] = $data['units_available'] ?? null;
         $this->container['current_price_cents'] = $data['current_price_cents'] ?? null;
         $this->container['href'] = $data['href'] ?? null;
+        $this->container['linked_group_buy'] = $data['linked_group_buy'] ?? null;
+        $this->container['restock_listings'] = $data['restock_listings'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['updated_at'] = $data['updated_at'] ?? null;
     }
@@ -1099,6 +1111,54 @@ class CreateBrandingDropResponseDataDrop implements ModelInterface, ArrayAccess,
     public function setHref($href)
     {
         $this->container['href'] = $href;
+
+        return $this;
+    }
+
+    /**
+     * Gets linked_group_buy
+     *
+     * @return \Crossly\Model\Branding\ListBrandingDropsItemLinkedGroupBuy|null
+     */
+    public function getLinkedGroupBuy()
+    {
+        return $this->container['linked_group_buy'];
+    }
+
+    /**
+     * Sets linked_group_buy
+     *
+     * @param \Crossly\Model\Branding\ListBrandingDropsItemLinkedGroupBuy|null $linked_group_buy linked_group_buy
+     *
+     * @return self
+     */
+    public function setLinkedGroupBuy($linked_group_buy)
+    {
+        $this->container['linked_group_buy'] = $linked_group_buy;
+
+        return $this;
+    }
+
+    /**
+     * Gets restock_listings
+     *
+     * @return array<string,mixed>[]|null
+     */
+    public function getRestockListings()
+    {
+        return $this->container['restock_listings'];
+    }
+
+    /**
+     * Sets restock_listings
+     *
+     * @param array<string,mixed>[]|null $restock_listings E5: the drop's Crossly listings with their stock now; only set by getSellerDrop.
+     *
+     * @return self
+     */
+    public function setRestockListings($restock_listings)
+    {
+        $this->container['restock_listings'] = $restock_listings;
 
         return $this;
     }

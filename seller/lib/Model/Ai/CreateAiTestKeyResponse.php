@@ -60,7 +60,8 @@ class CreateAiTestKeyResponse implements ModelInterface, ArrayAccess, \JsonSeria
       * @var string[]
       */
     protected static $openAPITypes = [
-        'valid' => 'bool'
+        'valid' => 'bool',
+        'message' => 'string'
     ];
 
     /**
@@ -71,7 +72,8 @@ class CreateAiTestKeyResponse implements ModelInterface, ArrayAccess, \JsonSeria
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'valid' => null
+        'valid' => null,
+        'message' => null
     ];
 
     /**
@@ -101,7 +103,8 @@ class CreateAiTestKeyResponse implements ModelInterface, ArrayAccess, \JsonSeria
      * @var string[]
      */
     protected static $attributeMap = [
-        'valid' => 'valid'
+        'valid' => 'valid',
+        'message' => 'message'
     ];
 
     /**
@@ -110,7 +113,8 @@ class CreateAiTestKeyResponse implements ModelInterface, ArrayAccess, \JsonSeria
      * @var string[]
      */
     protected static $setters = [
-        'valid' => 'setValid'
+        'valid' => 'setValid',
+        'message' => 'setMessage'
     ];
 
     /**
@@ -119,7 +123,8 @@ class CreateAiTestKeyResponse implements ModelInterface, ArrayAccess, \JsonSeria
      * @var string[]
      */
     protected static $getters = [
-        'valid' => 'getValid'
+        'valid' => 'getValid',
+        'message' => 'getMessage'
     ];
 
     /**
@@ -180,6 +185,7 @@ class CreateAiTestKeyResponse implements ModelInterface, ArrayAccess, \JsonSeria
     public function __construct(array $data = null)
     {
         $this->container['valid'] = $data['valid'] ?? null;
+        $this->container['message'] = $data['message'] ?? null;
     }
 
     /**
@@ -193,6 +199,9 @@ class CreateAiTestKeyResponse implements ModelInterface, ArrayAccess, \JsonSeria
 
         if ($this->container['valid'] === null) {
             $invalidProperties[] = "'valid' can't be null";
+        }
+        if ($this->container['message'] === null) {
+            $invalidProperties[] = "'message' can't be null";
         }
         return $invalidProperties;
     }
@@ -229,6 +238,30 @@ class CreateAiTestKeyResponse implements ModelInterface, ArrayAccess, \JsonSeria
     public function setValid($valid)
     {
         $this->container['valid'] = $valid;
+
+        return $this;
+    }
+
+    /**
+     * Gets message
+     *
+     * @return string
+     */
+    public function getMessage()
+    {
+        return $this->container['message'];
+    }
+
+    /**
+     * Sets message
+     *
+     * @param string $message message
+     *
+     * @return self
+     */
+    public function setMessage($message)
+    {
+        $this->container['message'] = $message;
 
         return $this;
     }

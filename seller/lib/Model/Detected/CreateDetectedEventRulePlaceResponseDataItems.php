@@ -229,8 +229,8 @@ class CreateDetectedEventRulePlaceResponseDataItems implements ModelInterface, A
     }
 
     const SOURCE__DEFAULT = 'default';
-    const SOURCE_SELLER = 'seller';
     const SOURCE_LEGACY = 'legacy';
+    const SOURCE_SELLER = 'seller';
 
     /**
      * Gets allowable values of the enum
@@ -241,8 +241,8 @@ class CreateDetectedEventRulePlaceResponseDataItems implements ModelInterface, A
     {
         return [
             self::SOURCE__DEFAULT,
-            self::SOURCE_SELLER,
             self::SOURCE_LEGACY,
+            self::SOURCE_SELLER,
         ];
     }
 

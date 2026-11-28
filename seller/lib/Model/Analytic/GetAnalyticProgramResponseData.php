@@ -62,7 +62,7 @@ class GetAnalyticProgramResponseData implements ModelInterface, ArrayAccess, \Js
     protected static $openAPITypes = [
         'program' => 'string',
         'label' => 'string',
-        'range' => '\Crossly\Model\Common\FromTo2',
+        'range' => '\Crossly\Model\Listing\CreateListingTagRenameRequest',
         'kpis' => '\Crossly\Model\Analytic\GetAnalyticProgramResponseDataKpis[]',
         'trend' => '\Crossly\Model\Analytic\GetAnalyticProgramResponseDataTrend',
         'breakdown' => '\Crossly\Model\Analytic\GetAnalyticProgramResponseDataBreakdown',
@@ -384,7 +384,7 @@ class GetAnalyticProgramResponseData implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets range
      *
-     * @return \Crossly\Model\Common\FromTo2
+     * @return \Crossly\Model\Listing\CreateListingTagRenameRequest
      */
     public function getRange()
     {
@@ -394,7 +394,7 @@ class GetAnalyticProgramResponseData implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets range
      *
-     * @param \Crossly\Model\Common\FromTo2 $range range
+     * @param \Crossly\Model\Listing\CreateListingTagRenameRequest $range range
      *
      * @return self
      */

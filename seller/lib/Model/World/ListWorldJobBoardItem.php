@@ -68,18 +68,18 @@ class ListWorldJobBoardItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'created_at' => 'string',
         'description' => 'string',
         'status' => 'string',
-        'title' => 'string',
         'storefront_id' => 'string',
-        'ends_at' => 'string',
         'role' => 'string',
+        'title' => 'string',
+        'ends_at' => 'string',
         'target' => '\Crossly\Model\Common\WorldStaffPostingResponseDataTarget',
         'starts_at' => 'string',
         'timezone' => 'string',
         'visibility' => 'string',
         'recurrence' => '\Crossly\Model\Common\WorldStaffPostingResponseDataRecurrence',
+        'check_in' => '\Crossly\Model\Common\WorldStaffPostingResponseDataCheckIn',
         'breaks' => '\Crossly\Model\Common\WorldStaffPostingResponseDataBreaks',
         'pay' => '\Crossly\Model\Common\WorldStaffPostingResponseDataPay',
-        'check_in' => '\Crossly\Model\Common\WorldStaffPostingResponseDataCheckIn',
         'no_show' => '\Crossly\Model\Common\PenaltyRepStrikesToBlock',
         'min_worker_rep' => 'float',
         'required_badges' => 'string[]',
@@ -102,18 +102,18 @@ class ListWorldJobBoardItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'created_at' => null,
         'description' => null,
         'status' => null,
-        'title' => null,
         'storefront_id' => null,
-        'ends_at' => null,
         'role' => null,
+        'title' => null,
+        'ends_at' => null,
         'target' => null,
         'starts_at' => null,
         'timezone' => null,
         'visibility' => null,
         'recurrence' => null,
+        'check_in' => null,
         'breaks' => null,
         'pay' => null,
-        'check_in' => null,
         'no_show' => null,
         'min_worker_rep' => null,
         'required_badges' => null,
@@ -155,18 +155,18 @@ class ListWorldJobBoardItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'created_at' => 'createdAt',
         'description' => 'description',
         'status' => 'status',
-        'title' => 'title',
         'storefront_id' => 'storefrontId',
-        'ends_at' => 'endsAt',
         'role' => 'role',
+        'title' => 'title',
+        'ends_at' => 'endsAt',
         'target' => 'target',
         'starts_at' => 'startsAt',
         'timezone' => 'timezone',
         'visibility' => 'visibility',
         'recurrence' => 'recurrence',
+        'check_in' => 'checkIn',
         'breaks' => 'breaks',
         'pay' => 'pay',
-        'check_in' => 'checkIn',
         'no_show' => 'noShow',
         'min_worker_rep' => 'minWorkerRep',
         'required_badges' => 'requiredBadges',
@@ -187,18 +187,18 @@ class ListWorldJobBoardItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'created_at' => 'setCreatedAt',
         'description' => 'setDescription',
         'status' => 'setStatus',
-        'title' => 'setTitle',
         'storefront_id' => 'setStorefrontId',
-        'ends_at' => 'setEndsAt',
         'role' => 'setRole',
+        'title' => 'setTitle',
+        'ends_at' => 'setEndsAt',
         'target' => 'setTarget',
         'starts_at' => 'setStartsAt',
         'timezone' => 'setTimezone',
         'visibility' => 'setVisibility',
         'recurrence' => 'setRecurrence',
+        'check_in' => 'setCheckIn',
         'breaks' => 'setBreaks',
         'pay' => 'setPay',
-        'check_in' => 'setCheckIn',
         'no_show' => 'setNoShow',
         'min_worker_rep' => 'setMinWorkerRep',
         'required_badges' => 'setRequiredBadges',
@@ -219,18 +219,18 @@ class ListWorldJobBoardItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'created_at' => 'getCreatedAt',
         'description' => 'getDescription',
         'status' => 'getStatus',
-        'title' => 'getTitle',
         'storefront_id' => 'getStorefrontId',
-        'ends_at' => 'getEndsAt',
         'role' => 'getRole',
+        'title' => 'getTitle',
+        'ends_at' => 'getEndsAt',
         'target' => 'getTarget',
         'starts_at' => 'getStartsAt',
         'timezone' => 'getTimezone',
         'visibility' => 'getVisibility',
         'recurrence' => 'getRecurrence',
+        'check_in' => 'getCheckIn',
         'breaks' => 'getBreaks',
         'pay' => 'getPay',
-        'check_in' => 'getCheckIn',
         'no_show' => 'getNoShow',
         'min_worker_rep' => 'getMinWorkerRep',
         'required_badges' => 'getRequiredBadges',
@@ -334,18 +334,18 @@ class ListWorldJobBoardItem implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['description'] = $data['description'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
-        $this->container['title'] = $data['title'] ?? null;
         $this->container['storefront_id'] = $data['storefront_id'] ?? null;
-        $this->container['ends_at'] = $data['ends_at'] ?? null;
         $this->container['role'] = $data['role'] ?? null;
+        $this->container['title'] = $data['title'] ?? null;
+        $this->container['ends_at'] = $data['ends_at'] ?? null;
         $this->container['target'] = $data['target'] ?? null;
         $this->container['starts_at'] = $data['starts_at'] ?? null;
         $this->container['timezone'] = $data['timezone'] ?? null;
         $this->container['visibility'] = $data['visibility'] ?? null;
         $this->container['recurrence'] = $data['recurrence'] ?? null;
+        $this->container['check_in'] = $data['check_in'] ?? null;
         $this->container['breaks'] = $data['breaks'] ?? null;
         $this->container['pay'] = $data['pay'] ?? null;
-        $this->container['check_in'] = $data['check_in'] ?? null;
         $this->container['no_show'] = $data['no_show'] ?? null;
         $this->container['min_worker_rep'] = $data['min_worker_rep'] ?? null;
         $this->container['required_badges'] = $data['required_badges'] ?? null;
@@ -385,14 +385,14 @@ class ListWorldJobBoardItem implements ModelInterface, ArrayAccess, \JsonSeriali
             );
         }
 
+        if ($this->container['role'] === null) {
+            $invalidProperties[] = "'role' can't be null";
+        }
         if ($this->container['title'] === null) {
             $invalidProperties[] = "'title' can't be null";
         }
         if ($this->container['ends_at'] === null) {
             $invalidProperties[] = "'ends_at' can't be null";
-        }
-        if ($this->container['role'] === null) {
-            $invalidProperties[] = "'role' can't be null";
         }
         if ($this->container['target'] === null) {
             $invalidProperties[] = "'target' can't be null";
@@ -418,11 +418,11 @@ class ListWorldJobBoardItem implements ModelInterface, ArrayAccess, \JsonSeriali
         if ($this->container['recurrence'] === null) {
             $invalidProperties[] = "'recurrence' can't be null";
         }
-        if ($this->container['pay'] === null) {
-            $invalidProperties[] = "'pay' can't be null";
-        }
         if ($this->container['check_in'] === null) {
             $invalidProperties[] = "'check_in' can't be null";
+        }
+        if ($this->container['pay'] === null) {
+            $invalidProperties[] = "'pay' can't be null";
         }
         if ($this->container['no_show'] === null) {
             $invalidProperties[] = "'no_show' can't be null";
@@ -651,30 +651,6 @@ class ListWorldJobBoardItem implements ModelInterface, ArrayAccess, \JsonSeriali
     }
 
     /**
-     * Gets title
-     *
-     * @return string
-     */
-    public function getTitle()
-    {
-        return $this->container['title'];
-    }
-
-    /**
-     * Sets title
-     *
-     * @param string $title title
-     *
-     * @return self
-     */
-    public function setTitle($title)
-    {
-        $this->container['title'] = $title;
-
-        return $this;
-    }
-
-    /**
      * Gets storefront_id
      *
      * @return string|null
@@ -699,30 +675,6 @@ class ListWorldJobBoardItem implements ModelInterface, ArrayAccess, \JsonSeriali
     }
 
     /**
-     * Gets ends_at
-     *
-     * @return string
-     */
-    public function getEndsAt()
-    {
-        return $this->container['ends_at'];
-    }
-
-    /**
-     * Sets ends_at
-     *
-     * @param string $ends_at ends_at
-     *
-     * @return self
-     */
-    public function setEndsAt($ends_at)
-    {
-        $this->container['ends_at'] = $ends_at;
-
-        return $this;
-    }
-
-    /**
      * Gets role
      *
      * @return string
@@ -742,6 +694,54 @@ class ListWorldJobBoardItem implements ModelInterface, ArrayAccess, \JsonSeriali
     public function setRole($role)
     {
         $this->container['role'] = $role;
+
+        return $this;
+    }
+
+    /**
+     * Gets title
+     *
+     * @return string
+     */
+    public function getTitle()
+    {
+        return $this->container['title'];
+    }
+
+    /**
+     * Sets title
+     *
+     * @param string $title title
+     *
+     * @return self
+     */
+    public function setTitle($title)
+    {
+        $this->container['title'] = $title;
+
+        return $this;
+    }
+
+    /**
+     * Gets ends_at
+     *
+     * @return string
+     */
+    public function getEndsAt()
+    {
+        return $this->container['ends_at'];
+    }
+
+    /**
+     * Sets ends_at
+     *
+     * @param string $ends_at ends_at
+     *
+     * @return self
+     */
+    public function setEndsAt($ends_at)
+    {
+        $this->container['ends_at'] = $ends_at;
 
         return $this;
     }
@@ -877,6 +877,30 @@ class ListWorldJobBoardItem implements ModelInterface, ArrayAccess, \JsonSeriali
     }
 
     /**
+     * Gets check_in
+     *
+     * @return \Crossly\Model\Common\WorldStaffPostingResponseDataCheckIn
+     */
+    public function getCheckIn()
+    {
+        return $this->container['check_in'];
+    }
+
+    /**
+     * Sets check_in
+     *
+     * @param \Crossly\Model\Common\WorldStaffPostingResponseDataCheckIn $check_in check_in
+     *
+     * @return self
+     */
+    public function setCheckIn($check_in)
+    {
+        $this->container['check_in'] = $check_in;
+
+        return $this;
+    }
+
+    /**
      * Gets breaks
      *
      * @return \Crossly\Model\Common\WorldStaffPostingResponseDataBreaks|null
@@ -920,30 +944,6 @@ class ListWorldJobBoardItem implements ModelInterface, ArrayAccess, \JsonSeriali
     public function setPay($pay)
     {
         $this->container['pay'] = $pay;
-
-        return $this;
-    }
-
-    /**
-     * Gets check_in
-     *
-     * @return \Crossly\Model\Common\WorldStaffPostingResponseDataCheckIn
-     */
-    public function getCheckIn()
-    {
-        return $this->container['check_in'];
-    }
-
-    /**
-     * Sets check_in
-     *
-     * @param \Crossly\Model\Common\WorldStaffPostingResponseDataCheckIn $check_in check_in
-     *
-     * @return self
-     */
-    public function setCheckIn($check_in)
-    {
-        $this->container['check_in'] = $check_in;
 
         return $this;
     }

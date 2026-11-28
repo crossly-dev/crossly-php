@@ -62,8 +62,8 @@ class GetDeveloperAppHealthResponseDataLast24hByClass implements ModelInterface,
     protected static $openAPITypes = [
         '_2xx' => 'float',
         '_3xx' => 'float',
-        '_4xx' => 'float',
-        '_5xx' => 'float'
+        '_5xx' => 'float',
+        '_4xx' => 'float'
     ];
 
     /**
@@ -76,8 +76,8 @@ class GetDeveloperAppHealthResponseDataLast24hByClass implements ModelInterface,
     protected static $openAPIFormats = [
         '_2xx' => null,
         '_3xx' => null,
-        '_4xx' => null,
-        '_5xx' => null
+        '_5xx' => null,
+        '_4xx' => null
     ];
 
     /**
@@ -109,8 +109,8 @@ class GetDeveloperAppHealthResponseDataLast24hByClass implements ModelInterface,
     protected static $attributeMap = [
         '_2xx' => '2xx',
         '_3xx' => '3xx',
-        '_4xx' => '4xx',
-        '_5xx' => '5xx'
+        '_5xx' => '5xx',
+        '_4xx' => '4xx'
     ];
 
     /**
@@ -121,8 +121,8 @@ class GetDeveloperAppHealthResponseDataLast24hByClass implements ModelInterface,
     protected static $setters = [
         '_2xx' => 'set2xx',
         '_3xx' => 'set3xx',
-        '_4xx' => 'set4xx',
-        '_5xx' => 'set5xx'
+        '_5xx' => 'set5xx',
+        '_4xx' => 'set4xx'
     ];
 
     /**
@@ -133,8 +133,8 @@ class GetDeveloperAppHealthResponseDataLast24hByClass implements ModelInterface,
     protected static $getters = [
         '_2xx' => 'get2xx',
         '_3xx' => 'get3xx',
-        '_4xx' => 'get4xx',
-        '_5xx' => 'get5xx'
+        '_5xx' => 'get5xx',
+        '_4xx' => 'get4xx'
     ];
 
     /**
@@ -196,8 +196,8 @@ class GetDeveloperAppHealthResponseDataLast24hByClass implements ModelInterface,
     {
         $this->container['_2xx'] = $data['_2xx'] ?? null;
         $this->container['_3xx'] = $data['_3xx'] ?? null;
-        $this->container['_4xx'] = $data['_4xx'] ?? null;
         $this->container['_5xx'] = $data['_5xx'] ?? null;
+        $this->container['_4xx'] = $data['_4xx'] ?? null;
     }
 
     /**
@@ -215,11 +215,11 @@ class GetDeveloperAppHealthResponseDataLast24hByClass implements ModelInterface,
         if ($this->container['_3xx'] === null) {
             $invalidProperties[] = "'_3xx' can't be null";
         }
-        if ($this->container['_4xx'] === null) {
-            $invalidProperties[] = "'_4xx' can't be null";
-        }
         if ($this->container['_5xx'] === null) {
             $invalidProperties[] = "'_5xx' can't be null";
+        }
+        if ($this->container['_4xx'] === null) {
+            $invalidProperties[] = "'_4xx' can't be null";
         }
         return $invalidProperties;
     }
@@ -285,30 +285,6 @@ class GetDeveloperAppHealthResponseDataLast24hByClass implements ModelInterface,
     }
 
     /**
-     * Gets _4xx
-     *
-     * @return float
-     */
-    public function get4xx()
-    {
-        return $this->container['_4xx'];
-    }
-
-    /**
-     * Sets _4xx
-     *
-     * @param float $_4xx _4xx
-     *
-     * @return self
-     */
-    public function set4xx($_4xx)
-    {
-        $this->container['_4xx'] = $_4xx;
-
-        return $this;
-    }
-
-    /**
      * Gets _5xx
      *
      * @return float
@@ -328,6 +304,30 @@ class GetDeveloperAppHealthResponseDataLast24hByClass implements ModelInterface,
     public function set5xx($_5xx)
     {
         $this->container['_5xx'] = $_5xx;
+
+        return $this;
+    }
+
+    /**
+     * Gets _4xx
+     *
+     * @return float
+     */
+    public function get4xx()
+    {
+        return $this->container['_4xx'];
+    }
+
+    /**
+     * Sets _4xx
+     *
+     * @param float $_4xx _4xx
+     *
+     * @return self
+     */
+    public function set4xx($_4xx)
+    {
+        $this->container['_4xx'] = $_4xx;
 
         return $this;
     }

@@ -64,8 +64,8 @@ class ListWebhookDeliveriesItem implements ModelInterface, ArrayAccess, \JsonSer
         'created_at' => '\DateTime',
         'user_id' => 'string',
         'status' => 'string',
-        'last_error' => 'string',
         'delivered_at' => '\DateTime',
+        'last_error' => 'string',
         'attempts' => 'float',
         'last_attempt_at' => '\DateTime',
         'event_id' => 'string',
@@ -87,8 +87,8 @@ class ListWebhookDeliveriesItem implements ModelInterface, ArrayAccess, \JsonSer
         'created_at' => 'date-time',
         'user_id' => null,
         'status' => null,
-        'last_error' => null,
         'delivered_at' => 'date-time',
+        'last_error' => null,
         'attempts' => null,
         'last_attempt_at' => 'date-time',
         'event_id' => null,
@@ -129,8 +129,8 @@ class ListWebhookDeliveriesItem implements ModelInterface, ArrayAccess, \JsonSer
         'created_at' => 'createdAt',
         'user_id' => 'userId',
         'status' => 'status',
-        'last_error' => 'lastError',
         'delivered_at' => 'deliveredAt',
+        'last_error' => 'lastError',
         'attempts' => 'attempts',
         'last_attempt_at' => 'lastAttemptAt',
         'event_id' => 'eventId',
@@ -150,8 +150,8 @@ class ListWebhookDeliveriesItem implements ModelInterface, ArrayAccess, \JsonSer
         'created_at' => 'setCreatedAt',
         'user_id' => 'setUserId',
         'status' => 'setStatus',
-        'last_error' => 'setLastError',
         'delivered_at' => 'setDeliveredAt',
+        'last_error' => 'setLastError',
         'attempts' => 'setAttempts',
         'last_attempt_at' => 'setLastAttemptAt',
         'event_id' => 'setEventId',
@@ -171,8 +171,8 @@ class ListWebhookDeliveriesItem implements ModelInterface, ArrayAccess, \JsonSer
         'created_at' => 'getCreatedAt',
         'user_id' => 'getUserId',
         'status' => 'getStatus',
-        'last_error' => 'getLastError',
         'delivered_at' => 'getDeliveredAt',
+        'last_error' => 'getLastError',
         'attempts' => 'getAttempts',
         'last_attempt_at' => 'getLastAttemptAt',
         'event_id' => 'getEventId',
@@ -243,8 +243,8 @@ class ListWebhookDeliveriesItem implements ModelInterface, ArrayAccess, \JsonSer
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['user_id'] = $data['user_id'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
-        $this->container['last_error'] = $data['last_error'] ?? null;
         $this->container['delivered_at'] = $data['delivered_at'] ?? null;
+        $this->container['last_error'] = $data['last_error'] ?? null;
         $this->container['attempts'] = $data['attempts'] ?? null;
         $this->container['last_attempt_at'] = $data['last_attempt_at'] ?? null;
         $this->container['event_id'] = $data['event_id'] ?? null;
@@ -399,30 +399,6 @@ class ListWebhookDeliveriesItem implements ModelInterface, ArrayAccess, \JsonSer
     }
 
     /**
-     * Gets last_error
-     *
-     * @return string|null
-     */
-    public function getLastError()
-    {
-        return $this->container['last_error'];
-    }
-
-    /**
-     * Sets last_error
-     *
-     * @param string|null $last_error last_error
-     *
-     * @return self
-     */
-    public function setLastError($last_error)
-    {
-        $this->container['last_error'] = $last_error;
-
-        return $this;
-    }
-
-    /**
      * Gets delivered_at
      *
      * @return \DateTime|null
@@ -442,6 +418,30 @@ class ListWebhookDeliveriesItem implements ModelInterface, ArrayAccess, \JsonSer
     public function setDeliveredAt($delivered_at)
     {
         $this->container['delivered_at'] = $delivered_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_error
+     *
+     * @return string|null
+     */
+    public function getLastError()
+    {
+        return $this->container['last_error'];
+    }
+
+    /**
+     * Sets last_error
+     *
+     * @param string|null $last_error last_error
+     *
+     * @return self
+     */
+    public function setLastError($last_error)
+    {
+        $this->container['last_error'] = $last_error;
 
         return $this;
     }

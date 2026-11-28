@@ -228,8 +228,8 @@ class ListWorkflowApprovalsItem implements ModelInterface, ArrayAccess, \JsonSer
         return self::$openAPIModelName;
     }
 
-    const STATUS_PENDING = 'pending';
     const STATUS_EXPIRED = 'expired';
+    const STATUS_PENDING = 'pending';
     const STATUS_REJECTED = 'rejected';
     const STATUS_APPROVED = 'approved';
 
@@ -241,8 +241,8 @@ class ListWorkflowApprovalsItem implements ModelInterface, ArrayAccess, \JsonSer
     public function getStatusAllowableValues()
     {
         return [
-            self::STATUS_PENDING,
             self::STATUS_EXPIRED,
+            self::STATUS_PENDING,
             self::STATUS_REJECTED,
             self::STATUS_APPROVED,
         ];

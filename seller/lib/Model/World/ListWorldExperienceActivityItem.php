@@ -223,9 +223,9 @@ class ListWorldExperienceActivityItem implements ModelInterface, ArrayAccess, \J
         return self::$openAPIModelName;
     }
 
+    const VIA_API = 'api';
     const VIA_SYSTEM = 'system';
     const VIA_PACKAGE = 'package';
-    const VIA_API = 'api';
     const VIA_STUDIO = 'studio';
     const VIA_ASSISTANT = 'assistant';
     const VIA_MCP = 'mcp';
@@ -239,9 +239,9 @@ class ListWorldExperienceActivityItem implements ModelInterface, ArrayAccess, \J
     public function getViaAllowableValues()
     {
         return [
+            self::VIA_API,
             self::VIA_SYSTEM,
             self::VIA_PACKAGE,
-            self::VIA_API,
             self::VIA_STUDIO,
             self::VIA_ASSISTANT,
             self::VIA_MCP,

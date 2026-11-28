@@ -60,14 +60,22 @@ class ListAuthSessionsItem implements ModelInterface, ArrayAccess, \JsonSerializ
       * @var string[]
       */
     protected static $openAPITypes = [
-        'is_current' => 'bool',
-        'id' => 'string',
         'user_agent' => 'string',
-        'ip_address' => 'string',
         'ip_country' => 'string',
-        'created_at' => 'string',
         'last_used_at' => 'string',
-        'expires_at' => 'string'
+        'source' => 'string',
+        'status' => 'string',
+        'device_type' => 'string',
+        'id' => 'string',
+        'device' => 'string',
+        'ip_address' => 'string',
+        'location' => 'string',
+        'created_at' => 'string',
+        'last_active_at' => 'string',
+        'expires_at' => 'string',
+        'is_current' => 'bool',
+        'signed_in_with' => 'string',
+        'two_step' => 'bool'
     ];
 
     /**
@@ -78,14 +86,22 @@ class ListAuthSessionsItem implements ModelInterface, ArrayAccess, \JsonSerializ
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'is_current' => null,
-        'id' => null,
         'user_agent' => null,
-        'ip_address' => null,
         'ip_country' => null,
-        'created_at' => null,
         'last_used_at' => null,
-        'expires_at' => null
+        'source' => null,
+        'status' => null,
+        'device_type' => null,
+        'id' => null,
+        'device' => null,
+        'ip_address' => null,
+        'location' => null,
+        'created_at' => null,
+        'last_active_at' => null,
+        'expires_at' => null,
+        'is_current' => null,
+        'signed_in_with' => null,
+        'two_step' => null
     ];
 
     /**
@@ -115,14 +131,22 @@ class ListAuthSessionsItem implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $attributeMap = [
-        'is_current' => 'isCurrent',
-        'id' => 'id',
         'user_agent' => 'userAgent',
-        'ip_address' => 'ipAddress',
         'ip_country' => 'ipCountry',
-        'created_at' => 'createdAt',
         'last_used_at' => 'lastUsedAt',
-        'expires_at' => 'expiresAt'
+        'source' => 'source',
+        'status' => 'status',
+        'device_type' => 'deviceType',
+        'id' => 'id',
+        'device' => 'device',
+        'ip_address' => 'ipAddress',
+        'location' => 'location',
+        'created_at' => 'createdAt',
+        'last_active_at' => 'lastActiveAt',
+        'expires_at' => 'expiresAt',
+        'is_current' => 'isCurrent',
+        'signed_in_with' => 'signedInWith',
+        'two_step' => 'twoStep'
     ];
 
     /**
@@ -131,14 +155,22 @@ class ListAuthSessionsItem implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $setters = [
-        'is_current' => 'setIsCurrent',
-        'id' => 'setId',
         'user_agent' => 'setUserAgent',
-        'ip_address' => 'setIpAddress',
         'ip_country' => 'setIpCountry',
-        'created_at' => 'setCreatedAt',
         'last_used_at' => 'setLastUsedAt',
-        'expires_at' => 'setExpiresAt'
+        'source' => 'setSource',
+        'status' => 'setStatus',
+        'device_type' => 'setDeviceType',
+        'id' => 'setId',
+        'device' => 'setDevice',
+        'ip_address' => 'setIpAddress',
+        'location' => 'setLocation',
+        'created_at' => 'setCreatedAt',
+        'last_active_at' => 'setLastActiveAt',
+        'expires_at' => 'setExpiresAt',
+        'is_current' => 'setIsCurrent',
+        'signed_in_with' => 'setSignedInWith',
+        'two_step' => 'setTwoStep'
     ];
 
     /**
@@ -147,14 +179,22 @@ class ListAuthSessionsItem implements ModelInterface, ArrayAccess, \JsonSerializ
      * @var string[]
      */
     protected static $getters = [
-        'is_current' => 'getIsCurrent',
-        'id' => 'getId',
         'user_agent' => 'getUserAgent',
-        'ip_address' => 'getIpAddress',
         'ip_country' => 'getIpCountry',
-        'created_at' => 'getCreatedAt',
         'last_used_at' => 'getLastUsedAt',
-        'expires_at' => 'getExpiresAt'
+        'source' => 'getSource',
+        'status' => 'getStatus',
+        'device_type' => 'getDeviceType',
+        'id' => 'getId',
+        'device' => 'getDevice',
+        'ip_address' => 'getIpAddress',
+        'location' => 'getLocation',
+        'created_at' => 'getCreatedAt',
+        'last_active_at' => 'getLastActiveAt',
+        'expires_at' => 'getExpiresAt',
+        'is_current' => 'getIsCurrent',
+        'signed_in_with' => 'getSignedInWith',
+        'two_step' => 'getTwoStep'
     ];
 
     /**
@@ -198,6 +238,57 @@ class ListAuthSessionsItem implements ModelInterface, ArrayAccess, \JsonSerializ
         return self::$openAPIModelName;
     }
 
+    const SOURCE_ATLAS = 'atlas';
+    const SOURCE_LEGACY = 'legacy';
+    const STATUS_ACTIVE = 'active';
+    const STATUS_EXPIRED = 'expired';
+    const DEVICE_TYPE_DESKTOP = 'desktop';
+    const DEVICE_TYPE_MOBILE = 'mobile';
+    const DEVICE_TYPE_TABLET = 'tablet';
+    const DEVICE_TYPE_APP = 'app';
+    const DEVICE_TYPE_UNKNOWN = 'unknown';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getSourceAllowableValues()
+    {
+        return [
+            self::SOURCE_ATLAS,
+            self::SOURCE_LEGACY,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getStatusAllowableValues()
+    {
+        return [
+            self::STATUS_ACTIVE,
+            self::STATUS_EXPIRED,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getDeviceTypeAllowableValues()
+    {
+        return [
+            self::DEVICE_TYPE_DESKTOP,
+            self::DEVICE_TYPE_MOBILE,
+            self::DEVICE_TYPE_TABLET,
+            self::DEVICE_TYPE_APP,
+            self::DEVICE_TYPE_UNKNOWN,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -214,14 +305,22 @@ class ListAuthSessionsItem implements ModelInterface, ArrayAccess, \JsonSerializ
      */
     public function __construct(array $data = null)
     {
-        $this->container['is_current'] = $data['is_current'] ?? null;
-        $this->container['id'] = $data['id'] ?? null;
         $this->container['user_agent'] = $data['user_agent'] ?? null;
-        $this->container['ip_address'] = $data['ip_address'] ?? null;
         $this->container['ip_country'] = $data['ip_country'] ?? null;
-        $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['last_used_at'] = $data['last_used_at'] ?? null;
+        $this->container['source'] = $data['source'] ?? null;
+        $this->container['status'] = $data['status'] ?? null;
+        $this->container['device_type'] = $data['device_type'] ?? null;
+        $this->container['id'] = $data['id'] ?? null;
+        $this->container['device'] = $data['device'] ?? null;
+        $this->container['ip_address'] = $data['ip_address'] ?? null;
+        $this->container['location'] = $data['location'] ?? null;
+        $this->container['created_at'] = $data['created_at'] ?? null;
+        $this->container['last_active_at'] = $data['last_active_at'] ?? null;
         $this->container['expires_at'] = $data['expires_at'] ?? null;
+        $this->container['is_current'] = $data['is_current'] ?? null;
+        $this->container['signed_in_with'] = $data['signed_in_with'] ?? null;
+        $this->container['two_step'] = $data['two_step'] ?? null;
     }
 
     /**
@@ -233,11 +332,53 @@ class ListAuthSessionsItem implements ModelInterface, ArrayAccess, \JsonSerializ
     {
         $invalidProperties = [];
 
+        if ($this->container['source'] === null) {
+            $invalidProperties[] = "'source' can't be null";
+        }
+        $allowedValues = $this->getSourceAllowableValues();
+        if (!is_null($this->container['source']) && !in_array($this->container['source'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'source', must be one of '%s'",
+                $this->container['source'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['status'] === null) {
+            $invalidProperties[] = "'status' can't be null";
+        }
+        $allowedValues = $this->getStatusAllowableValues();
+        if (!is_null($this->container['status']) && !in_array($this->container['status'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'status', must be one of '%s'",
+                $this->container['status'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['device_type'] === null) {
+            $invalidProperties[] = "'device_type' can't be null";
+        }
+        $allowedValues = $this->getDeviceTypeAllowableValues();
+        if (!is_null($this->container['device_type']) && !in_array($this->container['device_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'device_type', must be one of '%s'",
+                $this->container['device_type'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ($this->container['device'] === null) {
+            $invalidProperties[] = "'device' can't be null";
+        }
         if ($this->container['is_current'] === null) {
             $invalidProperties[] = "'is_current' can't be null";
         }
-        if ($this->container['id'] === null) {
-            $invalidProperties[] = "'id' can't be null";
+        if ($this->container['two_step'] === null) {
+            $invalidProperties[] = "'two_step' can't be null";
         }
         return $invalidProperties;
     }
@@ -253,54 +394,6 @@ class ListAuthSessionsItem implements ModelInterface, ArrayAccess, \JsonSerializ
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets is_current
-     *
-     * @return bool
-     */
-    public function getIsCurrent()
-    {
-        return $this->container['is_current'];
-    }
-
-    /**
-     * Sets is_current
-     *
-     * @param bool $is_current is_current
-     *
-     * @return self
-     */
-    public function setIsCurrent($is_current)
-    {
-        $this->container['is_current'] = $is_current;
-
-        return $this;
-    }
-
-    /**
-     * Gets id
-     *
-     * @return string
-     */
-    public function getId()
-    {
-        return $this->container['id'];
-    }
-
-    /**
-     * Sets id
-     *
-     * @param string $id id
-     *
-     * @return self
-     */
-    public function setId($id)
-    {
-        $this->container['id'] = $id;
-
-        return $this;
-    }
 
     /**
      * Gets user_agent
@@ -322,30 +415,6 @@ class ListAuthSessionsItem implements ModelInterface, ArrayAccess, \JsonSerializ
     public function setUserAgent($user_agent)
     {
         $this->container['user_agent'] = $user_agent;
-
-        return $this;
-    }
-
-    /**
-     * Gets ip_address
-     *
-     * @return string|null
-     */
-    public function getIpAddress()
-    {
-        return $this->container['ip_address'];
-    }
-
-    /**
-     * Sets ip_address
-     *
-     * @param string|null $ip_address ip_address
-     *
-     * @return self
-     */
-    public function setIpAddress($ip_address)
-    {
-        $this->container['ip_address'] = $ip_address;
 
         return $this;
     }
@@ -375,6 +444,228 @@ class ListAuthSessionsItem implements ModelInterface, ArrayAccess, \JsonSerializ
     }
 
     /**
+     * Gets last_used_at
+     *
+     * @return string|null
+     */
+    public function getLastUsedAt()
+    {
+        return $this->container['last_used_at'];
+    }
+
+    /**
+     * Sets last_used_at
+     *
+     * @param string|null $last_used_at = lastActiveAt (the v1 name since before Atlas).
+     *
+     * @return self
+     */
+    public function setLastUsedAt($last_used_at)
+    {
+        $this->container['last_used_at'] = $last_used_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets source
+     *
+     * @return string
+     */
+    public function getSource()
+    {
+        return $this->container['source'];
+    }
+
+    /**
+     * Sets source
+     *
+     * @param string $source 'atlas', or 'legacy' for an old Crossly session the bridge could still revive (v1 only, until 2027-01-15).
+     *
+     * @return self
+     */
+    public function setSource($source)
+    {
+        $allowedValues = $this->getSourceAllowableValues();
+        if (!in_array($source, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'source', must be one of '%s'",
+                    $source,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['source'] = $source;
+
+        return $this;
+    }
+
+    /**
+     * Gets status
+     *
+     * @return string
+     */
+    public function getStatus()
+    {
+        return $this->container['status'];
+    }
+
+    /**
+     * Sets status
+     *
+     * @param string $status status
+     *
+     * @return self
+     */
+    public function setStatus($status)
+    {
+        $allowedValues = $this->getStatusAllowableValues();
+        if (!in_array($status, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'status', must be one of '%s'",
+                    $status,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets device_type
+     *
+     * @return string
+     */
+    public function getDeviceType()
+    {
+        return $this->container['device_type'];
+    }
+
+    /**
+     * Sets device_type
+     *
+     * @param string $device_type device_type
+     *
+     * @return self
+     */
+    public function setDeviceType($device_type)
+    {
+        $allowedValues = $this->getDeviceTypeAllowableValues();
+        if (!in_array($device_type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'device_type', must be one of '%s'",
+                    $device_type,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['device_type'] = $device_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets id
+     *
+     * @return string
+     */
+    public function getId()
+    {
+        return $this->container['id'];
+    }
+
+    /**
+     * Sets id
+     *
+     * @param string $id id
+     *
+     * @return self
+     */
+    public function setId($id)
+    {
+        $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets device
+     *
+     * @return string
+     */
+    public function getDevice()
+    {
+        return $this->container['device'];
+    }
+
+    /**
+     * Sets device
+     *
+     * @param string $device \"Chrome on macOS\".
+     *
+     * @return self
+     */
+    public function setDevice($device)
+    {
+        $this->container['device'] = $device;
+
+        return $this;
+    }
+
+    /**
+     * Gets ip_address
+     *
+     * @return string|null
+     */
+    public function getIpAddress()
+    {
+        return $this->container['ip_address'];
+    }
+
+    /**
+     * Sets ip_address
+     *
+     * @param string|null $ip_address ip_address
+     *
+     * @return self
+     */
+    public function setIpAddress($ip_address)
+    {
+        $this->container['ip_address'] = $ip_address;
+
+        return $this;
+    }
+
+    /**
+     * Gets location
+     *
+     * @return string|null
+     */
+    public function getLocation()
+    {
+        return $this->container['location'];
+    }
+
+    /**
+     * Sets location
+     *
+     * @param string|null $location \"New Brunswick, US\".
+     *
+     * @return self
+     */
+    public function setLocation($location)
+    {
+        $this->container['location'] = $location;
+
+        return $this;
+    }
+
+    /**
      * Gets created_at
      *
      * @return string|null
@@ -399,25 +690,25 @@ class ListAuthSessionsItem implements ModelInterface, ArrayAccess, \JsonSerializ
     }
 
     /**
-     * Gets last_used_at
+     * Gets last_active_at
      *
      * @return string|null
      */
-    public function getLastUsedAt()
+    public function getLastActiveAt()
     {
-        return $this->container['last_used_at'];
+        return $this->container['last_active_at'];
     }
 
     /**
-     * Sets last_used_at
+     * Sets last_active_at
      *
-     * @param string|null $last_used_at last_used_at
+     * @param string|null $last_active_at last_active_at
      *
      * @return self
      */
-    public function setLastUsedAt($last_used_at)
+    public function setLastActiveAt($last_active_at)
     {
-        $this->container['last_used_at'] = $last_used_at;
+        $this->container['last_active_at'] = $last_active_at;
 
         return $this;
     }
@@ -442,6 +733,78 @@ class ListAuthSessionsItem implements ModelInterface, ArrayAccess, \JsonSerializ
     public function setExpiresAt($expires_at)
     {
         $this->container['expires_at'] = $expires_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets is_current
+     *
+     * @return bool
+     */
+    public function getIsCurrent()
+    {
+        return $this->container['is_current'];
+    }
+
+    /**
+     * Sets is_current
+     *
+     * @param bool $is_current The session making the call (cookie or bearer: Atlas marks exactly one).
+     *
+     * @return self
+     */
+    public function setIsCurrent($is_current)
+    {
+        $this->container['is_current'] = $is_current;
+
+        return $this;
+    }
+
+    /**
+     * Gets signed_in_with
+     *
+     * @return string|null
+     */
+    public function getSignedInWith()
+    {
+        return $this->container['signed_in_with'];
+    }
+
+    /**
+     * Sets signed_in_with
+     *
+     * @param string|null $signed_in_with How it signed in: \"Google\", \"Password\", \"Passkey\"…; null for a session from before Atlas recorded it.
+     *
+     * @return self
+     */
+    public function setSignedInWith($signed_in_with)
+    {
+        $this->container['signed_in_with'] = $signed_in_with;
+
+        return $this;
+    }
+
+    /**
+     * Gets two_step
+     *
+     * @return bool
+     */
+    public function getTwoStep()
+    {
+        return $this->container['two_step'];
+    }
+
+    /**
+     * Sets two_step
+     *
+     * @param bool $two_step A second step was proven at sign-in (or by a later step-up).
+     *
+     * @return self
+     */
+    public function setTwoStep($two_step)
+    {
+        $this->container['two_step'] = $two_step;
 
         return $this;
     }

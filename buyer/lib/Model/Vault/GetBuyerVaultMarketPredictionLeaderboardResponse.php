@@ -188,9 +188,9 @@ class GetBuyerVaultMarketPredictionLeaderboardResponse implements ModelInterface
         return self::$openAPIModelName;
     }
 
+    const PERIOD_ALL = 'all';
     const PERIOD_WEEK = 'week';
     const PERIOD_MONTH = 'month';
-    const PERIOD_ALL = 'all';
     const METRIC_PNL = 'pnl';
     const METRIC_ACCURACY = 'accuracy';
     const METRIC_BRIER = 'brier';
@@ -205,9 +205,9 @@ class GetBuyerVaultMarketPredictionLeaderboardResponse implements ModelInterface
     public function getPeriodAllowableValues()
     {
         return [
+            self::PERIOD_ALL,
             self::PERIOD_WEEK,
             self::PERIOD_MONTH,
-            self::PERIOD_ALL,
         ];
     }
 

@@ -63,13 +63,13 @@ class CreateBulkBatchItemResponse implements ModelInterface, ArrayAccess, \JsonS
         'id' => 'string',
         'created_at' => '\DateTime',
         'status' => 'string',
+        'variant_id' => 'string',
         'quantity' => 'float',
         'condition' => 'string',
         'grading' => '\Crossly\Model\Bulk\CreateBulkBatchItemResponseGrading',
         'cost_basis_cents' => 'float',
         'title' => 'string',
         'listing_id' => 'string',
-        'variant_id' => 'string',
         'batch_id' => 'string',
         'error' => 'string',
         'position' => 'float',
@@ -105,13 +105,13 @@ class CreateBulkBatchItemResponse implements ModelInterface, ArrayAccess, \JsonS
         'id' => null,
         'created_at' => 'date-time',
         'status' => null,
+        'variant_id' => null,
         'quantity' => null,
         'condition' => null,
         'grading' => null,
         'cost_basis_cents' => null,
         'title' => null,
         'listing_id' => null,
-        'variant_id' => null,
         'batch_id' => null,
         'error' => null,
         'position' => null,
@@ -166,13 +166,13 @@ class CreateBulkBatchItemResponse implements ModelInterface, ArrayAccess, \JsonS
         'id' => 'id',
         'created_at' => 'createdAt',
         'status' => 'status',
+        'variant_id' => 'variantId',
         'quantity' => 'quantity',
         'condition' => 'condition',
         'grading' => 'grading',
         'cost_basis_cents' => 'costBasisCents',
         'title' => 'title',
         'listing_id' => 'listingId',
-        'variant_id' => 'variantId',
         'batch_id' => 'batchId',
         'error' => 'error',
         'position' => 'position',
@@ -206,13 +206,13 @@ class CreateBulkBatchItemResponse implements ModelInterface, ArrayAccess, \JsonS
         'id' => 'setId',
         'created_at' => 'setCreatedAt',
         'status' => 'setStatus',
+        'variant_id' => 'setVariantId',
         'quantity' => 'setQuantity',
         'condition' => 'setCondition',
         'grading' => 'setGrading',
         'cost_basis_cents' => 'setCostBasisCents',
         'title' => 'setTitle',
         'listing_id' => 'setListingId',
-        'variant_id' => 'setVariantId',
         'batch_id' => 'setBatchId',
         'error' => 'setError',
         'position' => 'setPosition',
@@ -246,13 +246,13 @@ class CreateBulkBatchItemResponse implements ModelInterface, ArrayAccess, \JsonS
         'id' => 'getId',
         'created_at' => 'getCreatedAt',
         'status' => 'getStatus',
+        'variant_id' => 'getVariantId',
         'quantity' => 'getQuantity',
         'condition' => 'getCondition',
         'grading' => 'getGrading',
         'cost_basis_cents' => 'getCostBasisCents',
         'title' => 'getTitle',
         'listing_id' => 'getListingId',
-        'variant_id' => 'getVariantId',
         'batch_id' => 'getBatchId',
         'error' => 'getError',
         'position' => 'getPosition',
@@ -337,13 +337,13 @@ class CreateBulkBatchItemResponse implements ModelInterface, ArrayAccess, \JsonS
         $this->container['id'] = $data['id'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
+        $this->container['variant_id'] = $data['variant_id'] ?? null;
         $this->container['quantity'] = $data['quantity'] ?? null;
         $this->container['condition'] = $data['condition'] ?? null;
         $this->container['grading'] = $data['grading'] ?? null;
         $this->container['cost_basis_cents'] = $data['cost_basis_cents'] ?? null;
         $this->container['title'] = $data['title'] ?? null;
         $this->container['listing_id'] = $data['listing_id'] ?? null;
-        $this->container['variant_id'] = $data['variant_id'] ?? null;
         $this->container['batch_id'] = $data['batch_id'] ?? null;
         $this->container['error'] = $data['error'] ?? null;
         $this->container['position'] = $data['position'] ?? null;
@@ -489,6 +489,30 @@ class CreateBulkBatchItemResponse implements ModelInterface, ArrayAccess, \JsonS
     }
 
     /**
+     * Gets variant_id
+     *
+     * @return string|null
+     */
+    public function getVariantId()
+    {
+        return $this->container['variant_id'];
+    }
+
+    /**
+     * Sets variant_id
+     *
+     * @param string|null $variant_id variant_id
+     *
+     * @return self
+     */
+    public function setVariantId($variant_id)
+    {
+        $this->container['variant_id'] = $variant_id;
+
+        return $this;
+    }
+
+    /**
      * Gets quantity
      *
      * @return float
@@ -628,30 +652,6 @@ class CreateBulkBatchItemResponse implements ModelInterface, ArrayAccess, \JsonS
     public function setListingId($listing_id)
     {
         $this->container['listing_id'] = $listing_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets variant_id
-     *
-     * @return string|null
-     */
-    public function getVariantId()
-    {
-        return $this->container['variant_id'];
-    }
-
-    /**
-     * Sets variant_id
-     *
-     * @param string|null $variant_id variant_id
-     *
-     * @return self
-     */
-    public function setVariantId($variant_id)
-    {
-        $this->container['variant_id'] = $variant_id;
 
         return $this;
     }

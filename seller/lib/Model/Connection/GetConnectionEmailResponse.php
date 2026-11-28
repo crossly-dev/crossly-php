@@ -60,9 +60,7 @@ class GetConnectionEmailResponse implements ModelInterface, ArrayAccess, \JsonSe
       * @var string[]
       */
     protected static $openAPITypes = [
-        'data' => '\Crossly\Model\Connection\GetConnectionEmailResponseData[]',
-        'imap' => '\Crossly\Model\Connection\GetConnectionEmailResponseData[]',
-        'oauth' => '\Crossly\Model\Connection\GetConnectionEmailResponseOauth[]'
+        'data' => '\Crossly\Model\Connection\GetConnectionEmailResponseData'
     ];
 
     /**
@@ -73,9 +71,7 @@ class GetConnectionEmailResponse implements ModelInterface, ArrayAccess, \JsonSe
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'data' => null,
-        'imap' => null,
-        'oauth' => null
+        'data' => null
     ];
 
     /**
@@ -105,9 +101,7 @@ class GetConnectionEmailResponse implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $attributeMap = [
-        'data' => 'data',
-        'imap' => 'imap',
-        'oauth' => 'oauth'
+        'data' => 'data'
     ];
 
     /**
@@ -116,9 +110,7 @@ class GetConnectionEmailResponse implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $setters = [
-        'data' => 'setData',
-        'imap' => 'setImap',
-        'oauth' => 'setOauth'
+        'data' => 'setData'
     ];
 
     /**
@@ -127,9 +119,7 @@ class GetConnectionEmailResponse implements ModelInterface, ArrayAccess, \JsonSe
      * @var string[]
      */
     protected static $getters = [
-        'data' => 'getData',
-        'imap' => 'getImap',
-        'oauth' => 'getOauth'
+        'data' => 'getData'
     ];
 
     /**
@@ -190,8 +180,6 @@ class GetConnectionEmailResponse implements ModelInterface, ArrayAccess, \JsonSe
     public function __construct(array $data = null)
     {
         $this->container['data'] = $data['data'] ?? null;
-        $this->container['imap'] = $data['imap'] ?? null;
-        $this->container['oauth'] = $data['oauth'] ?? null;
     }
 
     /**
@@ -205,12 +193,6 @@ class GetConnectionEmailResponse implements ModelInterface, ArrayAccess, \JsonSe
 
         if ($this->container['data'] === null) {
             $invalidProperties[] = "'data' can't be null";
-        }
-        if ($this->container['imap'] === null) {
-            $invalidProperties[] = "'imap' can't be null";
-        }
-        if ($this->container['oauth'] === null) {
-            $invalidProperties[] = "'oauth' can't be null";
         }
         return $invalidProperties;
     }
@@ -230,7 +212,7 @@ class GetConnectionEmailResponse implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Gets data
      *
-     * @return \Crossly\Model\Connection\GetConnectionEmailResponseData[]
+     * @return \Crossly\Model\Connection\GetConnectionEmailResponseData
      */
     public function getData()
     {
@@ -240,61 +222,13 @@ class GetConnectionEmailResponse implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets data
      *
-     * @param \Crossly\Model\Connection\GetConnectionEmailResponseData[] $data data
+     * @param \Crossly\Model\Connection\GetConnectionEmailResponseData $data data
      *
      * @return self
      */
     public function setData($data)
     {
         $this->container['data'] = $data;
-
-        return $this;
-    }
-
-    /**
-     * Gets imap
-     *
-     * @return \Crossly\Model\Connection\GetConnectionEmailResponseData[]
-     */
-    public function getImap()
-    {
-        return $this->container['imap'];
-    }
-
-    /**
-     * Sets imap
-     *
-     * @param \Crossly\Model\Connection\GetConnectionEmailResponseData[] $imap imap
-     *
-     * @return self
-     */
-    public function setImap($imap)
-    {
-        $this->container['imap'] = $imap;
-
-        return $this;
-    }
-
-    /**
-     * Gets oauth
-     *
-     * @return \Crossly\Model\Connection\GetConnectionEmailResponseOauth[]
-     */
-    public function getOauth()
-    {
-        return $this->container['oauth'];
-    }
-
-    /**
-     * Sets oauth
-     *
-     * @param \Crossly\Model\Connection\GetConnectionEmailResponseOauth[] $oauth oauth
-     *
-     * @return self
-     */
-    public function setOauth($oauth)
-    {
-        $this->container['oauth'] = $oauth;
 
         return $this;
     }

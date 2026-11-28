@@ -193,8 +193,8 @@ class ListWorldPropertyTrespassedItem implements ModelInterface, ArrayAccess, \J
         return self::$openAPIModelName;
     }
 
-    const SCOPE_PLACE = 'place';
     const SCOPE_OWNER = 'owner';
+    const SCOPE_PLACE = 'place';
 
     /**
      * Gets allowable values of the enum
@@ -204,8 +204,8 @@ class ListWorldPropertyTrespassedItem implements ModelInterface, ArrayAccess, \J
     public function getScopeAllowableValues()
     {
         return [
-            self::SCOPE_PLACE,
             self::SCOPE_OWNER,
+            self::SCOPE_PLACE,
         ];
     }
 

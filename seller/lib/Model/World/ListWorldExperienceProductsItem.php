@@ -244,8 +244,8 @@ class ListWorldExperienceProductsItem implements ModelInterface, ArrayAccess, \J
     }
 
     const KIND_PRODUCT = 'product';
-    const KIND_SUBSCRIPTION = 'subscription';
     const KIND_PASS = 'pass';
+    const KIND_SUBSCRIPTION = 'subscription';
     const KIND_PRIVATE_SERVER = 'private_server';
     const KIND_PAID_ACCESS = 'paid_access';
 
@@ -258,8 +258,8 @@ class ListWorldExperienceProductsItem implements ModelInterface, ArrayAccess, \J
     {
         return [
             self::KIND_PRODUCT,
-            self::KIND_SUBSCRIPTION,
             self::KIND_PASS,
+            self::KIND_SUBSCRIPTION,
             self::KIND_PRIVATE_SERVER,
             self::KIND_PAID_ACCESS,
         ];

@@ -186,8 +186,8 @@ class GetGameLeaderboardResponseDataWeek implements ModelInterface, ArrayAccess,
     const GAME_PRICE_GUESS = 'price_guess';
     const GAME_HUNT = 'hunt';
     const GAME_SPEED_TRADE = 'speed_trade';
-    const PERIOD_WEEK = 'week';
     const PERIOD_ALL = 'all';
+    const PERIOD_WEEK = 'week';
 
     /**
      * Gets allowable values of the enum
@@ -211,8 +211,8 @@ class GetGameLeaderboardResponseDataWeek implements ModelInterface, ArrayAccess,
     public function getPeriodAllowableValues()
     {
         return [
-            self::PERIOD_WEEK,
             self::PERIOD_ALL,
+            self::PERIOD_WEEK,
         ];
     }
 

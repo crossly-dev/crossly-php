@@ -16,7 +16,7 @@ Method | HTTP request | Description
 ## `createWorldExperienceBadge()`
 
 ```php
-createWorldExperienceBadge($experience_id): \Crossly\Model\World\CreateWorldExperienceBadgeResponse
+createWorldExperienceBadge($experience_id, $create_world_experience_badge_request): \Crossly\Model\World\CreateWorldExperienceBadgeResponse
 ```
 
 Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 = the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
@@ -39,9 +39,10 @@ $apiInstance = new Crossly\Api\WorldsBadgesApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_badge_request = new \Crossly\Model\World\CreateWorldExperienceBadgeRequest(); // \Crossly\Model\World\CreateWorldExperienceBadgeRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceBadge($experience_id);
+    $result = $apiInstance->createWorldExperienceBadge($experience_id, $create_world_experience_badge_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsBadgesApi->createWorldExperienceBadge: ', $e->getMessage(), PHP_EOL;
@@ -53,6 +54,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_badge_request** | **\Crossly\Model\World\CreateWorldExperienceBadgeRequest**|  | [optional]
 
 ### Return type
 
@@ -64,7 +66,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -298,7 +300,7 @@ Name | Type | Description  | Notes
 ## `updateWorldBadgeProfile()`
 
 ```php
-updateWorldBadgeProfile(): \Crossly\Model\World\UpdateWorldBadgeProfileResponse
+updateWorldBadgeProfile($update_world_badge_profile_request): \Crossly\Model\World\UpdateWorldBadgeProfileResponse
 ```
 
 Show (or hide) the game badges you hold on your person page. Off by default.
@@ -320,9 +322,10 @@ $apiInstance = new Crossly\Api\WorldsBadgesApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_world_badge_profile_request = new \Crossly\Model\World\UpdateWorldBadgeProfileRequest(); // \Crossly\Model\World\UpdateWorldBadgeProfileRequest
 
 try {
-    $result = $apiInstance->updateWorldBadgeProfile();
+    $result = $apiInstance->updateWorldBadgeProfile($update_world_badge_profile_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsBadgesApi->updateWorldBadgeProfile: ', $e->getMessage(), PHP_EOL;
@@ -331,7 +334,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_world_badge_profile_request** | **\Crossly\Model\World\UpdateWorldBadgeProfileRequest**|  | [optional]
 
 ### Return type
 
@@ -343,7 +348,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -352,7 +357,7 @@ This endpoint does not need any parameter.
 ## `updateWorldExperienceBadge()`
 
 ```php
-updateWorldExperienceBadge($experience_id, $badge_id): \Crossly\Model\World\CreateWorldExperienceBadgeResponse
+updateWorldExperienceBadge($experience_id, $badge_id, $update_world_experience_badge_request): \Crossly\Model\World\CreateWorldExperienceBadgeResponse
 ```
 
 Edit a badge: name, description, icon (null removes it), enabled. Badges are never deleted (players keep what they earned); turn one off to hide it and stop AwardBadge.
@@ -376,9 +381,10 @@ $apiInstance = new Crossly\Api\WorldsBadgesApi(
 );
 $experience_id = 'experience_id_example'; // string
 $badge_id = 'badge_id_example'; // string
+$update_world_experience_badge_request = new \Crossly\Model\World\UpdateWorldExperienceBadgeRequest(); // \Crossly\Model\World\UpdateWorldExperienceBadgeRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceBadge($experience_id, $badge_id);
+    $result = $apiInstance->updateWorldExperienceBadge($experience_id, $badge_id, $update_world_experience_badge_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsBadgesApi->updateWorldExperienceBadge: ', $e->getMessage(), PHP_EOL;
@@ -391,6 +397,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **badge_id** | **string**|  |
+ **update_world_experience_badge_request** | **\Crossly\Model\World\UpdateWorldExperienceBadgeRequest**|  | [optional]
 
 ### Return type
 
@@ -402,7 +409,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

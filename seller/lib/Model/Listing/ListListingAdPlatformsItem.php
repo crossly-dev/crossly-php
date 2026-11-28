@@ -198,8 +198,8 @@ class ListListingAdPlatformsItem implements ModelInterface, ArrayAccess, \JsonSe
         return self::$openAPIModelName;
     }
 
-    const TRACK_COOKIE = 'cookie';
     const TRACK_API = 'api';
+    const TRACK_COOKIE = 'cookie';
     const TRACK_NATIVE = 'native';
 
     /**
@@ -210,8 +210,8 @@ class ListListingAdPlatformsItem implements ModelInterface, ArrayAccess, \JsonSe
     public function getTrackAllowableValues()
     {
         return [
-            self::TRACK_COOKIE,
             self::TRACK_API,
+            self::TRACK_COOKIE,
             self::TRACK_NATIVE,
         ];
     }

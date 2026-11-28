@@ -284,8 +284,8 @@ class ListWorldDecorCatalogueItem implements ModelInterface, ArrayAccess, \JsonS
     }
 
     const SURFACE_HOME = 'home';
-    const SURFACE_STREET = 'street';
     const SURFACE_SHOP = 'shop';
+    const SURFACE_STREET = 'street';
     const SURFACE_AVATAR = 'avatar';
     const SURFACE_STALL = 'stall';
 
@@ -298,8 +298,8 @@ class ListWorldDecorCatalogueItem implements ModelInterface, ArrayAccess, \JsonS
     {
         return [
             self::SURFACE_HOME,
-            self::SURFACE_STREET,
             self::SURFACE_SHOP,
+            self::SURFACE_STREET,
             self::SURFACE_AVATAR,
             self::SURFACE_STALL,
         ];

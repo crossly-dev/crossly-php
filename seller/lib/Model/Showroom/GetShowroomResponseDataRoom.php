@@ -184,9 +184,9 @@ class GetShowroomResponseDataRoom implements ModelInterface, ArrayAccess, \JsonS
     }
 
     const SIZE_AUTO = 'auto';
+    const SIZE_COMPACT = 'compact';
     const SIZE_STANDARD = 'standard';
     const SIZE_LARGE = 'large';
-    const SIZE_COMPACT = 'compact';
     const SIZE_FLAGSHIP = 'flagship';
 
     /**
@@ -198,9 +198,9 @@ class GetShowroomResponseDataRoom implements ModelInterface, ArrayAccess, \JsonS
     {
         return [
             self::SIZE_AUTO,
+            self::SIZE_COMPACT,
             self::SIZE_STANDARD,
             self::SIZE_LARGE,
-            self::SIZE_COMPACT,
             self::SIZE_FLAGSHIP,
         ];
     }

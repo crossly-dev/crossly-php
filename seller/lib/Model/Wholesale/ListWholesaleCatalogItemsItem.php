@@ -243,8 +243,8 @@ class ListWholesaleCatalogItemsItem implements ModelInterface, ArrayAccess, \Jso
         return self::$openAPIModelName;
     }
 
-    const SOURCE_VAULT = 'vault';
     const SOURCE_LISTING = 'listing';
+    const SOURCE_VAULT = 'vault';
 
     /**
      * Gets allowable values of the enum
@@ -254,8 +254,8 @@ class ListWholesaleCatalogItemsItem implements ModelInterface, ArrayAccess, \Jso
     public function getSourceAllowableValues()
     {
         return [
-            self::SOURCE_VAULT,
             self::SOURCE_LISTING,
+            self::SOURCE_VAULT,
         ];
     }
 

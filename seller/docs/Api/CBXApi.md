@@ -74,7 +74,7 @@ Method | HTTP request | Description
 ## `createCbxAccrual()`
 
 ```php
-createCbxAccrual(): \Crossly\Model\Cbx\CreateCbxAccrualResponse
+createCbxAccrual($create_cbx_accrual_request): \Crossly\Model\Cbx\CreateCbxAccrualResponse
 ```
 
 Record cashback a user earned, in cents.
@@ -98,9 +98,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_accrual_request = new \Crossly\Model\Cbx\CreateCbxAccrualRequest(); // \Crossly\Model\Cbx\CreateCbxAccrualRequest
 
 try {
-    $result = $apiInstance->createCbxAccrual();
+    $result = $apiInstance->createCbxAccrual($create_cbx_accrual_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxAccrual: ', $e->getMessage(), PHP_EOL;
@@ -109,7 +110,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_accrual_request** | **\Crossly\Model\Cbx\CreateCbxAccrualRequest**|  |
 
 ### Return type
 
@@ -121,7 +124,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -130,7 +133,7 @@ This endpoint does not need any parameter.
 ## `createCbxAccrualPurchase()`
 
 ```php
-createCbxAccrualPurchase(): \Crossly\Model\Cbx\CreateCbxAccrualPurchaseResponse
+createCbxAccrualPurchase($create_cbx_accrual_purchase_request): \Crossly\Model\Cbx\CreateCbxAccrualPurchaseResponse
 ```
 
 Accrue cashback for an order at the resolved rate.
@@ -154,9 +157,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_accrual_purchase_request = new \Crossly\Model\Cbx\CreateCbxAccrualPurchaseRequest(); // \Crossly\Model\Cbx\CreateCbxAccrualPurchaseRequest
 
 try {
-    $result = $apiInstance->createCbxAccrualPurchase();
+    $result = $apiInstance->createCbxAccrualPurchase($create_cbx_accrual_purchase_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxAccrualPurchase: ', $e->getMessage(), PHP_EOL;
@@ -165,7 +169,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_accrual_purchase_request** | **\Crossly\Model\Cbx\CreateCbxAccrualPurchaseRequest**|  |
 
 ### Return type
 
@@ -177,7 +183,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -186,7 +192,7 @@ This endpoint does not need any parameter.
 ## `createCbxAccrualReverse()`
 
 ```php
-createCbxAccrualReverse($accrual_id): \Crossly\Model\Cbx\CreateCbxSpendReverseResponse
+createCbxAccrualReverse($accrual_id, $reason_request): \Crossly\Model\Cbx\CreateCbxSpendReverseResponse
 ```
 
 Claw back a pending accrual — a refund, a cancellation, fraud.
@@ -211,9 +217,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     $config
 );
 $accrual_id = 'accrual_id_example'; // string
+$reason_request = new \Crossly\Model\Common\ReasonRequest(); // \Crossly\Model\Common\ReasonRequest
 
 try {
-    $result = $apiInstance->createCbxAccrualReverse($accrual_id);
+    $result = $apiInstance->createCbxAccrualReverse($accrual_id, $reason_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxAccrualReverse: ', $e->getMessage(), PHP_EOL;
@@ -225,6 +232,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **accrual_id** | **string**|  |
+ **reason_request** | **\Crossly\Model\Common\ReasonRequest**|  |
 
 ### Return type
 
@@ -236,7 +244,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -245,7 +253,7 @@ Name | Type | Description  | Notes
 ## `createCbxAdCreditPurchase()`
 
 ```php
-createCbxAdCreditPurchase(): \Crossly\Model\Cbx\CreateCbxAdCreditPurchaseResponse
+createCbxAdCreditPurchase($create_cbx_ad_credit_purchase_request): \Crossly\Model\Cbx\CreateCbxAdCreditPurchaseResponse
 ```
 
 Claim ad credit against a CBX transfer you sent.
@@ -269,9 +277,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_ad_credit_purchase_request = new \Crossly\Model\Cbx\CreateCbxAdCreditPurchaseRequest(); // \Crossly\Model\Cbx\CreateCbxAdCreditPurchaseRequest
 
 try {
-    $result = $apiInstance->createCbxAdCreditPurchase();
+    $result = $apiInstance->createCbxAdCreditPurchase($create_cbx_ad_credit_purchase_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxAdCreditPurchase: ', $e->getMessage(), PHP_EOL;
@@ -280,7 +289,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_ad_credit_purchase_request** | **\Crossly\Model\Cbx\CreateCbxAdCreditPurchaseRequest**|  |
 
 ### Return type
 
@@ -292,7 +303,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -301,7 +312,7 @@ This endpoint does not need any parameter.
 ## `createCbxAdCreditQuote()`
 
 ```php
-createCbxAdCreditQuote(): \Crossly\Model\Cbx\CreateCbxAdCreditQuoteResponse
+createCbxAdCreditQuote($create_cbx_subject_stake_request): \Crossly\Model\Cbx\CreateCbxAdCreditQuoteResponse
 ```
 
 What a given number of tokens buys in ad credit.
@@ -325,9 +336,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_subject_stake_request = new \Crossly\Model\Cbx\CreateCbxSubjectStakeRequest(); // \Crossly\Model\Cbx\CreateCbxSubjectStakeRequest
 
 try {
-    $result = $apiInstance->createCbxAdCreditQuote();
+    $result = $apiInstance->createCbxAdCreditQuote($create_cbx_subject_stake_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxAdCreditQuote: ', $e->getMessage(), PHP_EOL;
@@ -336,7 +348,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_subject_stake_request** | **\Crossly\Model\Cbx\CreateCbxSubjectStakeRequest**|  |
 
 ### Return type
 
@@ -348,7 +362,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -357,7 +371,7 @@ This endpoint does not need any parameter.
 ## `createCbxAdCreditSpend()`
 
 ```php
-createCbxAdCreditSpend(): \Crossly\Model\Cbx\CreateCbxAdCreditSpendResponse
+createCbxAdCreditSpend($create_cbx_ad_credit_spend_request): \Crossly\Model\Cbx\CreateCbxAdCreditSpendResponse
 ```
 
 Consume credit for a billing period.
@@ -381,9 +395,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_ad_credit_spend_request = new \Crossly\Model\Cbx\CreateCbxAdCreditSpendRequest(); // \Crossly\Model\Cbx\CreateCbxAdCreditSpendRequest
 
 try {
-    $result = $apiInstance->createCbxAdCreditSpend();
+    $result = $apiInstance->createCbxAdCreditSpend($create_cbx_ad_credit_spend_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxAdCreditSpend: ', $e->getMessage(), PHP_EOL;
@@ -392,7 +407,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_ad_credit_spend_request** | **\Crossly\Model\Cbx\CreateCbxAdCreditSpendRequest**|  |
 
 ### Return type
 
@@ -404,7 +421,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -413,7 +430,7 @@ This endpoint does not need any parameter.
 ## `createCbxBoost()`
 
 ```php
-createCbxBoost(): \Crossly\Model\Cbx\CreateCbxBoostResponse
+createCbxBoost($create_cbx_boost_request): \Crossly\Model\Cbx\CreateCbxBoostResponse
 ```
 
 Fund elevated cashback on matching items.
@@ -437,9 +454,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_boost_request = new \Crossly\Model\Cbx\CreateCbxBoostRequest(); // \Crossly\Model\Cbx\CreateCbxBoostRequest
 
 try {
-    $result = $apiInstance->createCbxBoost();
+    $result = $apiInstance->createCbxBoost($create_cbx_boost_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxBoost: ', $e->getMessage(), PHP_EOL;
@@ -448,7 +466,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_boost_request** | **\Crossly\Model\Cbx\CreateCbxBoostRequest**|  |
 
 ### Return type
 
@@ -460,7 +480,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -528,7 +548,7 @@ Name | Type | Description  | Notes
 ## `createCbxCampaign()`
 
 ```php
-createCbxCampaign(): \Crossly\Model\Cbx\CreateCbxCampaignResponse
+createCbxCampaign($create_cbx_campaign_request): \Crossly\Model\Cbx\CreateCbxCampaignResponse
 ```
 
 Create a campaign in draft.
@@ -552,9 +572,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_campaign_request = new \Crossly\Model\Cbx\CreateCbxCampaignRequest(); // \Crossly\Model\Cbx\CreateCbxCampaignRequest
 
 try {
-    $result = $apiInstance->createCbxCampaign();
+    $result = $apiInstance->createCbxCampaign($create_cbx_campaign_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxCampaign: ', $e->getMessage(), PHP_EOL;
@@ -563,7 +584,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_campaign_request** | **\Crossly\Model\Cbx\CreateCbxCampaignRequest**|  |
 
 ### Return type
 
@@ -575,7 +598,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -641,7 +664,7 @@ Name | Type | Description  | Notes
 ## `createCbxCampaignExecuteByCampaignId()`
 
 ```php
-createCbxCampaignExecuteByCampaignId($campaign_id): \Crossly\Model\Cbx\CreateCbxCampaignExecuteByCampaignIdResponse
+createCbxCampaignExecuteByCampaignId($campaign_id, $create_cbx_campaign_execute_by_campaign_id_request): \Crossly\Model\Cbx\CreateCbxCampaignExecuteByCampaignIdResponse
 ```
 
 Pay an approved campaign.
@@ -666,9 +689,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     $config
 );
 $campaign_id = 'campaign_id_example'; // string
+$create_cbx_campaign_execute_by_campaign_id_request = new \Crossly\Model\Cbx\CreateCbxCampaignExecuteByCampaignIdRequest(); // \Crossly\Model\Cbx\CreateCbxCampaignExecuteByCampaignIdRequest
 
 try {
-    $result = $apiInstance->createCbxCampaignExecuteByCampaignId($campaign_id);
+    $result = $apiInstance->createCbxCampaignExecuteByCampaignId($campaign_id, $create_cbx_campaign_execute_by_campaign_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxCampaignExecuteByCampaignId: ', $e->getMessage(), PHP_EOL;
@@ -680,6 +704,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **campaign_id** | **string**|  |
+ **create_cbx_campaign_execute_by_campaign_id_request** | **\Crossly\Model\Cbx\CreateCbxCampaignExecuteByCampaignIdRequest**|  |
 
 ### Return type
 
@@ -691,7 +716,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -759,7 +784,7 @@ Name | Type | Description  | Notes
 ## `createCbxClaim()`
 
 ```php
-createCbxClaim(): \Crossly\Model\Cbx\CreateCbxClaimResponse
+createCbxClaim($create_cbx_claim_request): \Crossly\Model\Cbx\CreateCbxClaimResponse
 ```
 
 Reserve a claim. Debits the balance and queues the transfer.
@@ -783,9 +808,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_claim_request = new \Crossly\Model\Cbx\CreateCbxClaimRequest(); // \Crossly\Model\Cbx\CreateCbxClaimRequest
 
 try {
-    $result = $apiInstance->createCbxClaim();
+    $result = $apiInstance->createCbxClaim($create_cbx_claim_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxClaim: ', $e->getMessage(), PHP_EOL;
@@ -794,7 +820,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_claim_request** | **\Crossly\Model\Cbx\CreateCbxClaimRequest**|  |
 
 ### Return type
 
@@ -806,7 +834,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -815,7 +843,7 @@ This endpoint does not need any parameter.
 ## `createCbxClaimQuote()`
 
 ```php
-createCbxClaimQuote(): \Crossly\Model\Cbx\CreateCbxClaimQuoteResponse
+createCbxClaimQuote($create_cbx_claim_quote_request): \Crossly\Model\Cbx\CreateCbxClaimQuoteResponse
 ```
 
 What a claim would cost, without committing to it.
@@ -839,9 +867,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_claim_quote_request = new \Crossly\Model\Cbx\CreateCbxClaimQuoteRequest(); // \Crossly\Model\Cbx\CreateCbxClaimQuoteRequest
 
 try {
-    $result = $apiInstance->createCbxClaimQuote();
+    $result = $apiInstance->createCbxClaimQuote($create_cbx_claim_quote_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxClaimQuote: ', $e->getMessage(), PHP_EOL;
@@ -850,7 +879,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_claim_quote_request** | **\Crossly\Model\Cbx\CreateCbxClaimQuoteRequest**|  |
 
 ### Return type
 
@@ -862,7 +893,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -930,7 +961,7 @@ Name | Type | Description  | Notes
 ## `createCbxCreditDraw()`
 
 ```php
-createCbxCreditDraw(): \Crossly\Model\Cbx\CreateCbxCreditDrawResponse
+createCbxCreditDraw($create_cbx_credit_draw_request): \Crossly\Model\Cbx\CreateCbxCreditDrawResponse
 ```
 
 Draw against a line, receiving grant credit.
@@ -954,9 +985,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_credit_draw_request = new \Crossly\Model\Cbx\CreateCbxCreditDrawRequest(); // \Crossly\Model\Cbx\CreateCbxCreditDrawRequest
 
 try {
-    $result = $apiInstance->createCbxCreditDraw();
+    $result = $apiInstance->createCbxCreditDraw($create_cbx_credit_draw_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxCreditDraw: ', $e->getMessage(), PHP_EOL;
@@ -965,7 +997,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_credit_draw_request** | **\Crossly\Model\Cbx\CreateCbxCreditDrawRequest**|  |
 
 ### Return type
 
@@ -977,7 +1011,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -986,7 +1020,7 @@ This endpoint does not need any parameter.
 ## `createCbxCreditFreeze()`
 
 ```php
-createCbxCreditFreeze(): \Crossly\Model\Cbx\CreateCbxCreditFreezeResponse
+createCbxCreditFreeze($create_cbx_credit_freeze_request): \Crossly\Model\Cbx\CreateCbxCreditFreezeResponse
 ```
 
 Stop new draws. Leaves the drawn balance on its terms.
@@ -1010,9 +1044,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_credit_freeze_request = new \Crossly\Model\Cbx\CreateCbxCreditFreezeRequest(); // \Crossly\Model\Cbx\CreateCbxCreditFreezeRequest
 
 try {
-    $result = $apiInstance->createCbxCreditFreeze();
+    $result = $apiInstance->createCbxCreditFreeze($create_cbx_credit_freeze_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxCreditFreeze: ', $e->getMessage(), PHP_EOL;
@@ -1021,7 +1056,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_credit_freeze_request** | **\Crossly\Model\Cbx\CreateCbxCreditFreezeRequest**|  |
 
 ### Return type
 
@@ -1033,7 +1070,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1098,7 +1135,7 @@ This endpoint does not need any parameter.
 ## `createCbxCreditRepay()`
 
 ```php
-createCbxCreditRepay(): \Crossly\Model\Cbx\CreateCbxCreditRepayResponse
+createCbxCreditRepay($create_cbx_credit_repay_request): \Crossly\Model\Cbx\CreateCbxCreditRepayResponse
 ```
 
 Apply a repayment to a line.
@@ -1122,9 +1159,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_credit_repay_request = new \Crossly\Model\Cbx\CreateCbxCreditRepayRequest(); // \Crossly\Model\Cbx\CreateCbxCreditRepayRequest
 
 try {
-    $result = $apiInstance->createCbxCreditRepay();
+    $result = $apiInstance->createCbxCreditRepay($create_cbx_credit_repay_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxCreditRepay: ', $e->getMessage(), PHP_EOL;
@@ -1133,7 +1171,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_credit_repay_request** | **\Crossly\Model\Cbx\CreateCbxCreditRepayRequest**|  |
 
 ### Return type
 
@@ -1145,7 +1185,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1154,7 +1194,7 @@ This endpoint does not need any parameter.
 ## `createCbxDisbursementRule()`
 
 ```php
-createCbxDisbursementRule(): \Crossly\Model\Cbx\CreateCbxDisbursementRuleResponse
+createCbxDisbursementRule($create_cbx_disbursement_rule_request): \Crossly\Model\Cbx\CreateCbxDisbursementRuleResponse
 ```
 
 Fire a distribution when the events pool crosses a threshold.
@@ -1178,9 +1218,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_disbursement_rule_request = new \Crossly\Model\Cbx\CreateCbxDisbursementRuleRequest(); // \Crossly\Model\Cbx\CreateCbxDisbursementRuleRequest
 
 try {
-    $result = $apiInstance->createCbxDisbursementRule();
+    $result = $apiInstance->createCbxDisbursementRule($create_cbx_disbursement_rule_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxDisbursementRule: ', $e->getMessage(), PHP_EOL;
@@ -1189,7 +1230,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_disbursement_rule_request** | **\Crossly\Model\Cbx\CreateCbxDisbursementRuleRequest**|  |
 
 ### Return type
 
@@ -1201,7 +1244,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1326,7 +1369,7 @@ Name | Type | Description  | Notes
 ## `createCbxEarnTier()`
 
 ```php
-createCbxEarnTier(): \Crossly\Model\Cbx\CreateCbxEarnTierResponse
+createCbxEarnTier($create_cbx_earn_tier_request): \Crossly\Model\Cbx\CreateCbxEarnTierResponse
 ```
 
 Define an earn term.
@@ -1350,9 +1393,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_earn_tier_request = new \Crossly\Model\Cbx\CreateCbxEarnTierRequest(); // \Crossly\Model\Cbx\CreateCbxEarnTierRequest
 
 try {
-    $result = $apiInstance->createCbxEarnTier();
+    $result = $apiInstance->createCbxEarnTier($create_cbx_earn_tier_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxEarnTier: ', $e->getMessage(), PHP_EOL;
@@ -1361,7 +1405,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_earn_tier_request** | **\Crossly\Model\Cbx\CreateCbxEarnTierRequest**|  |
 
 ### Return type
 
@@ -1373,7 +1419,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1382,7 +1428,7 @@ This endpoint does not need any parameter.
 ## `createCbxRateQuote()`
 
 ```php
-createCbxRateQuote(): \Crossly\Model\Cbx\CreateCbxRateQuoteResponse
+createCbxRateQuote($create_cbx_rate_quote_request): \Crossly\Model\Cbx\CreateCbxRateQuoteResponse
 ```
 
 What would this order earn, and why.
@@ -1406,9 +1452,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_rate_quote_request = new \Crossly\Model\Cbx\CreateCbxRateQuoteRequest(); // \Crossly\Model\Cbx\CreateCbxRateQuoteRequest
 
 try {
-    $result = $apiInstance->createCbxRateQuote();
+    $result = $apiInstance->createCbxRateQuote($create_cbx_rate_quote_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxRateQuote: ', $e->getMessage(), PHP_EOL;
@@ -1417,7 +1464,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_rate_quote_request** | **\Crossly\Model\Cbx\CreateCbxRateQuoteRequest**|  |
 
 ### Return type
 
@@ -1429,7 +1478,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1438,7 +1487,7 @@ This endpoint does not need any parameter.
 ## `createCbxRedemption()`
 
 ```php
-createCbxRedemption(): \Crossly\Model\Cbx\CreateCbxRedemptionResponse
+createCbxRedemption($create_cbx_redemption_request): \Crossly\Model\Cbx\CreateCbxRedemptionResponse
 ```
 
 Pay for a service in CBX.
@@ -1462,9 +1511,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_redemption_request = new \Crossly\Model\Cbx\CreateCbxRedemptionRequest(); // \Crossly\Model\Cbx\CreateCbxRedemptionRequest
 
 try {
-    $result = $apiInstance->createCbxRedemption();
+    $result = $apiInstance->createCbxRedemption($create_cbx_redemption_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxRedemption: ', $e->getMessage(), PHP_EOL;
@@ -1473,7 +1523,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_redemption_request** | **\Crossly\Model\Cbx\CreateCbxRedemptionRequest**|  |
 
 ### Return type
 
@@ -1485,7 +1537,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1494,7 +1546,7 @@ This endpoint does not need any parameter.
 ## `createCbxRedemptionQuote()`
 
 ```php
-createCbxRedemptionQuote(): \Crossly\Model\Cbx\CreateCbxRedemptionQuoteResponse
+createCbxRedemptionQuote($create_cbx_redemption_quote_request): \Crossly\Model\Cbx\CreateCbxRedemptionQuoteResponse
 ```
 
 What a service costs in tokens right now.
@@ -1518,9 +1570,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_redemption_quote_request = new \Crossly\Model\Cbx\CreateCbxRedemptionQuoteRequest(); // \Crossly\Model\Cbx\CreateCbxRedemptionQuoteRequest
 
 try {
-    $result = $apiInstance->createCbxRedemptionQuote();
+    $result = $apiInstance->createCbxRedemptionQuote($create_cbx_redemption_quote_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxRedemptionQuote: ', $e->getMessage(), PHP_EOL;
@@ -1529,7 +1582,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_redemption_quote_request** | **\Crossly\Model\Cbx\CreateCbxRedemptionQuoteRequest**|  |
 
 ### Return type
 
@@ -1541,7 +1596,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1550,7 +1605,7 @@ This endpoint does not need any parameter.
 ## `createCbxReserve()`
 
 ```php
-createCbxReserve(): \Crossly\Model\Cbx\CreateCbxReserveResponse
+createCbxReserve($create_cbx_reserve_request): \Crossly\Model\Cbx\CreateCbxReserveResponse
 ```
 
 Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
@@ -1572,9 +1627,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_reserve_request = new \Crossly\Model\Cbx\CreateCbxReserveRequest(); // \Crossly\Model\Cbx\CreateCbxReserveRequest
 
 try {
-    $result = $apiInstance->createCbxReserve();
+    $result = $apiInstance->createCbxReserve($create_cbx_reserve_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxReserve: ', $e->getMessage(), PHP_EOL;
@@ -1583,7 +1639,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_reserve_request** | **\Crossly\Model\Cbx\CreateCbxReserveRequest**|  |
 
 ### Return type
 
@@ -1595,7 +1653,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1604,7 +1662,7 @@ This endpoint does not need any parameter.
 ## `createCbxRevenueSweep()`
 
 ```php
-createCbxRevenueSweep(): \Crossly\Model\Cbx\CreateCbxRevenueSweepResponse
+createCbxRevenueSweep($create_cbx_revenue_sweep_request): \Crossly\Model\Cbx\CreateCbxRevenueSweepResponse
 ```
 
 Move accrued revenue from the reserve to your revenue wallet.
@@ -1628,9 +1686,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_revenue_sweep_request = new \Crossly\Model\Cbx\CreateCbxRevenueSweepRequest(); // \Crossly\Model\Cbx\CreateCbxRevenueSweepRequest
 
 try {
-    $result = $apiInstance->createCbxRevenueSweep();
+    $result = $apiInstance->createCbxRevenueSweep($create_cbx_revenue_sweep_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxRevenueSweep: ', $e->getMessage(), PHP_EOL;
@@ -1639,7 +1698,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_revenue_sweep_request** | **\Crossly\Model\Cbx\CreateCbxRevenueSweepRequest**|  | [optional]
 
 ### Return type
 
@@ -1651,7 +1712,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1660,7 +1721,7 @@ This endpoint does not need any parameter.
 ## `createCbxSpend()`
 
 ```php
-createCbxSpend(): \Crossly\Model\Cbx\CreateCbxSpendResponse
+createCbxSpend($create_cbx_spend_request): \Crossly\Model\Cbx\CreateCbxSpendResponse
 ```
 
 Redeem a user's CBX against an order.
@@ -1684,9 +1745,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_spend_request = new \Crossly\Model\Cbx\CreateCbxSpendRequest(); // \Crossly\Model\Cbx\CreateCbxSpendRequest
 
 try {
-    $result = $apiInstance->createCbxSpend();
+    $result = $apiInstance->createCbxSpend($create_cbx_spend_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxSpend: ', $e->getMessage(), PHP_EOL;
@@ -1695,7 +1757,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_spend_request** | **\Crossly\Model\Cbx\CreateCbxSpendRequest**|  |
 
 ### Return type
 
@@ -1707,7 +1771,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1716,7 +1780,7 @@ This endpoint does not need any parameter.
 ## `createCbxSpendReverse()`
 
 ```php
-createCbxSpendReverse($external_id): \Crossly\Model\Cbx\CreateCbxSpendReverseResponse
+createCbxSpendReverse($external_id, $reason_request): \Crossly\Model\Cbx\CreateCbxSpendReverseResponse
 ```
 
 Refund a spend — give the tokens back and claw the skim back.
@@ -1741,9 +1805,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     $config
 );
 $external_id = 'external_id_example'; // string
+$reason_request = new \Crossly\Model\Common\ReasonRequest(); // \Crossly\Model\Common\ReasonRequest
 
 try {
-    $result = $apiInstance->createCbxSpendReverse($external_id);
+    $result = $apiInstance->createCbxSpendReverse($external_id, $reason_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxSpendReverse: ', $e->getMessage(), PHP_EOL;
@@ -1755,6 +1820,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **external_id** | **string**|  |
+ **reason_request** | **\Crossly\Model\Common\ReasonRequest**|  |
 
 ### Return type
 
@@ -1766,7 +1832,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1775,7 +1841,7 @@ Name | Type | Description  | Notes
 ## `createCbxStakeTier()`
 
 ```php
-createCbxStakeTier(): \Crossly\Model\Cbx\CreateCbxStakeTierResponse
+createCbxStakeTier($create_cbx_stake_tier_request): \Crossly\Model\Cbx\CreateCbxStakeTierResponse
 ```
 
 Define a staking tier.
@@ -1799,9 +1865,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_stake_tier_request = new \Crossly\Model\Cbx\CreateCbxStakeTierRequest(); // \Crossly\Model\Cbx\CreateCbxStakeTierRequest
 
 try {
-    $result = $apiInstance->createCbxStakeTier();
+    $result = $apiInstance->createCbxStakeTier($create_cbx_stake_tier_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxStakeTier: ', $e->getMessage(), PHP_EOL;
@@ -1810,7 +1877,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_stake_tier_request** | **\Crossly\Model\Cbx\CreateCbxStakeTierRequest**|  |
 
 ### Return type
 
@@ -1822,7 +1891,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1831,7 +1900,7 @@ This endpoint does not need any parameter.
 ## `createCbxSubject()`
 
 ```php
-createCbxSubject(): \Crossly\Model\Cbx\CreateCbxSubjectResponse
+createCbxSubject($create_cbx_subject_request): \Crossly\Model\Cbx\CreateCbxSubjectResponse
 ```
 
 Map one of your user ids to a CBX subject.
@@ -1855,9 +1924,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_subject_request = new \Crossly\Model\Cbx\CreateCbxSubjectRequest(); // \Crossly\Model\Cbx\CreateCbxSubjectRequest
 
 try {
-    $result = $apiInstance->createCbxSubject();
+    $result = $apiInstance->createCbxSubject($create_cbx_subject_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxSubject: ', $e->getMessage(), PHP_EOL;
@@ -1866,7 +1936,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_subject_request** | **\Crossly\Model\Cbx\CreateCbxSubjectRequest**|  |
 
 ### Return type
 
@@ -1878,7 +1950,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1887,7 +1959,7 @@ This endpoint does not need any parameter.
 ## `createCbxSubjectGrant()`
 
 ```php
-createCbxSubjectGrant($subject_id): \Crossly\Model\Cbx\CreateCbxSubjectGrantResponse
+createCbxSubjectGrant($subject_id, $create_cbx_subject_grant_request): \Crossly\Model\Cbx\CreateCbxSubjectGrantResponse
 ```
 
 Issue grant credit — in-platform, non-withdrawable.
@@ -1912,9 +1984,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     $config
 );
 $subject_id = 'subject_id_example'; // string
+$create_cbx_subject_grant_request = new \Crossly\Model\Cbx\CreateCbxSubjectGrantRequest(); // \Crossly\Model\Cbx\CreateCbxSubjectGrantRequest
 
 try {
-    $result = $apiInstance->createCbxSubjectGrant($subject_id);
+    $result = $apiInstance->createCbxSubjectGrant($subject_id, $create_cbx_subject_grant_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxSubjectGrant: ', $e->getMessage(), PHP_EOL;
@@ -1926,6 +1999,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subject_id** | **string**|  |
+ **create_cbx_subject_grant_request** | **\Crossly\Model\Cbx\CreateCbxSubjectGrantRequest**|  |
 
 ### Return type
 
@@ -1937,7 +2011,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1946,7 +2020,7 @@ Name | Type | Description  | Notes
 ## `createCbxSubjectSpendPlan()`
 
 ```php
-createCbxSubjectSpendPlan($subject_id): \Crossly\Model\Cbx\CreateCbxSubjectSpendPlanResponse
+createCbxSubjectSpendPlan($subject_id, $create_cbx_subject_spend_plan_request): \Crossly\Model\Cbx\CreateCbxSubjectSpendPlanResponse
 ```
 
 Which balances would pay for a spend, and in what order.
@@ -1971,9 +2045,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     $config
 );
 $subject_id = 'subject_id_example'; // string
+$create_cbx_subject_spend_plan_request = new \Crossly\Model\Cbx\CreateCbxSubjectSpendPlanRequest(); // \Crossly\Model\Cbx\CreateCbxSubjectSpendPlanRequest
 
 try {
-    $result = $apiInstance->createCbxSubjectSpendPlan($subject_id);
+    $result = $apiInstance->createCbxSubjectSpendPlan($subject_id, $create_cbx_subject_spend_plan_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxSubjectSpendPlan: ', $e->getMessage(), PHP_EOL;
@@ -1985,6 +2060,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subject_id** | **string**|  |
+ **create_cbx_subject_spend_plan_request** | **\Crossly\Model\Cbx\CreateCbxSubjectSpendPlanRequest**|  |
 
 ### Return type
 
@@ -1996,7 +2072,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2005,7 +2081,7 @@ Name | Type | Description  | Notes
 ## `createCbxSubjectStake()`
 
 ```php
-createCbxSubjectStake($subject_id): \Crossly\Model\Cbx\CreateCbxSubjectStakeResponse
+createCbxSubjectStake($subject_id, $create_cbx_subject_stake_request): \Crossly\Model\Cbx\CreateCbxSubjectStakeResponse
 ```
 
 Lock a subject's tokens for a tier.
@@ -2030,9 +2106,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     $config
 );
 $subject_id = 'subject_id_example'; // string
+$create_cbx_subject_stake_request = new \Crossly\Model\Cbx\CreateCbxSubjectStakeRequest(); // \Crossly\Model\Cbx\CreateCbxSubjectStakeRequest
 
 try {
-    $result = $apiInstance->createCbxSubjectStake($subject_id);
+    $result = $apiInstance->createCbxSubjectStake($subject_id, $create_cbx_subject_stake_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxSubjectStake: ', $e->getMessage(), PHP_EOL;
@@ -2044,6 +2121,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subject_id** | **string**|  |
+ **create_cbx_subject_stake_request** | **\Crossly\Model\Cbx\CreateCbxSubjectStakeRequest**|  |
 
 ### Return type
 
@@ -2055,7 +2133,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2123,7 +2201,7 @@ Name | Type | Description  | Notes
 ## `createCbxWalletChallenge()`
 
 ```php
-createCbxWalletChallenge(): \Crossly\Model\Cbx\CreateCbxWalletChallengeResponse
+createCbxWalletChallenge($create_cbx_wallet_challenge_request): \Crossly\Model\Cbx\CreateCbxWalletChallengeResponse
 ```
 
 Start wallet verification. Returns a message for the user to sign.
@@ -2147,9 +2225,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_wallet_challenge_request = new \Crossly\Model\Cbx\CreateCbxWalletChallengeRequest(); // \Crossly\Model\Cbx\CreateCbxWalletChallengeRequest
 
 try {
-    $result = $apiInstance->createCbxWalletChallenge();
+    $result = $apiInstance->createCbxWalletChallenge($create_cbx_wallet_challenge_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxWalletChallenge: ', $e->getMessage(), PHP_EOL;
@@ -2158,7 +2237,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_wallet_challenge_request** | **\Crossly\Model\Cbx\CreateCbxWalletChallengeRequest**|  |
 
 ### Return type
 
@@ -2170,7 +2251,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2179,7 +2260,7 @@ This endpoint does not need any parameter.
 ## `createCbxWalletPaymentConfirm()`
 
 ```php
-createCbxWalletPaymentConfirm(): \Crossly\Model\Cbx\CreateCbxWalletPaymentConfirmResponse
+createCbxWalletPaymentConfirm($create_cbx_wallet_payment_confirm_request): \Crossly\Model\Cbx\CreateCbxWalletPaymentConfirmResponse
 ```
 
 Present the signature. Returns a ship / do-not-ship decision.
@@ -2203,9 +2284,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_wallet_payment_confirm_request = new \Crossly\Model\Cbx\CreateCbxWalletPaymentConfirmRequest(); // \Crossly\Model\Cbx\CreateCbxWalletPaymentConfirmRequest
 
 try {
-    $result = $apiInstance->createCbxWalletPaymentConfirm();
+    $result = $apiInstance->createCbxWalletPaymentConfirm($create_cbx_wallet_payment_confirm_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxWalletPaymentConfirm: ', $e->getMessage(), PHP_EOL;
@@ -2214,7 +2296,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_wallet_payment_confirm_request** | **\Crossly\Model\Cbx\CreateCbxWalletPaymentConfirmRequest**|  |
 
 ### Return type
 
@@ -2226,7 +2310,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2235,7 +2319,7 @@ This endpoint does not need any parameter.
 ## `createCbxWalletPaymentQuote()`
 
 ```php
-createCbxWalletPaymentQuote(): \Crossly\Model\Cbx\CreateCbxWalletPaymentQuoteResponse
+createCbxWalletPaymentQuote($create_cbx_wallet_payment_quote_request): \Crossly\Model\Cbx\CreateCbxWalletPaymentQuoteResponse
 ```
 
 Build a transfer for the buyer to sign themselves.
@@ -2259,9 +2343,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_wallet_payment_quote_request = new \Crossly\Model\Cbx\CreateCbxWalletPaymentQuoteRequest(); // \Crossly\Model\Cbx\CreateCbxWalletPaymentQuoteRequest
 
 try {
-    $result = $apiInstance->createCbxWalletPaymentQuote();
+    $result = $apiInstance->createCbxWalletPaymentQuote($create_cbx_wallet_payment_quote_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxWalletPaymentQuote: ', $e->getMessage(), PHP_EOL;
@@ -2270,7 +2355,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_wallet_payment_quote_request** | **\Crossly\Model\Cbx\CreateCbxWalletPaymentQuoteRequest**|  |
 
 ### Return type
 
@@ -2282,7 +2369,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2291,7 +2378,7 @@ This endpoint does not need any parameter.
 ## `createCbxWalletPaymentResolve()`
 
 ```php
-createCbxWalletPaymentResolve($payment_id): \Crossly\Model\Cbx\CreateCbxWalletPaymentResolveResponse
+createCbxWalletPaymentResolve($payment_id, $create_cbx_wallet_payment_resolve_request): \Crossly\Model\Cbx\CreateCbxWalletPaymentResolveResponse
 ```
 
 A human decides on a held payment.
@@ -2316,9 +2403,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     $config
 );
 $payment_id = 'payment_id_example'; // string
+$create_cbx_wallet_payment_resolve_request = new \Crossly\Model\Cbx\CreateCbxWalletPaymentResolveRequest(); // \Crossly\Model\Cbx\CreateCbxWalletPaymentResolveRequest
 
 try {
-    $result = $apiInstance->createCbxWalletPaymentResolve($payment_id);
+    $result = $apiInstance->createCbxWalletPaymentResolve($payment_id, $create_cbx_wallet_payment_resolve_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxWalletPaymentResolve: ', $e->getMessage(), PHP_EOL;
@@ -2330,6 +2418,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **payment_id** | **string**|  |
+ **create_cbx_wallet_payment_resolve_request** | **\Crossly\Model\Cbx\CreateCbxWalletPaymentResolveRequest**|  |
 
 ### Return type
 
@@ -2341,7 +2430,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2350,7 +2439,7 @@ Name | Type | Description  | Notes
 ## `createCbxWalletVerify()`
 
 ```php
-createCbxWalletVerify(): \Crossly\Model\Cbx\CreateCbxWalletVerifyResponse
+createCbxWalletVerify($create_cbx_wallet_verify_request): \Crossly\Model\Cbx\CreateCbxWalletVerifyResponse
 ```
 
 Complete wallet verification with the user's signature.
@@ -2374,9 +2463,10 @@ $apiInstance = new Crossly\Api\CBXApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cbx_wallet_verify_request = new \Crossly\Model\Cbx\CreateCbxWalletVerifyRequest(); // \Crossly\Model\Cbx\CreateCbxWalletVerifyRequest
 
 try {
-    $result = $apiInstance->createCbxWalletVerify();
+    $result = $apiInstance->createCbxWalletVerify($create_cbx_wallet_verify_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CBXApi->createCbxWalletVerify: ', $e->getMessage(), PHP_EOL;
@@ -2385,7 +2475,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cbx_wallet_verify_request** | **\Crossly\Model\Cbx\CreateCbxWalletVerifyRequest**|  |
 
 ### Return type
 
@@ -2397,7 +2489,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

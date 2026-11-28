@@ -66,12 +66,14 @@ class GetListingResponsePlatformListings implements ModelInterface, ArrayAccess,
         'account_slot' => 'float',
         'status' => 'string',
         'marketplace_id' => 'string',
+        'currency' => 'string',
+        'storefront_id' => 'string',
+        'platform_connection_id' => 'string',
         'origin' => 'string',
         'views' => 'float',
         'favorites' => 'float',
         'quantity' => 'float',
         'inventory_item_id' => 'string',
-        'currency' => 'string',
         'delisted_at' => '\DateTime',
         'sold_at' => '\DateTime',
         'listing_id' => 'string',
@@ -97,7 +99,6 @@ class GetListingResponsePlatformListings implements ModelInterface, ArrayAccess,
         'crossly_price_usd_cents' => 'float',
         'crossly_price_fx_as_of' => 'string',
         'bundle_promo' => '\Crossly\Model\Inventory\GetInventoryResponsePlatformListingsBundlePromo',
-        'storefront_id' => 'string',
         'hashtags' => 'string[]',
         'is_draft' => 'bool',
         'scheduled_publish_at' => '\DateTime',
@@ -174,12 +175,14 @@ class GetListingResponsePlatformListings implements ModelInterface, ArrayAccess,
         'account_slot' => null,
         'status' => null,
         'marketplace_id' => null,
+        'currency' => null,
+        'storefront_id' => null,
+        'platform_connection_id' => null,
         'origin' => null,
         'views' => null,
         'favorites' => null,
         'quantity' => null,
         'inventory_item_id' => null,
-        'currency' => null,
         'delisted_at' => 'date-time',
         'sold_at' => 'date-time',
         'listing_id' => null,
@@ -205,7 +208,6 @@ class GetListingResponsePlatformListings implements ModelInterface, ArrayAccess,
         'crossly_price_usd_cents' => null,
         'crossly_price_fx_as_of' => null,
         'bundle_promo' => null,
-        'storefront_id' => null,
         'hashtags' => null,
         'is_draft' => null,
         'scheduled_publish_at' => 'date-time',
@@ -301,12 +303,14 @@ class GetListingResponsePlatformListings implements ModelInterface, ArrayAccess,
         'account_slot' => 'accountSlot',
         'status' => 'status',
         'marketplace_id' => 'marketplaceId',
+        'currency' => 'currency',
+        'storefront_id' => 'storefrontId',
+        'platform_connection_id' => 'platformConnectionId',
         'origin' => 'origin',
         'views' => 'views',
         'favorites' => 'favorites',
         'quantity' => 'quantity',
         'inventory_item_id' => 'inventoryItemId',
-        'currency' => 'currency',
         'delisted_at' => 'delistedAt',
         'sold_at' => 'soldAt',
         'listing_id' => 'listingId',
@@ -332,7 +336,6 @@ class GetListingResponsePlatformListings implements ModelInterface, ArrayAccess,
         'crossly_price_usd_cents' => 'crosslyPriceUsdCents',
         'crossly_price_fx_as_of' => 'crosslyPriceFxAsOf',
         'bundle_promo' => 'bundlePromo',
-        'storefront_id' => 'storefrontId',
         'hashtags' => 'hashtags',
         'is_draft' => 'isDraft',
         'scheduled_publish_at' => 'scheduledPublishAt',
@@ -407,12 +410,14 @@ class GetListingResponsePlatformListings implements ModelInterface, ArrayAccess,
         'account_slot' => 'setAccountSlot',
         'status' => 'setStatus',
         'marketplace_id' => 'setMarketplaceId',
+        'currency' => 'setCurrency',
+        'storefront_id' => 'setStorefrontId',
+        'platform_connection_id' => 'setPlatformConnectionId',
         'origin' => 'setOrigin',
         'views' => 'setViews',
         'favorites' => 'setFavorites',
         'quantity' => 'setQuantity',
         'inventory_item_id' => 'setInventoryItemId',
-        'currency' => 'setCurrency',
         'delisted_at' => 'setDelistedAt',
         'sold_at' => 'setSoldAt',
         'listing_id' => 'setListingId',
@@ -438,7 +443,6 @@ class GetListingResponsePlatformListings implements ModelInterface, ArrayAccess,
         'crossly_price_usd_cents' => 'setCrosslyPriceUsdCents',
         'crossly_price_fx_as_of' => 'setCrosslyPriceFxAsOf',
         'bundle_promo' => 'setBundlePromo',
-        'storefront_id' => 'setStorefrontId',
         'hashtags' => 'setHashtags',
         'is_draft' => 'setIsDraft',
         'scheduled_publish_at' => 'setScheduledPublishAt',
@@ -513,12 +517,14 @@ class GetListingResponsePlatformListings implements ModelInterface, ArrayAccess,
         'account_slot' => 'getAccountSlot',
         'status' => 'getStatus',
         'marketplace_id' => 'getMarketplaceId',
+        'currency' => 'getCurrency',
+        'storefront_id' => 'getStorefrontId',
+        'platform_connection_id' => 'getPlatformConnectionId',
         'origin' => 'getOrigin',
         'views' => 'getViews',
         'favorites' => 'getFavorites',
         'quantity' => 'getQuantity',
         'inventory_item_id' => 'getInventoryItemId',
-        'currency' => 'getCurrency',
         'delisted_at' => 'getDelistedAt',
         'sold_at' => 'getSoldAt',
         'listing_id' => 'getListingId',
@@ -544,7 +550,6 @@ class GetListingResponsePlatformListings implements ModelInterface, ArrayAccess,
         'crossly_price_usd_cents' => 'getCrosslyPriceUsdCents',
         'crossly_price_fx_as_of' => 'getCrosslyPriceFxAsOf',
         'bundle_promo' => 'getBundlePromo',
-        'storefront_id' => 'getStorefrontId',
         'hashtags' => 'getHashtags',
         'is_draft' => 'getIsDraft',
         'scheduled_publish_at' => 'getScheduledPublishAt',
@@ -725,12 +730,14 @@ class GetListingResponsePlatformListings implements ModelInterface, ArrayAccess,
         $this->container['account_slot'] = $data['account_slot'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
         $this->container['marketplace_id'] = $data['marketplace_id'] ?? null;
+        $this->container['currency'] = $data['currency'] ?? null;
+        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
+        $this->container['platform_connection_id'] = $data['platform_connection_id'] ?? null;
         $this->container['origin'] = $data['origin'] ?? null;
         $this->container['views'] = $data['views'] ?? null;
         $this->container['favorites'] = $data['favorites'] ?? null;
         $this->container['quantity'] = $data['quantity'] ?? null;
         $this->container['inventory_item_id'] = $data['inventory_item_id'] ?? null;
-        $this->container['currency'] = $data['currency'] ?? null;
         $this->container['delisted_at'] = $data['delisted_at'] ?? null;
         $this->container['sold_at'] = $data['sold_at'] ?? null;
         $this->container['listing_id'] = $data['listing_id'] ?? null;
@@ -756,7 +763,6 @@ class GetListingResponsePlatformListings implements ModelInterface, ArrayAccess,
         $this->container['crossly_price_usd_cents'] = $data['crossly_price_usd_cents'] ?? null;
         $this->container['crossly_price_fx_as_of'] = $data['crossly_price_fx_as_of'] ?? null;
         $this->container['bundle_promo'] = $data['bundle_promo'] ?? null;
-        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
         $this->container['hashtags'] = $data['hashtags'] ?? null;
         $this->container['is_draft'] = $data['is_draft'] ?? null;
         $this->container['scheduled_publish_at'] = $data['scheduled_publish_at'] ?? null;
@@ -1090,6 +1096,78 @@ class GetListingResponsePlatformListings implements ModelInterface, ArrayAccess,
     }
 
     /**
+     * Gets currency
+     *
+     * @return string|null
+     */
+    public function getCurrency()
+    {
+        return $this->container['currency'];
+    }
+
+    /**
+     * Sets currency
+     *
+     * @param string|null $currency currency
+     *
+     * @return self
+     */
+    public function setCurrency($currency)
+    {
+        $this->container['currency'] = $currency;
+
+        return $this;
+    }
+
+    /**
+     * Gets storefront_id
+     *
+     * @return string|null
+     */
+    public function getStorefrontId()
+    {
+        return $this->container['storefront_id'];
+    }
+
+    /**
+     * Sets storefront_id
+     *
+     * @param string|null $storefront_id storefront_id
+     *
+     * @return self
+     */
+    public function setStorefrontId($storefront_id)
+    {
+        $this->container['storefront_id'] = $storefront_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets platform_connection_id
+     *
+     * @return string|null
+     */
+    public function getPlatformConnectionId()
+    {
+        return $this->container['platform_connection_id'];
+    }
+
+    /**
+     * Sets platform_connection_id
+     *
+     * @param string|null $platform_connection_id platform_connection_id
+     *
+     * @return self
+     */
+    public function setPlatformConnectionId($platform_connection_id)
+    {
+        $this->container['platform_connection_id'] = $platform_connection_id;
+
+        return $this;
+    }
+
+    /**
      * Gets origin
      *
      * @return string
@@ -1215,30 +1293,6 @@ class GetListingResponsePlatformListings implements ModelInterface, ArrayAccess,
     public function setInventoryItemId($inventory_item_id)
     {
         $this->container['inventory_item_id'] = $inventory_item_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets currency
-     *
-     * @return string|null
-     */
-    public function getCurrency()
-    {
-        return $this->container['currency'];
-    }
-
-    /**
-     * Sets currency
-     *
-     * @param string|null $currency currency
-     *
-     * @return self
-     */
-    public function setCurrency($currency)
-    {
-        $this->container['currency'] = $currency;
 
         return $this;
     }
@@ -1849,30 +1903,6 @@ class GetListingResponsePlatformListings implements ModelInterface, ArrayAccess,
     public function setBundlePromo($bundle_promo)
     {
         $this->container['bundle_promo'] = $bundle_promo;
-
-        return $this;
-    }
-
-    /**
-     * Gets storefront_id
-     *
-     * @return string|null
-     */
-    public function getStorefrontId()
-    {
-        return $this->container['storefront_id'];
-    }
-
-    /**
-     * Sets storefront_id
-     *
-     * @param string|null $storefront_id storefront_id
-     *
-     * @return self
-     */
-    public function setStorefrontId($storefront_id)
-    {
-        $this->container['storefront_id'] = $storefront_id;
 
         return $this;
     }

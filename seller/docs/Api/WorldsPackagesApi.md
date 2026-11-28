@@ -21,7 +21,7 @@ Method | HTTP request | Description
 ## `createWorldExperiencePlacePackage()`
 
 ```php
-createWorldExperiencePlacePackage($experience_id, $place_id): \Crossly\Model\World\CreateWorldExperiencePlacePackageResponse
+createWorldExperiencePlacePackage($experience_id, $place_id, $create_world_experience_place_package_request): \Crossly\Model\World\CreateWorldExperiencePlacePackageResponse
 ```
 
 Insert a copy of a package (default: the newest version, auto-update on).
@@ -45,9 +45,10 @@ $apiInstance = new Crossly\Api\WorldsPackagesApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
+$create_world_experience_place_package_request = new \Crossly\Model\World\CreateWorldExperiencePlacePackageRequest(); // \Crossly\Model\World\CreateWorldExperiencePlacePackageRequest
 
 try {
-    $result = $apiInstance->createWorldExperiencePlacePackage($experience_id, $place_id);
+    $result = $apiInstance->createWorldExperiencePlacePackage($experience_id, $place_id, $create_world_experience_place_package_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsPackagesApi->createWorldExperiencePlacePackage: ', $e->getMessage(), PHP_EOL;
@@ -60,6 +61,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
+ **create_world_experience_place_package_request** | **\Crossly\Model\World\CreateWorldExperiencePlacePackageRequest**|  | [optional]
 
 ### Return type
 
@@ -71,7 +73,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -80,7 +82,7 @@ Name | Type | Description  | Notes
 ## `createWorldExperiencePlacePackageUpdate()`
 
 ```php
-createWorldExperiencePlacePackageUpdate($experience_id, $place_id, $node_id): \Crossly\Model\World\CreateWorldExperiencePlacePackageUpdateResponse
+createWorldExperiencePlacePackageUpdate($experience_id, $place_id, $node_id, $create_world_experience_place_package_update_request): \Crossly\Model\World\CreateWorldExperiencePlacePackageUpdateResponse
 ```
 
 Update a copy to a version (default newest). A copy edited in the place needs force: true (its edits are replaced).
@@ -105,9 +107,10 @@ $apiInstance = new Crossly\Api\WorldsPackagesApi(
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
 $node_id = 'node_id_example'; // string
+$create_world_experience_place_package_update_request = new \Crossly\Model\World\CreateWorldExperiencePlacePackageUpdateRequest(); // \Crossly\Model\World\CreateWorldExperiencePlacePackageUpdateRequest
 
 try {
-    $result = $apiInstance->createWorldExperiencePlacePackageUpdate($experience_id, $place_id, $node_id);
+    $result = $apiInstance->createWorldExperiencePlacePackageUpdate($experience_id, $place_id, $node_id, $create_world_experience_place_package_update_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsPackagesApi->createWorldExperiencePlacePackageUpdate: ', $e->getMessage(), PHP_EOL;
@@ -121,6 +124,7 @@ Name | Type | Description  | Notes
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
  **node_id** | **string**|  |
+ **create_world_experience_place_package_update_request** | **\Crossly\Model\World\CreateWorldExperiencePlacePackageUpdateRequest**|  | [optional]
 
 ### Return type
 
@@ -132,7 +136,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -141,7 +145,7 @@ Name | Type | Description  | Notes
 ## `createWorldPackage()`
 
 ```php
-createWorldPackage(): \Crossly\Model\World\GetWorldPackageResponse
+createWorldPackage($create_world_package_request): \Crossly\Model\World\GetWorldPackageResponse
 ```
 
 Create a package (v1) from one node (place JSON) or from a node in a place — which then becomes copy v1, auto-updating.
@@ -163,9 +167,10 @@ $apiInstance = new Crossly\Api\WorldsPackagesApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_world_package_request = new \Crossly\Model\World\CreateWorldPackageRequest(); // \Crossly\Model\World\CreateWorldPackageRequest
 
 try {
-    $result = $apiInstance->createWorldPackage();
+    $result = $apiInstance->createWorldPackage($create_world_package_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsPackagesApi->createWorldPackage: ', $e->getMessage(), PHP_EOL;
@@ -174,7 +179,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_world_package_request** | **\Crossly\Model\World\CreateWorldPackageRequest**|  | [optional]
 
 ### Return type
 
@@ -186,7 +193,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -195,7 +202,7 @@ This endpoint does not need any parameter.
 ## `createWorldPackageToolbox()`
 
 ```php
-createWorldPackageToolbox($package_id): \Crossly\Model\World\CreateWorldPackageToolboxResponse
+createWorldPackageToolbox($package_id, $create_world_package_toolbox_request): \Crossly\Model\World\CreateWorldPackageToolboxResponse
 ```
 
 List the latest version in the Toolbox as an asset of kind package (Toolbox review and pricing rules apply).
@@ -218,9 +225,10 @@ $apiInstance = new Crossly\Api\WorldsPackagesApi(
     $config
 );
 $package_id = 'package_id_example'; // string
+$create_world_package_toolbox_request = new \Crossly\Model\World\CreateWorldPackageToolboxRequest(); // \Crossly\Model\World\CreateWorldPackageToolboxRequest
 
 try {
-    $result = $apiInstance->createWorldPackageToolbox($package_id);
+    $result = $apiInstance->createWorldPackageToolbox($package_id, $create_world_package_toolbox_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsPackagesApi->createWorldPackageToolbox: ', $e->getMessage(), PHP_EOL;
@@ -232,6 +240,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **package_id** | **string**|  |
+ **create_world_package_toolbox_request** | **\Crossly\Model\World\CreateWorldPackageToolboxRequest**|  | [optional]
 
 ### Return type
 
@@ -243,7 +252,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -252,7 +261,7 @@ Name | Type | Description  | Notes
 ## `createWorldPackageVersion()`
 
 ```php
-createWorldPackageVersion($package_id): \Crossly\Model\World\CreateWorldPackageVersionResponse
+createWorldPackageVersion($package_id, $create_world_package_version_request): \Crossly\Model\World\CreateWorldPackageVersionResponse
 ```
 
 Publish a new version; every auto-updating, unmodified copy in your places is updated through its co-editing session. Returns what happened per place.
@@ -275,9 +284,10 @@ $apiInstance = new Crossly\Api\WorldsPackagesApi(
     $config
 );
 $package_id = 'package_id_example'; // string
+$create_world_package_version_request = new \Crossly\Model\World\CreateWorldPackageVersionRequest(); // \Crossly\Model\World\CreateWorldPackageVersionRequest
 
 try {
-    $result = $apiInstance->createWorldPackageVersion($package_id);
+    $result = $apiInstance->createWorldPackageVersion($package_id, $create_world_package_version_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsPackagesApi->createWorldPackageVersion: ', $e->getMessage(), PHP_EOL;
@@ -289,6 +299,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **package_id** | **string**|  |
+ **create_world_package_version_request** | **\Crossly\Model\World\CreateWorldPackageVersionRequest**|  | [optional]
 
 ### Return type
 
@@ -300,7 +311,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -541,7 +552,7 @@ Name | Type | Description  | Notes
 ## `listWorldPackages()`
 
 ```php
-listWorldPackages(): \Crossly\Model\World\ListWorldPackagesResponse
+listWorldPackages($archived): \Crossly\Model\World\ListWorldPackagesResponse
 ```
 
 Your package library: reusable models and modules, newest first, with how many places hold copies.
@@ -563,9 +574,10 @@ $apiInstance = new Crossly\Api\WorldsPackagesApi(
     new GuzzleHttp\Client(),
     $config
 );
+$archived = 'archived_example'; // string
 
 try {
-    $result = $apiInstance->listWorldPackages();
+    $result = $apiInstance->listWorldPackages($archived);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsPackagesApi->listWorldPackages: ', $e->getMessage(), PHP_EOL;
@@ -574,7 +586,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **archived** | **string**|  | [optional]
 
 ### Return type
 
@@ -595,7 +609,7 @@ This endpoint does not need any parameter.
 ## `updateWorldExperiencePlacePackage()`
 
 ```php
-updateWorldExperiencePlacePackage($experience_id, $place_id, $node_id): \Crossly\Model\World\UpdateWorldExperiencePlacePackageResponse
+updateWorldExperiencePlacePackage($experience_id, $place_id, $node_id, $update_world_experience_place_package_request): \Crossly\Model\World\UpdateWorldExperiencePlacePackageResponse
 ```
 
 Turn auto-update on or off for one copy.
@@ -620,9 +634,10 @@ $apiInstance = new Crossly\Api\WorldsPackagesApi(
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
 $node_id = 'node_id_example'; // string
+$update_world_experience_place_package_request = new \Crossly\Model\World\UpdateWorldExperiencePlacePackageRequest(); // \Crossly\Model\World\UpdateWorldExperiencePlacePackageRequest
 
 try {
-    $result = $apiInstance->updateWorldExperiencePlacePackage($experience_id, $place_id, $node_id);
+    $result = $apiInstance->updateWorldExperiencePlacePackage($experience_id, $place_id, $node_id, $update_world_experience_place_package_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsPackagesApi->updateWorldExperiencePlacePackage: ', $e->getMessage(), PHP_EOL;
@@ -636,6 +651,7 @@ Name | Type | Description  | Notes
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
  **node_id** | **string**|  |
+ **update_world_experience_place_package_request** | **\Crossly\Model\World\UpdateWorldExperiencePlacePackageRequest**|  | [optional]
 
 ### Return type
 
@@ -647,7 +663,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -656,7 +672,7 @@ Name | Type | Description  | Notes
 ## `updateWorldPackage()`
 
 ```php
-updateWorldPackage($package_id): \Crossly\Model\World\DeleteWorldPackageResponse
+updateWorldPackage($package_id, $update_world_package_request): \Crossly\Model\World\DeleteWorldPackageResponse
 ```
 
 Rename a package or change its description.
@@ -679,9 +695,10 @@ $apiInstance = new Crossly\Api\WorldsPackagesApi(
     $config
 );
 $package_id = 'package_id_example'; // string
+$update_world_package_request = new \Crossly\Model\World\UpdateWorldPackageRequest(); // \Crossly\Model\World\UpdateWorldPackageRequest
 
 try {
-    $result = $apiInstance->updateWorldPackage($package_id);
+    $result = $apiInstance->updateWorldPackage($package_id, $update_world_package_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsPackagesApi->updateWorldPackage: ', $e->getMessage(), PHP_EOL;
@@ -693,6 +710,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **package_id** | **string**|  |
+ **update_world_package_request** | **\Crossly\Model\World\UpdateWorldPackageRequest**|  | [optional]
 
 ### Return type
 
@@ -704,7 +722,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

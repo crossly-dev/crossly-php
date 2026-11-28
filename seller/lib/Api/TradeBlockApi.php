@@ -515,14 +515,15 @@ class TradeBlockApi
      *
      * Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
      *
+     * @param  \Crossly\Model\Trade\CreateTradeBlockEvolutionRecipeRequest $create_trade_block_evolution_recipe_request create_trade_block_evolution_recipe_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Trade\CreateTradeBlockEvolutionRecipeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createTradeBlockEvolutionRecipe()
+    public function createTradeBlockEvolutionRecipe($create_trade_block_evolution_recipe_request)
     {
-        list($response) = $this->createTradeBlockEvolutionRecipeWithHttpInfo();
+        list($response) = $this->createTradeBlockEvolutionRecipeWithHttpInfo($create_trade_block_evolution_recipe_request);
         return $response;
     }
 
@@ -531,14 +532,15 @@ class TradeBlockApi
      *
      * Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
      *
+     * @param  \Crossly\Model\Trade\CreateTradeBlockEvolutionRecipeRequest $create_trade_block_evolution_recipe_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Trade\CreateTradeBlockEvolutionRecipeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createTradeBlockEvolutionRecipeWithHttpInfo()
+    public function createTradeBlockEvolutionRecipeWithHttpInfo($create_trade_block_evolution_recipe_request)
     {
-        $request = $this->createTradeBlockEvolutionRecipeRequest();
+        $request = $this->createTradeBlockEvolutionRecipeRequest($create_trade_block_evolution_recipe_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -743,13 +745,14 @@ class TradeBlockApi
      *
      * Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
      *
+     * @param  \Crossly\Model\Trade\CreateTradeBlockEvolutionRecipeRequest $create_trade_block_evolution_recipe_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTradeBlockEvolutionRecipeAsync()
+    public function createTradeBlockEvolutionRecipeAsync($create_trade_block_evolution_recipe_request)
     {
-        return $this->createTradeBlockEvolutionRecipeAsyncWithHttpInfo()
+        return $this->createTradeBlockEvolutionRecipeAsyncWithHttpInfo($create_trade_block_evolution_recipe_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -762,14 +765,15 @@ class TradeBlockApi
      *
      * Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
      *
+     * @param  \Crossly\Model\Trade\CreateTradeBlockEvolutionRecipeRequest $create_trade_block_evolution_recipe_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTradeBlockEvolutionRecipeAsyncWithHttpInfo()
+    public function createTradeBlockEvolutionRecipeAsyncWithHttpInfo($create_trade_block_evolution_recipe_request)
     {
         $returnType = '\Crossly\Model\Trade\CreateTradeBlockEvolutionRecipeResponse';
-        $request = $this->createTradeBlockEvolutionRecipeRequest();
+        $request = $this->createTradeBlockEvolutionRecipeRequest($create_trade_block_evolution_recipe_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -807,12 +811,19 @@ class TradeBlockApi
     /**
      * Create request for operation 'createTradeBlockEvolutionRecipe'
      *
+     * @param  \Crossly\Model\Trade\CreateTradeBlockEvolutionRecipeRequest $create_trade_block_evolution_recipe_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createTradeBlockEvolutionRecipeRequest()
+    public function createTradeBlockEvolutionRecipeRequest($create_trade_block_evolution_recipe_request)
     {
+        // verify the required parameter 'create_trade_block_evolution_recipe_request' is set
+        if ($create_trade_block_evolution_recipe_request === null || (is_array($create_trade_block_evolution_recipe_request) && count($create_trade_block_evolution_recipe_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_trade_block_evolution_recipe_request when calling createTradeBlockEvolutionRecipe'
+            );
+        }
 
         $resourcePath = '/v1/trade-block/evolution-recipes';
         $formParams = [];
@@ -832,12 +843,18 @@ class TradeBlockApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_trade_block_evolution_recipe_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_trade_block_evolution_recipe_request));
+            } else {
+                $httpBody = $create_trade_block_evolution_recipe_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -892,14 +909,15 @@ class TradeBlockApi
      * Accept, decline, counter, or withdraw a Trade Block offer.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Trade\CreateTradeBlockOfferRespondRequest $create_trade_block_offer_respond_request create_trade_block_offer_respond_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Trade\CreateTradeBlockOfferRespondResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createTradeBlockOfferRespond($id)
+    public function createTradeBlockOfferRespond($id, $create_trade_block_offer_respond_request)
     {
-        list($response) = $this->createTradeBlockOfferRespondWithHttpInfo($id);
+        list($response) = $this->createTradeBlockOfferRespondWithHttpInfo($id, $create_trade_block_offer_respond_request);
         return $response;
     }
 
@@ -909,14 +927,15 @@ class TradeBlockApi
      * Accept, decline, counter, or withdraw a Trade Block offer.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Trade\CreateTradeBlockOfferRespondRequest $create_trade_block_offer_respond_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Trade\CreateTradeBlockOfferRespondResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createTradeBlockOfferRespondWithHttpInfo($id)
+    public function createTradeBlockOfferRespondWithHttpInfo($id, $create_trade_block_offer_respond_request)
     {
-        $request = $this->createTradeBlockOfferRespondRequest($id);
+        $request = $this->createTradeBlockOfferRespondRequest($id, $create_trade_block_offer_respond_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1122,13 +1141,14 @@ class TradeBlockApi
      * Accept, decline, counter, or withdraw a Trade Block offer.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Trade\CreateTradeBlockOfferRespondRequest $create_trade_block_offer_respond_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTradeBlockOfferRespondAsync($id)
+    public function createTradeBlockOfferRespondAsync($id, $create_trade_block_offer_respond_request)
     {
-        return $this->createTradeBlockOfferRespondAsyncWithHttpInfo($id)
+        return $this->createTradeBlockOfferRespondAsyncWithHttpInfo($id, $create_trade_block_offer_respond_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1142,14 +1162,15 @@ class TradeBlockApi
      * Accept, decline, counter, or withdraw a Trade Block offer.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Trade\CreateTradeBlockOfferRespondRequest $create_trade_block_offer_respond_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTradeBlockOfferRespondAsyncWithHttpInfo($id)
+    public function createTradeBlockOfferRespondAsyncWithHttpInfo($id, $create_trade_block_offer_respond_request)
     {
         $returnType = '\Crossly\Model\Trade\CreateTradeBlockOfferRespondResponse';
-        $request = $this->createTradeBlockOfferRespondRequest($id);
+        $request = $this->createTradeBlockOfferRespondRequest($id, $create_trade_block_offer_respond_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1188,16 +1209,23 @@ class TradeBlockApi
      * Create request for operation 'createTradeBlockOfferRespond'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Trade\CreateTradeBlockOfferRespondRequest $create_trade_block_offer_respond_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createTradeBlockOfferRespondRequest($id)
+    public function createTradeBlockOfferRespondRequest($id, $create_trade_block_offer_respond_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createTradeBlockOfferRespond'
+            );
+        }
+        // verify the required parameter 'create_trade_block_offer_respond_request' is set
+        if ($create_trade_block_offer_respond_request === null || (is_array($create_trade_block_offer_respond_request) && count($create_trade_block_offer_respond_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_trade_block_offer_respond_request when calling createTradeBlockOfferRespond'
             );
         }
 
@@ -1227,12 +1255,18 @@ class TradeBlockApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_trade_block_offer_respond_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_trade_block_offer_respond_request));
+            } else {
+                $httpBody = $create_trade_block_offer_respond_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1682,14 +1716,15 @@ class TradeBlockApi
      * Respond to a post with a concrete swap: items on each side (0..N), optional cash.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Trade\CreateTradeBlockPostOfferRequest $create_trade_block_post_offer_request create_trade_block_post_offer_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\IdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createTradeBlockPostOffer($id)
+    public function createTradeBlockPostOffer($id, $create_trade_block_post_offer_request)
     {
-        list($response) = $this->createTradeBlockPostOfferWithHttpInfo($id);
+        list($response) = $this->createTradeBlockPostOfferWithHttpInfo($id, $create_trade_block_post_offer_request);
         return $response;
     }
 
@@ -1699,14 +1734,15 @@ class TradeBlockApi
      * Respond to a post with a concrete swap: items on each side (0..N), optional cash.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Trade\CreateTradeBlockPostOfferRequest $create_trade_block_post_offer_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\IdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createTradeBlockPostOfferWithHttpInfo($id)
+    public function createTradeBlockPostOfferWithHttpInfo($id, $create_trade_block_post_offer_request)
     {
-        $request = $this->createTradeBlockPostOfferRequest($id);
+        $request = $this->createTradeBlockPostOfferRequest($id, $create_trade_block_post_offer_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1912,13 +1948,14 @@ class TradeBlockApi
      * Respond to a post with a concrete swap: items on each side (0..N), optional cash.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Trade\CreateTradeBlockPostOfferRequest $create_trade_block_post_offer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTradeBlockPostOfferAsync($id)
+    public function createTradeBlockPostOfferAsync($id, $create_trade_block_post_offer_request)
     {
-        return $this->createTradeBlockPostOfferAsyncWithHttpInfo($id)
+        return $this->createTradeBlockPostOfferAsyncWithHttpInfo($id, $create_trade_block_post_offer_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1932,14 +1969,15 @@ class TradeBlockApi
      * Respond to a post with a concrete swap: items on each side (0..N), optional cash.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Trade\CreateTradeBlockPostOfferRequest $create_trade_block_post_offer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTradeBlockPostOfferAsyncWithHttpInfo($id)
+    public function createTradeBlockPostOfferAsyncWithHttpInfo($id, $create_trade_block_post_offer_request)
     {
         $returnType = '\Crossly\Model\Common\IdResponse';
-        $request = $this->createTradeBlockPostOfferRequest($id);
+        $request = $this->createTradeBlockPostOfferRequest($id, $create_trade_block_post_offer_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1978,16 +2016,23 @@ class TradeBlockApi
      * Create request for operation 'createTradeBlockPostOffer'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Trade\CreateTradeBlockPostOfferRequest $create_trade_block_post_offer_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createTradeBlockPostOfferRequest($id)
+    public function createTradeBlockPostOfferRequest($id, $create_trade_block_post_offer_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createTradeBlockPostOffer'
+            );
+        }
+        // verify the required parameter 'create_trade_block_post_offer_request' is set
+        if ($create_trade_block_post_offer_request === null || (is_array($create_trade_block_post_offer_request) && count($create_trade_block_post_offer_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_trade_block_post_offer_request when calling createTradeBlockPostOffer'
             );
         }
 
@@ -2017,12 +2062,18 @@ class TradeBlockApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_trade_block_post_offer_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_trade_block_post_offer_request));
+            } else {
+                $httpBody = $create_trade_block_post_offer_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2076,14 +2127,15 @@ class TradeBlockApi
      *
      * Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
      *
+     * @param  \Crossly\Model\Trade\CreateTradeBlockSetRecipeRequest $create_trade_block_set_recipe_request create_trade_block_set_recipe_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Trade\CreateTradeBlockSetRecipeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createTradeBlockSetRecipe()
+    public function createTradeBlockSetRecipe($create_trade_block_set_recipe_request)
     {
-        list($response) = $this->createTradeBlockSetRecipeWithHttpInfo();
+        list($response) = $this->createTradeBlockSetRecipeWithHttpInfo($create_trade_block_set_recipe_request);
         return $response;
     }
 
@@ -2092,14 +2144,15 @@ class TradeBlockApi
      *
      * Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
      *
+     * @param  \Crossly\Model\Trade\CreateTradeBlockSetRecipeRequest $create_trade_block_set_recipe_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Trade\CreateTradeBlockSetRecipeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createTradeBlockSetRecipeWithHttpInfo()
+    public function createTradeBlockSetRecipeWithHttpInfo($create_trade_block_set_recipe_request)
     {
-        $request = $this->createTradeBlockSetRecipeRequest();
+        $request = $this->createTradeBlockSetRecipeRequest($create_trade_block_set_recipe_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2304,13 +2357,14 @@ class TradeBlockApi
      *
      * Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
      *
+     * @param  \Crossly\Model\Trade\CreateTradeBlockSetRecipeRequest $create_trade_block_set_recipe_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTradeBlockSetRecipeAsync()
+    public function createTradeBlockSetRecipeAsync($create_trade_block_set_recipe_request)
     {
-        return $this->createTradeBlockSetRecipeAsyncWithHttpInfo()
+        return $this->createTradeBlockSetRecipeAsyncWithHttpInfo($create_trade_block_set_recipe_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2323,14 +2377,15 @@ class TradeBlockApi
      *
      * Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
      *
+     * @param  \Crossly\Model\Trade\CreateTradeBlockSetRecipeRequest $create_trade_block_set_recipe_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createTradeBlockSetRecipeAsyncWithHttpInfo()
+    public function createTradeBlockSetRecipeAsyncWithHttpInfo($create_trade_block_set_recipe_request)
     {
         $returnType = '\Crossly\Model\Trade\CreateTradeBlockSetRecipeResponse';
-        $request = $this->createTradeBlockSetRecipeRequest();
+        $request = $this->createTradeBlockSetRecipeRequest($create_trade_block_set_recipe_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2368,12 +2423,19 @@ class TradeBlockApi
     /**
      * Create request for operation 'createTradeBlockSetRecipe'
      *
+     * @param  \Crossly\Model\Trade\CreateTradeBlockSetRecipeRequest $create_trade_block_set_recipe_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createTradeBlockSetRecipeRequest()
+    public function createTradeBlockSetRecipeRequest($create_trade_block_set_recipe_request)
     {
+        // verify the required parameter 'create_trade_block_set_recipe_request' is set
+        if ($create_trade_block_set_recipe_request === null || (is_array($create_trade_block_set_recipe_request) && count($create_trade_block_set_recipe_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_trade_block_set_recipe_request when calling createTradeBlockSetRecipe'
+            );
+        }
 
         $resourcePath = '/v1/trade-block/set-recipes';
         $formParams = [];
@@ -2393,12 +2455,18 @@ class TradeBlockApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_trade_block_set_recipe_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_trade_block_set_recipe_request));
+            } else {
+                $httpBody = $create_trade_block_set_recipe_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

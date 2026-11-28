@@ -122,14 +122,15 @@ class WorldsPackagesApi
      *
      * @param  string $experience_id experience_id (required)
      * @param  string $place_id place_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperiencePlacePackageRequest $create_world_experience_place_package_request create_world_experience_place_package_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldExperiencePlacePackageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldExperiencePlacePackage($experience_id, $place_id)
+    public function createWorldExperiencePlacePackage($experience_id, $place_id, $create_world_experience_place_package_request = null)
     {
-        list($response) = $this->createWorldExperiencePlacePackageWithHttpInfo($experience_id, $place_id);
+        list($response) = $this->createWorldExperiencePlacePackageWithHttpInfo($experience_id, $place_id, $create_world_experience_place_package_request);
         return $response;
     }
 
@@ -140,14 +141,15 @@ class WorldsPackagesApi
      *
      * @param  string $experience_id (required)
      * @param  string $place_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperiencePlacePackageRequest $create_world_experience_place_package_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldExperiencePlacePackageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldExperiencePlacePackageWithHttpInfo($experience_id, $place_id)
+    public function createWorldExperiencePlacePackageWithHttpInfo($experience_id, $place_id, $create_world_experience_place_package_request = null)
     {
-        $request = $this->createWorldExperiencePlacePackageRequest($experience_id, $place_id);
+        $request = $this->createWorldExperiencePlacePackageRequest($experience_id, $place_id, $create_world_experience_place_package_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -354,13 +356,14 @@ class WorldsPackagesApi
      *
      * @param  string $experience_id (required)
      * @param  string $place_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperiencePlacePackageRequest $create_world_experience_place_package_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperiencePlacePackageAsync($experience_id, $place_id)
+    public function createWorldExperiencePlacePackageAsync($experience_id, $place_id, $create_world_experience_place_package_request = null)
     {
-        return $this->createWorldExperiencePlacePackageAsyncWithHttpInfo($experience_id, $place_id)
+        return $this->createWorldExperiencePlacePackageAsyncWithHttpInfo($experience_id, $place_id, $create_world_experience_place_package_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -375,14 +378,15 @@ class WorldsPackagesApi
      *
      * @param  string $experience_id (required)
      * @param  string $place_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperiencePlacePackageRequest $create_world_experience_place_package_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperiencePlacePackageAsyncWithHttpInfo($experience_id, $place_id)
+    public function createWorldExperiencePlacePackageAsyncWithHttpInfo($experience_id, $place_id, $create_world_experience_place_package_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldExperiencePlacePackageResponse';
-        $request = $this->createWorldExperiencePlacePackageRequest($experience_id, $place_id);
+        $request = $this->createWorldExperiencePlacePackageRequest($experience_id, $place_id, $create_world_experience_place_package_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -422,11 +426,12 @@ class WorldsPackagesApi
      *
      * @param  string $experience_id (required)
      * @param  string $place_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperiencePlacePackageRequest $create_world_experience_place_package_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldExperiencePlacePackageRequest($experience_id, $place_id)
+    public function createWorldExperiencePlacePackageRequest($experience_id, $place_id, $create_world_experience_place_package_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -475,12 +480,18 @@ class WorldsPackagesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_experience_place_package_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_experience_place_package_request));
+            } else {
+                $httpBody = $create_world_experience_place_package_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -537,14 +548,15 @@ class WorldsPackagesApi
      * @param  string $experience_id experience_id (required)
      * @param  string $place_id place_id (required)
      * @param  string $node_id node_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperiencePlacePackageUpdateRequest $create_world_experience_place_package_update_request create_world_experience_place_package_update_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldExperiencePlacePackageUpdateResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldExperiencePlacePackageUpdate($experience_id, $place_id, $node_id)
+    public function createWorldExperiencePlacePackageUpdate($experience_id, $place_id, $node_id, $create_world_experience_place_package_update_request = null)
     {
-        list($response) = $this->createWorldExperiencePlacePackageUpdateWithHttpInfo($experience_id, $place_id, $node_id);
+        list($response) = $this->createWorldExperiencePlacePackageUpdateWithHttpInfo($experience_id, $place_id, $node_id, $create_world_experience_place_package_update_request);
         return $response;
     }
 
@@ -556,14 +568,15 @@ class WorldsPackagesApi
      * @param  string $experience_id (required)
      * @param  string $place_id (required)
      * @param  string $node_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperiencePlacePackageUpdateRequest $create_world_experience_place_package_update_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldExperiencePlacePackageUpdateResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldExperiencePlacePackageUpdateWithHttpInfo($experience_id, $place_id, $node_id)
+    public function createWorldExperiencePlacePackageUpdateWithHttpInfo($experience_id, $place_id, $node_id, $create_world_experience_place_package_update_request = null)
     {
-        $request = $this->createWorldExperiencePlacePackageUpdateRequest($experience_id, $place_id, $node_id);
+        $request = $this->createWorldExperiencePlacePackageUpdateRequest($experience_id, $place_id, $node_id, $create_world_experience_place_package_update_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -771,13 +784,14 @@ class WorldsPackagesApi
      * @param  string $experience_id (required)
      * @param  string $place_id (required)
      * @param  string $node_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperiencePlacePackageUpdateRequest $create_world_experience_place_package_update_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperiencePlacePackageUpdateAsync($experience_id, $place_id, $node_id)
+    public function createWorldExperiencePlacePackageUpdateAsync($experience_id, $place_id, $node_id, $create_world_experience_place_package_update_request = null)
     {
-        return $this->createWorldExperiencePlacePackageUpdateAsyncWithHttpInfo($experience_id, $place_id, $node_id)
+        return $this->createWorldExperiencePlacePackageUpdateAsyncWithHttpInfo($experience_id, $place_id, $node_id, $create_world_experience_place_package_update_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -793,14 +807,15 @@ class WorldsPackagesApi
      * @param  string $experience_id (required)
      * @param  string $place_id (required)
      * @param  string $node_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperiencePlacePackageUpdateRequest $create_world_experience_place_package_update_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperiencePlacePackageUpdateAsyncWithHttpInfo($experience_id, $place_id, $node_id)
+    public function createWorldExperiencePlacePackageUpdateAsyncWithHttpInfo($experience_id, $place_id, $node_id, $create_world_experience_place_package_update_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldExperiencePlacePackageUpdateResponse';
-        $request = $this->createWorldExperiencePlacePackageUpdateRequest($experience_id, $place_id, $node_id);
+        $request = $this->createWorldExperiencePlacePackageUpdateRequest($experience_id, $place_id, $node_id, $create_world_experience_place_package_update_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -841,11 +856,12 @@ class WorldsPackagesApi
      * @param  string $experience_id (required)
      * @param  string $place_id (required)
      * @param  string $node_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperiencePlacePackageUpdateRequest $create_world_experience_place_package_update_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldExperiencePlacePackageUpdateRequest($experience_id, $place_id, $node_id)
+    public function createWorldExperiencePlacePackageUpdateRequest($experience_id, $place_id, $node_id, $create_world_experience_place_package_update_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -908,12 +924,18 @@ class WorldsPackagesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_experience_place_package_update_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_experience_place_package_update_request));
+            } else {
+                $httpBody = $create_world_experience_place_package_update_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -967,14 +989,15 @@ class WorldsPackagesApi
      *
      * Create a package (v1) from one node (place JSON) or from a node in a place — which then becomes copy v1, auto-updating.
      *
+     * @param  \Crossly\Model\World\CreateWorldPackageRequest $create_world_package_request create_world_package_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\GetWorldPackageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldPackage()
+    public function createWorldPackage($create_world_package_request = null)
     {
-        list($response) = $this->createWorldPackageWithHttpInfo();
+        list($response) = $this->createWorldPackageWithHttpInfo($create_world_package_request);
         return $response;
     }
 
@@ -983,14 +1006,15 @@ class WorldsPackagesApi
      *
      * Create a package (v1) from one node (place JSON) or from a node in a place — which then becomes copy v1, auto-updating.
      *
+     * @param  \Crossly\Model\World\CreateWorldPackageRequest $create_world_package_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\GetWorldPackageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldPackageWithHttpInfo()
+    public function createWorldPackageWithHttpInfo($create_world_package_request = null)
     {
-        $request = $this->createWorldPackageRequest();
+        $request = $this->createWorldPackageRequest($create_world_package_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1195,13 +1219,14 @@ class WorldsPackagesApi
      *
      * Create a package (v1) from one node (place JSON) or from a node in a place — which then becomes copy v1, auto-updating.
      *
+     * @param  \Crossly\Model\World\CreateWorldPackageRequest $create_world_package_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPackageAsync()
+    public function createWorldPackageAsync($create_world_package_request = null)
     {
-        return $this->createWorldPackageAsyncWithHttpInfo()
+        return $this->createWorldPackageAsyncWithHttpInfo($create_world_package_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1214,14 +1239,15 @@ class WorldsPackagesApi
      *
      * Create a package (v1) from one node (place JSON) or from a node in a place — which then becomes copy v1, auto-updating.
      *
+     * @param  \Crossly\Model\World\CreateWorldPackageRequest $create_world_package_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPackageAsyncWithHttpInfo()
+    public function createWorldPackageAsyncWithHttpInfo($create_world_package_request = null)
     {
         $returnType = '\Crossly\Model\World\GetWorldPackageResponse';
-        $request = $this->createWorldPackageRequest();
+        $request = $this->createWorldPackageRequest($create_world_package_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1259,11 +1285,12 @@ class WorldsPackagesApi
     /**
      * Create request for operation 'createWorldPackage'
      *
+     * @param  \Crossly\Model\World\CreateWorldPackageRequest $create_world_package_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldPackageRequest()
+    public function createWorldPackageRequest($create_world_package_request = null)
     {
 
         $resourcePath = '/v1/worlds/packages';
@@ -1284,12 +1311,18 @@ class WorldsPackagesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_package_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_package_request));
+            } else {
+                $httpBody = $create_world_package_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1344,14 +1377,15 @@ class WorldsPackagesApi
      * List the latest version in the Toolbox as an asset of kind package (Toolbox review and pricing rules apply).
      *
      * @param  string $package_id package_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPackageToolboxRequest $create_world_package_toolbox_request create_world_package_toolbox_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldPackageToolboxResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldPackageToolbox($package_id)
+    public function createWorldPackageToolbox($package_id, $create_world_package_toolbox_request = null)
     {
-        list($response) = $this->createWorldPackageToolboxWithHttpInfo($package_id);
+        list($response) = $this->createWorldPackageToolboxWithHttpInfo($package_id, $create_world_package_toolbox_request);
         return $response;
     }
 
@@ -1361,14 +1395,15 @@ class WorldsPackagesApi
      * List the latest version in the Toolbox as an asset of kind package (Toolbox review and pricing rules apply).
      *
      * @param  string $package_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPackageToolboxRequest $create_world_package_toolbox_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldPackageToolboxResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldPackageToolboxWithHttpInfo($package_id)
+    public function createWorldPackageToolboxWithHttpInfo($package_id, $create_world_package_toolbox_request = null)
     {
-        $request = $this->createWorldPackageToolboxRequest($package_id);
+        $request = $this->createWorldPackageToolboxRequest($package_id, $create_world_package_toolbox_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1574,13 +1609,14 @@ class WorldsPackagesApi
      * List the latest version in the Toolbox as an asset of kind package (Toolbox review and pricing rules apply).
      *
      * @param  string $package_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPackageToolboxRequest $create_world_package_toolbox_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPackageToolboxAsync($package_id)
+    public function createWorldPackageToolboxAsync($package_id, $create_world_package_toolbox_request = null)
     {
-        return $this->createWorldPackageToolboxAsyncWithHttpInfo($package_id)
+        return $this->createWorldPackageToolboxAsyncWithHttpInfo($package_id, $create_world_package_toolbox_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1594,14 +1630,15 @@ class WorldsPackagesApi
      * List the latest version in the Toolbox as an asset of kind package (Toolbox review and pricing rules apply).
      *
      * @param  string $package_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPackageToolboxRequest $create_world_package_toolbox_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPackageToolboxAsyncWithHttpInfo($package_id)
+    public function createWorldPackageToolboxAsyncWithHttpInfo($package_id, $create_world_package_toolbox_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldPackageToolboxResponse';
-        $request = $this->createWorldPackageToolboxRequest($package_id);
+        $request = $this->createWorldPackageToolboxRequest($package_id, $create_world_package_toolbox_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1640,11 +1677,12 @@ class WorldsPackagesApi
      * Create request for operation 'createWorldPackageToolbox'
      *
      * @param  string $package_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPackageToolboxRequest $create_world_package_toolbox_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldPackageToolboxRequest($package_id)
+    public function createWorldPackageToolboxRequest($package_id, $create_world_package_toolbox_request = null)
     {
         // verify the required parameter 'package_id' is set
         if ($package_id === null || (is_array($package_id) && count($package_id) === 0)) {
@@ -1679,12 +1717,18 @@ class WorldsPackagesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_package_toolbox_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_package_toolbox_request));
+            } else {
+                $httpBody = $create_world_package_toolbox_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1739,14 +1783,15 @@ class WorldsPackagesApi
      * Publish a new version; every auto-updating, unmodified copy in your places is updated through its co-editing session. Returns what happened per place.
      *
      * @param  string $package_id package_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPackageVersionRequest $create_world_package_version_request create_world_package_version_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldPackageVersionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldPackageVersion($package_id)
+    public function createWorldPackageVersion($package_id, $create_world_package_version_request = null)
     {
-        list($response) = $this->createWorldPackageVersionWithHttpInfo($package_id);
+        list($response) = $this->createWorldPackageVersionWithHttpInfo($package_id, $create_world_package_version_request);
         return $response;
     }
 
@@ -1756,14 +1801,15 @@ class WorldsPackagesApi
      * Publish a new version; every auto-updating, unmodified copy in your places is updated through its co-editing session. Returns what happened per place.
      *
      * @param  string $package_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPackageVersionRequest $create_world_package_version_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldPackageVersionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldPackageVersionWithHttpInfo($package_id)
+    public function createWorldPackageVersionWithHttpInfo($package_id, $create_world_package_version_request = null)
     {
-        $request = $this->createWorldPackageVersionRequest($package_id);
+        $request = $this->createWorldPackageVersionRequest($package_id, $create_world_package_version_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1969,13 +2015,14 @@ class WorldsPackagesApi
      * Publish a new version; every auto-updating, unmodified copy in your places is updated through its co-editing session. Returns what happened per place.
      *
      * @param  string $package_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPackageVersionRequest $create_world_package_version_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPackageVersionAsync($package_id)
+    public function createWorldPackageVersionAsync($package_id, $create_world_package_version_request = null)
     {
-        return $this->createWorldPackageVersionAsyncWithHttpInfo($package_id)
+        return $this->createWorldPackageVersionAsyncWithHttpInfo($package_id, $create_world_package_version_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1989,14 +2036,15 @@ class WorldsPackagesApi
      * Publish a new version; every auto-updating, unmodified copy in your places is updated through its co-editing session. Returns what happened per place.
      *
      * @param  string $package_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPackageVersionRequest $create_world_package_version_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldPackageVersionAsyncWithHttpInfo($package_id)
+    public function createWorldPackageVersionAsyncWithHttpInfo($package_id, $create_world_package_version_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldPackageVersionResponse';
-        $request = $this->createWorldPackageVersionRequest($package_id);
+        $request = $this->createWorldPackageVersionRequest($package_id, $create_world_package_version_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2035,11 +2083,12 @@ class WorldsPackagesApi
      * Create request for operation 'createWorldPackageVersion'
      *
      * @param  string $package_id (required)
+     * @param  \Crossly\Model\World\CreateWorldPackageVersionRequest $create_world_package_version_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldPackageVersionRequest($package_id)
+    public function createWorldPackageVersionRequest($package_id, $create_world_package_version_request = null)
     {
         // verify the required parameter 'package_id' is set
         if ($package_id === null || (is_array($package_id) && count($package_id) === 0)) {
@@ -2074,12 +2123,18 @@ class WorldsPackagesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_package_version_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_package_version_request));
+            } else {
+                $httpBody = $create_world_package_version_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3751,14 +3806,15 @@ class WorldsPackagesApi
      *
      * Your package library: reusable models and modules, newest first, with how many places hold copies.
      *
+     * @param  string $archived archived (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\ListWorldPackagesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWorldPackages()
+    public function listWorldPackages($archived = null)
     {
-        list($response) = $this->listWorldPackagesWithHttpInfo();
+        list($response) = $this->listWorldPackagesWithHttpInfo($archived);
         return $response;
     }
 
@@ -3767,14 +3823,15 @@ class WorldsPackagesApi
      *
      * Your package library: reusable models and modules, newest first, with how many places hold copies.
      *
+     * @param  string $archived (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\ListWorldPackagesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWorldPackagesWithHttpInfo()
+    public function listWorldPackagesWithHttpInfo($archived = null)
     {
-        $request = $this->listWorldPackagesRequest();
+        $request = $this->listWorldPackagesRequest($archived);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3979,13 +4036,14 @@ class WorldsPackagesApi
      *
      * Your package library: reusable models and modules, newest first, with how many places hold copies.
      *
+     * @param  string $archived (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldPackagesAsync()
+    public function listWorldPackagesAsync($archived = null)
     {
-        return $this->listWorldPackagesAsyncWithHttpInfo()
+        return $this->listWorldPackagesAsyncWithHttpInfo($archived)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3998,14 +4056,15 @@ class WorldsPackagesApi
      *
      * Your package library: reusable models and modules, newest first, with how many places hold copies.
      *
+     * @param  string $archived (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldPackagesAsyncWithHttpInfo()
+    public function listWorldPackagesAsyncWithHttpInfo($archived = null)
     {
         $returnType = '\Crossly\Model\World\ListWorldPackagesResponse';
-        $request = $this->listWorldPackagesRequest();
+        $request = $this->listWorldPackagesRequest($archived);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4043,11 +4102,12 @@ class WorldsPackagesApi
     /**
      * Create request for operation 'listWorldPackages'
      *
+     * @param  string $archived (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWorldPackagesRequest()
+    public function listWorldPackagesRequest($archived = null)
     {
 
         $resourcePath = '/v1/worlds/packages';
@@ -4057,6 +4117,17 @@ class WorldsPackagesApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($archived !== null) {
+            if('form' === 'form' && is_array($archived)) {
+                foreach($archived as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['archived'] = $archived;
+            }
+        }
 
 
 
@@ -4130,14 +4201,15 @@ class WorldsPackagesApi
      * @param  string $experience_id experience_id (required)
      * @param  string $place_id place_id (required)
      * @param  string $node_id node_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperiencePlacePackageRequest $update_world_experience_place_package_request update_world_experience_place_package_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\UpdateWorldExperiencePlacePackageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldExperiencePlacePackage($experience_id, $place_id, $node_id)
+    public function updateWorldExperiencePlacePackage($experience_id, $place_id, $node_id, $update_world_experience_place_package_request = null)
     {
-        list($response) = $this->updateWorldExperiencePlacePackageWithHttpInfo($experience_id, $place_id, $node_id);
+        list($response) = $this->updateWorldExperiencePlacePackageWithHttpInfo($experience_id, $place_id, $node_id, $update_world_experience_place_package_request);
         return $response;
     }
 
@@ -4149,14 +4221,15 @@ class WorldsPackagesApi
      * @param  string $experience_id (required)
      * @param  string $place_id (required)
      * @param  string $node_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperiencePlacePackageRequest $update_world_experience_place_package_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\UpdateWorldExperiencePlacePackageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldExperiencePlacePackageWithHttpInfo($experience_id, $place_id, $node_id)
+    public function updateWorldExperiencePlacePackageWithHttpInfo($experience_id, $place_id, $node_id, $update_world_experience_place_package_request = null)
     {
-        $request = $this->updateWorldExperiencePlacePackageRequest($experience_id, $place_id, $node_id);
+        $request = $this->updateWorldExperiencePlacePackageRequest($experience_id, $place_id, $node_id, $update_world_experience_place_package_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4364,13 +4437,14 @@ class WorldsPackagesApi
      * @param  string $experience_id (required)
      * @param  string $place_id (required)
      * @param  string $node_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperiencePlacePackageRequest $update_world_experience_place_package_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperiencePlacePackageAsync($experience_id, $place_id, $node_id)
+    public function updateWorldExperiencePlacePackageAsync($experience_id, $place_id, $node_id, $update_world_experience_place_package_request = null)
     {
-        return $this->updateWorldExperiencePlacePackageAsyncWithHttpInfo($experience_id, $place_id, $node_id)
+        return $this->updateWorldExperiencePlacePackageAsyncWithHttpInfo($experience_id, $place_id, $node_id, $update_world_experience_place_package_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4386,14 +4460,15 @@ class WorldsPackagesApi
      * @param  string $experience_id (required)
      * @param  string $place_id (required)
      * @param  string $node_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperiencePlacePackageRequest $update_world_experience_place_package_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperiencePlacePackageAsyncWithHttpInfo($experience_id, $place_id, $node_id)
+    public function updateWorldExperiencePlacePackageAsyncWithHttpInfo($experience_id, $place_id, $node_id, $update_world_experience_place_package_request = null)
     {
         $returnType = '\Crossly\Model\World\UpdateWorldExperiencePlacePackageResponse';
-        $request = $this->updateWorldExperiencePlacePackageRequest($experience_id, $place_id, $node_id);
+        $request = $this->updateWorldExperiencePlacePackageRequest($experience_id, $place_id, $node_id, $update_world_experience_place_package_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4434,11 +4509,12 @@ class WorldsPackagesApi
      * @param  string $experience_id (required)
      * @param  string $place_id (required)
      * @param  string $node_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperiencePlacePackageRequest $update_world_experience_place_package_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldExperiencePlacePackageRequest($experience_id, $place_id, $node_id)
+    public function updateWorldExperiencePlacePackageRequest($experience_id, $place_id, $node_id, $update_world_experience_place_package_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -4501,12 +4577,18 @@ class WorldsPackagesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_experience_place_package_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_experience_place_package_request));
+            } else {
+                $httpBody = $update_world_experience_place_package_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4561,14 +4643,15 @@ class WorldsPackagesApi
      * Rename a package or change its description.
      *
      * @param  string $package_id package_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldPackageRequest $update_world_package_request update_world_package_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\DeleteWorldPackageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldPackage($package_id)
+    public function updateWorldPackage($package_id, $update_world_package_request = null)
     {
-        list($response) = $this->updateWorldPackageWithHttpInfo($package_id);
+        list($response) = $this->updateWorldPackageWithHttpInfo($package_id, $update_world_package_request);
         return $response;
     }
 
@@ -4578,14 +4661,15 @@ class WorldsPackagesApi
      * Rename a package or change its description.
      *
      * @param  string $package_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldPackageRequest $update_world_package_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\DeleteWorldPackageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldPackageWithHttpInfo($package_id)
+    public function updateWorldPackageWithHttpInfo($package_id, $update_world_package_request = null)
     {
-        $request = $this->updateWorldPackageRequest($package_id);
+        $request = $this->updateWorldPackageRequest($package_id, $update_world_package_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4791,13 +4875,14 @@ class WorldsPackagesApi
      * Rename a package or change its description.
      *
      * @param  string $package_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldPackageRequest $update_world_package_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldPackageAsync($package_id)
+    public function updateWorldPackageAsync($package_id, $update_world_package_request = null)
     {
-        return $this->updateWorldPackageAsyncWithHttpInfo($package_id)
+        return $this->updateWorldPackageAsyncWithHttpInfo($package_id, $update_world_package_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4811,14 +4896,15 @@ class WorldsPackagesApi
      * Rename a package or change its description.
      *
      * @param  string $package_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldPackageRequest $update_world_package_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldPackageAsyncWithHttpInfo($package_id)
+    public function updateWorldPackageAsyncWithHttpInfo($package_id, $update_world_package_request = null)
     {
         $returnType = '\Crossly\Model\World\DeleteWorldPackageResponse';
-        $request = $this->updateWorldPackageRequest($package_id);
+        $request = $this->updateWorldPackageRequest($package_id, $update_world_package_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4857,11 +4943,12 @@ class WorldsPackagesApi
      * Create request for operation 'updateWorldPackage'
      *
      * @param  string $package_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldPackageRequest $update_world_package_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldPackageRequest($package_id)
+    public function updateWorldPackageRequest($package_id, $update_world_package_request = null)
     {
         // verify the required parameter 'package_id' is set
         if ($package_id === null || (is_array($package_id) && count($package_id) === 0)) {
@@ -4896,12 +4983,18 @@ class WorldsPackagesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_package_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_package_request));
+            } else {
+                $httpBody = $update_world_package_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

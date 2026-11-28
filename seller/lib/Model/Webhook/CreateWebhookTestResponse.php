@@ -61,7 +61,8 @@ class CreateWebhookTestResponse implements ModelInterface, ArrayAccess, \JsonSer
       */
     protected static $openAPITypes = [
         'ok' => 'bool',
-        'delivery_id' => 'string'
+        'delivery_id' => 'string',
+        'message' => 'string'
     ];
 
     /**
@@ -73,7 +74,8 @@ class CreateWebhookTestResponse implements ModelInterface, ArrayAccess, \JsonSer
       */
     protected static $openAPIFormats = [
         'ok' => null,
-        'delivery_id' => null
+        'delivery_id' => null,
+        'message' => null
     ];
 
     /**
@@ -104,7 +106,8 @@ class CreateWebhookTestResponse implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $attributeMap = [
         'ok' => 'ok',
-        'delivery_id' => 'deliveryId'
+        'delivery_id' => 'deliveryId',
+        'message' => 'message'
     ];
 
     /**
@@ -114,7 +117,8 @@ class CreateWebhookTestResponse implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $setters = [
         'ok' => 'setOk',
-        'delivery_id' => 'setDeliveryId'
+        'delivery_id' => 'setDeliveryId',
+        'message' => 'setMessage'
     ];
 
     /**
@@ -124,7 +128,8 @@ class CreateWebhookTestResponse implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $getters = [
         'ok' => 'getOk',
-        'delivery_id' => 'getDeliveryId'
+        'delivery_id' => 'getDeliveryId',
+        'message' => 'getMessage'
     ];
 
     /**
@@ -186,6 +191,7 @@ class CreateWebhookTestResponse implements ModelInterface, ArrayAccess, \JsonSer
     {
         $this->container['ok'] = $data['ok'] ?? null;
         $this->container['delivery_id'] = $data['delivery_id'] ?? null;
+        $this->container['message'] = $data['message'] ?? null;
     }
 
     /**
@@ -199,9 +205,6 @@ class CreateWebhookTestResponse implements ModelInterface, ArrayAccess, \JsonSer
 
         if ($this->container['ok'] === null) {
             $invalidProperties[] = "'ok' can't be null";
-        }
-        if ($this->container['delivery_id'] === null) {
-            $invalidProperties[] = "'delivery_id' can't be null";
         }
         return $invalidProperties;
     }
@@ -245,7 +248,7 @@ class CreateWebhookTestResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets delivery_id
      *
-     * @return string
+     * @return string|null
      */
     public function getDeliveryId()
     {
@@ -255,13 +258,37 @@ class CreateWebhookTestResponse implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets delivery_id
      *
-     * @param string $delivery_id delivery_id
+     * @param string|null $delivery_id delivery_id
      *
      * @return self
      */
     public function setDeliveryId($delivery_id)
     {
         $this->container['delivery_id'] = $delivery_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets message
+     *
+     * @return string|null
+     */
+    public function getMessage()
+    {
+        return $this->container['message'];
+    }
+
+    /**
+     * Sets message
+     *
+     * @param string|null $message message
+     *
+     * @return self
+     */
+    public function setMessage($message)
+    {
+        $this->container['message'] = $message;
 
         return $this;
     }

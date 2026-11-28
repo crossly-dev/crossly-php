@@ -64,13 +64,13 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
         'created_at' => '\DateTime',
         'expires_at' => '\DateTime',
         'status' => 'string',
+        'note' => 'string',
         'amount_cents' => 'float',
-        'decided_at' => '\DateTime',
-        'used_at' => '\DateTime',
         'seller_user_id' => 'string',
         'po_reference' => 'string',
-        'note' => 'string',
+        'decided_at' => '\DateTime',
         'decision_note' => 'string',
+        'used_at' => '\DateTime',
         'requester_user_id' => 'string',
         'company_id' => 'string',
         'decided_by_user_id' => 'string'
@@ -88,13 +88,13 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
         'created_at' => 'date-time',
         'expires_at' => 'date-time',
         'status' => null,
+        'note' => null,
         'amount_cents' => null,
-        'decided_at' => 'date-time',
-        'used_at' => 'date-time',
         'seller_user_id' => null,
         'po_reference' => null,
-        'note' => null,
+        'decided_at' => 'date-time',
         'decision_note' => null,
+        'used_at' => 'date-time',
         'requester_user_id' => null,
         'company_id' => null,
         'decided_by_user_id' => null
@@ -131,13 +131,13 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
         'created_at' => 'createdAt',
         'expires_at' => 'expiresAt',
         'status' => 'status',
+        'note' => 'note',
         'amount_cents' => 'amountCents',
-        'decided_at' => 'decidedAt',
-        'used_at' => 'usedAt',
         'seller_user_id' => 'sellerUserId',
         'po_reference' => 'poReference',
-        'note' => 'note',
+        'decided_at' => 'decidedAt',
         'decision_note' => 'decisionNote',
+        'used_at' => 'usedAt',
         'requester_user_id' => 'requesterUserId',
         'company_id' => 'companyId',
         'decided_by_user_id' => 'decidedByUserId'
@@ -153,13 +153,13 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
         'created_at' => 'setCreatedAt',
         'expires_at' => 'setExpiresAt',
         'status' => 'setStatus',
+        'note' => 'setNote',
         'amount_cents' => 'setAmountCents',
-        'decided_at' => 'setDecidedAt',
-        'used_at' => 'setUsedAt',
         'seller_user_id' => 'setSellerUserId',
         'po_reference' => 'setPoReference',
-        'note' => 'setNote',
+        'decided_at' => 'setDecidedAt',
         'decision_note' => 'setDecisionNote',
+        'used_at' => 'setUsedAt',
         'requester_user_id' => 'setRequesterUserId',
         'company_id' => 'setCompanyId',
         'decided_by_user_id' => 'setDecidedByUserId'
@@ -175,13 +175,13 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
         'created_at' => 'getCreatedAt',
         'expires_at' => 'getExpiresAt',
         'status' => 'getStatus',
+        'note' => 'getNote',
         'amount_cents' => 'getAmountCents',
-        'decided_at' => 'getDecidedAt',
-        'used_at' => 'getUsedAt',
         'seller_user_id' => 'getSellerUserId',
         'po_reference' => 'getPoReference',
-        'note' => 'getNote',
+        'decided_at' => 'getDecidedAt',
         'decision_note' => 'getDecisionNote',
+        'used_at' => 'getUsedAt',
         'requester_user_id' => 'getRequesterUserId',
         'company_id' => 'getCompanyId',
         'decided_by_user_id' => 'getDecidedByUserId'
@@ -248,13 +248,13 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['expires_at'] = $data['expires_at'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
+        $this->container['note'] = $data['note'] ?? null;
         $this->container['amount_cents'] = $data['amount_cents'] ?? null;
-        $this->container['decided_at'] = $data['decided_at'] ?? null;
-        $this->container['used_at'] = $data['used_at'] ?? null;
         $this->container['seller_user_id'] = $data['seller_user_id'] ?? null;
         $this->container['po_reference'] = $data['po_reference'] ?? null;
-        $this->container['note'] = $data['note'] ?? null;
+        $this->container['decided_at'] = $data['decided_at'] ?? null;
         $this->container['decision_note'] = $data['decision_note'] ?? null;
+        $this->container['used_at'] = $data['used_at'] ?? null;
         $this->container['requester_user_id'] = $data['requester_user_id'] ?? null;
         $this->container['company_id'] = $data['company_id'] ?? null;
         $this->container['decided_by_user_id'] = $data['decided_by_user_id'] ?? null;
@@ -402,6 +402,30 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
     }
 
     /**
+     * Gets note
+     *
+     * @return string|null
+     */
+    public function getNote()
+    {
+        return $this->container['note'];
+    }
+
+    /**
+     * Sets note
+     *
+     * @param string|null $note note
+     *
+     * @return self
+     */
+    public function setNote($note)
+    {
+        $this->container['note'] = $note;
+
+        return $this;
+    }
+
+    /**
      * Gets amount_cents
      *
      * @return float
@@ -421,54 +445,6 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
     public function setAmountCents($amount_cents)
     {
         $this->container['amount_cents'] = $amount_cents;
-
-        return $this;
-    }
-
-    /**
-     * Gets decided_at
-     *
-     * @return \DateTime|null
-     */
-    public function getDecidedAt()
-    {
-        return $this->container['decided_at'];
-    }
-
-    /**
-     * Sets decided_at
-     *
-     * @param \DateTime|null $decided_at decided_at
-     *
-     * @return self
-     */
-    public function setDecidedAt($decided_at)
-    {
-        $this->container['decided_at'] = $decided_at;
-
-        return $this;
-    }
-
-    /**
-     * Gets used_at
-     *
-     * @return \DateTime|null
-     */
-    public function getUsedAt()
-    {
-        return $this->container['used_at'];
-    }
-
-    /**
-     * Sets used_at
-     *
-     * @param \DateTime|null $used_at used_at
-     *
-     * @return self
-     */
-    public function setUsedAt($used_at)
-    {
-        $this->container['used_at'] = $used_at;
 
         return $this;
     }
@@ -522,25 +498,25 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
     }
 
     /**
-     * Gets note
+     * Gets decided_at
      *
-     * @return string|null
+     * @return \DateTime|null
      */
-    public function getNote()
+    public function getDecidedAt()
     {
-        return $this->container['note'];
+        return $this->container['decided_at'];
     }
 
     /**
-     * Sets note
+     * Sets decided_at
      *
-     * @param string|null $note note
+     * @param \DateTime|null $decided_at decided_at
      *
      * @return self
      */
-    public function setNote($note)
+    public function setDecidedAt($decided_at)
     {
-        $this->container['note'] = $note;
+        $this->container['decided_at'] = $decided_at;
 
         return $this;
     }
@@ -565,6 +541,30 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
     public function setDecisionNote($decision_note)
     {
         $this->container['decision_note'] = $decision_note;
+
+        return $this;
+    }
+
+    /**
+     * Gets used_at
+     *
+     * @return \DateTime|null
+     */
+    public function getUsedAt()
+    {
+        return $this->container['used_at'];
+    }
+
+    /**
+     * Sets used_at
+     *
+     * @param \DateTime|null $used_at used_at
+     *
+     * @return self
+     */
+    public function setUsedAt($used_at)
+    {
+        $this->container['used_at'] = $used_at;
 
         return $this;
     }

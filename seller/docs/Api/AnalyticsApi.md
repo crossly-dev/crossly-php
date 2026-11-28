@@ -259,7 +259,7 @@ Name | Type | Description  | Notes
 ## `getAnalyticBookkeeping()`
 
 ```php
-getAnalyticBookkeeping(): \Crossly\Model\Analytic\GetAnalyticBookkeepingResponse
+getAnalyticBookkeeping($year): \Crossly\Model\Analytic\GetAnalyticBookkeepingResponse
 ```
 
 Monthly P&L + per-platform breakdown for a calendar year.
@@ -281,9 +281,10 @@ $apiInstance = new Crossly\Api\AnalyticsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$year = 3.4; // float
 
 try {
-    $result = $apiInstance->getAnalyticBookkeeping();
+    $result = $apiInstance->getAnalyticBookkeeping($year);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AnalyticsApi->getAnalyticBookkeeping: ', $e->getMessage(), PHP_EOL;
@@ -292,7 +293,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **year** | **float**|  | [optional]
 
 ### Return type
 
@@ -435,7 +438,7 @@ Name | Type | Description  | Notes
 ## `getAnalyticDashboard()`
 
 ```php
-getAnalyticDashboard(): \Crossly\Model\Analytic\GetAnalyticDashboardResponse
+getAnalyticDashboard($range, $start_date, $end_date, $labels, $tz): \Crossly\Model\Analytic\GetAnalyticDashboardResponse
 ```
 
 Composite dashboard: KPIs + breakdowns + recent activity.
@@ -457,9 +460,14 @@ $apiInstance = new Crossly\Api\AnalyticsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$range = 'range_example'; // string
+$start_date = 'start_date_example'; // string
+$end_date = 'end_date_example'; // string
+$labels = 'labels_example'; // string
+$tz = 'tz_example'; // string
 
 try {
-    $result = $apiInstance->getAnalyticDashboard();
+    $result = $apiInstance->getAnalyticDashboard($range, $start_date, $end_date, $labels, $tz);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AnalyticsApi->getAnalyticDashboard: ', $e->getMessage(), PHP_EOL;
@@ -468,7 +476,13 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **range** | **string**|  | [optional]
+ **start_date** | **string**|  | [optional]
+ **end_date** | **string**|  | [optional]
+ **labels** | **string**|  | [optional]
+ **tz** | **string**|  | [optional]
 
 ### Return type
 
@@ -686,7 +700,7 @@ Name | Type | Description  | Notes
 ## `getAnalyticItem()`
 
 ```php
-getAnalyticItem(): \Crossly\Model\Analytic\GetAnalyticItemResponse
+getAnalyticItem($page, $limit, $sort_by, $sort_order): \Crossly\Model\Analytic\GetAnalyticItemResponse
 ```
 
 Per-item P&L for sold inventory.
@@ -708,9 +722,13 @@ $apiInstance = new Crossly\Api\AnalyticsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$page = 3.4; // float
+$limit = 3.4; // float
+$sort_by = 'sort_by_example'; // string
+$sort_order = 'sort_order_example'; // string
 
 try {
-    $result = $apiInstance->getAnalyticItem();
+    $result = $apiInstance->getAnalyticItem($page, $limit, $sort_by, $sort_order);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AnalyticsApi->getAnalyticItem: ', $e->getMessage(), PHP_EOL;
@@ -719,7 +737,12 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **float**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **sort_by** | **string**|  | [optional]
+ **sort_order** | **string**|  | [optional]
 
 ### Return type
 

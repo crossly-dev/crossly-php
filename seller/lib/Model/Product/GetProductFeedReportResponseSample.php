@@ -78,12 +78,19 @@ class GetProductFeedReportResponseSample implements ModelInterface, ArrayAccess,
         'google_product_category' => 'string',
         'product_type' => 'string',
         'item_group_id' => 'string',
+        'sku' => 'string',
         'color' => 'string',
         'size' => 'string',
         'material' => 'string',
         'gender' => 'string',
         'shipping_weight' => 'string',
         'identifier_exists' => 'bool',
+        'custom_labels' => 'string[]',
+        'shipping' => 'array<string,mixed>[]',
+        'tags' => 'string[]',
+        'published_at' => 'string',
+        'updated_at' => 'string',
+        'extra' => 'array<string,mixed>',
         'issues' => 'array<string,mixed>[]'
     ];
 
@@ -113,12 +120,19 @@ class GetProductFeedReportResponseSample implements ModelInterface, ArrayAccess,
         'google_product_category' => null,
         'product_type' => null,
         'item_group_id' => null,
+        'sku' => null,
         'color' => null,
         'size' => null,
         'material' => null,
         'gender' => null,
         'shipping_weight' => null,
         'identifier_exists' => null,
+        'custom_labels' => null,
+        'shipping' => null,
+        'tags' => null,
+        'published_at' => null,
+        'updated_at' => null,
+        'extra' => null,
         'issues' => null
     ];
 
@@ -167,12 +181,19 @@ class GetProductFeedReportResponseSample implements ModelInterface, ArrayAccess,
         'google_product_category' => 'googleProductCategory',
         'product_type' => 'productType',
         'item_group_id' => 'itemGroupId',
+        'sku' => 'sku',
         'color' => 'color',
         'size' => 'size',
         'material' => 'material',
         'gender' => 'gender',
         'shipping_weight' => 'shippingWeight',
         'identifier_exists' => 'identifierExists',
+        'custom_labels' => 'customLabels',
+        'shipping' => 'shipping',
+        'tags' => 'tags',
+        'published_at' => 'publishedAt',
+        'updated_at' => 'updatedAt',
+        'extra' => 'extra',
         'issues' => 'issues'
     ];
 
@@ -200,12 +221,19 @@ class GetProductFeedReportResponseSample implements ModelInterface, ArrayAccess,
         'google_product_category' => 'setGoogleProductCategory',
         'product_type' => 'setProductType',
         'item_group_id' => 'setItemGroupId',
+        'sku' => 'setSku',
         'color' => 'setColor',
         'size' => 'setSize',
         'material' => 'setMaterial',
         'gender' => 'setGender',
         'shipping_weight' => 'setShippingWeight',
         'identifier_exists' => 'setIdentifierExists',
+        'custom_labels' => 'setCustomLabels',
+        'shipping' => 'setShipping',
+        'tags' => 'setTags',
+        'published_at' => 'setPublishedAt',
+        'updated_at' => 'setUpdatedAt',
+        'extra' => 'setExtra',
         'issues' => 'setIssues'
     ];
 
@@ -233,12 +261,19 @@ class GetProductFeedReportResponseSample implements ModelInterface, ArrayAccess,
         'google_product_category' => 'getGoogleProductCategory',
         'product_type' => 'getProductType',
         'item_group_id' => 'getItemGroupId',
+        'sku' => 'getSku',
         'color' => 'getColor',
         'size' => 'getSize',
         'material' => 'getMaterial',
         'gender' => 'getGender',
         'shipping_weight' => 'getShippingWeight',
         'identifier_exists' => 'getIdentifierExists',
+        'custom_labels' => 'getCustomLabels',
+        'shipping' => 'getShipping',
+        'tags' => 'getTags',
+        'published_at' => 'getPublishedAt',
+        'updated_at' => 'getUpdatedAt',
+        'extra' => 'getExtra',
         'issues' => 'getIssues'
     ];
 
@@ -366,12 +401,19 @@ class GetProductFeedReportResponseSample implements ModelInterface, ArrayAccess,
         $this->container['google_product_category'] = $data['google_product_category'] ?? null;
         $this->container['product_type'] = $data['product_type'] ?? null;
         $this->container['item_group_id'] = $data['item_group_id'] ?? null;
+        $this->container['sku'] = $data['sku'] ?? null;
         $this->container['color'] = $data['color'] ?? null;
         $this->container['size'] = $data['size'] ?? null;
         $this->container['material'] = $data['material'] ?? null;
         $this->container['gender'] = $data['gender'] ?? null;
         $this->container['shipping_weight'] = $data['shipping_weight'] ?? null;
         $this->container['identifier_exists'] = $data['identifier_exists'] ?? null;
+        $this->container['custom_labels'] = $data['custom_labels'] ?? null;
+        $this->container['shipping'] = $data['shipping'] ?? null;
+        $this->container['tags'] = $data['tags'] ?? null;
+        $this->container['published_at'] = $data['published_at'] ?? null;
+        $this->container['updated_at'] = $data['updated_at'] ?? null;
+        $this->container['extra'] = $data['extra'] ?? null;
         $this->container['issues'] = $data['issues'] ?? null;
     }
 
@@ -437,6 +479,26 @@ class GetProductFeedReportResponseSample implements ModelInterface, ArrayAccess,
 
         if ($this->container['identifier_exists'] === null) {
             $invalidProperties[] = "'identifier_exists' can't be null";
+        }
+        if ($this->container['custom_labels'] === null) {
+            $invalidProperties[] = "'custom_labels' can't be null";
+        }
+        if ((count($this->container['custom_labels']) > 5)) {
+            $invalidProperties[] = "invalid value for 'custom_labels', number of items must be less than or equal to 5.";
+        }
+
+        if ((count($this->container['custom_labels']) < 5)) {
+            $invalidProperties[] = "invalid value for 'custom_labels', number of items must be greater than or equal to 5.";
+        }
+
+        if ($this->container['shipping'] === null) {
+            $invalidProperties[] = "'shipping' can't be null";
+        }
+        if ($this->container['tags'] === null) {
+            $invalidProperties[] = "'tags' can't be null";
+        }
+        if ($this->container['extra'] === null) {
+            $invalidProperties[] = "'extra' can't be null";
         }
         if ($this->container['issues'] === null) {
             $invalidProperties[] = "'issues' can't be null";
@@ -613,7 +675,7 @@ class GetProductFeedReportResponseSample implements ModelInterface, ArrayAccess,
     /**
      * Sets price
      *
-     * @param string|null $price \"12.50 USD\".
+     * @param string|null $price \"12.50 USD\" (or the feed's currency).
      *
      * @return self
      */
@@ -909,6 +971,30 @@ class GetProductFeedReportResponseSample implements ModelInterface, ArrayAccess,
     }
 
     /**
+     * Gets sku
+     *
+     * @return string|null
+     */
+    public function getSku()
+    {
+        return $this->container['sku'];
+    }
+
+    /**
+     * Sets sku
+     *
+     * @param string|null $sku sku
+     *
+     * @return self
+     */
+    public function setSku($sku)
+    {
+        $this->container['sku'] = $sku;
+
+        return $this;
+    }
+
+    /**
      * Gets color
      *
      * @return string|null
@@ -1058,6 +1144,157 @@ class GetProductFeedReportResponseSample implements ModelInterface, ArrayAccess,
     public function setIdentifierExists($identifier_exists)
     {
         $this->container['identifier_exists'] = $identifier_exists;
+
+        return $this;
+    }
+
+    /**
+     * Gets custom_labels
+     *
+     * @return string[]
+     */
+    public function getCustomLabels()
+    {
+        return $this->container['custom_labels'];
+    }
+
+    /**
+     * Sets custom_labels
+     *
+     * @param string[] $custom_labels custom_label_0..4 (mapping or per-item override).
+     *
+     * @return self
+     */
+    public function setCustomLabels($custom_labels)
+    {
+
+        if ((count($custom_labels) > 5)) {
+            throw new \InvalidArgumentException('invalid value for $custom_labels when calling GetProductFeedReportResponseSample., number of items must be less than or equal to 5.');
+        }
+        if ((count($custom_labels) < 5)) {
+            throw new \InvalidArgumentException('invalid length for $custom_labels when calling GetProductFeedReportResponseSample., number of items must be greater than or equal to 5.');
+        }
+        $this->container['custom_labels'] = $custom_labels;
+
+        return $this;
+    }
+
+    /**
+     * Gets shipping
+     *
+     * @return array<string,mixed>[]
+     */
+    public function getShipping()
+    {
+        return $this->container['shipping'];
+    }
+
+    /**
+     * Sets shipping
+     *
+     * @param array<string,mixed>[] $shipping Per-item shipping rates, already in the feed's currency (\"4.95 USD\").
+     *
+     * @return self
+     */
+    public function setShipping($shipping)
+    {
+        $this->container['shipping'] = $shipping;
+
+        return $this;
+    }
+
+    /**
+     * Gets tags
+     *
+     * @return string[]
+     */
+    public function getTags()
+    {
+        return $this->container['tags'];
+    }
+
+    /**
+     * Sets tags
+     *
+     * @param string[] $tags The listing's tags and dates, for generic feeds.
+     *
+     * @return self
+     */
+    public function setTags($tags)
+    {
+        $this->container['tags'] = $tags;
+
+        return $this;
+    }
+
+    /**
+     * Gets published_at
+     *
+     * @return string|null
+     */
+    public function getPublishedAt()
+    {
+        return $this->container['published_at'];
+    }
+
+    /**
+     * Sets published_at
+     *
+     * @param string|null $published_at published_at
+     *
+     * @return self
+     */
+    public function setPublishedAt($published_at)
+    {
+        $this->container['published_at'] = $published_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets updated_at
+     *
+     * @return string|null
+     */
+    public function getUpdatedAt()
+    {
+        return $this->container['updated_at'];
+    }
+
+    /**
+     * Sets updated_at
+     *
+     * @param string|null $updated_at updated_at
+     *
+     * @return self
+     */
+    public function setUpdatedAt($updated_at)
+    {
+        $this->container['updated_at'] = $updated_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets extra
+     *
+     * @return array<string,mixed>
+     */
+    public function getExtra()
+    {
+        return $this->container['extra'];
+    }
+
+    /**
+     * Sets extra
+     *
+     * @param array<string,mixed> $extra Values a field mapping produced for columns that have no typed field (generic feeds).
+     *
+     * @return self
+     */
+    public function setExtra($extra)
+    {
+        $this->container['extra'] = $extra;
 
         return $this;
     }

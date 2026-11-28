@@ -63,6 +63,7 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'app_share' => '\Crossly\Model\Order\GetOrderResponseAppShare',
         'carrier_tracking' => 'string',
         'trade' => '\Crossly\Model\Order\GetOrderResponseTrade',
+        'buyer_company' => '\Crossly\Model\Order\GetOrderResponseBuyerCompany',
         'sale_price' => 'float',
         'platform_fee' => 'float',
         'tax_collected' => 'float',
@@ -79,13 +80,15 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'platform' => 'string',
         'status' => 'string',
         'notes' => 'string',
+        'storefront_id' => 'string',
         'source' => 'string',
+        'assignee_member_id' => 'string',
         'inventory_item_id' => 'string',
         'listing_id' => 'string',
         'platform_listing_id' => 'string',
-        'storefront_id' => 'string',
         'handling_time_days' => 'float',
         'platform_order_id' => 'string',
+        'order_number' => 'string',
         'reported_by_app_id' => 'string',
         'buyer_username' => 'string',
         'pickup_point' => 'array<string,mixed>',
@@ -125,6 +128,7 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'oversold_by' => 'float',
         'last_status_check_at' => '\DateTime',
         'last_chat_check_at' => '\DateTime',
+        'last_tracking_check_at' => '\DateTime',
         'is_disputed' => 'bool',
         'dispute_reason' => 'string',
         'dispute_platform_case_id' => 'string',
@@ -159,6 +163,7 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'app_share' => null,
         'carrier_tracking' => null,
         'trade' => null,
+        'buyer_company' => null,
         'sale_price' => null,
         'platform_fee' => null,
         'tax_collected' => null,
@@ -175,13 +180,15 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'platform' => null,
         'status' => null,
         'notes' => null,
+        'storefront_id' => null,
         'source' => null,
+        'assignee_member_id' => null,
         'inventory_item_id' => null,
         'listing_id' => null,
         'platform_listing_id' => null,
-        'storefront_id' => null,
         'handling_time_days' => null,
         'platform_order_id' => null,
+        'order_number' => null,
         'reported_by_app_id' => null,
         'buyer_username' => null,
         'pickup_point' => null,
@@ -221,6 +228,7 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'oversold_by' => null,
         'last_status_check_at' => 'date-time',
         'last_chat_check_at' => 'date-time',
+        'last_tracking_check_at' => 'date-time',
         'is_disputed' => null,
         'dispute_reason' => null,
         'dispute_platform_case_id' => null,
@@ -274,6 +282,7 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'app_share' => 'appShare',
         'carrier_tracking' => 'carrierTracking',
         'trade' => 'trade',
+        'buyer_company' => 'buyerCompany',
         'sale_price' => 'salePrice',
         'platform_fee' => 'platformFee',
         'tax_collected' => 'taxCollected',
@@ -290,13 +299,15 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'platform' => 'platform',
         'status' => 'status',
         'notes' => 'notes',
+        'storefront_id' => 'storefrontId',
         'source' => 'source',
+        'assignee_member_id' => 'assigneeMemberId',
         'inventory_item_id' => 'inventoryItemId',
         'listing_id' => 'listingId',
         'platform_listing_id' => 'platformListingId',
-        'storefront_id' => 'storefrontId',
         'handling_time_days' => 'handlingTimeDays',
         'platform_order_id' => 'platformOrderId',
+        'order_number' => 'orderNumber',
         'reported_by_app_id' => 'reportedByAppId',
         'buyer_username' => 'buyerUsername',
         'pickup_point' => 'pickupPoint',
@@ -336,6 +347,7 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'oversold_by' => 'oversoldBy',
         'last_status_check_at' => 'lastStatusCheckAt',
         'last_chat_check_at' => 'lastChatCheckAt',
+        'last_tracking_check_at' => 'lastTrackingCheckAt',
         'is_disputed' => 'isDisputed',
         'dispute_reason' => 'disputeReason',
         'dispute_platform_case_id' => 'disputePlatformCaseId',
@@ -368,6 +380,7 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'app_share' => 'setAppShare',
         'carrier_tracking' => 'setCarrierTracking',
         'trade' => 'setTrade',
+        'buyer_company' => 'setBuyerCompany',
         'sale_price' => 'setSalePrice',
         'platform_fee' => 'setPlatformFee',
         'tax_collected' => 'setTaxCollected',
@@ -384,13 +397,15 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'platform' => 'setPlatform',
         'status' => 'setStatus',
         'notes' => 'setNotes',
+        'storefront_id' => 'setStorefrontId',
         'source' => 'setSource',
+        'assignee_member_id' => 'setAssigneeMemberId',
         'inventory_item_id' => 'setInventoryItemId',
         'listing_id' => 'setListingId',
         'platform_listing_id' => 'setPlatformListingId',
-        'storefront_id' => 'setStorefrontId',
         'handling_time_days' => 'setHandlingTimeDays',
         'platform_order_id' => 'setPlatformOrderId',
+        'order_number' => 'setOrderNumber',
         'reported_by_app_id' => 'setReportedByAppId',
         'buyer_username' => 'setBuyerUsername',
         'pickup_point' => 'setPickupPoint',
@@ -430,6 +445,7 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'oversold_by' => 'setOversoldBy',
         'last_status_check_at' => 'setLastStatusCheckAt',
         'last_chat_check_at' => 'setLastChatCheckAt',
+        'last_tracking_check_at' => 'setLastTrackingCheckAt',
         'is_disputed' => 'setIsDisputed',
         'dispute_reason' => 'setDisputeReason',
         'dispute_platform_case_id' => 'setDisputePlatformCaseId',
@@ -462,6 +478,7 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'app_share' => 'getAppShare',
         'carrier_tracking' => 'getCarrierTracking',
         'trade' => 'getTrade',
+        'buyer_company' => 'getBuyerCompany',
         'sale_price' => 'getSalePrice',
         'platform_fee' => 'getPlatformFee',
         'tax_collected' => 'getTaxCollected',
@@ -478,13 +495,15 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'platform' => 'getPlatform',
         'status' => 'getStatus',
         'notes' => 'getNotes',
+        'storefront_id' => 'getStorefrontId',
         'source' => 'getSource',
+        'assignee_member_id' => 'getAssigneeMemberId',
         'inventory_item_id' => 'getInventoryItemId',
         'listing_id' => 'getListingId',
         'platform_listing_id' => 'getPlatformListingId',
-        'storefront_id' => 'getStorefrontId',
         'handling_time_days' => 'getHandlingTimeDays',
         'platform_order_id' => 'getPlatformOrderId',
+        'order_number' => 'getOrderNumber',
         'reported_by_app_id' => 'getReportedByAppId',
         'buyer_username' => 'getBuyerUsername',
         'pickup_point' => 'getPickupPoint',
@@ -524,6 +543,7 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'oversold_by' => 'getOversoldBy',
         'last_status_check_at' => 'getLastStatusCheckAt',
         'last_chat_check_at' => 'getLastChatCheckAt',
+        'last_tracking_check_at' => 'getLastTrackingCheckAt',
         'is_disputed' => 'getIsDisputed',
         'dispute_reason' => 'getDisputeReason',
         'dispute_platform_case_id' => 'getDisputePlatformCaseId',
@@ -589,8 +609,8 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     const CARRIER_TRACKING_PLATFORM = 'platform';
-    const CARRIER_TRACKING_NONE = 'none';
     const CARRIER_TRACKING_CROSSLY = 'crossly';
+    const CARRIER_TRACKING_NONE = 'none';
     const CARRIER_TRACKING_OFF = 'off';
     const CARRIER_TRACKING_CROSSLY_LABEL = 'crossly_label';
 
@@ -603,8 +623,8 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         return [
             self::CARRIER_TRACKING_PLATFORM,
-            self::CARRIER_TRACKING_NONE,
             self::CARRIER_TRACKING_CROSSLY,
+            self::CARRIER_TRACKING_NONE,
             self::CARRIER_TRACKING_OFF,
             self::CARRIER_TRACKING_CROSSLY_LABEL,
         ];
@@ -628,6 +648,7 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->container['app_share'] = $data['app_share'] ?? null;
         $this->container['carrier_tracking'] = $data['carrier_tracking'] ?? null;
         $this->container['trade'] = $data['trade'] ?? null;
+        $this->container['buyer_company'] = $data['buyer_company'] ?? null;
         $this->container['sale_price'] = $data['sale_price'] ?? null;
         $this->container['platform_fee'] = $data['platform_fee'] ?? null;
         $this->container['tax_collected'] = $data['tax_collected'] ?? null;
@@ -644,13 +665,15 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->container['platform'] = $data['platform'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
         $this->container['notes'] = $data['notes'] ?? null;
+        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
         $this->container['source'] = $data['source'] ?? null;
+        $this->container['assignee_member_id'] = $data['assignee_member_id'] ?? null;
         $this->container['inventory_item_id'] = $data['inventory_item_id'] ?? null;
         $this->container['listing_id'] = $data['listing_id'] ?? null;
         $this->container['platform_listing_id'] = $data['platform_listing_id'] ?? null;
-        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
         $this->container['handling_time_days'] = $data['handling_time_days'] ?? null;
         $this->container['platform_order_id'] = $data['platform_order_id'] ?? null;
+        $this->container['order_number'] = $data['order_number'] ?? null;
         $this->container['reported_by_app_id'] = $data['reported_by_app_id'] ?? null;
         $this->container['buyer_username'] = $data['buyer_username'] ?? null;
         $this->container['pickup_point'] = $data['pickup_point'] ?? null;
@@ -690,6 +713,7 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->container['oversold_by'] = $data['oversold_by'] ?? null;
         $this->container['last_status_check_at'] = $data['last_status_check_at'] ?? null;
         $this->container['last_chat_check_at'] = $data['last_chat_check_at'] ?? null;
+        $this->container['last_tracking_check_at'] = $data['last_tracking_check_at'] ?? null;
         $this->container['is_disputed'] = $data['is_disputed'] ?? null;
         $this->container['dispute_reason'] = $data['dispute_reason'] ?? null;
         $this->container['dispute_platform_case_id'] = $data['dispute_platform_case_id'] ?? null;
@@ -875,6 +899,30 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setTrade($trade)
     {
         $this->container['trade'] = $trade;
+
+        return $this;
+    }
+
+    /**
+     * Gets buyer_company
+     *
+     * @return \Crossly\Model\Order\GetOrderResponseBuyerCompany|null
+     */
+    public function getBuyerCompany()
+    {
+        return $this->container['buyer_company'];
+    }
+
+    /**
+     * Sets buyer_company
+     *
+     * @param \Crossly\Model\Order\GetOrderResponseBuyerCompany|null $buyer_company buyer_company
+     *
+     * @return self
+     */
+    public function setBuyerCompany($buyer_company)
+    {
+        $this->container['buyer_company'] = $buyer_company;
 
         return $this;
     }
@@ -1264,6 +1312,30 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets storefront_id
+     *
+     * @return string|null
+     */
+    public function getStorefrontId()
+    {
+        return $this->container['storefront_id'];
+    }
+
+    /**
+     * Sets storefront_id
+     *
+     * @param string|null $storefront_id storefront_id
+     *
+     * @return self
+     */
+    public function setStorefrontId($storefront_id)
+    {
+        $this->container['storefront_id'] = $storefront_id;
+
+        return $this;
+    }
+
+    /**
      * Gets source
      *
      * @return string|null
@@ -1283,6 +1355,30 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setSource($source)
     {
         $this->container['source'] = $source;
+
+        return $this;
+    }
+
+    /**
+     * Gets assignee_member_id
+     *
+     * @return string|null
+     */
+    public function getAssigneeMemberId()
+    {
+        return $this->container['assignee_member_id'];
+    }
+
+    /**
+     * Sets assignee_member_id
+     *
+     * @param string|null $assignee_member_id assignee_member_id
+     *
+     * @return self
+     */
+    public function setAssigneeMemberId($assignee_member_id)
+    {
+        $this->container['assignee_member_id'] = $assignee_member_id;
 
         return $this;
     }
@@ -1360,30 +1456,6 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets storefront_id
-     *
-     * @return string|null
-     */
-    public function getStorefrontId()
-    {
-        return $this->container['storefront_id'];
-    }
-
-    /**
-     * Sets storefront_id
-     *
-     * @param string|null $storefront_id storefront_id
-     *
-     * @return self
-     */
-    public function setStorefrontId($storefront_id)
-    {
-        $this->container['storefront_id'] = $storefront_id;
-
-        return $this;
-    }
-
-    /**
      * Gets handling_time_days
      *
      * @return float|null
@@ -1427,6 +1499,30 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setPlatformOrderId($platform_order_id)
     {
         $this->container['platform_order_id'] = $platform_order_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets order_number
+     *
+     * @return string|null
+     */
+    public function getOrderNumber()
+    {
+        return $this->container['order_number'];
+    }
+
+    /**
+     * Sets order_number
+     *
+     * @param string|null $order_number order_number
+     *
+     * @return self
+     */
+    public function setOrderNumber($order_number)
+    {
+        $this->container['order_number'] = $order_number;
 
         return $this;
     }
@@ -2363,6 +2459,30 @@ class GetOrderResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setLastChatCheckAt($last_chat_check_at)
     {
         $this->container['last_chat_check_at'] = $last_chat_check_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_tracking_check_at
+     *
+     * @return \DateTime|null
+     */
+    public function getLastTrackingCheckAt()
+    {
+        return $this->container['last_tracking_check_at'];
+    }
+
+    /**
+     * Sets last_tracking_check_at
+     *
+     * @param \DateTime|null $last_tracking_check_at last_tracking_check_at
+     *
+     * @return self
+     */
+    public function setLastTrackingCheckAt($last_tracking_check_at)
+    {
+        $this->container['last_tracking_check_at'] = $last_tracking_check_at;
 
         return $this;
     }

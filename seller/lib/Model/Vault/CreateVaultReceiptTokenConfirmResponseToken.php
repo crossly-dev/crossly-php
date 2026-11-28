@@ -268,9 +268,9 @@ class CreateVaultReceiptTokenConfirmResponseToken implements ModelInterface, Arr
         return self::$openAPIModelName;
     }
 
-    const STATUS_PENDING = 'pending';
-    const STATUS_LIVE = 'live';
     const STATUS_EXPIRED = 'expired';
+    const STATUS_LIVE = 'live';
+    const STATUS_PENDING = 'pending';
     const STATUS_CONFLICT = 'conflict';
     const STATUS_FROZEN = 'frozen';
     const STATUS_BURNED = 'burned';
@@ -283,9 +283,9 @@ class CreateVaultReceiptTokenConfirmResponseToken implements ModelInterface, Arr
     public function getStatusAllowableValues()
     {
         return [
-            self::STATUS_PENDING,
-            self::STATUS_LIVE,
             self::STATUS_EXPIRED,
+            self::STATUS_LIVE,
+            self::STATUS_PENDING,
             self::STATUS_CONFLICT,
             self::STATUS_FROZEN,
             self::STATUS_BURNED,

@@ -515,14 +515,15 @@ class MagicApi
      *
      * Scan one item and match it automatically (drafts only, never publishes).
      *
+     * @param  \Crossly\Model\Magic\CreateMagicAutoItemRequest $create_magic_auto_item_request create_magic_auto_item_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Magic\CreateMagicAutoItemResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createMagicAutoItem()
+    public function createMagicAutoItem($create_magic_auto_item_request)
     {
-        list($response) = $this->createMagicAutoItemWithHttpInfo();
+        list($response) = $this->createMagicAutoItemWithHttpInfo($create_magic_auto_item_request);
         return $response;
     }
 
@@ -531,14 +532,15 @@ class MagicApi
      *
      * Scan one item and match it automatically (drafts only, never publishes).
      *
+     * @param  \Crossly\Model\Magic\CreateMagicAutoItemRequest $create_magic_auto_item_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Magic\CreateMagicAutoItemResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createMagicAutoItemWithHttpInfo()
+    public function createMagicAutoItemWithHttpInfo($create_magic_auto_item_request)
     {
-        $request = $this->createMagicAutoItemRequest();
+        $request = $this->createMagicAutoItemRequest($create_magic_auto_item_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -743,13 +745,14 @@ class MagicApi
      *
      * Scan one item and match it automatically (drafts only, never publishes).
      *
+     * @param  \Crossly\Model\Magic\CreateMagicAutoItemRequest $create_magic_auto_item_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createMagicAutoItemAsync()
+    public function createMagicAutoItemAsync($create_magic_auto_item_request)
     {
-        return $this->createMagicAutoItemAsyncWithHttpInfo()
+        return $this->createMagicAutoItemAsyncWithHttpInfo($create_magic_auto_item_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -762,14 +765,15 @@ class MagicApi
      *
      * Scan one item and match it automatically (drafts only, never publishes).
      *
+     * @param  \Crossly\Model\Magic\CreateMagicAutoItemRequest $create_magic_auto_item_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createMagicAutoItemAsyncWithHttpInfo()
+    public function createMagicAutoItemAsyncWithHttpInfo($create_magic_auto_item_request)
     {
         $returnType = '\Crossly\Model\Magic\CreateMagicAutoItemResponse';
-        $request = $this->createMagicAutoItemRequest();
+        $request = $this->createMagicAutoItemRequest($create_magic_auto_item_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -807,12 +811,19 @@ class MagicApi
     /**
      * Create request for operation 'createMagicAutoItem'
      *
+     * @param  \Crossly\Model\Magic\CreateMagicAutoItemRequest $create_magic_auto_item_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createMagicAutoItemRequest()
+    public function createMagicAutoItemRequest($create_magic_auto_item_request)
     {
+        // verify the required parameter 'create_magic_auto_item_request' is set
+        if ($create_magic_auto_item_request === null || (is_array($create_magic_auto_item_request) && count($create_magic_auto_item_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_magic_auto_item_request when calling createMagicAutoItem'
+            );
+        }
 
         $resourcePath = '/v1/magic/auto/items';
         $formParams = [];
@@ -832,12 +843,18 @@ class MagicApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_magic_auto_item_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_magic_auto_item_request));
+            } else {
+                $httpBody = $create_magic_auto_item_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -892,14 +909,15 @@ class MagicApi
      * Score a Magic List run automatically; a confident match in auto mode becomes a draft.
      *
      * @param  string $run_id run_id (required)
+     * @param  \Crossly\Model\Magic\CreateMagicAutoRunRequest $create_magic_auto_run_request create_magic_auto_run_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Magic\CreateMagicAutoRunResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createMagicAutoRun($run_id)
+    public function createMagicAutoRun($run_id, $create_magic_auto_run_request = null)
     {
-        list($response) = $this->createMagicAutoRunWithHttpInfo($run_id);
+        list($response) = $this->createMagicAutoRunWithHttpInfo($run_id, $create_magic_auto_run_request);
         return $response;
     }
 
@@ -909,14 +927,15 @@ class MagicApi
      * Score a Magic List run automatically; a confident match in auto mode becomes a draft.
      *
      * @param  string $run_id (required)
+     * @param  \Crossly\Model\Magic\CreateMagicAutoRunRequest $create_magic_auto_run_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Magic\CreateMagicAutoRunResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createMagicAutoRunWithHttpInfo($run_id)
+    public function createMagicAutoRunWithHttpInfo($run_id, $create_magic_auto_run_request = null)
     {
-        $request = $this->createMagicAutoRunRequest($run_id);
+        $request = $this->createMagicAutoRunRequest($run_id, $create_magic_auto_run_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1122,13 +1141,14 @@ class MagicApi
      * Score a Magic List run automatically; a confident match in auto mode becomes a draft.
      *
      * @param  string $run_id (required)
+     * @param  \Crossly\Model\Magic\CreateMagicAutoRunRequest $create_magic_auto_run_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createMagicAutoRunAsync($run_id)
+    public function createMagicAutoRunAsync($run_id, $create_magic_auto_run_request = null)
     {
-        return $this->createMagicAutoRunAsyncWithHttpInfo($run_id)
+        return $this->createMagicAutoRunAsyncWithHttpInfo($run_id, $create_magic_auto_run_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1142,14 +1162,15 @@ class MagicApi
      * Score a Magic List run automatically; a confident match in auto mode becomes a draft.
      *
      * @param  string $run_id (required)
+     * @param  \Crossly\Model\Magic\CreateMagicAutoRunRequest $create_magic_auto_run_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createMagicAutoRunAsyncWithHttpInfo($run_id)
+    public function createMagicAutoRunAsyncWithHttpInfo($run_id, $create_magic_auto_run_request = null)
     {
         $returnType = '\Crossly\Model\Magic\CreateMagicAutoRunResponse';
-        $request = $this->createMagicAutoRunRequest($run_id);
+        $request = $this->createMagicAutoRunRequest($run_id, $create_magic_auto_run_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1188,11 +1209,12 @@ class MagicApi
      * Create request for operation 'createMagicAutoRun'
      *
      * @param  string $run_id (required)
+     * @param  \Crossly\Model\Magic\CreateMagicAutoRunRequest $create_magic_auto_run_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createMagicAutoRunRequest($run_id)
+    public function createMagicAutoRunRequest($run_id, $create_magic_auto_run_request = null)
     {
         // verify the required parameter 'run_id' is set
         if ($run_id === null || (is_array($run_id) && count($run_id) === 0)) {
@@ -1227,12 +1249,18 @@ class MagicApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_magic_auto_run_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_magic_auto_run_request));
+            } else {
+                $httpBody = $create_magic_auto_run_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1287,14 +1315,15 @@ class MagicApi
      * Record a seller swipe session (kept and rejected match keys) for a Magic List run.
      *
      * @param  string $run_id run_id (required)
+     * @param  \Crossly\Model\Magic\CreateMagicAutoRunSwipeRequest $create_magic_auto_run_swipe_request create_magic_auto_run_swipe_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Magic\CreateMagicAutoRunSwipeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createMagicAutoRunSwipe($run_id)
+    public function createMagicAutoRunSwipe($run_id, $create_magic_auto_run_swipe_request = null)
     {
-        list($response) = $this->createMagicAutoRunSwipeWithHttpInfo($run_id);
+        list($response) = $this->createMagicAutoRunSwipeWithHttpInfo($run_id, $create_magic_auto_run_swipe_request);
         return $response;
     }
 
@@ -1304,14 +1333,15 @@ class MagicApi
      * Record a seller swipe session (kept and rejected match keys) for a Magic List run.
      *
      * @param  string $run_id (required)
+     * @param  \Crossly\Model\Magic\CreateMagicAutoRunSwipeRequest $create_magic_auto_run_swipe_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Magic\CreateMagicAutoRunSwipeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createMagicAutoRunSwipeWithHttpInfo($run_id)
+    public function createMagicAutoRunSwipeWithHttpInfo($run_id, $create_magic_auto_run_swipe_request = null)
     {
-        $request = $this->createMagicAutoRunSwipeRequest($run_id);
+        $request = $this->createMagicAutoRunSwipeRequest($run_id, $create_magic_auto_run_swipe_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1517,13 +1547,14 @@ class MagicApi
      * Record a seller swipe session (kept and rejected match keys) for a Magic List run.
      *
      * @param  string $run_id (required)
+     * @param  \Crossly\Model\Magic\CreateMagicAutoRunSwipeRequest $create_magic_auto_run_swipe_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createMagicAutoRunSwipeAsync($run_id)
+    public function createMagicAutoRunSwipeAsync($run_id, $create_magic_auto_run_swipe_request = null)
     {
-        return $this->createMagicAutoRunSwipeAsyncWithHttpInfo($run_id)
+        return $this->createMagicAutoRunSwipeAsyncWithHttpInfo($run_id, $create_magic_auto_run_swipe_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1537,14 +1568,15 @@ class MagicApi
      * Record a seller swipe session (kept and rejected match keys) for a Magic List run.
      *
      * @param  string $run_id (required)
+     * @param  \Crossly\Model\Magic\CreateMagicAutoRunSwipeRequest $create_magic_auto_run_swipe_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createMagicAutoRunSwipeAsyncWithHttpInfo($run_id)
+    public function createMagicAutoRunSwipeAsyncWithHttpInfo($run_id, $create_magic_auto_run_swipe_request = null)
     {
         $returnType = '\Crossly\Model\Magic\CreateMagicAutoRunSwipeResponse';
-        $request = $this->createMagicAutoRunSwipeRequest($run_id);
+        $request = $this->createMagicAutoRunSwipeRequest($run_id, $create_magic_auto_run_swipe_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1583,11 +1615,12 @@ class MagicApi
      * Create request for operation 'createMagicAutoRunSwipe'
      *
      * @param  string $run_id (required)
+     * @param  \Crossly\Model\Magic\CreateMagicAutoRunSwipeRequest $create_magic_auto_run_swipe_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createMagicAutoRunSwipeRequest($run_id)
+    public function createMagicAutoRunSwipeRequest($run_id, $create_magic_auto_run_swipe_request = null)
     {
         // verify the required parameter 'run_id' is set
         if ($run_id === null || (is_array($run_id) && count($run_id) === 0)) {
@@ -1622,12 +1655,18 @@ class MagicApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_magic_auto_run_swipe_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_magic_auto_run_swipe_request));
+            } else {
+                $httpBody = $create_magic_auto_run_swipe_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1679,32 +1718,34 @@ class MagicApi
     /**
      * Operation createMagicScan
      *
-     * Run a Magic List image scan.
+     * Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan&#39;s automated matching; omitted &#x3D; your remembered default.
      *
+     * @param  \Crossly\Model\Magic\CreateMagicScanRequest $create_magic_scan_request create_magic_scan_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Magic\CreateMagicScanResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createMagicScan()
+    public function createMagicScan($create_magic_scan_request)
     {
-        list($response) = $this->createMagicScanWithHttpInfo();
+        list($response) = $this->createMagicScanWithHttpInfo($create_magic_scan_request);
         return $response;
     }
 
     /**
      * Operation createMagicScanWithHttpInfo
      *
-     * Run a Magic List image scan.
+     * Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan&#39;s automated matching; omitted &#x3D; your remembered default.
      *
+     * @param  \Crossly\Model\Magic\CreateMagicScanRequest $create_magic_scan_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Magic\CreateMagicScanResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createMagicScanWithHttpInfo()
+    public function createMagicScanWithHttpInfo($create_magic_scan_request)
     {
-        $request = $this->createMagicScanRequest();
+        $request = $this->createMagicScanRequest($create_magic_scan_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1907,15 +1948,16 @@ class MagicApi
     /**
      * Operation createMagicScanAsync
      *
-     * Run a Magic List image scan.
+     * Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan&#39;s automated matching; omitted &#x3D; your remembered default.
      *
+     * @param  \Crossly\Model\Magic\CreateMagicScanRequest $create_magic_scan_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createMagicScanAsync()
+    public function createMagicScanAsync($create_magic_scan_request)
     {
-        return $this->createMagicScanAsyncWithHttpInfo()
+        return $this->createMagicScanAsyncWithHttpInfo($create_magic_scan_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1926,16 +1968,17 @@ class MagicApi
     /**
      * Operation createMagicScanAsyncWithHttpInfo
      *
-     * Run a Magic List image scan.
+     * Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan&#39;s automated matching; omitted &#x3D; your remembered default.
      *
+     * @param  \Crossly\Model\Magic\CreateMagicScanRequest $create_magic_scan_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createMagicScanAsyncWithHttpInfo()
+    public function createMagicScanAsyncWithHttpInfo($create_magic_scan_request)
     {
         $returnType = '\Crossly\Model\Magic\CreateMagicScanResponse';
-        $request = $this->createMagicScanRequest();
+        $request = $this->createMagicScanRequest($create_magic_scan_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1973,12 +2016,19 @@ class MagicApi
     /**
      * Create request for operation 'createMagicScan'
      *
+     * @param  \Crossly\Model\Magic\CreateMagicScanRequest $create_magic_scan_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createMagicScanRequest()
+    public function createMagicScanRequest($create_magic_scan_request)
     {
+        // verify the required parameter 'create_magic_scan_request' is set
+        if ($create_magic_scan_request === null || (is_array($create_magic_scan_request) && count($create_magic_scan_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_magic_scan_request when calling createMagicScan'
+            );
+        }
 
         $resourcePath = '/v1/magic/scan';
         $formParams = [];
@@ -1998,12 +2048,18 @@ class MagicApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_magic_scan_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_magic_scan_request));
+            } else {
+                $httpBody = $create_magic_scan_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2058,14 +2114,15 @@ class MagicApi
      * Synthesize a draft from confirmed matches.
      *
      * @param  string $run_id run_id (required)
+     * @param  \Crossly\Model\Magic\CreateMagicScanSynthesizeRequest $create_magic_scan_synthesize_request create_magic_scan_synthesize_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Magic\CreateMagicScanSynthesizeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createMagicScanSynthesize($run_id)
+    public function createMagicScanSynthesize($run_id, $create_magic_scan_synthesize_request)
     {
-        list($response) = $this->createMagicScanSynthesizeWithHttpInfo($run_id);
+        list($response) = $this->createMagicScanSynthesizeWithHttpInfo($run_id, $create_magic_scan_synthesize_request);
         return $response;
     }
 
@@ -2075,14 +2132,15 @@ class MagicApi
      * Synthesize a draft from confirmed matches.
      *
      * @param  string $run_id (required)
+     * @param  \Crossly\Model\Magic\CreateMagicScanSynthesizeRequest $create_magic_scan_synthesize_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Magic\CreateMagicScanSynthesizeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createMagicScanSynthesizeWithHttpInfo($run_id)
+    public function createMagicScanSynthesizeWithHttpInfo($run_id, $create_magic_scan_synthesize_request)
     {
-        $request = $this->createMagicScanSynthesizeRequest($run_id);
+        $request = $this->createMagicScanSynthesizeRequest($run_id, $create_magic_scan_synthesize_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2288,13 +2346,14 @@ class MagicApi
      * Synthesize a draft from confirmed matches.
      *
      * @param  string $run_id (required)
+     * @param  \Crossly\Model\Magic\CreateMagicScanSynthesizeRequest $create_magic_scan_synthesize_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createMagicScanSynthesizeAsync($run_id)
+    public function createMagicScanSynthesizeAsync($run_id, $create_magic_scan_synthesize_request)
     {
-        return $this->createMagicScanSynthesizeAsyncWithHttpInfo($run_id)
+        return $this->createMagicScanSynthesizeAsyncWithHttpInfo($run_id, $create_magic_scan_synthesize_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2308,14 +2367,15 @@ class MagicApi
      * Synthesize a draft from confirmed matches.
      *
      * @param  string $run_id (required)
+     * @param  \Crossly\Model\Magic\CreateMagicScanSynthesizeRequest $create_magic_scan_synthesize_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createMagicScanSynthesizeAsyncWithHttpInfo($run_id)
+    public function createMagicScanSynthesizeAsyncWithHttpInfo($run_id, $create_magic_scan_synthesize_request)
     {
         $returnType = '\Crossly\Model\Magic\CreateMagicScanSynthesizeResponse';
-        $request = $this->createMagicScanSynthesizeRequest($run_id);
+        $request = $this->createMagicScanSynthesizeRequest($run_id, $create_magic_scan_synthesize_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2354,16 +2414,23 @@ class MagicApi
      * Create request for operation 'createMagicScanSynthesize'
      *
      * @param  string $run_id (required)
+     * @param  \Crossly\Model\Magic\CreateMagicScanSynthesizeRequest $create_magic_scan_synthesize_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createMagicScanSynthesizeRequest($run_id)
+    public function createMagicScanSynthesizeRequest($run_id, $create_magic_scan_synthesize_request)
     {
         // verify the required parameter 'run_id' is set
         if ($run_id === null || (is_array($run_id) && count($run_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $run_id when calling createMagicScanSynthesize'
+            );
+        }
+        // verify the required parameter 'create_magic_scan_synthesize_request' is set
+        if ($create_magic_scan_synthesize_request === null || (is_array($create_magic_scan_synthesize_request) && count($create_magic_scan_synthesize_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_magic_scan_synthesize_request when calling createMagicScanSynthesize'
             );
         }
 
@@ -2393,12 +2460,18 @@ class MagicApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_magic_scan_synthesize_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_magic_scan_synthesize_request));
+            } else {
+                $httpBody = $create_magic_scan_synthesize_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

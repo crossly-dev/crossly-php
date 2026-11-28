@@ -70,6 +70,7 @@ class GetBuyerCatalogListingRentalResponseData implements ModelInterface, ArrayA
         'require_approval' => 'bool',
         'available' => 'bool',
         'return_policy' => 'string',
+        'policy' => '\Crossly\Buyer\Model\Catalog\GetBuyerCatalogListingRentalResponseDataPolicy',
         'booked' => '\Crossly\Buyer\Model\Catalog\GetBuyerCatalogListingRentalResponseDataBooked[]',
         'options' => '\Crossly\Buyer\Model\Catalog\GetBuyerCatalogListingRentalResponseDataOptions',
         'units_free' => 'array<string,mixed>'
@@ -93,6 +94,7 @@ class GetBuyerCatalogListingRentalResponseData implements ModelInterface, ArrayA
         'require_approval' => null,
         'available' => null,
         'return_policy' => null,
+        'policy' => null,
         'booked' => null,
         'options' => null,
         'units_free' => null
@@ -135,6 +137,7 @@ class GetBuyerCatalogListingRentalResponseData implements ModelInterface, ArrayA
         'require_approval' => 'requireApproval',
         'available' => 'available',
         'return_policy' => 'returnPolicy',
+        'policy' => 'policy',
         'booked' => 'booked',
         'options' => 'options',
         'units_free' => 'unitsFree'
@@ -156,6 +159,7 @@ class GetBuyerCatalogListingRentalResponseData implements ModelInterface, ArrayA
         'require_approval' => 'setRequireApproval',
         'available' => 'setAvailable',
         'return_policy' => 'setReturnPolicy',
+        'policy' => 'setPolicy',
         'booked' => 'setBooked',
         'options' => 'setOptions',
         'units_free' => 'setUnitsFree'
@@ -177,6 +181,7 @@ class GetBuyerCatalogListingRentalResponseData implements ModelInterface, ArrayA
         'require_approval' => 'getRequireApproval',
         'available' => 'getAvailable',
         'return_policy' => 'getReturnPolicy',
+        'policy' => 'getPolicy',
         'booked' => 'getBooked',
         'options' => 'getOptions',
         'units_free' => 'getUnitsFree'
@@ -249,6 +254,7 @@ class GetBuyerCatalogListingRentalResponseData implements ModelInterface, ArrayA
         $this->container['require_approval'] = $data['require_approval'] ?? null;
         $this->container['available'] = $data['available'] ?? null;
         $this->container['return_policy'] = $data['return_policy'] ?? null;
+        $this->container['policy'] = $data['policy'] ?? null;
         $this->container['booked'] = $data['booked'] ?? null;
         $this->container['options'] = $data['options'] ?? null;
         $this->container['units_free'] = $data['units_free'] ?? null;
@@ -544,6 +550,30 @@ class GetBuyerCatalogListingRentalResponseData implements ModelInterface, ArrayA
     public function setReturnPolicy($return_policy)
     {
         $this->container['return_policy'] = $return_policy;
+
+        return $this;
+    }
+
+    /**
+     * Gets policy
+     *
+     * @return \Crossly\Buyer\Model\Catalog\GetBuyerCatalogListingRentalResponseDataPolicy|null
+     */
+    public function getPolicy()
+    {
+        return $this->container['policy'];
+    }
+
+    /**
+     * Sets policy
+     *
+     * @param \Crossly\Buyer\Model\Catalog\GetBuyerCatalogListingRentalResponseDataPolicy|null $policy policy
+     *
+     * @return self
+     */
+    public function setPolicy($policy)
+    {
+        $this->container['policy'] = $policy;
 
         return $this;
     }

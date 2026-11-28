@@ -116,6 +116,7 @@ Method | HTTP request | Description
 [**listWeb3Search()**](Web3Api.md#listWeb3Search) | **GET** /v1/web3/search | Find collections by contract address (every chain) or by name.
 [**listWeb3SearchTokens()**](Web3Api.md#listWeb3SearchTokens) | **GET** /v1/web3/search/tokens | Find tokens by collection name and number: &#39;pudgy 42&#39;, &#39;Bored Ape #1234&#39;.
 [**listWeb3StoreWalletBalances()**](Web3Api.md#listWeb3StoreWalletBalances) | **GET** /v1/web3/store-wallets/balances | The native-coin balance (SOL, ETH, POL, …) of each of the store&#39;s selling wallets, read on chain.
+[**listWeb3StoreWalletMarketplaces()**](Web3Api.md#listWeb3StoreWalletMarketplaces) | **GET** /v1/web3/store-wallets/marketplaces | Each NFT marketplace&#39;s status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. &#x60;keyMode&#x60; is &#x60;crossly&#x60; (Crossly&#39;s key, nothing to set up) or &#x60;own_key&#x60; (connect your own key).
 [**listWeb3StoreWallets()**](Web3Api.md#listWeb3StoreWallets) | **GET** /v1/web3/store-wallets | List the store&#39;s selling wallets (X-Storefront-Id; default store when omitted).
 [**listWeb3Wallets()**](Web3Api.md#listWeb3Wallets) | **GET** /v1/web3/wallets | List your verified, linked wallets (EVM and Solana).
 [**listWeb3Watchlist()**](Web3Api.md#listWeb3Watchlist) | **GET** /v1/web3/watchlist | Your favourited NFTs, with the cheapest open Crossly listing and the last sale of each.
@@ -126,13 +127,14 @@ Method | HTTP request | Description
 [**updateWeb3MarketplaceKey()**](Web3Api.md#updateWeb3MarketplaceKey) | **PUT** /v1/web3/marketplace-keys/{marketplace} | Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
 [**updateWeb3StoreWallet()**](Web3Api.md#updateWeb3StoreWallet) | **PATCH** /v1/web3/store-wallets/{walletId} | Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
 [**updateWeb3StoreWalletDefault()**](Web3Api.md#updateWeb3StoreWalletDefault) | **PUT** /v1/web3/store-wallets/{walletId}/default | Make a linked wallet the store&#39;s default selling wallet on its network (EVM or Solana).
+[**updateWeb3StoreWalletMarketplace()**](Web3Api.md#updateWeb3StoreWalletMarketplace) | **PUT** /v1/web3/store-wallets/{walletId}/marketplaces/{marketplace} | Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: &#x60;{ enabled }&#x60;.
 [**updateWeb3Wallet()**](Web3Api.md#updateWeb3Wallet) | **PATCH** /v1/web3/wallets/{id} | Change a linked wallet: &#x60;autoImport&#x60; (a sync adds new NFTs to inventory; off, it only refreshes the ones there) and &#x60;label&#x60;.
 
 
 ## `createWeb3Alert()`
 
 ```php
-createWeb3Alert(): \Crossly\Model\Common\IdResponse
+createWeb3Alert($create_web3_alert_request): \Crossly\Model\Common\IdResponse
 ```
 
 Set a price alert on a token, or on a whole collection without tokenId: you are notified when one is listed at or below `price` (the chain's native coin). Setting it again moves the price.
@@ -154,9 +156,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_alert_request = new \Crossly\Model\Web3\CreateWeb3AlertRequest(); // \Crossly\Model\Web3\CreateWeb3AlertRequest
 
 try {
-    $result = $apiInstance->createWeb3Alert();
+    $result = $apiInstance->createWeb3Alert($create_web3_alert_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3Alert: ', $e->getMessage(), PHP_EOL;
@@ -165,7 +168,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_alert_request** | **\Crossly\Model\Web3\CreateWeb3AlertRequest**|  |
 
 ### Return type
 
@@ -177,7 +182,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -186,7 +191,7 @@ This endpoint does not need any parameter.
 ## `createWeb3Auction()`
 
 ```php
-createWeb3Auction(): \Crossly\Model\Web3\CreateWeb3AuctionResponse
+createWeb3Auction($create_web3_auction_request): \Crossly\Model\Web3\CreateWeb3AuctionResponse
 ```
 
 Start an English auction on a token in your linked wallet: `reserve` is the opening bid in the chain's native coin, `hours` its length (1–720). Bids must rise 5%; a late bid extends the end by 10 minutes.
@@ -208,9 +213,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_auction_request = new \Crossly\Model\Web3\CreateWeb3AuctionRequest(); // \Crossly\Model\Web3\CreateWeb3AuctionRequest
 
 try {
-    $result = $apiInstance->createWeb3Auction();
+    $result = $apiInstance->createWeb3Auction($create_web3_auction_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3Auction: ', $e->getMessage(), PHP_EOL;
@@ -219,7 +225,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_auction_request** | **\Crossly\Model\Web3\CreateWeb3AuctionRequest**|  |
 
 ### Return type
 
@@ -231,7 +239,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -297,7 +305,7 @@ Name | Type | Description  | Notes
 ## `createWeb3CreatorClaim()`
 
 ```php
-createWeb3CreatorClaim(): \Crossly\Model\Web3\CreateWeb3CreatorClaimResponse
+createWeb3CreatorClaim($create_web3_creator_claim_request): \Crossly\Model\Web3\CreateWeb3CreatorClaimResponse
 ```
 
 Claim an EVM collection as its creator: its owner() must be one of your verified wallets. Returns `{ chain, contract }`.
@@ -319,9 +327,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_creator_claim_request = new \Crossly\Model\Web3\CreateWeb3CreatorClaimRequest(); // \Crossly\Model\Web3\CreateWeb3CreatorClaimRequest
 
 try {
-    $result = $apiInstance->createWeb3CreatorClaim();
+    $result = $apiInstance->createWeb3CreatorClaim($create_web3_creator_claim_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3CreatorClaim: ', $e->getMessage(), PHP_EOL;
@@ -330,7 +339,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_creator_claim_request** | **\Crossly\Model\Web3\CreateWeb3CreatorClaimRequest**|  |
 
 ### Return type
 
@@ -342,7 +353,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -351,7 +362,7 @@ This endpoint does not need any parameter.
 ## `createWeb3Crosslist()`
 
 ```php
-createWeb3Crosslist(): \Crossly\Model\Web3\CreateWeb3CrosslistResponse
+createWeb3Crosslist($create_web3_crosslist_request): \Crossly\Model\Web3\CreateWeb3CrosslistResponse
 ```
 
 Submit signed Seaport listings for several marketplaces at once (crossly, opensea); results per marketplace.
@@ -373,9 +384,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_crosslist_request = new \Crossly\Model\Web3\CreateWeb3CrosslistRequest(); // \Crossly\Model\Web3\CreateWeb3CrosslistRequest
 
 try {
-    $result = $apiInstance->createWeb3Crosslist();
+    $result = $apiInstance->createWeb3Crosslist($create_web3_crosslist_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3Crosslist: ', $e->getMessage(), PHP_EOL;
@@ -384,7 +396,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_crosslist_request** | **\Crossly\Model\Web3\CreateWeb3CrosslistRequest**|  |
 
 ### Return type
 
@@ -396,7 +410,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -462,7 +476,7 @@ Name | Type | Description  | Notes
 ## `createWeb3Favorite()`
 
 ```php
-createWeb3Favorite(): \Crossly\Model\Web3\CreateWeb3FavoriteResponse
+createWeb3Favorite($create_web3_favorite_request): \Crossly\Model\Web3\CreateWeb3FavoriteResponse
 ```
 
 Favourite an NFT, or unfavourite it if it already is. Returns `{ favorited }`.
@@ -484,9 +498,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_favorite_request = new \Crossly\Model\Web3\CreateWeb3FavoriteRequest(); // \Crossly\Model\Web3\CreateWeb3FavoriteRequest
 
 try {
-    $result = $apiInstance->createWeb3Favorite();
+    $result = $apiInstance->createWeb3Favorite($create_web3_favorite_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3Favorite: ', $e->getMessage(), PHP_EOL;
@@ -495,7 +510,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_favorite_request** | **\Crossly\Model\Web3\CreateWeb3FavoriteRequest**|  |
 
 ### Return type
 
@@ -507,7 +524,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -516,7 +533,7 @@ This endpoint does not need any parameter.
 ## `createWeb3Launch()`
 
 ```php
-createWeb3Launch(): \Crossly\Model\Web3\ListWeb3LaunchesItem
+createWeb3Launch($create_web3_launch_request): \Crossly\Model\Web3\ListWeb3LaunchesItem
 ```
 
 Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain’s native currency), schedule, optional holder phase and royalty. Crossly takes 5% of each mint inside the contract.
@@ -538,9 +555,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_launch_request = new \Crossly\Model\Web3\CreateWeb3LaunchRequest(); // \Crossly\Model\Web3\CreateWeb3LaunchRequest
 
 try {
-    $result = $apiInstance->createWeb3Launch();
+    $result = $apiInstance->createWeb3Launch($create_web3_launch_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3Launch: ', $e->getMessage(), PHP_EOL;
@@ -549,7 +567,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_launch_request** | **\Crossly\Model\Web3\CreateWeb3LaunchRequest**|  |
 
 ### Return type
 
@@ -561,7 +581,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -855,7 +875,7 @@ Name | Type | Description  | Notes
 ## `createWeb3Order()`
 
 ```php
-createWeb3Order(): \Crossly\Model\Web3\CreateWeb3OrderResponse
+createWeb3Order($create_web3_order_request): \Crossly\Model\Web3\CreateWeb3OrderResponse
 ```
 
 Place a signed Seaport 1.6 order (listing, offer or collection offer) in the Crossly book.
@@ -877,9 +897,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_order_request = new \Crossly\Model\Web3\CreateWeb3OrderRequest(); // \Crossly\Model\Web3\CreateWeb3OrderRequest
 
 try {
-    $result = $apiInstance->createWeb3Order();
+    $result = $apiInstance->createWeb3Order($create_web3_order_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3Order: ', $e->getMessage(), PHP_EOL;
@@ -888,7 +909,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_order_request** | **\Crossly\Model\Web3\CreateWeb3OrderRequest**|  |
 
 ### Return type
 
@@ -900,7 +923,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -968,7 +991,7 @@ Name | Type | Description  | Notes
 ## `createWeb3OrderFulfillmentBatch()`
 
 ```php
-createWeb3OrderFulfillmentBatch(): \Crossly\Model\Web3\CreateWeb3OrderFulfillmentBatchResponse
+createWeb3OrderFulfillmentBatch($create_web3_order_fulfillment_batch_request): \Crossly\Model\Web3\CreateWeb3OrderFulfillmentBatchResponse
 ```
 
 Fulfilments for sweeping several listings in one Seaport transaction; unfillable ones are skipped with a reason.
@@ -990,9 +1013,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_order_fulfillment_batch_request = new \Crossly\Model\Web3\CreateWeb3OrderFulfillmentBatchRequest(); // \Crossly\Model\Web3\CreateWeb3OrderFulfillmentBatchRequest
 
 try {
-    $result = $apiInstance->createWeb3OrderFulfillmentBatch();
+    $result = $apiInstance->createWeb3OrderFulfillmentBatch($create_web3_order_fulfillment_batch_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3OrderFulfillmentBatch: ', $e->getMessage(), PHP_EOL;
@@ -1001,7 +1025,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_order_fulfillment_batch_request** | **\Crossly\Model\Web3\CreateWeb3OrderFulfillmentBatchRequest**|  |
 
 ### Return type
 
@@ -1013,7 +1039,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1022,7 +1048,7 @@ This endpoint does not need any parameter.
 ## `createWeb3Phygital()`
 
 ```php
-createWeb3Phygital(): \Crossly\Model\Web3\CreateWeb3PhygitalResponse
+createWeb3Phygital($create_web3_phygital_request): \Crossly\Model\Web3\CreateWeb3PhygitalResponse
 ```
 
 Make an NFT you hold redeemable for one of your physical inventory items.
@@ -1044,9 +1070,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_phygital_request = new \Crossly\Model\Web3\CreateWeb3PhygitalRequest(); // \Crossly\Model\Web3\CreateWeb3PhygitalRequest
 
 try {
-    $result = $apiInstance->createWeb3Phygital();
+    $result = $apiInstance->createWeb3Phygital($create_web3_phygital_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3Phygital: ', $e->getMessage(), PHP_EOL;
@@ -1055,7 +1082,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_phygital_request** | **\Crossly\Model\Web3\CreateWeb3PhygitalRequest**|  |
 
 ### Return type
 
@@ -1067,7 +1096,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1076,7 +1105,7 @@ This endpoint does not need any parameter.
 ## `createWeb3PhygitalRedeem()`
 
 ```php
-createWeb3PhygitalRedeem($id): \Crossly\Model\Web3\CreateWeb3PhygitalRedeemResponse
+createWeb3PhygitalRedeem($id, $create_web3_phygital_redeem_request): \Crossly\Model\Web3\CreateWeb3PhygitalRedeemResponse
 ```
 
 Redeem a phygital you hold (checked on-chain) for its physical item, with a shipping address. Once per phygital.
@@ -1099,9 +1128,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     $config
 );
 $id = 'id_example'; // string
+$create_web3_phygital_redeem_request = new \Crossly\Model\Web3\CreateWeb3PhygitalRedeemRequest(); // \Crossly\Model\Web3\CreateWeb3PhygitalRedeemRequest
 
 try {
-    $result = $apiInstance->createWeb3PhygitalRedeem($id);
+    $result = $apiInstance->createWeb3PhygitalRedeem($id, $create_web3_phygital_redeem_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3PhygitalRedeem: ', $e->getMessage(), PHP_EOL;
@@ -1113,6 +1143,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_web3_phygital_redeem_request** | **\Crossly\Model\Web3\CreateWeb3PhygitalRedeemRequest**|  |
 
 ### Return type
 
@@ -1124,7 +1155,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1133,7 +1164,7 @@ Name | Type | Description  | Notes
 ## `createWeb3PhygitalRedemptionShip()`
 
 ```php
-createWeb3PhygitalRedemptionShip($id): \Crossly\Model\Common\OkResponse
+createWeb3PhygitalRedemptionShip($id, $create_web3_phygital_redemption_ship_request): \Crossly\Model\Common\OkResponse
 ```
 
 Mark a redemption shipped with its carrier and tracking number; the redeemer is notified.
@@ -1156,9 +1187,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     $config
 );
 $id = 'id_example'; // string
+$create_web3_phygital_redemption_ship_request = new \Crossly\Model\Web3\CreateWeb3PhygitalRedemptionShipRequest(); // \Crossly\Model\Web3\CreateWeb3PhygitalRedemptionShipRequest
 
 try {
-    $result = $apiInstance->createWeb3PhygitalRedemptionShip($id);
+    $result = $apiInstance->createWeb3PhygitalRedemptionShip($id, $create_web3_phygital_redemption_ship_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3PhygitalRedemptionShip: ', $e->getMessage(), PHP_EOL;
@@ -1170,6 +1202,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_web3_phygital_redemption_ship_request** | **\Crossly\Model\Web3\CreateWeb3PhygitalRedemptionShipRequest**|  |
 
 ### Return type
 
@@ -1181,7 +1214,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1190,7 +1223,7 @@ Name | Type | Description  | Notes
 ## `createWeb3RaribleDraft()`
 
 ```php
-createWeb3RaribleDraft(): \Crossly\Model\Web3\CreateWeb3RaribleDraftResponse
+createWeb3RaribleDraft($create_web3_rarible_draft_request): \Crossly\Model\Web3\CreateWeb3RaribleDraftResponse
 ```
 
 Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order to sign and whether Rarible's transfer proxy is approved.
@@ -1212,9 +1245,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_rarible_draft_request = new \Crossly\Model\Web3\CreateWeb3RaribleDraftRequest(); // \Crossly\Model\Web3\CreateWeb3RaribleDraftRequest
 
 try {
-    $result = $apiInstance->createWeb3RaribleDraft();
+    $result = $apiInstance->createWeb3RaribleDraft($create_web3_rarible_draft_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3RaribleDraft: ', $e->getMessage(), PHP_EOL;
@@ -1223,7 +1257,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_rarible_draft_request** | **\Crossly\Model\Web3\CreateWeb3RaribleDraftRequest**|  |
 
 ### Return type
 
@@ -1235,7 +1271,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1244,7 +1280,7 @@ This endpoint does not need any parameter.
 ## `createWeb3RaribleListing()`
 
 ```php
-createWeb3RaribleListing(): \Crossly\Model\Common\OrderHashResponse
+createWeb3RaribleListing($create_web3_rarible_listing_request): \Crossly\Model\Common\OrderHashResponse
 ```
 
 Submit a signed Rarible V2 listing: the signature is verified, then the order is posted to Rarible and recorded.
@@ -1266,9 +1302,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_rarible_listing_request = new \Crossly\Model\Web3\CreateWeb3RaribleListingRequest(); // \Crossly\Model\Web3\CreateWeb3RaribleListingRequest
 
 try {
-    $result = $apiInstance->createWeb3RaribleListing();
+    $result = $apiInstance->createWeb3RaribleListing($create_web3_rarible_listing_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3RaribleListing: ', $e->getMessage(), PHP_EOL;
@@ -1277,7 +1314,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_rarible_listing_request** | **\Crossly\Model\Web3\CreateWeb3RaribleListingRequest**|  |
 
 ### Return type
 
@@ -1289,7 +1328,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1298,7 +1337,7 @@ This endpoint does not need any parameter.
 ## `createWeb3SolanaListTx()`
 
 ```php
-createWeb3SolanaListTx($marketplace): \Crossly\Model\Web3\CreateWeb3SolanaListTxResponse
+createWeb3SolanaListTx($marketplace, $create_web3_solana_list_tx_request): \Crossly\Model\Web3\CreateWeb3SolanaListTxResponse
 ```
 
 Build an unsigned listing transaction on the Crossly book, Tensor or Magic Eden for a Solana NFT in your linked wallet.
@@ -1321,9 +1360,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     $config
 );
 $marketplace = 'marketplace_example'; // string
+$create_web3_solana_list_tx_request = new \Crossly\Model\Web3\CreateWeb3SolanaListTxRequest(); // \Crossly\Model\Web3\CreateWeb3SolanaListTxRequest
 
 try {
-    $result = $apiInstance->createWeb3SolanaListTx($marketplace);
+    $result = $apiInstance->createWeb3SolanaListTx($marketplace, $create_web3_solana_list_tx_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3SolanaListTx: ', $e->getMessage(), PHP_EOL;
@@ -1335,6 +1375,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **marketplace** | **string**|  |
+ **create_web3_solana_list_tx_request** | **\Crossly\Model\Web3\CreateWeb3SolanaListTxRequest**|  |
 
 ### Return type
 
@@ -1346,7 +1387,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1355,7 +1396,7 @@ Name | Type | Description  | Notes
 ## `createWeb3SolanaListing()`
 
 ```php
-createWeb3SolanaListing($marketplace): \Crossly\Model\Common\OrderHashResponse
+createWeb3SolanaListing($marketplace, $create_web3_solana_listing_request): \Crossly\Model\Common\OrderHashResponse
 ```
 
 Record a Crossly-book, Tensor or Magic Eden listing your wallet sent (read back from the chain first).
@@ -1378,9 +1419,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     $config
 );
 $marketplace = 'marketplace_example'; // string
+$create_web3_solana_listing_request = new \Crossly\Model\Web3\CreateWeb3SolanaListingRequest(); // \Crossly\Model\Web3\CreateWeb3SolanaListingRequest
 
 try {
-    $result = $apiInstance->createWeb3SolanaListing($marketplace);
+    $result = $apiInstance->createWeb3SolanaListing($marketplace, $create_web3_solana_listing_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3SolanaListing: ', $e->getMessage(), PHP_EOL;
@@ -1392,6 +1434,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **marketplace** | **string**|  |
+ **create_web3_solana_listing_request** | **\Crossly\Model\Web3\CreateWeb3SolanaListingRequest**|  |
 
 ### Return type
 
@@ -1403,7 +1446,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1412,7 +1455,7 @@ Name | Type | Description  | Notes
 ## `createWeb3SolanaOffer()`
 
 ```php
-createWeb3SolanaOffer(): \Crossly\Model\Common\OrderHashResponse
+createWeb3SolanaOffer($create_web3_solana_offer_request): \Crossly\Model\Common\OrderHashResponse
 ```
 
 Record a sent bid; it is recorded only once its trade state exists on chain.
@@ -1434,9 +1477,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_solana_offer_request = new \Crossly\Model\Web3\CreateWeb3SolanaOfferRequest(); // \Crossly\Model\Web3\CreateWeb3SolanaOfferRequest
 
 try {
-    $result = $apiInstance->createWeb3SolanaOffer();
+    $result = $apiInstance->createWeb3SolanaOffer($create_web3_solana_offer_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3SolanaOffer: ', $e->getMessage(), PHP_EOL;
@@ -1445,7 +1489,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_solana_offer_request** | **\Crossly\Model\Web3\CreateWeb3SolanaOfferRequest**|  |
 
 ### Return type
 
@@ -1457,7 +1503,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1466,7 +1512,7 @@ This endpoint does not need any parameter.
 ## `createWeb3SolanaOfferAcceptTx()`
 
 ```php
-createWeb3SolanaOfferAcceptTx($hash): \Crossly\Model\Web3\CreateWeb3SolanaListTxResponse
+createWeb3SolanaOfferAcceptTx($hash, $create_web3_solana_offer_accept_tx_request): \Crossly\Model\Web3\CreateWeb3SolanaListTxResponse
 ```
 
 Build the sale into a bid from your linked wallet that holds the NFT (sell + execute_sale, one transaction).
@@ -1489,9 +1535,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     $config
 );
 $hash = 'hash_example'; // string
+$create_web3_solana_offer_accept_tx_request = new \Crossly\Model\Web3\CreateWeb3SolanaOfferAcceptTxRequest(); // \Crossly\Model\Web3\CreateWeb3SolanaOfferAcceptTxRequest
 
 try {
-    $result = $apiInstance->createWeb3SolanaOfferAcceptTx($hash);
+    $result = $apiInstance->createWeb3SolanaOfferAcceptTx($hash, $create_web3_solana_offer_accept_tx_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3SolanaOfferAcceptTx: ', $e->getMessage(), PHP_EOL;
@@ -1503,6 +1550,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **string**|  |
+ **create_web3_solana_offer_accept_tx_request** | **\Crossly\Model\Web3\CreateWeb3SolanaOfferAcceptTxRequest**|  |
 
 ### Return type
 
@@ -1514,7 +1562,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1523,7 +1571,7 @@ Name | Type | Description  | Notes
 ## `createWeb3SolanaOfferCancelTx()`
 
 ```php
-createWeb3SolanaOfferCancelTx($hash): \Crossly\Model\Web3\CreateWeb3SolanaListTxResponse
+createWeb3SolanaOfferCancelTx($hash, $create_web3_solana_offer_cancel_tx_request): \Crossly\Model\Web3\CreateWeb3SolanaListTxResponse
 ```
 
 Build the cancel of your bid: the SOL your other bids do not need comes back.
@@ -1546,9 +1594,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     $config
 );
 $hash = 'hash_example'; // string
+$create_web3_solana_offer_cancel_tx_request = new \Crossly\Model\Web3\CreateWeb3SolanaOfferCancelTxRequest(); // \Crossly\Model\Web3\CreateWeb3SolanaOfferCancelTxRequest
 
 try {
-    $result = $apiInstance->createWeb3SolanaOfferCancelTx($hash);
+    $result = $apiInstance->createWeb3SolanaOfferCancelTx($hash, $create_web3_solana_offer_cancel_tx_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3SolanaOfferCancelTx: ', $e->getMessage(), PHP_EOL;
@@ -1560,6 +1609,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **string**|  |
+ **create_web3_solana_offer_cancel_tx_request** | **\Crossly\Model\Web3\CreateWeb3SolanaOfferCancelTxRequest**|  |
 
 ### Return type
 
@@ -1571,7 +1621,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1580,7 +1630,7 @@ Name | Type | Description  | Notes
 ## `createWeb3SolanaOfferConfirm()`
 
 ```php
-createWeb3SolanaOfferConfirm($hash): \Crossly\Model\Web3\CreateWeb3SolanaOfferConfirmResponse
+createWeb3SolanaOfferConfirm($hash, $create_web3_solana_offer_confirm_request): \Crossly\Model\Web3\CreateWeb3SolanaOfferConfirmResponse
 ```
 
 Apply a sent accept or cancel once the chain shows the bid closed.
@@ -1603,9 +1653,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     $config
 );
 $hash = 'hash_example'; // string
+$create_web3_solana_offer_confirm_request = new \Crossly\Model\Web3\CreateWeb3SolanaOfferConfirmRequest(); // \Crossly\Model\Web3\CreateWeb3SolanaOfferConfirmRequest
 
 try {
-    $result = $apiInstance->createWeb3SolanaOfferConfirm($hash);
+    $result = $apiInstance->createWeb3SolanaOfferConfirm($hash, $create_web3_solana_offer_confirm_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3SolanaOfferConfirm: ', $e->getMessage(), PHP_EOL;
@@ -1617,6 +1668,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **string**|  |
+ **create_web3_solana_offer_confirm_request** | **\Crossly\Model\Web3\CreateWeb3SolanaOfferConfirmRequest**|  |
 
 ### Return type
 
@@ -1628,7 +1680,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1637,7 +1689,7 @@ Name | Type | Description  | Notes
 ## `createWeb3SolanaOfferTx()`
 
 ```php
-createWeb3SolanaOfferTx(): \Crossly\Model\Web3\CreateWeb3SolanaOfferTxResponse
+createWeb3SolanaOfferTx($create_web3_solana_offer_tx_request): \Crossly\Model\Web3\CreateWeb3SolanaOfferTxResponse
 ```
 
 Build a bid on a Solana NFT on Crossly's book for your linked wallet to sign; the SOL goes into your Auction House escrow.
@@ -1659,9 +1711,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_solana_offer_tx_request = new \Crossly\Model\Web3\CreateWeb3SolanaOfferTxRequest(); // \Crossly\Model\Web3\CreateWeb3SolanaOfferTxRequest
 
 try {
-    $result = $apiInstance->createWeb3SolanaOfferTx();
+    $result = $apiInstance->createWeb3SolanaOfferTx($create_web3_solana_offer_tx_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3SolanaOfferTx: ', $e->getMessage(), PHP_EOL;
@@ -1670,7 +1723,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_solana_offer_tx_request** | **\Crossly\Model\Web3\CreateWeb3SolanaOfferTxRequest**|  |
 
 ### Return type
 
@@ -1682,7 +1737,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1691,7 +1746,7 @@ This endpoint does not need any parameter.
 ## `createWeb3SolanaOrderBuyTx()`
 
 ```php
-createWeb3SolanaOrderBuyTx($hash): \Crossly\Model\Web3\CreateWeb3SolanaOrderBuyTxResponse
+createWeb3SolanaOrderBuyTx($hash, $create_web3_solana_order_buy_tx_request): \Crossly\Model\Web3\CreateWeb3SolanaOrderBuyTxResponse
 ```
 
 Build the unsigned transaction that buys a Solana listing (price capped at the listed price).
@@ -1714,9 +1769,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     $config
 );
 $hash = 'hash_example'; // string
+$create_web3_solana_order_buy_tx_request = new \Crossly\Model\Web3\CreateWeb3SolanaOrderBuyTxRequest(); // \Crossly\Model\Web3\CreateWeb3SolanaOrderBuyTxRequest
 
 try {
-    $result = $apiInstance->createWeb3SolanaOrderBuyTx($hash);
+    $result = $apiInstance->createWeb3SolanaOrderBuyTx($hash, $create_web3_solana_order_buy_tx_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3SolanaOrderBuyTx: ', $e->getMessage(), PHP_EOL;
@@ -1728,6 +1784,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **string**|  |
+ **create_web3_solana_order_buy_tx_request** | **\Crossly\Model\Web3\CreateWeb3SolanaOrderBuyTxRequest**|  |
 
 ### Return type
 
@@ -1739,7 +1796,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1748,7 +1805,7 @@ Name | Type | Description  | Notes
 ## `createWeb3SolanaOrderConfirm()`
 
 ```php
-createWeb3SolanaOrderConfirm($hash): \Crossly\Model\Web3\CreateWeb3SolanaOfferConfirmResponse
+createWeb3SolanaOrderConfirm($hash, $create_web3_solana_order_confirm_request): \Crossly\Model\Web3\CreateWeb3SolanaOfferConfirmResponse
 ```
 
 Apply a sent Solana buy or delist to the book (the transaction is read back from the chain).
@@ -1771,9 +1828,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     $config
 );
 $hash = 'hash_example'; // string
+$create_web3_solana_order_confirm_request = new \Crossly\Model\Web3\CreateWeb3SolanaOrderConfirmRequest(); // \Crossly\Model\Web3\CreateWeb3SolanaOrderConfirmRequest
 
 try {
-    $result = $apiInstance->createWeb3SolanaOrderConfirm($hash);
+    $result = $apiInstance->createWeb3SolanaOrderConfirm($hash, $create_web3_solana_order_confirm_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3SolanaOrderConfirm: ', $e->getMessage(), PHP_EOL;
@@ -1785,6 +1843,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **string**|  |
+ **create_web3_solana_order_confirm_request** | **\Crossly\Model\Web3\CreateWeb3SolanaOrderConfirmRequest**|  |
 
 ### Return type
 
@@ -1796,7 +1855,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1805,7 +1864,7 @@ Name | Type | Description  | Notes
 ## `createWeb3SolanaOrderDelistTx()`
 
 ```php
-createWeb3SolanaOrderDelistTx($hash): \Crossly\Model\Web3\CreateWeb3SolanaListTxResponse
+createWeb3SolanaOrderDelistTx($hash, $create_web3_solana_offer_cancel_tx_request): \Crossly\Model\Web3\CreateWeb3SolanaListTxResponse
 ```
 
 Build the unsigned transaction that takes your Solana listing down.
@@ -1828,9 +1887,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     $config
 );
 $hash = 'hash_example'; // string
+$create_web3_solana_offer_cancel_tx_request = new \Crossly\Model\Web3\CreateWeb3SolanaOfferCancelTxRequest(); // \Crossly\Model\Web3\CreateWeb3SolanaOfferCancelTxRequest
 
 try {
-    $result = $apiInstance->createWeb3SolanaOrderDelistTx($hash);
+    $result = $apiInstance->createWeb3SolanaOrderDelistTx($hash, $create_web3_solana_offer_cancel_tx_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3SolanaOrderDelistTx: ', $e->getMessage(), PHP_EOL;
@@ -1842,6 +1902,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **string**|  |
+ **create_web3_solana_offer_cancel_tx_request** | **\Crossly\Model\Web3\CreateWeb3SolanaOfferCancelTxRequest**|  |
 
 ### Return type
 
@@ -1853,7 +1914,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2186,7 +2247,7 @@ This endpoint does not need any parameter.
 ## `createWeb3StoreWallet()`
 
 ```php
-createWeb3StoreWallet(): \Crossly\Model\Web3\CreateWeb3StoreWalletResponse
+createWeb3StoreWallet($create_web3_store_wallet_request): \Crossly\Model\Web3\CreateWeb3StoreWalletResponse
 ```
 
 Link one of your verified wallets to the store so it sells NFTs from it and is paid into it.
@@ -2208,9 +2269,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_store_wallet_request = new \Crossly\Model\Web3\CreateWeb3StoreWalletRequest(); // \Crossly\Model\Web3\CreateWeb3StoreWalletRequest
 
 try {
-    $result = $apiInstance->createWeb3StoreWallet();
+    $result = $apiInstance->createWeb3StoreWallet($create_web3_store_wallet_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3StoreWallet: ', $e->getMessage(), PHP_EOL;
@@ -2219,7 +2281,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_store_wallet_request** | **\Crossly\Model\Web3\CreateWeb3StoreWalletRequest**|  |
 
 ### Return type
 
@@ -2231,7 +2295,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2240,7 +2304,7 @@ This endpoint does not need any parameter.
 ## `createWeb3StoreWalletChallenge()`
 
 ```php
-createWeb3StoreWalletChallenge(): \Crossly\Model\Web3\CreateWeb3WalletChallengeResponse
+createWeb3StoreWalletChallenge($create_web3_wallet_challenge_request): \Crossly\Model\Web3\CreateWeb3WalletChallengeResponse
 ```
 
 Start adding a selling wallet to the store: the message the wallet signs.
@@ -2262,9 +2326,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_wallet_challenge_request = new \Crossly\Model\Web3\CreateWeb3WalletChallengeRequest(); // \Crossly\Model\Web3\CreateWeb3WalletChallengeRequest
 
 try {
-    $result = $apiInstance->createWeb3StoreWalletChallenge();
+    $result = $apiInstance->createWeb3StoreWalletChallenge($create_web3_wallet_challenge_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3StoreWalletChallenge: ', $e->getMessage(), PHP_EOL;
@@ -2273,7 +2338,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_wallet_challenge_request** | **\Crossly\Model\Web3\CreateWeb3WalletChallengeRequest**|  |
 
 ### Return type
 
@@ -2285,7 +2352,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2294,7 +2361,7 @@ This endpoint does not need any parameter.
 ## `createWeb3StoreWalletImport()`
 
 ```php
-createWeb3StoreWalletImport($wallet_id): \Crossly\Model\Web3\CreateWeb3WalletImportResponse
+createWeb3StoreWalletImport($wallet_id, $create_web3_store_wallet_import_request): \Crossly\Model\Web3\CreateWeb3WalletImportResponse
 ```
 
 Add picked NFTs (`tokens: [{ chain, contract, tokenId }]`) from a store wallet to inventory.
@@ -2317,9 +2384,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     $config
 );
 $wallet_id = 'wallet_id_example'; // string
+$create_web3_store_wallet_import_request = new \Crossly\Model\Web3\CreateWeb3StoreWalletImportRequest(); // \Crossly\Model\Web3\CreateWeb3StoreWalletImportRequest
 
 try {
-    $result = $apiInstance->createWeb3StoreWalletImport($wallet_id);
+    $result = $apiInstance->createWeb3StoreWalletImport($wallet_id, $create_web3_store_wallet_import_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3StoreWalletImport: ', $e->getMessage(), PHP_EOL;
@@ -2331,6 +2399,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **wallet_id** | **string**|  |
+ **create_web3_store_wallet_import_request** | **\Crossly\Model\Web3\CreateWeb3StoreWalletImportRequest**|  |
 
 ### Return type
 
@@ -2342,7 +2411,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2408,7 +2477,7 @@ Name | Type | Description  | Notes
 ## `createWeb3StoreWalletVerify()`
 
 ```php
-createWeb3StoreWalletVerify(): \Crossly\Model\Web3\CreateWeb3StoreWalletResponse
+createWeb3StoreWalletVerify($create_web3_store_wallet_verify_request): \Crossly\Model\Web3\CreateWeb3StoreWalletResponse
 ```
 
 Finish adding a selling wallet: verify its signature and link it to the store.
@@ -2430,9 +2499,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_store_wallet_verify_request = new \Crossly\Model\Web3\CreateWeb3StoreWalletVerifyRequest(); // \Crossly\Model\Web3\CreateWeb3StoreWalletVerifyRequest
 
 try {
-    $result = $apiInstance->createWeb3StoreWalletVerify();
+    $result = $apiInstance->createWeb3StoreWalletVerify($create_web3_store_wallet_verify_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3StoreWalletVerify: ', $e->getMessage(), PHP_EOL;
@@ -2441,7 +2511,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_store_wallet_verify_request** | **\Crossly\Model\Web3\CreateWeb3StoreWalletVerifyRequest**|  |
 
 ### Return type
 
@@ -2453,7 +2525,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2523,7 +2595,7 @@ Name | Type | Description  | Notes
 ## `createWeb3Transaction()`
 
 ```php
-createWeb3Transaction(): \Crossly\Model\Web3\CreateWeb3TransactionResponse
+createWeb3Transaction($create_web3_transaction_request): \Crossly\Model\Web3\CreateWeb3TransactionResponse
 ```
 
 Apply a Seaport transaction's fills and cancels to the Crossly book (read from the receipt).
@@ -2545,9 +2617,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_transaction_request = new \Crossly\Model\Web3\CreateWeb3TransactionRequest(); // \Crossly\Model\Web3\CreateWeb3TransactionRequest
 
 try {
-    $result = $apiInstance->createWeb3Transaction();
+    $result = $apiInstance->createWeb3Transaction($create_web3_transaction_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3Transaction: ', $e->getMessage(), PHP_EOL;
@@ -2556,7 +2629,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_transaction_request** | **\Crossly\Model\Web3\CreateWeb3TransactionRequest**|  |
 
 ### Return type
 
@@ -2568,7 +2643,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2577,7 +2652,7 @@ This endpoint does not need any parameter.
 ## `createWeb3WalletChallenge()`
 
 ```php
-createWeb3WalletChallenge(): \Crossly\Model\Web3\CreateWeb3WalletChallengeResponse
+createWeb3WalletChallenge($create_web3_wallet_challenge_request): \Crossly\Model\Web3\CreateWeb3WalletChallengeResponse
 ```
 
 Start linking a wallet: returns the message the wallet must sign.
@@ -2599,9 +2674,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_wallet_challenge_request = new \Crossly\Model\Web3\CreateWeb3WalletChallengeRequest(); // \Crossly\Model\Web3\CreateWeb3WalletChallengeRequest
 
 try {
-    $result = $apiInstance->createWeb3WalletChallenge();
+    $result = $apiInstance->createWeb3WalletChallenge($create_web3_wallet_challenge_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3WalletChallenge: ', $e->getMessage(), PHP_EOL;
@@ -2610,7 +2686,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_wallet_challenge_request** | **\Crossly\Model\Web3\CreateWeb3WalletChallengeRequest**|  |
 
 ### Return type
 
@@ -2622,7 +2700,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2745,7 +2823,7 @@ Name | Type | Description  | Notes
 ## `createWeb3WalletVerify()`
 
 ```php
-createWeb3WalletVerify(): \Crossly\Model\Web3\CreateWeb3WalletVerifyResponse
+createWeb3WalletVerify($create_web3_wallet_verify_request): \Crossly\Model\Web3\CreateWeb3WalletVerifyResponse
 ```
 
 Finish linking a wallet with its signature over the challenge message.
@@ -2767,9 +2845,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$create_web3_wallet_verify_request = new \Crossly\Model\Web3\CreateWeb3WalletVerifyRequest(); // \Crossly\Model\Web3\CreateWeb3WalletVerifyRequest
 
 try {
-    $result = $apiInstance->createWeb3WalletVerify();
+    $result = $apiInstance->createWeb3WalletVerify($create_web3_wallet_verify_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->createWeb3WalletVerify: ', $e->getMessage(), PHP_EOL;
@@ -2778,7 +2857,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_web3_wallet_verify_request** | **\Crossly\Model\Web3\CreateWeb3WalletVerifyRequest**|  |
 
 ### Return type
 
@@ -2790,7 +2871,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3370,7 +3451,7 @@ This endpoint does not need any parameter.
 ## `getWeb3Browse()`
 
 ```php
-getWeb3Browse(): \Crossly\Model\Web3\GetWeb3BrowseResponse
+getWeb3Browse($chain, $category): \Crossly\Model\Web3\GetWeb3BrowseResponse
 ```
 
 The Web3 directory's categories and chains, with how many collections each holds.
@@ -3392,9 +3473,11 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$chain = 'chain_example'; // string
+$category = 'category_example'; // string
 
 try {
-    $result = $apiInstance->getWeb3Browse();
+    $result = $apiInstance->getWeb3Browse($chain, $category);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->getWeb3Browse: ', $e->getMessage(), PHP_EOL;
@@ -3403,7 +3486,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string**|  | [optional]
+ **category** | **string**|  | [optional]
 
 ### Return type
 
@@ -3601,7 +3687,7 @@ Name | Type | Description  | Notes
 ## `getWeb3CollectionItem()`
 
 ```php
-getWeb3CollectionItem($chain, $contract): \Crossly\Model\Web3\GetWeb3CollectionItemResponse
+getWeb3CollectionItem($chain, $contract, $offset, $limit, $q, $sort, $trait, $listed, $page_key): \Crossly\Model\Web3\GetWeb3CollectionItemResponse
 ```
 
 A collection's NFTs: filter by traits (repeat trait=Type:Value; OR within a type, AND across), search by name or token id, sort by id, rarity or Crossly price. Whole-collection once indexed.
@@ -3625,9 +3711,16 @@ $apiInstance = new Crossly\Api\Web3Api(
 );
 $chain = 'chain_example'; // string
 $contract = 'contract_example'; // string
+$offset = 3.4; // float
+$limit = 3.4; // float
+$q = 'q_example'; // string
+$sort = 'sort_example'; // string
+$trait = 'trait_example'; // string
+$listed = True; // bool
+$page_key = 'page_key_example'; // string
 
 try {
-    $result = $apiInstance->getWeb3CollectionItem($chain, $contract);
+    $result = $apiInstance->getWeb3CollectionItem($chain, $contract, $offset, $limit, $q, $sort, $trait, $listed, $page_key);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->getWeb3CollectionItem: ', $e->getMessage(), PHP_EOL;
@@ -3640,6 +3733,13 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chain** | **string**|  |
  **contract** | **string**|  |
+ **offset** | **float**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **q** | **string**|  | [optional]
+ **sort** | **string**|  | [optional]
+ **trait** | **string**|  | [optional]
+ **listed** | **bool**|  | [optional]
+ **page_key** | **string**|  | [optional]
 
 ### Return type
 
@@ -3719,7 +3819,7 @@ Name | Type | Description  | Notes
 ## `getWeb3CollectionTraitToken()`
 
 ```php
-getWeb3CollectionTraitToken($chain, $contract): \Crossly\Model\Web3\GetWeb3CollectionTraitTokenResponse
+getWeb3CollectionTraitToken($chain, $contract, $type, $value): \Crossly\Model\Web3\GetWeb3CollectionTraitTokenResponse
 ```
 
 Token ids in a collection with one trait — what a trait offer commits to.
@@ -3743,9 +3843,11 @@ $apiInstance = new Crossly\Api\Web3Api(
 );
 $chain = 'chain_example'; // string
 $contract = 'contract_example'; // string
+$type = 'type_example'; // string
+$value = 'value_example'; // string
 
 try {
-    $result = $apiInstance->getWeb3CollectionTraitToken($chain, $contract);
+    $result = $apiInstance->getWeb3CollectionTraitToken($chain, $contract, $type, $value);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->getWeb3CollectionTraitToken: ', $e->getMessage(), PHP_EOL;
@@ -3758,6 +3860,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chain** | **string**|  |
  **contract** | **string**|  |
+ **type** | **string**|  |
+ **value** | **string**|  |
 
 ### Return type
 
@@ -3891,7 +3995,7 @@ Name | Type | Description  | Notes
 ## `getWeb3CrosslistQuote()`
 
 ```php
-getWeb3CrosslistQuote(): \Crossly\Model\Web3\GetWeb3CrosslistQuoteResponse
+getWeb3CrosslistQuote($chain, $contract, $token_id): \Crossly\Model\Web3\GetWeb3CrosslistQuoteResponse
 ```
 
 Each marketplace's terms for listing a token: Crossly fee, OpenSea required fees and zone, Tensor availability.
@@ -3913,9 +4017,12 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$chain = 'chain_example'; // string
+$contract = 'contract_example'; // string
+$token_id = 'token_id_example'; // string
 
 try {
-    $result = $apiInstance->getWeb3CrosslistQuote();
+    $result = $apiInstance->getWeb3CrosslistQuote($chain, $contract, $token_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->getWeb3CrosslistQuote: ', $e->getMessage(), PHP_EOL;
@@ -3924,7 +4031,11 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string**|  |
+ **contract** | **string**|  |
+ **token_id** | **string**|  |
 
 ### Return type
 
@@ -4284,7 +4395,7 @@ Name | Type | Description  | Notes
 ## `getWeb3OrderFulfillment()`
 
 ```php
-getWeb3OrderFulfillment($chain, $hash): \Crossly\Model\Web3\GetWeb3OrderFulfillmentResponse
+getWeb3OrderFulfillment($chain, $hash, $token_id): \Crossly\Model\Web3\GetWeb3OrderFulfillmentResponse
 ```
 
 The signed order a taker passes to Seaport, after re-checking it can still fill.
@@ -4308,9 +4419,10 @@ $apiInstance = new Crossly\Api\Web3Api(
 );
 $chain = 'chain_example'; // string
 $hash = 'hash_example'; // string
+$token_id = 'token_id_example'; // string
 
 try {
-    $result = $apiInstance->getWeb3OrderFulfillment($chain, $hash);
+    $result = $apiInstance->getWeb3OrderFulfillment($chain, $hash, $token_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->getWeb3OrderFulfillment: ', $e->getMessage(), PHP_EOL;
@@ -4323,6 +4435,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chain** | **string**|  |
  **hash** | **string**|  |
+ **token_id** | **string**|  | [optional]
 
 ### Return type
 
@@ -4512,7 +4625,7 @@ This endpoint does not need any parameter.
 ## `getWeb3PortfolioTax()`
 
 ```php
-getWeb3PortfolioTax(): \Crossly\Model\Web3\GetWeb3PortfolioTaxResponse
+getWeb3PortfolioTax($year): \Crossly\Model\Web3\GetWeb3PortfolioTaxResponse
 ```
 
 One calendar year of NFT disposals from your linked wallets as CSV text: acquired, sold, proceeds, cost basis, gain (coin and USD).
@@ -4534,9 +4647,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$year = 3.4; // float
 
 try {
-    $result = $apiInstance->getWeb3PortfolioTax();
+    $result = $apiInstance->getWeb3PortfolioTax($year);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->getWeb3PortfolioTax: ', $e->getMessage(), PHP_EOL;
@@ -4545,7 +4659,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **year** | **float**|  |
 
 ### Return type
 
@@ -5024,7 +5140,7 @@ Name | Type | Description  | Notes
 ## `listWeb3Activity()`
 
 ```php
-listWeb3Activity(): \Crossly\Model\Web3\ListWeb3ActivityResponse
+listWeb3Activity($chain, $contract, $token_id, $limit): \Crossly\Model\Web3\ListWeb3ActivityResponse
 ```
 
 Listings, offers, sales and cancels in the Crossly book, newest first.
@@ -5046,9 +5162,13 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$chain = 'chain_example'; // string
+$contract = 'contract_example'; // string
+$token_id = 'token_id_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listWeb3Activity();
+    $result = $apiInstance->listWeb3Activity($chain, $contract, $token_id, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->listWeb3Activity: ', $e->getMessage(), PHP_EOL;
@@ -5057,7 +5177,12 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string**|  | [optional]
+ **contract** | **string**|  | [optional]
+ **token_id** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -5186,7 +5311,7 @@ This endpoint does not need any parameter.
 ## `listWeb3Auctions()`
 
 ```php
-listWeb3Auctions(): \Crossly\Model\Web3\ListWeb3AuctionsResponse
+listWeb3Auctions($chain, $limit): \Crossly\Model\Web3\ListWeb3AuctionsResponse
 ```
 
 Live English auctions on the Crossly book, ending soonest first, each with its top bid and the least the next bid can be.
@@ -5208,9 +5333,11 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$chain = 'chain_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listWeb3Auctions();
+    $result = $apiInstance->listWeb3Auctions($chain, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->listWeb3Auctions: ', $e->getMessage(), PHP_EOL;
@@ -5219,7 +5346,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -5240,7 +5370,7 @@ This endpoint does not need any parameter.
 ## `listWeb3BrowseCollections()`
 
 ```php
-listWeb3BrowseCollections(): \Crossly\Model\Web3\ListWeb3BrowseCollectionsResponse
+listWeb3BrowseCollections($chain, $category, $q, $sort, $listed, $verified, $floor_min, $floor_max, $limit, $offset): \Crossly\Model\Web3\ListWeb3BrowseCollectionsResponse
 ```
 
 Browse NFT collections by chain, category and name; sort hot (Crossly sales, listings, favourites), new, volume, floor or name.
@@ -5262,9 +5392,19 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$chain = 'chain_example'; // string
+$category = 'category_example'; // string
+$q = 'q_example'; // string
+$sort = 'sort_example'; // string
+$listed = True; // bool
+$verified = True; // bool
+$floor_min = 'floor_min_example'; // string | Floor range in the chosen chain's native coin, e.g. 0.5 (ETH); ignored without a chain.
+$floor_max = 'floor_max_example'; // string
+$limit = 3.4; // float
+$offset = 3.4; // float
 
 try {
-    $result = $apiInstance->listWeb3BrowseCollections();
+    $result = $apiInstance->listWeb3BrowseCollections($chain, $category, $q, $sort, $listed, $verified, $floor_min, $floor_max, $limit, $offset);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->listWeb3BrowseCollections: ', $e->getMessage(), PHP_EOL;
@@ -5273,7 +5413,18 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string**|  | [optional]
+ **category** | **string**|  | [optional]
+ **q** | **string**|  | [optional]
+ **sort** | **string**|  | [optional]
+ **listed** | **bool**|  | [optional]
+ **verified** | **bool**|  | [optional]
+ **floor_min** | **string**| Floor range in the chosen chain&#39;s native coin, e.g. 0.5 (ETH); ignored without a chain. | [optional]
+ **floor_max** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **offset** | **float**|  | [optional]
 
 ### Return type
 
@@ -5294,7 +5445,7 @@ This endpoint does not need any parameter.
 ## `listWeb3BrowseTokens()`
 
 ```php
-listWeb3BrowseTokens(): \Crossly\Model\Web3\ListWeb3BrowseTokensResponse
+listWeb3BrowseTokens($chain, $category, $limit): \Crossly\Model\Web3\ListWeb3BrowseTokensResponse
 ```
 
 Hot NFTs: what is for sale on Crossly first, then tokens from the hottest collections.
@@ -5316,9 +5467,12 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$chain = 'chain_example'; // string
+$category = 'category_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listWeb3BrowseTokens();
+    $result = $apiInstance->listWeb3BrowseTokens($chain, $category, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->listWeb3BrowseTokens: ', $e->getMessage(), PHP_EOL;
@@ -5327,7 +5481,11 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string**|  | [optional]
+ **category** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -5348,7 +5506,7 @@ This endpoint does not need any parameter.
 ## `listWeb3Bundles()`
 
 ```php
-listWeb3Bundles(): \Crossly\Model\Web3\ListWeb3BundlesResponse
+listWeb3Bundles($chain, $contract, $limit): \Crossly\Model\Web3\ListWeb3BundlesResponse
 ```
 
 Open bundle listings (2–30 NFTs for one price), newest first, by chain or by a contract any item is from.
@@ -5370,9 +5528,12 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$chain = 'chain_example'; // string
+$contract = 'contract_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listWeb3Bundles();
+    $result = $apiInstance->listWeb3Bundles($chain, $contract, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->listWeb3Bundles: ', $e->getMessage(), PHP_EOL;
@@ -5381,7 +5542,11 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string**|  | [optional]
+ **contract** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -5402,7 +5567,7 @@ This endpoint does not need any parameter.
 ## `listWeb3CollectionHistory()`
 
 ```php
-listWeb3CollectionHistory($chain, $contract): \Crossly\Model\Web3\ListWeb3CollectionHistoryResponse
+listWeb3CollectionHistory($chain, $contract, $days): \Crossly\Model\Web3\ListWeb3CollectionHistoryResponse
 ```
 
 Daily floor, sales, volume, holders and listed count for a collection, oldest first (up to 365 days).
@@ -5426,9 +5591,10 @@ $apiInstance = new Crossly\Api\Web3Api(
 );
 $chain = 'chain_example'; // string
 $contract = 'contract_example'; // string
+$days = 3.4; // float
 
 try {
-    $result = $apiInstance->listWeb3CollectionHistory($chain, $contract);
+    $result = $apiInstance->listWeb3CollectionHistory($chain, $contract, $days);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->listWeb3CollectionHistory: ', $e->getMessage(), PHP_EOL;
@@ -5441,6 +5607,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chain** | **string**|  |
  **contract** | **string**|  |
+ **days** | **float**|  | [optional]
 
 ### Return type
 
@@ -5461,7 +5628,7 @@ Name | Type | Description  | Notes
 ## `listWeb3Collections()`
 
 ```php
-listWeb3Collections(): \Crossly\Model\Web3\ListWeb3CollectionsResponse
+listWeb3Collections($chain, $limit): \Crossly\Model\Web3\ListWeb3CollectionsResponse
 ```
 
 Collections ranked by 30-day Crossly volume, with floor and listed count.
@@ -5483,9 +5650,11 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$chain = 'chain_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listWeb3Collections();
+    $result = $apiInstance->listWeb3Collections($chain, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->listWeb3Collections: ', $e->getMessage(), PHP_EOL;
@@ -5494,7 +5663,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -5788,7 +5960,7 @@ This endpoint does not need any parameter.
 ## `listWeb3Listings()`
 
 ```php
-listWeb3Listings(): \Crossly\Model\Web3\ListWeb3ListingsResponse
+listWeb3Listings($chain, $contract, $sort, $page, $limit): \Crossly\Model\Web3\ListWeb3ListingsResponse
 ```
 
 Open NFT listings in the Crossly book — the cheapest per token.
@@ -5810,9 +5982,14 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$chain = 'chain_example'; // string
+$contract = 'contract_example'; // string
+$sort = 'sort_example'; // string
+$page = 3.4; // float
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listWeb3Listings();
+    $result = $apiInstance->listWeb3Listings($chain, $contract, $sort, $page, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->listWeb3Listings: ', $e->getMessage(), PHP_EOL;
@@ -5821,7 +5998,13 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string**|  | [optional]
+ **contract** | **string**|  | [optional]
+ **sort** | **string**|  | [optional]
+ **page** | **float**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -6067,7 +6250,7 @@ This endpoint does not need any parameter.
 ## `listWeb3Rankings()`
 
 ```php
-listWeb3Rankings(): \Crossly\Model\Web3\ListWeb3RankingsResponse
+listWeb3Rankings($window, $chain, $category, $limit): \Crossly\Model\Web3\ListWeb3RankingsResponse
 ```
 
 Collections by sales volume over 24h, 7d or 30d, in one coin: the ETH chains together, or Polygon / Solana on their own.
@@ -6089,9 +6272,13 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$window = 'window_example'; // string
+$chain = 'chain_example'; // string
+$category = 'category_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listWeb3Rankings();
+    $result = $apiInstance->listWeb3Rankings($window, $chain, $category, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->listWeb3Rankings: ', $e->getMessage(), PHP_EOL;
@@ -6100,7 +6287,12 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **window** | **string**|  | [optional]
+ **chain** | **string**|  | [optional]
+ **category** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -6175,7 +6367,7 @@ This endpoint does not need any parameter.
 ## `listWeb3Sales()`
 
 ```php
-listWeb3Sales(): \Crossly\Model\Web3\ListWeb3SalesResponse
+listWeb3Sales($chain, $category, $limit, $before): \Crossly\Model\Web3\ListWeb3SalesResponse
 ```
 
 The latest NFT sales across the directory, from the chain (Seaport and Blur) and the Crossly book, newest first; page with `before`.
@@ -6197,9 +6389,13 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$chain = 'chain_example'; // string
+$category = 'category_example'; // string
+$limit = 3.4; // float
+$before = 'before_example'; // string
 
 try {
-    $result = $apiInstance->listWeb3Sales();
+    $result = $apiInstance->listWeb3Sales($chain, $category, $limit, $before);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->listWeb3Sales: ', $e->getMessage(), PHP_EOL;
@@ -6208,7 +6404,12 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **string**|  | [optional]
+ **category** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **before** | **string**|  | [optional]
 
 ### Return type
 
@@ -6229,7 +6430,7 @@ This endpoint does not need any parameter.
 ## `listWeb3Search()`
 
 ```php
-listWeb3Search(): \Crossly\Model\Web3\ListWeb3SearchResponse
+listWeb3Search($q): \Crossly\Model\Web3\ListWeb3SearchResponse
 ```
 
 Find collections by contract address (every chain) or by name.
@@ -6251,9 +6452,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$q = 'q_example'; // string
 
 try {
-    $result = $apiInstance->listWeb3Search();
+    $result = $apiInstance->listWeb3Search($q);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->listWeb3Search: ', $e->getMessage(), PHP_EOL;
@@ -6262,7 +6464,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string**|  |
 
 ### Return type
 
@@ -6283,7 +6487,7 @@ This endpoint does not need any parameter.
 ## `listWeb3SearchTokens()`
 
 ```php
-listWeb3SearchTokens(): \Crossly\Model\Web3\ListWeb3SearchTokensResponse
+listWeb3SearchTokens($q): \Crossly\Model\Web3\ListWeb3SearchTokensResponse
 ```
 
 Find tokens by collection name and number: 'pudgy 42', 'Bored Ape #1234'.
@@ -6305,9 +6509,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$q = 'q_example'; // string
 
 try {
-    $result = $apiInstance->listWeb3SearchTokens();
+    $result = $apiInstance->listWeb3SearchTokens($q);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->listWeb3SearchTokens: ', $e->getMessage(), PHP_EOL;
@@ -6316,7 +6521,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string**|  |
 
 ### Return type
 
@@ -6375,6 +6582,60 @@ This endpoint does not need any parameter.
 ### Return type
 
 **\Crossly\Model\Web3\ListWeb3StoreWalletBalancesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `listWeb3StoreWalletMarketplaces()`
+
+```php
+listWeb3StoreWalletMarketplaces(): \Crossly\Model\Web3\ListWeb3StoreWalletMarketplacesResponse
+```
+
+Each NFT marketplace's status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. `keyMode` is `crossly` (Crossly's key, nothing to set up) or `own_key` (connect your own key).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\Web3Api(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->listWeb3StoreWalletMarketplaces();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling Web3Api->listWeb3StoreWalletMarketplaces: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Web3\ListWeb3StoreWalletMarketplacesResponse**
 
 ### Authorization
 
@@ -6553,7 +6814,7 @@ This endpoint does not need any parameter.
 ## `updateWeb3HolderPerk()`
 
 ```php
-updateWeb3HolderPerk(): \Crossly\Model\Web3\UpdateWeb3HolderPerkResponse
+updateWeb3HolderPerk($update_web3_holder_perk_request): \Crossly\Model\Web3\UpdateWeb3HolderPerkResponse
 ```
 
 DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) holders of a collection get in your store (the key’s store, else the default); one per collection.
@@ -6575,9 +6836,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$update_web3_holder_perk_request = new \Crossly\Model\Web3\UpdateWeb3HolderPerkRequest(); // \Crossly\Model\Web3\UpdateWeb3HolderPerkRequest
 
 try {
-    $result = $apiInstance->updateWeb3HolderPerk();
+    $result = $apiInstance->updateWeb3HolderPerk($update_web3_holder_perk_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->updateWeb3HolderPerk: ', $e->getMessage(), PHP_EOL;
@@ -6586,7 +6848,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_web3_holder_perk_request** | **\Crossly\Model\Web3\UpdateWeb3HolderPerkRequest**|  |
 
 ### Return type
 
@@ -6598,7 +6862,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6778,7 +7042,7 @@ Name | Type | Description  | Notes
 ## `updateWeb3MarketplaceKey()`
 
 ```php
-updateWeb3MarketplaceKey($marketplace): \Crossly\Model\Web3\ListWeb3MarketplaceKeysItem
+updateWeb3MarketplaceKey($marketplace, $update_web3_marketplace_key_request): \Crossly\Model\Web3\ListWeb3MarketplaceKeysItem
 ```
 
 Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
@@ -6801,9 +7065,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     $config
 );
 $marketplace = 'marketplace_example'; // string
+$update_web3_marketplace_key_request = new \Crossly\Model\Web3\UpdateWeb3MarketplaceKeyRequest(); // \Crossly\Model\Web3\UpdateWeb3MarketplaceKeyRequest
 
 try {
-    $result = $apiInstance->updateWeb3MarketplaceKey($marketplace);
+    $result = $apiInstance->updateWeb3MarketplaceKey($marketplace, $update_web3_marketplace_key_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->updateWeb3MarketplaceKey: ', $e->getMessage(), PHP_EOL;
@@ -6815,6 +7080,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **marketplace** | **string**|  |
+ **update_web3_marketplace_key_request** | **\Crossly\Model\Web3\UpdateWeb3MarketplaceKeyRequest**|  |
 
 ### Return type
 
@@ -6826,7 +7092,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6835,7 +7101,7 @@ Name | Type | Description  | Notes
 ## `updateWeb3StoreWallet()`
 
 ```php
-updateWeb3StoreWallet($wallet_id): \Crossly\Model\Web3\UpdateWeb3StoreWalletResponse
+updateWeb3StoreWallet($wallet_id, $update_web3_store_wallet_request): \Crossly\Model\Web3\UpdateWeb3StoreWalletResponse
 ```
 
 Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
@@ -6858,9 +7124,10 @@ $apiInstance = new Crossly\Api\Web3Api(
     $config
 );
 $wallet_id = 'wallet_id_example'; // string
+$update_web3_store_wallet_request = new \Crossly\Model\Web3\UpdateWeb3StoreWalletRequest(); // \Crossly\Model\Web3\UpdateWeb3StoreWalletRequest
 
 try {
-    $result = $apiInstance->updateWeb3StoreWallet($wallet_id);
+    $result = $apiInstance->updateWeb3StoreWallet($wallet_id, $update_web3_store_wallet_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->updateWeb3StoreWallet: ', $e->getMessage(), PHP_EOL;
@@ -6872,6 +7139,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **wallet_id** | **string**|  |
+ **update_web3_store_wallet_request** | **\Crossly\Model\Web3\UpdateWeb3StoreWalletRequest**|  |
 
 ### Return type
 
@@ -6883,7 +7151,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -6941,6 +7209,67 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateWeb3StoreWalletMarketplace()`
+
+```php
+updateWeb3StoreWalletMarketplace($wallet_id, $marketplace, $enabled_request): \Crossly\Model\Web3\UpdateWeb3StoreWalletResponse
+```
+
+Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: `{ enabled }`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\Web3Api(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$wallet_id = 'wallet_id_example'; // string
+$marketplace = 'marketplace_example'; // string
+$enabled_request = new \Crossly\Model\Common\EnabledRequest(); // \Crossly\Model\Common\EnabledRequest
+
+try {
+    $result = $apiInstance->updateWeb3StoreWalletMarketplace($wallet_id, $marketplace, $enabled_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling Web3Api->updateWeb3StoreWalletMarketplace: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **wallet_id** | **string**|  |
+ **marketplace** | **string**|  |
+ **enabled_request** | **\Crossly\Model\Common\EnabledRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Web3\UpdateWeb3StoreWalletResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

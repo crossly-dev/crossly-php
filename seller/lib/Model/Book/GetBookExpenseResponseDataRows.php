@@ -74,6 +74,10 @@ class GetBookExpenseResponseDataRows implements ModelInterface, ArrayAccess, \Js
         'recurring' => 'string',
         'recurring_until' => 'string',
         'source' => 'string',
+        'source_ref' => 'string',
+        'source_label' => 'string',
+        'crossly' => 'bool',
+        'possible_duplicate_of' => '\Crossly\Model\Book\CreateBookExpenseResponseDataPossibleDuplicateOf',
         'created_at' => 'string',
         'updated_at' => 'string'
     ];
@@ -100,6 +104,10 @@ class GetBookExpenseResponseDataRows implements ModelInterface, ArrayAccess, \Js
         'recurring' => null,
         'recurring_until' => null,
         'source' => null,
+        'source_ref' => null,
+        'source_label' => null,
+        'crossly' => null,
+        'possible_duplicate_of' => null,
         'created_at' => null,
         'updated_at' => null
     ];
@@ -145,6 +153,10 @@ class GetBookExpenseResponseDataRows implements ModelInterface, ArrayAccess, \Js
         'recurring' => 'recurring',
         'recurring_until' => 'recurringUntil',
         'source' => 'source',
+        'source_ref' => 'sourceRef',
+        'source_label' => 'sourceLabel',
+        'crossly' => 'crossly',
+        'possible_duplicate_of' => 'possibleDuplicateOf',
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt'
     ];
@@ -169,6 +181,10 @@ class GetBookExpenseResponseDataRows implements ModelInterface, ArrayAccess, \Js
         'recurring' => 'setRecurring',
         'recurring_until' => 'setRecurringUntil',
         'source' => 'setSource',
+        'source_ref' => 'setSourceRef',
+        'source_label' => 'setSourceLabel',
+        'crossly' => 'setCrossly',
+        'possible_duplicate_of' => 'setPossibleDuplicateOf',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt'
     ];
@@ -193,6 +209,10 @@ class GetBookExpenseResponseDataRows implements ModelInterface, ArrayAccess, \Js
         'recurring' => 'getRecurring',
         'recurring_until' => 'getRecurringUntil',
         'source' => 'getSource',
+        'source_ref' => 'getSourceRef',
+        'source_label' => 'getSourceLabel',
+        'crossly' => 'getCrossly',
+        'possible_duplicate_of' => 'getPossibleDuplicateOf',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt'
     ];
@@ -283,6 +303,10 @@ class GetBookExpenseResponseDataRows implements ModelInterface, ArrayAccess, \Js
         $this->container['recurring'] = $data['recurring'] ?? null;
         $this->container['recurring_until'] = $data['recurring_until'] ?? null;
         $this->container['source'] = $data['source'] ?? null;
+        $this->container['source_ref'] = $data['source_ref'] ?? null;
+        $this->container['source_label'] = $data['source_label'] ?? null;
+        $this->container['crossly'] = $data['crossly'] ?? null;
+        $this->container['possible_duplicate_of'] = $data['possible_duplicate_of'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['updated_at'] = $data['updated_at'] ?? null;
     }
@@ -331,6 +355,12 @@ class GetBookExpenseResponseDataRows implements ModelInterface, ArrayAccess, \Js
 
         if ($this->container['source'] === null) {
             $invalidProperties[] = "'source' can't be null";
+        }
+        if ($this->container['source_label'] === null) {
+            $invalidProperties[] = "'source_label' can't be null";
+        }
+        if ($this->container['crossly'] === null) {
+            $invalidProperties[] = "'crossly' can't be null";
         }
         return $invalidProperties;
     }
@@ -689,6 +719,102 @@ class GetBookExpenseResponseDataRows implements ModelInterface, ArrayAccess, \Js
     public function setSource($source)
     {
         $this->container['source'] = $source;
+
+        return $this;
+    }
+
+    /**
+     * Gets source_ref
+     *
+     * @return string|null
+     */
+    public function getSourceRef()
+    {
+        return $this->container['source_ref'];
+    }
+
+    /**
+     * Sets source_ref
+     *
+     * @param string|null $source_ref The charge it came from (a billing charge, an interest movement, a grading order); null for manual rows.
+     *
+     * @return self
+     */
+    public function setSourceRef($source_ref)
+    {
+        $this->container['source_ref'] = $source_ref;
+
+        return $this;
+    }
+
+    /**
+     * Gets source_label
+     *
+     * @return string
+     */
+    public function getSourceLabel()
+    {
+        return $this->container['source_label'];
+    }
+
+    /**
+     * Sets source_label
+     *
+     * @param string $source_label Where it came from in words (\"Crossly ads\", \"Entered by you\").
+     *
+     * @return self
+     */
+    public function setSourceLabel($source_label)
+    {
+        $this->container['source_label'] = $source_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets crossly
+     *
+     * @return bool
+     */
+    public function getCrossly()
+    {
+        return $this->container['crossly'];
+    }
+
+    /**
+     * Sets crossly
+     *
+     * @param bool $crossly Posted by Crossly for its own charge (audit4 D4): read-only, shown with a Crossly badge.
+     *
+     * @return self
+     */
+    public function setCrossly($crossly)
+    {
+        $this->container['crossly'] = $crossly;
+
+        return $this;
+    }
+
+    /**
+     * Gets possible_duplicate_of
+     *
+     * @return \Crossly\Model\Book\CreateBookExpenseResponseDataPossibleDuplicateOf|null
+     */
+    public function getPossibleDuplicateOf()
+    {
+        return $this->container['possible_duplicate_of'];
+    }
+
+    /**
+     * Sets possible_duplicate_of
+     *
+     * @param \Crossly\Model\Book\CreateBookExpenseResponseDataPossibleDuplicateOf|null $possible_duplicate_of possible_duplicate_of
+     *
+     * @return self
+     */
+    public function setPossibleDuplicateOf($possible_duplicate_of)
+    {
+        $this->container['possible_duplicate_of'] = $possible_duplicate_of;
 
         return $this;
     }

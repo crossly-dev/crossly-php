@@ -13,7 +13,7 @@ Method | HTTP request | Description
 ## `createImport()`
 
 ```php
-createImport(): \Crossly\Model\Imports\CreateImportResponse
+createImport($create_import_request): \Crossly\Model\Imports\CreateImportResponse
 ```
 
 Start a bulk-import job for an existing platform connection.
@@ -35,9 +35,10 @@ $apiInstance = new Crossly\Api\ImportsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_import_request = new \Crossly\Model\Imports\CreateImportRequest(); // \Crossly\Model\Imports\CreateImportRequest
 
 try {
-    $result = $apiInstance->createImport();
+    $result = $apiInstance->createImport($create_import_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ImportsApi->createImport: ', $e->getMessage(), PHP_EOL;
@@ -46,7 +47,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_import_request** | **\Crossly\Model\Imports\CreateImportRequest**|  |
 
 ### Return type
 
@@ -58,7 +61,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

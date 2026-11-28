@@ -60,13 +60,13 @@ class UpdateWorldAttendantResponseDataHoursDays implements ModelInterface, Array
       * @var string[]
       */
     protected static $openAPITypes = [
-        '_0' => '\Crossly\Model\Common\OpenClose',
-        '_1' => '\Crossly\Model\Common\OpenClose',
-        '_2' => '\Crossly\Model\Common\OpenClose',
-        '_3' => '\Crossly\Model\Common\OpenClose',
-        '_4' => '\Crossly\Model\Common\OpenClose',
-        '_5' => '\Crossly\Model\Common\OpenClose',
-        '_6' => '\Crossly\Model\Common\OpenClose'
+        '_0' => '\Crossly\Model\Common\OpenClose2',
+        '_1' => '\Crossly\Model\Common\OpenClose2',
+        '_2' => '\Crossly\Model\Common\OpenClose2',
+        '_3' => '\Crossly\Model\Common\OpenClose2',
+        '_4' => '\Crossly\Model\Common\OpenClose2',
+        '_5' => '\Crossly\Model\Common\OpenClose2',
+        '_6' => '\Crossly\Model\Common\OpenClose2'
     ];
 
     /**
@@ -245,7 +245,7 @@ class UpdateWorldAttendantResponseDataHoursDays implements ModelInterface, Array
     /**
      * Gets _0
      *
-     * @return \Crossly\Model\Common\OpenClose|null
+     * @return \Crossly\Model\Common\OpenClose2|null
      */
     public function get0()
     {
@@ -255,7 +255,7 @@ class UpdateWorldAttendantResponseDataHoursDays implements ModelInterface, Array
     /**
      * Sets _0
      *
-     * @param \Crossly\Model\Common\OpenClose|null $_0 _0
+     * @param \Crossly\Model\Common\OpenClose2|null $_0 _0
      *
      * @return self
      */
@@ -269,7 +269,7 @@ class UpdateWorldAttendantResponseDataHoursDays implements ModelInterface, Array
     /**
      * Gets _1
      *
-     * @return \Crossly\Model\Common\OpenClose|null
+     * @return \Crossly\Model\Common\OpenClose2|null
      */
     public function get1()
     {
@@ -279,7 +279,7 @@ class UpdateWorldAttendantResponseDataHoursDays implements ModelInterface, Array
     /**
      * Sets _1
      *
-     * @param \Crossly\Model\Common\OpenClose|null $_1 _1
+     * @param \Crossly\Model\Common\OpenClose2|null $_1 _1
      *
      * @return self
      */
@@ -293,7 +293,7 @@ class UpdateWorldAttendantResponseDataHoursDays implements ModelInterface, Array
     /**
      * Gets _2
      *
-     * @return \Crossly\Model\Common\OpenClose|null
+     * @return \Crossly\Model\Common\OpenClose2|null
      */
     public function get2()
     {
@@ -303,7 +303,7 @@ class UpdateWorldAttendantResponseDataHoursDays implements ModelInterface, Array
     /**
      * Sets _2
      *
-     * @param \Crossly\Model\Common\OpenClose|null $_2 _2
+     * @param \Crossly\Model\Common\OpenClose2|null $_2 _2
      *
      * @return self
      */
@@ -317,7 +317,7 @@ class UpdateWorldAttendantResponseDataHoursDays implements ModelInterface, Array
     /**
      * Gets _3
      *
-     * @return \Crossly\Model\Common\OpenClose|null
+     * @return \Crossly\Model\Common\OpenClose2|null
      */
     public function get3()
     {
@@ -327,7 +327,7 @@ class UpdateWorldAttendantResponseDataHoursDays implements ModelInterface, Array
     /**
      * Sets _3
      *
-     * @param \Crossly\Model\Common\OpenClose|null $_3 _3
+     * @param \Crossly\Model\Common\OpenClose2|null $_3 _3
      *
      * @return self
      */
@@ -341,7 +341,7 @@ class UpdateWorldAttendantResponseDataHoursDays implements ModelInterface, Array
     /**
      * Gets _4
      *
-     * @return \Crossly\Model\Common\OpenClose|null
+     * @return \Crossly\Model\Common\OpenClose2|null
      */
     public function get4()
     {
@@ -351,7 +351,7 @@ class UpdateWorldAttendantResponseDataHoursDays implements ModelInterface, Array
     /**
      * Sets _4
      *
-     * @param \Crossly\Model\Common\OpenClose|null $_4 _4
+     * @param \Crossly\Model\Common\OpenClose2|null $_4 _4
      *
      * @return self
      */
@@ -365,7 +365,7 @@ class UpdateWorldAttendantResponseDataHoursDays implements ModelInterface, Array
     /**
      * Gets _5
      *
-     * @return \Crossly\Model\Common\OpenClose|null
+     * @return \Crossly\Model\Common\OpenClose2|null
      */
     public function get5()
     {
@@ -375,7 +375,7 @@ class UpdateWorldAttendantResponseDataHoursDays implements ModelInterface, Array
     /**
      * Sets _5
      *
-     * @param \Crossly\Model\Common\OpenClose|null $_5 _5
+     * @param \Crossly\Model\Common\OpenClose2|null $_5 _5
      *
      * @return self
      */
@@ -389,7 +389,7 @@ class UpdateWorldAttendantResponseDataHoursDays implements ModelInterface, Array
     /**
      * Gets _6
      *
-     * @return \Crossly\Model\Common\OpenClose|null
+     * @return \Crossly\Model\Common\OpenClose2|null
      */
     public function get6()
     {
@@ -399,7 +399,7 @@ class UpdateWorldAttendantResponseDataHoursDays implements ModelInterface, Array
     /**
      * Sets _6
      *
-     * @param \Crossly\Model\Common\OpenClose|null $_6 _6
+     * @param \Crossly\Model\Common\OpenClose2|null $_6 _6
      *
      * @return self
      */

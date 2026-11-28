@@ -199,8 +199,8 @@ class BuyerCompanyResponseDataMembers implements ModelInterface, ArrayAccess, \J
     }
 
     const ROLE_BUYER = 'buyer';
-    const ROLE_VIEWER = 'viewer';
     const ROLE_OWNER = 'owner';
+    const ROLE_VIEWER = 'viewer';
     const ROLE_ACCOUNTS_PAYABLE = 'accounts_payable';
 
     /**
@@ -212,8 +212,8 @@ class BuyerCompanyResponseDataMembers implements ModelInterface, ArrayAccess, \J
     {
         return [
             self::ROLE_BUYER,
-            self::ROLE_VIEWER,
             self::ROLE_OWNER,
+            self::ROLE_VIEWER,
             self::ROLE_ACCOUNTS_PAYABLE,
         ];
     }

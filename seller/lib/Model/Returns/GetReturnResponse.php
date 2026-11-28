@@ -65,6 +65,7 @@ class GetReturnResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
         'user_id' => 'string',
         'status' => 'string',
         'notes' => 'string',
+        'assignee_member_id' => 'string',
         'refund_amount' => 'string',
         'order_id' => 'string',
         'reason' => 'string',
@@ -92,6 +93,7 @@ class GetReturnResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
         'user_id' => null,
         'status' => null,
         'notes' => null,
+        'assignee_member_id' => null,
         'refund_amount' => null,
         'order_id' => null,
         'reason' => null,
@@ -138,6 +140,7 @@ class GetReturnResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
         'user_id' => 'userId',
         'status' => 'status',
         'notes' => 'notes',
+        'assignee_member_id' => 'assigneeMemberId',
         'refund_amount' => 'refundAmount',
         'order_id' => 'orderId',
         'reason' => 'reason',
@@ -163,6 +166,7 @@ class GetReturnResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
         'user_id' => 'setUserId',
         'status' => 'setStatus',
         'notes' => 'setNotes',
+        'assignee_member_id' => 'setAssigneeMemberId',
         'refund_amount' => 'setRefundAmount',
         'order_id' => 'setOrderId',
         'reason' => 'setReason',
@@ -188,6 +192,7 @@ class GetReturnResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
         'user_id' => 'getUserId',
         'status' => 'getStatus',
         'notes' => 'getNotes',
+        'assignee_member_id' => 'getAssigneeMemberId',
         'refund_amount' => 'getRefundAmount',
         'order_id' => 'getOrderId',
         'reason' => 'getReason',
@@ -264,6 +269,7 @@ class GetReturnResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->container['user_id'] = $data['user_id'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
         $this->container['notes'] = $data['notes'] ?? null;
+        $this->container['assignee_member_id'] = $data['assignee_member_id'] ?? null;
         $this->container['refund_amount'] = $data['refund_amount'] ?? null;
         $this->container['order_id'] = $data['order_id'] ?? null;
         $this->container['reason'] = $data['reason'] ?? null;
@@ -439,6 +445,30 @@ class GetReturnResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     public function setNotes($notes)
     {
         $this->container['notes'] = $notes;
+
+        return $this;
+    }
+
+    /**
+     * Gets assignee_member_id
+     *
+     * @return string|null
+     */
+    public function getAssigneeMemberId()
+    {
+        return $this->container['assignee_member_id'];
+    }
+
+    /**
+     * Sets assignee_member_id
+     *
+     * @param string|null $assignee_member_id assignee_member_id
+     *
+     * @return self
+     */
+    public function setAssigneeMemberId($assignee_member_id)
+    {
+        $this->container['assignee_member_id'] = $assignee_member_id;
 
         return $this;
     }

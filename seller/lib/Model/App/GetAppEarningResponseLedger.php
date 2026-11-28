@@ -67,6 +67,7 @@ class GetAppEarningResponseLedger implements ModelInterface, ArrayAccess, \JsonS
         'bps' => 'float',
         'status' => 'string',
         'sale_id' => 'string',
+        'storefront_id' => 'string',
         'created_at' => '\DateTime'
     ];
 
@@ -85,6 +86,7 @@ class GetAppEarningResponseLedger implements ModelInterface, ArrayAccess, \JsonS
         'bps' => null,
         'status' => null,
         'sale_id' => null,
+        'storefront_id' => null,
         'created_at' => 'date-time'
     ];
 
@@ -122,6 +124,7 @@ class GetAppEarningResponseLedger implements ModelInterface, ArrayAccess, \JsonS
         'bps' => 'bps',
         'status' => 'status',
         'sale_id' => 'saleId',
+        'storefront_id' => 'storefrontId',
         'created_at' => 'createdAt'
     ];
 
@@ -138,6 +141,7 @@ class GetAppEarningResponseLedger implements ModelInterface, ArrayAccess, \JsonS
         'bps' => 'setBps',
         'status' => 'setStatus',
         'sale_id' => 'setSaleId',
+        'storefront_id' => 'setStorefrontId',
         'created_at' => 'setCreatedAt'
     ];
 
@@ -154,6 +158,7 @@ class GetAppEarningResponseLedger implements ModelInterface, ArrayAccess, \JsonS
         'bps' => 'getBps',
         'status' => 'getStatus',
         'sale_id' => 'getSaleId',
+        'storefront_id' => 'getStorefrontId',
         'created_at' => 'getCreatedAt'
     ];
 
@@ -221,6 +226,7 @@ class GetAppEarningResponseLedger implements ModelInterface, ArrayAccess, \JsonS
         $this->container['bps'] = $data['bps'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
         $this->container['sale_id'] = $data['sale_id'] ?? null;
+        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
     }
 
@@ -427,6 +433,30 @@ class GetAppEarningResponseLedger implements ModelInterface, ArrayAccess, \JsonS
     public function setSaleId($sale_id)
     {
         $this->container['sale_id'] = $sale_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets storefront_id
+     *
+     * @return string|null
+     */
+    public function getStorefrontId()
+    {
+        return $this->container['storefront_id'];
+    }
+
+    /**
+     * Sets storefront_id
+     *
+     * @param string|null $storefront_id The store the row belongs to (drizzle/1320); null while the app waits for a store.
+     *
+     * @return self
+     */
+    public function setStorefrontId($storefront_id)
+    {
+        $this->container['storefront_id'] = $storefront_id;
 
         return $this;
     }

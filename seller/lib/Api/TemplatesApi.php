@@ -120,14 +120,15 @@ class TemplatesApi
      *
      * Create a template.
      *
+     * @param  \Crossly\Model\Me\CreateMeTemplateRequest $create_me_template_request create_me_template_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Me\ListMeTemplatesItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createMeTemplate()
+    public function createMeTemplate($create_me_template_request)
     {
-        list($response) = $this->createMeTemplateWithHttpInfo();
+        list($response) = $this->createMeTemplateWithHttpInfo($create_me_template_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class TemplatesApi
      *
      * Create a template.
      *
+     * @param  \Crossly\Model\Me\CreateMeTemplateRequest $create_me_template_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Me\ListMeTemplatesItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createMeTemplateWithHttpInfo()
+    public function createMeTemplateWithHttpInfo($create_me_template_request)
     {
-        $request = $this->createMeTemplateRequest();
+        $request = $this->createMeTemplateRequest($create_me_template_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class TemplatesApi
      *
      * Create a template.
      *
+     * @param  \Crossly\Model\Me\CreateMeTemplateRequest $create_me_template_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createMeTemplateAsync()
+    public function createMeTemplateAsync($create_me_template_request)
     {
-        return $this->createMeTemplateAsyncWithHttpInfo()
+        return $this->createMeTemplateAsyncWithHttpInfo($create_me_template_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class TemplatesApi
      *
      * Create a template.
      *
+     * @param  \Crossly\Model\Me\CreateMeTemplateRequest $create_me_template_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createMeTemplateAsyncWithHttpInfo()
+    public function createMeTemplateAsyncWithHttpInfo($create_me_template_request)
     {
         $returnType = '\Crossly\Model\Me\ListMeTemplatesItem';
-        $request = $this->createMeTemplateRequest();
+        $request = $this->createMeTemplateRequest($create_me_template_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class TemplatesApi
     /**
      * Create request for operation 'createMeTemplate'
      *
+     * @param  \Crossly\Model\Me\CreateMeTemplateRequest $create_me_template_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createMeTemplateRequest()
+    public function createMeTemplateRequest($create_me_template_request)
     {
+        // verify the required parameter 'create_me_template_request' is set
+        if ($create_me_template_request === null || (is_array($create_me_template_request) && count($create_me_template_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_me_template_request when calling createMeTemplate'
+            );
+        }
 
         $resourcePath = '/v1/me/templates';
         $formParams = [];
@@ -437,12 +448,18 @@ class TemplatesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_me_template_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_me_template_request));
+            } else {
+                $httpBody = $create_me_template_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -873,14 +890,15 @@ class TemplatesApi
      * Render a template&#39;s title + description against a context.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Me\CreateMeTemplateRenderRequest $create_me_template_render_request create_me_template_render_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Me\CreateMeTemplateRenderResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createMeTemplateRender($id)
+    public function createMeTemplateRender($id, $create_me_template_render_request = null)
     {
-        list($response) = $this->createMeTemplateRenderWithHttpInfo($id);
+        list($response) = $this->createMeTemplateRenderWithHttpInfo($id, $create_me_template_render_request);
         return $response;
     }
 
@@ -890,14 +908,15 @@ class TemplatesApi
      * Render a template&#39;s title + description against a context.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Me\CreateMeTemplateRenderRequest $create_me_template_render_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Me\CreateMeTemplateRenderResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createMeTemplateRenderWithHttpInfo($id)
+    public function createMeTemplateRenderWithHttpInfo($id, $create_me_template_render_request = null)
     {
-        $request = $this->createMeTemplateRenderRequest($id);
+        $request = $this->createMeTemplateRenderRequest($id, $create_me_template_render_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1103,13 +1122,14 @@ class TemplatesApi
      * Render a template&#39;s title + description against a context.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Me\CreateMeTemplateRenderRequest $create_me_template_render_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createMeTemplateRenderAsync($id)
+    public function createMeTemplateRenderAsync($id, $create_me_template_render_request = null)
     {
-        return $this->createMeTemplateRenderAsyncWithHttpInfo($id)
+        return $this->createMeTemplateRenderAsyncWithHttpInfo($id, $create_me_template_render_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1123,14 +1143,15 @@ class TemplatesApi
      * Render a template&#39;s title + description against a context.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Me\CreateMeTemplateRenderRequest $create_me_template_render_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createMeTemplateRenderAsyncWithHttpInfo($id)
+    public function createMeTemplateRenderAsyncWithHttpInfo($id, $create_me_template_render_request = null)
     {
         $returnType = '\Crossly\Model\Me\CreateMeTemplateRenderResponse';
-        $request = $this->createMeTemplateRenderRequest($id);
+        $request = $this->createMeTemplateRenderRequest($id, $create_me_template_render_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1169,11 +1190,12 @@ class TemplatesApi
      * Create request for operation 'createMeTemplateRender'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Me\CreateMeTemplateRenderRequest $create_me_template_render_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createMeTemplateRenderRequest($id)
+    public function createMeTemplateRenderRequest($id, $create_me_template_render_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -1208,12 +1230,18 @@ class TemplatesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_me_template_render_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_me_template_render_request));
+            } else {
+                $httpBody = $create_me_template_render_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1271,7 +1299,7 @@ class TemplatesApi
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Model\Me\CreateMeTemplateShareResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     * @return \Crossly\Model\Common\TokenObject|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
     public function createMeTemplateShare($id)
     {
@@ -1288,7 +1316,7 @@ class TemplatesApi
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Model\Me\CreateMeTemplateShareResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Model\Common\TokenObject|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createMeTemplateShareWithHttpInfo($id)
     {
@@ -1331,14 +1359,14 @@ class TemplatesApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Model\Me\CreateMeTemplateShareResponse' === '\SplFileObject') {
+                    if ('\Crossly\Model\Common\TokenObject' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Model\Me\CreateMeTemplateShareResponse', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\TokenObject', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -1416,7 +1444,7 @@ class TemplatesApi
                     ];
             }
 
-            $returnType = '\Crossly\Model\Me\CreateMeTemplateShareResponse';
+            $returnType = '\Crossly\Model\Common\TokenObject';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -1434,7 +1462,7 @@ class TemplatesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Model\Me\CreateMeTemplateShareResponse',
+                        '\Crossly\Model\Common\TokenObject',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1524,7 +1552,7 @@ class TemplatesApi
      */
     public function createMeTemplateShareAsyncWithHttpInfo($id)
     {
-        $returnType = '\Crossly\Model\Me\CreateMeTemplateShareResponse';
+        $returnType = '\Crossly\Model\Common\TokenObject';
         $request = $this->createMeTemplateShareRequest($id);
 
         return $this->client
@@ -3614,14 +3642,16 @@ class TemplatesApi
      *
      * List the seller&#39;s templates.
      *
+     * @param  string $scope scope (optional)
+     * @param  string $category category (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Me\ListMeTemplatesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listMeTemplates()
+    public function listMeTemplates($scope = null, $category = null)
     {
-        list($response) = $this->listMeTemplatesWithHttpInfo();
+        list($response) = $this->listMeTemplatesWithHttpInfo($scope, $category);
         return $response;
     }
 
@@ -3630,14 +3660,16 @@ class TemplatesApi
      *
      * List the seller&#39;s templates.
      *
+     * @param  string $scope (optional)
+     * @param  string $category (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Me\ListMeTemplatesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listMeTemplatesWithHttpInfo()
+    public function listMeTemplatesWithHttpInfo($scope = null, $category = null)
     {
-        $request = $this->listMeTemplatesRequest();
+        $request = $this->listMeTemplatesRequest($scope, $category);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3842,13 +3874,15 @@ class TemplatesApi
      *
      * List the seller&#39;s templates.
      *
+     * @param  string $scope (optional)
+     * @param  string $category (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listMeTemplatesAsync()
+    public function listMeTemplatesAsync($scope = null, $category = null)
     {
-        return $this->listMeTemplatesAsyncWithHttpInfo()
+        return $this->listMeTemplatesAsyncWithHttpInfo($scope, $category)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3861,14 +3895,16 @@ class TemplatesApi
      *
      * List the seller&#39;s templates.
      *
+     * @param  string $scope (optional)
+     * @param  string $category (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listMeTemplatesAsyncWithHttpInfo()
+    public function listMeTemplatesAsyncWithHttpInfo($scope = null, $category = null)
     {
         $returnType = '\Crossly\Model\Me\ListMeTemplatesResponse';
-        $request = $this->listMeTemplatesRequest();
+        $request = $this->listMeTemplatesRequest($scope, $category);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3906,11 +3942,13 @@ class TemplatesApi
     /**
      * Create request for operation 'listMeTemplates'
      *
+     * @param  string $scope (optional)
+     * @param  string $category (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listMeTemplatesRequest()
+    public function listMeTemplatesRequest($scope = null, $category = null)
     {
 
         $resourcePath = '/v1/me/templates';
@@ -3920,6 +3958,28 @@ class TemplatesApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($scope !== null) {
+            if('form' === 'form' && is_array($scope)) {
+                foreach($scope as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['scope'] = $scope;
+            }
+        }
+        // query params
+        if ($category !== null) {
+            if('form' === 'form' && is_array($category)) {
+                foreach($category as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['category'] = $category;
+            }
+        }
 
 
 
@@ -3991,14 +4051,15 @@ class TemplatesApi
      * Patch a template.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Me\CreateMeTemplateRequest $create_me_template_request create_me_template_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Me\ListMeTemplatesItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateMeTemplate($id)
+    public function updateMeTemplate($id, $create_me_template_request)
     {
-        list($response) = $this->updateMeTemplateWithHttpInfo($id);
+        list($response) = $this->updateMeTemplateWithHttpInfo($id, $create_me_template_request);
         return $response;
     }
 
@@ -4008,14 +4069,15 @@ class TemplatesApi
      * Patch a template.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Me\CreateMeTemplateRequest $create_me_template_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Me\ListMeTemplatesItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateMeTemplateWithHttpInfo($id)
+    public function updateMeTemplateWithHttpInfo($id, $create_me_template_request)
     {
-        $request = $this->updateMeTemplateRequest($id);
+        $request = $this->updateMeTemplateRequest($id, $create_me_template_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4221,13 +4283,14 @@ class TemplatesApi
      * Patch a template.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Me\CreateMeTemplateRequest $create_me_template_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateMeTemplateAsync($id)
+    public function updateMeTemplateAsync($id, $create_me_template_request)
     {
-        return $this->updateMeTemplateAsyncWithHttpInfo($id)
+        return $this->updateMeTemplateAsyncWithHttpInfo($id, $create_me_template_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4241,14 +4304,15 @@ class TemplatesApi
      * Patch a template.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Me\CreateMeTemplateRequest $create_me_template_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateMeTemplateAsyncWithHttpInfo($id)
+    public function updateMeTemplateAsyncWithHttpInfo($id, $create_me_template_request)
     {
         $returnType = '\Crossly\Model\Me\ListMeTemplatesItem';
-        $request = $this->updateMeTemplateRequest($id);
+        $request = $this->updateMeTemplateRequest($id, $create_me_template_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4287,16 +4351,23 @@ class TemplatesApi
      * Create request for operation 'updateMeTemplate'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Me\CreateMeTemplateRequest $create_me_template_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateMeTemplateRequest($id)
+    public function updateMeTemplateRequest($id, $create_me_template_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateMeTemplate'
+            );
+        }
+        // verify the required parameter 'create_me_template_request' is set
+        if ($create_me_template_request === null || (is_array($create_me_template_request) && count($create_me_template_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_me_template_request when calling updateMeTemplate'
             );
         }
 
@@ -4326,12 +4397,18 @@ class TemplatesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_me_template_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_me_template_request));
+            } else {
+                $httpBody = $create_me_template_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

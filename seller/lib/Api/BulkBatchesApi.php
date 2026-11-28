@@ -497,14 +497,15 @@ class BulkBatchesApi
      * Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchIdentifyRequest $create_bulk_batch_identify_request create_bulk_batch_identify_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Bulk\CreateBulkBatchIdentifyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createBulkBatchIdentify($id)
+    public function createBulkBatchIdentify($id, $create_bulk_batch_identify_request = null)
     {
-        list($response) = $this->createBulkBatchIdentifyWithHttpInfo($id);
+        list($response) = $this->createBulkBatchIdentifyWithHttpInfo($id, $create_bulk_batch_identify_request);
         return $response;
     }
 
@@ -514,14 +515,15 @@ class BulkBatchesApi
      * Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchIdentifyRequest $create_bulk_batch_identify_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Bulk\CreateBulkBatchIdentifyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBulkBatchIdentifyWithHttpInfo($id)
+    public function createBulkBatchIdentifyWithHttpInfo($id, $create_bulk_batch_identify_request = null)
     {
-        $request = $this->createBulkBatchIdentifyRequest($id);
+        $request = $this->createBulkBatchIdentifyRequest($id, $create_bulk_batch_identify_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -727,13 +729,14 @@ class BulkBatchesApi
      * Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchIdentifyRequest $create_bulk_batch_identify_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBulkBatchIdentifyAsync($id)
+    public function createBulkBatchIdentifyAsync($id, $create_bulk_batch_identify_request = null)
     {
-        return $this->createBulkBatchIdentifyAsyncWithHttpInfo($id)
+        return $this->createBulkBatchIdentifyAsyncWithHttpInfo($id, $create_bulk_batch_identify_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -747,14 +750,15 @@ class BulkBatchesApi
      * Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchIdentifyRequest $create_bulk_batch_identify_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBulkBatchIdentifyAsyncWithHttpInfo($id)
+    public function createBulkBatchIdentifyAsyncWithHttpInfo($id, $create_bulk_batch_identify_request = null)
     {
         $returnType = '\Crossly\Model\Bulk\CreateBulkBatchIdentifyResponse';
-        $request = $this->createBulkBatchIdentifyRequest($id);
+        $request = $this->createBulkBatchIdentifyRequest($id, $create_bulk_batch_identify_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -793,11 +797,12 @@ class BulkBatchesApi
      * Create request for operation 'createBulkBatchIdentify'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchIdentifyRequest $create_bulk_batch_identify_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBulkBatchIdentifyRequest($id)
+    public function createBulkBatchIdentifyRequest($id, $create_bulk_batch_identify_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -832,12 +837,18 @@ class BulkBatchesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_bulk_batch_identify_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_bulk_batch_identify_request));
+            } else {
+                $httpBody = $create_bulk_batch_identify_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -892,14 +903,15 @@ class BulkBatchesApi
      * Append one item (every photo of it, primary first).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchItemRequest $create_bulk_batch_item_request create_bulk_batch_item_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Bulk\CreateBulkBatchItemResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createBulkBatchItem($id)
+    public function createBulkBatchItem($id, $create_bulk_batch_item_request)
     {
-        list($response) = $this->createBulkBatchItemWithHttpInfo($id);
+        list($response) = $this->createBulkBatchItemWithHttpInfo($id, $create_bulk_batch_item_request);
         return $response;
     }
 
@@ -909,14 +921,15 @@ class BulkBatchesApi
      * Append one item (every photo of it, primary first).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchItemRequest $create_bulk_batch_item_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Bulk\CreateBulkBatchItemResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBulkBatchItemWithHttpInfo($id)
+    public function createBulkBatchItemWithHttpInfo($id, $create_bulk_batch_item_request)
     {
-        $request = $this->createBulkBatchItemRequest($id);
+        $request = $this->createBulkBatchItemRequest($id, $create_bulk_batch_item_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1122,13 +1135,14 @@ class BulkBatchesApi
      * Append one item (every photo of it, primary first).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchItemRequest $create_bulk_batch_item_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBulkBatchItemAsync($id)
+    public function createBulkBatchItemAsync($id, $create_bulk_batch_item_request)
     {
-        return $this->createBulkBatchItemAsyncWithHttpInfo($id)
+        return $this->createBulkBatchItemAsyncWithHttpInfo($id, $create_bulk_batch_item_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1142,14 +1156,15 @@ class BulkBatchesApi
      * Append one item (every photo of it, primary first).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchItemRequest $create_bulk_batch_item_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBulkBatchItemAsyncWithHttpInfo($id)
+    public function createBulkBatchItemAsyncWithHttpInfo($id, $create_bulk_batch_item_request)
     {
         $returnType = '\Crossly\Model\Bulk\CreateBulkBatchItemResponse';
-        $request = $this->createBulkBatchItemRequest($id);
+        $request = $this->createBulkBatchItemRequest($id, $create_bulk_batch_item_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1188,16 +1203,23 @@ class BulkBatchesApi
      * Create request for operation 'createBulkBatchItem'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchItemRequest $create_bulk_batch_item_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBulkBatchItemRequest($id)
+    public function createBulkBatchItemRequest($id, $create_bulk_batch_item_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createBulkBatchItem'
+            );
+        }
+        // verify the required parameter 'create_bulk_batch_item_request' is set
+        if ($create_bulk_batch_item_request === null || (is_array($create_bulk_batch_item_request) && count($create_bulk_batch_item_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_bulk_batch_item_request when calling createBulkBatchItem'
             );
         }
 
@@ -1227,12 +1249,18 @@ class BulkBatchesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_bulk_batch_item_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_bulk_batch_item_request));
+            } else {
+                $httpBody = $create_bulk_batch_item_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1287,14 +1315,15 @@ class BulkBatchesApi
      * Set price/quantity/condition/status on many items.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchItemBulkRequest $create_bulk_batch_item_bulk_request create_bulk_batch_item_bulk_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\UpdatedResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createBulkBatchItemBulk($id)
+    public function createBulkBatchItemBulk($id, $create_bulk_batch_item_bulk_request)
     {
-        list($response) = $this->createBulkBatchItemBulkWithHttpInfo($id);
+        list($response) = $this->createBulkBatchItemBulkWithHttpInfo($id, $create_bulk_batch_item_bulk_request);
         return $response;
     }
 
@@ -1304,14 +1333,15 @@ class BulkBatchesApi
      * Set price/quantity/condition/status on many items.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchItemBulkRequest $create_bulk_batch_item_bulk_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\UpdatedResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBulkBatchItemBulkWithHttpInfo($id)
+    public function createBulkBatchItemBulkWithHttpInfo($id, $create_bulk_batch_item_bulk_request)
     {
-        $request = $this->createBulkBatchItemBulkRequest($id);
+        $request = $this->createBulkBatchItemBulkRequest($id, $create_bulk_batch_item_bulk_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1517,13 +1547,14 @@ class BulkBatchesApi
      * Set price/quantity/condition/status on many items.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchItemBulkRequest $create_bulk_batch_item_bulk_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBulkBatchItemBulkAsync($id)
+    public function createBulkBatchItemBulkAsync($id, $create_bulk_batch_item_bulk_request)
     {
-        return $this->createBulkBatchItemBulkAsyncWithHttpInfo($id)
+        return $this->createBulkBatchItemBulkAsyncWithHttpInfo($id, $create_bulk_batch_item_bulk_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1537,14 +1568,15 @@ class BulkBatchesApi
      * Set price/quantity/condition/status on many items.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchItemBulkRequest $create_bulk_batch_item_bulk_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBulkBatchItemBulkAsyncWithHttpInfo($id)
+    public function createBulkBatchItemBulkAsyncWithHttpInfo($id, $create_bulk_batch_item_bulk_request)
     {
         $returnType = '\Crossly\Model\Common\UpdatedResponse';
-        $request = $this->createBulkBatchItemBulkRequest($id);
+        $request = $this->createBulkBatchItemBulkRequest($id, $create_bulk_batch_item_bulk_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1583,16 +1615,23 @@ class BulkBatchesApi
      * Create request for operation 'createBulkBatchItemBulk'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchItemBulkRequest $create_bulk_batch_item_bulk_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBulkBatchItemBulkRequest($id)
+    public function createBulkBatchItemBulkRequest($id, $create_bulk_batch_item_bulk_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createBulkBatchItemBulk'
+            );
+        }
+        // verify the required parameter 'create_bulk_batch_item_bulk_request' is set
+        if ($create_bulk_batch_item_bulk_request === null || (is_array($create_bulk_batch_item_bulk_request) && count($create_bulk_batch_item_bulk_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_bulk_batch_item_bulk_request when calling createBulkBatchItemBulk'
             );
         }
 
@@ -1622,12 +1661,18 @@ class BulkBatchesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_bulk_batch_item_bulk_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_bulk_batch_item_bulk_request));
+            } else {
+                $httpBody = $create_bulk_batch_item_bulk_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1682,14 +1727,15 @@ class BulkBatchesApi
      * Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchPublishRequest $create_bulk_batch_publish_request create_bulk_batch_publish_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Bulk\CreateBulkBatchPublishResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createBulkBatchPublish($id)
+    public function createBulkBatchPublish($id, $create_bulk_batch_publish_request = null)
     {
-        list($response) = $this->createBulkBatchPublishWithHttpInfo($id);
+        list($response) = $this->createBulkBatchPublishWithHttpInfo($id, $create_bulk_batch_publish_request);
         return $response;
     }
 
@@ -1699,14 +1745,15 @@ class BulkBatchesApi
      * Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchPublishRequest $create_bulk_batch_publish_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Bulk\CreateBulkBatchPublishResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBulkBatchPublishWithHttpInfo($id)
+    public function createBulkBatchPublishWithHttpInfo($id, $create_bulk_batch_publish_request = null)
     {
-        $request = $this->createBulkBatchPublishRequest($id);
+        $request = $this->createBulkBatchPublishRequest($id, $create_bulk_batch_publish_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1912,13 +1959,14 @@ class BulkBatchesApi
      * Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchPublishRequest $create_bulk_batch_publish_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBulkBatchPublishAsync($id)
+    public function createBulkBatchPublishAsync($id, $create_bulk_batch_publish_request = null)
     {
-        return $this->createBulkBatchPublishAsyncWithHttpInfo($id)
+        return $this->createBulkBatchPublishAsyncWithHttpInfo($id, $create_bulk_batch_publish_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1932,14 +1980,15 @@ class BulkBatchesApi
      * Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchPublishRequest $create_bulk_batch_publish_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBulkBatchPublishAsyncWithHttpInfo($id)
+    public function createBulkBatchPublishAsyncWithHttpInfo($id, $create_bulk_batch_publish_request = null)
     {
         $returnType = '\Crossly\Model\Bulk\CreateBulkBatchPublishResponse';
-        $request = $this->createBulkBatchPublishRequest($id);
+        $request = $this->createBulkBatchPublishRequest($id, $create_bulk_batch_publish_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1978,11 +2027,12 @@ class BulkBatchesApi
      * Create request for operation 'createBulkBatchPublish'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\CreateBulkBatchPublishRequest $create_bulk_batch_publish_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBulkBatchPublishRequest($id)
+    public function createBulkBatchPublishRequest($id, $create_bulk_batch_publish_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -2017,12 +2067,18 @@ class BulkBatchesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_bulk_batch_publish_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_bulk_batch_publish_request));
+            } else {
+                $httpBody = $create_bulk_batch_publish_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3661,14 +3717,15 @@ class BulkBatchesApi
      * Change batch settings, or set stage \&quot;identify\&quot; when capture is done.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Bulk\UpdateBulkBatchRequest $update_bulk_batch_request update_bulk_batch_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Bulk\ListBulkBatchesItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateBulkBatch($id)
+    public function updateBulkBatch($id, $update_bulk_batch_request)
     {
-        list($response) = $this->updateBulkBatchWithHttpInfo($id);
+        list($response) = $this->updateBulkBatchWithHttpInfo($id, $update_bulk_batch_request);
         return $response;
     }
 
@@ -3678,14 +3735,15 @@ class BulkBatchesApi
      * Change batch settings, or set stage \&quot;identify\&quot; when capture is done.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\UpdateBulkBatchRequest $update_bulk_batch_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Bulk\ListBulkBatchesItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateBulkBatchWithHttpInfo($id)
+    public function updateBulkBatchWithHttpInfo($id, $update_bulk_batch_request)
     {
-        $request = $this->updateBulkBatchRequest($id);
+        $request = $this->updateBulkBatchRequest($id, $update_bulk_batch_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3891,13 +3949,14 @@ class BulkBatchesApi
      * Change batch settings, or set stage \&quot;identify\&quot; when capture is done.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\UpdateBulkBatchRequest $update_bulk_batch_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBulkBatchAsync($id)
+    public function updateBulkBatchAsync($id, $update_bulk_batch_request)
     {
-        return $this->updateBulkBatchAsyncWithHttpInfo($id)
+        return $this->updateBulkBatchAsyncWithHttpInfo($id, $update_bulk_batch_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3911,14 +3970,15 @@ class BulkBatchesApi
      * Change batch settings, or set stage \&quot;identify\&quot; when capture is done.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\UpdateBulkBatchRequest $update_bulk_batch_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBulkBatchAsyncWithHttpInfo($id)
+    public function updateBulkBatchAsyncWithHttpInfo($id, $update_bulk_batch_request)
     {
         $returnType = '\Crossly\Model\Bulk\ListBulkBatchesItem';
-        $request = $this->updateBulkBatchRequest($id);
+        $request = $this->updateBulkBatchRequest($id, $update_bulk_batch_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3957,16 +4017,23 @@ class BulkBatchesApi
      * Create request for operation 'updateBulkBatch'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\UpdateBulkBatchRequest $update_bulk_batch_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateBulkBatchRequest($id)
+    public function updateBulkBatchRequest($id, $update_bulk_batch_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateBulkBatch'
+            );
+        }
+        // verify the required parameter 'update_bulk_batch_request' is set
+        if ($update_bulk_batch_request === null || (is_array($update_bulk_batch_request) && count($update_bulk_batch_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_bulk_batch_request when calling updateBulkBatch'
             );
         }
 
@@ -3996,12 +4063,18 @@ class BulkBatchesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_bulk_batch_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_bulk_batch_request));
+            } else {
+                $httpBody = $update_bulk_batch_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4056,14 +4129,15 @@ class BulkBatchesApi
      * Correct one item (match, title, price, photos…).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Bulk\UpdateBulkBatchItemRequest $update_bulk_batch_item_request update_bulk_batch_item_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Bulk\CreateBulkBatchItemResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateBulkBatchItem($id)
+    public function updateBulkBatchItem($id, $update_bulk_batch_item_request)
     {
-        list($response) = $this->updateBulkBatchItemWithHttpInfo($id);
+        list($response) = $this->updateBulkBatchItemWithHttpInfo($id, $update_bulk_batch_item_request);
         return $response;
     }
 
@@ -4073,14 +4147,15 @@ class BulkBatchesApi
      * Correct one item (match, title, price, photos…).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\UpdateBulkBatchItemRequest $update_bulk_batch_item_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Bulk\CreateBulkBatchItemResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateBulkBatchItemWithHttpInfo($id)
+    public function updateBulkBatchItemWithHttpInfo($id, $update_bulk_batch_item_request)
     {
-        $request = $this->updateBulkBatchItemRequest($id);
+        $request = $this->updateBulkBatchItemRequest($id, $update_bulk_batch_item_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4286,13 +4361,14 @@ class BulkBatchesApi
      * Correct one item (match, title, price, photos…).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\UpdateBulkBatchItemRequest $update_bulk_batch_item_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBulkBatchItemAsync($id)
+    public function updateBulkBatchItemAsync($id, $update_bulk_batch_item_request)
     {
-        return $this->updateBulkBatchItemAsyncWithHttpInfo($id)
+        return $this->updateBulkBatchItemAsyncWithHttpInfo($id, $update_bulk_batch_item_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4306,14 +4382,15 @@ class BulkBatchesApi
      * Correct one item (match, title, price, photos…).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\UpdateBulkBatchItemRequest $update_bulk_batch_item_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBulkBatchItemAsyncWithHttpInfo($id)
+    public function updateBulkBatchItemAsyncWithHttpInfo($id, $update_bulk_batch_item_request)
     {
         $returnType = '\Crossly\Model\Bulk\CreateBulkBatchItemResponse';
-        $request = $this->updateBulkBatchItemRequest($id);
+        $request = $this->updateBulkBatchItemRequest($id, $update_bulk_batch_item_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4352,16 +4429,23 @@ class BulkBatchesApi
      * Create request for operation 'updateBulkBatchItem'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Bulk\UpdateBulkBatchItemRequest $update_bulk_batch_item_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateBulkBatchItemRequest($id)
+    public function updateBulkBatchItemRequest($id, $update_bulk_batch_item_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateBulkBatchItem'
+            );
+        }
+        // verify the required parameter 'update_bulk_batch_item_request' is set
+        if ($update_bulk_batch_item_request === null || (is_array($update_bulk_batch_item_request) && count($update_bulk_batch_item_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_bulk_batch_item_request when calling updateBulkBatchItem'
             );
         }
 
@@ -4391,12 +4475,18 @@ class BulkBatchesApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_bulk_batch_item_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_bulk_batch_item_request));
+            } else {
+                $httpBody = $update_bulk_batch_item_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

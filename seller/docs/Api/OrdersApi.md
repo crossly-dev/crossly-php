@@ -16,10 +16,12 @@ Method | HTTP request | Description
 [**createOrderDispute()**](OrdersApi.md#createOrderDispute) | **POST** /v1/orders/{id}/dispute | Flag an order as disputed.
 [**createOrderImport()**](OrdersApi.md#createOrderImport) | **POST** /v1/orders/import | Manually (re-)pull one or more connected platforms&#39; order history for a day-window.
 [**createOrderLabel()**](OrdersApi.md#createOrderLabel) | **POST** /v1/orders/{id}/label | Purchase a Crossly Shipping label. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
+[**createOrderLabelPrint()**](OrdersApi.md#createOrderLabelPrint) | **POST** /v1/orders/{id}/label/print | Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
 [**createOrderLabelVoid()**](OrdersApi.md#createOrderLabelVoid) | **POST** /v1/orders/{id}/label/void | Void a Crossly Shipping label and refund it to the shipping wallet.
 [**createOrderLinkListing()**](OrdersApi.md#createOrderLinkListing) | **POST** /v1/orders/{id}/link-listing | Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
 [**createOrderMessage()**](OrdersApi.md#createOrderMessage) | **POST** /v1/orders/{id}/message | Message the order&#39;s buyer on the marketplace.
 [**createOrderOrderChat()**](OrdersApi.md#createOrderOrderChat) | **POST** /v1/orders/{id}/order-chat | Send a message to the order&#39;s buyer chat on the marketplace. Mirrored into the Crossly inbox.
+[**createOrderPackScan()**](OrdersApi.md#createOrderPackScan) | **POST** /v1/orders/{id}/pack-scan | Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.
 [**createOrderPickup()**](OrdersApi.md#createOrderPickup) | **POST** /v1/orders/pickups | Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
 [**createOrderPickupLabel()**](OrdersApi.md#createOrderPickupLabel) | **POST** /v1/orders/{id}/pickup-label | Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 [**createOrderPlatformLabelPackage()**](OrdersApi.md#createOrderPlatformLabelPackage) | **POST** /v1/orders/{id}/platform-label/package | Save the package (weight oz, box inches) the marketplace prices the label from.
@@ -49,6 +51,7 @@ Method | HTTP request | Description
 [**createRentalReleaseDeposit()**](OrdersApi.md#createRentalReleaseDeposit) | **POST** /v1/rentals/{id}/release-deposit | Release the deposit now, without a claim.
 [**createRentalReturned()**](OrdersApi.md#createRentalReturned) | **POST** /v1/rentals/{id}/returned | Mark a rental back with you. You then have 3 days to claim damage before the deposit goes back.
 [**createRentalShipped()**](OrdersApi.md#createRentalShipped) | **POST** /v1/rentals/{id}/shipped | Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
+[**getDeviceScale()**](OrdersApi.md#getDeviceScale) | **GET** /v1/devices/scale | Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
 [**getOrder()**](OrdersApi.md#getOrder) | **GET** /v1/orders/{id} | Get one order, with its sale price, fees, SKU and line items.
 [**getOrderCancelEligibility()**](OrdersApi.md#getOrderCancelEligibility) | **GET** /v1/orders/{id}/cancel-eligibility | Whether this order can be cancelled, and which reason codes the marketplace accepts.
 [**getOrderCount()**](OrdersApi.md#getOrderCount) | **GET** /v1/orders/counts | Tab badge counts by status.
@@ -57,6 +60,7 @@ Method | HTTP request | Description
 [**getOrderLabelPrint()**](OrdersApi.md#getOrderLabelPrint) | **GET** /v1/orders/{id}/label/print | The order&#39;s shipping label as a PDF sized for printing (cropped, upright, fitted).
 [**getOrderOrderChat()**](OrdersApi.md#getOrderOrderChat) | **GET** /v1/orders/{id}/order-chat | The order&#39;s buyer chat thread on the marketplace (separate from listing comments): { orderId, platform, messages: [{ id, sender (buyer|seller|platform), body, sentAt, attachments? }], canSend }, oldest message first.
 [**getOrderPackingSlip()**](OrdersApi.md#getOrderPackingSlip) | **GET** /v1/orders/{id}/packing-slip | Single-order packing slip PDF.
+[**getOrderPickList()**](OrdersApi.md#getOrderPickList) | **GET** /v1/orders/pick-list | The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format&#x3D;pdf for the printable list.
 [**getOrderPlatformLabelOption()**](OrdersApi.md#getOrderPlatformLabelOption) | **GET** /v1/orders/{id}/platform-label/options | What buying a marketplace label offers for this order (weight tiers, mailbox state).
 [**getOrderPlatformLabelPackingSlip()**](OrdersApi.md#getOrderPlatformLabelPackingSlip) | **GET** /v1/orders/{id}/platform-label/packing-slip | A fresh link to the marketplace&#39;s own packing slip PDF.
 [**getOrderPlatformLabelState()**](OrdersApi.md#getOrderPlatformLabelState) | **GET** /v1/orders/{id}/platform-label/state | The marketplace&#39;s shipment for an order (package, label, tracking). Records a label found on it.
@@ -66,10 +70,12 @@ Method | HTTP request | Description
 [**getOrderSalesTax()**](OrdersApi.md#getOrderSalesTax) | **GET** /v1/orders/{id}/sales-tax | Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
 [**getOrderScanForm()**](OrdersApi.md#getOrderScanForm) | **GET** /v1/orders/scan-forms/{id} | One SCAN form; a queued form is re-read from the carrier and its PDF appears once built.
 [**getOrderShipment()**](OrdersApi.md#getOrderShipment) | **GET** /v1/orders/{id}/shipments | List the parcels an order shipped in.
+[**getOrderSuggestedParcel()**](OrdersApi.md#getOrderSuggestedParcel) | **GET** /v1/orders/{id}/suggested-parcel | The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
 [**getOrderWhatnotPackingSlip()**](OrdersApi.md#getOrderWhatnotPackingSlip) | **GET** /v1/orders/{id}/whatnot/packing-slip | A fresh link to Whatnot&#39;s packing slip PDF.
 [**getOrderWhatnotShipment()**](OrdersApi.md#getOrderWhatnotShipment) | **GET** /v1/orders/{id}/whatnot/shipment | Whatnot shipment for an order (package, label, tracking). Records a label found on it.
 [**getRental()**](OrdersApi.md#getRental) | **GET** /v1/rentals/{id} | One rental: its timeline, both sides’ condition photos, payments, extensions and what can be done next.
 [**getRentalCalendar()**](OrdersApi.md#getRentalCalendar) | **GET** /v1/rentals/calendar | Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
+[**getRentalInventory()**](OrdersApi.md#getRentalInventory) | **GET** /v1/rentals/inventory/{inventoryItemId} | An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
 [**listLayaways()**](OrdersApi.md#listLayaways) | **GET** /v1/layaways | Your items on layaway (active and paid off). Do not ship an active one: its order moves to needs_fulfillment when paid in full.
 [**listLiveShipments()**](OrdersApi.md#listLiveShipments) | **GET** /v1/live-shipments | Your show boxes: every buyer’s orders from one live show, to ship together.
 [**listOrderPickupReady()**](OrdersApi.md#listOrderPickupReady) | **GET** /v1/orders/pickup-ready | Orders with a purchased Crossly Shipping label a courier can collect or a SCAN form can cover, grouped by carrier.
@@ -81,6 +87,8 @@ Method | HTTP request | Description
 [**listRentalHistory()**](OrdersApi.md#listRentalHistory) | **GET** /v1/rentals/history | Active rentals and history, filtered by view, status, dates, item or a search.
 [**listRentals()**](OrdersApi.md#listRentals) | **GET** /v1/rentals | Rentals of your items, with the ship-to and the outbound label.
 [**updateOrder()**](OrdersApi.md#updateOrder) | **PATCH** /v1/orders/{id} | Update order (status, notes, tracking).
+[**updateOrderAssignee()**](OrdersApi.md#updateOrderAssignee) | **PATCH** /v1/orders/assignee | Assign many orders to a teammate, round robin across several, or unassign them (null).
+[**updateOrderAssigneeById()**](OrdersApi.md#updateOrderAssigneeById) | **PATCH** /v1/orders/{id}/assignee | Assign one order to a teammate, or unassign it (null).
 
 
 ## `createLiveShipmentLabel()`
@@ -143,7 +151,7 @@ Name | Type | Description  | Notes
 ## `createLiveShipmentShip()`
 
 ```php
-createLiveShipmentShip($id): \Crossly\Model\Live\CreateLiveShipmentShipResponse
+createLiveShipmentShip($id, $create_live_shipment_ship_request): \Crossly\Model\Live\CreateLiveShipmentShipResponse
 ```
 
 Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
@@ -166,9 +174,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_live_shipment_ship_request = new \Crossly\Model\Live\CreateLiveShipmentShipRequest(); // \Crossly\Model\Live\CreateLiveShipmentShipRequest
 
 try {
-    $result = $apiInstance->createLiveShipmentShip($id);
+    $result = $apiInstance->createLiveShipmentShip($id, $create_live_shipment_ship_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createLiveShipmentShip: ', $e->getMessage(), PHP_EOL;
@@ -180,6 +189,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_live_shipment_ship_request** | **\Crossly\Model\Live\CreateLiveShipmentShipRequest**|  |
 
 ### Return type
 
@@ -191,7 +201,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -200,7 +210,7 @@ Name | Type | Description  | Notes
 ## `createOrderBulkDelete()`
 
 ```php
-createOrderBulkDelete(): \Crossly\Model\Order\CreateOrderBulkDeleteResponse
+createOrderBulkDelete($create_order_bulk_delete_request): \Crossly\Model\Order\CreateOrderBulkDeleteResponse
 ```
 
 Bulk soft- or hard-delete orders by id.
@@ -222,9 +232,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_order_bulk_delete_request = new \Crossly\Model\Order\CreateOrderBulkDeleteRequest(); // \Crossly\Model\Order\CreateOrderBulkDeleteRequest
 
 try {
-    $result = $apiInstance->createOrderBulkDelete();
+    $result = $apiInstance->createOrderBulkDelete($create_order_bulk_delete_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderBulkDelete: ', $e->getMessage(), PHP_EOL;
@@ -233,7 +244,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_order_bulk_delete_request** | **\Crossly\Model\Order\CreateOrderBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -245,7 +258,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -254,7 +267,7 @@ This endpoint does not need any parameter.
 ## `createOrderBulkExport()`
 
 ```php
-createOrderBulkExport(): string
+createOrderBulkExport($create_order_bulk_export_request): string
 ```
 
 Bulk export selected orders as CSV.
@@ -276,9 +289,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_order_bulk_export_request = new \Crossly\Model\Order\CreateOrderBulkExportRequest(); // \Crossly\Model\Order\CreateOrderBulkExportRequest
 
 try {
-    $result = $apiInstance->createOrderBulkExport();
+    $result = $apiInstance->createOrderBulkExport($create_order_bulk_export_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderBulkExport: ', $e->getMessage(), PHP_EOL;
@@ -287,7 +301,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_order_bulk_export_request** | **\Crossly\Model\Order\CreateOrderBulkExportRequest**|  |
 
 ### Return type
 
@@ -299,7 +315,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -308,7 +324,7 @@ This endpoint does not need any parameter.
 ## `createOrderBulkMarkDisputed()`
 
 ```php
-createOrderBulkMarkDisputed(): \Crossly\Model\Common\UpdatedResponse
+createOrderBulkMarkDisputed($create_order_bulk_mark_disputed_request): \Crossly\Model\Common\UpdatedResponse
 ```
 
 Bulk mark orders as disputed with a shared reason.
@@ -330,9 +346,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_order_bulk_mark_disputed_request = new \Crossly\Model\Order\CreateOrderBulkMarkDisputedRequest(); // \Crossly\Model\Order\CreateOrderBulkMarkDisputedRequest
 
 try {
-    $result = $apiInstance->createOrderBulkMarkDisputed();
+    $result = $apiInstance->createOrderBulkMarkDisputed($create_order_bulk_mark_disputed_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderBulkMarkDisputed: ', $e->getMessage(), PHP_EOL;
@@ -341,7 +358,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_order_bulk_mark_disputed_request** | **\Crossly\Model\Order\CreateOrderBulkMarkDisputedRequest**|  |
 
 ### Return type
 
@@ -353,7 +372,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -362,7 +381,7 @@ This endpoint does not need any parameter.
 ## `createOrderBulkMarkShipped()`
 
 ```php
-createOrderBulkMarkShipped(): \Crossly\Model\Order\CreateOrderBulkMarkShippedResponse
+createOrderBulkMarkShipped($create_order_bulk_mark_shipped_request): \Crossly\Model\Order\CreateOrderBulkMarkShippedResponse
 ```
 
 Bulk flip status=shipped, clear the reserved-stock marker, and notify each platform.
@@ -384,9 +403,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_order_bulk_mark_shipped_request = new \Crossly\Model\Order\CreateOrderBulkMarkShippedRequest(); // \Crossly\Model\Order\CreateOrderBulkMarkShippedRequest
 
 try {
-    $result = $apiInstance->createOrderBulkMarkShipped();
+    $result = $apiInstance->createOrderBulkMarkShipped($create_order_bulk_mark_shipped_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderBulkMarkShipped: ', $e->getMessage(), PHP_EOL;
@@ -395,7 +415,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_order_bulk_mark_shipped_request** | **\Crossly\Model\Order\CreateOrderBulkMarkShippedRequest**|  |
 
 ### Return type
 
@@ -407,7 +429,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -416,7 +438,7 @@ This endpoint does not need any parameter.
 ## `createOrderBulkPackingSlip()`
 
 ```php
-createOrderBulkPackingSlip(): \SplFileObject
+createOrderBulkPackingSlip($create_order_bulk_export_request): \SplFileObject
 ```
 
 Bulk packing slips PDF.
@@ -438,9 +460,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_order_bulk_export_request = new \Crossly\Model\Order\CreateOrderBulkExportRequest(); // \Crossly\Model\Order\CreateOrderBulkExportRequest
 
 try {
-    $result = $apiInstance->createOrderBulkPackingSlip();
+    $result = $apiInstance->createOrderBulkPackingSlip($create_order_bulk_export_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderBulkPackingSlip: ', $e->getMessage(), PHP_EOL;
@@ -449,7 +472,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_order_bulk_export_request** | **\Crossly\Model\Order\CreateOrderBulkExportRequest**|  |
 
 ### Return type
 
@@ -461,7 +486,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/pdf`, `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -470,7 +495,7 @@ This endpoint does not need any parameter.
 ## `createOrderCancel()`
 
 ```php
-createOrderCancel($id): \Crossly\Model\Order\CreateOrderCancelResponse
+createOrderCancel($id, $create_order_cancel_request): \Crossly\Model\Order\CreateOrderCancelResponse
 ```
 
 Cancel an order before it ships. Crossly-marketplace orders refund the buyer (also needs orders:refund) and restock; crossposted orders go to the marketplace, or fail not_supported_on_platform (recordOnly: true records a cancel made on the marketplace). Fires order.cancelled.
@@ -493,9 +518,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_order_cancel_request = new \Crossly\Model\Order\CreateOrderCancelRequest(); // \Crossly\Model\Order\CreateOrderCancelRequest
 
 try {
-    $result = $apiInstance->createOrderCancel($id);
+    $result = $apiInstance->createOrderCancel($id, $create_order_cancel_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderCancel: ', $e->getMessage(), PHP_EOL;
@@ -507,6 +533,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_order_cancel_request** | **\Crossly\Model\Order\CreateOrderCancelRequest**|  | [optional]
 
 ### Return type
 
@@ -518,7 +545,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -527,7 +554,7 @@ Name | Type | Description  | Notes
 ## `createOrderCorrectTracking()`
 
 ```php
-createOrderCorrectTracking($id): \Crossly\Model\Order\CreateOrderCorrectTrackingResponse
+createOrderCorrectTracking($id, $create_order_correct_tracking_request): \Crossly\Model\Order\CreateOrderCorrectTrackingResponse
 ```
 
 Correct a wrong tracking number the marketplace already holds.
@@ -552,9 +579,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_order_correct_tracking_request = new \Crossly\Model\Order\CreateOrderCorrectTrackingRequest(); // \Crossly\Model\Order\CreateOrderCorrectTrackingRequest
 
 try {
-    $result = $apiInstance->createOrderCorrectTracking($id);
+    $result = $apiInstance->createOrderCorrectTracking($id, $create_order_correct_tracking_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderCorrectTracking: ', $e->getMessage(), PHP_EOL;
@@ -566,6 +594,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_order_correct_tracking_request** | **\Crossly\Model\Order\CreateOrderCorrectTrackingRequest**|  | [optional]
 
 ### Return type
 
@@ -577,7 +606,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -586,7 +615,7 @@ Name | Type | Description  | Notes
 ## `createOrderDispute()`
 
 ```php
-createOrderDispute($id): \Crossly\Model\Order\CreateOrderDisputeResponse
+createOrderDispute($id, $create_order_dispute_request): \Crossly\Model\Order\CreateOrderDisputeResponse
 ```
 
 Flag an order as disputed.
@@ -609,9 +638,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_order_dispute_request = new \Crossly\Model\Order\CreateOrderDisputeRequest(); // \Crossly\Model\Order\CreateOrderDisputeRequest
 
 try {
-    $result = $apiInstance->createOrderDispute($id);
+    $result = $apiInstance->createOrderDispute($id, $create_order_dispute_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderDispute: ', $e->getMessage(), PHP_EOL;
@@ -623,6 +653,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_order_dispute_request** | **\Crossly\Model\Order\CreateOrderDisputeRequest**|  |
 
 ### Return type
 
@@ -634,7 +665,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -643,7 +674,7 @@ Name | Type | Description  | Notes
 ## `createOrderImport()`
 
 ```php
-createOrderImport(): \Crossly\Model\Order\CreateOrderImportResponse
+createOrderImport($create_order_import_request): \Crossly\Model\Order\CreateOrderImportResponse
 ```
 
 Manually (re-)pull one or more connected platforms' order history for a day-window.
@@ -665,9 +696,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_order_import_request = new \Crossly\Model\Order\CreateOrderImportRequest(); // \Crossly\Model\Order\CreateOrderImportRequest
 
 try {
-    $result = $apiInstance->createOrderImport();
+    $result = $apiInstance->createOrderImport($create_order_import_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderImport: ', $e->getMessage(), PHP_EOL;
@@ -676,7 +708,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_order_import_request** | **\Crossly\Model\Order\CreateOrderImportRequest**|  |
 
 ### Return type
 
@@ -688,7 +722,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -697,7 +731,7 @@ This endpoint does not need any parameter.
 ## `createOrderLabel()`
 
 ```php
-createOrderLabel($id): \Crossly\Model\Order\CreateOrderLabelResponse
+createOrderLabel($id, $create_order_label_request): \Crossly\Model\Order\CreateOrderLabelResponse
 ```
 
 Purchase a Crossly Shipping label. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
@@ -720,9 +754,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_order_label_request = new \Crossly\Model\Order\CreateOrderLabelRequest(); // \Crossly\Model\Order\CreateOrderLabelRequest
 
 try {
-    $result = $apiInstance->createOrderLabel($id);
+    $result = $apiInstance->createOrderLabel($id, $create_order_label_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderLabel: ', $e->getMessage(), PHP_EOL;
@@ -734,6 +769,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_order_label_request** | **\Crossly\Model\Order\CreateOrderLabelRequest**|  |
 
 ### Return type
 
@@ -745,7 +781,66 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createOrderLabelPrint()`
+
+```php
+createOrderLabelPrint($id, $create_order_label_print_request): \Crossly\Model\Order\CreateOrderLabelPrintResponse
+```
+
+Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\OrdersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$create_order_label_print_request = new \Crossly\Model\Order\CreateOrderLabelPrintRequest(); // \Crossly\Model\Order\CreateOrderLabelPrintRequest
+
+try {
+    $result = $apiInstance->createOrderLabelPrint($id, $create_order_label_print_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling OrdersApi->createOrderLabelPrint: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **create_order_label_print_request** | **\Crossly\Model\Order\CreateOrderLabelPrintRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Order\CreateOrderLabelPrintResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -813,7 +908,7 @@ Name | Type | Description  | Notes
 ## `createOrderLinkListing()`
 
 ```php
-createOrderLinkListing($id): \Crossly\Model\Order\CreateOrderLinkListingResponse
+createOrderLinkListing($id, $create_order_link_listing_request): \Crossly\Model\Order\CreateOrderLinkListingResponse
 ```
 
 Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
@@ -838,9 +933,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_order_link_listing_request = new \Crossly\Model\Order\CreateOrderLinkListingRequest(); // \Crossly\Model\Order\CreateOrderLinkListingRequest
 
 try {
-    $result = $apiInstance->createOrderLinkListing($id);
+    $result = $apiInstance->createOrderLinkListing($id, $create_order_link_listing_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderLinkListing: ', $e->getMessage(), PHP_EOL;
@@ -852,6 +948,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_order_link_listing_request** | **\Crossly\Model\Order\CreateOrderLinkListingRequest**|  |
 
 ### Return type
 
@@ -863,7 +960,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -872,7 +969,7 @@ Name | Type | Description  | Notes
 ## `createOrderMessage()`
 
 ```php
-createOrderMessage($id): \Crossly\Model\Order\CreateOrderMessageResponse
+createOrderMessage($id, $create_order_message_request): \Crossly\Model\Order\CreateOrderMessageResponse
 ```
 
 Message the order's buyer on the marketplace.
@@ -895,9 +992,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_order_message_request = new \Crossly\Model\Order\CreateOrderMessageRequest(); // \Crossly\Model\Order\CreateOrderMessageRequest
 
 try {
-    $result = $apiInstance->createOrderMessage($id);
+    $result = $apiInstance->createOrderMessage($id, $create_order_message_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderMessage: ', $e->getMessage(), PHP_EOL;
@@ -909,6 +1007,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_order_message_request** | **\Crossly\Model\Order\CreateOrderMessageRequest**|  |
 
 ### Return type
 
@@ -920,7 +1019,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -985,10 +1084,69 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `createOrderPackScan()`
+
+```php
+createOrderPackScan($id, $create_order_pack_scan_request): \Crossly\Model\Order\CreateOrderPackScanResponse
+```
+
+Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\OrdersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$create_order_pack_scan_request = new \Crossly\Model\Order\CreateOrderPackScanRequest(); // \Crossly\Model\Order\CreateOrderPackScanRequest
+
+try {
+    $result = $apiInstance->createOrderPackScan($id, $create_order_pack_scan_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling OrdersApi->createOrderPackScan: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **create_order_pack_scan_request** | **\Crossly\Model\Order\CreateOrderPackScanRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Order\CreateOrderPackScanResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `createOrderPickup()`
 
 ```php
-createOrderPickup(): \Crossly\Model\Order\CreateOrderPickupResponse
+createOrderPickup($create_order_pickup_request): \Crossly\Model\Order\CreateOrderPickupResponse
 ```
 
 Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
@@ -1010,9 +1168,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_order_pickup_request = new \Crossly\Model\Order\CreateOrderPickupRequest(); // \Crossly\Model\Order\CreateOrderPickupRequest
 
 try {
-    $result = $apiInstance->createOrderPickup();
+    $result = $apiInstance->createOrderPickup($create_order_pickup_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderPickup: ', $e->getMessage(), PHP_EOL;
@@ -1021,7 +1180,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_order_pickup_request** | **\Crossly\Model\Order\CreateOrderPickupRequest**|  |
 
 ### Return type
 
@@ -1033,7 +1194,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1042,7 +1203,7 @@ This endpoint does not need any parameter.
 ## `createOrderPickupLabel()`
 
 ```php
-createOrderPickupLabel($id): \Crossly\Model\Order\CreateOrderPickupLabelResponse
+createOrderPickupLabel($id, $create_order_pickup_label_request): \Crossly\Model\Order\CreateOrderPickupLabelResponse
 ```
 
 Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
@@ -1065,9 +1226,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_order_pickup_label_request = new \Crossly\Model\Order\CreateOrderPickupLabelRequest(); // \Crossly\Model\Order\CreateOrderPickupLabelRequest
 
 try {
-    $result = $apiInstance->createOrderPickupLabel($id);
+    $result = $apiInstance->createOrderPickupLabel($id, $create_order_pickup_label_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderPickupLabel: ', $e->getMessage(), PHP_EOL;
@@ -1079,6 +1241,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_order_pickup_label_request** | **\Crossly\Model\Order\CreateOrderPickupLabelRequest**|  | [optional]
 
 ### Return type
 
@@ -1090,7 +1253,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1441,7 +1604,7 @@ Name | Type | Description  | Notes
 ## `createOrderRate()`
 
 ```php
-createOrderRate($id): \Crossly\Model\Order\CreateOrderRateResponse
+createOrderRate($id, $create_order_rate_request): \Crossly\Model\Order\CreateOrderRateResponse
 ```
 
 Crossly Shipping rate quote for an order.
@@ -1464,9 +1627,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_order_rate_request = new \Crossly\Model\Order\CreateOrderRateRequest(); // \Crossly\Model\Order\CreateOrderRateRequest
 
 try {
-    $result = $apiInstance->createOrderRate($id);
+    $result = $apiInstance->createOrderRate($id, $create_order_rate_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderRate: ', $e->getMessage(), PHP_EOL;
@@ -1478,6 +1642,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_order_rate_request** | **\Crossly\Model\Order\CreateOrderRateRequest**|  |
 
 ### Return type
 
@@ -1489,7 +1654,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1498,7 +1663,7 @@ Name | Type | Description  | Notes
 ## `createOrderRefund()`
 
 ```php
-createOrderRefund($id): \Crossly\Model\Order\CreateOrderRefundResponse
+createOrderRefund($id, $create_order_refund_request): \Crossly\Model\Order\CreateOrderRefundResponse
 ```
 
 DEPRECATED: use POST /v1/orders/{id}/refunds. Full or partial refund (amount in dollars). Same idempotency and cap as /refunds: the same request twice refunds once (Idempotency-Key, else the body), never past what the buyer paid.
@@ -1521,9 +1686,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_order_refund_request = new \Crossly\Model\Order\CreateOrderRefundRequest(); // \Crossly\Model\Order\CreateOrderRefundRequest
 
 try {
-    $result = $apiInstance->createOrderRefund($id);
+    $result = $apiInstance->createOrderRefund($id, $create_order_refund_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderRefund: ', $e->getMessage(), PHP_EOL;
@@ -1535,6 +1701,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_order_refund_request** | **\Crossly\Model\Order\CreateOrderRefundRequest**|  | [optional]
 
 ### Return type
 
@@ -1546,7 +1713,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1555,7 +1722,7 @@ Name | Type | Description  | Notes
 ## `createOrderRefundById()`
 
 ```php
-createOrderRefundById($id): \Crossly\Model\Order\CreateOrderRefundByIdResponse
+createOrderRefundById($id, $create_order_refund_by_id_request): \Crossly\Model\Order\CreateOrderRefundByIdResponse
 ```
 
 Refund an order, in full or in part. `amount` is dollars; omit it for everything left (or the line items' value). Crossly-marketplace orders refund the buyer's card; crossposted orders refund through the marketplace, or fail not_supported_on_platform. Never refunds past the order (refund_exceeds_remaining). The same request twice refunds once: send an Idempotency-Key (without one, the body is the key). A partial refund keeps the order's status. What the platform takes (full/partial, its own reason keys, a comment) is GET /v1/orders/{id}/refund-options; a request outside it fails partial_refund_unsupported, invalid_refund_reason or refund_exceeds_item_amount. Fires order.refunded.
@@ -1578,9 +1745,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_order_refund_by_id_request = new \Crossly\Model\Order\CreateOrderRefundByIdRequest(); // \Crossly\Model\Order\CreateOrderRefundByIdRequest
 
 try {
-    $result = $apiInstance->createOrderRefundById($id);
+    $result = $apiInstance->createOrderRefundById($id, $create_order_refund_by_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderRefundById: ', $e->getMessage(), PHP_EOL;
@@ -1592,6 +1760,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_order_refund_by_id_request** | **\Crossly\Model\Order\CreateOrderRefundByIdRequest**|  | [optional]
 
 ### Return type
 
@@ -1603,7 +1772,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1612,7 +1781,7 @@ Name | Type | Description  | Notes
 ## `createOrderRefundResolve()`
 
 ```php
-createOrderRefundResolve($id, $refund_id): \Crossly\Model\Order\ListOrderRefundsItem
+createOrderRefundResolve($id, $refund_id, $create_order_refund_resolve_request): \Crossly\Model\Order\ListOrderRefundsItem
 ```
 
 Settle an `unverified` refund (one Crossly could not confirm with the marketplace after its request was interrupted) once you have checked the marketplace: succeeded (with the amount actually refunded, dollars) or failed (nothing moved; the same Idempotency-Key can then try again). Crossly-marketplace refunds are confirmed by support instead.
@@ -1636,9 +1805,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
 );
 $id = 'id_example'; // string
 $refund_id = 'refund_id_example'; // string
+$create_order_refund_resolve_request = new \Crossly\Model\Order\CreateOrderRefundResolveRequest(); // \Crossly\Model\Order\CreateOrderRefundResolveRequest
 
 try {
-    $result = $apiInstance->createOrderRefundResolve($id, $refund_id);
+    $result = $apiInstance->createOrderRefundResolve($id, $refund_id, $create_order_refund_resolve_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderRefundResolve: ', $e->getMessage(), PHP_EOL;
@@ -1651,6 +1821,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
  **refund_id** | **string**|  |
+ **create_order_refund_resolve_request** | **\Crossly\Model\Order\CreateOrderRefundResolveRequest**|  | [optional]
 
 ### Return type
 
@@ -1662,7 +1833,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1671,7 +1842,7 @@ Name | Type | Description  | Notes
 ## `createOrderScanForm()`
 
 ```php
-createOrderScanForm(): \Crossly\Model\Order\CreateOrderScanFormResponse
+createOrderScanForm($create_order_scan_form_request): \Crossly\Model\Order\CreateOrderScanFormResponse
 ```
 
 Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet.
@@ -1693,9 +1864,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_order_scan_form_request = new \Crossly\Model\Order\CreateOrderScanFormRequest(); // \Crossly\Model\Order\CreateOrderScanFormRequest
 
 try {
-    $result = $apiInstance->createOrderScanForm();
+    $result = $apiInstance->createOrderScanForm($create_order_scan_form_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderScanForm: ', $e->getMessage(), PHP_EOL;
@@ -1704,7 +1876,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_order_scan_form_request** | **\Crossly\Model\Order\CreateOrderScanFormRequest**|  | [optional]
 
 ### Return type
 
@@ -1716,7 +1890,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1725,7 +1899,7 @@ This endpoint does not need any parameter.
 ## `createOrderTracking()`
 
 ```php
-createOrderTracking($id): \Crossly\Model\Order\CreateOrderTrackingResponse
+createOrderTracking($id, $create_order_tracking_request): \Crossly\Model\Order\CreateOrderTrackingResponse
 ```
 
 Submit tracking number + carrier and notify the platform.
@@ -1748,9 +1922,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_order_tracking_request = new \Crossly\Model\Order\CreateOrderTrackingRequest(); // \Crossly\Model\Order\CreateOrderTrackingRequest
 
 try {
-    $result = $apiInstance->createOrderTracking($id);
+    $result = $apiInstance->createOrderTracking($id, $create_order_tracking_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderTracking: ', $e->getMessage(), PHP_EOL;
@@ -1762,6 +1937,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_order_tracking_request** | **\Crossly\Model\Order\CreateOrderTrackingRequest**|  |
 
 ### Return type
 
@@ -1773,7 +1949,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1782,7 +1958,7 @@ Name | Type | Description  | Notes
 ## `createOrderWhatnotLabel()`
 
 ```php
-createOrderWhatnotLabel($id): \Crossly\Model\Order\CreateOrderWhatnotLabelResponse
+createOrderWhatnotLabel($id, $create_order_whatnot_label_request): \Crossly\Model\Order\CreateOrderWhatnotLabelResponse
 ```
 
 Generate the Whatnot shipping label and record it on the order.
@@ -1805,9 +1981,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_order_whatnot_label_request = new \Crossly\Model\Order\CreateOrderWhatnotLabelRequest(); // \Crossly\Model\Order\CreateOrderWhatnotLabelRequest
 
 try {
-    $result = $apiInstance->createOrderWhatnotLabel($id);
+    $result = $apiInstance->createOrderWhatnotLabel($id, $create_order_whatnot_label_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderWhatnotLabel: ', $e->getMessage(), PHP_EOL;
@@ -1819,6 +1996,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_order_whatnot_label_request** | **\Crossly\Model\Order\CreateOrderWhatnotLabelRequest**|  | [optional]
 
 ### Return type
 
@@ -1830,7 +2008,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1839,7 +2017,7 @@ Name | Type | Description  | Notes
 ## `createOrderWhatnotPackage()`
 
 ```php
-createOrderWhatnotPackage($id): \Crossly\Model\Order\GetOrderWhatnotShipmentResponse
+createOrderWhatnotPackage($id, $create_order_whatnot_package_request): \Crossly\Model\Order\GetOrderWhatnotShipmentResponse
 ```
 
 Save a Whatnot shipment package (weight oz, box inches).
@@ -1862,9 +2040,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_order_whatnot_package_request = new \Crossly\Model\Order\CreateOrderWhatnotPackageRequest(); // \Crossly\Model\Order\CreateOrderWhatnotPackageRequest
 
 try {
-    $result = $apiInstance->createOrderWhatnotPackage($id);
+    $result = $apiInstance->createOrderWhatnotPackage($id, $create_order_whatnot_package_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderWhatnotPackage: ', $e->getMessage(), PHP_EOL;
@@ -1876,6 +2055,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_order_whatnot_package_request** | **\Crossly\Model\Order\CreateOrderWhatnotPackageRequest**|  |
 
 ### Return type
 
@@ -1887,7 +2067,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1896,7 +2076,7 @@ Name | Type | Description  | Notes
 ## `createOrderWhatnotPackageQuote()`
 
 ```php
-createOrderWhatnotPackageQuote($id): \Crossly\Model\Order\CreateOrderWhatnotPackageQuoteResponse
+createOrderWhatnotPackageQuote($id, $create_order_whatnot_package_request): \Crossly\Model\Order\CreateOrderWhatnotPackageQuoteResponse
 ```
 
 Quote what a Whatnot package change costs (cents).
@@ -1919,9 +2099,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_order_whatnot_package_request = new \Crossly\Model\Order\CreateOrderWhatnotPackageRequest(); // \Crossly\Model\Order\CreateOrderWhatnotPackageRequest
 
 try {
-    $result = $apiInstance->createOrderWhatnotPackageQuote($id);
+    $result = $apiInstance->createOrderWhatnotPackageQuote($id, $create_order_whatnot_package_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createOrderWhatnotPackageQuote: ', $e->getMessage(), PHP_EOL;
@@ -1933,6 +2114,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_order_whatnot_package_request** | **\Crossly\Model\Order\CreateOrderWhatnotPackageRequest**|  |
 
 ### Return type
 
@@ -1944,7 +2126,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2067,7 +2249,7 @@ Name | Type | Description  | Notes
 ## `createRentalClaim()`
 
 ```php
-createRentalClaim($id): \Crossly\Model\Common\RentalResponse
+createRentalClaim($id, $create_rental_claim_request): \Crossly\Model\Common\RentalResponse
 ```
 
 Claim part or all of the deposit (cents, a note, photo URLs): within 3 days of the return, or 14 days after the end if it never came back.
@@ -2090,9 +2272,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_rental_claim_request = new \Crossly\Model\Rental\CreateRentalClaimRequest(); // \Crossly\Model\Rental\CreateRentalClaimRequest
 
 try {
-    $result = $apiInstance->createRentalClaim($id);
+    $result = $apiInstance->createRentalClaim($id, $create_rental_claim_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createRentalClaim: ', $e->getMessage(), PHP_EOL;
@@ -2104,6 +2287,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_rental_claim_request** | **\Crossly\Model\Rental\CreateRentalClaimRequest**|  |
 
 ### Return type
 
@@ -2115,7 +2299,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2238,7 +2422,7 @@ Name | Type | Description  | Notes
 ## `createRentalExtensionDecide()`
 
 ```php
-createRentalExtensionDecide($id, $extension_id): \Crossly\Model\Rental\CreateRentalExtensionDecideResponse
+createRentalExtensionDecide($id, $extension_id, $create_rental_extension_decide_request): \Crossly\Model\Rental\CreateRentalExtensionDecideResponse
 ```
 
 Approve or decline a renter’s request for more days.
@@ -2262,9 +2446,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
 );
 $id = 'id_example'; // string
 $extension_id = 'extension_id_example'; // string
+$create_rental_extension_decide_request = new \Crossly\Model\Rental\CreateRentalExtensionDecideRequest(); // \Crossly\Model\Rental\CreateRentalExtensionDecideRequest
 
 try {
-    $result = $apiInstance->createRentalExtensionDecide($id, $extension_id);
+    $result = $apiInstance->createRentalExtensionDecide($id, $extension_id, $create_rental_extension_decide_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createRentalExtensionDecide: ', $e->getMessage(), PHP_EOL;
@@ -2277,6 +2462,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
  **extension_id** | **string**|  |
+ **create_rental_extension_decide_request** | **\Crossly\Model\Rental\CreateRentalExtensionDecideRequest**|  |
 
 ### Return type
 
@@ -2288,7 +2474,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2297,7 +2483,7 @@ Name | Type | Description  | Notes
 ## `createRentalInspect()`
 
 ```php
-createRentalInspect($id): \Crossly\Model\Common\RentalResponse
+createRentalInspect($id, $create_rental_inspect_request): \Crossly\Model\Common\RentalResponse
 ```
 
 Record the return inspection: the checklist, photos, and optionally release the deposit.
@@ -2320,9 +2506,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_rental_inspect_request = new \Crossly\Model\Rental\CreateRentalInspectRequest(); // \Crossly\Model\Rental\CreateRentalInspectRequest
 
 try {
-    $result = $apiInstance->createRentalInspect($id);
+    $result = $apiInstance->createRentalInspect($id, $create_rental_inspect_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createRentalInspect: ', $e->getMessage(), PHP_EOL;
@@ -2334,6 +2521,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_rental_inspect_request** | **\Crossly\Model\Rental\CreateRentalInspectRequest**|  | [optional]
 
 ### Return type
 
@@ -2345,7 +2533,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2582,7 +2770,7 @@ Name | Type | Description  | Notes
 ## `createRentalShipped()`
 
 ```php
-createRentalShipped($id): \Crossly\Model\Common\RentalResponse
+createRentalShipped($id, $create_rental_shipped_request): \Crossly\Model\Common\RentalResponse
 ```
 
 Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
@@ -2605,9 +2793,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$create_rental_shipped_request = new \Crossly\Model\Rental\CreateRentalShippedRequest(); // \Crossly\Model\Rental\CreateRentalShippedRequest
 
 try {
-    $result = $apiInstance->createRentalShipped($id);
+    $result = $apiInstance->createRentalShipped($id, $create_rental_shipped_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->createRentalShipped: ', $e->getMessage(), PHP_EOL;
@@ -2619,10 +2808,70 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_rental_shipped_request** | **\Crossly\Model\Rental\CreateRentalShippedRequest**|  | [optional]
 
 ### Return type
 
 **\Crossly\Model\Common\RentalResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getDeviceScale()`
+
+```php
+getDeviceScale($agent_id, $timeout_ms): \Crossly\Model\Device\GetDeviceScaleResponse
+```
+
+Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\OrdersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$agent_id = 'agent_id_example'; // string
+$timeout_ms = 56; // int
+
+try {
+    $result = $apiInstance->getDeviceScale($agent_id, $timeout_ms);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling OrdersApi->getDeviceScale: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **agent_id** | **string**|  | [optional]
+ **timeout_ms** | **int**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Device\GetDeviceScaleResponse**
 
 ### Authorization
 
@@ -2644,7 +2893,7 @@ getOrder($id): \Crossly\Model\Order\GetOrderResponse
 
 Get one order, with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
 
 ### Example
 
@@ -3097,6 +3346,67 @@ Name | Type | Description  | Notes
 
 - **Content-Type**: Not defined
 - **Accept**: `application/pdf`, `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getOrderPickList()`
+
+```php
+getOrderPickList($order_ids, $format, $storefront_id): \Crossly\Model\Order\GetOrderPickListResponse
+```
+
+The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format=pdf for the printable list.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\OrdersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$order_ids = 'order_ids_example'; // string
+$format = 'format_example'; // string
+$storefront_id = 'storefront_id_example'; // string
+
+try {
+    $result = $apiInstance->getOrderPickList($order_ids, $format, $storefront_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling OrdersApi->getOrderPickList: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **order_ids** | **string**|  | [optional]
+ **format** | **string**|  | [optional]
+ **storefront_id** | **string**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Order\GetOrderPickListResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
@@ -3616,6 +3926,63 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `getOrderSuggestedParcel()`
+
+```php
+getOrderSuggestedParcel($id): \Crossly\Model\Order\GetOrderSuggestedParcelResponse
+```
+
+The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\OrdersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->getOrderSuggestedParcel($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling OrdersApi->getOrderSuggestedParcel: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Order\GetOrderSuggestedParcelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `getOrderWhatnotPackingSlip()`
 
 ```php
@@ -3790,7 +4157,7 @@ Name | Type | Description  | Notes
 ## `getRentalCalendar()`
 
 ```php
-getRentalCalendar(): \Crossly\Model\Rental\GetRentalCalendarResponse
+getRentalCalendar($from, $to, $platform_listing_id): \Crossly\Model\Rental\GetRentalCalendarResponse
 ```
 
 Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
@@ -3812,9 +4179,12 @@ $apiInstance = new Crossly\Api\OrdersApi(
     new GuzzleHttp\Client(),
     $config
 );
+$from = 'from_example'; // string
+$to = 'to_example'; // string
+$platform_listing_id = 'platform_listing_id_example'; // string
 
 try {
-    $result = $apiInstance->getRentalCalendar();
+    $result = $apiInstance->getRentalCalendar($from, $to, $platform_listing_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->getRentalCalendar: ', $e->getMessage(), PHP_EOL;
@@ -3823,11 +4193,72 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **string**|  |
+ **to** | **string**|  |
+ **platform_listing_id** | **string**|  | [optional]
 
 ### Return type
 
 **\Crossly\Model\Rental\GetRentalCalendarResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getRentalInventory()`
+
+```php
+getRentalInventory($inventory_item_id): \Crossly\Model\Rental\GetRentalInventoryResponse
+```
+
+An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\OrdersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$inventory_item_id = 'inventory_item_id_example'; // string
+
+try {
+    $result = $apiInstance->getRentalInventory($inventory_item_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling OrdersApi->getRentalInventory: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventory_item_id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Rental\GetRentalInventoryResponse**
 
 ### Authorization
 
@@ -3898,7 +4329,7 @@ This endpoint does not need any parameter.
 ## `listLiveShipments()`
 
 ```php
-listLiveShipments(): \Crossly\Model\Live\ListLiveShipmentsResponse
+listLiveShipments($stream_id, $status): \Crossly\Model\Live\ListLiveShipmentsResponse
 ```
 
 Your show boxes: every buyer’s orders from one live show, to ship together.
@@ -3920,9 +4351,11 @@ $apiInstance = new Crossly\Api\OrdersApi(
     new GuzzleHttp\Client(),
     $config
 );
+$stream_id = 'stream_id_example'; // string
+$status = 'status_example'; // string
 
 try {
-    $result = $apiInstance->listLiveShipments();
+    $result = $apiInstance->listLiveShipments($stream_id, $status);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->listLiveShipments: ', $e->getMessage(), PHP_EOL;
@@ -3931,7 +4364,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **stream_id** | **string**|  | [optional]
+ **status** | **string**|  | [optional]
 
 ### Return type
 
@@ -4230,12 +4666,12 @@ Name | Type | Description  | Notes
 ## `listOrders()`
 
 ```php
-listOrders($page, $limit, $status, $platform, $channel, $details, $unlinked, $updated_since): \Crossly\Model\Order\ListOrdersResponse
+listOrders($page, $limit, $status, $platform, $channel, $details, $unlinked, $order_number, $updated_since, $assignee): \Crossly\Model\Order\ListOrdersResponse
 ```
 
 List orders, each with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
 
 ### Example
 
@@ -4261,10 +4697,12 @@ $platform = 'platform_example'; // string
 $channel = 'channel_example'; // string | Only orders sold through this business channel (e.g. wholesale).
 $details = 'details_example'; // string | pending = only orders whose sale details (price, buyer) have not loaded yet.
 $unlinked = 'unlinked_example'; // string | 1 or true = only orders whose sale is not linked to any listing (an orphan sale).
+$order_number = 'order_number_example'; // string | Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId).
 $updated_since = new \DateTime("2013-10-20T19:20:30+01:00"); // \DateTime | Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes.
+$assignee = 'assignee_example'; // string | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
 
 try {
-    $result = $apiInstance->listOrders($page, $limit, $status, $platform, $channel, $details, $unlinked, $updated_since);
+    $result = $apiInstance->listOrders($page, $limit, $status, $platform, $channel, $details, $unlinked, $order_number, $updated_since, $assignee);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->listOrders: ', $e->getMessage(), PHP_EOL;
@@ -4282,7 +4720,9 @@ Name | Type | Description  | Notes
  **channel** | **string**| Only orders sold through this business channel (e.g. wholesale). | [optional]
  **details** | **string**| pending &#x3D; only orders whose sale details (price, buyer) have not loaded yet. | [optional]
  **unlinked** | **string**| 1 or true &#x3D; only orders whose sale is not linked to any listing (an orphan sale). | [optional]
+ **order_number** | **string**| Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). | [optional]
  **updated_since** | **\DateTime**| Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. | [optional]
+ **assignee** | **string**| Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional]
 
 ### Return type
 
@@ -4303,7 +4743,7 @@ Name | Type | Description  | Notes
 ## `listRentalHistory()`
 
 ```php
-listRentalHistory(): \Crossly\Model\Rental\ListRentalHistoryResponse
+listRentalHistory($view, $status, $q, $from, $to, $platform_listing_id, $limit, $offset): \Crossly\Model\Rental\ListRentalHistoryResponse
 ```
 
 Active rentals and history, filtered by view, status, dates, item or a search.
@@ -4325,9 +4765,17 @@ $apiInstance = new Crossly\Api\OrdersApi(
     new GuzzleHttp\Client(),
     $config
 );
+$view = 'view_example'; // string
+$status = array('status_example'); // string[]
+$q = 'q_example'; // string
+$from = 'from_example'; // string
+$to = 'to_example'; // string
+$platform_listing_id = 'platform_listing_id_example'; // string
+$limit = 3.4; // float
+$offset = 3.4; // float
 
 try {
-    $result = $apiInstance->listRentalHistory();
+    $result = $apiInstance->listRentalHistory($view, $status, $q, $from, $to, $platform_listing_id, $limit, $offset);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->listRentalHistory: ', $e->getMessage(), PHP_EOL;
@@ -4336,7 +4784,16 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **view** | **string**|  | [optional]
+ **status** | [**string[]**](../Model/string.md)|  | [optional]
+ **q** | **string**|  | [optional]
+ **from** | **string**|  | [optional]
+ **to** | **string**|  | [optional]
+ **platform_listing_id** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **offset** | **float**|  | [optional]
 
 ### Return type
 
@@ -4411,7 +4868,7 @@ This endpoint does not need any parameter.
 ## `updateOrder()`
 
 ```php
-updateOrder($id): \Crossly\Model\Order\UpdateOrderResponse
+updateOrder($id, $update_order_request): \Crossly\Model\Order\UpdateOrderResponse
 ```
 
 Update order (status, notes, tracking).
@@ -4434,9 +4891,10 @@ $apiInstance = new Crossly\Api\OrdersApi(
     $config
 );
 $id = 'id_example'; // string
+$update_order_request = new \Crossly\Model\Order\UpdateOrderRequest(); // \Crossly\Model\Order\UpdateOrderRequest
 
 try {
-    $result = $apiInstance->updateOrder($id);
+    $result = $apiInstance->updateOrder($id, $update_order_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->updateOrder: ', $e->getMessage(), PHP_EOL;
@@ -4448,10 +4906,122 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_order_request** | **\Crossly\Model\Order\UpdateOrderRequest**|  |
 
 ### Return type
 
 **\Crossly\Model\Order\UpdateOrderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateOrderAssignee()`
+
+```php
+updateOrderAssignee(): \Crossly\Model\Order\UpdateOrderAssigneeResponse
+```
+
+Assign many orders to a teammate, round robin across several, or unassign them (null).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\OrdersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->updateOrderAssignee();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling OrdersApi->updateOrderAssignee: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Order\UpdateOrderAssigneeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateOrderAssigneeById()`
+
+```php
+updateOrderAssigneeById($id): \Crossly\Model\Order\UpdateOrderAssigneeByIdResponse
+```
+
+Assign one order to a teammate, or unassign it (null).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\OrdersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->updateOrderAssigneeById($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling OrdersApi->updateOrderAssigneeById: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Order\UpdateOrderAssigneeByIdResponse**
 
 ### Authorization
 

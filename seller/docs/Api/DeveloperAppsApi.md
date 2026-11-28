@@ -4,6 +4,7 @@ All URIs are relative to https://crossly.net/api.
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**createDeveloperApp()**](DeveloperAppsApi.md#createDeveloperApp) | **POST** /v1/developer/apps | Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
 [**createDeveloperAppCertificationSubmit()**](DeveloperAppsApi.md#createDeveloperAppCertificationSubmit) | **POST** /v1/developer/apps/{appId}/certification/submit | Send the application to Crossly review. Needs a passing conformance run on this client version and report-menu evidence.
 [**createDeveloperAppCertificationWithdraw()**](DeveloperAppsApi.md#createDeveloperAppCertificationWithdraw) | **POST** /v1/developer/apps/{appId}/certification/withdraw | Take the application out of review to edit it.
 [**createDeveloperAppClientVersion()**](DeveloperAppsApi.md#createDeveloperAppClientVersion) | **POST** /v1/developer/apps/{appId}/client-versions | Register a new release of your certified client and start its conformance run. A pass on the same major version carries the certification automatically; a new major version goes to Crossly review; a failure keeps your previous certified version.
@@ -13,6 +14,7 @@ Method | HTTP request | Description
 [**createDeveloperAppVerificationCheckDomain()**](DeveloperAppsApi.md#createDeveloperAppVerificationCheckDomain) | **POST** /v1/developer/apps/{appId}/verification/check-domain | Look up the DNS TXT record crossly-app-verification&#x3D;&lt;token&gt; on your domain (or _crossly.&lt;domain&gt;) now.
 [**createDeveloperAppVerificationSubmit()**](DeveloperAppsApi.md#createDeveloperAppVerificationSubmit) | **POST** /v1/developer/apps/{appId}/verification/submit | Send the verification to Crossly review (each scope is decided separately).
 [**createDeveloperAppVerificationWithdraw()**](DeveloperAppsApi.md#createDeveloperAppVerificationWithdraw) | **POST** /v1/developer/apps/{appId}/verification/withdraw | Take the verification out of review to edit it.
+[**getDeveloperApp()**](DeveloperAppsApi.md#getDeveloperApp) | **GET** /v1/developer/apps/{appId} | One of your OAuth apps, with the store that owns it.
 [**getDeveloperAppCertification()**](DeveloperAppsApi.md#getDeveloperAppCertification) | **GET** /v1/developer/apps/{appId}/certification | The Crossly Carnival client certification application (null until you create it): status, client, evidence, the passing run and what still blocks submission.
 [**getDeveloperAppClientVersion()**](DeveloperAppsApi.md#getDeveloperAppClientVersion) | **GET** /v1/developer/apps/{appId}/client-versions/{versionId} | One client release and its re-certification.
 [**getDeveloperAppConformanceRun()**](DeveloperAppsApi.md#getDeveloperAppConformanceRun) | **GET** /v1/developer/apps/{appId}/conformance-runs/{runId} | A run&#39;s step, instruction and every check with its verdict.
@@ -22,11 +24,68 @@ Method | HTTP request | Description
 [**getDeveloperAppVerification()**](DeveloperAppsApi.md#getDeveloperAppVerification) | **GET** /v1/developer/apps/{appId}/verification | The app verification for worlds:publish / worlds:monetize (null until created): domain proof, policies, justifications and per-scope decisions.
 [**listDeveloperAppClientVersions()**](DeveloperAppsApi.md#listDeveloperAppClientVersions) | **GET** /v1/developer/apps/{appId}/client-versions | Releases of your certified client, newest first: the re-certification status (awaiting_run, running, carried, ops_review, approved, rejected, failed, superseded), the rule that decided it and its checks.
 [**listDeveloperAppConformanceRuns()**](DeveloperAppsApi.md#listDeveloperAppConformanceRuns) | **GET** /v1/developer/apps/{appId}/conformance-runs | Your app&#39;s conformance runs, newest first.
+[**listDeveloperApps()**](DeveloperAppsApi.md#listDeveloperApps) | **GET** /v1/developer/apps | Your stores&#39; OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.
+[**updateDeveloperApp()**](DeveloperAppsApi.md#updateDeveloperApp) | **PATCH** /v1/developer/apps/{appId} | Edit an app&#39;s name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
 [**updateDeveloperAppCertification()**](DeveloperAppsApi.md#updateDeveloperAppCertification) | **PUT** /v1/developer/apps/{appId}/certification | Create or edit the application: client name, platform, version, build and source URLs, description and evidence (report menu, chat, Policy UI). Changing the client clears the passing run.
 [**updateDeveloperAppListing()**](DeveloperAppsApi.md#updateDeveloperAppListing) | **PUT** /v1/developer/apps/{appId}/listing | Turn \&quot;Listed publicly\&quot; on or off. On: an app Crossly approved whose name, scopes and audience are unchanged is listed at once; anything else goes to review (pending_review). Off: unlisted immediately.
 [**updateDeveloperAppProfile()**](DeveloperAppsApi.md#updateDeveloperAppProfile) | **PATCH** /v1/developer/apps/{appId}/profile | Edit your app&#39;s directory profile: name, slug, tagline, description, longDescription (markdown), category, audience (auto|seller|buyer|both), logoUrl, bannerUrl (4:1, 1600×400), screenshots (≤6), demoVideoUrl, homepageUrl, installUrl, support/privacy/terms links, docsLinks [{label,url}] and pricingNote. Absent keys are kept, null clears. Images not on Crossly&#39;s CDN are copied onto it. Renaming a listed app or changing its audience sends it back to review.
+[**updateDeveloperAppStore()**](DeveloperAppsApi.md#updateDeveloperAppStore) | **PUT** /v1/developer/apps/{appId}/store | Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don&#39;t change.
 [**updateDeveloperAppVerification()**](DeveloperAppsApi.md#updateDeveloperAppVerification) | **PUT** /v1/developer/apps/{appId}/verification | Create or edit the verification: domain, requested scopes with a justification each, privacy policy, terms, support email, demo.
 
+
+## `createDeveloperApp()`
+
+```php
+createDeveloperApp(): \Crossly\Model\Developer\CreateDeveloperAppResponse
+```
+
+Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\DeveloperAppsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->createDeveloperApp();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DeveloperAppsApi->createDeveloperApp: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Developer\CreateDeveloperAppResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
 
 ## `createDeveloperAppCertificationSubmit()`
 
@@ -532,6 +591,63 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Common\DeveloperAppVerificationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getDeveloperApp()`
+
+```php
+getDeveloperApp($app_id): \Crossly\Model\Developer\GetDeveloperAppResponse
+```
+
+One of your OAuth apps, with the store that owns it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\DeveloperAppsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$app_id = 'app_id_example'; // string
+
+try {
+    $result = $apiInstance->getDeveloperApp($app_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DeveloperAppsApi->getDeveloperApp: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **app_id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Developer\GetDeveloperAppResponse**
 
 ### Authorization
 
@@ -1062,6 +1178,128 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `listDeveloperApps()`
+
+```php
+listDeveloperApps($storefront_id, $q, $status, $page, $page_size): \Crossly\Model\Developer\ListDeveloperAppsResponse
+```
+
+Your stores' OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\DeveloperAppsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$storefront_id = 'storefront_id_example'; // string
+$q = 'q_example'; // string
+$status = 'status_example'; // string
+$page = 56; // int
+$page_size = 56; // int
+
+try {
+    $result = $apiInstance->listDeveloperApps($storefront_id, $q, $status, $page, $page_size);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DeveloperAppsApi->listDeveloperApps: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefront_id** | **string**|  | [optional]
+ **q** | **string**|  | [optional]
+ **status** | **string**|  | [optional]
+ **page** | **int**|  | [optional]
+ **page_size** | **int**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Developer\ListDeveloperAppsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateDeveloperApp()`
+
+```php
+updateDeveloperApp($app_id): \Crossly\Model\Developer\UpdateDeveloperAppResponse
+```
+
+Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\DeveloperAppsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$app_id = 'app_id_example'; // string
+
+try {
+    $result = $apiInstance->updateDeveloperApp($app_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DeveloperAppsApi->updateDeveloperApp: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **app_id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Developer\UpdateDeveloperAppResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `updateDeveloperAppCertification()`
 
 ```php
@@ -1122,7 +1360,7 @@ Name | Type | Description  | Notes
 ## `updateDeveloperAppListing()`
 
 ```php
-updateDeveloperAppListing($app_id): \Crossly\Model\Developer\UpdateDeveloperAppListingResponse
+updateDeveloperAppListing($app_id, $update_developer_app_listing_request): \Crossly\Model\Developer\UpdateDeveloperAppListingResponse
 ```
 
 Turn \"Listed publicly\" on or off. On: an app Crossly approved whose name, scopes and audience are unchanged is listed at once; anything else goes to review (pending_review). Off: unlisted immediately.
@@ -1145,9 +1383,10 @@ $apiInstance = new Crossly\Api\DeveloperAppsApi(
     $config
 );
 $app_id = 'app_id_example'; // string
+$update_developer_app_listing_request = new \Crossly\Model\Developer\UpdateDeveloperAppListingRequest(); // \Crossly\Model\Developer\UpdateDeveloperAppListingRequest
 
 try {
-    $result = $apiInstance->updateDeveloperAppListing($app_id);
+    $result = $apiInstance->updateDeveloperAppListing($app_id, $update_developer_app_listing_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DeveloperAppsApi->updateDeveloperAppListing: ', $e->getMessage(), PHP_EOL;
@@ -1159,6 +1398,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **string**|  |
+ **update_developer_app_listing_request** | **\Crossly\Model\Developer\UpdateDeveloperAppListingRequest**|  | [optional]
 
 ### Return type
 
@@ -1170,7 +1410,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1228,6 +1468,65 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateDeveloperAppStore()`
+
+```php
+updateDeveloperAppStore($app_id, $update_developer_app_store_request): \Crossly\Model\Developer\UpdateDeveloperAppStoreResponse
+```
+
+Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don't change.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\DeveloperAppsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$app_id = 'app_id_example'; // string
+$update_developer_app_store_request = new \Crossly\Model\Developer\UpdateDeveloperAppStoreRequest(); // \Crossly\Model\Developer\UpdateDeveloperAppStoreRequest
+
+try {
+    $result = $apiInstance->updateDeveloperAppStore($app_id, $update_developer_app_store_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DeveloperAppsApi->updateDeveloperAppStore: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **app_id** | **string**|  |
+ **update_developer_app_store_request** | **\Crossly\Model\Developer\UpdateDeveloperAppStoreRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Developer\UpdateDeveloperAppStoreResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

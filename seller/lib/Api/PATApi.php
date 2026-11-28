@@ -120,14 +120,15 @@ class PATApi
      *
      * Mint a new PAT. Full token returned ONCE — store it on the client.
      *
+     * @param  \Crossly\Model\Common\CreatePatRequest $create_pat_request create_pat_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\CreatePatResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createPat()
+    public function createPat($create_pat_request)
     {
-        list($response) = $this->createPatWithHttpInfo();
+        list($response) = $this->createPatWithHttpInfo($create_pat_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class PATApi
      *
      * Mint a new PAT. Full token returned ONCE — store it on the client.
      *
+     * @param  \Crossly\Model\Common\CreatePatRequest $create_pat_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\CreatePatResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createPatWithHttpInfo()
+    public function createPatWithHttpInfo($create_pat_request)
     {
-        $request = $this->createPatRequest();
+        $request = $this->createPatRequest($create_pat_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class PATApi
      *
      * Mint a new PAT. Full token returned ONCE — store it on the client.
      *
+     * @param  \Crossly\Model\Common\CreatePatRequest $create_pat_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createPatAsync()
+    public function createPatAsync($create_pat_request)
     {
-        return $this->createPatAsyncWithHttpInfo()
+        return $this->createPatAsyncWithHttpInfo($create_pat_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class PATApi
      *
      * Mint a new PAT. Full token returned ONCE — store it on the client.
      *
+     * @param  \Crossly\Model\Common\CreatePatRequest $create_pat_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createPatAsyncWithHttpInfo()
+    public function createPatAsyncWithHttpInfo($create_pat_request)
     {
         $returnType = '\Crossly\Model\Common\CreatePatResponse';
-        $request = $this->createPatRequest();
+        $request = $this->createPatRequest($create_pat_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class PATApi
     /**
      * Create request for operation 'createPat'
      *
+     * @param  \Crossly\Model\Common\CreatePatRequest $create_pat_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createPatRequest()
+    public function createPatRequest($create_pat_request)
     {
+        // verify the required parameter 'create_pat_request' is set
+        if ($create_pat_request === null || (is_array($create_pat_request) && count($create_pat_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_pat_request when calling createPat'
+            );
+        }
 
         $resourcePath = '/v1/pat';
         $formParams = [];
@@ -437,12 +448,18 @@ class PATApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_pat_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_pat_request));
+            } else {
+                $httpBody = $create_pat_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1265,7 +1282,7 @@ class PATApi
     /**
      * Operation listPat
      *
-     * List the caller&#39;s PATs (preview only).
+     * List the caller&#39;s PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
      *
      *
      * @throws \Crossly\ApiException on non-2xx response
@@ -1281,7 +1298,7 @@ class PATApi
     /**
      * Operation listPatWithHttpInfo
      *
-     * List the caller&#39;s PATs (preview only).
+     * List the caller&#39;s PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
      *
      *
      * @throws \Crossly\ApiException on non-2xx response
@@ -1493,7 +1510,7 @@ class PATApi
     /**
      * Operation listPatAsync
      *
-     * List the caller&#39;s PATs (preview only).
+     * List the caller&#39;s PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
      *
      *
      * @throws \InvalidArgumentException
@@ -1512,7 +1529,7 @@ class PATApi
     /**
      * Operation listPatAsyncWithHttpInfo
      *
-     * List the caller&#39;s PATs (preview only).
+     * List the caller&#39;s PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
      *
      *
      * @throws \InvalidArgumentException

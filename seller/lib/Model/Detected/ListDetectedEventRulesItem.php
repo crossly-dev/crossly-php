@@ -234,8 +234,8 @@ class ListDetectedEventRulesItem implements ModelInterface, ArrayAccess, \JsonSe
     }
 
     const SOURCE__DEFAULT = 'default';
-    const SOURCE_SELLER = 'seller';
     const SOURCE_LEGACY = 'legacy';
+    const SOURCE_SELLER = 'seller';
 
     /**
      * Gets allowable values of the enum
@@ -246,8 +246,8 @@ class ListDetectedEventRulesItem implements ModelInterface, ArrayAccess, \JsonSe
     {
         return [
             self::SOURCE__DEFAULT,
-            self::SOURCE_SELLER,
             self::SOURCE_LEGACY,
+            self::SOURCE_SELLER,
         ];
     }
 

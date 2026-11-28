@@ -70,7 +70,15 @@ class ListConnectedAppsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'homepage_url' => 'string',
         'developer_name' => 'string',
         'developer_email' => 'string',
-        'rev_share_bps' => 'float'
+        'rev_share_bps' => 'float',
+        'publisher_name' => 'string',
+        'tagline' => 'string',
+        'slug' => 'string',
+        'listed' => 'bool',
+        'verified' => 'bool',
+        'support_url' => 'string',
+        'privacy_url' => 'string',
+        'terms_url' => 'string'
     ];
 
     /**
@@ -91,7 +99,15 @@ class ListConnectedAppsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'homepage_url' => null,
         'developer_name' => null,
         'developer_email' => null,
-        'rev_share_bps' => null
+        'rev_share_bps' => null,
+        'publisher_name' => null,
+        'tagline' => null,
+        'slug' => null,
+        'listed' => null,
+        'verified' => null,
+        'support_url' => null,
+        'privacy_url' => null,
+        'terms_url' => null
     ];
 
     /**
@@ -131,7 +147,15 @@ class ListConnectedAppsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'homepage_url' => 'homepageUrl',
         'developer_name' => 'developerName',
         'developer_email' => 'developerEmail',
-        'rev_share_bps' => 'revShareBps'
+        'rev_share_bps' => 'revShareBps',
+        'publisher_name' => 'publisherName',
+        'tagline' => 'tagline',
+        'slug' => 'slug',
+        'listed' => 'listed',
+        'verified' => 'verified',
+        'support_url' => 'supportUrl',
+        'privacy_url' => 'privacyUrl',
+        'terms_url' => 'termsUrl'
     ];
 
     /**
@@ -150,7 +174,15 @@ class ListConnectedAppsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'homepage_url' => 'setHomepageUrl',
         'developer_name' => 'setDeveloperName',
         'developer_email' => 'setDeveloperEmail',
-        'rev_share_bps' => 'setRevShareBps'
+        'rev_share_bps' => 'setRevShareBps',
+        'publisher_name' => 'setPublisherName',
+        'tagline' => 'setTagline',
+        'slug' => 'setSlug',
+        'listed' => 'setListed',
+        'verified' => 'setVerified',
+        'support_url' => 'setSupportUrl',
+        'privacy_url' => 'setPrivacyUrl',
+        'terms_url' => 'setTermsUrl'
     ];
 
     /**
@@ -169,7 +201,15 @@ class ListConnectedAppsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'homepage_url' => 'getHomepageUrl',
         'developer_name' => 'getDeveloperName',
         'developer_email' => 'getDeveloperEmail',
-        'rev_share_bps' => 'getRevShareBps'
+        'rev_share_bps' => 'getRevShareBps',
+        'publisher_name' => 'getPublisherName',
+        'tagline' => 'getTagline',
+        'slug' => 'getSlug',
+        'listed' => 'getListed',
+        'verified' => 'getVerified',
+        'support_url' => 'getSupportUrl',
+        'privacy_url' => 'getPrivacyUrl',
+        'terms_url' => 'getTermsUrl'
     ];
 
     /**
@@ -240,6 +280,14 @@ class ListConnectedAppsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->container['developer_name'] = $data['developer_name'] ?? null;
         $this->container['developer_email'] = $data['developer_email'] ?? null;
         $this->container['rev_share_bps'] = $data['rev_share_bps'] ?? null;
+        $this->container['publisher_name'] = $data['publisher_name'] ?? null;
+        $this->container['tagline'] = $data['tagline'] ?? null;
+        $this->container['slug'] = $data['slug'] ?? null;
+        $this->container['listed'] = $data['listed'] ?? null;
+        $this->container['verified'] = $data['verified'] ?? null;
+        $this->container['support_url'] = $data['support_url'] ?? null;
+        $this->container['privacy_url'] = $data['privacy_url'] ?? null;
+        $this->container['terms_url'] = $data['terms_url'] ?? null;
     }
 
     /**
@@ -268,6 +316,12 @@ class ListConnectedAppsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         }
         if ($this->container['developer_email'] === null) {
             $invalidProperties[] = "'developer_email' can't be null";
+        }
+        if ($this->container['listed'] === null) {
+            $invalidProperties[] = "'listed' can't be null";
+        }
+        if ($this->container['verified'] === null) {
+            $invalidProperties[] = "'verified' can't be null";
         }
         return $invalidProperties;
     }
@@ -544,6 +598,198 @@ class ListConnectedAppsItem implements ModelInterface, ArrayAccess, \JsonSeriali
     public function setRevShareBps($rev_share_bps)
     {
         $this->container['rev_share_bps'] = $rev_share_bps;
+
+        return $this;
+    }
+
+    /**
+     * Gets publisher_name
+     *
+     * @return string|null
+     */
+    public function getPublisherName()
+    {
+        return $this->container['publisher_name'];
+    }
+
+    /**
+     * Sets publisher_name
+     *
+     * @param string|null $publisher_name Who publishes it (spec DV2 \"by publisher\"): the store that owns the app (drizzle/1320), else its developer's display name for an app still waiting for a store.
+     *
+     * @return self
+     */
+    public function setPublisherName($publisher_name)
+    {
+        $this->container['publisher_name'] = $publisher_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets tagline
+     *
+     * @return string|null
+     */
+    public function getTagline()
+    {
+        return $this->container['tagline'];
+    }
+
+    /**
+     * Sets tagline
+     *
+     * @param string|null $tagline \"About this app\" (spec DV2): the directory profile when it is listed, else these facts in a dialog.
+     *
+     * @return self
+     */
+    public function setTagline($tagline)
+    {
+        $this->container['tagline'] = $tagline;
+
+        return $this;
+    }
+
+    /**
+     * Gets slug
+     *
+     * @return string|null
+     */
+    public function getSlug()
+    {
+        return $this->container['slug'];
+    }
+
+    /**
+     * Sets slug
+     *
+     * @param string|null $slug slug
+     *
+     * @return self
+     */
+    public function setSlug($slug)
+    {
+        $this->container['slug'] = $slug;
+
+        return $this;
+    }
+
+    /**
+     * Gets listed
+     *
+     * @return bool
+     */
+    public function getListed()
+    {
+        return $this->container['listed'];
+    }
+
+    /**
+     * Sets listed
+     *
+     * @param bool $listed listed
+     *
+     * @return self
+     */
+    public function setListed($listed)
+    {
+        $this->container['listed'] = $listed;
+
+        return $this;
+    }
+
+    /**
+     * Gets verified
+     *
+     * @return bool
+     */
+    public function getVerified()
+    {
+        return $this->container['verified'];
+    }
+
+    /**
+     * Sets verified
+     *
+     * @param bool $verified verified
+     *
+     * @return self
+     */
+    public function setVerified($verified)
+    {
+        $this->container['verified'] = $verified;
+
+        return $this;
+    }
+
+    /**
+     * Gets support_url
+     *
+     * @return string|null
+     */
+    public function getSupportUrl()
+    {
+        return $this->container['support_url'];
+    }
+
+    /**
+     * Sets support_url
+     *
+     * @param string|null $support_url support_url
+     *
+     * @return self
+     */
+    public function setSupportUrl($support_url)
+    {
+        $this->container['support_url'] = $support_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets privacy_url
+     *
+     * @return string|null
+     */
+    public function getPrivacyUrl()
+    {
+        return $this->container['privacy_url'];
+    }
+
+    /**
+     * Sets privacy_url
+     *
+     * @param string|null $privacy_url privacy_url
+     *
+     * @return self
+     */
+    public function setPrivacyUrl($privacy_url)
+    {
+        $this->container['privacy_url'] = $privacy_url;
+
+        return $this;
+    }
+
+    /**
+     * Gets terms_url
+     *
+     * @return string|null
+     */
+    public function getTermsUrl()
+    {
+        return $this->container['terms_url'];
+    }
+
+    /**
+     * Sets terms_url
+     *
+     * @param string|null $terms_url terms_url
+     *
+     * @return self
+     */
+    public function setTermsUrl($terms_url)
+    {
+        $this->container['terms_url'] = $terms_url;
 
         return $this;
     }

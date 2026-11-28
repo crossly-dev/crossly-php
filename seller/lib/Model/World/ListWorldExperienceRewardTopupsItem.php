@@ -223,9 +223,9 @@ class ListWorldExperienceRewardTopupsItem implements ModelInterface, ArrayAccess
         return self::$openAPIModelName;
     }
 
+    const STATUS_EXPIRED = 'expired';
     const STATUS_CANCELLED = 'cancelled';
     const STATUS_OPEN = 'open';
-    const STATUS_EXPIRED = 'expired';
     const STATUS_PAID = 'paid';
     const STATUS_REFUSED = 'refused';
     const STATUS_PAYING = 'paying';
@@ -238,9 +238,9 @@ class ListWorldExperienceRewardTopupsItem implements ModelInterface, ArrayAccess
     public function getStatusAllowableValues()
     {
         return [
+            self::STATUS_EXPIRED,
             self::STATUS_CANCELLED,
             self::STATUS_OPEN,
-            self::STATUS_EXPIRED,
             self::STATUS_PAID,
             self::STATUS_REFUSED,
             self::STATUS_PAYING,

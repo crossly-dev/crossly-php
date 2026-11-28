@@ -229,9 +229,9 @@ class ListVaultMarketAgentWatchesItem implements ModelInterface, ArrayAccess, \J
     const METRIC_BID = 'bid';
     const DIRECTION_ABOVE = 'above';
     const DIRECTION_BELOW = 'below';
+    const STATUS_EXPIRED = 'expired';
     const STATUS_LIVE = 'live';
     const STATUS_CANCELLED = 'cancelled';
-    const STATUS_EXPIRED = 'expired';
     const STATUS_FIRED = 'fired';
 
     /**
@@ -270,9 +270,9 @@ class ListVaultMarketAgentWatchesItem implements ModelInterface, ArrayAccess, \J
     public function getStatusAllowableValues()
     {
         return [
+            self::STATUS_EXPIRED,
             self::STATUS_LIVE,
             self::STATUS_CANCELLED,
-            self::STATUS_EXPIRED,
             self::STATUS_FIRED,
         ];
     }

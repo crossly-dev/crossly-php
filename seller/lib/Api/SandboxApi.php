@@ -496,14 +496,15 @@ class SandboxApi
      *
      * Change stock (set, increase or decrease); the new quantity is pushed to every channel.
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateInventoryRequest $create_sandbox_simulate_inventory_request create_sandbox_simulate_inventory_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inbox\CreateInboxConversationBulkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSandboxSimulateInventory()
+    public function createSandboxSimulateInventory($create_sandbox_simulate_inventory_request)
     {
-        list($response) = $this->createSandboxSimulateInventoryWithHttpInfo();
+        list($response) = $this->createSandboxSimulateInventoryWithHttpInfo($create_sandbox_simulate_inventory_request);
         return $response;
     }
 
@@ -512,14 +513,15 @@ class SandboxApi
      *
      * Change stock (set, increase or decrease); the new quantity is pushed to every channel.
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateInventoryRequest $create_sandbox_simulate_inventory_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inbox\CreateInboxConversationBulkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSandboxSimulateInventoryWithHttpInfo()
+    public function createSandboxSimulateInventoryWithHttpInfo($create_sandbox_simulate_inventory_request)
     {
-        $request = $this->createSandboxSimulateInventoryRequest();
+        $request = $this->createSandboxSimulateInventoryRequest($create_sandbox_simulate_inventory_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -724,13 +726,14 @@ class SandboxApi
      *
      * Change stock (set, increase or decrease); the new quantity is pushed to every channel.
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateInventoryRequest $create_sandbox_simulate_inventory_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSandboxSimulateInventoryAsync()
+    public function createSandboxSimulateInventoryAsync($create_sandbox_simulate_inventory_request)
     {
-        return $this->createSandboxSimulateInventoryAsyncWithHttpInfo()
+        return $this->createSandboxSimulateInventoryAsyncWithHttpInfo($create_sandbox_simulate_inventory_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -743,14 +746,15 @@ class SandboxApi
      *
      * Change stock (set, increase or decrease); the new quantity is pushed to every channel.
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateInventoryRequest $create_sandbox_simulate_inventory_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSandboxSimulateInventoryAsyncWithHttpInfo()
+    public function createSandboxSimulateInventoryAsyncWithHttpInfo($create_sandbox_simulate_inventory_request)
     {
         $returnType = '\Crossly\Model\Inbox\CreateInboxConversationBulkResponse';
-        $request = $this->createSandboxSimulateInventoryRequest();
+        $request = $this->createSandboxSimulateInventoryRequest($create_sandbox_simulate_inventory_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -788,12 +792,19 @@ class SandboxApi
     /**
      * Create request for operation 'createSandboxSimulateInventory'
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateInventoryRequest $create_sandbox_simulate_inventory_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSandboxSimulateInventoryRequest()
+    public function createSandboxSimulateInventoryRequest($create_sandbox_simulate_inventory_request)
     {
+        // verify the required parameter 'create_sandbox_simulate_inventory_request' is set
+        if ($create_sandbox_simulate_inventory_request === null || (is_array($create_sandbox_simulate_inventory_request) && count($create_sandbox_simulate_inventory_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_sandbox_simulate_inventory_request when calling createSandboxSimulateInventory'
+            );
+        }
 
         $resourcePath = '/v1/sandbox/simulate/inventory';
         $formParams = [];
@@ -813,12 +824,18 @@ class SandboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_sandbox_simulate_inventory_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_sandbox_simulate_inventory_request));
+            } else {
+                $httpBody = $create_sandbox_simulate_inventory_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -872,14 +889,15 @@ class SandboxApi
      *
      * A listing sells out on a marketplace with no order (stock moves, other channels delist).
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateListingSoldOutRequest $create_sandbox_simulate_listing_sold_out_request create_sandbox_simulate_listing_sold_out_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Sandbox\CreateSandboxSimulateListingSoldOutResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSandboxSimulateListingSoldOut()
+    public function createSandboxSimulateListingSoldOut($create_sandbox_simulate_listing_sold_out_request)
     {
-        list($response) = $this->createSandboxSimulateListingSoldOutWithHttpInfo();
+        list($response) = $this->createSandboxSimulateListingSoldOutWithHttpInfo($create_sandbox_simulate_listing_sold_out_request);
         return $response;
     }
 
@@ -888,14 +906,15 @@ class SandboxApi
      *
      * A listing sells out on a marketplace with no order (stock moves, other channels delist).
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateListingSoldOutRequest $create_sandbox_simulate_listing_sold_out_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Sandbox\CreateSandboxSimulateListingSoldOutResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSandboxSimulateListingSoldOutWithHttpInfo()
+    public function createSandboxSimulateListingSoldOutWithHttpInfo($create_sandbox_simulate_listing_sold_out_request)
     {
-        $request = $this->createSandboxSimulateListingSoldOutRequest();
+        $request = $this->createSandboxSimulateListingSoldOutRequest($create_sandbox_simulate_listing_sold_out_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1100,13 +1119,14 @@ class SandboxApi
      *
      * A listing sells out on a marketplace with no order (stock moves, other channels delist).
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateListingSoldOutRequest $create_sandbox_simulate_listing_sold_out_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSandboxSimulateListingSoldOutAsync()
+    public function createSandboxSimulateListingSoldOutAsync($create_sandbox_simulate_listing_sold_out_request)
     {
-        return $this->createSandboxSimulateListingSoldOutAsyncWithHttpInfo()
+        return $this->createSandboxSimulateListingSoldOutAsyncWithHttpInfo($create_sandbox_simulate_listing_sold_out_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1119,14 +1139,15 @@ class SandboxApi
      *
      * A listing sells out on a marketplace with no order (stock moves, other channels delist).
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateListingSoldOutRequest $create_sandbox_simulate_listing_sold_out_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSandboxSimulateListingSoldOutAsyncWithHttpInfo()
+    public function createSandboxSimulateListingSoldOutAsyncWithHttpInfo($create_sandbox_simulate_listing_sold_out_request)
     {
         $returnType = '\Crossly\Model\Sandbox\CreateSandboxSimulateListingSoldOutResponse';
-        $request = $this->createSandboxSimulateListingSoldOutRequest();
+        $request = $this->createSandboxSimulateListingSoldOutRequest($create_sandbox_simulate_listing_sold_out_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1164,12 +1185,19 @@ class SandboxApi
     /**
      * Create request for operation 'createSandboxSimulateListingSoldOut'
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateListingSoldOutRequest $create_sandbox_simulate_listing_sold_out_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSandboxSimulateListingSoldOutRequest()
+    public function createSandboxSimulateListingSoldOutRequest($create_sandbox_simulate_listing_sold_out_request)
     {
+        // verify the required parameter 'create_sandbox_simulate_listing_sold_out_request' is set
+        if ($create_sandbox_simulate_listing_sold_out_request === null || (is_array($create_sandbox_simulate_listing_sold_out_request) && count($create_sandbox_simulate_listing_sold_out_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_sandbox_simulate_listing_sold_out_request when calling createSandboxSimulateListingSoldOut'
+            );
+        }
 
         $resourcePath = '/v1/sandbox/simulate/listing.sold_out';
         $formParams = [];
@@ -1189,12 +1217,18 @@ class SandboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_sandbox_simulate_listing_sold_out_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_sandbox_simulate_listing_sold_out_request));
+            } else {
+                $httpBody = $create_sandbox_simulate_listing_sold_out_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1248,14 +1282,15 @@ class SandboxApi
      *
      * Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateOrderRequest $create_sandbox_simulate_order_request create_sandbox_simulate_order_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Sandbox\CreateSandboxSimulateOrderResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSandboxSimulateOrder()
+    public function createSandboxSimulateOrder($create_sandbox_simulate_order_request)
     {
-        list($response) = $this->createSandboxSimulateOrderWithHttpInfo();
+        list($response) = $this->createSandboxSimulateOrderWithHttpInfo($create_sandbox_simulate_order_request);
         return $response;
     }
 
@@ -1264,14 +1299,15 @@ class SandboxApi
      *
      * Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateOrderRequest $create_sandbox_simulate_order_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Sandbox\CreateSandboxSimulateOrderResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSandboxSimulateOrderWithHttpInfo()
+    public function createSandboxSimulateOrderWithHttpInfo($create_sandbox_simulate_order_request)
     {
-        $request = $this->createSandboxSimulateOrderRequest();
+        $request = $this->createSandboxSimulateOrderRequest($create_sandbox_simulate_order_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1476,13 +1512,14 @@ class SandboxApi
      *
      * Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateOrderRequest $create_sandbox_simulate_order_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSandboxSimulateOrderAsync()
+    public function createSandboxSimulateOrderAsync($create_sandbox_simulate_order_request)
     {
-        return $this->createSandboxSimulateOrderAsyncWithHttpInfo()
+        return $this->createSandboxSimulateOrderAsyncWithHttpInfo($create_sandbox_simulate_order_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1495,14 +1532,15 @@ class SandboxApi
      *
      * Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateOrderRequest $create_sandbox_simulate_order_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSandboxSimulateOrderAsyncWithHttpInfo()
+    public function createSandboxSimulateOrderAsyncWithHttpInfo($create_sandbox_simulate_order_request)
     {
         $returnType = '\Crossly\Model\Sandbox\CreateSandboxSimulateOrderResponse';
-        $request = $this->createSandboxSimulateOrderRequest();
+        $request = $this->createSandboxSimulateOrderRequest($create_sandbox_simulate_order_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1540,12 +1578,19 @@ class SandboxApi
     /**
      * Create request for operation 'createSandboxSimulateOrder'
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateOrderRequest $create_sandbox_simulate_order_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSandboxSimulateOrderRequest()
+    public function createSandboxSimulateOrderRequest($create_sandbox_simulate_order_request)
     {
+        // verify the required parameter 'create_sandbox_simulate_order_request' is set
+        if ($create_sandbox_simulate_order_request === null || (is_array($create_sandbox_simulate_order_request) && count($create_sandbox_simulate_order_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_sandbox_simulate_order_request when calling createSandboxSimulateOrder'
+            );
+        }
 
         $resourcePath = '/v1/sandbox/simulate/order';
         $formParams = [];
@@ -1565,12 +1610,18 @@ class SandboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_sandbox_simulate_order_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_sandbox_simulate_order_request));
+            } else {
+                $httpBody = $create_sandbox_simulate_order_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1624,14 +1675,15 @@ class SandboxApi
      *
      * The buyer address of an order simulated with address \&quot;delayed\&quot; arrives now (order.address_available).
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateOrderAddressRequest $create_sandbox_simulate_order_address_request create_sandbox_simulate_order_address_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Sandbox\CreateSandboxSimulateOrderAddressResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSandboxSimulateOrderAddress()
+    public function createSandboxSimulateOrderAddress($create_sandbox_simulate_order_address_request)
     {
-        list($response) = $this->createSandboxSimulateOrderAddressWithHttpInfo();
+        list($response) = $this->createSandboxSimulateOrderAddressWithHttpInfo($create_sandbox_simulate_order_address_request);
         return $response;
     }
 
@@ -1640,14 +1692,15 @@ class SandboxApi
      *
      * The buyer address of an order simulated with address \&quot;delayed\&quot; arrives now (order.address_available).
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateOrderAddressRequest $create_sandbox_simulate_order_address_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Sandbox\CreateSandboxSimulateOrderAddressResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSandboxSimulateOrderAddressWithHttpInfo()
+    public function createSandboxSimulateOrderAddressWithHttpInfo($create_sandbox_simulate_order_address_request)
     {
-        $request = $this->createSandboxSimulateOrderAddressRequest();
+        $request = $this->createSandboxSimulateOrderAddressRequest($create_sandbox_simulate_order_address_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1852,13 +1905,14 @@ class SandboxApi
      *
      * The buyer address of an order simulated with address \&quot;delayed\&quot; arrives now (order.address_available).
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateOrderAddressRequest $create_sandbox_simulate_order_address_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSandboxSimulateOrderAddressAsync()
+    public function createSandboxSimulateOrderAddressAsync($create_sandbox_simulate_order_address_request)
     {
-        return $this->createSandboxSimulateOrderAddressAsyncWithHttpInfo()
+        return $this->createSandboxSimulateOrderAddressAsyncWithHttpInfo($create_sandbox_simulate_order_address_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1871,14 +1925,15 @@ class SandboxApi
      *
      * The buyer address of an order simulated with address \&quot;delayed\&quot; arrives now (order.address_available).
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateOrderAddressRequest $create_sandbox_simulate_order_address_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSandboxSimulateOrderAddressAsyncWithHttpInfo()
+    public function createSandboxSimulateOrderAddressAsyncWithHttpInfo($create_sandbox_simulate_order_address_request)
     {
         $returnType = '\Crossly\Model\Sandbox\CreateSandboxSimulateOrderAddressResponse';
-        $request = $this->createSandboxSimulateOrderAddressRequest();
+        $request = $this->createSandboxSimulateOrderAddressRequest($create_sandbox_simulate_order_address_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1916,12 +1971,19 @@ class SandboxApi
     /**
      * Create request for operation 'createSandboxSimulateOrderAddress'
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateOrderAddressRequest $create_sandbox_simulate_order_address_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSandboxSimulateOrderAddressRequest()
+    public function createSandboxSimulateOrderAddressRequest($create_sandbox_simulate_order_address_request)
     {
+        // verify the required parameter 'create_sandbox_simulate_order_address_request' is set
+        if ($create_sandbox_simulate_order_address_request === null || (is_array($create_sandbox_simulate_order_address_request) && count($create_sandbox_simulate_order_address_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_sandbox_simulate_order_address_request when calling createSandboxSimulateOrderAddress'
+            );
+        }
 
         $resourcePath = '/v1/sandbox/simulate/order.address';
         $formParams = [];
@@ -1941,12 +2003,18 @@ class SandboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_sandbox_simulate_order_address_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_sandbox_simulate_order_address_request));
+            } else {
+                $httpBody = $create_sandbox_simulate_order_address_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2000,14 +2068,15 @@ class SandboxApi
      *
      * The buyer or the marketplace cancels an order (order.cancelled).
      *
+     * @param  \Crossly\Model\Common\OrderIdReasonRequest $order_id_reason_request order_id_reason_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Sandbox\CreateSandboxSimulateOrderCancelledResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSandboxSimulateOrderCancelled()
+    public function createSandboxSimulateOrderCancelled($order_id_reason_request)
     {
-        list($response) = $this->createSandboxSimulateOrderCancelledWithHttpInfo();
+        list($response) = $this->createSandboxSimulateOrderCancelledWithHttpInfo($order_id_reason_request);
         return $response;
     }
 
@@ -2016,14 +2085,15 @@ class SandboxApi
      *
      * The buyer or the marketplace cancels an order (order.cancelled).
      *
+     * @param  \Crossly\Model\Common\OrderIdReasonRequest $order_id_reason_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Sandbox\CreateSandboxSimulateOrderCancelledResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSandboxSimulateOrderCancelledWithHttpInfo()
+    public function createSandboxSimulateOrderCancelledWithHttpInfo($order_id_reason_request)
     {
-        $request = $this->createSandboxSimulateOrderCancelledRequest();
+        $request = $this->createSandboxSimulateOrderCancelledRequest($order_id_reason_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2228,13 +2298,14 @@ class SandboxApi
      *
      * The buyer or the marketplace cancels an order (order.cancelled).
      *
+     * @param  \Crossly\Model\Common\OrderIdReasonRequest $order_id_reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSandboxSimulateOrderCancelledAsync()
+    public function createSandboxSimulateOrderCancelledAsync($order_id_reason_request)
     {
-        return $this->createSandboxSimulateOrderCancelledAsyncWithHttpInfo()
+        return $this->createSandboxSimulateOrderCancelledAsyncWithHttpInfo($order_id_reason_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2247,14 +2318,15 @@ class SandboxApi
      *
      * The buyer or the marketplace cancels an order (order.cancelled).
      *
+     * @param  \Crossly\Model\Common\OrderIdReasonRequest $order_id_reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSandboxSimulateOrderCancelledAsyncWithHttpInfo()
+    public function createSandboxSimulateOrderCancelledAsyncWithHttpInfo($order_id_reason_request)
     {
         $returnType = '\Crossly\Model\Sandbox\CreateSandboxSimulateOrderCancelledResponse';
-        $request = $this->createSandboxSimulateOrderCancelledRequest();
+        $request = $this->createSandboxSimulateOrderCancelledRequest($order_id_reason_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2292,12 +2364,19 @@ class SandboxApi
     /**
      * Create request for operation 'createSandboxSimulateOrderCancelled'
      *
+     * @param  \Crossly\Model\Common\OrderIdReasonRequest $order_id_reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSandboxSimulateOrderCancelledRequest()
+    public function createSandboxSimulateOrderCancelledRequest($order_id_reason_request)
     {
+        // verify the required parameter 'order_id_reason_request' is set
+        if ($order_id_reason_request === null || (is_array($order_id_reason_request) && count($order_id_reason_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $order_id_reason_request when calling createSandboxSimulateOrderCancelled'
+            );
+        }
 
         $resourcePath = '/v1/sandbox/simulate/order.cancelled';
         $formParams = [];
@@ -2317,12 +2396,18 @@ class SandboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($order_id_reason_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($order_id_reason_request));
+            } else {
+                $httpBody = $order_id_reason_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2376,14 +2461,15 @@ class SandboxApi
      *
      * The carrier delivers a shipped order (order.delivered).
      *
+     * @param  \Crossly\Model\Common\OrderIdReasonRequest $order_id_reason_request order_id_reason_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Sandbox\CreateSandboxSimulateOrderDeliveredResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSandboxSimulateOrderDelivered()
+    public function createSandboxSimulateOrderDelivered($order_id_reason_request)
     {
-        list($response) = $this->createSandboxSimulateOrderDeliveredWithHttpInfo();
+        list($response) = $this->createSandboxSimulateOrderDeliveredWithHttpInfo($order_id_reason_request);
         return $response;
     }
 
@@ -2392,14 +2478,15 @@ class SandboxApi
      *
      * The carrier delivers a shipped order (order.delivered).
      *
+     * @param  \Crossly\Model\Common\OrderIdReasonRequest $order_id_reason_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Sandbox\CreateSandboxSimulateOrderDeliveredResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSandboxSimulateOrderDeliveredWithHttpInfo()
+    public function createSandboxSimulateOrderDeliveredWithHttpInfo($order_id_reason_request)
     {
-        $request = $this->createSandboxSimulateOrderDeliveredRequest();
+        $request = $this->createSandboxSimulateOrderDeliveredRequest($order_id_reason_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2604,13 +2691,14 @@ class SandboxApi
      *
      * The carrier delivers a shipped order (order.delivered).
      *
+     * @param  \Crossly\Model\Common\OrderIdReasonRequest $order_id_reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSandboxSimulateOrderDeliveredAsync()
+    public function createSandboxSimulateOrderDeliveredAsync($order_id_reason_request)
     {
-        return $this->createSandboxSimulateOrderDeliveredAsyncWithHttpInfo()
+        return $this->createSandboxSimulateOrderDeliveredAsyncWithHttpInfo($order_id_reason_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2623,14 +2711,15 @@ class SandboxApi
      *
      * The carrier delivers a shipped order (order.delivered).
      *
+     * @param  \Crossly\Model\Common\OrderIdReasonRequest $order_id_reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSandboxSimulateOrderDeliveredAsyncWithHttpInfo()
+    public function createSandboxSimulateOrderDeliveredAsyncWithHttpInfo($order_id_reason_request)
     {
         $returnType = '\Crossly\Model\Sandbox\CreateSandboxSimulateOrderDeliveredResponse';
-        $request = $this->createSandboxSimulateOrderDeliveredRequest();
+        $request = $this->createSandboxSimulateOrderDeliveredRequest($order_id_reason_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2668,12 +2757,19 @@ class SandboxApi
     /**
      * Create request for operation 'createSandboxSimulateOrderDelivered'
      *
+     * @param  \Crossly\Model\Common\OrderIdReasonRequest $order_id_reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSandboxSimulateOrderDeliveredRequest()
+    public function createSandboxSimulateOrderDeliveredRequest($order_id_reason_request)
     {
+        // verify the required parameter 'order_id_reason_request' is set
+        if ($order_id_reason_request === null || (is_array($order_id_reason_request) && count($order_id_reason_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $order_id_reason_request when calling createSandboxSimulateOrderDelivered'
+            );
+        }
 
         $resourcePath = '/v1/sandbox/simulate/order.delivered';
         $formParams = [];
@@ -2693,12 +2789,18 @@ class SandboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($order_id_reason_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($order_id_reason_request));
+            } else {
+                $httpBody = $order_id_reason_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2752,14 +2854,15 @@ class SandboxApi
      *
      * Refund an order in full or in part (refund.issued).
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateRefundRequest $create_sandbox_simulate_refund_request create_sandbox_simulate_refund_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Sandbox\CreateSandboxSimulateRefundResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSandboxSimulateRefund()
+    public function createSandboxSimulateRefund($create_sandbox_simulate_refund_request)
     {
-        list($response) = $this->createSandboxSimulateRefundWithHttpInfo();
+        list($response) = $this->createSandboxSimulateRefundWithHttpInfo($create_sandbox_simulate_refund_request);
         return $response;
     }
 
@@ -2768,14 +2871,15 @@ class SandboxApi
      *
      * Refund an order in full or in part (refund.issued).
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateRefundRequest $create_sandbox_simulate_refund_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Sandbox\CreateSandboxSimulateRefundResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSandboxSimulateRefundWithHttpInfo()
+    public function createSandboxSimulateRefundWithHttpInfo($create_sandbox_simulate_refund_request)
     {
-        $request = $this->createSandboxSimulateRefundRequest();
+        $request = $this->createSandboxSimulateRefundRequest($create_sandbox_simulate_refund_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2980,13 +3084,14 @@ class SandboxApi
      *
      * Refund an order in full or in part (refund.issued).
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateRefundRequest $create_sandbox_simulate_refund_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSandboxSimulateRefundAsync()
+    public function createSandboxSimulateRefundAsync($create_sandbox_simulate_refund_request)
     {
-        return $this->createSandboxSimulateRefundAsyncWithHttpInfo()
+        return $this->createSandboxSimulateRefundAsyncWithHttpInfo($create_sandbox_simulate_refund_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2999,14 +3104,15 @@ class SandboxApi
      *
      * Refund an order in full or in part (refund.issued).
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateRefundRequest $create_sandbox_simulate_refund_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSandboxSimulateRefundAsyncWithHttpInfo()
+    public function createSandboxSimulateRefundAsyncWithHttpInfo($create_sandbox_simulate_refund_request)
     {
         $returnType = '\Crossly\Model\Sandbox\CreateSandboxSimulateRefundResponse';
-        $request = $this->createSandboxSimulateRefundRequest();
+        $request = $this->createSandboxSimulateRefundRequest($create_sandbox_simulate_refund_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3044,12 +3150,19 @@ class SandboxApi
     /**
      * Create request for operation 'createSandboxSimulateRefund'
      *
+     * @param  \Crossly\Model\Sandbox\CreateSandboxSimulateRefundRequest $create_sandbox_simulate_refund_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSandboxSimulateRefundRequest()
+    public function createSandboxSimulateRefundRequest($create_sandbox_simulate_refund_request)
     {
+        // verify the required parameter 'create_sandbox_simulate_refund_request' is set
+        if ($create_sandbox_simulate_refund_request === null || (is_array($create_sandbox_simulate_refund_request) && count($create_sandbox_simulate_refund_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_sandbox_simulate_refund_request when calling createSandboxSimulateRefund'
+            );
+        }
 
         $resourcePath = '/v1/sandbox/simulate/refund';
         $formParams = [];
@@ -3069,12 +3182,18 @@ class SandboxApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_sandbox_simulate_refund_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_sandbox_simulate_refund_request));
+            } else {
+                $httpBody = $create_sandbox_simulate_refund_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3504,14 +3623,15 @@ class SandboxApi
      *
      * The simulated marketplaces&#39; call log: verb, channel, outcome, latency.
      *
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Sandbox\ListSandboxEventsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listSandboxEvents()
+    public function listSandboxEvents($limit = null)
     {
-        list($response) = $this->listSandboxEventsWithHttpInfo();
+        list($response) = $this->listSandboxEventsWithHttpInfo($limit);
         return $response;
     }
 
@@ -3520,14 +3640,15 @@ class SandboxApi
      *
      * The simulated marketplaces&#39; call log: verb, channel, outcome, latency.
      *
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Sandbox\ListSandboxEventsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listSandboxEventsWithHttpInfo()
+    public function listSandboxEventsWithHttpInfo($limit = null)
     {
-        $request = $this->listSandboxEventsRequest();
+        $request = $this->listSandboxEventsRequest($limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3732,13 +3853,14 @@ class SandboxApi
      *
      * The simulated marketplaces&#39; call log: verb, channel, outcome, latency.
      *
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listSandboxEventsAsync()
+    public function listSandboxEventsAsync($limit = null)
     {
-        return $this->listSandboxEventsAsyncWithHttpInfo()
+        return $this->listSandboxEventsAsyncWithHttpInfo($limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3751,14 +3873,15 @@ class SandboxApi
      *
      * The simulated marketplaces&#39; call log: verb, channel, outcome, latency.
      *
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listSandboxEventsAsyncWithHttpInfo()
+    public function listSandboxEventsAsyncWithHttpInfo($limit = null)
     {
         $returnType = '\Crossly\Model\Sandbox\ListSandboxEventsResponse';
-        $request = $this->listSandboxEventsRequest();
+        $request = $this->listSandboxEventsRequest($limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3796,11 +3919,12 @@ class SandboxApi
     /**
      * Create request for operation 'listSandboxEvents'
      *
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listSandboxEventsRequest()
+    public function listSandboxEventsRequest($limit = null)
     {
 
         $resourcePath = '/v1/sandbox/events';
@@ -3810,6 +3934,17 @@ class SandboxApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 

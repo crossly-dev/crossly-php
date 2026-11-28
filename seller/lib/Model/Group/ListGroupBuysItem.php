@@ -60,8 +60,8 @@ class ListGroupBuysItem implements ModelInterface, ArrayAccess, \JsonSerializabl
       * @var string[]
       */
     protected static $openAPITypes = [
-        'qty_tiers' => '\Crossly\Model\Group\GetGroupBuyResponseDataTiers[]',
-        'tiers' => '\Crossly\Model\Group\ListGroupBuysItemTiers[]',
+        'qty_tiers' => '\Crossly\Model\Common\MinQtyPriceCents[]',
+        'tiers' => '\Crossly\Model\Group\CreateGroupBuyRequestTiers[]',
         'min_buyers' => 'float',
         'max_buyers' => 'float',
         'joined' => 'float',
@@ -509,7 +509,7 @@ class ListGroupBuysItem implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets qty_tiers
      *
-     * @return \Crossly\Model\Group\GetGroupBuyResponseDataTiers[]
+     * @return \Crossly\Model\Common\MinQtyPriceCents[]
      */
     public function getQtyTiers()
     {
@@ -519,7 +519,7 @@ class ListGroupBuysItem implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets qty_tiers
      *
-     * @param \Crossly\Model\Group\GetGroupBuyResponseDataTiers[] $qty_tiers qty_tiers
+     * @param \Crossly\Model\Common\MinQtyPriceCents[] $qty_tiers qty_tiers
      *
      * @return self
      */
@@ -533,7 +533,7 @@ class ListGroupBuysItem implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets tiers
      *
-     * @return \Crossly\Model\Group\ListGroupBuysItemTiers[]
+     * @return \Crossly\Model\Group\CreateGroupBuyRequestTiers[]
      */
     public function getTiers()
     {
@@ -543,7 +543,7 @@ class ListGroupBuysItem implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets tiers
      *
-     * @param \Crossly\Model\Group\ListGroupBuysItemTiers[] $tiers tiers
+     * @param \Crossly\Model\Group\CreateGroupBuyRequestTiers[] $tiers tiers
      *
      * @return self
      */

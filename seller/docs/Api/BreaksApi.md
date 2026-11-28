@@ -16,7 +16,7 @@ Method | HTTP request | Description
 ## `createBreak()`
 
 ```php
-createBreak(): \Crossly\Model\Breaks\CreateBreakResponse
+createBreak($create_break_request): \Crossly\Model\Breaks\CreateBreakResponse
 ```
 
 Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
@@ -38,9 +38,10 @@ $apiInstance = new Crossly\Api\BreaksApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_break_request = new \Crossly\Model\Breaks\CreateBreakRequest(); // \Crossly\Model\Breaks\CreateBreakRequest
 
 try {
-    $result = $apiInstance->createBreak();
+    $result = $apiInstance->createBreak($create_break_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BreaksApi->createBreak: ', $e->getMessage(), PHP_EOL;
@@ -49,7 +50,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_break_request** | **\Crossly\Model\Breaks\CreateBreakRequest**|  |
 
 ### Return type
 
@@ -61,7 +64,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -241,7 +244,7 @@ Name | Type | Description  | Notes
 ## `createBreakSpotHit()`
 
 ```php
-createBreakSpotHit($id, $spot_id): \Crossly\Model\Group\UpdateGroupBuyResponse
+createBreakSpotHit($id, $spot_id, $create_break_spot_hit_request): \Crossly\Model\Group\UpdateGroupBuyResponse
 ```
 
 Record what a spot pulled.
@@ -265,9 +268,10 @@ $apiInstance = new Crossly\Api\BreaksApi(
 );
 $id = 'id_example'; // string
 $spot_id = 'spot_id_example'; // string
+$create_break_spot_hit_request = new \Crossly\Model\Breaks\CreateBreakSpotHitRequest(); // \Crossly\Model\Breaks\CreateBreakSpotHitRequest
 
 try {
-    $result = $apiInstance->createBreakSpotHit($id, $spot_id);
+    $result = $apiInstance->createBreakSpotHit($id, $spot_id, $create_break_spot_hit_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BreaksApi->createBreakSpotHit: ', $e->getMessage(), PHP_EOL;
@@ -280,6 +284,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
  **spot_id** | **string**|  |
+ **create_break_spot_hit_request** | **\Crossly\Model\Breaks\CreateBreakSpotHitRequest**|  |
 
 ### Return type
 
@@ -291,7 +296,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

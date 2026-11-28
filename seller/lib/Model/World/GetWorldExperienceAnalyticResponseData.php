@@ -60,7 +60,7 @@ class GetWorldExperienceAnalyticResponseData implements ModelInterface, ArrayAcc
       * @var string[]
       */
     protected static $openAPITypes = [
-        'range' => '\Crossly\Model\Common\FromTo2',
+        'range' => '\Crossly\Model\Listing\CreateListingTagRenameRequest',
         'live' => '\Crossly\Model\World\GetWorldExperienceAnalyticResponseDataOneOfLive',
         'totals' => 'mixed',
         'retention' => '\Crossly\Model\World\GetWorldExperienceAnalyticResponseDataOneOfRetention',
@@ -69,7 +69,7 @@ class GetWorldExperienceAnalyticResponseData implements ModelInterface, ArrayAcc
         'sampled' => 'bool',
         'sampled_out_events' => 'float',
         'alerts' => '\Crossly\Model\World\GetWorldExperienceAnalyticResponseDataOneOfAlerts[]',
-        'raw_range' => '\Crossly\Model\Common\FromTo2',
+        'raw_range' => '\Crossly\Model\Listing\CreateListingTagRenameRequest',
         'session_length' => '\Crossly\Model\World\GetWorldExperienceAnalyticResponseDataOneOf1SessionLength[]',
         'by_platform' => '\Crossly\Model\World\GetWorldExperienceAnalyticResponseDataOneOf1ByPlatformItem[]',
         'by_source' => '\Crossly\Model\World\GetWorldExperienceAnalyticResponseDataOneOf1BySourceItem[]',
@@ -392,7 +392,7 @@ class GetWorldExperienceAnalyticResponseData implements ModelInterface, ArrayAcc
     /**
      * Gets range
      *
-     * @return \Crossly\Model\Common\FromTo2
+     * @return \Crossly\Model\Listing\CreateListingTagRenameRequest
      */
     public function getRange()
     {
@@ -402,7 +402,7 @@ class GetWorldExperienceAnalyticResponseData implements ModelInterface, ArrayAcc
     /**
      * Sets range
      *
-     * @param \Crossly\Model\Common\FromTo2 $range range
+     * @param \Crossly\Model\Listing\CreateListingTagRenameRequest $range range
      *
      * @return self
      */
@@ -608,7 +608,7 @@ class GetWorldExperienceAnalyticResponseData implements ModelInterface, ArrayAcc
     /**
      * Gets raw_range
      *
-     * @return \Crossly\Model\Common\FromTo2|null
+     * @return \Crossly\Model\Listing\CreateListingTagRenameRequest|null
      */
     public function getRawRange()
     {
@@ -618,7 +618,7 @@ class GetWorldExperienceAnalyticResponseData implements ModelInterface, ArrayAcc
     /**
      * Sets raw_range
      *
-     * @param \Crossly\Model\Common\FromTo2|null $raw_range raw_range
+     * @param \Crossly\Model\Listing\CreateListingTagRenameRequest|null $raw_range raw_range
      *
      * @return self
      */

@@ -63,16 +63,16 @@ class RentalResponseData implements ModelInterface, ArrayAccess, \JsonSerializab
         'id' => 'string',
         'created_at' => '\DateTime',
         'status' => 'string',
+        'storefront_id' => 'string',
         'days' => 'float',
         'platform_listing_id' => 'string',
-        'storefront_id' => 'string',
         'shipped_at' => '\DateTime',
         'delivered_at' => '\DateTime',
         'cancelled_at' => '\DateTime',
         'order_id' => 'string',
         'inspected_at' => '\DateTime',
-        'stripe_payment_intent_id' => 'string',
         'seller_user_id' => 'string',
+        'stripe_payment_intent_id' => 'string',
         'payout_account_id' => 'string',
         'crossly_fee_cents' => 'float',
         'shipping_cents' => 'float',
@@ -112,7 +112,7 @@ class RentalResponseData implements ModelInterface, ArrayAccess, \JsonSerializab
         'payout_released_at' => '\DateTime',
         'return_shipped_at' => '\DateTime',
         'condition_photos_return' => 'string[]',
-        'inspection' => '\Crossly\Model\Common\RentalResponseDataInspection[]',
+        'inspection' => '\Crossly\Model\Common\ItemOk[]',
         'bought_out_at' => '\DateTime',
         'buyout_cents' => 'float',
         'not_returned_at' => '\DateTime'
@@ -129,16 +129,16 @@ class RentalResponseData implements ModelInterface, ArrayAccess, \JsonSerializab
         'id' => null,
         'created_at' => 'date-time',
         'status' => null,
+        'storefront_id' => null,
         'days' => null,
         'platform_listing_id' => null,
-        'storefront_id' => null,
         'shipped_at' => 'date-time',
         'delivered_at' => 'date-time',
         'cancelled_at' => 'date-time',
         'order_id' => null,
         'inspected_at' => 'date-time',
-        'stripe_payment_intent_id' => null,
         'seller_user_id' => null,
+        'stripe_payment_intent_id' => null,
         'payout_account_id' => null,
         'crossly_fee_cents' => null,
         'shipping_cents' => null,
@@ -214,16 +214,16 @@ class RentalResponseData implements ModelInterface, ArrayAccess, \JsonSerializab
         'id' => 'id',
         'created_at' => 'createdAt',
         'status' => 'status',
+        'storefront_id' => 'storefrontId',
         'days' => 'days',
         'platform_listing_id' => 'platformListingId',
-        'storefront_id' => 'storefrontId',
         'shipped_at' => 'shippedAt',
         'delivered_at' => 'deliveredAt',
         'cancelled_at' => 'cancelledAt',
         'order_id' => 'orderId',
         'inspected_at' => 'inspectedAt',
-        'stripe_payment_intent_id' => 'stripePaymentIntentId',
         'seller_user_id' => 'sellerUserId',
+        'stripe_payment_intent_id' => 'stripePaymentIntentId',
         'payout_account_id' => 'payoutAccountId',
         'crossly_fee_cents' => 'crosslyFeeCents',
         'shipping_cents' => 'shippingCents',
@@ -278,16 +278,16 @@ class RentalResponseData implements ModelInterface, ArrayAccess, \JsonSerializab
         'id' => 'setId',
         'created_at' => 'setCreatedAt',
         'status' => 'setStatus',
+        'storefront_id' => 'setStorefrontId',
         'days' => 'setDays',
         'platform_listing_id' => 'setPlatformListingId',
-        'storefront_id' => 'setStorefrontId',
         'shipped_at' => 'setShippedAt',
         'delivered_at' => 'setDeliveredAt',
         'cancelled_at' => 'setCancelledAt',
         'order_id' => 'setOrderId',
         'inspected_at' => 'setInspectedAt',
-        'stripe_payment_intent_id' => 'setStripePaymentIntentId',
         'seller_user_id' => 'setSellerUserId',
+        'stripe_payment_intent_id' => 'setStripePaymentIntentId',
         'payout_account_id' => 'setPayoutAccountId',
         'crossly_fee_cents' => 'setCrosslyFeeCents',
         'shipping_cents' => 'setShippingCents',
@@ -342,16 +342,16 @@ class RentalResponseData implements ModelInterface, ArrayAccess, \JsonSerializab
         'id' => 'getId',
         'created_at' => 'getCreatedAt',
         'status' => 'getStatus',
+        'storefront_id' => 'getStorefrontId',
         'days' => 'getDays',
         'platform_listing_id' => 'getPlatformListingId',
-        'storefront_id' => 'getStorefrontId',
         'shipped_at' => 'getShippedAt',
         'delivered_at' => 'getDeliveredAt',
         'cancelled_at' => 'getCancelledAt',
         'order_id' => 'getOrderId',
         'inspected_at' => 'getInspectedAt',
-        'stripe_payment_intent_id' => 'getStripePaymentIntentId',
         'seller_user_id' => 'getSellerUserId',
+        'stripe_payment_intent_id' => 'getStripePaymentIntentId',
         'payout_account_id' => 'getPayoutAccountId',
         'crossly_fee_cents' => 'getCrosslyFeeCents',
         'shipping_cents' => 'getShippingCents',
@@ -457,16 +457,16 @@ class RentalResponseData implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->container['id'] = $data['id'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
+        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
         $this->container['days'] = $data['days'] ?? null;
         $this->container['platform_listing_id'] = $data['platform_listing_id'] ?? null;
-        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
         $this->container['shipped_at'] = $data['shipped_at'] ?? null;
         $this->container['delivered_at'] = $data['delivered_at'] ?? null;
         $this->container['cancelled_at'] = $data['cancelled_at'] ?? null;
         $this->container['order_id'] = $data['order_id'] ?? null;
         $this->container['inspected_at'] = $data['inspected_at'] ?? null;
-        $this->container['stripe_payment_intent_id'] = $data['stripe_payment_intent_id'] ?? null;
         $this->container['seller_user_id'] = $data['seller_user_id'] ?? null;
+        $this->container['stripe_payment_intent_id'] = $data['stripe_payment_intent_id'] ?? null;
         $this->container['payout_account_id'] = $data['payout_account_id'] ?? null;
         $this->container['crossly_fee_cents'] = $data['crossly_fee_cents'] ?? null;
         $this->container['shipping_cents'] = $data['shipping_cents'] ?? null;
@@ -705,6 +705,30 @@ class RentalResponseData implements ModelInterface, ArrayAccess, \JsonSerializab
     }
 
     /**
+     * Gets storefront_id
+     *
+     * @return string|null
+     */
+    public function getStorefrontId()
+    {
+        return $this->container['storefront_id'];
+    }
+
+    /**
+     * Sets storefront_id
+     *
+     * @param string|null $storefront_id storefront_id
+     *
+     * @return self
+     */
+    public function setStorefrontId($storefront_id)
+    {
+        $this->container['storefront_id'] = $storefront_id;
+
+        return $this;
+    }
+
+    /**
      * Gets days
      *
      * @return float
@@ -748,30 +772,6 @@ class RentalResponseData implements ModelInterface, ArrayAccess, \JsonSerializab
     public function setPlatformListingId($platform_listing_id)
     {
         $this->container['platform_listing_id'] = $platform_listing_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets storefront_id
-     *
-     * @return string|null
-     */
-    public function getStorefrontId()
-    {
-        return $this->container['storefront_id'];
-    }
-
-    /**
-     * Sets storefront_id
-     *
-     * @param string|null $storefront_id storefront_id
-     *
-     * @return self
-     */
-    public function setStorefrontId($storefront_id)
-    {
-        $this->container['storefront_id'] = $storefront_id;
 
         return $this;
     }
@@ -897,30 +897,6 @@ class RentalResponseData implements ModelInterface, ArrayAccess, \JsonSerializab
     }
 
     /**
-     * Gets stripe_payment_intent_id
-     *
-     * @return string|null
-     */
-    public function getStripePaymentIntentId()
-    {
-        return $this->container['stripe_payment_intent_id'];
-    }
-
-    /**
-     * Sets stripe_payment_intent_id
-     *
-     * @param string|null $stripe_payment_intent_id stripe_payment_intent_id
-     *
-     * @return self
-     */
-    public function setStripePaymentIntentId($stripe_payment_intent_id)
-    {
-        $this->container['stripe_payment_intent_id'] = $stripe_payment_intent_id;
-
-        return $this;
-    }
-
-    /**
      * Gets seller_user_id
      *
      * @return string
@@ -940,6 +916,30 @@ class RentalResponseData implements ModelInterface, ArrayAccess, \JsonSerializab
     public function setSellerUserId($seller_user_id)
     {
         $this->container['seller_user_id'] = $seller_user_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets stripe_payment_intent_id
+     *
+     * @return string|null
+     */
+    public function getStripePaymentIntentId()
+    {
+        return $this->container['stripe_payment_intent_id'];
+    }
+
+    /**
+     * Sets stripe_payment_intent_id
+     *
+     * @param string|null $stripe_payment_intent_id stripe_payment_intent_id
+     *
+     * @return self
+     */
+    public function setStripePaymentIntentId($stripe_payment_intent_id)
+    {
+        $this->container['stripe_payment_intent_id'] = $stripe_payment_intent_id;
 
         return $this;
     }
@@ -1883,7 +1883,7 @@ class RentalResponseData implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets inspection
      *
-     * @return \Crossly\Model\Common\RentalResponseDataInspection[]
+     * @return \Crossly\Model\Common\ItemOk[]
      */
     public function getInspection()
     {
@@ -1893,7 +1893,7 @@ class RentalResponseData implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets inspection
      *
-     * @param \Crossly\Model\Common\RentalResponseDataInspection[] $inspection inspection
+     * @param \Crossly\Model\Common\ItemOk[] $inspection inspection
      *
      * @return self
      */

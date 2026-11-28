@@ -71,23 +71,20 @@ class UpdateStorefrontSettingResponseData implements ModelInterface, ArrayAccess
         'arrival_condition_window_hours' => 'float',
         'theme' => 'array<string,mixed>',
         'updated_at' => '\DateTime',
-        'published' => 'bool',
         'storefront_id' => 'string',
+        'published' => 'bool',
         'published_at' => '\DateTime',
         'bio' => 'string',
         'tagline' => 'string',
         'banner_image_url' => 'string',
         'bundle_discount_bps' => 'float',
-        'return_preset_id' => 'string',
-        'shipping_preset_id' => 'string',
-        'payment_preset_id' => 'string',
-        'custom_domain' => 'string',
         'featured_listing_ids' => 'string[]',
         'ship_from_city' => 'string',
         'ship_from_state' => 'string',
         'ship_from_zip' => 'string',
         'ship_from_country' => 'string',
         'accepts_custom_orders' => 'bool',
+        'custom_domain' => 'string',
         'custom_domain_verified_at' => '\DateTime',
         'logo_image_url' => 'string',
         'seo_title' => 'string',
@@ -104,6 +101,9 @@ class UpdateStorefrontSettingResponseData implements ModelInterface, ArrayAccess
         'ship_from_address_id' => 'string',
         'return_address_id' => 'string',
         'match_own_prices' => 'bool',
+        'shipping_preset_id' => 'string',
+        'return_preset_id' => 'string',
+        'payment_preset_id' => 'string',
         'site_published_at' => '\DateTime',
         'site_draft_updated_at' => '\DateTime',
         'site_enabled' => 'bool',
@@ -136,23 +136,20 @@ class UpdateStorefrontSettingResponseData implements ModelInterface, ArrayAccess
         'arrival_condition_window_hours' => null,
         'theme' => null,
         'updated_at' => 'date-time',
-        'published' => null,
         'storefront_id' => null,
+        'published' => null,
         'published_at' => 'date-time',
         'bio' => null,
         'tagline' => null,
         'banner_image_url' => null,
         'bundle_discount_bps' => null,
-        'return_preset_id' => null,
-        'shipping_preset_id' => null,
-        'payment_preset_id' => null,
-        'custom_domain' => null,
         'featured_listing_ids' => null,
         'ship_from_city' => null,
         'ship_from_state' => null,
         'ship_from_zip' => null,
         'ship_from_country' => null,
         'accepts_custom_orders' => null,
+        'custom_domain' => null,
         'custom_domain_verified_at' => 'date-time',
         'logo_image_url' => null,
         'seo_title' => null,
@@ -169,6 +166,9 @@ class UpdateStorefrontSettingResponseData implements ModelInterface, ArrayAccess
         'ship_from_address_id' => null,
         'return_address_id' => null,
         'match_own_prices' => null,
+        'shipping_preset_id' => null,
+        'return_preset_id' => null,
+        'payment_preset_id' => null,
         'site_published_at' => 'date-time',
         'site_draft_updated_at' => 'date-time',
         'site_enabled' => null,
@@ -220,23 +220,20 @@ class UpdateStorefrontSettingResponseData implements ModelInterface, ArrayAccess
         'arrival_condition_window_hours' => 'arrivalConditionWindowHours',
         'theme' => 'theme',
         'updated_at' => 'updatedAt',
-        'published' => 'published',
         'storefront_id' => 'storefrontId',
+        'published' => 'published',
         'published_at' => 'publishedAt',
         'bio' => 'bio',
         'tagline' => 'tagline',
         'banner_image_url' => 'bannerImageUrl',
         'bundle_discount_bps' => 'bundleDiscountBps',
-        'return_preset_id' => 'returnPresetId',
-        'shipping_preset_id' => 'shippingPresetId',
-        'payment_preset_id' => 'paymentPresetId',
-        'custom_domain' => 'customDomain',
         'featured_listing_ids' => 'featuredListingIds',
         'ship_from_city' => 'shipFromCity',
         'ship_from_state' => 'shipFromState',
         'ship_from_zip' => 'shipFromZip',
         'ship_from_country' => 'shipFromCountry',
         'accepts_custom_orders' => 'acceptsCustomOrders',
+        'custom_domain' => 'customDomain',
         'custom_domain_verified_at' => 'customDomainVerifiedAt',
         'logo_image_url' => 'logoImageUrl',
         'seo_title' => 'seoTitle',
@@ -253,6 +250,9 @@ class UpdateStorefrontSettingResponseData implements ModelInterface, ArrayAccess
         'ship_from_address_id' => 'shipFromAddressId',
         'return_address_id' => 'returnAddressId',
         'match_own_prices' => 'matchOwnPrices',
+        'shipping_preset_id' => 'shippingPresetId',
+        'return_preset_id' => 'returnPresetId',
+        'payment_preset_id' => 'paymentPresetId',
         'site_published_at' => 'sitePublishedAt',
         'site_draft_updated_at' => 'siteDraftUpdatedAt',
         'site_enabled' => 'siteEnabled',
@@ -283,23 +283,20 @@ class UpdateStorefrontSettingResponseData implements ModelInterface, ArrayAccess
         'arrival_condition_window_hours' => 'setArrivalConditionWindowHours',
         'theme' => 'setTheme',
         'updated_at' => 'setUpdatedAt',
-        'published' => 'setPublished',
         'storefront_id' => 'setStorefrontId',
+        'published' => 'setPublished',
         'published_at' => 'setPublishedAt',
         'bio' => 'setBio',
         'tagline' => 'setTagline',
         'banner_image_url' => 'setBannerImageUrl',
         'bundle_discount_bps' => 'setBundleDiscountBps',
-        'return_preset_id' => 'setReturnPresetId',
-        'shipping_preset_id' => 'setShippingPresetId',
-        'payment_preset_id' => 'setPaymentPresetId',
-        'custom_domain' => 'setCustomDomain',
         'featured_listing_ids' => 'setFeaturedListingIds',
         'ship_from_city' => 'setShipFromCity',
         'ship_from_state' => 'setShipFromState',
         'ship_from_zip' => 'setShipFromZip',
         'ship_from_country' => 'setShipFromCountry',
         'accepts_custom_orders' => 'setAcceptsCustomOrders',
+        'custom_domain' => 'setCustomDomain',
         'custom_domain_verified_at' => 'setCustomDomainVerifiedAt',
         'logo_image_url' => 'setLogoImageUrl',
         'seo_title' => 'setSeoTitle',
@@ -316,6 +313,9 @@ class UpdateStorefrontSettingResponseData implements ModelInterface, ArrayAccess
         'ship_from_address_id' => 'setShipFromAddressId',
         'return_address_id' => 'setReturnAddressId',
         'match_own_prices' => 'setMatchOwnPrices',
+        'shipping_preset_id' => 'setShippingPresetId',
+        'return_preset_id' => 'setReturnPresetId',
+        'payment_preset_id' => 'setPaymentPresetId',
         'site_published_at' => 'setSitePublishedAt',
         'site_draft_updated_at' => 'setSiteDraftUpdatedAt',
         'site_enabled' => 'setSiteEnabled',
@@ -346,23 +346,20 @@ class UpdateStorefrontSettingResponseData implements ModelInterface, ArrayAccess
         'arrival_condition_window_hours' => 'getArrivalConditionWindowHours',
         'theme' => 'getTheme',
         'updated_at' => 'getUpdatedAt',
-        'published' => 'getPublished',
         'storefront_id' => 'getStorefrontId',
+        'published' => 'getPublished',
         'published_at' => 'getPublishedAt',
         'bio' => 'getBio',
         'tagline' => 'getTagline',
         'banner_image_url' => 'getBannerImageUrl',
         'bundle_discount_bps' => 'getBundleDiscountBps',
-        'return_preset_id' => 'getReturnPresetId',
-        'shipping_preset_id' => 'getShippingPresetId',
-        'payment_preset_id' => 'getPaymentPresetId',
-        'custom_domain' => 'getCustomDomain',
         'featured_listing_ids' => 'getFeaturedListingIds',
         'ship_from_city' => 'getShipFromCity',
         'ship_from_state' => 'getShipFromState',
         'ship_from_zip' => 'getShipFromZip',
         'ship_from_country' => 'getShipFromCountry',
         'accepts_custom_orders' => 'getAcceptsCustomOrders',
+        'custom_domain' => 'getCustomDomain',
         'custom_domain_verified_at' => 'getCustomDomainVerifiedAt',
         'logo_image_url' => 'getLogoImageUrl',
         'seo_title' => 'getSeoTitle',
@@ -379,6 +376,9 @@ class UpdateStorefrontSettingResponseData implements ModelInterface, ArrayAccess
         'ship_from_address_id' => 'getShipFromAddressId',
         'return_address_id' => 'getReturnAddressId',
         'match_own_prices' => 'getMatchOwnPrices',
+        'shipping_preset_id' => 'getShippingPresetId',
+        'return_preset_id' => 'getReturnPresetId',
+        'payment_preset_id' => 'getPaymentPresetId',
         'site_published_at' => 'getSitePublishedAt',
         'site_draft_updated_at' => 'getSiteDraftUpdatedAt',
         'site_enabled' => 'getSiteEnabled',
@@ -477,23 +477,20 @@ class UpdateStorefrontSettingResponseData implements ModelInterface, ArrayAccess
         $this->container['arrival_condition_window_hours'] = $data['arrival_condition_window_hours'] ?? null;
         $this->container['theme'] = $data['theme'] ?? null;
         $this->container['updated_at'] = $data['updated_at'] ?? null;
-        $this->container['published'] = $data['published'] ?? null;
         $this->container['storefront_id'] = $data['storefront_id'] ?? null;
+        $this->container['published'] = $data['published'] ?? null;
         $this->container['published_at'] = $data['published_at'] ?? null;
         $this->container['bio'] = $data['bio'] ?? null;
         $this->container['tagline'] = $data['tagline'] ?? null;
         $this->container['banner_image_url'] = $data['banner_image_url'] ?? null;
         $this->container['bundle_discount_bps'] = $data['bundle_discount_bps'] ?? null;
-        $this->container['return_preset_id'] = $data['return_preset_id'] ?? null;
-        $this->container['shipping_preset_id'] = $data['shipping_preset_id'] ?? null;
-        $this->container['payment_preset_id'] = $data['payment_preset_id'] ?? null;
-        $this->container['custom_domain'] = $data['custom_domain'] ?? null;
         $this->container['featured_listing_ids'] = $data['featured_listing_ids'] ?? null;
         $this->container['ship_from_city'] = $data['ship_from_city'] ?? null;
         $this->container['ship_from_state'] = $data['ship_from_state'] ?? null;
         $this->container['ship_from_zip'] = $data['ship_from_zip'] ?? null;
         $this->container['ship_from_country'] = $data['ship_from_country'] ?? null;
         $this->container['accepts_custom_orders'] = $data['accepts_custom_orders'] ?? null;
+        $this->container['custom_domain'] = $data['custom_domain'] ?? null;
         $this->container['custom_domain_verified_at'] = $data['custom_domain_verified_at'] ?? null;
         $this->container['logo_image_url'] = $data['logo_image_url'] ?? null;
         $this->container['seo_title'] = $data['seo_title'] ?? null;
@@ -510,6 +507,9 @@ class UpdateStorefrontSettingResponseData implements ModelInterface, ArrayAccess
         $this->container['ship_from_address_id'] = $data['ship_from_address_id'] ?? null;
         $this->container['return_address_id'] = $data['return_address_id'] ?? null;
         $this->container['match_own_prices'] = $data['match_own_prices'] ?? null;
+        $this->container['shipping_preset_id'] = $data['shipping_preset_id'] ?? null;
+        $this->container['return_preset_id'] = $data['return_preset_id'] ?? null;
+        $this->container['payment_preset_id'] = $data['payment_preset_id'] ?? null;
         $this->container['site_published_at'] = $data['site_published_at'] ?? null;
         $this->container['site_draft_updated_at'] = $data['site_draft_updated_at'] ?? null;
         $this->container['site_enabled'] = $data['site_enabled'] ?? null;
@@ -538,11 +538,11 @@ class UpdateStorefrontSettingResponseData implements ModelInterface, ArrayAccess
         if ($this->container['updated_at'] === null) {
             $invalidProperties[] = "'updated_at' can't be null";
         }
-        if ($this->container['published'] === null) {
-            $invalidProperties[] = "'published' can't be null";
-        }
         if ($this->container['storefront_id'] === null) {
             $invalidProperties[] = "'storefront_id' can't be null";
+        }
+        if ($this->container['published'] === null) {
+            $invalidProperties[] = "'published' can't be null";
         }
         if ($this->container['bundle_discount_bps'] === null) {
             $invalidProperties[] = "'bundle_discount_bps' can't be null";
@@ -863,30 +863,6 @@ class UpdateStorefrontSettingResponseData implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets published
-     *
-     * @return bool
-     */
-    public function getPublished()
-    {
-        return $this->container['published'];
-    }
-
-    /**
-     * Sets published
-     *
-     * @param bool $published published
-     *
-     * @return self
-     */
-    public function setPublished($published)
-    {
-        $this->container['published'] = $published;
-
-        return $this;
-    }
-
-    /**
      * Gets storefront_id
      *
      * @return string
@@ -906,6 +882,30 @@ class UpdateStorefrontSettingResponseData implements ModelInterface, ArrayAccess
     public function setStorefrontId($storefront_id)
     {
         $this->container['storefront_id'] = $storefront_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets published
+     *
+     * @return bool
+     */
+    public function getPublished()
+    {
+        return $this->container['published'];
+    }
+
+    /**
+     * Sets published
+     *
+     * @param bool $published published
+     *
+     * @return self
+     */
+    public function setPublished($published)
+    {
+        $this->container['published'] = $published;
 
         return $this;
     }
@@ -1026,102 +1026,6 @@ class UpdateStorefrontSettingResponseData implements ModelInterface, ArrayAccess
     public function setBundleDiscountBps($bundle_discount_bps)
     {
         $this->container['bundle_discount_bps'] = $bundle_discount_bps;
-
-        return $this;
-    }
-
-    /**
-     * Gets return_preset_id
-     *
-     * @return string|null
-     */
-    public function getReturnPresetId()
-    {
-        return $this->container['return_preset_id'];
-    }
-
-    /**
-     * Sets return_preset_id
-     *
-     * @param string|null $return_preset_id return_preset_id
-     *
-     * @return self
-     */
-    public function setReturnPresetId($return_preset_id)
-    {
-        $this->container['return_preset_id'] = $return_preset_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets shipping_preset_id
-     *
-     * @return string|null
-     */
-    public function getShippingPresetId()
-    {
-        return $this->container['shipping_preset_id'];
-    }
-
-    /**
-     * Sets shipping_preset_id
-     *
-     * @param string|null $shipping_preset_id shipping_preset_id
-     *
-     * @return self
-     */
-    public function setShippingPresetId($shipping_preset_id)
-    {
-        $this->container['shipping_preset_id'] = $shipping_preset_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets payment_preset_id
-     *
-     * @return string|null
-     */
-    public function getPaymentPresetId()
-    {
-        return $this->container['payment_preset_id'];
-    }
-
-    /**
-     * Sets payment_preset_id
-     *
-     * @param string|null $payment_preset_id payment_preset_id
-     *
-     * @return self
-     */
-    public function setPaymentPresetId($payment_preset_id)
-    {
-        $this->container['payment_preset_id'] = $payment_preset_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets custom_domain
-     *
-     * @return string|null
-     */
-    public function getCustomDomain()
-    {
-        return $this->container['custom_domain'];
-    }
-
-    /**
-     * Sets custom_domain
-     *
-     * @param string|null $custom_domain custom_domain
-     *
-     * @return self
-     */
-    public function setCustomDomain($custom_domain)
-    {
-        $this->container['custom_domain'] = $custom_domain;
 
         return $this;
     }
@@ -1266,6 +1170,30 @@ class UpdateStorefrontSettingResponseData implements ModelInterface, ArrayAccess
     public function setAcceptsCustomOrders($accepts_custom_orders)
     {
         $this->container['accepts_custom_orders'] = $accepts_custom_orders;
+
+        return $this;
+    }
+
+    /**
+     * Gets custom_domain
+     *
+     * @return string|null
+     */
+    public function getCustomDomain()
+    {
+        return $this->container['custom_domain'];
+    }
+
+    /**
+     * Sets custom_domain
+     *
+     * @param string|null $custom_domain custom_domain
+     *
+     * @return self
+     */
+    public function setCustomDomain($custom_domain)
+    {
+        $this->container['custom_domain'] = $custom_domain;
 
         return $this;
     }
@@ -1650,6 +1578,78 @@ class UpdateStorefrontSettingResponseData implements ModelInterface, ArrayAccess
     public function setMatchOwnPrices($match_own_prices)
     {
         $this->container['match_own_prices'] = $match_own_prices;
+
+        return $this;
+    }
+
+    /**
+     * Gets shipping_preset_id
+     *
+     * @return string|null
+     */
+    public function getShippingPresetId()
+    {
+        return $this->container['shipping_preset_id'];
+    }
+
+    /**
+     * Sets shipping_preset_id
+     *
+     * @param string|null $shipping_preset_id shipping_preset_id
+     *
+     * @return self
+     */
+    public function setShippingPresetId($shipping_preset_id)
+    {
+        $this->container['shipping_preset_id'] = $shipping_preset_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets return_preset_id
+     *
+     * @return string|null
+     */
+    public function getReturnPresetId()
+    {
+        return $this->container['return_preset_id'];
+    }
+
+    /**
+     * Sets return_preset_id
+     *
+     * @param string|null $return_preset_id return_preset_id
+     *
+     * @return self
+     */
+    public function setReturnPresetId($return_preset_id)
+    {
+        $this->container['return_preset_id'] = $return_preset_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets payment_preset_id
+     *
+     * @return string|null
+     */
+    public function getPaymentPresetId()
+    {
+        return $this->container['payment_preset_id'];
+    }
+
+    /**
+     * Sets payment_preset_id
+     *
+     * @param string|null $payment_preset_id payment_preset_id
+     *
+     * @return self
+     */
+    public function setPaymentPresetId($payment_preset_id)
+    {
+        $this->container['payment_preset_id'] = $payment_preset_id;
 
         return $this;
     }

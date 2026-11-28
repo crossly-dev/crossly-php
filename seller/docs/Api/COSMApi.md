@@ -39,7 +39,7 @@ Method | HTTP request | Description
 ## `createCosmAttestationAnchor()`
 
 ```php
-createCosmAttestationAnchor($id): \Crossly\Model\Cosm\CreateCosmAttestationAnchorResponse
+createCosmAttestationAnchor($id, $create_cosm_attestation_anchor_request): \Crossly\Model\Cosm\CreateCosmAttestationAnchorResponse
 ```
 
 Record a signature for a commitment anchored BY HAND.
@@ -64,9 +64,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     $config
 );
 $id = 'id_example'; // string
+$create_cosm_attestation_anchor_request = new \Crossly\Model\Cosm\CreateCosmAttestationAnchorRequest(); // \Crossly\Model\Cosm\CreateCosmAttestationAnchorRequest
 
 try {
-    $result = $apiInstance->createCosmAttestationAnchor($id);
+    $result = $apiInstance->createCosmAttestationAnchor($id, $create_cosm_attestation_anchor_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->createCosmAttestationAnchor: ', $e->getMessage(), PHP_EOL;
@@ -78,6 +79,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_cosm_attestation_anchor_request** | **\Crossly\Model\Cosm\CreateCosmAttestationAnchorRequest**|  |
 
 ### Return type
 
@@ -89,7 +91,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -98,7 +100,7 @@ Name | Type | Description  | Notes
 ## `createCosmAuction()`
 
 ```php
-createCosmAuction(): \Crossly\Model\Cosm\CreateCosmAuctionResponse
+createCosmAuction($create_cosm_auction_request): \Crossly\Model\Cosm\CreateCosmAuctionResponse
 ```
 
 List an owned cosmetic for COSM.
@@ -122,9 +124,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cosm_auction_request = new \Crossly\Model\Cosm\CreateCosmAuctionRequest(); // \Crossly\Model\Cosm\CreateCosmAuctionRequest
 
 try {
-    $result = $apiInstance->createCosmAuction();
+    $result = $apiInstance->createCosmAuction($create_cosm_auction_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->createCosmAuction: ', $e->getMessage(), PHP_EOL;
@@ -133,7 +136,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cosm_auction_request** | **\Crossly\Model\Cosm\CreateCosmAuctionRequest**|  |
 
 ### Return type
 
@@ -145,7 +150,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -154,7 +159,7 @@ This endpoint does not need any parameter.
 ## `createCosmAuctionBuy()`
 
 ```php
-createCosmAuctionBuy($id): \Crossly\Model\Cosm\CreateCosmFusionResponse
+createCosmAuctionBuy($id, $subject_id_request): \Crossly\Model\Cosm\CreateCosmFusionResponse
 ```
 
 Buy an open listing.
@@ -179,9 +184,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     $config
 );
 $id = 'id_example'; // string
+$subject_id_request = new \Crossly\Model\Common\SubjectIdRequest(); // \Crossly\Model\Common\SubjectIdRequest
 
 try {
-    $result = $apiInstance->createCosmAuctionBuy($id);
+    $result = $apiInstance->createCosmAuctionBuy($id, $subject_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->createCosmAuctionBuy: ', $e->getMessage(), PHP_EOL;
@@ -193,6 +199,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **subject_id_request** | **\Crossly\Model\Common\SubjectIdRequest**|  |
 
 ### Return type
 
@@ -204,7 +211,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -213,7 +220,7 @@ Name | Type | Description  | Notes
 ## `createCosmCosmeticBuy()`
 
 ```php
-createCosmCosmeticBuy($id): \Crossly\Model\Cosm\CreateCosmCosmeticBuyResponse
+createCosmCosmeticBuy($id, $subject_id_request): \Crossly\Model\Cosm\CreateCosmCosmeticBuyResponse
 ```
 
 Buy an earned-tier cosmetic. The COSM is DESTROYED.
@@ -238,9 +245,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     $config
 );
 $id = 'id_example'; // string
+$subject_id_request = new \Crossly\Model\Common\SubjectIdRequest(); // \Crossly\Model\Common\SubjectIdRequest
 
 try {
-    $result = $apiInstance->createCosmCosmeticBuy($id);
+    $result = $apiInstance->createCosmCosmeticBuy($id, $subject_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->createCosmCosmeticBuy: ', $e->getMessage(), PHP_EOL;
@@ -252,6 +260,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **subject_id_request** | **\Crossly\Model\Common\SubjectIdRequest**|  |
 
 ### Return type
 
@@ -263,7 +272,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -272,7 +281,7 @@ Name | Type | Description  | Notes
 ## `createCosmCosmeticBuyCbx()`
 
 ```php
-createCosmCosmeticBuyCbx($id): \Crossly\Model\Cosm\CreateCosmCosmeticBuyCbxResponse
+createCosmCosmeticBuyCbx($id, $create_cosm_cosmetic_buy_cbx_request): \Crossly\Model\Cosm\CreateCosmCosmeticBuyCbxResponse
 ```
 
 Buy a dollar-priced cosmetic, paying in CBX.
@@ -297,9 +306,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     $config
 );
 $id = 'id_example'; // string
+$create_cosm_cosmetic_buy_cbx_request = new \Crossly\Model\Cosm\CreateCosmCosmeticBuyCbxRequest(); // \Crossly\Model\Cosm\CreateCosmCosmeticBuyCbxRequest
 
 try {
-    $result = $apiInstance->createCosmCosmeticBuyCbx($id);
+    $result = $apiInstance->createCosmCosmeticBuyCbx($id, $create_cosm_cosmetic_buy_cbx_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->createCosmCosmeticBuyCbx: ', $e->getMessage(), PHP_EOL;
@@ -311,6 +321,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_cosm_cosmetic_buy_cbx_request** | **\Crossly\Model\Cosm\CreateCosmCosmeticBuyCbxRequest**|  |
 
 ### Return type
 
@@ -322,7 +333,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -331,7 +342,7 @@ Name | Type | Description  | Notes
 ## `createCosmCosmeticClaim()`
 
 ```php
-createCosmCosmeticClaim($id): \Crossly\Model\Cosm\CreateCosmCosmeticClaimResponse
+createCosmCosmeticClaim($id, $subject_id_request): \Crossly\Model\Cosm\CreateCosmCosmeticClaimResponse
 ```
 
 Claim a stake-exclusive cosmetic once tenure qualifies.
@@ -356,9 +367,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     $config
 );
 $id = 'id_example'; // string
+$subject_id_request = new \Crossly\Model\Common\SubjectIdRequest(); // \Crossly\Model\Common\SubjectIdRequest
 
 try {
-    $result = $apiInstance->createCosmCosmeticClaim($id);
+    $result = $apiInstance->createCosmCosmeticClaim($id, $subject_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->createCosmCosmeticClaim: ', $e->getMessage(), PHP_EOL;
@@ -370,6 +382,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **subject_id_request** | **\Crossly\Model\Common\SubjectIdRequest**|  |
 
 ### Return type
 
@@ -381,7 +394,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -390,7 +403,7 @@ Name | Type | Description  | Notes
 ## `createCosmFusion()`
 
 ```php
-createCosmFusion($recipe_id): \Crossly\Model\Cosm\CreateCosmFusionResponse
+createCosmFusion($recipe_id, $subject_id_request): \Crossly\Model\Cosm\CreateCosmFusionResponse
 ```
 
 Fuse two cosmetics plus COSM into a rarer one.
@@ -415,9 +428,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     $config
 );
 $recipe_id = 'recipe_id_example'; // string
+$subject_id_request = new \Crossly\Model\Common\SubjectIdRequest(); // \Crossly\Model\Common\SubjectIdRequest
 
 try {
-    $result = $apiInstance->createCosmFusion($recipe_id);
+    $result = $apiInstance->createCosmFusion($recipe_id, $subject_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->createCosmFusion: ', $e->getMessage(), PHP_EOL;
@@ -429,6 +443,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **recipe_id** | **string**|  |
+ **subject_id_request** | **\Crossly\Model\Common\SubjectIdRequest**|  |
 
 ### Return type
 
@@ -440,7 +455,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -449,7 +464,7 @@ Name | Type | Description  | Notes
 ## `createCosmHandle()`
 
 ```php
-createCosmHandle(): \Crossly\Model\Cosm\CreateCosmHandleResponse
+createCosmHandle($create_cosm_handle_request): \Crossly\Model\Cosm\CreateCosmHandleResponse
 ```
 
 Claim a vanity handle, burning COSM.
@@ -473,9 +488,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cosm_handle_request = new \Crossly\Model\Cosm\CreateCosmHandleRequest(); // \Crossly\Model\Cosm\CreateCosmHandleRequest
 
 try {
-    $result = $apiInstance->createCosmHandle();
+    $result = $apiInstance->createCosmHandle($create_cosm_handle_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->createCosmHandle: ', $e->getMessage(), PHP_EOL;
@@ -484,7 +500,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cosm_handle_request** | **\Crossly\Model\Cosm\CreateCosmHandleRequest**|  |
 
 ### Return type
 
@@ -496,7 +514,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -505,7 +523,7 @@ This endpoint does not need any parameter.
 ## `createCosmWithdrawal()`
 
 ```php
-createCosmWithdrawal(): \Crossly\Model\Cosm\CreateCosmWithdrawalResponse
+createCosmWithdrawal($create_cosm_withdrawal_request): \Crossly\Model\Cosm\CreateCosmWithdrawalResponse
 ```
 
 Request a withdrawal to your own proven wallet. REFUSES today.
@@ -529,9 +547,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_cosm_withdrawal_request = new \Crossly\Model\Cosm\CreateCosmWithdrawalRequest(); // \Crossly\Model\Cosm\CreateCosmWithdrawalRequest
 
 try {
-    $result = $apiInstance->createCosmWithdrawal();
+    $result = $apiInstance->createCosmWithdrawal($create_cosm_withdrawal_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->createCosmWithdrawal: ', $e->getMessage(), PHP_EOL;
@@ -540,7 +559,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_cosm_withdrawal_request** | **\Crossly\Model\Cosm\CreateCosmWithdrawalRequest**|  |
 
 ### Return type
 
@@ -552,7 +573,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -561,7 +582,7 @@ This endpoint does not need any parameter.
 ## `deleteCosmHandle()`
 
 ```php
-deleteCosmHandle(): \Crossly\Model\Cosm\DeleteCosmHandleResponse
+deleteCosmHandle($delete_cosm_handle_request): \Crossly\Model\Cosm\DeleteCosmHandleResponse
 ```
 
 Release a handle. NOTHING IS REFUNDED.
@@ -585,9 +606,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     new GuzzleHttp\Client(),
     $config
 );
+$delete_cosm_handle_request = new \Crossly\Model\Cosm\DeleteCosmHandleRequest(); // \Crossly\Model\Cosm\DeleteCosmHandleRequest
 
 try {
-    $result = $apiInstance->deleteCosmHandle();
+    $result = $apiInstance->deleteCosmHandle($delete_cosm_handle_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->deleteCosmHandle: ', $e->getMessage(), PHP_EOL;
@@ -596,7 +618,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **delete_cosm_handle_request** | **\Crossly\Model\Cosm\DeleteCosmHandleRequest**|  | [optional]
 
 ### Return type
 
@@ -608,7 +632,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -617,7 +641,7 @@ This endpoint does not need any parameter.
 ## `deleteCosmPeg()`
 
 ```php
-deleteCosmPeg($listing_id): \Crossly\Model\Cosm\DeleteCosmPegResponse
+deleteCosmPeg($listing_id, $delete_cosm_peg_request): \Crossly\Model\Cosm\DeleteCosmPegResponse
 ```
 
 Stop repricing. The current ask stays where it is.
@@ -642,9 +666,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     $config
 );
 $listing_id = 'listing_id_example'; // string
+$delete_cosm_peg_request = new \Crossly\Model\Cosm\DeleteCosmPegRequest(); // \Crossly\Model\Cosm\DeleteCosmPegRequest
 
 try {
-    $result = $apiInstance->deleteCosmPeg($listing_id);
+    $result = $apiInstance->deleteCosmPeg($listing_id, $delete_cosm_peg_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->deleteCosmPeg: ', $e->getMessage(), PHP_EOL;
@@ -656,6 +681,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **listing_id** | **string**|  |
+ **delete_cosm_peg_request** | **\Crossly\Model\Cosm\DeleteCosmPegRequest**|  | [optional]
 
 ### Return type
 
@@ -667,7 +693,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -676,7 +702,7 @@ Name | Type | Description  | Notes
 ## `getCosmAttestationProof()`
 
 ```php
-getCosmAttestationProof($id): \Crossly\Model\Cosm\GetCosmAttestationProofResponse
+getCosmAttestationProof($id, $subject_id): \Crossly\Model\Cosm\GetCosmAttestationProofResponse
 ```
 
 A Merkle inclusion proof for one subject, against a published root.
@@ -701,9 +727,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     $config
 );
 $id = 'id_example'; // string
+$subject_id = 'subject_id_example'; // string
 
 try {
-    $result = $apiInstance->getCosmAttestationProof($id);
+    $result = $apiInstance->getCosmAttestationProof($id, $subject_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->getCosmAttestationProof: ', $e->getMessage(), PHP_EOL;
@@ -715,6 +742,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **subject_id** | **string**|  |
 
 ### Return type
 
@@ -791,7 +819,7 @@ This endpoint does not need any parameter.
 ## `getCosmBalance()`
 
 ```php
-getCosmBalance(): \Crossly\Model\Cosm\GetCosmBalanceResponse
+getCosmBalance($subject_id): \Crossly\Model\Cosm\GetCosmBalanceResponse
 ```
 
 A subject's COSM balance and the earn rate in force.
@@ -815,9 +843,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     new GuzzleHttp\Client(),
     $config
 );
+$subject_id = 'subject_id_example'; // string
 
 try {
-    $result = $apiInstance->getCosmBalance();
+    $result = $apiInstance->getCosmBalance($subject_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->getCosmBalance: ', $e->getMessage(), PHP_EOL;
@@ -826,7 +855,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subject_id** | **string**|  |
 
 ### Return type
 
@@ -847,7 +878,7 @@ This endpoint does not need any parameter.
 ## `getCosmEmployeeFeeQuote()`
 
 ```php
-getCosmEmployeeFeeQuote(): \Crossly\Model\Cosm\GetCosmEmployeeFeeQuoteResponse
+getCosmEmployeeFeeQuote($total_cents): \Crossly\Model\Cosm\GetCosmEmployeeFeeQuoteResponse
 ```
 
 What one shop-employee conversation will cost, in COSM.
@@ -871,9 +902,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     new GuzzleHttp\Client(),
     $config
 );
+$total_cents = 3.4; // float
 
 try {
-    $result = $apiInstance->getCosmEmployeeFeeQuote();
+    $result = $apiInstance->getCosmEmployeeFeeQuote($total_cents);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->getCosmEmployeeFeeQuote: ', $e->getMessage(), PHP_EOL;
@@ -882,7 +914,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **total_cents** | **float**|  |
 
 ### Return type
 
@@ -962,7 +996,7 @@ Name | Type | Description  | Notes
 ## `getCosmStakeTenure()`
 
 ```php
-getCosmStakeTenure(): \Crossly\Model\Cosm\GetCosmStakeTenureResponse
+getCosmStakeTenure($subject_id): \Crossly\Model\Cosm\GetCosmStakeTenureResponse
 ```
 
 How long a subject has held a stake continuously, in days.
@@ -986,9 +1020,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     new GuzzleHttp\Client(),
     $config
 );
+$subject_id = 'subject_id_example'; // string
 
 try {
-    $result = $apiInstance->getCosmStakeTenure();
+    $result = $apiInstance->getCosmStakeTenure($subject_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->getCosmStakeTenure: ', $e->getMessage(), PHP_EOL;
@@ -997,7 +1032,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subject_id** | **string**|  |
 
 ### Return type
 
@@ -1074,7 +1111,7 @@ This endpoint does not need any parameter.
 ## `listCosmAttestations()`
 
 ```php
-listCosmAttestations(): \Crossly\Model\Cosm\ListCosmAttestationsResponse
+listCosmAttestations($kind, $limit): \Crossly\Model\Cosm\ListCosmAttestationsResponse
 ```
 
 Published Merkle commitments. What you can check instead of trusting us.
@@ -1098,9 +1135,11 @@ $apiInstance = new Crossly\Api\COSMApi(
     new GuzzleHttp\Client(),
     $config
 );
+$kind = 'kind_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listCosmAttestations();
+    $result = $apiInstance->listCosmAttestations($kind, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->listCosmAttestations: ', $e->getMessage(), PHP_EOL;
@@ -1109,7 +1148,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -1130,7 +1172,7 @@ This endpoint does not need any parameter.
 ## `listCosmAuction()`
 
 ```php
-listCosmAuction(): \Crossly\Model\Cosm\ListCosmAuctionResponse
+listCosmAuction($cosmetic_id): \Crossly\Model\Cosm\ListCosmAuctionResponse
 ```
 
 Open auction listings, priced in COSM.
@@ -1154,9 +1196,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     new GuzzleHttp\Client(),
     $config
 );
+$cosmetic_id = 'cosmetic_id_example'; // string
 
 try {
-    $result = $apiInstance->listCosmAuction();
+    $result = $apiInstance->listCosmAuction($cosmetic_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->listCosmAuction: ', $e->getMessage(), PHP_EOL;
@@ -1165,7 +1208,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cosmetic_id** | **string**|  | [optional]
 
 ### Return type
 
@@ -1186,7 +1231,7 @@ This endpoint does not need any parameter.
 ## `listCosmCosmetics()`
 
 ```php
-listCosmCosmetics(): \Crossly\Model\Cosm\ListCosmCosmeticsResponse
+listCosmCosmetics($tier, $slot): \Crossly\Model\Cosm\ListCosmCosmeticsResponse
 ```
 
 The cosmetics catalogue.
@@ -1210,9 +1255,11 @@ $apiInstance = new Crossly\Api\COSMApi(
     new GuzzleHttp\Client(),
     $config
 );
+$tier = 'tier_example'; // string
+$slot = 'slot_example'; // string
 
 try {
-    $result = $apiInstance->listCosmCosmetics();
+    $result = $apiInstance->listCosmCosmetics($tier, $slot);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->listCosmCosmetics: ', $e->getMessage(), PHP_EOL;
@@ -1221,7 +1268,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tier** | **string**|  | [optional]
+ **slot** | **string**|  | [optional]
 
 ### Return type
 
@@ -1298,7 +1348,7 @@ This endpoint does not need any parameter.
 ## `listCosmInventory()`
 
 ```php
-listCosmInventory(): \Crossly\Model\Cosm\ListCosmInventoryResponse
+listCosmInventory($subject_id): \Crossly\Model\Cosm\ListCosmInventoryResponse
 ```
 
 Cosmetics a subject holds.
@@ -1322,9 +1372,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     new GuzzleHttp\Client(),
     $config
 );
+$subject_id = 'subject_id_example'; // string
 
 try {
-    $result = $apiInstance->listCosmInventory();
+    $result = $apiInstance->listCosmInventory($subject_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->listCosmInventory: ', $e->getMessage(), PHP_EOL;
@@ -1333,7 +1384,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subject_id** | **string**|  |
 
 ### Return type
 
@@ -1354,7 +1407,7 @@ This endpoint does not need any parameter.
 ## `listCosmPegs()`
 
 ```php
-listCosmPegs(): \Crossly\Model\Cosm\ListCosmPegsResponse
+listCosmPegs($seller_user_id): \Crossly\Model\Cosm\ListCosmPegsResponse
 ```
 
 CBX-pegged listings and why each last moved.
@@ -1378,9 +1431,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     new GuzzleHttp\Client(),
     $config
 );
+$seller_user_id = 'seller_user_id_example'; // string
 
 try {
-    $result = $apiInstance->listCosmPegs();
+    $result = $apiInstance->listCosmPegs($seller_user_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->listCosmPegs: ', $e->getMessage(), PHP_EOL;
@@ -1389,7 +1443,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **seller_user_id** | **string**|  |
 
 ### Return type
 
@@ -1522,7 +1578,7 @@ This endpoint does not need any parameter.
 ## `listCosmUnlocks()`
 
 ```php
-listCosmUnlocks(): \Crossly\Model\Cosm\ListCosmUnlocksResponse
+listCosmUnlocks($subject_id): \Crossly\Model\Cosm\ListCosmUnlocksResponse
 ```
 
 Which spatial cosmetic values this subject may apply.
@@ -1546,9 +1602,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     new GuzzleHttp\Client(),
     $config
 );
+$subject_id = 'subject_id_example'; // string
 
 try {
-    $result = $apiInstance->listCosmUnlocks();
+    $result = $apiInstance->listCosmUnlocks($subject_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->listCosmUnlocks: ', $e->getMessage(), PHP_EOL;
@@ -1557,7 +1614,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subject_id** | **string**|  |
 
 ### Return type
 
@@ -1578,7 +1637,7 @@ This endpoint does not need any parameter.
 ## `listCosmWithdrawals()`
 
 ```php
-listCosmWithdrawals(): \Crossly\Model\Cosm\ListCosmWithdrawalsResponse
+listCosmWithdrawals($subject_id): \Crossly\Model\Cosm\ListCosmWithdrawalsResponse
 ```
 
 Withdrawal history, and whether withdrawals are open at all.
@@ -1602,9 +1661,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     new GuzzleHttp\Client(),
     $config
 );
+$subject_id = 'subject_id_example'; // string
 
 try {
-    $result = $apiInstance->listCosmWithdrawals();
+    $result = $apiInstance->listCosmWithdrawals($subject_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->listCosmWithdrawals: ', $e->getMessage(), PHP_EOL;
@@ -1613,7 +1673,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subject_id** | **string**|  |
 
 ### Return type
 
@@ -1634,7 +1696,7 @@ This endpoint does not need any parameter.
 ## `updateCosmCosmeticUnlock()`
 
 ```php
-updateCosmCosmeticUnlock($id): \Crossly\Model\Cosm\UpdateCosmCosmeticUnlockResponse
+updateCosmCosmeticUnlock($id, $update_cosm_cosmetic_unlock_request): \Crossly\Model\Cosm\UpdateCosmCosmeticUnlockResponse
 ```
 
 Set (or clear) what a cosmetic unlocks spatially.
@@ -1659,9 +1721,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     $config
 );
 $id = 'id_example'; // string
+$update_cosm_cosmetic_unlock_request = new \Crossly\Model\Cosm\UpdateCosmCosmeticUnlockRequest(); // \Crossly\Model\Cosm\UpdateCosmCosmeticUnlockRequest
 
 try {
-    $result = $apiInstance->updateCosmCosmeticUnlock($id);
+    $result = $apiInstance->updateCosmCosmeticUnlock($id, $update_cosm_cosmetic_unlock_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->updateCosmCosmeticUnlock: ', $e->getMessage(), PHP_EOL;
@@ -1673,6 +1736,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_cosm_cosmetic_unlock_request** | **\Crossly\Model\Cosm\UpdateCosmCosmeticUnlockRequest**|  |
 
 ### Return type
 
@@ -1684,7 +1748,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1693,7 +1757,7 @@ Name | Type | Description  | Notes
 ## `updateCosmPeg()`
 
 ```php
-updateCosmPeg(): \Crossly\Model\Cosm\UpdateCosmPegResponse
+updateCosmPeg($update_cosm_peg_request): \Crossly\Model\Cosm\UpdateCosmPegResponse
 ```
 
 Set or update a CBX price peg. OFF unless you turn it on.
@@ -1717,9 +1781,10 @@ $apiInstance = new Crossly\Api\COSMApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_cosm_peg_request = new \Crossly\Model\Cosm\UpdateCosmPegRequest(); // \Crossly\Model\Cosm\UpdateCosmPegRequest
 
 try {
-    $result = $apiInstance->updateCosmPeg();
+    $result = $apiInstance->updateCosmPeg($update_cosm_peg_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling COSMApi->updateCosmPeg: ', $e->getMessage(), PHP_EOL;
@@ -1728,7 +1793,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_cosm_peg_request** | **\Crossly\Model\Cosm\UpdateCosmPegRequest**|  |
 
 ### Return type
 
@@ -1740,7 +1807,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

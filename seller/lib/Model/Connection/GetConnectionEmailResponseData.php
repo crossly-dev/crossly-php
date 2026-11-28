@@ -60,13 +60,8 @@ class GetConnectionEmailResponseData implements ModelInterface, ArrayAccess, \Js
       * @var string[]
       */
     protected static $openAPITypes = [
-        'id' => 'string',
-        'type' => 'string',
-        'is_connected' => 'bool',
-        'email' => 'string',
-        'host' => 'string',
-        'port' => 'float',
-        'last_synced_at' => '\DateTime'
+        'mailbox' => '\Crossly\Model\Connection\ListConnectionEmailItem',
+        'stats' => '\Crossly\Model\Connection\GetConnectionEmailResponseDataStats'
     ];
 
     /**
@@ -77,13 +72,8 @@ class GetConnectionEmailResponseData implements ModelInterface, ArrayAccess, \Js
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'id' => null,
-        'type' => null,
-        'is_connected' => null,
-        'email' => null,
-        'host' => null,
-        'port' => null,
-        'last_synced_at' => 'date-time'
+        'mailbox' => null,
+        'stats' => null
     ];
 
     /**
@@ -113,13 +103,8 @@ class GetConnectionEmailResponseData implements ModelInterface, ArrayAccess, \Js
      * @var string[]
      */
     protected static $attributeMap = [
-        'id' => 'id',
-        'type' => 'type',
-        'is_connected' => 'isConnected',
-        'email' => 'email',
-        'host' => 'host',
-        'port' => 'port',
-        'last_synced_at' => 'lastSyncedAt'
+        'mailbox' => 'mailbox',
+        'stats' => 'stats'
     ];
 
     /**
@@ -128,13 +113,8 @@ class GetConnectionEmailResponseData implements ModelInterface, ArrayAccess, \Js
      * @var string[]
      */
     protected static $setters = [
-        'id' => 'setId',
-        'type' => 'setType',
-        'is_connected' => 'setIsConnected',
-        'email' => 'setEmail',
-        'host' => 'setHost',
-        'port' => 'setPort',
-        'last_synced_at' => 'setLastSyncedAt'
+        'mailbox' => 'setMailbox',
+        'stats' => 'setStats'
     ];
 
     /**
@@ -143,13 +123,8 @@ class GetConnectionEmailResponseData implements ModelInterface, ArrayAccess, \Js
      * @var string[]
      */
     protected static $getters = [
-        'id' => 'getId',
-        'type' => 'getType',
-        'is_connected' => 'getIsConnected',
-        'email' => 'getEmail',
-        'host' => 'getHost',
-        'port' => 'getPort',
-        'last_synced_at' => 'getLastSyncedAt'
+        'mailbox' => 'getMailbox',
+        'stats' => 'getStats'
     ];
 
     /**
@@ -209,13 +184,8 @@ class GetConnectionEmailResponseData implements ModelInterface, ArrayAccess, \Js
      */
     public function __construct(array $data = null)
     {
-        $this->container['id'] = $data['id'] ?? null;
-        $this->container['type'] = $data['type'] ?? null;
-        $this->container['is_connected'] = $data['is_connected'] ?? null;
-        $this->container['email'] = $data['email'] ?? null;
-        $this->container['host'] = $data['host'] ?? null;
-        $this->container['port'] = $data['port'] ?? null;
-        $this->container['last_synced_at'] = $data['last_synced_at'] ?? null;
+        $this->container['mailbox'] = $data['mailbox'] ?? null;
+        $this->container['stats'] = $data['stats'] ?? null;
     }
 
     /**
@@ -227,17 +197,11 @@ class GetConnectionEmailResponseData implements ModelInterface, ArrayAccess, \Js
     {
         $invalidProperties = [];
 
-        if ($this->container['id'] === null) {
-            $invalidProperties[] = "'id' can't be null";
+        if ($this->container['mailbox'] === null) {
+            $invalidProperties[] = "'mailbox' can't be null";
         }
-        if ($this->container['type'] === null) {
-            $invalidProperties[] = "'type' can't be null";
-        }
-        if ($this->container['is_connected'] === null) {
-            $invalidProperties[] = "'is_connected' can't be null";
-        }
-        if ($this->container['email'] === null) {
-            $invalidProperties[] = "'email' can't be null";
+        if ($this->container['stats'] === null) {
+            $invalidProperties[] = "'stats' can't be null";
         }
         return $invalidProperties;
     }
@@ -255,169 +219,49 @@ class GetConnectionEmailResponseData implements ModelInterface, ArrayAccess, \Js
 
 
     /**
-     * Gets id
+     * Gets mailbox
      *
-     * @return string
+     * @return \Crossly\Model\Connection\ListConnectionEmailItem
      */
-    public function getId()
+    public function getMailbox()
     {
-        return $this->container['id'];
+        return $this->container['mailbox'];
     }
 
     /**
-     * Sets id
+     * Sets mailbox
      *
-     * @param string $id id
+     * @param \Crossly\Model\Connection\ListConnectionEmailItem $mailbox mailbox
      *
      * @return self
      */
-    public function setId($id)
+    public function setMailbox($mailbox)
     {
-        $this->container['id'] = $id;
+        $this->container['mailbox'] = $mailbox;
 
         return $this;
     }
 
     /**
-     * Gets type
+     * Gets stats
      *
-     * @return string
+     * @return \Crossly\Model\Connection\GetConnectionEmailResponseDataStats
      */
-    public function getType()
+    public function getStats()
     {
-        return $this->container['type'];
+        return $this->container['stats'];
     }
 
     /**
-     * Sets type
+     * Sets stats
      *
-     * @param string $type type
+     * @param \Crossly\Model\Connection\GetConnectionEmailResponseDataStats $stats stats
      *
      * @return self
      */
-    public function setType($type)
+    public function setStats($stats)
     {
-        $this->container['type'] = $type;
-
-        return $this;
-    }
-
-    /**
-     * Gets is_connected
-     *
-     * @return bool
-     */
-    public function getIsConnected()
-    {
-        return $this->container['is_connected'];
-    }
-
-    /**
-     * Sets is_connected
-     *
-     * @param bool $is_connected is_connected
-     *
-     * @return self
-     */
-    public function setIsConnected($is_connected)
-    {
-        $this->container['is_connected'] = $is_connected;
-
-        return $this;
-    }
-
-    /**
-     * Gets email
-     *
-     * @return string
-     */
-    public function getEmail()
-    {
-        return $this->container['email'];
-    }
-
-    /**
-     * Sets email
-     *
-     * @param string $email email
-     *
-     * @return self
-     */
-    public function setEmail($email)
-    {
-        $this->container['email'] = $email;
-
-        return $this;
-    }
-
-    /**
-     * Gets host
-     *
-     * @return string|null
-     */
-    public function getHost()
-    {
-        return $this->container['host'];
-    }
-
-    /**
-     * Sets host
-     *
-     * @param string|null $host host
-     *
-     * @return self
-     */
-    public function setHost($host)
-    {
-        $this->container['host'] = $host;
-
-        return $this;
-    }
-
-    /**
-     * Gets port
-     *
-     * @return float|null
-     */
-    public function getPort()
-    {
-        return $this->container['port'];
-    }
-
-    /**
-     * Sets port
-     *
-     * @param float|null $port port
-     *
-     * @return self
-     */
-    public function setPort($port)
-    {
-        $this->container['port'] = $port;
-
-        return $this;
-    }
-
-    /**
-     * Gets last_synced_at
-     *
-     * @return \DateTime|null
-     */
-    public function getLastSyncedAt()
-    {
-        return $this->container['last_synced_at'];
-    }
-
-    /**
-     * Sets last_synced_at
-     *
-     * @param \DateTime|null $last_synced_at last_synced_at
-     *
-     * @return self
-     */
-    public function setLastSyncedAt($last_synced_at)
-    {
-        $this->container['last_synced_at'] = $last_synced_at;
+        $this->container['stats'] = $stats;
 
         return $this;
     }

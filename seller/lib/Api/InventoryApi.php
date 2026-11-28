@@ -910,14 +910,15 @@ class InventoryApi
      *
      * Create a new inventory item.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryRequest $create_inventory_request create_inventory_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inventory\CreateInventoryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createInventory()
+    public function createInventory($create_inventory_request)
     {
-        list($response) = $this->createInventoryWithHttpInfo();
+        list($response) = $this->createInventoryWithHttpInfo($create_inventory_request);
         return $response;
     }
 
@@ -926,14 +927,15 @@ class InventoryApi
      *
      * Create a new inventory item.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryRequest $create_inventory_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inventory\CreateInventoryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createInventoryWithHttpInfo()
+    public function createInventoryWithHttpInfo($create_inventory_request)
     {
-        $request = $this->createInventoryRequest();
+        $request = $this->createInventoryRequest($create_inventory_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1138,13 +1140,14 @@ class InventoryApi
      *
      * Create a new inventory item.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryRequest $create_inventory_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryAsync()
+    public function createInventoryAsync($create_inventory_request)
     {
-        return $this->createInventoryAsyncWithHttpInfo()
+        return $this->createInventoryAsyncWithHttpInfo($create_inventory_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1157,14 +1160,15 @@ class InventoryApi
      *
      * Create a new inventory item.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryRequest $create_inventory_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryAsyncWithHttpInfo()
+    public function createInventoryAsyncWithHttpInfo($create_inventory_request)
     {
         $returnType = '\Crossly\Model\Inventory\CreateInventoryResponse';
-        $request = $this->createInventoryRequest();
+        $request = $this->createInventoryRequest($create_inventory_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1202,12 +1206,19 @@ class InventoryApi
     /**
      * Create request for operation 'createInventory'
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryRequest $create_inventory_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createInventoryRequest()
+    public function createInventoryRequest($create_inventory_request)
     {
+        // verify the required parameter 'create_inventory_request' is set
+        if ($create_inventory_request === null || (is_array($create_inventory_request) && count($create_inventory_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_inventory_request when calling createInventory'
+            );
+        }
 
         $resourcePath = '/v1/inventory';
         $formParams = [];
@@ -1227,12 +1238,18 @@ class InventoryApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_inventory_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_inventory_request));
+            } else {
+                $httpBody = $create_inventory_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1286,14 +1303,15 @@ class InventoryApi
      *
      * Bulk archive inventory items (soft).
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request create_listing_by_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inventory\CreateInventoryBulkArchiveResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createInventoryBulkArchive()
+    public function createInventoryBulkArchive($create_listing_by_id_request)
     {
-        list($response) = $this->createInventoryBulkArchiveWithHttpInfo();
+        list($response) = $this->createInventoryBulkArchiveWithHttpInfo($create_listing_by_id_request);
         return $response;
     }
 
@@ -1302,14 +1320,15 @@ class InventoryApi
      *
      * Bulk archive inventory items (soft).
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inventory\CreateInventoryBulkArchiveResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createInventoryBulkArchiveWithHttpInfo()
+    public function createInventoryBulkArchiveWithHttpInfo($create_listing_by_id_request)
     {
-        $request = $this->createInventoryBulkArchiveRequest();
+        $request = $this->createInventoryBulkArchiveRequest($create_listing_by_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1514,13 +1533,14 @@ class InventoryApi
      *
      * Bulk archive inventory items (soft).
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryBulkArchiveAsync()
+    public function createInventoryBulkArchiveAsync($create_listing_by_id_request)
     {
-        return $this->createInventoryBulkArchiveAsyncWithHttpInfo()
+        return $this->createInventoryBulkArchiveAsyncWithHttpInfo($create_listing_by_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1533,14 +1553,15 @@ class InventoryApi
      *
      * Bulk archive inventory items (soft).
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryBulkArchiveAsyncWithHttpInfo()
+    public function createInventoryBulkArchiveAsyncWithHttpInfo($create_listing_by_id_request)
     {
         $returnType = '\Crossly\Model\Inventory\CreateInventoryBulkArchiveResponse';
-        $request = $this->createInventoryBulkArchiveRequest();
+        $request = $this->createInventoryBulkArchiveRequest($create_listing_by_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1578,12 +1599,19 @@ class InventoryApi
     /**
      * Create request for operation 'createInventoryBulkArchive'
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createInventoryBulkArchiveRequest()
+    public function createInventoryBulkArchiveRequest($create_listing_by_id_request)
     {
+        // verify the required parameter 'create_listing_by_id_request' is set
+        if ($create_listing_by_id_request === null || (is_array($create_listing_by_id_request) && count($create_listing_by_id_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_listing_by_id_request when calling createInventoryBulkArchive'
+            );
+        }
 
         $resourcePath = '/v1/inventory/bulk-archive';
         $formParams = [];
@@ -1603,12 +1631,18 @@ class InventoryApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_by_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_by_id_request));
+            } else {
+                $httpBody = $create_listing_by_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1662,14 +1696,15 @@ class InventoryApi
      *
      * Bulk delete inventory items (delinks listings).
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryBulkDeleteRequest $create_inventory_bulk_delete_request create_inventory_bulk_delete_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inventory\CreateInventoryBulkDeleteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createInventoryBulkDelete()
+    public function createInventoryBulkDelete($create_inventory_bulk_delete_request)
     {
-        list($response) = $this->createInventoryBulkDeleteWithHttpInfo();
+        list($response) = $this->createInventoryBulkDeleteWithHttpInfo($create_inventory_bulk_delete_request);
         return $response;
     }
 
@@ -1678,14 +1713,15 @@ class InventoryApi
      *
      * Bulk delete inventory items (delinks listings).
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryBulkDeleteRequest $create_inventory_bulk_delete_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inventory\CreateInventoryBulkDeleteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createInventoryBulkDeleteWithHttpInfo()
+    public function createInventoryBulkDeleteWithHttpInfo($create_inventory_bulk_delete_request)
     {
-        $request = $this->createInventoryBulkDeleteRequest();
+        $request = $this->createInventoryBulkDeleteRequest($create_inventory_bulk_delete_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1890,13 +1926,14 @@ class InventoryApi
      *
      * Bulk delete inventory items (delinks listings).
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryBulkDeleteRequest $create_inventory_bulk_delete_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryBulkDeleteAsync()
+    public function createInventoryBulkDeleteAsync($create_inventory_bulk_delete_request)
     {
-        return $this->createInventoryBulkDeleteAsyncWithHttpInfo()
+        return $this->createInventoryBulkDeleteAsyncWithHttpInfo($create_inventory_bulk_delete_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1909,14 +1946,15 @@ class InventoryApi
      *
      * Bulk delete inventory items (delinks listings).
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryBulkDeleteRequest $create_inventory_bulk_delete_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryBulkDeleteAsyncWithHttpInfo()
+    public function createInventoryBulkDeleteAsyncWithHttpInfo($create_inventory_bulk_delete_request)
     {
         $returnType = '\Crossly\Model\Inventory\CreateInventoryBulkDeleteResponse';
-        $request = $this->createInventoryBulkDeleteRequest();
+        $request = $this->createInventoryBulkDeleteRequest($create_inventory_bulk_delete_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1954,12 +1992,19 @@ class InventoryApi
     /**
      * Create request for operation 'createInventoryBulkDelete'
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryBulkDeleteRequest $create_inventory_bulk_delete_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createInventoryBulkDeleteRequest()
+    public function createInventoryBulkDeleteRequest($create_inventory_bulk_delete_request)
     {
+        // verify the required parameter 'create_inventory_bulk_delete_request' is set
+        if ($create_inventory_bulk_delete_request === null || (is_array($create_inventory_bulk_delete_request) && count($create_inventory_bulk_delete_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_inventory_bulk_delete_request when calling createInventoryBulkDelete'
+            );
+        }
 
         $resourcePath = '/v1/inventory/bulk-delete';
         $formParams = [];
@@ -1979,12 +2024,18 @@ class InventoryApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_inventory_bulk_delete_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_inventory_bulk_delete_request));
+            } else {
+                $httpBody = $create_inventory_bulk_delete_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2038,14 +2089,15 @@ class InventoryApi
      *
      * Bulk add/remove labels on inventory items.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryBulkLabelRequest $create_inventory_bulk_label_request create_inventory_bulk_label_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Listing\CreateListingBulkUpdateResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createInventoryBulkLabel()
+    public function createInventoryBulkLabel($create_inventory_bulk_label_request)
     {
-        list($response) = $this->createInventoryBulkLabelWithHttpInfo();
+        list($response) = $this->createInventoryBulkLabelWithHttpInfo($create_inventory_bulk_label_request);
         return $response;
     }
 
@@ -2054,14 +2106,15 @@ class InventoryApi
      *
      * Bulk add/remove labels on inventory items.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryBulkLabelRequest $create_inventory_bulk_label_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Listing\CreateListingBulkUpdateResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createInventoryBulkLabelWithHttpInfo()
+    public function createInventoryBulkLabelWithHttpInfo($create_inventory_bulk_label_request)
     {
-        $request = $this->createInventoryBulkLabelRequest();
+        $request = $this->createInventoryBulkLabelRequest($create_inventory_bulk_label_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2266,13 +2319,14 @@ class InventoryApi
      *
      * Bulk add/remove labels on inventory items.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryBulkLabelRequest $create_inventory_bulk_label_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryBulkLabelAsync()
+    public function createInventoryBulkLabelAsync($create_inventory_bulk_label_request)
     {
-        return $this->createInventoryBulkLabelAsyncWithHttpInfo()
+        return $this->createInventoryBulkLabelAsyncWithHttpInfo($create_inventory_bulk_label_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2285,14 +2339,15 @@ class InventoryApi
      *
      * Bulk add/remove labels on inventory items.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryBulkLabelRequest $create_inventory_bulk_label_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryBulkLabelAsyncWithHttpInfo()
+    public function createInventoryBulkLabelAsyncWithHttpInfo($create_inventory_bulk_label_request)
     {
         $returnType = '\Crossly\Model\Listing\CreateListingBulkUpdateResponse';
-        $request = $this->createInventoryBulkLabelRequest();
+        $request = $this->createInventoryBulkLabelRequest($create_inventory_bulk_label_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2330,12 +2385,19 @@ class InventoryApi
     /**
      * Create request for operation 'createInventoryBulkLabel'
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryBulkLabelRequest $create_inventory_bulk_label_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createInventoryBulkLabelRequest()
+    public function createInventoryBulkLabelRequest($create_inventory_bulk_label_request)
     {
+        // verify the required parameter 'create_inventory_bulk_label_request' is set
+        if ($create_inventory_bulk_label_request === null || (is_array($create_inventory_bulk_label_request) && count($create_inventory_bulk_label_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_inventory_bulk_label_request when calling createInventoryBulkLabel'
+            );
+        }
 
         $resourcePath = '/v1/inventory/bulk-labels';
         $formParams = [];
@@ -2355,12 +2417,18 @@ class InventoryApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_inventory_bulk_label_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_inventory_bulk_label_request));
+            } else {
+                $httpBody = $create_inventory_bulk_label_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2790,14 +2858,15 @@ class InventoryApi
      *
      * Restore archived inventory items (status returns to active, or sold_out when no stock).
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request create_listing_by_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inventory\CreateInventoryBulkRestoreResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createInventoryBulkRestore()
+    public function createInventoryBulkRestore($create_listing_by_id_request)
     {
-        list($response) = $this->createInventoryBulkRestoreWithHttpInfo();
+        list($response) = $this->createInventoryBulkRestoreWithHttpInfo($create_listing_by_id_request);
         return $response;
     }
 
@@ -2806,14 +2875,15 @@ class InventoryApi
      *
      * Restore archived inventory items (status returns to active, or sold_out when no stock).
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inventory\CreateInventoryBulkRestoreResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createInventoryBulkRestoreWithHttpInfo()
+    public function createInventoryBulkRestoreWithHttpInfo($create_listing_by_id_request)
     {
-        $request = $this->createInventoryBulkRestoreRequest();
+        $request = $this->createInventoryBulkRestoreRequest($create_listing_by_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3018,13 +3088,14 @@ class InventoryApi
      *
      * Restore archived inventory items (status returns to active, or sold_out when no stock).
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryBulkRestoreAsync()
+    public function createInventoryBulkRestoreAsync($create_listing_by_id_request)
     {
-        return $this->createInventoryBulkRestoreAsyncWithHttpInfo()
+        return $this->createInventoryBulkRestoreAsyncWithHttpInfo($create_listing_by_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3037,14 +3108,15 @@ class InventoryApi
      *
      * Restore archived inventory items (status returns to active, or sold_out when no stock).
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryBulkRestoreAsyncWithHttpInfo()
+    public function createInventoryBulkRestoreAsyncWithHttpInfo($create_listing_by_id_request)
     {
         $returnType = '\Crossly\Model\Inventory\CreateInventoryBulkRestoreResponse';
-        $request = $this->createInventoryBulkRestoreRequest();
+        $request = $this->createInventoryBulkRestoreRequest($create_listing_by_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3082,12 +3154,19 @@ class InventoryApi
     /**
      * Create request for operation 'createInventoryBulkRestore'
      *
+     * @param  \Crossly\Model\Listing\CreateListingByIdRequest $create_listing_by_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createInventoryBulkRestoreRequest()
+    public function createInventoryBulkRestoreRequest($create_listing_by_id_request)
     {
+        // verify the required parameter 'create_listing_by_id_request' is set
+        if ($create_listing_by_id_request === null || (is_array($create_listing_by_id_request) && count($create_listing_by_id_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_listing_by_id_request when calling createInventoryBulkRestore'
+            );
+        }
 
         $resourcePath = '/v1/inventory/bulk-restore';
         $formParams = [];
@@ -3107,12 +3186,18 @@ class InventoryApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_by_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_by_id_request));
+            } else {
+                $httpBody = $create_listing_by_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3561,14 +3646,15 @@ class InventoryApi
      *
      * Export inventory as CSV. Round-trips back through csv/import.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryCsvExportRequest $create_inventory_csv_export_request create_inventory_csv_export_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return string|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createInventoryCsvExport()
+    public function createInventoryCsvExport($create_inventory_csv_export_request = null)
     {
-        list($response) = $this->createInventoryCsvExportWithHttpInfo();
+        list($response) = $this->createInventoryCsvExportWithHttpInfo($create_inventory_csv_export_request);
         return $response;
     }
 
@@ -3577,14 +3663,15 @@ class InventoryApi
      *
      * Export inventory as CSV. Round-trips back through csv/import.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryCsvExportRequest $create_inventory_csv_export_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of string|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createInventoryCsvExportWithHttpInfo()
+    public function createInventoryCsvExportWithHttpInfo($create_inventory_csv_export_request = null)
     {
-        $request = $this->createInventoryCsvExportRequest();
+        $request = $this->createInventoryCsvExportRequest($create_inventory_csv_export_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3789,13 +3876,14 @@ class InventoryApi
      *
      * Export inventory as CSV. Round-trips back through csv/import.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryCsvExportRequest $create_inventory_csv_export_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryCsvExportAsync()
+    public function createInventoryCsvExportAsync($create_inventory_csv_export_request = null)
     {
-        return $this->createInventoryCsvExportAsyncWithHttpInfo()
+        return $this->createInventoryCsvExportAsyncWithHttpInfo($create_inventory_csv_export_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3808,14 +3896,15 @@ class InventoryApi
      *
      * Export inventory as CSV. Round-trips back through csv/import.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryCsvExportRequest $create_inventory_csv_export_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryCsvExportAsyncWithHttpInfo()
+    public function createInventoryCsvExportAsyncWithHttpInfo($create_inventory_csv_export_request = null)
     {
         $returnType = 'string';
-        $request = $this->createInventoryCsvExportRequest();
+        $request = $this->createInventoryCsvExportRequest($create_inventory_csv_export_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3853,11 +3942,12 @@ class InventoryApi
     /**
      * Create request for operation 'createInventoryCsvExport'
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryCsvExportRequest $create_inventory_csv_export_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createInventoryCsvExportRequest()
+    public function createInventoryCsvExportRequest($create_inventory_csv_export_request = null)
     {
 
         $resourcePath = '/v1/inventory/csv/export';
@@ -3878,12 +3968,18 @@ class InventoryApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_inventory_csv_export_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_inventory_csv_export_request));
+            } else {
+                $httpBody = $create_inventory_csv_export_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3937,14 +4033,15 @@ class InventoryApi
      *
      * Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryCsvImportRequest $create_inventory_csv_import_request create_inventory_csv_import_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inventory\CreateInventoryCsvImportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createInventoryCsvImport()
+    public function createInventoryCsvImport($create_inventory_csv_import_request)
     {
-        list($response) = $this->createInventoryCsvImportWithHttpInfo();
+        list($response) = $this->createInventoryCsvImportWithHttpInfo($create_inventory_csv_import_request);
         return $response;
     }
 
@@ -3953,14 +4050,15 @@ class InventoryApi
      *
      * Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryCsvImportRequest $create_inventory_csv_import_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inventory\CreateInventoryCsvImportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createInventoryCsvImportWithHttpInfo()
+    public function createInventoryCsvImportWithHttpInfo($create_inventory_csv_import_request)
     {
-        $request = $this->createInventoryCsvImportRequest();
+        $request = $this->createInventoryCsvImportRequest($create_inventory_csv_import_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4165,13 +4263,14 @@ class InventoryApi
      *
      * Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryCsvImportRequest $create_inventory_csv_import_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryCsvImportAsync()
+    public function createInventoryCsvImportAsync($create_inventory_csv_import_request)
     {
-        return $this->createInventoryCsvImportAsyncWithHttpInfo()
+        return $this->createInventoryCsvImportAsyncWithHttpInfo($create_inventory_csv_import_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4184,14 +4283,15 @@ class InventoryApi
      *
      * Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryCsvImportRequest $create_inventory_csv_import_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryCsvImportAsyncWithHttpInfo()
+    public function createInventoryCsvImportAsyncWithHttpInfo($create_inventory_csv_import_request)
     {
         $returnType = '\Crossly\Model\Inventory\CreateInventoryCsvImportResponse';
-        $request = $this->createInventoryCsvImportRequest();
+        $request = $this->createInventoryCsvImportRequest($create_inventory_csv_import_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4229,12 +4329,19 @@ class InventoryApi
     /**
      * Create request for operation 'createInventoryCsvImport'
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryCsvImportRequest $create_inventory_csv_import_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createInventoryCsvImportRequest()
+    public function createInventoryCsvImportRequest($create_inventory_csv_import_request)
     {
+        // verify the required parameter 'create_inventory_csv_import_request' is set
+        if ($create_inventory_csv_import_request === null || (is_array($create_inventory_csv_import_request) && count($create_inventory_csv_import_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_inventory_csv_import_request when calling createInventoryCsvImport'
+            );
+        }
 
         $resourcePath = '/v1/inventory/csv/import';
         $formParams = [];
@@ -4254,12 +4361,424 @@ class InventoryApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_inventory_csv_import_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_inventory_csv_import_request));
+            } else {
+                $httpBody = $create_inventory_csv_import_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation createInventoryHoldRelease
+     *
+     * Release an inventory hold.
+     *
+     * @param  string $hold_id hold_id (required)
+     * @param  \Crossly\Model\Inventory\CreateInventoryHoldReleaseRequest $create_inventory_hold_release_request create_inventory_hold_release_request (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Inventory\CreateInventoryHoldReleaseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function createInventoryHoldRelease($hold_id, $create_inventory_hold_release_request = null)
+    {
+        list($response) = $this->createInventoryHoldReleaseWithHttpInfo($hold_id, $create_inventory_hold_release_request);
+        return $response;
+    }
+
+    /**
+     * Operation createInventoryHoldReleaseWithHttpInfo
+     *
+     * Release an inventory hold.
+     *
+     * @param  string $hold_id (required)
+     * @param  \Crossly\Model\Inventory\CreateInventoryHoldReleaseRequest $create_inventory_hold_release_request (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Inventory\CreateInventoryHoldReleaseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createInventoryHoldReleaseWithHttpInfo($hold_id, $create_inventory_hold_release_request = null)
+    {
+        $request = $this->createInventoryHoldReleaseRequest($hold_id, $create_inventory_hold_release_request);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Inventory\CreateInventoryHoldReleaseResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Inventory\CreateInventoryHoldReleaseResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Inventory\CreateInventoryHoldReleaseResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Inventory\CreateInventoryHoldReleaseResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createInventoryHoldReleaseAsync
+     *
+     * Release an inventory hold.
+     *
+     * @param  string $hold_id (required)
+     * @param  \Crossly\Model\Inventory\CreateInventoryHoldReleaseRequest $create_inventory_hold_release_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createInventoryHoldReleaseAsync($hold_id, $create_inventory_hold_release_request = null)
+    {
+        return $this->createInventoryHoldReleaseAsyncWithHttpInfo($hold_id, $create_inventory_hold_release_request)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createInventoryHoldReleaseAsyncWithHttpInfo
+     *
+     * Release an inventory hold.
+     *
+     * @param  string $hold_id (required)
+     * @param  \Crossly\Model\Inventory\CreateInventoryHoldReleaseRequest $create_inventory_hold_release_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createInventoryHoldReleaseAsyncWithHttpInfo($hold_id, $create_inventory_hold_release_request = null)
+    {
+        $returnType = '\Crossly\Model\Inventory\CreateInventoryHoldReleaseResponse';
+        $request = $this->createInventoryHoldReleaseRequest($hold_id, $create_inventory_hold_release_request);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createInventoryHoldRelease'
+     *
+     * @param  string $hold_id (required)
+     * @param  \Crossly\Model\Inventory\CreateInventoryHoldReleaseRequest $create_inventory_hold_release_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createInventoryHoldReleaseRequest($hold_id, $create_inventory_hold_release_request = null)
+    {
+        // verify the required parameter 'hold_id' is set
+        if ($hold_id === null || (is_array($hold_id) && count($hold_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $hold_id when calling createInventoryHoldRelease'
+            );
+        }
+
+        $resourcePath = '/v1/inventory/holds/{holdId}/release';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($hold_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'holdId' . '}',
+                ObjectSerializer::toPathValue($hold_id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($create_inventory_hold_release_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_inventory_hold_release_request));
+            } else {
+                $httpBody = $create_inventory_hold_release_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4313,14 +4832,15 @@ class InventoryApi
      *
      * Rename a label across every inventory item.
      *
+     * @param  \Crossly\Model\Listing\CreateListingTagRenameRequest $create_listing_tag_rename_request create_listing_tag_rename_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\UpdatedResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createInventoryLabelRename()
+    public function createInventoryLabelRename($create_listing_tag_rename_request)
     {
-        list($response) = $this->createInventoryLabelRenameWithHttpInfo();
+        list($response) = $this->createInventoryLabelRenameWithHttpInfo($create_listing_tag_rename_request);
         return $response;
     }
 
@@ -4329,14 +4849,15 @@ class InventoryApi
      *
      * Rename a label across every inventory item.
      *
+     * @param  \Crossly\Model\Listing\CreateListingTagRenameRequest $create_listing_tag_rename_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\UpdatedResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createInventoryLabelRenameWithHttpInfo()
+    public function createInventoryLabelRenameWithHttpInfo($create_listing_tag_rename_request)
     {
-        $request = $this->createInventoryLabelRenameRequest();
+        $request = $this->createInventoryLabelRenameRequest($create_listing_tag_rename_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4541,13 +5062,14 @@ class InventoryApi
      *
      * Rename a label across every inventory item.
      *
+     * @param  \Crossly\Model\Listing\CreateListingTagRenameRequest $create_listing_tag_rename_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryLabelRenameAsync()
+    public function createInventoryLabelRenameAsync($create_listing_tag_rename_request)
     {
-        return $this->createInventoryLabelRenameAsyncWithHttpInfo()
+        return $this->createInventoryLabelRenameAsyncWithHttpInfo($create_listing_tag_rename_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4560,14 +5082,15 @@ class InventoryApi
      *
      * Rename a label across every inventory item.
      *
+     * @param  \Crossly\Model\Listing\CreateListingTagRenameRequest $create_listing_tag_rename_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryLabelRenameAsyncWithHttpInfo()
+    public function createInventoryLabelRenameAsyncWithHttpInfo($create_listing_tag_rename_request)
     {
         $returnType = '\Crossly\Model\Common\UpdatedResponse';
-        $request = $this->createInventoryLabelRenameRequest();
+        $request = $this->createInventoryLabelRenameRequest($create_listing_tag_rename_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4605,12 +5128,19 @@ class InventoryApi
     /**
      * Create request for operation 'createInventoryLabelRename'
      *
+     * @param  \Crossly\Model\Listing\CreateListingTagRenameRequest $create_listing_tag_rename_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createInventoryLabelRenameRequest()
+    public function createInventoryLabelRenameRequest($create_listing_tag_rename_request)
     {
+        // verify the required parameter 'create_listing_tag_rename_request' is set
+        if ($create_listing_tag_rename_request === null || (is_array($create_listing_tag_rename_request) && count($create_listing_tag_rename_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_listing_tag_rename_request when calling createInventoryLabelRename'
+            );
+        }
 
         $resourcePath = '/v1/inventory/labels/rename';
         $formParams = [];
@@ -4630,12 +5160,18 @@ class InventoryApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_tag_rename_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_tag_rename_request));
+            } else {
+                $httpBody = $create_listing_tag_rename_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4689,14 +5225,15 @@ class InventoryApi
      *
      * Merge inventory items that are the same physical item into one (stock is not summed).
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryMergeRequest $create_inventory_merge_request create_inventory_merge_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inventory\CreateInventoryMergeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createInventoryMerge()
+    public function createInventoryMerge($create_inventory_merge_request)
     {
-        list($response) = $this->createInventoryMergeWithHttpInfo();
+        list($response) = $this->createInventoryMergeWithHttpInfo($create_inventory_merge_request);
         return $response;
     }
 
@@ -4705,14 +5242,15 @@ class InventoryApi
      *
      * Merge inventory items that are the same physical item into one (stock is not summed).
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryMergeRequest $create_inventory_merge_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inventory\CreateInventoryMergeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createInventoryMergeWithHttpInfo()
+    public function createInventoryMergeWithHttpInfo($create_inventory_merge_request)
     {
-        $request = $this->createInventoryMergeRequest();
+        $request = $this->createInventoryMergeRequest($create_inventory_merge_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4917,13 +5455,14 @@ class InventoryApi
      *
      * Merge inventory items that are the same physical item into one (stock is not summed).
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryMergeRequest $create_inventory_merge_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryMergeAsync()
+    public function createInventoryMergeAsync($create_inventory_merge_request)
     {
-        return $this->createInventoryMergeAsyncWithHttpInfo()
+        return $this->createInventoryMergeAsyncWithHttpInfo($create_inventory_merge_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4936,14 +5475,15 @@ class InventoryApi
      *
      * Merge inventory items that are the same physical item into one (stock is not summed).
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryMergeRequest $create_inventory_merge_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryMergeAsyncWithHttpInfo()
+    public function createInventoryMergeAsyncWithHttpInfo($create_inventory_merge_request)
     {
         $returnType = '\Crossly\Model\Inventory\CreateInventoryMergeResponse';
-        $request = $this->createInventoryMergeRequest();
+        $request = $this->createInventoryMergeRequest($create_inventory_merge_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4981,12 +5521,19 @@ class InventoryApi
     /**
      * Create request for operation 'createInventoryMerge'
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryMergeRequest $create_inventory_merge_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createInventoryMergeRequest()
+    public function createInventoryMergeRequest($create_inventory_merge_request)
     {
+        // verify the required parameter 'create_inventory_merge_request' is set
+        if ($create_inventory_merge_request === null || (is_array($create_inventory_merge_request) && count($create_inventory_merge_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_inventory_merge_request when calling createInventoryMerge'
+            );
+        }
 
         $resourcePath = '/v1/inventory/merge';
         $formParams = [];
@@ -5006,12 +5553,18 @@ class InventoryApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_inventory_merge_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_inventory_merge_request));
+            } else {
+                $httpBody = $create_inventory_merge_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -5066,14 +5619,15 @@ class InventoryApi
      * Record a serial, IMEI, or licence key against an inventory item.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Inventory\CreateInventoryUnitIdentifierRequest $create_inventory_unit_identifier_request create_inventory_unit_identifier_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inventory\CreateInventoryUnitIdentifierResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createInventoryUnitIdentifier($id)
+    public function createInventoryUnitIdentifier($id, $create_inventory_unit_identifier_request)
     {
-        list($response) = $this->createInventoryUnitIdentifierWithHttpInfo($id);
+        list($response) = $this->createInventoryUnitIdentifierWithHttpInfo($id, $create_inventory_unit_identifier_request);
         return $response;
     }
 
@@ -5083,14 +5637,15 @@ class InventoryApi
      * Record a serial, IMEI, or licence key against an inventory item.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inventory\CreateInventoryUnitIdentifierRequest $create_inventory_unit_identifier_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inventory\CreateInventoryUnitIdentifierResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createInventoryUnitIdentifierWithHttpInfo($id)
+    public function createInventoryUnitIdentifierWithHttpInfo($id, $create_inventory_unit_identifier_request)
     {
-        $request = $this->createInventoryUnitIdentifierRequest($id);
+        $request = $this->createInventoryUnitIdentifierRequest($id, $create_inventory_unit_identifier_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5296,13 +5851,14 @@ class InventoryApi
      * Record a serial, IMEI, or licence key against an inventory item.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inventory\CreateInventoryUnitIdentifierRequest $create_inventory_unit_identifier_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryUnitIdentifierAsync($id)
+    public function createInventoryUnitIdentifierAsync($id, $create_inventory_unit_identifier_request)
     {
-        return $this->createInventoryUnitIdentifierAsyncWithHttpInfo($id)
+        return $this->createInventoryUnitIdentifierAsyncWithHttpInfo($id, $create_inventory_unit_identifier_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5316,14 +5872,15 @@ class InventoryApi
      * Record a serial, IMEI, or licence key against an inventory item.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inventory\CreateInventoryUnitIdentifierRequest $create_inventory_unit_identifier_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryUnitIdentifierAsyncWithHttpInfo($id)
+    public function createInventoryUnitIdentifierAsyncWithHttpInfo($id, $create_inventory_unit_identifier_request)
     {
         $returnType = '\Crossly\Model\Inventory\CreateInventoryUnitIdentifierResponse';
-        $request = $this->createInventoryUnitIdentifierRequest($id);
+        $request = $this->createInventoryUnitIdentifierRequest($id, $create_inventory_unit_identifier_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5362,16 +5919,23 @@ class InventoryApi
      * Create request for operation 'createInventoryUnitIdentifier'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inventory\CreateInventoryUnitIdentifierRequest $create_inventory_unit_identifier_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createInventoryUnitIdentifierRequest($id)
+    public function createInventoryUnitIdentifierRequest($id, $create_inventory_unit_identifier_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createInventoryUnitIdentifier'
+            );
+        }
+        // verify the required parameter 'create_inventory_unit_identifier_request' is set
+        if ($create_inventory_unit_identifier_request === null || (is_array($create_inventory_unit_identifier_request) && count($create_inventory_unit_identifier_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_inventory_unit_identifier_request when calling createInventoryUnitIdentifier'
             );
         }
 
@@ -5401,12 +5965,18 @@ class InventoryApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_inventory_unit_identifier_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_inventory_unit_identifier_request));
+            } else {
+                $httpBody = $create_inventory_unit_identifier_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -5460,14 +6030,15 @@ class InventoryApi
      *
      * Find a unit by identifier.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryUnitLookupRequest $create_inventory_unit_lookup_request create_inventory_unit_lookup_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inventory\CreateInventoryUnitLookupResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createInventoryUnitLookup()
+    public function createInventoryUnitLookup($create_inventory_unit_lookup_request)
     {
-        list($response) = $this->createInventoryUnitLookupWithHttpInfo();
+        list($response) = $this->createInventoryUnitLookupWithHttpInfo($create_inventory_unit_lookup_request);
         return $response;
     }
 
@@ -5476,14 +6047,15 @@ class InventoryApi
      *
      * Find a unit by identifier.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryUnitLookupRequest $create_inventory_unit_lookup_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inventory\CreateInventoryUnitLookupResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createInventoryUnitLookupWithHttpInfo()
+    public function createInventoryUnitLookupWithHttpInfo($create_inventory_unit_lookup_request)
     {
-        $request = $this->createInventoryUnitLookupRequest();
+        $request = $this->createInventoryUnitLookupRequest($create_inventory_unit_lookup_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5688,13 +6260,14 @@ class InventoryApi
      *
      * Find a unit by identifier.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryUnitLookupRequest $create_inventory_unit_lookup_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryUnitLookupAsync()
+    public function createInventoryUnitLookupAsync($create_inventory_unit_lookup_request)
     {
-        return $this->createInventoryUnitLookupAsyncWithHttpInfo()
+        return $this->createInventoryUnitLookupAsyncWithHttpInfo($create_inventory_unit_lookup_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5707,14 +6280,15 @@ class InventoryApi
      *
      * Find a unit by identifier.
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryUnitLookupRequest $create_inventory_unit_lookup_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createInventoryUnitLookupAsyncWithHttpInfo()
+    public function createInventoryUnitLookupAsyncWithHttpInfo($create_inventory_unit_lookup_request)
     {
         $returnType = '\Crossly\Model\Inventory\CreateInventoryUnitLookupResponse';
-        $request = $this->createInventoryUnitLookupRequest();
+        $request = $this->createInventoryUnitLookupRequest($create_inventory_unit_lookup_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5752,12 +6326,19 @@ class InventoryApi
     /**
      * Create request for operation 'createInventoryUnitLookup'
      *
+     * @param  \Crossly\Model\Inventory\CreateInventoryUnitLookupRequest $create_inventory_unit_lookup_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createInventoryUnitLookupRequest()
+    public function createInventoryUnitLookupRequest($create_inventory_unit_lookup_request)
     {
+        // verify the required parameter 'create_inventory_unit_lookup_request' is set
+        if ($create_inventory_unit_lookup_request === null || (is_array($create_inventory_unit_lookup_request) && count($create_inventory_unit_lookup_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_inventory_unit_lookup_request when calling createInventoryUnitLookup'
+            );
+        }
 
         $resourcePath = '/v1/inventory/units/lookup';
         $formParams = [];
@@ -5777,12 +6358,18 @@ class InventoryApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_inventory_unit_lookup_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_inventory_unit_lookup_request));
+            } else {
+                $httpBody = $create_inventory_unit_lookup_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -12166,574 +12753,6 @@ class InventoryApi
     }
 
     /**
-     * Operation getAnalyticInventory
-     *
-     * Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
-     *
-     * @param  string $range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param  string $from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param  string $to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param  string $compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param  string $cmp_from YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param  string $cmp_to YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param  string $labels Comma-separated inventory labels (any of them). (optional)
-     * @param  string $platforms Comma-separated platform ids. (optional)
-     * @param  string $category Canonical main-category key. (optional)
-     * @param  string $brand Brand name. (optional)
-     * @param  string $tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param  int $maturity Days an item has to sell within to count as sold in the cohort. Default 30. (optional)
-     *
-     * @throws \Crossly\ApiException on non-2xx response
-     * @throws \InvalidArgumentException
-     * @return \Crossly\Model\Analytic\GetAnalyticInventoryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
-     */
-    public function getAnalyticInventory($range = null, $from = null, $to = null, $compare = null, $cmp_from = null, $cmp_to = null, $labels = null, $platforms = null, $category = null, $brand = null, $tz = null, $maturity = null)
-    {
-        list($response) = $this->getAnalyticInventoryWithHttpInfo($range, $from, $to, $compare, $cmp_from, $cmp_to, $labels, $platforms, $category, $brand, $tz, $maturity);
-        return $response;
-    }
-
-    /**
-     * Operation getAnalyticInventoryWithHttpInfo
-     *
-     * Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
-     *
-     * @param  string $range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param  string $from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param  string $to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param  string $compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param  string $cmp_from YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param  string $cmp_to YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param  string $labels Comma-separated inventory labels (any of them). (optional)
-     * @param  string $platforms Comma-separated platform ids. (optional)
-     * @param  string $category Canonical main-category key. (optional)
-     * @param  string $brand Brand name. (optional)
-     * @param  string $tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param  int $maturity Days an item has to sell within to count as sold in the cohort. Default 30. (optional)
-     *
-     * @throws \Crossly\ApiException on non-2xx response
-     * @throws \InvalidArgumentException
-     * @return array of \Crossly\Model\Analytic\GetAnalyticInventoryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function getAnalyticInventoryWithHttpInfo($range = null, $from = null, $to = null, $compare = null, $cmp_from = null, $cmp_to = null, $labels = null, $platforms = null, $category = null, $brand = null, $tz = null, $maturity = null)
-    {
-        $request = $this->getAnalyticInventoryRequest($range, $from, $to, $compare, $cmp_from, $cmp_to, $labels, $platforms, $category, $brand, $tz, $maturity);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
-                );
-            } catch (ConnectException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            switch($statusCode) {
-                case 200:
-                    if ('\Crossly\Model\Analytic\GetAnalyticInventoryResponse' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Model\Analytic\GetAnalyticInventoryResponse', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 400:
-                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 401:
-                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 403:
-                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 404:
-                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 429:
-                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                case 500:
-                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-            }
-
-            $returnType = '\Crossly\Model\Analytic\GetAnalyticInventoryResponse';
-            if ($returnType === '\SplFileObject') {
-                $content = $response->getBody(); //stream goes to serializer
-            } else {
-                $content = (string) $response->getBody();
-            }
-
-            return [
-                ObjectSerializer::deserialize($content, $returnType, []),
-                $response->getStatusCode(),
-                $response->getHeaders()
-            ];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Crossly\Model\Analytic\GetAnalyticInventoryResponse',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Crossly\Model\Common\Error',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Crossly\Model\Common\Error',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Crossly\Model\Common\Error',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Crossly\Model\Common\Error',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 429:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Crossly\Model\Common\Error',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 500:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Crossly\Model\Common\Error',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation getAnalyticInventoryAsync
-     *
-     * Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
-     *
-     * @param  string $range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param  string $from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param  string $to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param  string $compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param  string $cmp_from YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param  string $cmp_to YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param  string $labels Comma-separated inventory labels (any of them). (optional)
-     * @param  string $platforms Comma-separated platform ids. (optional)
-     * @param  string $category Canonical main-category key. (optional)
-     * @param  string $brand Brand name. (optional)
-     * @param  string $tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param  int $maturity Days an item has to sell within to count as sold in the cohort. Default 30. (optional)
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function getAnalyticInventoryAsync($range = null, $from = null, $to = null, $compare = null, $cmp_from = null, $cmp_to = null, $labels = null, $platforms = null, $category = null, $brand = null, $tz = null, $maturity = null)
-    {
-        return $this->getAnalyticInventoryAsyncWithHttpInfo($range, $from, $to, $compare, $cmp_from, $cmp_to, $labels, $platforms, $category, $brand, $tz, $maturity)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation getAnalyticInventoryAsyncWithHttpInfo
-     *
-     * Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
-     *
-     * @param  string $range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param  string $from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param  string $to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param  string $compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param  string $cmp_from YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param  string $cmp_to YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param  string $labels Comma-separated inventory labels (any of them). (optional)
-     * @param  string $platforms Comma-separated platform ids. (optional)
-     * @param  string $category Canonical main-category key. (optional)
-     * @param  string $brand Brand name. (optional)
-     * @param  string $tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param  int $maturity Days an item has to sell within to count as sold in the cohort. Default 30. (optional)
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function getAnalyticInventoryAsyncWithHttpInfo($range = null, $from = null, $to = null, $compare = null, $cmp_from = null, $cmp_to = null, $labels = null, $platforms = null, $category = null, $brand = null, $tz = null, $maturity = null)
-    {
-        $returnType = '\Crossly\Model\Analytic\GetAnalyticInventoryResponse';
-        $request = $this->getAnalyticInventoryRequest($range, $from, $to, $compare, $cmp_from, $cmp_to, $labels, $platforms, $category, $brand, $tz, $maturity);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if ($returnType === '\SplFileObject') {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'getAnalyticInventory'
-     *
-     * @param  string $range Reporting window. Default 30d. custom needs from and to. (optional)
-     * @param  string $from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param  string $to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-     * @param  string $compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-     * @param  string $cmp_from YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param  string $cmp_to YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-     * @param  string $labels Comma-separated inventory labels (any of them). (optional)
-     * @param  string $platforms Comma-separated platform ids. (optional)
-     * @param  string $category Canonical main-category key. (optional)
-     * @param  string $brand Brand name. (optional)
-     * @param  string $tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-     * @param  int $maturity Days an item has to sell within to count as sold in the cohort. Default 30. (optional)
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function getAnalyticInventoryRequest($range = null, $from = null, $to = null, $compare = null, $cmp_from = null, $cmp_to = null, $labels = null, $platforms = null, $category = null, $brand = null, $tz = null, $maturity = null)
-    {
-
-        $resourcePath = '/v1/analytics/inventory';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-        // query params
-        if ($range !== null) {
-            if('form' === 'form' && is_array($range)) {
-                foreach($range as $key => $value) {
-                    $queryParams[$key] = $value;
-                }
-            }
-            else {
-                $queryParams['range'] = $range;
-            }
-        }
-        // query params
-        if ($from !== null) {
-            if('form' === 'form' && is_array($from)) {
-                foreach($from as $key => $value) {
-                    $queryParams[$key] = $value;
-                }
-            }
-            else {
-                $queryParams['from'] = $from;
-            }
-        }
-        // query params
-        if ($to !== null) {
-            if('form' === 'form' && is_array($to)) {
-                foreach($to as $key => $value) {
-                    $queryParams[$key] = $value;
-                }
-            }
-            else {
-                $queryParams['to'] = $to;
-            }
-        }
-        // query params
-        if ($compare !== null) {
-            if('form' === 'form' && is_array($compare)) {
-                foreach($compare as $key => $value) {
-                    $queryParams[$key] = $value;
-                }
-            }
-            else {
-                $queryParams['compare'] = $compare;
-            }
-        }
-        // query params
-        if ($cmp_from !== null) {
-            if('form' === 'form' && is_array($cmp_from)) {
-                foreach($cmp_from as $key => $value) {
-                    $queryParams[$key] = $value;
-                }
-            }
-            else {
-                $queryParams['cmpFrom'] = $cmp_from;
-            }
-        }
-        // query params
-        if ($cmp_to !== null) {
-            if('form' === 'form' && is_array($cmp_to)) {
-                foreach($cmp_to as $key => $value) {
-                    $queryParams[$key] = $value;
-                }
-            }
-            else {
-                $queryParams['cmpTo'] = $cmp_to;
-            }
-        }
-        // query params
-        if ($labels !== null) {
-            if('form' === 'form' && is_array($labels)) {
-                foreach($labels as $key => $value) {
-                    $queryParams[$key] = $value;
-                }
-            }
-            else {
-                $queryParams['labels'] = $labels;
-            }
-        }
-        // query params
-        if ($platforms !== null) {
-            if('form' === 'form' && is_array($platforms)) {
-                foreach($platforms as $key => $value) {
-                    $queryParams[$key] = $value;
-                }
-            }
-            else {
-                $queryParams['platforms'] = $platforms;
-            }
-        }
-        // query params
-        if ($category !== null) {
-            if('form' === 'form' && is_array($category)) {
-                foreach($category as $key => $value) {
-                    $queryParams[$key] = $value;
-                }
-            }
-            else {
-                $queryParams['category'] = $category;
-            }
-        }
-        // query params
-        if ($brand !== null) {
-            if('form' === 'form' && is_array($brand)) {
-                foreach($brand as $key => $value) {
-                    $queryParams[$key] = $value;
-                }
-            }
-            else {
-                $queryParams['brand'] = $brand;
-            }
-        }
-        // query params
-        if ($tz !== null) {
-            if('form' === 'form' && is_array($tz)) {
-                foreach($tz as $key => $value) {
-                    $queryParams[$key] = $value;
-                }
-            }
-            else {
-                $queryParams['tz'] = $tz;
-            }
-        }
-        // query params
-        if ($maturity !== null) {
-            if('form' === 'form' && is_array($maturity)) {
-                foreach($maturity as $key => $value) {
-                    $queryParams[$key] = $value;
-                }
-            }
-            else {
-                $queryParams['maturity'] = $maturity;
-            }
-        }
-
-
-
-
-        if ($multipart) {
-            $headers = $this->headerSelector->selectHeadersForMultipart(
-                ['application/json']
-            );
-        } else {
-            $headers = $this->headerSelector->selectHeaders(
-                ['application/json'],
-                []
-            );
-        }
-
-        // for model (json/xml)
-        if (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\json_encode($formParams);
-
-            } else {
-                // for HTTP post (form)
-                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
-            }
-        }
-
-        // this endpoint requires Bearer authentication (access token)
-        if ($this->config->getAccessToken() !== null) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
-        return new Request(
-            'GET',
-            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
      * Operation getGameEventSummary
      *
      * The results of one of your metaverse events (a Branding event of type scavenger_hunt or pack_break): for a hunt -- status, place, coins and clues, players, finishers, winners (place, masked name, when) and the rewards paid or failed per kind; for a pack break -- status, whether it is live on the stage, spots, spots sold and hits revealed. 404 for an event that is not a World event of yours.
@@ -16969,14 +16988,16 @@ class InventoryApi
      *
      * Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
      *
+     * @param  string $start start (optional)
+     * @param  string $end end (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inventory\GetInventorySellThroughResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getInventorySellThrough()
+    public function getInventorySellThrough($start = null, $end = null)
     {
-        list($response) = $this->getInventorySellThroughWithHttpInfo();
+        list($response) = $this->getInventorySellThroughWithHttpInfo($start, $end);
         return $response;
     }
 
@@ -16985,14 +17006,16 @@ class InventoryApi
      *
      * Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
      *
+     * @param  string $start (optional)
+     * @param  string $end (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inventory\GetInventorySellThroughResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getInventorySellThroughWithHttpInfo()
+    public function getInventorySellThroughWithHttpInfo($start = null, $end = null)
     {
-        $request = $this->getInventorySellThroughRequest();
+        $request = $this->getInventorySellThroughRequest($start, $end);
 
         try {
             $options = $this->createHttpClientOption();
@@ -17197,13 +17220,15 @@ class InventoryApi
      *
      * Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
      *
+     * @param  string $start (optional)
+     * @param  string $end (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getInventorySellThroughAsync()
+    public function getInventorySellThroughAsync($start = null, $end = null)
     {
-        return $this->getInventorySellThroughAsyncWithHttpInfo()
+        return $this->getInventorySellThroughAsyncWithHttpInfo($start, $end)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -17216,14 +17241,16 @@ class InventoryApi
      *
      * Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
      *
+     * @param  string $start (optional)
+     * @param  string $end (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getInventorySellThroughAsyncWithHttpInfo()
+    public function getInventorySellThroughAsyncWithHttpInfo($start = null, $end = null)
     {
         $returnType = '\Crossly\Model\Inventory\GetInventorySellThroughResponse';
-        $request = $this->getInventorySellThroughRequest();
+        $request = $this->getInventorySellThroughRequest($start, $end);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -17261,11 +17288,13 @@ class InventoryApi
     /**
      * Create request for operation 'getInventorySellThrough'
      *
+     * @param  string $start (optional)
+     * @param  string $end (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getInventorySellThroughRequest()
+    public function getInventorySellThroughRequest($start = null, $end = null)
     {
 
         $resourcePath = '/v1/inventory/sell-through';
@@ -17275,6 +17304,28 @@ class InventoryApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($start !== null) {
+            if('form' === 'form' && is_array($start)) {
+                foreach($start as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['start'] = $start;
+            }
+        }
+        // query params
+        if ($end !== null) {
+            if('form' === 'form' && is_array($end)) {
+                foreach($end as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['end'] = $end;
+            }
+        }
 
 
 
@@ -17743,14 +17794,15 @@ class InventoryApi
      *
      * Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
      *
+     * @param  float $days days (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inventory\GetInventoryValueHistoryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getInventoryValueHistory()
+    public function getInventoryValueHistory($days = null)
     {
-        list($response) = $this->getInventoryValueHistoryWithHttpInfo();
+        list($response) = $this->getInventoryValueHistoryWithHttpInfo($days);
         return $response;
     }
 
@@ -17759,14 +17811,15 @@ class InventoryApi
      *
      * Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
      *
+     * @param  float $days (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inventory\GetInventoryValueHistoryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getInventoryValueHistoryWithHttpInfo()
+    public function getInventoryValueHistoryWithHttpInfo($days = null)
     {
-        $request = $this->getInventoryValueHistoryRequest();
+        $request = $this->getInventoryValueHistoryRequest($days);
 
         try {
             $options = $this->createHttpClientOption();
@@ -17971,13 +18024,14 @@ class InventoryApi
      *
      * Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
      *
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getInventoryValueHistoryAsync()
+    public function getInventoryValueHistoryAsync($days = null)
     {
-        return $this->getInventoryValueHistoryAsyncWithHttpInfo()
+        return $this->getInventoryValueHistoryAsyncWithHttpInfo($days)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -17990,14 +18044,15 @@ class InventoryApi
      *
      * Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
      *
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getInventoryValueHistoryAsyncWithHttpInfo()
+    public function getInventoryValueHistoryAsyncWithHttpInfo($days = null)
     {
         $returnType = '\Crossly\Model\Inventory\GetInventoryValueHistoryResponse';
-        $request = $this->getInventoryValueHistoryRequest();
+        $request = $this->getInventoryValueHistoryRequest($days);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -18035,11 +18090,12 @@ class InventoryApi
     /**
      * Create request for operation 'getInventoryValueHistory'
      *
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getInventoryValueHistoryRequest()
+    public function getInventoryValueHistoryRequest($days = null)
     {
 
         $resourcePath = '/v1/inventory/value-history';
@@ -18049,6 +18105,17 @@ class InventoryApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($days !== null) {
+            if('form' === 'form' && is_array($days)) {
+                foreach($days as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['days'] = $days;
+            }
+        }
 
 
 
@@ -29793,6 +29860,7 @@ class InventoryApi
      * @param  string $kind Physical goods or Web3 assets (NFTs). Omit for both. (optional)
      * @param  string $platforms Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them. (optional)
      * @param  string $platform_mode \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;. (optional)
+     * @param  string $assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
      * @param  string $sku Exact SKU match: look up the row a supplier product maps to. (optional)
      * @param  \DateTime $updated_since Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional)
      *
@@ -29800,9 +29868,9 @@ class InventoryApi
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inventory\ListInventoryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listInventory($page = 1, $limit = 25, $search = null, $status = null, $kind = null, $platforms = null, $platform_mode = null, $sku = null, $updated_since = null)
+    public function listInventory($page = 1, $limit = 25, $search = null, $status = null, $kind = null, $platforms = null, $platform_mode = null, $assignee = null, $sku = null, $updated_since = null)
     {
-        list($response) = $this->listInventoryWithHttpInfo($page, $limit, $search, $status, $kind, $platforms, $platform_mode, $sku, $updated_since);
+        list($response) = $this->listInventoryWithHttpInfo($page, $limit, $search, $status, $kind, $platforms, $platform_mode, $assignee, $sku, $updated_since);
         return $response;
     }
 
@@ -29818,6 +29886,7 @@ class InventoryApi
      * @param  string $kind Physical goods or Web3 assets (NFTs). Omit for both. (optional)
      * @param  string $platforms Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them. (optional)
      * @param  string $platform_mode \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;. (optional)
+     * @param  string $assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
      * @param  string $sku Exact SKU match: look up the row a supplier product maps to. (optional)
      * @param  \DateTime $updated_since Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional)
      *
@@ -29825,9 +29894,9 @@ class InventoryApi
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inventory\ListInventoryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listInventoryWithHttpInfo($page = 1, $limit = 25, $search = null, $status = null, $kind = null, $platforms = null, $platform_mode = null, $sku = null, $updated_since = null)
+    public function listInventoryWithHttpInfo($page = 1, $limit = 25, $search = null, $status = null, $kind = null, $platforms = null, $platform_mode = null, $assignee = null, $sku = null, $updated_since = null)
     {
-        $request = $this->listInventoryRequest($page, $limit, $search, $status, $kind, $platforms, $platform_mode, $sku, $updated_since);
+        $request = $this->listInventoryRequest($page, $limit, $search, $status, $kind, $platforms, $platform_mode, $assignee, $sku, $updated_since);
 
         try {
             $options = $this->createHttpClientOption();
@@ -30039,15 +30108,16 @@ class InventoryApi
      * @param  string $kind Physical goods or Web3 assets (NFTs). Omit for both. (optional)
      * @param  string $platforms Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them. (optional)
      * @param  string $platform_mode \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;. (optional)
+     * @param  string $assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
      * @param  string $sku Exact SKU match: look up the row a supplier product maps to. (optional)
      * @param  \DateTime $updated_since Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listInventoryAsync($page = 1, $limit = 25, $search = null, $status = null, $kind = null, $platforms = null, $platform_mode = null, $sku = null, $updated_since = null)
+    public function listInventoryAsync($page = 1, $limit = 25, $search = null, $status = null, $kind = null, $platforms = null, $platform_mode = null, $assignee = null, $sku = null, $updated_since = null)
     {
-        return $this->listInventoryAsyncWithHttpInfo($page, $limit, $search, $status, $kind, $platforms, $platform_mode, $sku, $updated_since)
+        return $this->listInventoryAsyncWithHttpInfo($page, $limit, $search, $status, $kind, $platforms, $platform_mode, $assignee, $sku, $updated_since)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -30067,16 +30137,17 @@ class InventoryApi
      * @param  string $kind Physical goods or Web3 assets (NFTs). Omit for both. (optional)
      * @param  string $platforms Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them. (optional)
      * @param  string $platform_mode \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;. (optional)
+     * @param  string $assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
      * @param  string $sku Exact SKU match: look up the row a supplier product maps to. (optional)
      * @param  \DateTime $updated_since Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listInventoryAsyncWithHttpInfo($page = 1, $limit = 25, $search = null, $status = null, $kind = null, $platforms = null, $platform_mode = null, $sku = null, $updated_since = null)
+    public function listInventoryAsyncWithHttpInfo($page = 1, $limit = 25, $search = null, $status = null, $kind = null, $platforms = null, $platform_mode = null, $assignee = null, $sku = null, $updated_since = null)
     {
         $returnType = '\Crossly\Model\Inventory\ListInventoryResponse';
-        $request = $this->listInventoryRequest($page, $limit, $search, $status, $kind, $platforms, $platform_mode, $sku, $updated_since);
+        $request = $this->listInventoryRequest($page, $limit, $search, $status, $kind, $platforms, $platform_mode, $assignee, $sku, $updated_since);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -30121,13 +30192,14 @@ class InventoryApi
      * @param  string $kind Physical goods or Web3 assets (NFTs). Omit for both. (optional)
      * @param  string $platforms Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them. (optional)
      * @param  string $platform_mode \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;. (optional)
+     * @param  string $assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
      * @param  string $sku Exact SKU match: look up the row a supplier product maps to. (optional)
      * @param  \DateTime $updated_since Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listInventoryRequest($page = 1, $limit = 25, $search = null, $status = null, $kind = null, $platforms = null, $platform_mode = null, $sku = null, $updated_since = null)
+    public function listInventoryRequest($page = 1, $limit = 25, $search = null, $status = null, $kind = null, $platforms = null, $platform_mode = null, $assignee = null, $sku = null, $updated_since = null)
     {
         if ($page !== null && $page < 1) {
             throw new \InvalidArgumentException('invalid value for "$page" when calling InventoryApi.listInventory, must be bigger than or equal to 1.');
@@ -30227,6 +30299,17 @@ class InventoryApi
             }
             else {
                 $queryParams['platformMode'] = $platform_mode;
+            }
+        }
+        // query params
+        if ($assignee !== null) {
+            if('form' === 'form' && is_array($assignee)) {
+                foreach($assignee as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['assignee'] = $assignee;
             }
         }
         // query params
@@ -30659,6 +30742,793 @@ class InventoryApi
             }
             else {
                 $queryParams['limit'] = $limit;
+            }
+        }
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation listInventoryHoldIssues
+     *
+     * List the stock problems the holds ledger finds.
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Inventory\ListInventoryHoldIssuesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function listInventoryHoldIssues()
+    {
+        list($response) = $this->listInventoryHoldIssuesWithHttpInfo();
+        return $response;
+    }
+
+    /**
+     * Operation listInventoryHoldIssuesWithHttpInfo
+     *
+     * List the stock problems the holds ledger finds.
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Inventory\ListInventoryHoldIssuesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listInventoryHoldIssuesWithHttpInfo()
+    {
+        $request = $this->listInventoryHoldIssuesRequest();
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Inventory\ListInventoryHoldIssuesResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Inventory\ListInventoryHoldIssuesResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Inventory\ListInventoryHoldIssuesResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Inventory\ListInventoryHoldIssuesResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listInventoryHoldIssuesAsync
+     *
+     * List the stock problems the holds ledger finds.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listInventoryHoldIssuesAsync()
+    {
+        return $this->listInventoryHoldIssuesAsyncWithHttpInfo()
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listInventoryHoldIssuesAsyncWithHttpInfo
+     *
+     * List the stock problems the holds ledger finds.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listInventoryHoldIssuesAsyncWithHttpInfo()
+    {
+        $returnType = '\Crossly\Model\Inventory\ListInventoryHoldIssuesResponse';
+        $request = $this->listInventoryHoldIssuesRequest();
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listInventoryHoldIssues'
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listInventoryHoldIssuesRequest()
+    {
+
+        $resourcePath = '/v1/inventory/holds/issues';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation listInventoryHolds
+     *
+     * List the holds on an inventory item.
+     *
+     * @param  string $id id (required)
+     * @param  string $history history (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Inventory\ListInventoryHoldsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function listInventoryHolds($id, $history = null)
+    {
+        list($response) = $this->listInventoryHoldsWithHttpInfo($id, $history);
+        return $response;
+    }
+
+    /**
+     * Operation listInventoryHoldsWithHttpInfo
+     *
+     * List the holds on an inventory item.
+     *
+     * @param  string $id (required)
+     * @param  string $history (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Inventory\ListInventoryHoldsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listInventoryHoldsWithHttpInfo($id, $history = null)
+    {
+        $request = $this->listInventoryHoldsRequest($id, $history);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Inventory\ListInventoryHoldsResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Inventory\ListInventoryHoldsResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Inventory\ListInventoryHoldsResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Inventory\ListInventoryHoldsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listInventoryHoldsAsync
+     *
+     * List the holds on an inventory item.
+     *
+     * @param  string $id (required)
+     * @param  string $history (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listInventoryHoldsAsync($id, $history = null)
+    {
+        return $this->listInventoryHoldsAsyncWithHttpInfo($id, $history)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listInventoryHoldsAsyncWithHttpInfo
+     *
+     * List the holds on an inventory item.
+     *
+     * @param  string $id (required)
+     * @param  string $history (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listInventoryHoldsAsyncWithHttpInfo($id, $history = null)
+    {
+        $returnType = '\Crossly\Model\Inventory\ListInventoryHoldsResponse';
+        $request = $this->listInventoryHoldsRequest($id, $history);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listInventoryHolds'
+     *
+     * @param  string $id (required)
+     * @param  string $history (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listInventoryHoldsRequest($id, $history = null)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling listInventoryHolds'
+            );
+        }
+
+        $resourcePath = '/v1/inventory/{id}/holds';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        if ($history !== null) {
+            if('form' === 'form' && is_array($history)) {
+                foreach($history as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['history'] = $history;
             }
         }
 
@@ -37844,7 +38714,7 @@ class InventoryApi
     /**
      * Operation listSpatialStreetMine
      *
-     * Your streets.
+     * Streets your store holds.
      *
      *
      * @throws \Crossly\ApiException on non-2xx response
@@ -37860,7 +38730,7 @@ class InventoryApi
     /**
      * Operation listSpatialStreetMineWithHttpInfo
      *
-     * Your streets.
+     * Streets your store holds.
      *
      *
      * @throws \Crossly\ApiException on non-2xx response
@@ -38072,7 +38942,7 @@ class InventoryApi
     /**
      * Operation listSpatialStreetMineAsync
      *
-     * Your streets.
+     * Streets your store holds.
      *
      *
      * @throws \InvalidArgumentException
@@ -38091,7 +38961,7 @@ class InventoryApi
     /**
      * Operation listSpatialStreetMineAsyncWithHttpInfo
      *
-     * Your streets.
+     * Streets your store holds.
      *
      *
      * @throws \InvalidArgumentException
@@ -39762,14 +40632,15 @@ class InventoryApi
      * Update an inventory item (partial).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Inventory\UpdateInventoryRequest $update_inventory_request update_inventory_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Inventory\CreateInventoryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateInventory($id)
+    public function updateInventory($id, $update_inventory_request)
     {
-        list($response) = $this->updateInventoryWithHttpInfo($id);
+        list($response) = $this->updateInventoryWithHttpInfo($id, $update_inventory_request);
         return $response;
     }
 
@@ -39779,14 +40650,15 @@ class InventoryApi
      * Update an inventory item (partial).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inventory\UpdateInventoryRequest $update_inventory_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Inventory\CreateInventoryResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateInventoryWithHttpInfo($id)
+    public function updateInventoryWithHttpInfo($id, $update_inventory_request)
     {
-        $request = $this->updateInventoryRequest($id);
+        $request = $this->updateInventoryRequest($id, $update_inventory_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -39992,13 +40864,14 @@ class InventoryApi
      * Update an inventory item (partial).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inventory\UpdateInventoryRequest $update_inventory_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateInventoryAsync($id)
+    public function updateInventoryAsync($id, $update_inventory_request)
     {
-        return $this->updateInventoryAsyncWithHttpInfo($id)
+        return $this->updateInventoryAsyncWithHttpInfo($id, $update_inventory_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -40012,14 +40885,15 @@ class InventoryApi
      * Update an inventory item (partial).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inventory\UpdateInventoryRequest $update_inventory_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateInventoryAsyncWithHttpInfo($id)
+    public function updateInventoryAsyncWithHttpInfo($id, $update_inventory_request)
     {
         $returnType = '\Crossly\Model\Inventory\CreateInventoryResponse';
-        $request = $this->updateInventoryRequest($id);
+        $request = $this->updateInventoryRequest($id, $update_inventory_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -40058,11 +40932,12 @@ class InventoryApi
      * Create request for operation 'updateInventory'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Inventory\UpdateInventoryRequest $update_inventory_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateInventoryRequest($id)
+    public function updateInventoryRequest($id, $update_inventory_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -40070,8 +40945,791 @@ class InventoryApi
                 'Missing the required parameter $id when calling updateInventory'
             );
         }
+        // verify the required parameter 'update_inventory_request' is set
+        if ($update_inventory_request === null || (is_array($update_inventory_request) && count($update_inventory_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_inventory_request when calling updateInventory'
+            );
+        }
 
         $resourcePath = '/v1/inventory/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($update_inventory_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_inventory_request));
+            } else {
+                $httpBody = $update_inventory_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'PATCH',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateInventoryAssignee
+     *
+     * Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Order\UpdateOrderAssigneeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function updateInventoryAssignee()
+    {
+        list($response) = $this->updateInventoryAssigneeWithHttpInfo();
+        return $response;
+    }
+
+    /**
+     * Operation updateInventoryAssigneeWithHttpInfo
+     *
+     * Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Order\UpdateOrderAssigneeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateInventoryAssigneeWithHttpInfo()
+    {
+        $request = $this->updateInventoryAssigneeRequest();
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Order\UpdateOrderAssigneeResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Order\UpdateOrderAssigneeResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Order\UpdateOrderAssigneeResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Order\UpdateOrderAssigneeResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateInventoryAssigneeAsync
+     *
+     * Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateInventoryAssigneeAsync()
+    {
+        return $this->updateInventoryAssigneeAsyncWithHttpInfo()
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateInventoryAssigneeAsyncWithHttpInfo
+     *
+     * Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateInventoryAssigneeAsyncWithHttpInfo()
+    {
+        $returnType = '\Crossly\Model\Order\UpdateOrderAssigneeResponse';
+        $request = $this->updateInventoryAssigneeRequest();
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateInventoryAssignee'
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateInventoryAssigneeRequest()
+    {
+
+        $resourcePath = '/v1/inventory/assignee';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'PATCH',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateInventoryAssigneeById
+     *
+     * Assign one inventory item to a teammate, or unassign it (null).
+     *
+     * @param  string $id id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Order\UpdateOrderAssigneeByIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function updateInventoryAssigneeById($id)
+    {
+        list($response) = $this->updateInventoryAssigneeByIdWithHttpInfo($id);
+        return $response;
+    }
+
+    /**
+     * Operation updateInventoryAssigneeByIdWithHttpInfo
+     *
+     * Assign one inventory item to a teammate, or unassign it (null).
+     *
+     * @param  string $id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Order\UpdateOrderAssigneeByIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateInventoryAssigneeByIdWithHttpInfo($id)
+    {
+        $request = $this->updateInventoryAssigneeByIdRequest($id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Order\UpdateOrderAssigneeByIdResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Order\UpdateOrderAssigneeByIdResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Order\UpdateOrderAssigneeByIdResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Order\UpdateOrderAssigneeByIdResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateInventoryAssigneeByIdAsync
+     *
+     * Assign one inventory item to a teammate, or unassign it (null).
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateInventoryAssigneeByIdAsync($id)
+    {
+        return $this->updateInventoryAssigneeByIdAsyncWithHttpInfo($id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateInventoryAssigneeByIdAsyncWithHttpInfo
+     *
+     * Assign one inventory item to a teammate, or unassign it (null).
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateInventoryAssigneeByIdAsyncWithHttpInfo($id)
+    {
+        $returnType = '\Crossly\Model\Order\UpdateOrderAssigneeByIdResponse';
+        $request = $this->updateInventoryAssigneeByIdRequest($id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateInventoryAssigneeById'
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateInventoryAssigneeByIdRequest($id)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling updateInventoryAssigneeById'
+            );
+        }
+
+        $resourcePath = '/v1/inventory/{id}/assignee';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -40156,14 +41814,15 @@ class InventoryApi
      *
      * Create or replace the shop employee in one of your rooms.
      *
+     * @param  \Crossly\Model\Spatial\UpdateSpatialEmployeeConfigRequest $update_spatial_employee_config_request update_spatial_employee_config_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Spatial\UpdateSpatialEmployeeConfigResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateSpatialEmployeeConfig()
+    public function updateSpatialEmployeeConfig($update_spatial_employee_config_request = null)
     {
-        list($response) = $this->updateSpatialEmployeeConfigWithHttpInfo();
+        list($response) = $this->updateSpatialEmployeeConfigWithHttpInfo($update_spatial_employee_config_request);
         return $response;
     }
 
@@ -40172,14 +41831,15 @@ class InventoryApi
      *
      * Create or replace the shop employee in one of your rooms.
      *
+     * @param  \Crossly\Model\Spatial\UpdateSpatialEmployeeConfigRequest $update_spatial_employee_config_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Spatial\UpdateSpatialEmployeeConfigResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateSpatialEmployeeConfigWithHttpInfo()
+    public function updateSpatialEmployeeConfigWithHttpInfo($update_spatial_employee_config_request = null)
     {
-        $request = $this->updateSpatialEmployeeConfigRequest();
+        $request = $this->updateSpatialEmployeeConfigRequest($update_spatial_employee_config_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -40384,13 +42044,14 @@ class InventoryApi
      *
      * Create or replace the shop employee in one of your rooms.
      *
+     * @param  \Crossly\Model\Spatial\UpdateSpatialEmployeeConfigRequest $update_spatial_employee_config_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSpatialEmployeeConfigAsync()
+    public function updateSpatialEmployeeConfigAsync($update_spatial_employee_config_request = null)
     {
-        return $this->updateSpatialEmployeeConfigAsyncWithHttpInfo()
+        return $this->updateSpatialEmployeeConfigAsyncWithHttpInfo($update_spatial_employee_config_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -40403,14 +42064,15 @@ class InventoryApi
      *
      * Create or replace the shop employee in one of your rooms.
      *
+     * @param  \Crossly\Model\Spatial\UpdateSpatialEmployeeConfigRequest $update_spatial_employee_config_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSpatialEmployeeConfigAsyncWithHttpInfo()
+    public function updateSpatialEmployeeConfigAsyncWithHttpInfo($update_spatial_employee_config_request = null)
     {
         $returnType = '\Crossly\Model\Spatial\UpdateSpatialEmployeeConfigResponse';
-        $request = $this->updateSpatialEmployeeConfigRequest();
+        $request = $this->updateSpatialEmployeeConfigRequest($update_spatial_employee_config_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -40448,11 +42110,12 @@ class InventoryApi
     /**
      * Create request for operation 'updateSpatialEmployeeConfig'
      *
+     * @param  \Crossly\Model\Spatial\UpdateSpatialEmployeeConfigRequest $update_spatial_employee_config_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateSpatialEmployeeConfigRequest()
+    public function updateSpatialEmployeeConfigRequest($update_spatial_employee_config_request = null)
     {
 
         $resourcePath = '/v1/spatial/employee/config';
@@ -40473,12 +42136,18 @@ class InventoryApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_spatial_employee_config_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_spatial_employee_config_request));
+            } else {
+                $httpBody = $update_spatial_employee_config_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

@@ -61,6 +61,7 @@ class ListPriceRulesItem implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static $openAPITypes = [
         'id' => 'string',
+        'name' => 'string',
         'created_at' => 'string',
         'updated_at' => 'string',
         'platform' => 'string',
@@ -85,6 +86,7 @@ class ListPriceRulesItem implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static $openAPIFormats = [
         'id' => null,
+        'name' => null,
         'created_at' => null,
         'updated_at' => null,
         'platform' => null,
@@ -128,6 +130,7 @@ class ListPriceRulesItem implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $attributeMap = [
         'id' => 'id',
+        'name' => 'name',
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt',
         'platform' => 'platform',
@@ -150,6 +153,7 @@ class ListPriceRulesItem implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $setters = [
         'id' => 'setId',
+        'name' => 'setName',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt',
         'platform' => 'setPlatform',
@@ -172,6 +176,7 @@ class ListPriceRulesItem implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $getters = [
         'id' => 'getId',
+        'name' => 'getName',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt',
         'platform' => 'getPlatform',
@@ -264,6 +269,7 @@ class ListPriceRulesItem implements ModelInterface, ArrayAccess, \JsonSerializab
     public function __construct(array $data = null)
     {
         $this->container['id'] = $data['id'] ?? null;
+        $this->container['name'] = $data['name'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['updated_at'] = $data['updated_at'] ?? null;
         $this->container['platform'] = $data['platform'] ?? null;
@@ -353,6 +359,30 @@ class ListPriceRulesItem implements ModelInterface, ArrayAccess, \JsonSerializab
     public function setId($id)
     {
         $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets name
+     *
+     * @return string|null
+     */
+    public function getName()
+    {
+        return $this->container['name'];
+    }
+
+    /**
+     * Sets name
+     *
+     * @param string|null $name name
+     *
+     * @return self
+     */
+    public function setName($name)
+    {
+        $this->container['name'] = $name;
 
         return $this;
     }

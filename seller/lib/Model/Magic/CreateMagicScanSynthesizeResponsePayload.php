@@ -70,7 +70,7 @@ class CreateMagicScanSynthesizeResponsePayload implements ModelInterface, ArrayA
         'size' => 'string',
         'size_system' => 'string',
         'weight_oz' => 'float',
-        'dimensions' => '\Crossly\Model\Magic\CreateMagicScanSynthesizeResponsePayloadDimensions',
+        'dimensions' => '\Crossly\Model\Me\CreateMeTemplateRequestDimensions',
         'price_cents' => 'float',
         'seller_note' => 'string',
         'price_low_cents' => 'float',
@@ -81,9 +81,9 @@ class CreateMagicScanSynthesizeResponsePayload implements ModelInterface, ArrayA
         'inventory_quantity' => 'float',
         'units_per_listing' => 'float',
         'cost_basis_cents' => 'float',
-        'chosen_dimensions' => '\Crossly\Model\Magic\CreateMagicScanSynthesizeResponsePayloadDimensions',
+        'chosen_dimensions' => '\Crossly\Model\Me\CreateMeTemplateRequestDimensions',
         'image_urls' => 'string[]',
-        'category' => '\Crossly\Model\Magic\CreateMagicScanSynthesizeResponsePayloadCategory',
+        'category' => '\Crossly\Model\Me\CreateMeTemplateRequestCategoryPath',
         'department' => 'string',
         'gender' => 'string',
         'style' => 'string',
@@ -785,7 +785,7 @@ class CreateMagicScanSynthesizeResponsePayload implements ModelInterface, ArrayA
     /**
      * Gets dimensions
      *
-     * @return \Crossly\Model\Magic\CreateMagicScanSynthesizeResponsePayloadDimensions|null
+     * @return \Crossly\Model\Me\CreateMeTemplateRequestDimensions|null
      */
     public function getDimensions()
     {
@@ -795,7 +795,7 @@ class CreateMagicScanSynthesizeResponsePayload implements ModelInterface, ArrayA
     /**
      * Sets dimensions
      *
-     * @param \Crossly\Model\Magic\CreateMagicScanSynthesizeResponsePayloadDimensions|null $dimensions dimensions
+     * @param \Crossly\Model\Me\CreateMeTemplateRequestDimensions|null $dimensions dimensions
      *
      * @return self
      */
@@ -1049,7 +1049,7 @@ class CreateMagicScanSynthesizeResponsePayload implements ModelInterface, ArrayA
     /**
      * Gets chosen_dimensions
      *
-     * @return \Crossly\Model\Magic\CreateMagicScanSynthesizeResponsePayloadDimensions|null
+     * @return \Crossly\Model\Me\CreateMeTemplateRequestDimensions|null
      */
     public function getChosenDimensions()
     {
@@ -1059,7 +1059,7 @@ class CreateMagicScanSynthesizeResponsePayload implements ModelInterface, ArrayA
     /**
      * Sets chosen_dimensions
      *
-     * @param \Crossly\Model\Magic\CreateMagicScanSynthesizeResponsePayloadDimensions|null $chosen_dimensions chosen_dimensions
+     * @param \Crossly\Model\Me\CreateMeTemplateRequestDimensions|null $chosen_dimensions chosen_dimensions
      *
      * @return self
      */
@@ -1097,7 +1097,7 @@ class CreateMagicScanSynthesizeResponsePayload implements ModelInterface, ArrayA
     /**
      * Gets category
      *
-     * @return \Crossly\Model\Magic\CreateMagicScanSynthesizeResponsePayloadCategory|null
+     * @return \Crossly\Model\Me\CreateMeTemplateRequestCategoryPath|null
      */
     public function getCategory()
     {
@@ -1107,7 +1107,7 @@ class CreateMagicScanSynthesizeResponsePayload implements ModelInterface, ArrayA
     /**
      * Sets category
      *
-     * @param \Crossly\Model\Magic\CreateMagicScanSynthesizeResponsePayloadCategory|null $category category
+     * @param \Crossly\Model\Me\CreateMeTemplateRequestCategoryPath|null $category category
      *
      * @return self
      */

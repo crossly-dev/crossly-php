@@ -120,14 +120,15 @@ class CompWatchlistsApi
      *
      * Create a sold-comp watchlist.
      *
+     * @param  \Crossly\Model\Comp\CreateCompWatchlistRequest $create_comp_watchlist_request create_comp_watchlist_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Model\Common\ListCompWatchlistsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     * @return \Crossly\Model\Comp\ListCompWatchlistsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCompWatchlist()
+    public function createCompWatchlist($create_comp_watchlist_request)
     {
-        list($response) = $this->createCompWatchlistWithHttpInfo();
+        list($response) = $this->createCompWatchlistWithHttpInfo($create_comp_watchlist_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class CompWatchlistsApi
      *
      * Create a sold-comp watchlist.
      *
+     * @param  \Crossly\Model\Comp\CreateCompWatchlistRequest $create_comp_watchlist_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Model\Common\ListCompWatchlistsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Model\Comp\ListCompWatchlistsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCompWatchlistWithHttpInfo()
+    public function createCompWatchlistWithHttpInfo($create_comp_watchlist_request)
     {
-        $request = $this->createCompWatchlistRequest();
+        $request = $this->createCompWatchlistRequest($create_comp_watchlist_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -182,14 +184,14 @@ class CompWatchlistsApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Model\Common\ListCompWatchlistsItem' === '\SplFileObject') {
+                    if ('\Crossly\Model\Comp\ListCompWatchlistsItem' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\ListCompWatchlistsItem', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Comp\ListCompWatchlistsItem', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -267,7 +269,7 @@ class CompWatchlistsApi
                     ];
             }
 
-            $returnType = '\Crossly\Model\Common\ListCompWatchlistsItem';
+            $returnType = '\Crossly\Model\Comp\ListCompWatchlistsItem';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -285,7 +287,7 @@ class CompWatchlistsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Model\Common\ListCompWatchlistsItem',
+                        '\Crossly\Model\Comp\ListCompWatchlistsItem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -348,13 +350,14 @@ class CompWatchlistsApi
      *
      * Create a sold-comp watchlist.
      *
+     * @param  \Crossly\Model\Comp\CreateCompWatchlistRequest $create_comp_watchlist_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCompWatchlistAsync()
+    public function createCompWatchlistAsync($create_comp_watchlist_request)
     {
-        return $this->createCompWatchlistAsyncWithHttpInfo()
+        return $this->createCompWatchlistAsyncWithHttpInfo($create_comp_watchlist_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class CompWatchlistsApi
      *
      * Create a sold-comp watchlist.
      *
+     * @param  \Crossly\Model\Comp\CreateCompWatchlistRequest $create_comp_watchlist_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCompWatchlistAsyncWithHttpInfo()
+    public function createCompWatchlistAsyncWithHttpInfo($create_comp_watchlist_request)
     {
-        $returnType = '\Crossly\Model\Common\ListCompWatchlistsItem';
-        $request = $this->createCompWatchlistRequest();
+        $returnType = '\Crossly\Model\Comp\ListCompWatchlistsItem';
+        $request = $this->createCompWatchlistRequest($create_comp_watchlist_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class CompWatchlistsApi
     /**
      * Create request for operation 'createCompWatchlist'
      *
+     * @param  \Crossly\Model\Comp\CreateCompWatchlistRequest $create_comp_watchlist_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCompWatchlistRequest()
+    public function createCompWatchlistRequest($create_comp_watchlist_request)
     {
+        // verify the required parameter 'create_comp_watchlist_request' is set
+        if ($create_comp_watchlist_request === null || (is_array($create_comp_watchlist_request) && count($create_comp_watchlist_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_comp_watchlist_request when calling createCompWatchlist'
+            );
+        }
 
         $resourcePath = '/v1/comp-watchlists';
         $formParams = [];
@@ -437,12 +448,18 @@ class CompWatchlistsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_comp_watchlist_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_comp_watchlist_request));
+            } else {
+                $httpBody = $create_comp_watchlist_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -500,7 +517,7 @@ class CompWatchlistsApi
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Model\Common\CreateCompWatchlistScrapeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     * @return \Crossly\Model\Comp\CreateCompWatchlistScrapeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
     public function createCompWatchlistScrape($id)
     {
@@ -517,7 +534,7 @@ class CompWatchlistsApi
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Model\Common\CreateCompWatchlistScrapeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Model\Comp\CreateCompWatchlistScrapeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function createCompWatchlistScrapeWithHttpInfo($id)
     {
@@ -560,14 +577,14 @@ class CompWatchlistsApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Model\Common\CreateCompWatchlistScrapeResponse' === '\SplFileObject') {
+                    if ('\Crossly\Model\Comp\CreateCompWatchlistScrapeResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\CreateCompWatchlistScrapeResponse', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Comp\CreateCompWatchlistScrapeResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -645,7 +662,7 @@ class CompWatchlistsApi
                     ];
             }
 
-            $returnType = '\Crossly\Model\Common\CreateCompWatchlistScrapeResponse';
+            $returnType = '\Crossly\Model\Comp\CreateCompWatchlistScrapeResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -663,7 +680,7 @@ class CompWatchlistsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Model\Common\CreateCompWatchlistScrapeResponse',
+                        '\Crossly\Model\Comp\CreateCompWatchlistScrapeResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -753,7 +770,7 @@ class CompWatchlistsApi
      */
     public function createCompWatchlistScrapeAsyncWithHttpInfo($id)
     {
-        $returnType = '\Crossly\Model\Common\CreateCompWatchlistScrapeResponse';
+        $returnType = '\Crossly\Model\Comp\CreateCompWatchlistScrapeResponse';
         $request = $this->createCompWatchlistScrapeRequest($id);
 
         return $this->client
@@ -1290,7 +1307,7 @@ class CompWatchlistsApi
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Model\Common\ListCompWatchlistRecentResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     * @return \Crossly\Model\Comp\ListCompWatchlistRecentResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
     public function listCompWatchlistRecent($id)
     {
@@ -1307,7 +1324,7 @@ class CompWatchlistsApi
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Model\Common\ListCompWatchlistRecentResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Model\Comp\ListCompWatchlistRecentResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCompWatchlistRecentWithHttpInfo($id)
     {
@@ -1350,14 +1367,14 @@ class CompWatchlistsApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Model\Common\ListCompWatchlistRecentResponse' === '\SplFileObject') {
+                    if ('\Crossly\Model\Comp\ListCompWatchlistRecentResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\ListCompWatchlistRecentResponse', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Comp\ListCompWatchlistRecentResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -1435,7 +1452,7 @@ class CompWatchlistsApi
                     ];
             }
 
-            $returnType = '\Crossly\Model\Common\ListCompWatchlistRecentResponse';
+            $returnType = '\Crossly\Model\Comp\ListCompWatchlistRecentResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -1453,7 +1470,7 @@ class CompWatchlistsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Model\Common\ListCompWatchlistRecentResponse',
+                        '\Crossly\Model\Comp\ListCompWatchlistRecentResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1543,7 +1560,7 @@ class CompWatchlistsApi
      */
     public function listCompWatchlistRecentAsyncWithHttpInfo($id)
     {
-        $returnType = '\Crossly\Model\Common\ListCompWatchlistRecentResponse';
+        $returnType = '\Crossly\Model\Comp\ListCompWatchlistRecentResponse';
         $request = $this->listCompWatchlistRecentRequest($id);
 
         return $this->client
@@ -1684,7 +1701,7 @@ class CompWatchlistsApi
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Crossly\Model\Common\ListCompWatchlistsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     * @return \Crossly\Model\Comp\ListCompWatchlistsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
     public function listCompWatchlists()
     {
@@ -1700,7 +1717,7 @@ class CompWatchlistsApi
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Crossly\Model\Common\ListCompWatchlistsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Crossly\Model\Comp\ListCompWatchlistsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
     public function listCompWatchlistsWithHttpInfo()
     {
@@ -1743,14 +1760,14 @@ class CompWatchlistsApi
 
             switch($statusCode) {
                 case 200:
-                    if ('\Crossly\Model\Common\ListCompWatchlistsResponse' === '\SplFileObject') {
+                    if ('\Crossly\Model\Comp\ListCompWatchlistsResponse' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\ListCompWatchlistsResponse', []),
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Comp\ListCompWatchlistsResponse', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -1828,7 +1845,7 @@ class CompWatchlistsApi
                     ];
             }
 
-            $returnType = '\Crossly\Model\Common\ListCompWatchlistsResponse';
+            $returnType = '\Crossly\Model\Comp\ListCompWatchlistsResponse';
             if ($returnType === '\SplFileObject') {
                 $content = $response->getBody(); //stream goes to serializer
             } else {
@@ -1846,7 +1863,7 @@ class CompWatchlistsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Crossly\Model\Common\ListCompWatchlistsResponse',
+                        '\Crossly\Model\Comp\ListCompWatchlistsResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1934,7 +1951,7 @@ class CompWatchlistsApi
      */
     public function listCompWatchlistsAsyncWithHttpInfo()
     {
-        $returnType = '\Crossly\Model\Common\ListCompWatchlistsResponse';
+        $returnType = '\Crossly\Model\Comp\ListCompWatchlistsResponse';
         $request = $this->listCompWatchlistsRequest();
 
         return $this->client

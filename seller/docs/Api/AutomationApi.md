@@ -11,15 +11,20 @@ Method | HTTP request | Description
 [**createAutomationRuleValidateRecipe()**](AutomationApi.md#createAutomationRuleValidateRecipe) | **POST** /v1/automation/rules/validate-recipe | Dry-run validate one or more recipes against the live catalog.
 [**createRepriceEventApprove()**](AutomationApi.md#createRepriceEventApprove) | **POST** /v1/reprice-events/{id}/approve | Apply a pending reprice proposal: the recorded price goes to the recorded platform listing. Proposals older than three days expire instead.
 [**createRepriceEventSkip()**](AutomationApi.md#createRepriceEventSkip) | **POST** /v1/reprice-events/{id}/skip | Skip a pending reprice proposal; the price stays as it is.
+[**createRepricingAssignment()**](AutomationApi.md#createRepricingAssignment) | **POST** /v1/repricing/assignments | Reprice a listing set, a saved listings view or a category with one strategy. The floor is never breached (breakEvenFloor raises it to cover cost); approvalMode \&quot;ask\&quot; records each change for approval instead of applying it.
 [**deleteAutomationRule()**](AutomationApi.md#deleteAutomationRule) | **DELETE** /v1/automation/rules/{id} | Delete an automation rule.
+[**deleteRepricingAssignment()**](AutomationApi.md#deleteRepricingAssignment) | **DELETE** /v1/repricing/assignments/{id} | Stop a repricing assignment. Its past decisions stay in /v1/reprice-events.
 [**getAutomationCatalog()**](AutomationApi.md#getAutomationCatalog) | **GET** /v1/automation/catalog | Supported triggerType / actionType / conditionType values for automation rules.
 [**getAutomationRule()**](AutomationApi.md#getAutomationRule) | **GET** /v1/automation/rules/{id} | Get a single automation rule.
 [**getAutomationRuleExport()**](AutomationApi.md#getAutomationRuleExport) | **GET** /v1/automation/rules/export | Export the user&#39;s full rule library as a portable recipe bundle.
 [**getAutomationRuleExportById()**](AutomationApi.md#getAutomationRuleExportById) | **GET** /v1/automation/rules/{id}/export | Export a single automation rule as a portable recipe.
+[**getRepricingStrategy()**](AutomationApi.md#getRepricingStrategy) | **GET** /v1/repricing/strategies | The repricing strategies with the settings each takes, the settings every strategy takes, how often an assignment can check, and the approval modes.
 [**listAutomationRules()**](AutomationApi.md#listAutomationRules) | **GET** /v1/automation/rules | List automation rules.
 [**listAutomationRuns()**](AutomationApi.md#listAutomationRuns) | **GET** /v1/automation/runs | Per-fire history for automation rules and workflow chain runs.
 [**listRepriceEvents()**](AutomationApi.md#listRepriceEvents) | **GET** /v1/reprice-events | Reprice decisions, newest first: applied, held at a floor, or pending approval (pending&#x3D;true for only those waiting).
+[**listRepricingAssignments()**](AutomationApi.md#listRepricingAssignments) | **GET** /v1/repricing/assignments | Repricing assignments: which listings are repriced with which strategy, floor and approval mode, with the last price moved, the next check and how many changes wait for approval.
 [**updateAutomationRule()**](AutomationApi.md#updateAutomationRule) | **PUT** /v1/automation/rules/{id} | Update an automation rule (full replace).
+[**updateRepricingAssignment()**](AutomationApi.md#updateRepricingAssignment) | **PATCH** /v1/repricing/assignments/{id} | Change a repricing assignment (any field; a new strategy starts from the params sent with it), or pause / resume it with enabled.
 
 
 ## `createAutomationRule()`
@@ -81,7 +86,7 @@ This endpoint does not need any parameter.
 ## `createAutomationRuleImport()`
 
 ```php
-createAutomationRuleImport($activate): \Crossly\Model\Automation\CreateAutomationRuleImportResponse
+createAutomationRuleImport($create_automation_rule_import_request, $activate): \Crossly\Model\Automation\CreateAutomationRuleImportResponse
 ```
 
 Import one or more rules from recipe JSON (single or bundle).
@@ -105,10 +110,11 @@ $apiInstance = new Crossly\Api\AutomationApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_automation_rule_import_request = new \Crossly\Model\Automation\CreateAutomationRuleImportRequest(); // \Crossly\Model\Automation\CreateAutomationRuleImportRequest
 $activate = false; // bool
 
 try {
-    $result = $apiInstance->createAutomationRuleImport($activate);
+    $result = $apiInstance->createAutomationRuleImport($create_automation_rule_import_request, $activate);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AutomationApi->createAutomationRuleImport: ', $e->getMessage(), PHP_EOL;
@@ -119,6 +125,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **create_automation_rule_import_request** | **\Crossly\Model\Automation\CreateAutomationRuleImportRequest**|  |
  **activate** | **bool**|  | [optional] [default to false]
 
 ### Return type
@@ -131,7 +138,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -258,7 +265,7 @@ Name | Type | Description  | Notes
 ## `createAutomationRuleValidateRecipe()`
 
 ```php
-createAutomationRuleValidateRecipe(): \Crossly\Model\Automation\CreateAutomationRuleValidateRecipeResponse
+createAutomationRuleValidateRecipe($create_automation_rule_validate_recipe_request): \Crossly\Model\Automation\CreateAutomationRuleValidateRecipeResponse
 ```
 
 Dry-run validate one or more recipes against the live catalog.
@@ -282,9 +289,10 @@ $apiInstance = new Crossly\Api\AutomationApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_automation_rule_validate_recipe_request = new \Crossly\Model\Automation\CreateAutomationRuleValidateRecipeRequest(); // \Crossly\Model\Automation\CreateAutomationRuleValidateRecipeRequest
 
 try {
-    $result = $apiInstance->createAutomationRuleValidateRecipe();
+    $result = $apiInstance->createAutomationRuleValidateRecipe($create_automation_rule_validate_recipe_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AutomationApi->createAutomationRuleValidateRecipe: ', $e->getMessage(), PHP_EOL;
@@ -293,7 +301,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_automation_rule_validate_recipe_request** | **\Crossly\Model\Automation\CreateAutomationRuleValidateRecipeRequest**|  |
 
 ### Return type
 
@@ -305,7 +315,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -425,6 +435,63 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `createRepricingAssignment()`
+
+```php
+createRepricingAssignment($create_repricing_assignment_request): \Crossly\Model\Repricing\CreateRepricingAssignmentResponse
+```
+
+Reprice a listing set, a saved listings view or a category with one strategy. The floor is never breached (breakEvenFloor raises it to cover cost); approvalMode \"ask\" records each change for approval instead of applying it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AutomationApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_repricing_assignment_request = new \Crossly\Model\Repricing\CreateRepricingAssignmentRequest(); // \Crossly\Model\Repricing\CreateRepricingAssignmentRequest
+
+try {
+    $result = $apiInstance->createRepricingAssignment($create_repricing_assignment_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AutomationApi->createRepricingAssignment: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_repricing_assignment_request** | **\Crossly\Model\Repricing\CreateRepricingAssignmentRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Repricing\CreateRepricingAssignmentResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `deleteAutomationRule()`
 
 ```php
@@ -471,6 +538,63 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Common\OkResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `deleteRepricingAssignment()`
+
+```php
+deleteRepricingAssignment($id): \Crossly\Model\Common\DeleteStoryResponse
+```
+
+Stop a repricing assignment. Its past decisions stay in /v1/reprice-events.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AutomationApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->deleteRepricingAssignment($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AutomationApi->deleteRepricingAssignment: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Common\DeleteStoryResponse**
 
 ### Authorization
 
@@ -712,6 +836,60 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `getRepricingStrategy()`
+
+```php
+getRepricingStrategy(): \Crossly\Model\Repricing\GetRepricingStrategyResponse
+```
+
+The repricing strategies with the settings each takes, the settings every strategy takes, how often an assignment can check, and the approval modes.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AutomationApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getRepricingStrategy();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AutomationApi->getRepricingStrategy: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Repricing\GetRepricingStrategyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `listAutomationRules()`
 
 ```php
@@ -834,7 +1012,7 @@ Name | Type | Description  | Notes
 ## `listRepriceEvents()`
 
 ```php
-listRepriceEvents(): \Crossly\Model\Common\ListRepriceEventsResponse
+listRepriceEvents($pending, $listing_id, $limit): \Crossly\Model\Common\ListRepriceEventsResponse
 ```
 
 Reprice decisions, newest first: applied, held at a floor, or pending approval (pending=true for only those waiting).
@@ -856,12 +1034,73 @@ $apiInstance = new Crossly\Api\AutomationApi(
     new GuzzleHttp\Client(),
     $config
 );
+$pending = 'pending_example'; // string
+$listing_id = 'listing_id_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listRepriceEvents();
+    $result = $apiInstance->listRepriceEvents($pending, $listing_id, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AutomationApi->listRepriceEvents: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pending** | **string**|  | [optional]
+ **listing_id** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Common\ListRepriceEventsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `listRepricingAssignments()`
+
+```php
+listRepricingAssignments(): \Crossly\Model\Repricing\ListRepricingAssignmentsResponse
+```
+
+Repricing assignments: which listings are repriced with which strategy, floor and approval mode, with the last price moved, the next check and how many changes wait for approval.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AutomationApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->listRepricingAssignments();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AutomationApi->listRepricingAssignments: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -871,7 +1110,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**\Crossly\Model\Common\ListRepriceEventsResponse**
+**\Crossly\Model\Repricing\ListRepricingAssignmentsResponse**
 
 ### Authorization
 
@@ -939,6 +1178,65 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateRepricingAssignment()`
+
+```php
+updateRepricingAssignment($id, $update_repricing_assignment_request): \Crossly\Model\Repricing\CreateRepricingAssignmentResponse
+```
+
+Change a repricing assignment (any field; a new strategy starts from the params sent with it), or pause / resume it with enabled.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AutomationApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$update_repricing_assignment_request = new \Crossly\Model\Repricing\UpdateRepricingAssignmentRequest(); // \Crossly\Model\Repricing\UpdateRepricingAssignmentRequest
+
+try {
+    $result = $apiInstance->updateRepricingAssignment($id, $update_repricing_assignment_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AutomationApi->updateRepricingAssignment: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **update_repricing_assignment_request** | **\Crossly\Model\Repricing\UpdateRepricingAssignmentRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Repricing\CreateRepricingAssignmentResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

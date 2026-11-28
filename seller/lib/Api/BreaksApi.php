@@ -120,14 +120,15 @@ class BreaksApi
      *
      * Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
      *
+     * @param  \Crossly\Model\Breaks\CreateBreakRequest $create_break_request create_break_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Breaks\CreateBreakResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createBreak()
+    public function createBreak($create_break_request)
     {
-        list($response) = $this->createBreakWithHttpInfo();
+        list($response) = $this->createBreakWithHttpInfo($create_break_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class BreaksApi
      *
      * Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
      *
+     * @param  \Crossly\Model\Breaks\CreateBreakRequest $create_break_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Breaks\CreateBreakResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBreakWithHttpInfo()
+    public function createBreakWithHttpInfo($create_break_request)
     {
-        $request = $this->createBreakRequest();
+        $request = $this->createBreakRequest($create_break_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class BreaksApi
      *
      * Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
      *
+     * @param  \Crossly\Model\Breaks\CreateBreakRequest $create_break_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBreakAsync()
+    public function createBreakAsync($create_break_request)
     {
-        return $this->createBreakAsyncWithHttpInfo()
+        return $this->createBreakAsyncWithHttpInfo($create_break_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class BreaksApi
      *
      * Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
      *
+     * @param  \Crossly\Model\Breaks\CreateBreakRequest $create_break_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBreakAsyncWithHttpInfo()
+    public function createBreakAsyncWithHttpInfo($create_break_request)
     {
         $returnType = '\Crossly\Model\Breaks\CreateBreakResponse';
-        $request = $this->createBreakRequest();
+        $request = $this->createBreakRequest($create_break_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class BreaksApi
     /**
      * Create request for operation 'createBreak'
      *
+     * @param  \Crossly\Model\Breaks\CreateBreakRequest $create_break_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBreakRequest()
+    public function createBreakRequest($create_break_request)
     {
+        // verify the required parameter 'create_break_request' is set
+        if ($create_break_request === null || (is_array($create_break_request) && count($create_break_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_break_request when calling createBreak'
+            );
+        }
 
         $resourcePath = '/v1/breaks';
         $formParams = [];
@@ -437,12 +448,18 @@ class BreaksApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_break_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_break_request));
+            } else {
+                $httpBody = $create_break_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1683,14 +1700,15 @@ class BreaksApi
      *
      * @param  string $id id (required)
      * @param  string $spot_id spot_id (required)
+     * @param  \Crossly\Model\Breaks\CreateBreakSpotHitRequest $create_break_spot_hit_request create_break_spot_hit_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Group\UpdateGroupBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createBreakSpotHit($id, $spot_id)
+    public function createBreakSpotHit($id, $spot_id, $create_break_spot_hit_request)
     {
-        list($response) = $this->createBreakSpotHitWithHttpInfo($id, $spot_id);
+        list($response) = $this->createBreakSpotHitWithHttpInfo($id, $spot_id, $create_break_spot_hit_request);
         return $response;
     }
 
@@ -1701,14 +1719,15 @@ class BreaksApi
      *
      * @param  string $id (required)
      * @param  string $spot_id (required)
+     * @param  \Crossly\Model\Breaks\CreateBreakSpotHitRequest $create_break_spot_hit_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Group\UpdateGroupBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBreakSpotHitWithHttpInfo($id, $spot_id)
+    public function createBreakSpotHitWithHttpInfo($id, $spot_id, $create_break_spot_hit_request)
     {
-        $request = $this->createBreakSpotHitRequest($id, $spot_id);
+        $request = $this->createBreakSpotHitRequest($id, $spot_id, $create_break_spot_hit_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1915,13 +1934,14 @@ class BreaksApi
      *
      * @param  string $id (required)
      * @param  string $spot_id (required)
+     * @param  \Crossly\Model\Breaks\CreateBreakSpotHitRequest $create_break_spot_hit_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBreakSpotHitAsync($id, $spot_id)
+    public function createBreakSpotHitAsync($id, $spot_id, $create_break_spot_hit_request)
     {
-        return $this->createBreakSpotHitAsyncWithHttpInfo($id, $spot_id)
+        return $this->createBreakSpotHitAsyncWithHttpInfo($id, $spot_id, $create_break_spot_hit_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1936,14 +1956,15 @@ class BreaksApi
      *
      * @param  string $id (required)
      * @param  string $spot_id (required)
+     * @param  \Crossly\Model\Breaks\CreateBreakSpotHitRequest $create_break_spot_hit_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBreakSpotHitAsyncWithHttpInfo($id, $spot_id)
+    public function createBreakSpotHitAsyncWithHttpInfo($id, $spot_id, $create_break_spot_hit_request)
     {
         $returnType = '\Crossly\Model\Group\UpdateGroupBuyResponse';
-        $request = $this->createBreakSpotHitRequest($id, $spot_id);
+        $request = $this->createBreakSpotHitRequest($id, $spot_id, $create_break_spot_hit_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1983,11 +2004,12 @@ class BreaksApi
      *
      * @param  string $id (required)
      * @param  string $spot_id (required)
+     * @param  \Crossly\Model\Breaks\CreateBreakSpotHitRequest $create_break_spot_hit_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBreakSpotHitRequest($id, $spot_id)
+    public function createBreakSpotHitRequest($id, $spot_id, $create_break_spot_hit_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -1999,6 +2021,12 @@ class BreaksApi
         if ($spot_id === null || (is_array($spot_id) && count($spot_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $spot_id when calling createBreakSpotHit'
+            );
+        }
+        // verify the required parameter 'create_break_spot_hit_request' is set
+        if ($create_break_spot_hit_request === null || (is_array($create_break_spot_hit_request) && count($create_break_spot_hit_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_break_spot_hit_request when calling createBreakSpotHit'
             );
         }
 
@@ -2036,12 +2064,18 @@ class BreaksApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_break_spot_hit_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_break_spot_hit_request));
+            } else {
+                $httpBody = $create_break_spot_hit_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

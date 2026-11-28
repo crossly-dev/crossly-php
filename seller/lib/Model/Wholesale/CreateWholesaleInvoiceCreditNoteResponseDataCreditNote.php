@@ -63,14 +63,14 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote implements ModelInt
         'number' => 'string',
         'id' => 'string',
         'created_at' => '\DateTime',
+        'kind' => 'string',
         'invoice_id' => 'string',
+        'note' => 'string',
+        'created_by_user_id' => 'string',
         'buyer_user_id' => 'string',
         'reason' => 'string',
-        'kind' => 'string',
         'amount_cents' => 'float',
-        'seller_user_id' => 'string',
-        'note' => 'string',
-        'created_by_user_id' => 'string'
+        'seller_user_id' => 'string'
     ];
 
     /**
@@ -84,14 +84,14 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote implements ModelInt
         'number' => null,
         'id' => null,
         'created_at' => 'date-time',
+        'kind' => null,
         'invoice_id' => null,
+        'note' => null,
+        'created_by_user_id' => null,
         'buyer_user_id' => null,
         'reason' => null,
-        'kind' => null,
         'amount_cents' => null,
-        'seller_user_id' => null,
-        'note' => null,
-        'created_by_user_id' => null
+        'seller_user_id' => null
     ];
 
     /**
@@ -124,14 +124,14 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote implements ModelInt
         'number' => 'number',
         'id' => 'id',
         'created_at' => 'createdAt',
+        'kind' => 'kind',
         'invoice_id' => 'invoiceId',
+        'note' => 'note',
+        'created_by_user_id' => 'createdByUserId',
         'buyer_user_id' => 'buyerUserId',
         'reason' => 'reason',
-        'kind' => 'kind',
         'amount_cents' => 'amountCents',
-        'seller_user_id' => 'sellerUserId',
-        'note' => 'note',
-        'created_by_user_id' => 'createdByUserId'
+        'seller_user_id' => 'sellerUserId'
     ];
 
     /**
@@ -143,14 +143,14 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote implements ModelInt
         'number' => 'setNumber',
         'id' => 'setId',
         'created_at' => 'setCreatedAt',
+        'kind' => 'setKind',
         'invoice_id' => 'setInvoiceId',
+        'note' => 'setNote',
+        'created_by_user_id' => 'setCreatedByUserId',
         'buyer_user_id' => 'setBuyerUserId',
         'reason' => 'setReason',
-        'kind' => 'setKind',
         'amount_cents' => 'setAmountCents',
-        'seller_user_id' => 'setSellerUserId',
-        'note' => 'setNote',
-        'created_by_user_id' => 'setCreatedByUserId'
+        'seller_user_id' => 'setSellerUserId'
     ];
 
     /**
@@ -162,14 +162,14 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote implements ModelInt
         'number' => 'getNumber',
         'id' => 'getId',
         'created_at' => 'getCreatedAt',
+        'kind' => 'getKind',
         'invoice_id' => 'getInvoiceId',
+        'note' => 'getNote',
+        'created_by_user_id' => 'getCreatedByUserId',
         'buyer_user_id' => 'getBuyerUserId',
         'reason' => 'getReason',
-        'kind' => 'getKind',
         'amount_cents' => 'getAmountCents',
-        'seller_user_id' => 'getSellerUserId',
-        'note' => 'getNote',
-        'created_by_user_id' => 'getCreatedByUserId'
+        'seller_user_id' => 'getSellerUserId'
     ];
 
     /**
@@ -232,14 +232,14 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote implements ModelInt
         $this->container['number'] = $data['number'] ?? null;
         $this->container['id'] = $data['id'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
-        $this->container['invoice_id'] = $data['invoice_id'] ?? null;
-        $this->container['buyer_user_id'] = $data['buyer_user_id'] ?? null;
-        $this->container['reason'] = $data['reason'] ?? null;
         $this->container['kind'] = $data['kind'] ?? null;
-        $this->container['amount_cents'] = $data['amount_cents'] ?? null;
-        $this->container['seller_user_id'] = $data['seller_user_id'] ?? null;
+        $this->container['invoice_id'] = $data['invoice_id'] ?? null;
         $this->container['note'] = $data['note'] ?? null;
         $this->container['created_by_user_id'] = $data['created_by_user_id'] ?? null;
+        $this->container['buyer_user_id'] = $data['buyer_user_id'] ?? null;
+        $this->container['reason'] = $data['reason'] ?? null;
+        $this->container['amount_cents'] = $data['amount_cents'] ?? null;
+        $this->container['seller_user_id'] = $data['seller_user_id'] ?? null;
     }
 
     /**
@@ -257,14 +257,14 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote implements ModelInt
         if ($this->container['created_at'] === null) {
             $invalidProperties[] = "'created_at' can't be null";
         }
+        if ($this->container['kind'] === null) {
+            $invalidProperties[] = "'kind' can't be null";
+        }
         if ($this->container['invoice_id'] === null) {
             $invalidProperties[] = "'invoice_id' can't be null";
         }
         if ($this->container['buyer_user_id'] === null) {
             $invalidProperties[] = "'buyer_user_id' can't be null";
-        }
-        if ($this->container['kind'] === null) {
-            $invalidProperties[] = "'kind' can't be null";
         }
         if ($this->container['amount_cents'] === null) {
             $invalidProperties[] = "'amount_cents' can't be null";
@@ -360,6 +360,30 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote implements ModelInt
     }
 
     /**
+     * Gets kind
+     *
+     * @return string
+     */
+    public function getKind()
+    {
+        return $this->container['kind'];
+    }
+
+    /**
+     * Sets kind
+     *
+     * @param string $kind kind
+     *
+     * @return self
+     */
+    public function setKind($kind)
+    {
+        $this->container['kind'] = $kind;
+
+        return $this;
+    }
+
+    /**
      * Gets invoice_id
      *
      * @return string
@@ -379,6 +403,54 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote implements ModelInt
     public function setInvoiceId($invoice_id)
     {
         $this->container['invoice_id'] = $invoice_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets note
+     *
+     * @return string|null
+     */
+    public function getNote()
+    {
+        return $this->container['note'];
+    }
+
+    /**
+     * Sets note
+     *
+     * @param string|null $note note
+     *
+     * @return self
+     */
+    public function setNote($note)
+    {
+        $this->container['note'] = $note;
+
+        return $this;
+    }
+
+    /**
+     * Gets created_by_user_id
+     *
+     * @return string|null
+     */
+    public function getCreatedByUserId()
+    {
+        return $this->container['created_by_user_id'];
+    }
+
+    /**
+     * Sets created_by_user_id
+     *
+     * @param string|null $created_by_user_id created_by_user_id
+     *
+     * @return self
+     */
+    public function setCreatedByUserId($created_by_user_id)
+    {
+        $this->container['created_by_user_id'] = $created_by_user_id;
 
         return $this;
     }
@@ -432,30 +504,6 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote implements ModelInt
     }
 
     /**
-     * Gets kind
-     *
-     * @return string
-     */
-    public function getKind()
-    {
-        return $this->container['kind'];
-    }
-
-    /**
-     * Sets kind
-     *
-     * @param string $kind kind
-     *
-     * @return self
-     */
-    public function setKind($kind)
-    {
-        $this->container['kind'] = $kind;
-
-        return $this;
-    }
-
-    /**
      * Gets amount_cents
      *
      * @return float
@@ -499,54 +547,6 @@ class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote implements ModelInt
     public function setSellerUserId($seller_user_id)
     {
         $this->container['seller_user_id'] = $seller_user_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets note
-     *
-     * @return string|null
-     */
-    public function getNote()
-    {
-        return $this->container['note'];
-    }
-
-    /**
-     * Sets note
-     *
-     * @param string|null $note note
-     *
-     * @return self
-     */
-    public function setNote($note)
-    {
-        $this->container['note'] = $note;
-
-        return $this;
-    }
-
-    /**
-     * Gets created_by_user_id
-     *
-     * @return string|null
-     */
-    public function getCreatedByUserId()
-    {
-        return $this->container['created_by_user_id'];
-    }
-
-    /**
-     * Sets created_by_user_id
-     *
-     * @param string|null $created_by_user_id created_by_user_id
-     *
-     * @return self
-     */
-    public function setCreatedByUserId($created_by_user_id)
-    {
-        $this->container['created_by_user_id'] = $created_by_user_id;
 
         return $this;
     }

@@ -64,10 +64,10 @@ class ListNetworkPoolLogItem implements ModelInterface, ArrayAccess, \JsonSerial
         'platform' => 'string',
         'action_type' => 'string',
         'target_user_id' => 'string',
-        'rule_id' => 'string',
         'engager_user_id' => 'string',
         'target_listing_id' => 'string',
         'target_platform_listing_id' => 'string',
+        'rule_id' => 'string',
         'performed_at' => '\DateTime'
     ];
 
@@ -83,10 +83,10 @@ class ListNetworkPoolLogItem implements ModelInterface, ArrayAccess, \JsonSerial
         'platform' => null,
         'action_type' => null,
         'target_user_id' => null,
-        'rule_id' => null,
         'engager_user_id' => null,
         'target_listing_id' => null,
         'target_platform_listing_id' => null,
+        'rule_id' => null,
         'performed_at' => 'date-time'
     ];
 
@@ -121,10 +121,10 @@ class ListNetworkPoolLogItem implements ModelInterface, ArrayAccess, \JsonSerial
         'platform' => 'platform',
         'action_type' => 'actionType',
         'target_user_id' => 'targetUserId',
-        'rule_id' => 'ruleId',
         'engager_user_id' => 'engagerUserId',
         'target_listing_id' => 'targetListingId',
         'target_platform_listing_id' => 'targetPlatformListingId',
+        'rule_id' => 'ruleId',
         'performed_at' => 'performedAt'
     ];
 
@@ -138,10 +138,10 @@ class ListNetworkPoolLogItem implements ModelInterface, ArrayAccess, \JsonSerial
         'platform' => 'setPlatform',
         'action_type' => 'setActionType',
         'target_user_id' => 'setTargetUserId',
-        'rule_id' => 'setRuleId',
         'engager_user_id' => 'setEngagerUserId',
         'target_listing_id' => 'setTargetListingId',
         'target_platform_listing_id' => 'setTargetPlatformListingId',
+        'rule_id' => 'setRuleId',
         'performed_at' => 'setPerformedAt'
     ];
 
@@ -155,10 +155,10 @@ class ListNetworkPoolLogItem implements ModelInterface, ArrayAccess, \JsonSerial
         'platform' => 'getPlatform',
         'action_type' => 'getActionType',
         'target_user_id' => 'getTargetUserId',
-        'rule_id' => 'getRuleId',
         'engager_user_id' => 'getEngagerUserId',
         'target_listing_id' => 'getTargetListingId',
         'target_platform_listing_id' => 'getTargetPlatformListingId',
+        'rule_id' => 'getRuleId',
         'performed_at' => 'getPerformedAt'
     ];
 
@@ -223,10 +223,10 @@ class ListNetworkPoolLogItem implements ModelInterface, ArrayAccess, \JsonSerial
         $this->container['platform'] = $data['platform'] ?? null;
         $this->container['action_type'] = $data['action_type'] ?? null;
         $this->container['target_user_id'] = $data['target_user_id'] ?? null;
-        $this->container['rule_id'] = $data['rule_id'] ?? null;
         $this->container['engager_user_id'] = $data['engager_user_id'] ?? null;
         $this->container['target_listing_id'] = $data['target_listing_id'] ?? null;
         $this->container['target_platform_listing_id'] = $data['target_platform_listing_id'] ?? null;
+        $this->container['rule_id'] = $data['rule_id'] ?? null;
         $this->container['performed_at'] = $data['performed_at'] ?? null;
     }
 
@@ -369,30 +369,6 @@ class ListNetworkPoolLogItem implements ModelInterface, ArrayAccess, \JsonSerial
     }
 
     /**
-     * Gets rule_id
-     *
-     * @return string|null
-     */
-    public function getRuleId()
-    {
-        return $this->container['rule_id'];
-    }
-
-    /**
-     * Sets rule_id
-     *
-     * @param string|null $rule_id rule_id
-     *
-     * @return self
-     */
-    public function setRuleId($rule_id)
-    {
-        $this->container['rule_id'] = $rule_id;
-
-        return $this;
-    }
-
-    /**
      * Gets engager_user_id
      *
      * @return string
@@ -460,6 +436,30 @@ class ListNetworkPoolLogItem implements ModelInterface, ArrayAccess, \JsonSerial
     public function setTargetPlatformListingId($target_platform_listing_id)
     {
         $this->container['target_platform_listing_id'] = $target_platform_listing_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets rule_id
+     *
+     * @return string|null
+     */
+    public function getRuleId()
+    {
+        return $this->container['rule_id'];
+    }
+
+    /**
+     * Sets rule_id
+     *
+     * @param string|null $rule_id rule_id
+     *
+     * @return self
+     */
+    public function setRuleId($rule_id)
+    {
+        $this->container['rule_id'] = $rule_id;
 
         return $this;
     }

@@ -6,22 +6,19 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createMileage()**](TaxApi.md#createMileage) | **POST** /v1/mileage | Create a mileage entry.
 [**deleteMileage()**](TaxApi.md#deleteMileage) | **DELETE** /v1/mileage/{id} | Delete a mileage entry.
-[**getBookTaxProfile()**](TaxApi.md#getBookTaxProfile) | **GET** /v1/books/tax-profile | Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
 [**getMileageSummary()**](TaxApi.md#getMileageSummary) | **GET** /v1/mileage/summary | Annual mileage totals + IRS deduction. Each trip is priced at the IRS rate on its own date (2026 has two rates, listed in &#x60;rates&#x60;); &#x60;ratePerMile&#x60; is the January rate.
-[**getOrderSalesTax()**](TaxApi.md#getOrderSalesTax) | **GET** /v1/orders/{id}/sales-tax | Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
 [**getTaxSalesTax()**](TaxApi.md#getTaxSalesTax) | **GET** /v1/tax/sales-tax | Crossly marketplace sales Crossly did not collect sales tax on, by jurisdiction.
 [**getTaxScheduleC()**](TaxApi.md#getTaxScheduleC) | **GET** /v1/tax/schedule-c | Schedule C JSON for a tax year (default the current year), from the same P&amp;L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&amp;L by period.
 [**listMileage()**](TaxApi.md#listMileage) | **GET** /v1/mileage | List mileage entries, newest trip first, paged (limit up to 500). Narrow by year and/or an inclusive from/to date range.
 [**listTaxCrosslyCollects()**](TaxApi.md#listTaxCrosslyCollects) | **GET** /v1/tax/crossly-collects | Where Crossly collects sales tax today (its active Stripe Tax registrations).
 [**listTaxSalesTaxNotCollected()**](TaxApi.md#listTaxSalesTaxNotCollected) | **GET** /v1/tax/sales-tax/not-collected | The individual Crossly sales Crossly did not collect sales tax on, newest first.
-[**updateBookTaxProfile()**](TaxApi.md#updateBookTaxProfile) | **PUT** /v1/books/tax-profile | Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
 [**updateMileage()**](TaxApi.md#updateMileage) | **PATCH** /v1/mileage/{id} | Update a mileage entry.
 
 
 ## `createMileage()`
 
 ```php
-createMileage(): \Crossly\Model\Common\CreateMileageResponse
+createMileage($create_mileage_request): \Crossly\Model\Mileage\CreateMileageResponse
 ```
 
 Create a mileage entry.
@@ -43,9 +40,10 @@ $apiInstance = new Crossly\Api\TaxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_mileage_request = new \Crossly\Model\Mileage\CreateMileageRequest(); // \Crossly\Model\Mileage\CreateMileageRequest
 
 try {
-    $result = $apiInstance->createMileage();
+    $result = $apiInstance->createMileage($create_mileage_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TaxApi->createMileage: ', $e->getMessage(), PHP_EOL;
@@ -54,11 +52,13 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_mileage_request** | **\Crossly\Model\Mileage\CreateMileageRequest**|  |
 
 ### Return type
 
-**\Crossly\Model\Common\CreateMileageResponse**
+**\Crossly\Model\Mileage\CreateMileageResponse**
 
 ### Authorization
 
@@ -66,7 +66,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -129,64 +129,10 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
-## `getBookTaxProfile()`
-
-```php
-getBookTaxProfile(): \Crossly\Model\Book\GetBookTaxProfileResponse
-```
-
-Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer authorization: PersonalAccessToken
-$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new Crossly\Api\TaxApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-
-try {
-    $result = $apiInstance->getBookTaxProfile();
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling TaxApi->getBookTaxProfile: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-This endpoint does not need any parameter.
-
-### Return type
-
-**\Crossly\Model\Book\GetBookTaxProfileResponse**
-
-### Authorization
-
-[PersonalAccessToken](../../README.md#PersonalAccessToken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to README]](../../README.md)
-
 ## `getMileageSummary()`
 
 ```php
-getMileageSummary($year): \Crossly\Model\Common\GetMileageSummaryResponse
+getMileageSummary($year): \Crossly\Model\Mileage\GetMileageSummaryResponse
 ```
 
 Annual mileage totals + IRS deduction. Each trip is priced at the IRS rate on its own date (2026 has two rates, listed in `rates`); `ratePerMile` is the January rate.
@@ -226,64 +172,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Common\GetMileageSummaryResponse**
-
-### Authorization
-
-[PersonalAccessToken](../../README.md#PersonalAccessToken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to README]](../../README.md)
-
-## `getOrderSalesTax()`
-
-```php
-getOrderSalesTax($id): \Crossly\Model\Order\GetOrderSalesTaxResponse
-```
-
-Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer authorization: PersonalAccessToken
-$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new Crossly\Api\TaxApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$id = 'id_example'; // string
-
-try {
-    $result = $apiInstance->getOrderSalesTax($id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling TaxApi->getOrderSalesTax: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **string**|  |
-
-### Return type
-
-**\Crossly\Model\Order\GetOrderSalesTaxResponse**
+**\Crossly\Model\Mileage\GetMileageSummaryResponse**
 
 ### Authorization
 
@@ -359,7 +248,7 @@ Name | Type | Description  | Notes
 ## `getTaxScheduleC()`
 
 ```php
-getTaxScheduleC(): \Crossly\Model\Tax\GetTaxScheduleCResponse
+getTaxScheduleC($year): \Crossly\Model\Tax\GetTaxScheduleCResponse
 ```
 
 Schedule C JSON for a tax year (default the current year), from the same P&L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&L by period.
@@ -381,9 +270,10 @@ $apiInstance = new Crossly\Api\TaxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$year = 3.4; // float
 
 try {
-    $result = $apiInstance->getTaxScheduleC();
+    $result = $apiInstance->getTaxScheduleC($year);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TaxApi->getTaxScheduleC: ', $e->getMessage(), PHP_EOL;
@@ -392,7 +282,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **year** | **float**|  | [optional]
 
 ### Return type
 
@@ -413,7 +305,7 @@ This endpoint does not need any parameter.
 ## `listMileage()`
 
 ```php
-listMileage($year, $from, $to, $page, $limit): \Crossly\Model\Common\ListMileageResponse
+listMileage($year, $from, $to, $page, $limit): \Crossly\Model\Mileage\ListMileageResponse
 ```
 
 List mileage entries, newest trip first, paged (limit up to 500). Narrow by year and/or an inclusive from/to date range.
@@ -461,7 +353,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Common\ListMileageResponse**
+**\Crossly\Model\Mileage\ListMileageResponse**
 
 ### Authorization
 
@@ -592,64 +484,10 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
-## `updateBookTaxProfile()`
-
-```php
-updateBookTaxProfile(): \Crossly\Model\Book\GetBookTaxProfileResponse
-```
-
-Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer authorization: PersonalAccessToken
-$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new Crossly\Api\TaxApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-
-try {
-    $result = $apiInstance->updateBookTaxProfile();
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling TaxApi->updateBookTaxProfile: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-This endpoint does not need any parameter.
-
-### Return type
-
-**\Crossly\Model\Book\GetBookTaxProfileResponse**
-
-### Authorization
-
-[PersonalAccessToken](../../README.md#PersonalAccessToken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to README]](../../README.md)
-
 ## `updateMileage()`
 
 ```php
-updateMileage($id): \Crossly\Model\Common\CreateMileageResponse
+updateMileage($id, $update_mileage_request): \Crossly\Model\Mileage\CreateMileageResponse
 ```
 
 Update a mileage entry.
@@ -672,9 +510,10 @@ $apiInstance = new Crossly\Api\TaxApi(
     $config
 );
 $id = 'id_example'; // string
+$update_mileage_request = new \Crossly\Model\Mileage\UpdateMileageRequest(); // \Crossly\Model\Mileage\UpdateMileageRequest
 
 try {
-    $result = $apiInstance->updateMileage($id);
+    $result = $apiInstance->updateMileage($id, $update_mileage_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TaxApi->updateMileage: ', $e->getMessage(), PHP_EOL;
@@ -686,10 +525,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_mileage_request** | **\Crossly\Model\Mileage\UpdateMileageRequest**|  |
 
 ### Return type
 
-**\Crossly\Model\Common\CreateMileageResponse**
+**\Crossly\Model\Mileage\CreateMileageResponse**
 
 ### Authorization
 
@@ -697,7 +537,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

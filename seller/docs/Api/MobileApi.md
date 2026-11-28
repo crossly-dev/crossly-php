@@ -67,7 +67,7 @@ This endpoint does not need any parameter.
 ## `createMobilePushToken()`
 
 ```php
-createMobilePushToken(): \Crossly\Model\Common\OkResponse
+createMobilePushToken($create_mobile_push_token_request): \Crossly\Model\Common\OkResponse
 ```
 
 Register an Expo push token for this user.
@@ -89,9 +89,10 @@ $apiInstance = new Crossly\Api\MobileApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_mobile_push_token_request = new \Crossly\Model\Common\CreateMobilePushTokenRequest(); // \Crossly\Model\Common\CreateMobilePushTokenRequest
 
 try {
-    $result = $apiInstance->createMobilePushToken();
+    $result = $apiInstance->createMobilePushToken($create_mobile_push_token_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling MobileApi->createMobilePushToken: ', $e->getMessage(), PHP_EOL;
@@ -100,7 +101,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_mobile_push_token_request** | **\Crossly\Model\Common\CreateMobilePushTokenRequest**|  |
 
 ### Return type
 
@@ -112,7 +115,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

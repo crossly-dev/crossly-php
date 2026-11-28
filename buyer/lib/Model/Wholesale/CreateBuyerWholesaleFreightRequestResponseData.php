@@ -64,9 +64,9 @@ class CreateBuyerWholesaleFreightRequestResponseData implements ModelInterface, 
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime',
         'status' => 'string',
+        'note' => 'string',
         'buyer_user_id' => 'string',
         'seller_user_id' => 'string',
-        'note' => 'string',
         'lines' => '\Crossly\Buyer\Model\Wholesale\CreateBuyerWholesaleFreightRequestResponseDataLines[]',
         'ship_to' => 'array<string,mixed>',
         'seller_note' => 'string',
@@ -86,9 +86,9 @@ class CreateBuyerWholesaleFreightRequestResponseData implements ModelInterface, 
         'created_at' => 'date-time',
         'updated_at' => 'date-time',
         'status' => null,
+        'note' => null,
         'buyer_user_id' => null,
         'seller_user_id' => null,
-        'note' => null,
         'lines' => null,
         'ship_to' => null,
         'seller_note' => null,
@@ -127,9 +127,9 @@ class CreateBuyerWholesaleFreightRequestResponseData implements ModelInterface, 
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt',
         'status' => 'status',
+        'note' => 'note',
         'buyer_user_id' => 'buyerUserId',
         'seller_user_id' => 'sellerUserId',
-        'note' => 'note',
         'lines' => 'lines',
         'ship_to' => 'shipTo',
         'seller_note' => 'sellerNote',
@@ -147,9 +147,9 @@ class CreateBuyerWholesaleFreightRequestResponseData implements ModelInterface, 
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt',
         'status' => 'setStatus',
+        'note' => 'setNote',
         'buyer_user_id' => 'setBuyerUserId',
         'seller_user_id' => 'setSellerUserId',
-        'note' => 'setNote',
         'lines' => 'setLines',
         'ship_to' => 'setShipTo',
         'seller_note' => 'setSellerNote',
@@ -167,9 +167,9 @@ class CreateBuyerWholesaleFreightRequestResponseData implements ModelInterface, 
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt',
         'status' => 'getStatus',
+        'note' => 'getNote',
         'buyer_user_id' => 'getBuyerUserId',
         'seller_user_id' => 'getSellerUserId',
-        'note' => 'getNote',
         'lines' => 'getLines',
         'ship_to' => 'getShipTo',
         'seller_note' => 'getSellerNote',
@@ -238,9 +238,9 @@ class CreateBuyerWholesaleFreightRequestResponseData implements ModelInterface, 
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['updated_at'] = $data['updated_at'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
+        $this->container['note'] = $data['note'] ?? null;
         $this->container['buyer_user_id'] = $data['buyer_user_id'] ?? null;
         $this->container['seller_user_id'] = $data['seller_user_id'] ?? null;
-        $this->container['note'] = $data['note'] ?? null;
         $this->container['lines'] = $data['lines'] ?? null;
         $this->container['ship_to'] = $data['ship_to'] ?? null;
         $this->container['seller_note'] = $data['seller_note'] ?? null;
@@ -390,6 +390,30 @@ class CreateBuyerWholesaleFreightRequestResponseData implements ModelInterface, 
     }
 
     /**
+     * Gets note
+     *
+     * @return string|null
+     */
+    public function getNote()
+    {
+        return $this->container['note'];
+    }
+
+    /**
+     * Sets note
+     *
+     * @param string|null $note note
+     *
+     * @return self
+     */
+    public function setNote($note)
+    {
+        $this->container['note'] = $note;
+
+        return $this;
+    }
+
+    /**
      * Gets buyer_user_id
      *
      * @return string
@@ -433,30 +457,6 @@ class CreateBuyerWholesaleFreightRequestResponseData implements ModelInterface, 
     public function setSellerUserId($seller_user_id)
     {
         $this->container['seller_user_id'] = $seller_user_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets note
-     *
-     * @return string|null
-     */
-    public function getNote()
-    {
-        return $this->container['note'];
-    }
-
-    /**
-     * Sets note
-     *
-     * @param string|null $note note
-     *
-     * @return self
-     */
-    public function setNote($note)
-    {
-        $this->container['note'] = $note;
 
         return $this;
     }

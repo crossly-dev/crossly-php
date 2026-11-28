@@ -242,7 +242,7 @@ Name | Type | Description  | Notes
 ## `updateSourceSync()`
 
 ```php
-updateSourceSync($platform): \Crossly\Model\Source\ListSourceSyncItem
+updateSourceSync($platform, $update_source_sync_request): \Crossly\Model\Source\ListSourceSyncItem
 ```
 
 Update a store's source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
@@ -265,9 +265,10 @@ $apiInstance = new Crossly\Api\SourceSyncApi(
     $config
 );
 $platform = 'platform_example'; // string
+$update_source_sync_request = new \Crossly\Model\Source\UpdateSourceSyncRequest(); // \Crossly\Model\Source\UpdateSourceSyncRequest
 
 try {
-    $result = $apiInstance->updateSourceSync($platform);
+    $result = $apiInstance->updateSourceSync($platform, $update_source_sync_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SourceSyncApi->updateSourceSync: ', $e->getMessage(), PHP_EOL;
@@ -279,6 +280,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **string**|  |
+ **update_source_sync_request** | **\Crossly\Model\Source\UpdateSourceSyncRequest**|  | [optional]
 
 ### Return type
 
@@ -290,7 +292,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

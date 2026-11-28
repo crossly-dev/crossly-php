@@ -60,7 +60,7 @@ class DeleteStoryResponse implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var string[]
       */
     protected static $openAPITypes = [
-        'data' => '\Crossly\Model\Common\DeleteStoryResponseData'
+        'data' => '\Crossly\Model\Sku\DeleteSkuPresetResponse'
     ];
 
     /**
@@ -212,7 +212,7 @@ class DeleteStoryResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets data
      *
-     * @return \Crossly\Model\Common\DeleteStoryResponseData
+     * @return \Crossly\Model\Sku\DeleteSkuPresetResponse
      */
     public function getData()
     {
@@ -222,7 +222,7 @@ class DeleteStoryResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets data
      *
-     * @param \Crossly\Model\Common\DeleteStoryResponseData $data data
+     * @param \Crossly\Model\Sku\DeleteSkuPresetResponse $data data
      *
      * @return self
      */

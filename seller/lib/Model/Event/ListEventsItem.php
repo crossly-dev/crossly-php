@@ -77,7 +77,7 @@ class ListEventsItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'capacity' => 'float',
         'listing_ids' => 'string[]',
         'live_stream_id' => 'string',
-        'drop_ref' => '\Crossly\Model\Event\ListEventsItemDropRef',
+        'drop_ref' => '\Crossly\Model\Common\TypeId2',
         'discount_code_id' => 'string',
         'feature_on_storefront' => 'bool',
         'notify_followers' => 'bool',
@@ -860,7 +860,7 @@ class ListEventsItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets drop_ref
      *
-     * @return \Crossly\Model\Event\ListEventsItemDropRef|null
+     * @return \Crossly\Model\Common\TypeId2|null
      */
     public function getDropRef()
     {
@@ -870,7 +870,7 @@ class ListEventsItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets drop_ref
      *
-     * @param \Crossly\Model\Event\ListEventsItemDropRef|null $drop_ref drop_ref
+     * @param \Crossly\Model\Common\TypeId2|null $drop_ref drop_ref
      *
      * @return self
      */

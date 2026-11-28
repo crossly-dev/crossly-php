@@ -60,7 +60,7 @@ class CreateWorldSpaceEventRsvpResponse implements ModelInterface, ArrayAccess, 
       * @var string[]
       */
     protected static $openAPITypes = [
-        'data' => '\Crossly\Model\World\CreateWorldSpaceEventRsvpResponseData'
+        'data' => '\Crossly\Model\World\CreateWorldSpaceEventRsvpRequest'
     ];
 
     /**
@@ -212,7 +212,7 @@ class CreateWorldSpaceEventRsvpResponse implements ModelInterface, ArrayAccess, 
     /**
      * Gets data
      *
-     * @return \Crossly\Model\World\CreateWorldSpaceEventRsvpResponseData
+     * @return \Crossly\Model\World\CreateWorldSpaceEventRsvpRequest
      */
     public function getData()
     {
@@ -222,7 +222,7 @@ class CreateWorldSpaceEventRsvpResponse implements ModelInterface, ArrayAccess, 
     /**
      * Sets data
      *
-     * @param \Crossly\Model\World\CreateWorldSpaceEventRsvpResponseData $data data
+     * @param \Crossly\Model\World\CreateWorldSpaceEventRsvpRequest $data data
      *
      * @return self
      */

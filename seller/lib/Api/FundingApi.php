@@ -120,14 +120,15 @@ class FundingApi
      *
      * Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit &#x3D; 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingApplyRequest $create_funding_apply_request create_funding_apply_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Funding\CreateFundingApplyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createFundingApply()
+    public function createFundingApply($create_funding_apply_request)
     {
-        list($response) = $this->createFundingApplyWithHttpInfo();
+        list($response) = $this->createFundingApplyWithHttpInfo($create_funding_apply_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class FundingApi
      *
      * Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit &#x3D; 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingApplyRequest $create_funding_apply_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Funding\CreateFundingApplyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createFundingApplyWithHttpInfo()
+    public function createFundingApplyWithHttpInfo($create_funding_apply_request)
     {
-        $request = $this->createFundingApplyRequest();
+        $request = $this->createFundingApplyRequest($create_funding_apply_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class FundingApi
      *
      * Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit &#x3D; 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingApplyRequest $create_funding_apply_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingApplyAsync()
+    public function createFundingApplyAsync($create_funding_apply_request)
     {
-        return $this->createFundingApplyAsyncWithHttpInfo()
+        return $this->createFundingApplyAsyncWithHttpInfo($create_funding_apply_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class FundingApi
      *
      * Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit &#x3D; 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingApplyRequest $create_funding_apply_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingApplyAsyncWithHttpInfo()
+    public function createFundingApplyAsyncWithHttpInfo($create_funding_apply_request)
     {
         $returnType = '\Crossly\Model\Funding\CreateFundingApplyResponse';
-        $request = $this->createFundingApplyRequest();
+        $request = $this->createFundingApplyRequest($create_funding_apply_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class FundingApi
     /**
      * Create request for operation 'createFundingApply'
      *
+     * @param  \Crossly\Model\Funding\CreateFundingApplyRequest $create_funding_apply_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createFundingApplyRequest()
+    public function createFundingApplyRequest($create_funding_apply_request)
     {
+        // verify the required parameter 'create_funding_apply_request' is set
+        if ($create_funding_apply_request === null || (is_array($create_funding_apply_request) && count($create_funding_apply_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_funding_apply_request when calling createFundingApply'
+            );
+        }
 
         $resourcePath = '/v1/funding/apply';
         $formParams = [];
@@ -437,12 +448,18 @@ class FundingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_funding_apply_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_funding_apply_request));
+            } else {
+                $httpBody = $create_funding_apply_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -496,14 +513,15 @@ class FundingApi
      *
      * Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingDrawRequest $create_funding_draw_request create_funding_draw_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Funding\CreateFundingDrawResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createFundingDraw()
+    public function createFundingDraw($create_funding_draw_request)
     {
-        list($response) = $this->createFundingDrawWithHttpInfo();
+        list($response) = $this->createFundingDrawWithHttpInfo($create_funding_draw_request);
         return $response;
     }
 
@@ -512,14 +530,15 @@ class FundingApi
      *
      * Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingDrawRequest $create_funding_draw_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Funding\CreateFundingDrawResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createFundingDrawWithHttpInfo()
+    public function createFundingDrawWithHttpInfo($create_funding_draw_request)
     {
-        $request = $this->createFundingDrawRequest();
+        $request = $this->createFundingDrawRequest($create_funding_draw_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -724,13 +743,14 @@ class FundingApi
      *
      * Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingDrawRequest $create_funding_draw_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingDrawAsync()
+    public function createFundingDrawAsync($create_funding_draw_request)
     {
-        return $this->createFundingDrawAsyncWithHttpInfo()
+        return $this->createFundingDrawAsyncWithHttpInfo($create_funding_draw_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -743,14 +763,15 @@ class FundingApi
      *
      * Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingDrawRequest $create_funding_draw_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingDrawAsyncWithHttpInfo()
+    public function createFundingDrawAsyncWithHttpInfo($create_funding_draw_request)
     {
         $returnType = '\Crossly\Model\Funding\CreateFundingDrawResponse';
-        $request = $this->createFundingDrawRequest();
+        $request = $this->createFundingDrawRequest($create_funding_draw_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -788,12 +809,19 @@ class FundingApi
     /**
      * Create request for operation 'createFundingDraw'
      *
+     * @param  \Crossly\Model\Funding\CreateFundingDrawRequest $create_funding_draw_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createFundingDrawRequest()
+    public function createFundingDrawRequest($create_funding_draw_request)
     {
+        // verify the required parameter 'create_funding_draw_request' is set
+        if ($create_funding_draw_request === null || (is_array($create_funding_draw_request) && count($create_funding_draw_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_funding_draw_request when calling createFundingDraw'
+            );
+        }
 
         $resourcePath = '/v1/funding/draws';
         $formParams = [];
@@ -813,12 +841,18 @@ class FundingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_funding_draw_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_funding_draw_request));
+            } else {
+                $httpBody = $create_funding_draw_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -873,14 +907,15 @@ class FundingApi
      * Approve a held draw. The two-person rule needs two distinct approvers; the requester never approves their own.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\NoteRequest $note_request note_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Funding\CreateFundingDrawRejectResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createFundingDrawApprove($id)
+    public function createFundingDrawApprove($id, $note_request = null)
     {
-        list($response) = $this->createFundingDrawApproveWithHttpInfo($id);
+        list($response) = $this->createFundingDrawApproveWithHttpInfo($id, $note_request);
         return $response;
     }
 
@@ -890,14 +925,15 @@ class FundingApi
      * Approve a held draw. The two-person rule needs two distinct approvers; the requester never approves their own.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\NoteRequest $note_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Funding\CreateFundingDrawRejectResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createFundingDrawApproveWithHttpInfo($id)
+    public function createFundingDrawApproveWithHttpInfo($id, $note_request = null)
     {
-        $request = $this->createFundingDrawApproveRequest($id);
+        $request = $this->createFundingDrawApproveRequest($id, $note_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1103,13 +1139,14 @@ class FundingApi
      * Approve a held draw. The two-person rule needs two distinct approvers; the requester never approves their own.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\NoteRequest $note_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingDrawApproveAsync($id)
+    public function createFundingDrawApproveAsync($id, $note_request = null)
     {
-        return $this->createFundingDrawApproveAsyncWithHttpInfo($id)
+        return $this->createFundingDrawApproveAsyncWithHttpInfo($id, $note_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1123,14 +1160,15 @@ class FundingApi
      * Approve a held draw. The two-person rule needs two distinct approvers; the requester never approves their own.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\NoteRequest $note_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingDrawApproveAsyncWithHttpInfo($id)
+    public function createFundingDrawApproveAsyncWithHttpInfo($id, $note_request = null)
     {
         $returnType = '\Crossly\Model\Funding\CreateFundingDrawRejectResponse';
-        $request = $this->createFundingDrawApproveRequest($id);
+        $request = $this->createFundingDrawApproveRequest($id, $note_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1169,11 +1207,12 @@ class FundingApi
      * Create request for operation 'createFundingDrawApprove'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\NoteRequest $note_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createFundingDrawApproveRequest($id)
+    public function createFundingDrawApproveRequest($id, $note_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -1208,12 +1247,18 @@ class FundingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($note_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($note_request));
+            } else {
+                $httpBody = $note_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1267,14 +1312,15 @@ class FundingApi
      *
      * The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingDrawQuoteRequest $create_funding_draw_quote_request create_funding_draw_quote_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Funding\CreateFundingDrawQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createFundingDrawQuote()
+    public function createFundingDrawQuote($create_funding_draw_quote_request)
     {
-        list($response) = $this->createFundingDrawQuoteWithHttpInfo();
+        list($response) = $this->createFundingDrawQuoteWithHttpInfo($create_funding_draw_quote_request);
         return $response;
     }
 
@@ -1283,14 +1329,15 @@ class FundingApi
      *
      * The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingDrawQuoteRequest $create_funding_draw_quote_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Funding\CreateFundingDrawQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createFundingDrawQuoteWithHttpInfo()
+    public function createFundingDrawQuoteWithHttpInfo($create_funding_draw_quote_request)
     {
-        $request = $this->createFundingDrawQuoteRequest();
+        $request = $this->createFundingDrawQuoteRequest($create_funding_draw_quote_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1495,13 +1542,14 @@ class FundingApi
      *
      * The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingDrawQuoteRequest $create_funding_draw_quote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingDrawQuoteAsync()
+    public function createFundingDrawQuoteAsync($create_funding_draw_quote_request)
     {
-        return $this->createFundingDrawQuoteAsyncWithHttpInfo()
+        return $this->createFundingDrawQuoteAsyncWithHttpInfo($create_funding_draw_quote_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1514,14 +1562,15 @@ class FundingApi
      *
      * The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingDrawQuoteRequest $create_funding_draw_quote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingDrawQuoteAsyncWithHttpInfo()
+    public function createFundingDrawQuoteAsyncWithHttpInfo($create_funding_draw_quote_request)
     {
         $returnType = '\Crossly\Model\Funding\CreateFundingDrawQuoteResponse';
-        $request = $this->createFundingDrawQuoteRequest();
+        $request = $this->createFundingDrawQuoteRequest($create_funding_draw_quote_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1559,12 +1608,19 @@ class FundingApi
     /**
      * Create request for operation 'createFundingDrawQuote'
      *
+     * @param  \Crossly\Model\Funding\CreateFundingDrawQuoteRequest $create_funding_draw_quote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createFundingDrawQuoteRequest()
+    public function createFundingDrawQuoteRequest($create_funding_draw_quote_request)
     {
+        // verify the required parameter 'create_funding_draw_quote_request' is set
+        if ($create_funding_draw_quote_request === null || (is_array($create_funding_draw_quote_request) && count($create_funding_draw_quote_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_funding_draw_quote_request when calling createFundingDrawQuote'
+            );
+        }
 
         $resourcePath = '/v1/funding/draws/quote';
         $formParams = [];
@@ -1584,12 +1640,18 @@ class FundingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_funding_draw_quote_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_funding_draw_quote_request));
+            } else {
+                $httpBody = $create_funding_draw_quote_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1644,14 +1706,15 @@ class FundingApi
      * Reject a held draw. Nothing was drawn, so nothing is owed.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\NoteRequest $note_request note_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Funding\CreateFundingDrawRejectResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createFundingDrawReject($id)
+    public function createFundingDrawReject($id, $note_request = null)
     {
-        list($response) = $this->createFundingDrawRejectWithHttpInfo($id);
+        list($response) = $this->createFundingDrawRejectWithHttpInfo($id, $note_request);
         return $response;
     }
 
@@ -1661,14 +1724,15 @@ class FundingApi
      * Reject a held draw. Nothing was drawn, so nothing is owed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\NoteRequest $note_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Funding\CreateFundingDrawRejectResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createFundingDrawRejectWithHttpInfo($id)
+    public function createFundingDrawRejectWithHttpInfo($id, $note_request = null)
     {
-        $request = $this->createFundingDrawRejectRequest($id);
+        $request = $this->createFundingDrawRejectRequest($id, $note_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1874,13 +1938,14 @@ class FundingApi
      * Reject a held draw. Nothing was drawn, so nothing is owed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\NoteRequest $note_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingDrawRejectAsync($id)
+    public function createFundingDrawRejectAsync($id, $note_request = null)
     {
-        return $this->createFundingDrawRejectAsyncWithHttpInfo($id)
+        return $this->createFundingDrawRejectAsyncWithHttpInfo($id, $note_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1894,14 +1959,15 @@ class FundingApi
      * Reject a held draw. Nothing was drawn, so nothing is owed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\NoteRequest $note_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingDrawRejectAsyncWithHttpInfo($id)
+    public function createFundingDrawRejectAsyncWithHttpInfo($id, $note_request = null)
     {
         $returnType = '\Crossly\Model\Funding\CreateFundingDrawRejectResponse';
-        $request = $this->createFundingDrawRejectRequest($id);
+        $request = $this->createFundingDrawRejectRequest($id, $note_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1940,11 +2006,12 @@ class FundingApi
      * Create request for operation 'createFundingDrawReject'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\NoteRequest $note_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createFundingDrawRejectRequest($id)
+    public function createFundingDrawRejectRequest($id, $note_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -1979,12 +2046,18 @@ class FundingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($note_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($note_request));
+            } else {
+                $httpBody = $note_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2038,14 +2111,15 @@ class FundingApi
      *
      * Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingDrawUseRequest $create_funding_draw_use_request create_funding_draw_use_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Funding\CreateFundingDrawUseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createFundingDrawUse()
+    public function createFundingDrawUse($create_funding_draw_use_request)
     {
-        list($response) = $this->createFundingDrawUseWithHttpInfo();
+        list($response) = $this->createFundingDrawUseWithHttpInfo($create_funding_draw_use_request);
         return $response;
     }
 
@@ -2054,14 +2128,15 @@ class FundingApi
      *
      * Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingDrawUseRequest $create_funding_draw_use_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Funding\CreateFundingDrawUseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createFundingDrawUseWithHttpInfo()
+    public function createFundingDrawUseWithHttpInfo($create_funding_draw_use_request)
     {
-        $request = $this->createFundingDrawUseRequest();
+        $request = $this->createFundingDrawUseRequest($create_funding_draw_use_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2266,13 +2341,14 @@ class FundingApi
      *
      * Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingDrawUseRequest $create_funding_draw_use_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingDrawUseAsync()
+    public function createFundingDrawUseAsync($create_funding_draw_use_request)
     {
-        return $this->createFundingDrawUseAsyncWithHttpInfo()
+        return $this->createFundingDrawUseAsyncWithHttpInfo($create_funding_draw_use_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2285,14 +2361,15 @@ class FundingApi
      *
      * Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingDrawUseRequest $create_funding_draw_use_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingDrawUseAsyncWithHttpInfo()
+    public function createFundingDrawUseAsyncWithHttpInfo($create_funding_draw_use_request)
     {
         $returnType = '\Crossly\Model\Funding\CreateFundingDrawUseResponse';
-        $request = $this->createFundingDrawUseRequest();
+        $request = $this->createFundingDrawUseRequest($create_funding_draw_use_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2330,12 +2407,19 @@ class FundingApi
     /**
      * Create request for operation 'createFundingDrawUse'
      *
+     * @param  \Crossly\Model\Funding\CreateFundingDrawUseRequest $create_funding_draw_use_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createFundingDrawUseRequest()
+    public function createFundingDrawUseRequest($create_funding_draw_use_request)
     {
+        // verify the required parameter 'create_funding_draw_use_request' is set
+        if ($create_funding_draw_use_request === null || (is_array($create_funding_draw_use_request) && count($create_funding_draw_use_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_funding_draw_use_request when calling createFundingDrawUse'
+            );
+        }
 
         $resourcePath = '/v1/funding/draws/use';
         $formParams = [];
@@ -2355,12 +2439,18 @@ class FundingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_funding_draw_use_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_funding_draw_use_request));
+            } else {
+                $httpBody = $create_funding_draw_use_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2414,14 +2504,15 @@ class FundingApi
      *
      * Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId &#x3D; file.id. Stored privately; one draw per file.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingInvoiceFileRequest $create_funding_invoice_file_request create_funding_invoice_file_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Funding\CreateFundingInvoiceFileResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createFundingInvoiceFile()
+    public function createFundingInvoiceFile($create_funding_invoice_file_request)
     {
-        list($response) = $this->createFundingInvoiceFileWithHttpInfo();
+        list($response) = $this->createFundingInvoiceFileWithHttpInfo($create_funding_invoice_file_request);
         return $response;
     }
 
@@ -2430,14 +2521,15 @@ class FundingApi
      *
      * Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId &#x3D; file.id. Stored privately; one draw per file.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingInvoiceFileRequest $create_funding_invoice_file_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Funding\CreateFundingInvoiceFileResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createFundingInvoiceFileWithHttpInfo()
+    public function createFundingInvoiceFileWithHttpInfo($create_funding_invoice_file_request)
     {
-        $request = $this->createFundingInvoiceFileRequest();
+        $request = $this->createFundingInvoiceFileRequest($create_funding_invoice_file_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2642,13 +2734,14 @@ class FundingApi
      *
      * Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId &#x3D; file.id. Stored privately; one draw per file.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingInvoiceFileRequest $create_funding_invoice_file_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingInvoiceFileAsync()
+    public function createFundingInvoiceFileAsync($create_funding_invoice_file_request)
     {
-        return $this->createFundingInvoiceFileAsyncWithHttpInfo()
+        return $this->createFundingInvoiceFileAsyncWithHttpInfo($create_funding_invoice_file_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2661,14 +2754,15 @@ class FundingApi
      *
      * Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId &#x3D; file.id. Stored privately; one draw per file.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingInvoiceFileRequest $create_funding_invoice_file_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingInvoiceFileAsyncWithHttpInfo()
+    public function createFundingInvoiceFileAsyncWithHttpInfo($create_funding_invoice_file_request)
     {
         $returnType = '\Crossly\Model\Funding\CreateFundingInvoiceFileResponse';
-        $request = $this->createFundingInvoiceFileRequest();
+        $request = $this->createFundingInvoiceFileRequest($create_funding_invoice_file_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2706,12 +2800,19 @@ class FundingApi
     /**
      * Create request for operation 'createFundingInvoiceFile'
      *
+     * @param  \Crossly\Model\Funding\CreateFundingInvoiceFileRequest $create_funding_invoice_file_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createFundingInvoiceFileRequest()
+    public function createFundingInvoiceFileRequest($create_funding_invoice_file_request)
     {
+        // verify the required parameter 'create_funding_invoice_file_request' is set
+        if ($create_funding_invoice_file_request === null || (is_array($create_funding_invoice_file_request) && count($create_funding_invoice_file_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_funding_invoice_file_request when calling createFundingInvoiceFile'
+            );
+        }
 
         $resourcePath = '/v1/funding/invoice-files';
         $formParams = [];
@@ -2731,12 +2832,18 @@ class FundingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_funding_invoice_file_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_funding_invoice_file_request));
+            } else {
+                $httpBody = $create_funding_invoice_file_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2790,14 +2897,15 @@ class FundingApi
      *
      * Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPayCrosslyFeeRequest $create_funding_pay_crossly_fee_request create_funding_pay_crossly_fee_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Funding\CreateFundingPayCrosslyFeeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createFundingPayCrosslyFee()
+    public function createFundingPayCrosslyFee($create_funding_pay_crossly_fee_request)
     {
-        list($response) = $this->createFundingPayCrosslyFeeWithHttpInfo();
+        list($response) = $this->createFundingPayCrosslyFeeWithHttpInfo($create_funding_pay_crossly_fee_request);
         return $response;
     }
 
@@ -2806,14 +2914,15 @@ class FundingApi
      *
      * Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPayCrosslyFeeRequest $create_funding_pay_crossly_fee_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Funding\CreateFundingPayCrosslyFeeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createFundingPayCrosslyFeeWithHttpInfo()
+    public function createFundingPayCrosslyFeeWithHttpInfo($create_funding_pay_crossly_fee_request)
     {
-        $request = $this->createFundingPayCrosslyFeeRequest();
+        $request = $this->createFundingPayCrosslyFeeRequest($create_funding_pay_crossly_fee_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3018,13 +3127,14 @@ class FundingApi
      *
      * Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPayCrosslyFeeRequest $create_funding_pay_crossly_fee_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingPayCrosslyFeeAsync()
+    public function createFundingPayCrosslyFeeAsync($create_funding_pay_crossly_fee_request)
     {
-        return $this->createFundingPayCrosslyFeeAsyncWithHttpInfo()
+        return $this->createFundingPayCrosslyFeeAsyncWithHttpInfo($create_funding_pay_crossly_fee_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3037,14 +3147,15 @@ class FundingApi
      *
      * Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPayCrosslyFeeRequest $create_funding_pay_crossly_fee_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingPayCrosslyFeeAsyncWithHttpInfo()
+    public function createFundingPayCrosslyFeeAsyncWithHttpInfo($create_funding_pay_crossly_fee_request)
     {
         $returnType = '\Crossly\Model\Funding\CreateFundingPayCrosslyFeeResponse';
-        $request = $this->createFundingPayCrosslyFeeRequest();
+        $request = $this->createFundingPayCrosslyFeeRequest($create_funding_pay_crossly_fee_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3082,12 +3193,19 @@ class FundingApi
     /**
      * Create request for operation 'createFundingPayCrosslyFee'
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPayCrosslyFeeRequest $create_funding_pay_crossly_fee_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createFundingPayCrosslyFeeRequest()
+    public function createFundingPayCrosslyFeeRequest($create_funding_pay_crossly_fee_request)
     {
+        // verify the required parameter 'create_funding_pay_crossly_fee_request' is set
+        if ($create_funding_pay_crossly_fee_request === null || (is_array($create_funding_pay_crossly_fee_request) && count($create_funding_pay_crossly_fee_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_funding_pay_crossly_fee_request when calling createFundingPayCrosslyFee'
+            );
+        }
 
         $resourcePath = '/v1/funding/pay/crossly-fees';
         $formParams = [];
@@ -3107,12 +3225,18 @@ class FundingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_funding_pay_crossly_fee_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_funding_pay_crossly_fee_request));
+            } else {
+                $httpBody = $create_funding_pay_crossly_fee_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3166,14 +3290,15 @@ class FundingApi
      *
      * Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPayShippingLabelRequest $create_funding_pay_shipping_label_request create_funding_pay_shipping_label_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Funding\CreateFundingPayShippingLabelResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createFundingPayShippingLabel()
+    public function createFundingPayShippingLabel($create_funding_pay_shipping_label_request)
     {
-        list($response) = $this->createFundingPayShippingLabelWithHttpInfo();
+        list($response) = $this->createFundingPayShippingLabelWithHttpInfo($create_funding_pay_shipping_label_request);
         return $response;
     }
 
@@ -3182,14 +3307,15 @@ class FundingApi
      *
      * Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPayShippingLabelRequest $create_funding_pay_shipping_label_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Funding\CreateFundingPayShippingLabelResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createFundingPayShippingLabelWithHttpInfo()
+    public function createFundingPayShippingLabelWithHttpInfo($create_funding_pay_shipping_label_request)
     {
-        $request = $this->createFundingPayShippingLabelRequest();
+        $request = $this->createFundingPayShippingLabelRequest($create_funding_pay_shipping_label_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3394,13 +3520,14 @@ class FundingApi
      *
      * Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPayShippingLabelRequest $create_funding_pay_shipping_label_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingPayShippingLabelAsync()
+    public function createFundingPayShippingLabelAsync($create_funding_pay_shipping_label_request)
     {
-        return $this->createFundingPayShippingLabelAsyncWithHttpInfo()
+        return $this->createFundingPayShippingLabelAsyncWithHttpInfo($create_funding_pay_shipping_label_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3413,14 +3540,15 @@ class FundingApi
      *
      * Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPayShippingLabelRequest $create_funding_pay_shipping_label_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingPayShippingLabelAsyncWithHttpInfo()
+    public function createFundingPayShippingLabelAsyncWithHttpInfo($create_funding_pay_shipping_label_request)
     {
         $returnType = '\Crossly\Model\Funding\CreateFundingPayShippingLabelResponse';
-        $request = $this->createFundingPayShippingLabelRequest();
+        $request = $this->createFundingPayShippingLabelRequest($create_funding_pay_shipping_label_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3458,12 +3586,19 @@ class FundingApi
     /**
      * Create request for operation 'createFundingPayShippingLabel'
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPayShippingLabelRequest $create_funding_pay_shipping_label_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createFundingPayShippingLabelRequest()
+    public function createFundingPayShippingLabelRequest($create_funding_pay_shipping_label_request)
     {
+        // verify the required parameter 'create_funding_pay_shipping_label_request' is set
+        if ($create_funding_pay_shipping_label_request === null || (is_array($create_funding_pay_shipping_label_request) && count($create_funding_pay_shipping_label_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_funding_pay_shipping_label_request when calling createFundingPayShippingLabel'
+            );
+        }
 
         $resourcePath = '/v1/funding/pay/shipping-labels';
         $formParams = [];
@@ -3483,12 +3618,18 @@ class FundingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_funding_pay_shipping_label_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_funding_pay_shipping_label_request));
+            } else {
+                $httpBody = $create_funding_pay_shipping_label_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3542,14 +3683,15 @@ class FundingApi
      *
      * Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPayVaultFeeRequest $create_funding_pay_vault_fee_request create_funding_pay_vault_fee_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Funding\CreateFundingPayVaultFeeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createFundingPayVaultFee()
+    public function createFundingPayVaultFee($create_funding_pay_vault_fee_request)
     {
-        list($response) = $this->createFundingPayVaultFeeWithHttpInfo();
+        list($response) = $this->createFundingPayVaultFeeWithHttpInfo($create_funding_pay_vault_fee_request);
         return $response;
     }
 
@@ -3558,14 +3700,15 @@ class FundingApi
      *
      * Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPayVaultFeeRequest $create_funding_pay_vault_fee_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Funding\CreateFundingPayVaultFeeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createFundingPayVaultFeeWithHttpInfo()
+    public function createFundingPayVaultFeeWithHttpInfo($create_funding_pay_vault_fee_request)
     {
-        $request = $this->createFundingPayVaultFeeRequest();
+        $request = $this->createFundingPayVaultFeeRequest($create_funding_pay_vault_fee_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3770,13 +3913,14 @@ class FundingApi
      *
      * Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPayVaultFeeRequest $create_funding_pay_vault_fee_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingPayVaultFeeAsync()
+    public function createFundingPayVaultFeeAsync($create_funding_pay_vault_fee_request)
     {
-        return $this->createFundingPayVaultFeeAsyncWithHttpInfo()
+        return $this->createFundingPayVaultFeeAsyncWithHttpInfo($create_funding_pay_vault_fee_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3789,14 +3933,15 @@ class FundingApi
      *
      * Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPayVaultFeeRequest $create_funding_pay_vault_fee_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingPayVaultFeeAsyncWithHttpInfo()
+    public function createFundingPayVaultFeeAsyncWithHttpInfo($create_funding_pay_vault_fee_request)
     {
         $returnType = '\Crossly\Model\Funding\CreateFundingPayVaultFeeResponse';
-        $request = $this->createFundingPayVaultFeeRequest();
+        $request = $this->createFundingPayVaultFeeRequest($create_funding_pay_vault_fee_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3834,12 +3979,19 @@ class FundingApi
     /**
      * Create request for operation 'createFundingPayVaultFee'
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPayVaultFeeRequest $create_funding_pay_vault_fee_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createFundingPayVaultFeeRequest()
+    public function createFundingPayVaultFeeRequest($create_funding_pay_vault_fee_request)
     {
+        // verify the required parameter 'create_funding_pay_vault_fee_request' is set
+        if ($create_funding_pay_vault_fee_request === null || (is_array($create_funding_pay_vault_fee_request) && count($create_funding_pay_vault_fee_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_funding_pay_vault_fee_request when calling createFundingPayVaultFee'
+            );
+        }
 
         $resourcePath = '/v1/funding/pay/vault-fees';
         $formParams = [];
@@ -3859,12 +4011,18 @@ class FundingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_funding_pay_vault_fee_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_funding_pay_vault_fee_request));
+            } else {
+                $httpBody = $create_funding_pay_vault_fee_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3918,14 +4076,15 @@ class FundingApi
      *
      * Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPoolStakeRequest $create_funding_pool_stake_request create_funding_pool_stake_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Funding\CreateFundingPoolStakeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createFundingPoolStake()
+    public function createFundingPoolStake($create_funding_pool_stake_request)
     {
-        list($response) = $this->createFundingPoolStakeWithHttpInfo();
+        list($response) = $this->createFundingPoolStakeWithHttpInfo($create_funding_pool_stake_request);
         return $response;
     }
 
@@ -3934,14 +4093,15 @@ class FundingApi
      *
      * Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPoolStakeRequest $create_funding_pool_stake_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Funding\CreateFundingPoolStakeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createFundingPoolStakeWithHttpInfo()
+    public function createFundingPoolStakeWithHttpInfo($create_funding_pool_stake_request)
     {
-        $request = $this->createFundingPoolStakeRequest();
+        $request = $this->createFundingPoolStakeRequest($create_funding_pool_stake_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4146,13 +4306,14 @@ class FundingApi
      *
      * Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPoolStakeRequest $create_funding_pool_stake_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingPoolStakeAsync()
+    public function createFundingPoolStakeAsync($create_funding_pool_stake_request)
     {
-        return $this->createFundingPoolStakeAsyncWithHttpInfo()
+        return $this->createFundingPoolStakeAsyncWithHttpInfo($create_funding_pool_stake_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4165,14 +4326,15 @@ class FundingApi
      *
      * Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPoolStakeRequest $create_funding_pool_stake_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingPoolStakeAsyncWithHttpInfo()
+    public function createFundingPoolStakeAsyncWithHttpInfo($create_funding_pool_stake_request)
     {
         $returnType = '\Crossly\Model\Funding\CreateFundingPoolStakeResponse';
-        $request = $this->createFundingPoolStakeRequest();
+        $request = $this->createFundingPoolStakeRequest($create_funding_pool_stake_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4210,12 +4372,19 @@ class FundingApi
     /**
      * Create request for operation 'createFundingPoolStake'
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPoolStakeRequest $create_funding_pool_stake_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createFundingPoolStakeRequest()
+    public function createFundingPoolStakeRequest($create_funding_pool_stake_request)
     {
+        // verify the required parameter 'create_funding_pool_stake_request' is set
+        if ($create_funding_pool_stake_request === null || (is_array($create_funding_pool_stake_request) && count($create_funding_pool_stake_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_funding_pool_stake_request when calling createFundingPoolStake'
+            );
+        }
 
         $resourcePath = '/v1/funding/pool/stake';
         $formParams = [];
@@ -4235,12 +4404,18 @@ class FundingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_funding_pool_stake_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_funding_pool_stake_request));
+            } else {
+                $httpBody = $create_funding_pool_stake_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4294,14 +4469,15 @@ class FundingApi
      *
      * Queue an unstake. Paid first-in first-out once your lockup has passed.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPoolUnstakeRequest $create_funding_pool_unstake_request create_funding_pool_unstake_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\FundingPoolResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createFundingPoolUnstake()
+    public function createFundingPoolUnstake($create_funding_pool_unstake_request)
     {
-        list($response) = $this->createFundingPoolUnstakeWithHttpInfo();
+        list($response) = $this->createFundingPoolUnstakeWithHttpInfo($create_funding_pool_unstake_request);
         return $response;
     }
 
@@ -4310,14 +4486,15 @@ class FundingApi
      *
      * Queue an unstake. Paid first-in first-out once your lockup has passed.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPoolUnstakeRequest $create_funding_pool_unstake_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\FundingPoolResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createFundingPoolUnstakeWithHttpInfo()
+    public function createFundingPoolUnstakeWithHttpInfo($create_funding_pool_unstake_request)
     {
-        $request = $this->createFundingPoolUnstakeRequest();
+        $request = $this->createFundingPoolUnstakeRequest($create_funding_pool_unstake_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4522,13 +4699,14 @@ class FundingApi
      *
      * Queue an unstake. Paid first-in first-out once your lockup has passed.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPoolUnstakeRequest $create_funding_pool_unstake_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingPoolUnstakeAsync()
+    public function createFundingPoolUnstakeAsync($create_funding_pool_unstake_request)
     {
-        return $this->createFundingPoolUnstakeAsyncWithHttpInfo()
+        return $this->createFundingPoolUnstakeAsyncWithHttpInfo($create_funding_pool_unstake_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4541,14 +4719,15 @@ class FundingApi
      *
      * Queue an unstake. Paid first-in first-out once your lockup has passed.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPoolUnstakeRequest $create_funding_pool_unstake_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingPoolUnstakeAsyncWithHttpInfo()
+    public function createFundingPoolUnstakeAsyncWithHttpInfo($create_funding_pool_unstake_request)
     {
         $returnType = '\Crossly\Model\Common\FundingPoolResponse';
-        $request = $this->createFundingPoolUnstakeRequest();
+        $request = $this->createFundingPoolUnstakeRequest($create_funding_pool_unstake_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4586,12 +4765,19 @@ class FundingApi
     /**
      * Create request for operation 'createFundingPoolUnstake'
      *
+     * @param  \Crossly\Model\Funding\CreateFundingPoolUnstakeRequest $create_funding_pool_unstake_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createFundingPoolUnstakeRequest()
+    public function createFundingPoolUnstakeRequest($create_funding_pool_unstake_request)
     {
+        // verify the required parameter 'create_funding_pool_unstake_request' is set
+        if ($create_funding_pool_unstake_request === null || (is_array($create_funding_pool_unstake_request) && count($create_funding_pool_unstake_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_funding_pool_unstake_request when calling createFundingPoolUnstake'
+            );
+        }
 
         $resourcePath = '/v1/funding/pool/unstake';
         $formParams = [];
@@ -4611,12 +4797,18 @@ class FundingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_funding_pool_unstake_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_funding_pool_unstake_request));
+            } else {
+                $httpBody = $create_funding_pool_unstake_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -5441,14 +5633,15 @@ class FundingApi
      *
      * Repay. source \&quot;balance\&quot; (default) takes it from your available Stripe payout balance and applies it at once. source \&quot;card\&quot; returns a PaymentIntent client secret to confirm with Stripe; source \&quot;checkout\&quot; returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \&quot;cbx\&quot; pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingRepayRequest $create_funding_repay_request create_funding_repay_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Funding\CreateFundingRepayResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createFundingRepay()
+    public function createFundingRepay($create_funding_repay_request)
     {
-        list($response) = $this->createFundingRepayWithHttpInfo();
+        list($response) = $this->createFundingRepayWithHttpInfo($create_funding_repay_request);
         return $response;
     }
 
@@ -5457,14 +5650,15 @@ class FundingApi
      *
      * Repay. source \&quot;balance\&quot; (default) takes it from your available Stripe payout balance and applies it at once. source \&quot;card\&quot; returns a PaymentIntent client secret to confirm with Stripe; source \&quot;checkout\&quot; returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \&quot;cbx\&quot; pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingRepayRequest $create_funding_repay_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Funding\CreateFundingRepayResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createFundingRepayWithHttpInfo()
+    public function createFundingRepayWithHttpInfo($create_funding_repay_request)
     {
-        $request = $this->createFundingRepayRequest();
+        $request = $this->createFundingRepayRequest($create_funding_repay_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5669,13 +5863,14 @@ class FundingApi
      *
      * Repay. source \&quot;balance\&quot; (default) takes it from your available Stripe payout balance and applies it at once. source \&quot;card\&quot; returns a PaymentIntent client secret to confirm with Stripe; source \&quot;checkout\&quot; returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \&quot;cbx\&quot; pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingRepayRequest $create_funding_repay_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingRepayAsync()
+    public function createFundingRepayAsync($create_funding_repay_request)
     {
-        return $this->createFundingRepayAsyncWithHttpInfo()
+        return $this->createFundingRepayAsyncWithHttpInfo($create_funding_repay_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5688,14 +5883,15 @@ class FundingApi
      *
      * Repay. source \&quot;balance\&quot; (default) takes it from your available Stripe payout balance and applies it at once. source \&quot;card\&quot; returns a PaymentIntent client secret to confirm with Stripe; source \&quot;checkout\&quot; returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \&quot;cbx\&quot; pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
      *
+     * @param  \Crossly\Model\Funding\CreateFundingRepayRequest $create_funding_repay_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFundingRepayAsyncWithHttpInfo()
+    public function createFundingRepayAsyncWithHttpInfo($create_funding_repay_request)
     {
         $returnType = '\Crossly\Model\Funding\CreateFundingRepayResponse';
-        $request = $this->createFundingRepayRequest();
+        $request = $this->createFundingRepayRequest($create_funding_repay_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5733,12 +5929,19 @@ class FundingApi
     /**
      * Create request for operation 'createFundingRepay'
      *
+     * @param  \Crossly\Model\Funding\CreateFundingRepayRequest $create_funding_repay_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createFundingRepayRequest()
+    public function createFundingRepayRequest($create_funding_repay_request)
     {
+        // verify the required parameter 'create_funding_repay_request' is set
+        if ($create_funding_repay_request === null || (is_array($create_funding_repay_request) && count($create_funding_repay_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_funding_repay_request when calling createFundingRepay'
+            );
+        }
 
         $resourcePath = '/v1/funding/repay';
         $formParams = [];
@@ -5758,12 +5961,18 @@ class FundingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_funding_repay_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_funding_repay_request));
+            } else {
+                $httpBody = $create_funding_repay_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -7310,6 +7519,382 @@ class FundingApi
                 $resourcePath
             );
         }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getFundingInvoiceAdvanceEligibility
+     *
+     * What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Funding\GetFundingInvoiceAdvanceEligibilityResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function getFundingInvoiceAdvanceEligibility()
+    {
+        list($response) = $this->getFundingInvoiceAdvanceEligibilityWithHttpInfo();
+        return $response;
+    }
+
+    /**
+     * Operation getFundingInvoiceAdvanceEligibilityWithHttpInfo
+     *
+     * What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Funding\GetFundingInvoiceAdvanceEligibilityResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getFundingInvoiceAdvanceEligibilityWithHttpInfo()
+    {
+        $request = $this->getFundingInvoiceAdvanceEligibilityRequest();
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Funding\GetFundingInvoiceAdvanceEligibilityResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Funding\GetFundingInvoiceAdvanceEligibilityResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Funding\GetFundingInvoiceAdvanceEligibilityResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Funding\GetFundingInvoiceAdvanceEligibilityResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getFundingInvoiceAdvanceEligibilityAsync
+     *
+     * What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getFundingInvoiceAdvanceEligibilityAsync()
+    {
+        return $this->getFundingInvoiceAdvanceEligibilityAsyncWithHttpInfo()
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getFundingInvoiceAdvanceEligibilityAsyncWithHttpInfo
+     *
+     * What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getFundingInvoiceAdvanceEligibilityAsyncWithHttpInfo()
+    {
+        $returnType = '\Crossly\Model\Funding\GetFundingInvoiceAdvanceEligibilityResponse';
+        $request = $this->getFundingInvoiceAdvanceEligibilityRequest();
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getFundingInvoiceAdvanceEligibility'
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getFundingInvoiceAdvanceEligibilityRequest()
+    {
+
+        $resourcePath = '/v1/funding/invoice-advance-eligibility';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
 
 
         if ($multipart) {
@@ -10386,14 +10971,15 @@ class FundingApi
      *
      * Your funding payments to Crossly, newest first: the use, what it paid for, cents, status (pending, paid, failed) and the draw it was stamped against.
      *
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Funding\ListFundingReceiptsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listFundingReceipts()
+    public function listFundingReceipts($limit = null)
     {
-        list($response) = $this->listFundingReceiptsWithHttpInfo();
+        list($response) = $this->listFundingReceiptsWithHttpInfo($limit);
         return $response;
     }
 
@@ -10402,14 +10988,15 @@ class FundingApi
      *
      * Your funding payments to Crossly, newest first: the use, what it paid for, cents, status (pending, paid, failed) and the draw it was stamped against.
      *
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Funding\ListFundingReceiptsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listFundingReceiptsWithHttpInfo()
+    public function listFundingReceiptsWithHttpInfo($limit = null)
     {
-        $request = $this->listFundingReceiptsRequest();
+        $request = $this->listFundingReceiptsRequest($limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10614,13 +11201,14 @@ class FundingApi
      *
      * Your funding payments to Crossly, newest first: the use, what it paid for, cents, status (pending, paid, failed) and the draw it was stamped against.
      *
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listFundingReceiptsAsync()
+    public function listFundingReceiptsAsync($limit = null)
     {
-        return $this->listFundingReceiptsAsyncWithHttpInfo()
+        return $this->listFundingReceiptsAsyncWithHttpInfo($limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10633,14 +11221,15 @@ class FundingApi
      *
      * Your funding payments to Crossly, newest first: the use, what it paid for, cents, status (pending, paid, failed) and the draw it was stamped against.
      *
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listFundingReceiptsAsyncWithHttpInfo()
+    public function listFundingReceiptsAsyncWithHttpInfo($limit = null)
     {
         $returnType = '\Crossly\Model\Funding\ListFundingReceiptsResponse';
-        $request = $this->listFundingReceiptsRequest();
+        $request = $this->listFundingReceiptsRequest($limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -10678,11 +11267,12 @@ class FundingApi
     /**
      * Create request for operation 'listFundingReceipts'
      *
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listFundingReceiptsRequest()
+    public function listFundingReceiptsRequest($limit = null)
     {
 
         $resourcePath = '/v1/funding/receipts';
@@ -10692,6 +11282,17 @@ class FundingApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -11138,14 +11739,15 @@ class FundingApi
      *
      * Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.
      *
+     * @param  \Crossly\Model\Funding\UpdateFundingAutorepayRequest $update_funding_autorepay_request update_funding_autorepay_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Funding\UpdateFundingAutorepayResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateFundingAutorepay()
+    public function updateFundingAutorepay($update_funding_autorepay_request)
     {
-        list($response) = $this->updateFundingAutorepayWithHttpInfo();
+        list($response) = $this->updateFundingAutorepayWithHttpInfo($update_funding_autorepay_request);
         return $response;
     }
 
@@ -11154,14 +11756,15 @@ class FundingApi
      *
      * Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.
      *
+     * @param  \Crossly\Model\Funding\UpdateFundingAutorepayRequest $update_funding_autorepay_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Funding\UpdateFundingAutorepayResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateFundingAutorepayWithHttpInfo()
+    public function updateFundingAutorepayWithHttpInfo($update_funding_autorepay_request)
     {
-        $request = $this->updateFundingAutorepayRequest();
+        $request = $this->updateFundingAutorepayRequest($update_funding_autorepay_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11366,13 +11969,14 @@ class FundingApi
      *
      * Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.
      *
+     * @param  \Crossly\Model\Funding\UpdateFundingAutorepayRequest $update_funding_autorepay_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateFundingAutorepayAsync()
+    public function updateFundingAutorepayAsync($update_funding_autorepay_request)
     {
-        return $this->updateFundingAutorepayAsyncWithHttpInfo()
+        return $this->updateFundingAutorepayAsyncWithHttpInfo($update_funding_autorepay_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11385,14 +11989,15 @@ class FundingApi
      *
      * Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.
      *
+     * @param  \Crossly\Model\Funding\UpdateFundingAutorepayRequest $update_funding_autorepay_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateFundingAutorepayAsyncWithHttpInfo()
+    public function updateFundingAutorepayAsyncWithHttpInfo($update_funding_autorepay_request)
     {
         $returnType = '\Crossly\Model\Funding\UpdateFundingAutorepayResponse';
-        $request = $this->updateFundingAutorepayRequest();
+        $request = $this->updateFundingAutorepayRequest($update_funding_autorepay_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11430,12 +12035,19 @@ class FundingApi
     /**
      * Create request for operation 'updateFundingAutorepay'
      *
+     * @param  \Crossly\Model\Funding\UpdateFundingAutorepayRequest $update_funding_autorepay_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateFundingAutorepayRequest()
+    public function updateFundingAutorepayRequest($update_funding_autorepay_request)
     {
+        // verify the required parameter 'update_funding_autorepay_request' is set
+        if ($update_funding_autorepay_request === null || (is_array($update_funding_autorepay_request) && count($update_funding_autorepay_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_funding_autorepay_request when calling updateFundingAutorepay'
+            );
+        }
 
         $resourcePath = '/v1/funding/autorepay';
         $formParams = [];
@@ -11455,12 +12067,18 @@ class FundingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_funding_autorepay_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_funding_autorepay_request));
+            } else {
+                $httpBody = $update_funding_autorepay_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -11514,14 +12132,15 @@ class FundingApi
      *
      * Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.
      *
+     * @param  \Crossly\Model\Funding\UpdateFundingControlRequest $update_funding_control_request update_funding_control_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Funding\UpdateFundingControlResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateFundingControl()
+    public function updateFundingControl($update_funding_control_request)
     {
-        list($response) = $this->updateFundingControlWithHttpInfo();
+        list($response) = $this->updateFundingControlWithHttpInfo($update_funding_control_request);
         return $response;
     }
 
@@ -11530,14 +12149,15 @@ class FundingApi
      *
      * Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.
      *
+     * @param  \Crossly\Model\Funding\UpdateFundingControlRequest $update_funding_control_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Funding\UpdateFundingControlResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateFundingControlWithHttpInfo()
+    public function updateFundingControlWithHttpInfo($update_funding_control_request)
     {
-        $request = $this->updateFundingControlRequest();
+        $request = $this->updateFundingControlRequest($update_funding_control_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11742,13 +12362,14 @@ class FundingApi
      *
      * Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.
      *
+     * @param  \Crossly\Model\Funding\UpdateFundingControlRequest $update_funding_control_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateFundingControlAsync()
+    public function updateFundingControlAsync($update_funding_control_request)
     {
-        return $this->updateFundingControlAsyncWithHttpInfo()
+        return $this->updateFundingControlAsyncWithHttpInfo($update_funding_control_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11761,14 +12382,15 @@ class FundingApi
      *
      * Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.
      *
+     * @param  \Crossly\Model\Funding\UpdateFundingControlRequest $update_funding_control_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateFundingControlAsyncWithHttpInfo()
+    public function updateFundingControlAsyncWithHttpInfo($update_funding_control_request)
     {
         $returnType = '\Crossly\Model\Funding\UpdateFundingControlResponse';
-        $request = $this->updateFundingControlRequest();
+        $request = $this->updateFundingControlRequest($update_funding_control_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11806,12 +12428,19 @@ class FundingApi
     /**
      * Create request for operation 'updateFundingControl'
      *
+     * @param  \Crossly\Model\Funding\UpdateFundingControlRequest $update_funding_control_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateFundingControlRequest()
+    public function updateFundingControlRequest($update_funding_control_request)
     {
+        // verify the required parameter 'update_funding_control_request' is set
+        if ($update_funding_control_request === null || (is_array($update_funding_control_request) && count($update_funding_control_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_funding_control_request when calling updateFundingControl'
+            );
+        }
 
         $resourcePath = '/v1/funding/controls';
         $formParams = [];
@@ -11831,12 +12460,18 @@ class FundingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_funding_control_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_funding_control_request));
+            } else {
+                $httpBody = $update_funding_control_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -11891,14 +12526,15 @@ class FundingApi
      * Set a team member’s funding limit (per draw or per month).
      *
      * @param  string $member_user_id member_user_id (required)
+     * @param  \Crossly\Model\Funding\UpdateFundingMemberRequest $update_funding_member_request update_funding_member_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Funding\UpdateFundingMemberResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateFundingMember($member_user_id)
+    public function updateFundingMember($member_user_id, $update_funding_member_request)
     {
-        list($response) = $this->updateFundingMemberWithHttpInfo($member_user_id);
+        list($response) = $this->updateFundingMemberWithHttpInfo($member_user_id, $update_funding_member_request);
         return $response;
     }
 
@@ -11908,14 +12544,15 @@ class FundingApi
      * Set a team member’s funding limit (per draw or per month).
      *
      * @param  string $member_user_id (required)
+     * @param  \Crossly\Model\Funding\UpdateFundingMemberRequest $update_funding_member_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Funding\UpdateFundingMemberResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateFundingMemberWithHttpInfo($member_user_id)
+    public function updateFundingMemberWithHttpInfo($member_user_id, $update_funding_member_request)
     {
-        $request = $this->updateFundingMemberRequest($member_user_id);
+        $request = $this->updateFundingMemberRequest($member_user_id, $update_funding_member_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -12121,13 +12758,14 @@ class FundingApi
      * Set a team member’s funding limit (per draw or per month).
      *
      * @param  string $member_user_id (required)
+     * @param  \Crossly\Model\Funding\UpdateFundingMemberRequest $update_funding_member_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateFundingMemberAsync($member_user_id)
+    public function updateFundingMemberAsync($member_user_id, $update_funding_member_request)
     {
-        return $this->updateFundingMemberAsyncWithHttpInfo($member_user_id)
+        return $this->updateFundingMemberAsyncWithHttpInfo($member_user_id, $update_funding_member_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -12141,14 +12779,15 @@ class FundingApi
      * Set a team member’s funding limit (per draw or per month).
      *
      * @param  string $member_user_id (required)
+     * @param  \Crossly\Model\Funding\UpdateFundingMemberRequest $update_funding_member_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateFundingMemberAsyncWithHttpInfo($member_user_id)
+    public function updateFundingMemberAsyncWithHttpInfo($member_user_id, $update_funding_member_request)
     {
         $returnType = '\Crossly\Model\Funding\UpdateFundingMemberResponse';
-        $request = $this->updateFundingMemberRequest($member_user_id);
+        $request = $this->updateFundingMemberRequest($member_user_id, $update_funding_member_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -12187,16 +12826,23 @@ class FundingApi
      * Create request for operation 'updateFundingMember'
      *
      * @param  string $member_user_id (required)
+     * @param  \Crossly\Model\Funding\UpdateFundingMemberRequest $update_funding_member_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateFundingMemberRequest($member_user_id)
+    public function updateFundingMemberRequest($member_user_id, $update_funding_member_request)
     {
         // verify the required parameter 'member_user_id' is set
         if ($member_user_id === null || (is_array($member_user_id) && count($member_user_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $member_user_id when calling updateFundingMember'
+            );
+        }
+        // verify the required parameter 'update_funding_member_request' is set
+        if ($update_funding_member_request === null || (is_array($update_funding_member_request) && count($update_funding_member_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_funding_member_request when calling updateFundingMember'
             );
         }
 
@@ -12226,12 +12872,18 @@ class FundingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_funding_member_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_funding_member_request));
+            } else {
+                $httpBody = $update_funding_member_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

@@ -254,7 +254,7 @@ Name | Type | Description  | Notes
 ## `getStallStreetAerial()`
 
 ```php
-getStallStreetAerial($slug): \Crossly\Model\Stall\GetStallStreetAerialResponse
+getStallStreetAerial($slug, $from, $days): \Crossly\Model\Stall\GetStallStreetAerialResponse
 ```
 
 A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
@@ -277,9 +277,11 @@ $apiInstance = new Crossly\Api\StallsApi(
     $config
 );
 $slug = 'slug_example'; // string
+$from = 'from_example'; // string
+$days = 3.4; // float
 
 try {
-    $result = $apiInstance->getStallStreetAerial($slug);
+    $result = $apiInstance->getStallStreetAerial($slug, $from, $days);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StallsApi->getStallStreetAerial: ', $e->getMessage(), PHP_EOL;
@@ -291,6 +293,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **string**|  |
+ **from** | **string**|  | [optional]
+ **days** | **float**|  | [optional]
 
 ### Return type
 
@@ -533,7 +537,7 @@ Name | Type | Description  | Notes
 ## `updateStallBooking()`
 
 ```php
-updateStallBooking($id): \Crossly\Model\Stall\CreateStallBookResponse
+updateStallBooking($id, $update_stall_booking_request): \Crossly\Model\Stall\CreateStallBookResponse
 ```
 
 Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
@@ -556,9 +560,10 @@ $apiInstance = new Crossly\Api\StallsApi(
     $config
 );
 $id = 'id_example'; // string
+$update_stall_booking_request = new \Crossly\Model\Stall\UpdateStallBookingRequest(); // \Crossly\Model\Stall\UpdateStallBookingRequest
 
 try {
-    $result = $apiInstance->updateStallBooking($id);
+    $result = $apiInstance->updateStallBooking($id, $update_stall_booking_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StallsApi->updateStallBooking: ', $e->getMessage(), PHP_EOL;
@@ -570,6 +575,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_stall_booking_request** | **\Crossly\Model\Stall\UpdateStallBookingRequest**|  | [optional]
 
 ### Return type
 
@@ -581,7 +587,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

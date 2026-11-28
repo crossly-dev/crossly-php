@@ -29,7 +29,7 @@ Method | HTTP request | Description
 ## `createProductionCandidateAccept()`
 
 ```php
-createProductionCandidateAccept($id): \Crossly\Model\Production\CreateProductionCandidateAcceptResponse
+createProductionCandidateAccept($id, $create_production_candidate_accept_request): \Crossly\Model\Production\CreateProductionCandidateAcceptResponse
 ```
 
 Accept a graduated design's production terms (edition size, cost, holder access).
@@ -52,9 +52,10 @@ $apiInstance = new Crossly\Api\ProductionApi(
     $config
 );
 $id = 'id_example'; // string
+$create_production_candidate_accept_request = new \Crossly\Model\Production\CreateProductionCandidateAcceptRequest(); // \Crossly\Model\Production\CreateProductionCandidateAcceptRequest
 
 try {
-    $result = $apiInstance->createProductionCandidateAccept($id);
+    $result = $apiInstance->createProductionCandidateAccept($id, $create_production_candidate_accept_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProductionApi->createProductionCandidateAccept: ', $e->getMessage(), PHP_EOL;
@@ -66,6 +67,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_production_candidate_accept_request** | **\Crossly\Model\Production\CreateProductionCandidateAcceptRequest**|  |
 
 ### Return type
 
@@ -77,7 +79,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -143,7 +145,7 @@ Name | Type | Description  | Notes
 ## `createProductionCandidateVote()`
 
 ```php
-createProductionCandidateVote($id): \Crossly\Model\Production\CreateProductionCandidateVoteResponse
+createProductionCandidateVote($id, $create_production_candidate_vote_request): \Crossly\Model\Production\CreateProductionCandidateVoteResponse
 ```
 
 Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
@@ -166,9 +168,10 @@ $apiInstance = new Crossly\Api\ProductionApi(
     $config
 );
 $id = 'id_example'; // string
+$create_production_candidate_vote_request = new \Crossly\Model\Production\CreateProductionCandidateVoteRequest(); // \Crossly\Model\Production\CreateProductionCandidateVoteRequest
 
 try {
-    $result = $apiInstance->createProductionCandidateVote($id);
+    $result = $apiInstance->createProductionCandidateVote($id, $create_production_candidate_vote_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProductionApi->createProductionCandidateVote: ', $e->getMessage(), PHP_EOL;
@@ -180,6 +183,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_production_candidate_vote_request** | **\Crossly\Model\Production\CreateProductionCandidateVoteRequest**|  | [optional]
 
 ### Return type
 
@@ -191,7 +195,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -200,7 +204,7 @@ Name | Type | Description  | Notes
 ## `createProductionDesignBrief()`
 
 ```php
-createProductionDesignBrief($cosmetic_id): \Crossly\Model\Production\CreateProductionDesignSpecResponse
+createProductionDesignBrief($cosmetic_id, $create_production_design_brief_request): \Crossly\Model\Production\CreateProductionDesignSpecResponse
 ```
 
 Set a design's production brief (materials, finish, box, reference images).
@@ -223,9 +227,10 @@ $apiInstance = new Crossly\Api\ProductionApi(
     $config
 );
 $cosmetic_id = 'cosmetic_id_example'; // string
+$create_production_design_brief_request = new \Crossly\Model\Production\CreateProductionDesignBriefRequest(); // \Crossly\Model\Production\CreateProductionDesignBriefRequest
 
 try {
-    $result = $apiInstance->createProductionDesignBrief($cosmetic_id);
+    $result = $apiInstance->createProductionDesignBrief($cosmetic_id, $create_production_design_brief_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProductionApi->createProductionDesignBrief: ', $e->getMessage(), PHP_EOL;
@@ -237,6 +242,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cosmetic_id** | **string**|  |
+ **create_production_design_brief_request** | **\Crossly\Model\Production\CreateProductionDesignBriefRequest**|  |
 
 ### Return type
 
@@ -248,7 +254,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -257,7 +263,7 @@ Name | Type | Description  | Notes
 ## `createProductionDesignConsent()`
 
 ```php
-createProductionDesignConsent($cosmetic_id): \Crossly\Model\Production\CreateProductionDesignSpecResponse
+createProductionDesignConsent($cosmetic_id, $create_production_design_consent_request): \Crossly\Model\Production\CreateProductionDesignSpecResponse
 ```
 
 Opt a design in or out of physical production.
@@ -280,9 +286,10 @@ $apiInstance = new Crossly\Api\ProductionApi(
     $config
 );
 $cosmetic_id = 'cosmetic_id_example'; // string
+$create_production_design_consent_request = new \Crossly\Model\Production\CreateProductionDesignConsentRequest(); // \Crossly\Model\Production\CreateProductionDesignConsentRequest
 
 try {
-    $result = $apiInstance->createProductionDesignConsent($cosmetic_id);
+    $result = $apiInstance->createProductionDesignConsent($cosmetic_id, $create_production_design_consent_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProductionApi->createProductionDesignConsent: ', $e->getMessage(), PHP_EOL;
@@ -294,6 +301,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cosmetic_id** | **string**|  |
+ **create_production_design_consent_request** | **\Crossly\Model\Production\CreateProductionDesignConsentRequest**|  |
 
 ### Return type
 
@@ -305,7 +313,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -314,7 +322,7 @@ Name | Type | Description  | Notes
 ## `createProductionDesignSpec()`
 
 ```php
-createProductionDesignSpec($cosmetic_id): \Crossly\Model\Production\CreateProductionDesignSpecResponse
+createProductionDesignSpec($cosmetic_id, $create_production_design_spec_request): \Crossly\Model\Production\CreateProductionDesignSpecResponse
 ```
 
 Set a design's production spec (category, materials, complexity, packaging).
@@ -337,9 +345,10 @@ $apiInstance = new Crossly\Api\ProductionApi(
     $config
 );
 $cosmetic_id = 'cosmetic_id_example'; // string
+$create_production_design_spec_request = new \Crossly\Model\Production\CreateProductionDesignSpecRequest(); // \Crossly\Model\Production\CreateProductionDesignSpecRequest
 
 try {
-    $result = $apiInstance->createProductionDesignSpec($cosmetic_id);
+    $result = $apiInstance->createProductionDesignSpec($cosmetic_id, $create_production_design_spec_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProductionApi->createProductionDesignSpec: ', $e->getMessage(), PHP_EOL;
@@ -351,6 +360,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cosmetic_id** | **string**|  |
+ **create_production_design_spec_request** | **\Crossly\Model\Production\CreateProductionDesignSpecRequest**|  |
 
 ### Return type
 
@@ -362,7 +372,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -371,7 +381,7 @@ Name | Type | Description  | Notes
 ## `createProductionEstimate()`
 
 ```php
-createProductionEstimate(): \Crossly\Model\Production\CreateProductionEstimateResponse
+createProductionEstimate($create_production_estimate_request): \Crossly\Model\Production\CreateProductionEstimateResponse
 ```
 
 Estimate a run's landed cost from a spec + edition size (overshoots for safety).
@@ -393,9 +403,10 @@ $apiInstance = new Crossly\Api\ProductionApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_production_estimate_request = new \Crossly\Model\Production\CreateProductionEstimateRequest(); // \Crossly\Model\Production\CreateProductionEstimateRequest
 
 try {
-    $result = $apiInstance->createProductionEstimate();
+    $result = $apiInstance->createProductionEstimate($create_production_estimate_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProductionApi->createProductionEstimate: ', $e->getMessage(), PHP_EOL;
@@ -404,7 +415,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_production_estimate_request** | **\Crossly\Model\Production\CreateProductionEstimateRequest**|  |
 
 ### Return type
 
@@ -416,7 +429,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -425,7 +438,7 @@ This endpoint does not need any parameter.
 ## `createProductionRunPurchase()`
 
 ```php
-createProductionRunPurchase($id): \Crossly\Model\Production\CreateProductionRunPurchaseResponse
+createProductionRunPurchase($id, $create_production_run_purchase_request): \Crossly\Model\Production\CreateProductionRunPurchaseResponse
 ```
 
 Buy a limited-edition unit of a physical run (holder pricing applies).
@@ -448,9 +461,10 @@ $apiInstance = new Crossly\Api\ProductionApi(
     $config
 );
 $id = 'id_example'; // string
+$create_production_run_purchase_request = new \Crossly\Model\Production\CreateProductionRunPurchaseRequest(); // \Crossly\Model\Production\CreateProductionRunPurchaseRequest
 
 try {
-    $result = $apiInstance->createProductionRunPurchase($id);
+    $result = $apiInstance->createProductionRunPurchase($id, $create_production_run_purchase_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProductionApi->createProductionRunPurchase: ', $e->getMessage(), PHP_EOL;
@@ -462,6 +476,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_production_run_purchase_request** | **\Crossly\Model\Production\CreateProductionRunPurchaseRequest**|  | [optional]
 
 ### Return type
 
@@ -473,7 +488,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1091,7 +1106,7 @@ Name | Type | Description  | Notes
 ## `updateProductionPo()`
 
 ```php
-updateProductionPo($po_id): \Crossly\Model\Production\UpdateProductionPoResponse
+updateProductionPo($po_id, $update_production_po_request): \Crossly\Model\Production\UpdateProductionPoResponse
 ```
 
 Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
@@ -1114,9 +1129,10 @@ $apiInstance = new Crossly\Api\ProductionApi(
     $config
 );
 $po_id = 'po_id_example'; // string
+$update_production_po_request = new \Crossly\Model\Production\UpdateProductionPoRequest(); // \Crossly\Model\Production\UpdateProductionPoRequest
 
 try {
-    $result = $apiInstance->updateProductionPo($po_id);
+    $result = $apiInstance->updateProductionPo($po_id, $update_production_po_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ProductionApi->updateProductionPo: ', $e->getMessage(), PHP_EOL;
@@ -1128,6 +1144,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **po_id** | **string**|  |
+ **update_production_po_request** | **\Crossly\Model\Production\UpdateProductionPoRequest**|  |
 
 ### Return type
 
@@ -1139,7 +1156,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

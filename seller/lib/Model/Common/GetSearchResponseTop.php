@@ -236,11 +236,11 @@ class GetSearchResponseTop implements ModelInterface, ArrayAccess, \JsonSerializ
     const MATCHED_ID = 'id';
     const MATCHED_BRAND = 'brand';
     const MATCHED_EMAIL = 'email';
+    const MATCHED_TEXT = 'text';
     const MATCHED_SKU = 'sku';
     const MATCHED_LISTING_ID = 'listing_id';
     const MATCHED_TITLE = 'title';
     const MATCHED_ORDER_ID = 'order_id';
-    const MATCHED_TEXT = 'text';
     const MATCHED_URL = 'url';
     const MATCHED_BUYER = 'buyer';
     const MATCHED_BARCODE = 'barcode';
@@ -277,11 +277,11 @@ class GetSearchResponseTop implements ModelInterface, ArrayAccess, \JsonSerializ
             self::MATCHED_ID,
             self::MATCHED_BRAND,
             self::MATCHED_EMAIL,
+            self::MATCHED_TEXT,
             self::MATCHED_SKU,
             self::MATCHED_LISTING_ID,
             self::MATCHED_TITLE,
             self::MATCHED_ORDER_ID,
-            self::MATCHED_TEXT,
             self::MATCHED_URL,
             self::MATCHED_BUYER,
             self::MATCHED_BARCODE,

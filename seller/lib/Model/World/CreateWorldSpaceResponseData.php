@@ -66,9 +66,9 @@ class CreateWorldSpaceResponseData implements ModelInterface, ArrayAccess, \Json
         'updated_at' => '\DateTime',
         'status' => 'string',
         'slug' => 'string',
+        'about' => 'string',
         'venue' => 'string',
         'host_user_id' => 'string',
-        'about' => 'string',
         'gate_chain' => 'string',
         'gate_contract' => 'string',
         'gate_name' => 'string',
@@ -89,9 +89,9 @@ class CreateWorldSpaceResponseData implements ModelInterface, ArrayAccess, \Json
         'updated_at' => 'date-time',
         'status' => null,
         'slug' => null,
+        'about' => null,
         'venue' => null,
         'host_user_id' => null,
-        'about' => null,
         'gate_chain' => null,
         'gate_contract' => null,
         'gate_name' => null,
@@ -131,9 +131,9 @@ class CreateWorldSpaceResponseData implements ModelInterface, ArrayAccess, \Json
         'updated_at' => 'updatedAt',
         'status' => 'status',
         'slug' => 'slug',
+        'about' => 'about',
         'venue' => 'venue',
         'host_user_id' => 'hostUserId',
-        'about' => 'about',
         'gate_chain' => 'gateChain',
         'gate_contract' => 'gateContract',
         'gate_name' => 'gateName',
@@ -152,9 +152,9 @@ class CreateWorldSpaceResponseData implements ModelInterface, ArrayAccess, \Json
         'updated_at' => 'setUpdatedAt',
         'status' => 'setStatus',
         'slug' => 'setSlug',
+        'about' => 'setAbout',
         'venue' => 'setVenue',
         'host_user_id' => 'setHostUserId',
-        'about' => 'setAbout',
         'gate_chain' => 'setGateChain',
         'gate_contract' => 'setGateContract',
         'gate_name' => 'setGateName',
@@ -173,9 +173,9 @@ class CreateWorldSpaceResponseData implements ModelInterface, ArrayAccess, \Json
         'updated_at' => 'getUpdatedAt',
         'status' => 'getStatus',
         'slug' => 'getSlug',
+        'about' => 'getAbout',
         'venue' => 'getVenue',
         'host_user_id' => 'getHostUserId',
-        'about' => 'getAbout',
         'gate_chain' => 'getGateChain',
         'gate_contract' => 'getGateContract',
         'gate_name' => 'getGateName',
@@ -245,9 +245,9 @@ class CreateWorldSpaceResponseData implements ModelInterface, ArrayAccess, \Json
         $this->container['updated_at'] = $data['updated_at'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
         $this->container['slug'] = $data['slug'] ?? null;
+        $this->container['about'] = $data['about'] ?? null;
         $this->container['venue'] = $data['venue'] ?? null;
         $this->container['host_user_id'] = $data['host_user_id'] ?? null;
-        $this->container['about'] = $data['about'] ?? null;
         $this->container['gate_chain'] = $data['gate_chain'] ?? null;
         $this->container['gate_contract'] = $data['gate_contract'] ?? null;
         $this->container['gate_name'] = $data['gate_name'] ?? null;
@@ -450,6 +450,30 @@ class CreateWorldSpaceResponseData implements ModelInterface, ArrayAccess, \Json
     }
 
     /**
+     * Gets about
+     *
+     * @return string|null
+     */
+    public function getAbout()
+    {
+        return $this->container['about'];
+    }
+
+    /**
+     * Sets about
+     *
+     * @param string|null $about about
+     *
+     * @return self
+     */
+    public function setAbout($about)
+    {
+        $this->container['about'] = $about;
+
+        return $this;
+    }
+
+    /**
      * Gets venue
      *
      * @return string
@@ -493,30 +517,6 @@ class CreateWorldSpaceResponseData implements ModelInterface, ArrayAccess, \Json
     public function setHostUserId($host_user_id)
     {
         $this->container['host_user_id'] = $host_user_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets about
-     *
-     * @return string|null
-     */
-    public function getAbout()
-    {
-        return $this->container['about'];
-    }
-
-    /**
-     * Sets about
-     *
-     * @param string|null $about about
-     *
-     * @return self
-     */
-    public function setAbout($about)
-    {
-        $this->container['about'] = $about;
 
         return $this;
     }

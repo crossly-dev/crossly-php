@@ -264,8 +264,8 @@ class ListEventPolicyDecisionsItem implements ModelInterface, ArrayAccess, \Json
     const EVENT_DELIVERED = 'delivered';
     const EVENT_PAYOUT_SENT = 'payout_sent';
     const EVENT_LISTING_ENDED = 'listing_ended';
-    const OWNERSHIP_IMPORTED = 'imported';
     const OWNERSHIP_CROSSLY = 'crossly';
+    const OWNERSHIP_IMPORTED = 'imported';
     const OWNERSHIP_OTHER_TOOL = 'other_tool';
     const OWNERSHIP_APP_MANAGED = 'app_managed';
     const OWNERSHIP_UNTRACKED = 'untracked';
@@ -292,8 +292,8 @@ class ListEventPolicyDecisionsItem implements ModelInterface, ArrayAccess, \Json
     const REQUESTED_ACTION_APPLY = 'apply';
     const REQUESTED_ACTION_APPLY_AND_RESTOCK = 'apply_and_restock';
     const SCOPE__DEFAULT = 'default';
-    const SCOPE_PLATFORM = 'platform';
     const SCOPE_APP = 'app';
+    const SCOPE_PLATFORM = 'platform';
     const SCOPE__GLOBAL = 'global';
     const OUTCOME_SKIPPED = 'skipped';
     const OUTCOME_FAILED = 'failed';
@@ -346,8 +346,8 @@ class ListEventPolicyDecisionsItem implements ModelInterface, ArrayAccess, \Json
     public function getOwnershipAllowableValues()
     {
         return [
-            self::OWNERSHIP_IMPORTED,
             self::OWNERSHIP_CROSSLY,
+            self::OWNERSHIP_IMPORTED,
             self::OWNERSHIP_OTHER_TOOL,
             self::OWNERSHIP_APP_MANAGED,
             self::OWNERSHIP_UNTRACKED,
@@ -407,8 +407,8 @@ class ListEventPolicyDecisionsItem implements ModelInterface, ArrayAccess, \Json
     {
         return [
             self::SCOPE__DEFAULT,
-            self::SCOPE_PLATFORM,
             self::SCOPE_APP,
+            self::SCOPE_PLATFORM,
             self::SCOPE__GLOBAL,
         ];
     }

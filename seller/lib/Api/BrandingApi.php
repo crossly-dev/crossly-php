@@ -120,14 +120,15 @@ class BrandingApi
      *
      * Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
      *
+     * @param  \Crossly\Model\Branding\CreateBrandingDropRequest $create_branding_drop_request create_branding_drop_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Branding\CreateBrandingDropResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createBrandingDrop()
+    public function createBrandingDrop($create_branding_drop_request)
     {
-        list($response) = $this->createBrandingDropWithHttpInfo();
+        list($response) = $this->createBrandingDropWithHttpInfo($create_branding_drop_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class BrandingApi
      *
      * Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
      *
+     * @param  \Crossly\Model\Branding\CreateBrandingDropRequest $create_branding_drop_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Branding\CreateBrandingDropResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBrandingDropWithHttpInfo()
+    public function createBrandingDropWithHttpInfo($create_branding_drop_request)
     {
-        $request = $this->createBrandingDropRequest();
+        $request = $this->createBrandingDropRequest($create_branding_drop_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class BrandingApi
      *
      * Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
      *
+     * @param  \Crossly\Model\Branding\CreateBrandingDropRequest $create_branding_drop_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBrandingDropAsync()
+    public function createBrandingDropAsync($create_branding_drop_request)
     {
-        return $this->createBrandingDropAsyncWithHttpInfo()
+        return $this->createBrandingDropAsyncWithHttpInfo($create_branding_drop_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class BrandingApi
      *
      * Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
      *
+     * @param  \Crossly\Model\Branding\CreateBrandingDropRequest $create_branding_drop_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBrandingDropAsyncWithHttpInfo()
+    public function createBrandingDropAsyncWithHttpInfo($create_branding_drop_request)
     {
         $returnType = '\Crossly\Model\Branding\CreateBrandingDropResponse';
-        $request = $this->createBrandingDropRequest();
+        $request = $this->createBrandingDropRequest($create_branding_drop_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class BrandingApi
     /**
      * Create request for operation 'createBrandingDrop'
      *
+     * @param  \Crossly\Model\Branding\CreateBrandingDropRequest $create_branding_drop_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBrandingDropRequest()
+    public function createBrandingDropRequest($create_branding_drop_request)
     {
+        // verify the required parameter 'create_branding_drop_request' is set
+        if ($create_branding_drop_request === null || (is_array($create_branding_drop_request) && count($create_branding_drop_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_branding_drop_request when calling createBrandingDrop'
+            );
+        }
 
         $resourcePath = '/v1/branding/drops';
         $formParams = [];
@@ -437,12 +448,18 @@ class BrandingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_branding_drop_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_branding_drop_request));
+            } else {
+                $httpBody = $create_branding_drop_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -498,14 +515,15 @@ class BrandingApi
      *
      * @param  string $id id (required)
      * @param  string $control control (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingDropControlRequest $create_branding_drop_control_request create_branding_drop_control_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Branding\GetBrandingDropResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createBrandingDropControl($id, $control)
+    public function createBrandingDropControl($id, $control, $create_branding_drop_control_request = null)
     {
-        list($response) = $this->createBrandingDropControlWithHttpInfo($id, $control);
+        list($response) = $this->createBrandingDropControlWithHttpInfo($id, $control, $create_branding_drop_control_request);
         return $response;
     }
 
@@ -516,14 +534,15 @@ class BrandingApi
      *
      * @param  string $id (required)
      * @param  string $control (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingDropControlRequest $create_branding_drop_control_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Branding\GetBrandingDropResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBrandingDropControlWithHttpInfo($id, $control)
+    public function createBrandingDropControlWithHttpInfo($id, $control, $create_branding_drop_control_request = null)
     {
-        $request = $this->createBrandingDropControlRequest($id, $control);
+        $request = $this->createBrandingDropControlRequest($id, $control, $create_branding_drop_control_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -730,13 +749,14 @@ class BrandingApi
      *
      * @param  string $id (required)
      * @param  string $control (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingDropControlRequest $create_branding_drop_control_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBrandingDropControlAsync($id, $control)
+    public function createBrandingDropControlAsync($id, $control, $create_branding_drop_control_request = null)
     {
-        return $this->createBrandingDropControlAsyncWithHttpInfo($id, $control)
+        return $this->createBrandingDropControlAsyncWithHttpInfo($id, $control, $create_branding_drop_control_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -751,14 +771,15 @@ class BrandingApi
      *
      * @param  string $id (required)
      * @param  string $control (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingDropControlRequest $create_branding_drop_control_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBrandingDropControlAsyncWithHttpInfo($id, $control)
+    public function createBrandingDropControlAsyncWithHttpInfo($id, $control, $create_branding_drop_control_request = null)
     {
         $returnType = '\Crossly\Model\Branding\GetBrandingDropResponse';
-        $request = $this->createBrandingDropControlRequest($id, $control);
+        $request = $this->createBrandingDropControlRequest($id, $control, $create_branding_drop_control_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -798,11 +819,12 @@ class BrandingApi
      *
      * @param  string $id (required)
      * @param  string $control (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingDropControlRequest $create_branding_drop_control_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBrandingDropControlRequest($id, $control)
+    public function createBrandingDropControlRequest($id, $control, $create_branding_drop_control_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -851,12 +873,18 @@ class BrandingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_branding_drop_control_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_branding_drop_control_request));
+            } else {
+                $httpBody = $create_branding_drop_control_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1301,19 +1329,426 @@ class BrandingApi
     }
 
     /**
+     * Operation createBrandingDropRestockRun
+     *
+     * Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after).
+     *
+     * @param  string $id id (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingDropRestockRunRequest $create_branding_drop_restock_run_request create_branding_drop_restock_run_request (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Branding\CreateBrandingDropRestockRunResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function createBrandingDropRestockRun($id, $create_branding_drop_restock_run_request = null)
+    {
+        list($response) = $this->createBrandingDropRestockRunWithHttpInfo($id, $create_branding_drop_restock_run_request);
+        return $response;
+    }
+
+    /**
+     * Operation createBrandingDropRestockRunWithHttpInfo
+     *
+     * Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after).
+     *
+     * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingDropRestockRunRequest $create_branding_drop_restock_run_request (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Branding\CreateBrandingDropRestockRunResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createBrandingDropRestockRunWithHttpInfo($id, $create_branding_drop_restock_run_request = null)
+    {
+        $request = $this->createBrandingDropRestockRunRequest($id, $create_branding_drop_restock_run_request);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Branding\CreateBrandingDropRestockRunResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Branding\CreateBrandingDropRestockRunResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Branding\CreateBrandingDropRestockRunResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Branding\CreateBrandingDropRestockRunResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createBrandingDropRestockRunAsync
+     *
+     * Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after).
+     *
+     * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingDropRestockRunRequest $create_branding_drop_restock_run_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createBrandingDropRestockRunAsync($id, $create_branding_drop_restock_run_request = null)
+    {
+        return $this->createBrandingDropRestockRunAsyncWithHttpInfo($id, $create_branding_drop_restock_run_request)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createBrandingDropRestockRunAsyncWithHttpInfo
+     *
+     * Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after).
+     *
+     * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingDropRestockRunRequest $create_branding_drop_restock_run_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createBrandingDropRestockRunAsyncWithHttpInfo($id, $create_branding_drop_restock_run_request = null)
+    {
+        $returnType = '\Crossly\Model\Branding\CreateBrandingDropRestockRunResponse';
+        $request = $this->createBrandingDropRestockRunRequest($id, $create_branding_drop_restock_run_request);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createBrandingDropRestockRun'
+     *
+     * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingDropRestockRunRequest $create_branding_drop_restock_run_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createBrandingDropRestockRunRequest($id, $create_branding_drop_restock_run_request = null)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling createBrandingDropRestockRun'
+            );
+        }
+
+        $resourcePath = '/v1/branding/drops/{id}/restock-run';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($create_branding_drop_restock_run_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_branding_drop_restock_run_request));
+            } else {
+                $httpBody = $create_branding_drop_restock_run_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation createBrandingEventCancel
      *
      * Cancel a published event with the reason attendees see.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request reason_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Branding\CreateBrandingEventCancelResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createBrandingEventCancel($id)
+    public function createBrandingEventCancel($id, $reason_request)
     {
-        list($response) = $this->createBrandingEventCancelWithHttpInfo($id);
+        list($response) = $this->createBrandingEventCancelWithHttpInfo($id, $reason_request);
         return $response;
     }
 
@@ -1323,14 +1758,15 @@ class BrandingApi
      * Cancel a published event with the reason attendees see.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Branding\CreateBrandingEventCancelResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBrandingEventCancelWithHttpInfo($id)
+    public function createBrandingEventCancelWithHttpInfo($id, $reason_request)
     {
-        $request = $this->createBrandingEventCancelRequest($id);
+        $request = $this->createBrandingEventCancelRequest($id, $reason_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1536,13 +1972,14 @@ class BrandingApi
      * Cancel a published event with the reason attendees see.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBrandingEventCancelAsync($id)
+    public function createBrandingEventCancelAsync($id, $reason_request)
     {
-        return $this->createBrandingEventCancelAsyncWithHttpInfo($id)
+        return $this->createBrandingEventCancelAsyncWithHttpInfo($id, $reason_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1556,14 +1993,15 @@ class BrandingApi
      * Cancel a published event with the reason attendees see.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBrandingEventCancelAsyncWithHttpInfo($id)
+    public function createBrandingEventCancelAsyncWithHttpInfo($id, $reason_request)
     {
         $returnType = '\Crossly\Model\Branding\CreateBrandingEventCancelResponse';
-        $request = $this->createBrandingEventCancelRequest($id);
+        $request = $this->createBrandingEventCancelRequest($id, $reason_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1602,16 +2040,23 @@ class BrandingApi
      * Create request for operation 'createBrandingEventCancel'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBrandingEventCancelRequest($id)
+    public function createBrandingEventCancelRequest($id, $reason_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createBrandingEventCancel'
+            );
+        }
+        // verify the required parameter 'reason_request' is set
+        if ($reason_request === null || (is_array($reason_request) && count($reason_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $reason_request when calling createBrandingEventCancel'
             );
         }
 
@@ -1641,12 +2086,18 @@ class BrandingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($reason_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($reason_request));
+            } else {
+                $httpBody = $reason_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1701,14 +2152,15 @@ class BrandingApi
      * Check a ticket in at the door by its QR token.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingEventCheckInRequest $create_branding_event_check_in_request create_branding_event_check_in_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Branding\CreateBrandingEventCheckInResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createBrandingEventCheckIn($id)
+    public function createBrandingEventCheckIn($id, $create_branding_event_check_in_request)
     {
-        list($response) = $this->createBrandingEventCheckInWithHttpInfo($id);
+        list($response) = $this->createBrandingEventCheckInWithHttpInfo($id, $create_branding_event_check_in_request);
         return $response;
     }
 
@@ -1718,14 +2170,15 @@ class BrandingApi
      * Check a ticket in at the door by its QR token.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingEventCheckInRequest $create_branding_event_check_in_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Branding\CreateBrandingEventCheckInResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBrandingEventCheckInWithHttpInfo($id)
+    public function createBrandingEventCheckInWithHttpInfo($id, $create_branding_event_check_in_request)
     {
-        $request = $this->createBrandingEventCheckInRequest($id);
+        $request = $this->createBrandingEventCheckInRequest($id, $create_branding_event_check_in_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1931,13 +2384,14 @@ class BrandingApi
      * Check a ticket in at the door by its QR token.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingEventCheckInRequest $create_branding_event_check_in_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBrandingEventCheckInAsync($id)
+    public function createBrandingEventCheckInAsync($id, $create_branding_event_check_in_request)
     {
-        return $this->createBrandingEventCheckInAsyncWithHttpInfo($id)
+        return $this->createBrandingEventCheckInAsyncWithHttpInfo($id, $create_branding_event_check_in_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1951,14 +2405,15 @@ class BrandingApi
      * Check a ticket in at the door by its QR token.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingEventCheckInRequest $create_branding_event_check_in_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBrandingEventCheckInAsyncWithHttpInfo($id)
+    public function createBrandingEventCheckInAsyncWithHttpInfo($id, $create_branding_event_check_in_request)
     {
         $returnType = '\Crossly\Model\Branding\CreateBrandingEventCheckInResponse';
-        $request = $this->createBrandingEventCheckInRequest($id);
+        $request = $this->createBrandingEventCheckInRequest($id, $create_branding_event_check_in_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1997,16 +2452,23 @@ class BrandingApi
      * Create request for operation 'createBrandingEventCheckIn'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingEventCheckInRequest $create_branding_event_check_in_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBrandingEventCheckInRequest($id)
+    public function createBrandingEventCheckInRequest($id, $create_branding_event_check_in_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createBrandingEventCheckIn'
+            );
+        }
+        // verify the required parameter 'create_branding_event_check_in_request' is set
+        if ($create_branding_event_check_in_request === null || (is_array($create_branding_event_check_in_request) && count($create_branding_event_check_in_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_branding_event_check_in_request when calling createBrandingEventCheckIn'
             );
         }
 
@@ -2036,12 +2498,18 @@ class BrandingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_branding_event_check_in_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_branding_event_check_in_request));
+            } else {
+                $httpBody = $create_branding_event_check_in_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2096,14 +2564,15 @@ class BrandingApi
      * Message the event&#39;s attendees: all, going, or ticketed.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingEventMessageRequest $create_branding_event_message_request create_branding_event_message_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Branding\CreateBrandingEventMessageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createBrandingEventMessage($id)
+    public function createBrandingEventMessage($id, $create_branding_event_message_request)
     {
-        list($response) = $this->createBrandingEventMessageWithHttpInfo($id);
+        list($response) = $this->createBrandingEventMessageWithHttpInfo($id, $create_branding_event_message_request);
         return $response;
     }
 
@@ -2113,14 +2582,15 @@ class BrandingApi
      * Message the event&#39;s attendees: all, going, or ticketed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingEventMessageRequest $create_branding_event_message_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Branding\CreateBrandingEventMessageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBrandingEventMessageWithHttpInfo($id)
+    public function createBrandingEventMessageWithHttpInfo($id, $create_branding_event_message_request)
     {
-        $request = $this->createBrandingEventMessageRequest($id);
+        $request = $this->createBrandingEventMessageRequest($id, $create_branding_event_message_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2326,13 +2796,14 @@ class BrandingApi
      * Message the event&#39;s attendees: all, going, or ticketed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingEventMessageRequest $create_branding_event_message_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBrandingEventMessageAsync($id)
+    public function createBrandingEventMessageAsync($id, $create_branding_event_message_request)
     {
-        return $this->createBrandingEventMessageAsyncWithHttpInfo($id)
+        return $this->createBrandingEventMessageAsyncWithHttpInfo($id, $create_branding_event_message_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2346,14 +2817,15 @@ class BrandingApi
      * Message the event&#39;s attendees: all, going, or ticketed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingEventMessageRequest $create_branding_event_message_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBrandingEventMessageAsyncWithHttpInfo($id)
+    public function createBrandingEventMessageAsyncWithHttpInfo($id, $create_branding_event_message_request)
     {
         $returnType = '\Crossly\Model\Branding\CreateBrandingEventMessageResponse';
-        $request = $this->createBrandingEventMessageRequest($id);
+        $request = $this->createBrandingEventMessageRequest($id, $create_branding_event_message_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2392,16 +2864,23 @@ class BrandingApi
      * Create request for operation 'createBrandingEventMessage'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\CreateBrandingEventMessageRequest $create_branding_event_message_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBrandingEventMessageRequest($id)
+    public function createBrandingEventMessageRequest($id, $create_branding_event_message_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createBrandingEventMessage'
+            );
+        }
+        // verify the required parameter 'create_branding_event_message_request' is set
+        if ($create_branding_event_message_request === null || (is_array($create_branding_event_message_request) && count($create_branding_event_message_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_branding_event_message_request when calling createBrandingEventMessage'
             );
         }
 
@@ -2431,12 +2910,18 @@ class BrandingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_branding_event_message_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_branding_event_message_request));
+            } else {
+                $httpBody = $create_branding_event_message_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3185,6 +3670,382 @@ class BrandingApi
     {
 
         $resourcePath = '/v1/branding/brand';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getBrandingBrandTerm
+     *
+     * Your partner terms (fee, drops per month, units per drop, self-publish, pre-bids, promotion tier), this month&#39;s drop usage and the terms history.
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Branding\GetBrandingBrandTermResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function getBrandingBrandTerm()
+    {
+        list($response) = $this->getBrandingBrandTermWithHttpInfo();
+        return $response;
+    }
+
+    /**
+     * Operation getBrandingBrandTermWithHttpInfo
+     *
+     * Your partner terms (fee, drops per month, units per drop, self-publish, pre-bids, promotion tier), this month&#39;s drop usage and the terms history.
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Branding\GetBrandingBrandTermResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getBrandingBrandTermWithHttpInfo()
+    {
+        $request = $this->getBrandingBrandTermRequest();
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Branding\GetBrandingBrandTermResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Branding\GetBrandingBrandTermResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Branding\GetBrandingBrandTermResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Branding\GetBrandingBrandTermResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getBrandingBrandTermAsync
+     *
+     * Your partner terms (fee, drops per month, units per drop, self-publish, pre-bids, promotion tier), this month&#39;s drop usage and the terms history.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getBrandingBrandTermAsync()
+    {
+        return $this->getBrandingBrandTermAsyncWithHttpInfo()
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getBrandingBrandTermAsyncWithHttpInfo
+     *
+     * Your partner terms (fee, drops per month, units per drop, self-publish, pre-bids, promotion tier), this month&#39;s drop usage and the terms history.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getBrandingBrandTermAsyncWithHttpInfo()
+    {
+        $returnType = '\Crossly\Model\Branding\GetBrandingBrandTermResponse';
+        $request = $this->getBrandingBrandTermRequest();
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getBrandingBrandTerm'
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getBrandingBrandTermRequest()
+    {
+
+        $resourcePath = '/v1/branding/brand/terms';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -4032,14 +4893,15 @@ class BrandingApi
      *
      * Your events: upcoming grouped by date (today, this_week, later), or past.
      *
+     * @param  string $scope scope (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Branding\GetBrandingEventResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getBrandingEvent()
+    public function getBrandingEvent($scope = null)
     {
-        list($response) = $this->getBrandingEventWithHttpInfo();
+        list($response) = $this->getBrandingEventWithHttpInfo($scope);
         return $response;
     }
 
@@ -4048,14 +4910,15 @@ class BrandingApi
      *
      * Your events: upcoming grouped by date (today, this_week, later), or past.
      *
+     * @param  string $scope (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Branding\GetBrandingEventResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getBrandingEventWithHttpInfo()
+    public function getBrandingEventWithHttpInfo($scope = null)
     {
-        $request = $this->getBrandingEventRequest();
+        $request = $this->getBrandingEventRequest($scope);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4260,13 +5123,14 @@ class BrandingApi
      *
      * Your events: upcoming grouped by date (today, this_week, later), or past.
      *
+     * @param  string $scope (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getBrandingEventAsync()
+    public function getBrandingEventAsync($scope = null)
     {
-        return $this->getBrandingEventAsyncWithHttpInfo()
+        return $this->getBrandingEventAsyncWithHttpInfo($scope)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4279,14 +5143,15 @@ class BrandingApi
      *
      * Your events: upcoming grouped by date (today, this_week, later), or past.
      *
+     * @param  string $scope (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getBrandingEventAsyncWithHttpInfo()
+    public function getBrandingEventAsyncWithHttpInfo($scope = null)
     {
         $returnType = '\Crossly\Model\Branding\GetBrandingEventResponse';
-        $request = $this->getBrandingEventRequest();
+        $request = $this->getBrandingEventRequest($scope);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4324,11 +5189,12 @@ class BrandingApi
     /**
      * Create request for operation 'getBrandingEvent'
      *
+     * @param  string $scope (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getBrandingEventRequest()
+    public function getBrandingEventRequest($scope = null)
     {
 
         $resourcePath = '/v1/branding/events';
@@ -4338,6 +5204,17 @@ class BrandingApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($scope !== null) {
+            if('form' === 'form' && is_array($scope)) {
+                foreach($scope as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['scope'] = $scope;
+            }
+        }
 
 
 
@@ -4780,18 +5657,1184 @@ class BrandingApi
     }
 
     /**
+     * Operation listBrandingBrandSellerSearch
+     *
+     * Find a store to authorise by its name or slug (?q&#x3D;, at least 2 characters).
+     *
+     * @param  string $q q (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Branding\ListBrandingBrandSellerSearchResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function listBrandingBrandSellerSearch($q = null)
+    {
+        list($response) = $this->listBrandingBrandSellerSearchWithHttpInfo($q);
+        return $response;
+    }
+
+    /**
+     * Operation listBrandingBrandSellerSearchWithHttpInfo
+     *
+     * Find a store to authorise by its name or slug (?q&#x3D;, at least 2 characters).
+     *
+     * @param  string $q (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Branding\ListBrandingBrandSellerSearchResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listBrandingBrandSellerSearchWithHttpInfo($q = null)
+    {
+        $request = $this->listBrandingBrandSellerSearchRequest($q);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Branding\ListBrandingBrandSellerSearchResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Branding\ListBrandingBrandSellerSearchResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Branding\ListBrandingBrandSellerSearchResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Branding\ListBrandingBrandSellerSearchResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listBrandingBrandSellerSearchAsync
+     *
+     * Find a store to authorise by its name or slug (?q&#x3D;, at least 2 characters).
+     *
+     * @param  string $q (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listBrandingBrandSellerSearchAsync($q = null)
+    {
+        return $this->listBrandingBrandSellerSearchAsyncWithHttpInfo($q)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listBrandingBrandSellerSearchAsyncWithHttpInfo
+     *
+     * Find a store to authorise by its name or slug (?q&#x3D;, at least 2 characters).
+     *
+     * @param  string $q (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listBrandingBrandSellerSearchAsyncWithHttpInfo($q = null)
+    {
+        $returnType = '\Crossly\Model\Branding\ListBrandingBrandSellerSearchResponse';
+        $request = $this->listBrandingBrandSellerSearchRequest($q);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listBrandingBrandSellerSearch'
+     *
+     * @param  string $q (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listBrandingBrandSellerSearchRequest($q = null)
+    {
+
+        $resourcePath = '/v1/branding/brand/sellers/search';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        if ($q !== null) {
+            if('form' === 'form' && is_array($q)) {
+                foreach($q as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['q'] = $q;
+            }
+        }
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation listBrandingBrandSellers
+     *
+     * Your authorised sellers (approved brand partners), each with its store name and status.
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Branding\ListBrandingBrandSellersResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function listBrandingBrandSellers()
+    {
+        list($response) = $this->listBrandingBrandSellersWithHttpInfo();
+        return $response;
+    }
+
+    /**
+     * Operation listBrandingBrandSellersWithHttpInfo
+     *
+     * Your authorised sellers (approved brand partners), each with its store name and status.
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Branding\ListBrandingBrandSellersResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listBrandingBrandSellersWithHttpInfo()
+    {
+        $request = $this->listBrandingBrandSellersRequest();
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Branding\ListBrandingBrandSellersResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Branding\ListBrandingBrandSellersResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Branding\ListBrandingBrandSellersResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Branding\ListBrandingBrandSellersResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listBrandingBrandSellersAsync
+     *
+     * Your authorised sellers (approved brand partners), each with its store name and status.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listBrandingBrandSellersAsync()
+    {
+        return $this->listBrandingBrandSellersAsyncWithHttpInfo()
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listBrandingBrandSellersAsyncWithHttpInfo
+     *
+     * Your authorised sellers (approved brand partners), each with its store name and status.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listBrandingBrandSellersAsyncWithHttpInfo()
+    {
+        $returnType = '\Crossly\Model\Branding\ListBrandingBrandSellersResponse';
+        $request = $this->listBrandingBrandSellersRequest();
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listBrandingBrandSellers'
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listBrandingBrandSellersRequest()
+    {
+
+        $resourcePath = '/v1/branding/brand/sellers';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation listBrandingDropBuyers
+     *
+     * A drop&#39;s buyers: public username, units claimed, order id and when, oldest first.
+     *
+     * @param  string $id id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Branding\ListBrandingDropBuyersResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function listBrandingDropBuyers($id)
+    {
+        list($response) = $this->listBrandingDropBuyersWithHttpInfo($id);
+        return $response;
+    }
+
+    /**
+     * Operation listBrandingDropBuyersWithHttpInfo
+     *
+     * A drop&#39;s buyers: public username, units claimed, order id and when, oldest first.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Branding\ListBrandingDropBuyersResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listBrandingDropBuyersWithHttpInfo($id)
+    {
+        $request = $this->listBrandingDropBuyersRequest($id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Branding\ListBrandingDropBuyersResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Branding\ListBrandingDropBuyersResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Branding\ListBrandingDropBuyersResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Branding\ListBrandingDropBuyersResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listBrandingDropBuyersAsync
+     *
+     * A drop&#39;s buyers: public username, units claimed, order id and when, oldest first.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listBrandingDropBuyersAsync($id)
+    {
+        return $this->listBrandingDropBuyersAsyncWithHttpInfo($id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listBrandingDropBuyersAsyncWithHttpInfo
+     *
+     * A drop&#39;s buyers: public username, units claimed, order id and when, oldest first.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listBrandingDropBuyersAsyncWithHttpInfo($id)
+    {
+        $returnType = '\Crossly\Model\Branding\ListBrandingDropBuyersResponse';
+        $request = $this->listBrandingDropBuyersRequest($id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listBrandingDropBuyers'
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listBrandingDropBuyersRequest($id)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling listBrandingDropBuyers'
+            );
+        }
+
+        $resourcePath = '/v1/branding/drops/{id}/buyers';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation listBrandingDrops
      *
      * Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope&#x3D;upcoming|live|past|drafts|all.
      *
+     * @param  string $scope scope (optional)
+     * @param  float $limit limit (optional)
+     * @param  string $cursor cursor (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Branding\ListBrandingDropsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listBrandingDrops()
+    public function listBrandingDrops($scope = null, $limit = null, $cursor = null)
     {
-        list($response) = $this->listBrandingDropsWithHttpInfo();
+        list($response) = $this->listBrandingDropsWithHttpInfo($scope, $limit, $cursor);
         return $response;
     }
 
@@ -4800,14 +6843,17 @@ class BrandingApi
      *
      * Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope&#x3D;upcoming|live|past|drafts|all.
      *
+     * @param  string $scope (optional)
+     * @param  float $limit (optional)
+     * @param  string $cursor (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Branding\ListBrandingDropsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listBrandingDropsWithHttpInfo()
+    public function listBrandingDropsWithHttpInfo($scope = null, $limit = null, $cursor = null)
     {
-        $request = $this->listBrandingDropsRequest();
+        $request = $this->listBrandingDropsRequest($scope, $limit, $cursor);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5012,13 +7058,16 @@ class BrandingApi
      *
      * Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope&#x3D;upcoming|live|past|drafts|all.
      *
+     * @param  string $scope (optional)
+     * @param  float $limit (optional)
+     * @param  string $cursor (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listBrandingDropsAsync()
+    public function listBrandingDropsAsync($scope = null, $limit = null, $cursor = null)
     {
-        return $this->listBrandingDropsAsyncWithHttpInfo()
+        return $this->listBrandingDropsAsyncWithHttpInfo($scope, $limit, $cursor)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5031,14 +7080,17 @@ class BrandingApi
      *
      * Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope&#x3D;upcoming|live|past|drafts|all.
      *
+     * @param  string $scope (optional)
+     * @param  float $limit (optional)
+     * @param  string $cursor (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listBrandingDropsAsyncWithHttpInfo()
+    public function listBrandingDropsAsyncWithHttpInfo($scope = null, $limit = null, $cursor = null)
     {
         $returnType = '\Crossly\Model\Branding\ListBrandingDropsResponse';
-        $request = $this->listBrandingDropsRequest();
+        $request = $this->listBrandingDropsRequest($scope, $limit, $cursor);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5076,11 +7128,14 @@ class BrandingApi
     /**
      * Create request for operation 'listBrandingDrops'
      *
+     * @param  string $scope (optional)
+     * @param  float $limit (optional)
+     * @param  string $cursor (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listBrandingDropsRequest()
+    public function listBrandingDropsRequest($scope = null, $limit = null, $cursor = null)
     {
 
         $resourcePath = '/v1/branding/drops';
@@ -5090,6 +7145,39 @@ class BrandingApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($scope !== null) {
+            if('form' === 'form' && is_array($scope)) {
+                foreach($scope as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['scope'] = $scope;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
+        // query params
+        if ($cursor !== null) {
+            if('form' === 'form' && is_array($cursor)) {
+                foreach($cursor as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['cursor'] = $cursor;
+            }
+        }
 
 
 
@@ -5532,19 +7620,413 @@ class BrandingApi
     }
 
     /**
+     * Operation updateBrandingBrandSeller
+     *
+     * Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }.
+     *
+     * @param  \Crossly\Model\Branding\UpdateBrandingBrandSellerRequest $update_branding_brand_seller_request update_branding_brand_seller_request (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Branding\UpdateBrandingBrandSellerResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function updateBrandingBrandSeller($update_branding_brand_seller_request)
+    {
+        list($response) = $this->updateBrandingBrandSellerWithHttpInfo($update_branding_brand_seller_request);
+        return $response;
+    }
+
+    /**
+     * Operation updateBrandingBrandSellerWithHttpInfo
+     *
+     * Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }.
+     *
+     * @param  \Crossly\Model\Branding\UpdateBrandingBrandSellerRequest $update_branding_brand_seller_request (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Branding\UpdateBrandingBrandSellerResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateBrandingBrandSellerWithHttpInfo($update_branding_brand_seller_request)
+    {
+        $request = $this->updateBrandingBrandSellerRequest($update_branding_brand_seller_request);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Branding\UpdateBrandingBrandSellerResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Branding\UpdateBrandingBrandSellerResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Branding\UpdateBrandingBrandSellerResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Branding\UpdateBrandingBrandSellerResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateBrandingBrandSellerAsync
+     *
+     * Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }.
+     *
+     * @param  \Crossly\Model\Branding\UpdateBrandingBrandSellerRequest $update_branding_brand_seller_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateBrandingBrandSellerAsync($update_branding_brand_seller_request)
+    {
+        return $this->updateBrandingBrandSellerAsyncWithHttpInfo($update_branding_brand_seller_request)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateBrandingBrandSellerAsyncWithHttpInfo
+     *
+     * Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }.
+     *
+     * @param  \Crossly\Model\Branding\UpdateBrandingBrandSellerRequest $update_branding_brand_seller_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateBrandingBrandSellerAsyncWithHttpInfo($update_branding_brand_seller_request)
+    {
+        $returnType = '\Crossly\Model\Branding\UpdateBrandingBrandSellerResponse';
+        $request = $this->updateBrandingBrandSellerRequest($update_branding_brand_seller_request);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateBrandingBrandSeller'
+     *
+     * @param  \Crossly\Model\Branding\UpdateBrandingBrandSellerRequest $update_branding_brand_seller_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateBrandingBrandSellerRequest($update_branding_brand_seller_request)
+    {
+        // verify the required parameter 'update_branding_brand_seller_request' is set
+        if ($update_branding_brand_seller_request === null || (is_array($update_branding_brand_seller_request) && count($update_branding_brand_seller_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_branding_brand_seller_request when calling updateBrandingBrandSeller'
+            );
+        }
+
+        $resourcePath = '/v1/branding/brand/sellers';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($update_branding_brand_seller_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_branding_brand_seller_request));
+            } else {
+                $httpBody = $update_branding_brand_seller_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'PUT',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation updateBrandingDrop
      *
      * Edit a drop that is not live yet. A published drop refuses rule problems (400 drop_config_problems).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Branding\UpdateBrandingDropRequest $update_branding_drop_request update_branding_drop_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Branding\CreateBrandingDropResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateBrandingDrop($id)
+    public function updateBrandingDrop($id, $update_branding_drop_request)
     {
-        list($response) = $this->updateBrandingDropWithHttpInfo($id);
+        list($response) = $this->updateBrandingDropWithHttpInfo($id, $update_branding_drop_request);
         return $response;
     }
 
@@ -5554,14 +8036,15 @@ class BrandingApi
      * Edit a drop that is not live yet. A published drop refuses rule problems (400 drop_config_problems).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\UpdateBrandingDropRequest $update_branding_drop_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Branding\CreateBrandingDropResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateBrandingDropWithHttpInfo($id)
+    public function updateBrandingDropWithHttpInfo($id, $update_branding_drop_request)
     {
-        $request = $this->updateBrandingDropRequest($id);
+        $request = $this->updateBrandingDropRequest($id, $update_branding_drop_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5767,13 +8250,14 @@ class BrandingApi
      * Edit a drop that is not live yet. A published drop refuses rule problems (400 drop_config_problems).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\UpdateBrandingDropRequest $update_branding_drop_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBrandingDropAsync($id)
+    public function updateBrandingDropAsync($id, $update_branding_drop_request)
     {
-        return $this->updateBrandingDropAsyncWithHttpInfo($id)
+        return $this->updateBrandingDropAsyncWithHttpInfo($id, $update_branding_drop_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5787,14 +8271,15 @@ class BrandingApi
      * Edit a drop that is not live yet. A published drop refuses rule problems (400 drop_config_problems).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\UpdateBrandingDropRequest $update_branding_drop_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBrandingDropAsyncWithHttpInfo($id)
+    public function updateBrandingDropAsyncWithHttpInfo($id, $update_branding_drop_request)
     {
         $returnType = '\Crossly\Model\Branding\CreateBrandingDropResponse';
-        $request = $this->updateBrandingDropRequest($id);
+        $request = $this->updateBrandingDropRequest($id, $update_branding_drop_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5833,16 +8318,23 @@ class BrandingApi
      * Create request for operation 'updateBrandingDrop'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\UpdateBrandingDropRequest $update_branding_drop_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateBrandingDropRequest($id)
+    public function updateBrandingDropRequest($id, $update_branding_drop_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateBrandingDrop'
+            );
+        }
+        // verify the required parameter 'update_branding_drop_request' is set
+        if ($update_branding_drop_request === null || (is_array($update_branding_drop_request) && count($update_branding_drop_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_branding_drop_request when calling updateBrandingDrop'
             );
         }
 
@@ -5872,12 +8364,18 @@ class BrandingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_branding_drop_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_branding_drop_request));
+            } else {
+                $httpBody = $update_branding_drop_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -5932,14 +8430,15 @@ class BrandingApi
      * Save an event&#39;s full settings (where, access, reminders, check-in, recording, linked drops) and ticket tiers.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Branding\UpdateBrandingEventSettingRequest $update_branding_event_setting_request update_branding_event_setting_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Branding\UpdateBrandingEventSettingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateBrandingEventSetting($id)
+    public function updateBrandingEventSetting($id, $update_branding_event_setting_request)
     {
-        list($response) = $this->updateBrandingEventSettingWithHttpInfo($id);
+        list($response) = $this->updateBrandingEventSettingWithHttpInfo($id, $update_branding_event_setting_request);
         return $response;
     }
 
@@ -5949,14 +8448,15 @@ class BrandingApi
      * Save an event&#39;s full settings (where, access, reminders, check-in, recording, linked drops) and ticket tiers.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\UpdateBrandingEventSettingRequest $update_branding_event_setting_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Branding\UpdateBrandingEventSettingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateBrandingEventSettingWithHttpInfo($id)
+    public function updateBrandingEventSettingWithHttpInfo($id, $update_branding_event_setting_request)
     {
-        $request = $this->updateBrandingEventSettingRequest($id);
+        $request = $this->updateBrandingEventSettingRequest($id, $update_branding_event_setting_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6162,13 +8662,14 @@ class BrandingApi
      * Save an event&#39;s full settings (where, access, reminders, check-in, recording, linked drops) and ticket tiers.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\UpdateBrandingEventSettingRequest $update_branding_event_setting_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBrandingEventSettingAsync($id)
+    public function updateBrandingEventSettingAsync($id, $update_branding_event_setting_request)
     {
-        return $this->updateBrandingEventSettingAsyncWithHttpInfo($id)
+        return $this->updateBrandingEventSettingAsyncWithHttpInfo($id, $update_branding_event_setting_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6182,14 +8683,15 @@ class BrandingApi
      * Save an event&#39;s full settings (where, access, reminders, check-in, recording, linked drops) and ticket tiers.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\UpdateBrandingEventSettingRequest $update_branding_event_setting_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBrandingEventSettingAsyncWithHttpInfo($id)
+    public function updateBrandingEventSettingAsyncWithHttpInfo($id, $update_branding_event_setting_request)
     {
         $returnType = '\Crossly\Model\Branding\UpdateBrandingEventSettingResponse';
-        $request = $this->updateBrandingEventSettingRequest($id);
+        $request = $this->updateBrandingEventSettingRequest($id, $update_branding_event_setting_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6228,16 +8730,23 @@ class BrandingApi
      * Create request for operation 'updateBrandingEventSetting'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Branding\UpdateBrandingEventSettingRequest $update_branding_event_setting_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateBrandingEventSettingRequest($id)
+    public function updateBrandingEventSettingRequest($id, $update_branding_event_setting_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateBrandingEventSetting'
+            );
+        }
+        // verify the required parameter 'update_branding_event_setting_request' is set
+        if ($update_branding_event_setting_request === null || (is_array($update_branding_event_setting_request) && count($update_branding_event_setting_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_branding_event_setting_request when calling updateBrandingEventSetting'
             );
         }
 
@@ -6267,12 +8776,18 @@ class BrandingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_branding_event_setting_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_branding_event_setting_request));
+            } else {
+                $httpBody = $update_branding_event_setting_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -6326,14 +8841,15 @@ class BrandingApi
      *
      * Change the store’s Branding defaults (any subset of the fields).
      *
+     * @param  \Crossly\Model\Branding\UpdateBrandingSettingRequest $update_branding_setting_request update_branding_setting_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Branding\GetBrandingSettingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateBrandingSetting()
+    public function updateBrandingSetting($update_branding_setting_request = null)
     {
-        list($response) = $this->updateBrandingSettingWithHttpInfo();
+        list($response) = $this->updateBrandingSettingWithHttpInfo($update_branding_setting_request);
         return $response;
     }
 
@@ -6342,14 +8858,15 @@ class BrandingApi
      *
      * Change the store’s Branding defaults (any subset of the fields).
      *
+     * @param  \Crossly\Model\Branding\UpdateBrandingSettingRequest $update_branding_setting_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Branding\GetBrandingSettingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateBrandingSettingWithHttpInfo()
+    public function updateBrandingSettingWithHttpInfo($update_branding_setting_request = null)
     {
-        $request = $this->updateBrandingSettingRequest();
+        $request = $this->updateBrandingSettingRequest($update_branding_setting_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6554,13 +9071,14 @@ class BrandingApi
      *
      * Change the store’s Branding defaults (any subset of the fields).
      *
+     * @param  \Crossly\Model\Branding\UpdateBrandingSettingRequest $update_branding_setting_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBrandingSettingAsync()
+    public function updateBrandingSettingAsync($update_branding_setting_request = null)
     {
-        return $this->updateBrandingSettingAsyncWithHttpInfo()
+        return $this->updateBrandingSettingAsyncWithHttpInfo($update_branding_setting_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6573,14 +9091,15 @@ class BrandingApi
      *
      * Change the store’s Branding defaults (any subset of the fields).
      *
+     * @param  \Crossly\Model\Branding\UpdateBrandingSettingRequest $update_branding_setting_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateBrandingSettingAsyncWithHttpInfo()
+    public function updateBrandingSettingAsyncWithHttpInfo($update_branding_setting_request = null)
     {
         $returnType = '\Crossly\Model\Branding\GetBrandingSettingResponse';
-        $request = $this->updateBrandingSettingRequest();
+        $request = $this->updateBrandingSettingRequest($update_branding_setting_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6618,11 +9137,12 @@ class BrandingApi
     /**
      * Create request for operation 'updateBrandingSetting'
      *
+     * @param  \Crossly\Model\Branding\UpdateBrandingSettingRequest $update_branding_setting_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateBrandingSettingRequest()
+    public function updateBrandingSettingRequest($update_branding_setting_request = null)
     {
 
         $resourcePath = '/v1/branding/settings';
@@ -6643,12 +9163,18 @@ class BrandingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_branding_setting_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_branding_setting_request));
+            } else {
+                $httpBody = $update_branding_setting_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

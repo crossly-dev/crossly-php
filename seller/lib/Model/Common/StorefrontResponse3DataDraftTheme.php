@@ -204,8 +204,8 @@ class StorefrontResponse3DataDraftTheme implements ModelInterface, ArrayAccess, 
     }
 
     const BUTTON_STYLE_SOLID = 'solid';
-    const BUTTON_STYLE_PILL = 'pill';
     const BUTTON_STYLE_OUTLINE = 'outline';
+    const BUTTON_STYLE_PILL = 'pill';
     const BUTTON_STYLE_SOFT = 'soft';
     const BUTTON_STYLE_UNDERLINE = 'underline';
     const DENSITY_COMPACT = 'compact';
@@ -221,8 +221,8 @@ class StorefrontResponse3DataDraftTheme implements ModelInterface, ArrayAccess, 
     {
         return [
             self::BUTTON_STYLE_SOLID,
-            self::BUTTON_STYLE_PILL,
             self::BUTTON_STYLE_OUTLINE,
+            self::BUTTON_STYLE_PILL,
             self::BUTTON_STYLE_SOFT,
             self::BUTTON_STYLE_UNDERLINE,
         ];

@@ -2023,14 +2023,15 @@ class NetworkApi
      *
      * Update per-action toggles + platforms on pool membership.
      *
+     * @param  \Crossly\Model\Network\UpdateNetworkPoolRequest $update_network_pool_request update_network_pool_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\OkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateNetworkPool()
+    public function updateNetworkPool($update_network_pool_request)
     {
-        list($response) = $this->updateNetworkPoolWithHttpInfo();
+        list($response) = $this->updateNetworkPoolWithHttpInfo($update_network_pool_request);
         return $response;
     }
 
@@ -2039,14 +2040,15 @@ class NetworkApi
      *
      * Update per-action toggles + platforms on pool membership.
      *
+     * @param  \Crossly\Model\Network\UpdateNetworkPoolRequest $update_network_pool_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\OkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateNetworkPoolWithHttpInfo()
+    public function updateNetworkPoolWithHttpInfo($update_network_pool_request)
     {
-        $request = $this->updateNetworkPoolRequest();
+        $request = $this->updateNetworkPoolRequest($update_network_pool_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2251,13 +2253,14 @@ class NetworkApi
      *
      * Update per-action toggles + platforms on pool membership.
      *
+     * @param  \Crossly\Model\Network\UpdateNetworkPoolRequest $update_network_pool_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateNetworkPoolAsync()
+    public function updateNetworkPoolAsync($update_network_pool_request)
     {
-        return $this->updateNetworkPoolAsyncWithHttpInfo()
+        return $this->updateNetworkPoolAsyncWithHttpInfo($update_network_pool_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2270,14 +2273,15 @@ class NetworkApi
      *
      * Update per-action toggles + platforms on pool membership.
      *
+     * @param  \Crossly\Model\Network\UpdateNetworkPoolRequest $update_network_pool_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateNetworkPoolAsyncWithHttpInfo()
+    public function updateNetworkPoolAsyncWithHttpInfo($update_network_pool_request)
     {
         $returnType = '\Crossly\Model\Common\OkResponse';
-        $request = $this->updateNetworkPoolRequest();
+        $request = $this->updateNetworkPoolRequest($update_network_pool_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2315,12 +2319,19 @@ class NetworkApi
     /**
      * Create request for operation 'updateNetworkPool'
      *
+     * @param  \Crossly\Model\Network\UpdateNetworkPoolRequest $update_network_pool_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateNetworkPoolRequest()
+    public function updateNetworkPoolRequest($update_network_pool_request)
     {
+        // verify the required parameter 'update_network_pool_request' is set
+        if ($update_network_pool_request === null || (is_array($update_network_pool_request) && count($update_network_pool_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_network_pool_request when calling updateNetworkPool'
+            );
+        }
 
         $resourcePath = '/v1/network/pool';
         $formParams = [];
@@ -2340,12 +2351,18 @@ class NetworkApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_network_pool_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_network_pool_request));
+            } else {
+                $httpBody = $update_network_pool_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

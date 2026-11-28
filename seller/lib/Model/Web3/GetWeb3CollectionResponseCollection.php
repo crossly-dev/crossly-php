@@ -63,11 +63,12 @@ class GetWeb3CollectionResponseCollection implements ModelInterface, ArrayAccess
         'symbol' => 'string',
         'name' => 'string',
         'description' => 'string',
-        'category' => 'string',
         'slug' => 'string',
+        'category' => 'string',
         'image_url' => 'string',
         'verified' => 'bool',
         'hidden_at' => '\DateTime',
+        'discord' => 'string',
         'refreshed_at' => '\DateTime',
         'external_url' => 'string',
         'chain' => 'string',
@@ -78,7 +79,6 @@ class GetWeb3CollectionResponseCollection implements ModelInterface, ArrayAccess
         'first_seen_at' => '\DateTime',
         'banner_url' => 'string',
         'twitter' => 'string',
-        'discord' => 'string',
         'deployed_block' => 'float',
         'collectors' => 'float',
         'indexed_at' => '\DateTime',
@@ -103,11 +103,12 @@ class GetWeb3CollectionResponseCollection implements ModelInterface, ArrayAccess
         'symbol' => null,
         'name' => null,
         'description' => null,
-        'category' => null,
         'slug' => null,
+        'category' => null,
         'image_url' => null,
         'verified' => null,
         'hidden_at' => 'date-time',
+        'discord' => null,
         'refreshed_at' => 'date-time',
         'external_url' => null,
         'chain' => null,
@@ -118,7 +119,6 @@ class GetWeb3CollectionResponseCollection implements ModelInterface, ArrayAccess
         'first_seen_at' => 'date-time',
         'banner_url' => null,
         'twitter' => null,
-        'discord' => null,
         'deployed_block' => null,
         'collectors' => null,
         'indexed_at' => 'date-time',
@@ -162,11 +162,12 @@ class GetWeb3CollectionResponseCollection implements ModelInterface, ArrayAccess
         'symbol' => 'symbol',
         'name' => 'name',
         'description' => 'description',
-        'category' => 'category',
         'slug' => 'slug',
+        'category' => 'category',
         'image_url' => 'imageUrl',
         'verified' => 'verified',
         'hidden_at' => 'hiddenAt',
+        'discord' => 'discord',
         'refreshed_at' => 'refreshedAt',
         'external_url' => 'externalUrl',
         'chain' => 'chain',
@@ -177,7 +178,6 @@ class GetWeb3CollectionResponseCollection implements ModelInterface, ArrayAccess
         'first_seen_at' => 'firstSeenAt',
         'banner_url' => 'bannerUrl',
         'twitter' => 'twitter',
-        'discord' => 'discord',
         'deployed_block' => 'deployedBlock',
         'collectors' => 'collectors',
         'indexed_at' => 'indexedAt',
@@ -200,11 +200,12 @@ class GetWeb3CollectionResponseCollection implements ModelInterface, ArrayAccess
         'symbol' => 'setSymbol',
         'name' => 'setName',
         'description' => 'setDescription',
-        'category' => 'setCategory',
         'slug' => 'setSlug',
+        'category' => 'setCategory',
         'image_url' => 'setImageUrl',
         'verified' => 'setVerified',
         'hidden_at' => 'setHiddenAt',
+        'discord' => 'setDiscord',
         'refreshed_at' => 'setRefreshedAt',
         'external_url' => 'setExternalUrl',
         'chain' => 'setChain',
@@ -215,7 +216,6 @@ class GetWeb3CollectionResponseCollection implements ModelInterface, ArrayAccess
         'first_seen_at' => 'setFirstSeenAt',
         'banner_url' => 'setBannerUrl',
         'twitter' => 'setTwitter',
-        'discord' => 'setDiscord',
         'deployed_block' => 'setDeployedBlock',
         'collectors' => 'setCollectors',
         'indexed_at' => 'setIndexedAt',
@@ -238,11 +238,12 @@ class GetWeb3CollectionResponseCollection implements ModelInterface, ArrayAccess
         'symbol' => 'getSymbol',
         'name' => 'getName',
         'description' => 'getDescription',
-        'category' => 'getCategory',
         'slug' => 'getSlug',
+        'category' => 'getCategory',
         'image_url' => 'getImageUrl',
         'verified' => 'getVerified',
         'hidden_at' => 'getHiddenAt',
+        'discord' => 'getDiscord',
         'refreshed_at' => 'getRefreshedAt',
         'external_url' => 'getExternalUrl',
         'chain' => 'getChain',
@@ -253,7 +254,6 @@ class GetWeb3CollectionResponseCollection implements ModelInterface, ArrayAccess
         'first_seen_at' => 'getFirstSeenAt',
         'banner_url' => 'getBannerUrl',
         'twitter' => 'getTwitter',
-        'discord' => 'getDiscord',
         'deployed_block' => 'getDeployedBlock',
         'collectors' => 'getCollectors',
         'indexed_at' => 'getIndexedAt',
@@ -327,11 +327,12 @@ class GetWeb3CollectionResponseCollection implements ModelInterface, ArrayAccess
         $this->container['symbol'] = $data['symbol'] ?? null;
         $this->container['name'] = $data['name'] ?? null;
         $this->container['description'] = $data['description'] ?? null;
-        $this->container['category'] = $data['category'] ?? null;
         $this->container['slug'] = $data['slug'] ?? null;
+        $this->container['category'] = $data['category'] ?? null;
         $this->container['image_url'] = $data['image_url'] ?? null;
         $this->container['verified'] = $data['verified'] ?? null;
         $this->container['hidden_at'] = $data['hidden_at'] ?? null;
+        $this->container['discord'] = $data['discord'] ?? null;
         $this->container['refreshed_at'] = $data['refreshed_at'] ?? null;
         $this->container['external_url'] = $data['external_url'] ?? null;
         $this->container['chain'] = $data['chain'] ?? null;
@@ -342,7 +343,6 @@ class GetWeb3CollectionResponseCollection implements ModelInterface, ArrayAccess
         $this->container['first_seen_at'] = $data['first_seen_at'] ?? null;
         $this->container['banner_url'] = $data['banner_url'] ?? null;
         $this->container['twitter'] = $data['twitter'] ?? null;
-        $this->container['discord'] = $data['discord'] ?? null;
         $this->container['deployed_block'] = $data['deployed_block'] ?? null;
         $this->container['collectors'] = $data['collectors'] ?? null;
         $this->container['indexed_at'] = $data['indexed_at'] ?? null;
@@ -471,30 +471,6 @@ class GetWeb3CollectionResponseCollection implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets category
-     *
-     * @return string|null
-     */
-    public function getCategory()
-    {
-        return $this->container['category'];
-    }
-
-    /**
-     * Sets category
-     *
-     * @param string|null $category category
-     *
-     * @return self
-     */
-    public function setCategory($category)
-    {
-        $this->container['category'] = $category;
-
-        return $this;
-    }
-
-    /**
      * Gets slug
      *
      * @return string|null
@@ -514,6 +490,30 @@ class GetWeb3CollectionResponseCollection implements ModelInterface, ArrayAccess
     public function setSlug($slug)
     {
         $this->container['slug'] = $slug;
+
+        return $this;
+    }
+
+    /**
+     * Gets category
+     *
+     * @return string|null
+     */
+    public function getCategory()
+    {
+        return $this->container['category'];
+    }
+
+    /**
+     * Sets category
+     *
+     * @param string|null $category category
+     *
+     * @return self
+     */
+    public function setCategory($category)
+    {
+        $this->container['category'] = $category;
 
         return $this;
     }
@@ -586,6 +586,30 @@ class GetWeb3CollectionResponseCollection implements ModelInterface, ArrayAccess
     public function setHiddenAt($hidden_at)
     {
         $this->container['hidden_at'] = $hidden_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets discord
+     *
+     * @return string|null
+     */
+    public function getDiscord()
+    {
+        return $this->container['discord'];
+    }
+
+    /**
+     * Sets discord
+     *
+     * @param string|null $discord discord
+     *
+     * @return self
+     */
+    public function setDiscord($discord)
+    {
+        $this->container['discord'] = $discord;
 
         return $this;
     }
@@ -826,30 +850,6 @@ class GetWeb3CollectionResponseCollection implements ModelInterface, ArrayAccess
     public function setTwitter($twitter)
     {
         $this->container['twitter'] = $twitter;
-
-        return $this;
-    }
-
-    /**
-     * Gets discord
-     *
-     * @return string|null
-     */
-    public function getDiscord()
-    {
-        return $this->container['discord'];
-    }
-
-    /**
-     * Sets discord
-     *
-     * @param string|null $discord discord
-     *
-     * @return self
-     */
-    public function setDiscord($discord)
-    {
-        $this->container['discord'] = $discord;
 
         return $this;
     }

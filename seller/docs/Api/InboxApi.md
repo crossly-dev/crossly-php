@@ -32,7 +32,7 @@ Method | HTTP request | Description
 ## `createInboxAiSuggest()`
 
 ```php
-createInboxAiSuggest(): \Crossly\Model\Inbox\CreateInboxAiSuggestResponse
+createInboxAiSuggest($create_inbox_ai_suggest_request): \Crossly\Model\Inbox\CreateInboxAiSuggestResponse
 ```
 
 AI reply suggestion for a conversation.
@@ -54,9 +54,10 @@ $apiInstance = new Crossly\Api\InboxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_inbox_ai_suggest_request = new \Crossly\Model\Inbox\CreateInboxAiSuggestRequest(); // \Crossly\Model\Inbox\CreateInboxAiSuggestRequest
 
 try {
-    $result = $apiInstance->createInboxAiSuggest();
+    $result = $apiInstance->createInboxAiSuggest($create_inbox_ai_suggest_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InboxApi->createInboxAiSuggest: ', $e->getMessage(), PHP_EOL;
@@ -65,7 +66,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inbox_ai_suggest_request** | **\Crossly\Model\Inbox\CreateInboxAiSuggestRequest**|  |
 
 ### Return type
 
@@ -77,7 +80,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -86,7 +89,7 @@ This endpoint does not need any parameter.
 ## `createInboxCannedResponse()`
 
 ```php
-createInboxCannedResponse(): \Crossly\Model\Inbox\CreateInboxCannedResponseResponse
+createInboxCannedResponse($create_inbox_canned_response_request): \Crossly\Model\Inbox\CreateInboxCannedResponseResponse
 ```
 
 Create a canned response (added to the end of the list).
@@ -108,9 +111,10 @@ $apiInstance = new Crossly\Api\InboxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_inbox_canned_response_request = new \Crossly\Model\Inbox\CreateInboxCannedResponseRequest(); // \Crossly\Model\Inbox\CreateInboxCannedResponseRequest
 
 try {
-    $result = $apiInstance->createInboxCannedResponse();
+    $result = $apiInstance->createInboxCannedResponse($create_inbox_canned_response_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InboxApi->createInboxCannedResponse: ', $e->getMessage(), PHP_EOL;
@@ -119,7 +123,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inbox_canned_response_request** | **\Crossly\Model\Inbox\CreateInboxCannedResponseRequest**|  |
 
 ### Return type
 
@@ -131,7 +137,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -140,7 +146,7 @@ This endpoint does not need any parameter.
 ## `createInboxConversationBulk()`
 
 ```php
-createInboxConversationBulk(): \Crossly\Model\Inbox\CreateInboxConversationBulkResponse
+createInboxConversationBulk($create_inbox_conversation_bulk_request): \Crossly\Model\Inbox\CreateInboxConversationBulkResponse
 ```
 
 Bulk mark read / mark unread / soft-delete conversations.
@@ -162,9 +168,10 @@ $apiInstance = new Crossly\Api\InboxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_inbox_conversation_bulk_request = new \Crossly\Model\Inbox\CreateInboxConversationBulkRequest(); // \Crossly\Model\Inbox\CreateInboxConversationBulkRequest
 
 try {
-    $result = $apiInstance->createInboxConversationBulk();
+    $result = $apiInstance->createInboxConversationBulk($create_inbox_conversation_bulk_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InboxApi->createInboxConversationBulk: ', $e->getMessage(), PHP_EOL;
@@ -173,7 +180,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inbox_conversation_bulk_request** | **\Crossly\Model\Inbox\CreateInboxConversationBulkRequest**|  |
 
 ### Return type
 
@@ -185,7 +194,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -194,7 +203,7 @@ This endpoint does not need any parameter.
 ## `createInboxConversationBulkAiRespond()`
 
 ```php
-createInboxConversationBulkAiRespond(): \Crossly\Model\Inbox\CreateInboxConversationBulkAiRespondResponse
+createInboxConversationBulkAiRespond($create_inbox_conversation_bulk_ai_respond_request): \Crossly\Model\Inbox\CreateInboxConversationBulkAiRespondResponse
 ```
 
 AI reply suggestion for multiple conversations — draft or send.
@@ -216,9 +225,10 @@ $apiInstance = new Crossly\Api\InboxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_inbox_conversation_bulk_ai_respond_request = new \Crossly\Model\Inbox\CreateInboxConversationBulkAiRespondRequest(); // \Crossly\Model\Inbox\CreateInboxConversationBulkAiRespondRequest
 
 try {
-    $result = $apiInstance->createInboxConversationBulkAiRespond();
+    $result = $apiInstance->createInboxConversationBulkAiRespond($create_inbox_conversation_bulk_ai_respond_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InboxApi->createInboxConversationBulkAiRespond: ', $e->getMessage(), PHP_EOL;
@@ -227,7 +237,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inbox_conversation_bulk_ai_respond_request** | **\Crossly\Model\Inbox\CreateInboxConversationBulkAiRespondRequest**|  |
 
 ### Return type
 
@@ -239,7 +251,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -248,7 +260,7 @@ This endpoint does not need any parameter.
 ## `createInboxConversationOfferAction()`
 
 ```php
-createInboxConversationOfferAction($id): \Crossly\Model\Inbox\UpdateInboxConversationResponse
+createInboxConversationOfferAction($id, $create_inbox_conversation_offer_action_request): \Crossly\Model\Inbox\UpdateInboxConversationResponse
 ```
 
 Accept / counter / decline an active offer on a conversation.
@@ -271,9 +283,10 @@ $apiInstance = new Crossly\Api\InboxApi(
     $config
 );
 $id = 'id_example'; // string
+$create_inbox_conversation_offer_action_request = new \Crossly\Model\Inbox\CreateInboxConversationOfferActionRequest(); // \Crossly\Model\Inbox\CreateInboxConversationOfferActionRequest
 
 try {
-    $result = $apiInstance->createInboxConversationOfferAction($id);
+    $result = $apiInstance->createInboxConversationOfferAction($id, $create_inbox_conversation_offer_action_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InboxApi->createInboxConversationOfferAction: ', $e->getMessage(), PHP_EOL;
@@ -285,6 +298,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_inbox_conversation_offer_action_request** | **\Crossly\Model\Inbox\CreateInboxConversationOfferActionRequest**|  |
 
 ### Return type
 
@@ -296,7 +310,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -362,7 +376,7 @@ Name | Type | Description  | Notes
 ## `createInboxOffer()`
 
 ```php
-createInboxOffer($id): \Crossly\Model\Inbox\CreateInboxOfferResponse
+createInboxOffer($id, $create_inbox_offer_request): \Crossly\Model\Inbox\CreateInboxOfferResponse
 ```
 
 Accept, counter, or decline an offer on a conversation.
@@ -385,9 +399,10 @@ $apiInstance = new Crossly\Api\InboxApi(
     $config
 );
 $id = 'id_example'; // string
+$create_inbox_offer_request = new \Crossly\Model\Inbox\CreateInboxOfferRequest(); // \Crossly\Model\Inbox\CreateInboxOfferRequest
 
 try {
-    $result = $apiInstance->createInboxOffer($id);
+    $result = $apiInstance->createInboxOffer($id, $create_inbox_offer_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InboxApi->createInboxOffer: ', $e->getMessage(), PHP_EOL;
@@ -399,6 +414,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_inbox_offer_request** | **\Crossly\Model\Inbox\CreateInboxOfferRequest**|  |
 
 ### Return type
 
@@ -410,7 +426,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -419,7 +435,7 @@ Name | Type | Description  | Notes
 ## `createInboxReply()`
 
 ```php
-createInboxReply($id): \Crossly\Model\Inbox\CreateInboxReplyResponse
+createInboxReply($id, $body_request): \Crossly\Model\Inbox\CreateInboxReplyResponse
 ```
 
 Send a reply to a conversation thread.
@@ -442,9 +458,10 @@ $apiInstance = new Crossly\Api\InboxApi(
     $config
 );
 $id = 'id_example'; // string
+$body_request = new \Crossly\Model\Common\BodyRequest(); // \Crossly\Model\Common\BodyRequest
 
 try {
-    $result = $apiInstance->createInboxReply($id);
+    $result = $apiInstance->createInboxReply($id, $body_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InboxApi->createInboxReply: ', $e->getMessage(), PHP_EOL;
@@ -456,6 +473,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **body_request** | **\Crossly\Model\Common\BodyRequest**|  |
 
 ### Return type
 
@@ -467,7 +485,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -535,7 +553,7 @@ Name | Type | Description  | Notes
 ## `createVideoRequestAnswer()`
 
 ```php
-createVideoRequestAnswer($id): \Crossly\Model\Video\CreateVideoRequestAnswerResponse
+createVideoRequestAnswer($id, $create_video_request_answer_request): \Crossly\Model\Video\CreateVideoRequestAnswerResponse
 ```
 
 Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.
@@ -558,9 +576,10 @@ $apiInstance = new Crossly\Api\InboxApi(
     $config
 );
 $id = 'id_example'; // string
+$create_video_request_answer_request = new \Crossly\Model\Video\CreateVideoRequestAnswerRequest(); // \Crossly\Model\Video\CreateVideoRequestAnswerRequest
 
 try {
-    $result = $apiInstance->createVideoRequestAnswer($id);
+    $result = $apiInstance->createVideoRequestAnswer($id, $create_video_request_answer_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InboxApi->createVideoRequestAnswer: ', $e->getMessage(), PHP_EOL;
@@ -572,6 +591,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_video_request_answer_request** | **\Crossly\Model\Video\CreateVideoRequestAnswerRequest**|  |
 
 ### Return type
 
@@ -583,7 +603,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -592,7 +612,7 @@ Name | Type | Description  | Notes
 ## `createVideoRequestDecline()`
 
 ```php
-createVideoRequestDecline($id): \Crossly\Model\Video\CreateVideoRequestAnswerResponse
+createVideoRequestDecline($id, $create_video_request_decline_request): \Crossly\Model\Video\CreateVideoRequestAnswerResponse
 ```
 
 Decline a video request, with an optional note to the buyer.
@@ -615,9 +635,10 @@ $apiInstance = new Crossly\Api\InboxApi(
     $config
 );
 $id = 'id_example'; // string
+$create_video_request_decline_request = new \Crossly\Model\Video\CreateVideoRequestDeclineRequest(); // \Crossly\Model\Video\CreateVideoRequestDeclineRequest
 
 try {
-    $result = $apiInstance->createVideoRequestDecline($id);
+    $result = $apiInstance->createVideoRequestDecline($id, $create_video_request_decline_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InboxApi->createVideoRequestDecline: ', $e->getMessage(), PHP_EOL;
@@ -629,6 +650,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_video_request_decline_request** | **\Crossly\Model\Video\CreateVideoRequestDeclineRequest**|  | [optional]
 
 ### Return type
 
@@ -640,7 +662,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -649,7 +671,7 @@ Name | Type | Description  | Notes
 ## `createVideoRequestUploadUrl()`
 
 ```php
-createVideoRequestUploadUrl(): \Crossly\Model\Video\CreateVideoRequestUploadUrlResponse
+createVideoRequestUploadUrl($create_funding_invoice_file_request): \Crossly\Model\Video\CreateVideoRequestUploadUrlResponse
 ```
 
 A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
@@ -671,9 +693,10 @@ $apiInstance = new Crossly\Api\InboxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_funding_invoice_file_request = new \Crossly\Model\Funding\CreateFundingInvoiceFileRequest(); // \Crossly\Model\Funding\CreateFundingInvoiceFileRequest
 
 try {
-    $result = $apiInstance->createVideoRequestUploadUrl();
+    $result = $apiInstance->createVideoRequestUploadUrl($create_funding_invoice_file_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InboxApi->createVideoRequestUploadUrl: ', $e->getMessage(), PHP_EOL;
@@ -682,7 +705,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_invoice_file_request** | **\Crossly\Model\Funding\CreateFundingInvoiceFileRequest**|  |
 
 ### Return type
 
@@ -694,7 +719,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1096,7 +1121,7 @@ Name | Type | Description  | Notes
 ## `listVideoRequests()`
 
 ```php
-listVideoRequests(): \Crossly\Model\Video\ListVideoRequestsResponse
+listVideoRequests($status): \Crossly\Model\Video\ListVideoRequestsResponse
 ```
 
 Buyers asking for a video of your items. status: open (default), answered, declined or all.
@@ -1118,9 +1143,10 @@ $apiInstance = new Crossly\Api\InboxApi(
     new GuzzleHttp\Client(),
     $config
 );
+$status = 'status_example'; // string
 
 try {
-    $result = $apiInstance->listVideoRequests();
+    $result = $apiInstance->listVideoRequests($status);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InboxApi->listVideoRequests: ', $e->getMessage(), PHP_EOL;
@@ -1129,7 +1155,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string**|  | [optional]
 
 ### Return type
 
@@ -1150,7 +1178,7 @@ This endpoint does not need any parameter.
 ## `updateInboxCannedResponse()`
 
 ```php
-updateInboxCannedResponse($id): \Crossly\Model\Inbox\CreateInboxCannedResponseResponse
+updateInboxCannedResponse($id, $update_inbox_canned_response_request): \Crossly\Model\Inbox\CreateInboxCannedResponseResponse
 ```
 
 Update a canned response.
@@ -1173,9 +1201,10 @@ $apiInstance = new Crossly\Api\InboxApi(
     $config
 );
 $id = 'id_example'; // string
+$update_inbox_canned_response_request = new \Crossly\Model\Inbox\UpdateInboxCannedResponseRequest(); // \Crossly\Model\Inbox\UpdateInboxCannedResponseRequest
 
 try {
-    $result = $apiInstance->updateInboxCannedResponse($id);
+    $result = $apiInstance->updateInboxCannedResponse($id, $update_inbox_canned_response_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InboxApi->updateInboxCannedResponse: ', $e->getMessage(), PHP_EOL;
@@ -1187,6 +1216,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_inbox_canned_response_request** | **\Crossly\Model\Inbox\UpdateInboxCannedResponseRequest**|  |
 
 ### Return type
 
@@ -1198,7 +1228,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1266,7 +1296,7 @@ Name | Type | Description  | Notes
 ## `updateInboxConversation()`
 
 ```php
-updateInboxConversation($id): \Crossly\Model\Inbox\UpdateInboxConversationResponse
+updateInboxConversation($id, $update_inbox_conversation_request): \Crossly\Model\Inbox\UpdateInboxConversationResponse
 ```
 
 Mark read / change status / close conversation.
@@ -1289,9 +1319,10 @@ $apiInstance = new Crossly\Api\InboxApi(
     $config
 );
 $id = 'id_example'; // string
+$update_inbox_conversation_request = new \Crossly\Model\Inbox\UpdateInboxConversationRequest(); // \Crossly\Model\Inbox\UpdateInboxConversationRequest
 
 try {
-    $result = $apiInstance->updateInboxConversation($id);
+    $result = $apiInstance->updateInboxConversation($id, $update_inbox_conversation_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InboxApi->updateInboxConversation: ', $e->getMessage(), PHP_EOL;
@@ -1303,6 +1334,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_inbox_conversation_request** | **\Crossly\Model\Inbox\UpdateInboxConversationRequest**|  |
 
 ### Return type
 
@@ -1314,7 +1346,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

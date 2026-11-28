@@ -288,10 +288,10 @@ class CreateInboxSendOfferResponseMessage implements ModelInterface, ArrayAccess
         return self::$openAPIModelName;
     }
 
+    const OFFER_STATUS_EXPIRED = 'expired';
     const OFFER_STATUS_PENDING = 'pending';
     const OFFER_STATUS_ACCEPTED = 'accepted';
     const OFFER_STATUS_DECLINED = 'declined';
-    const OFFER_STATUS_EXPIRED = 'expired';
     const OFFER_STATUS_VOIDED = 'voided';
     const DELIVERY_STATUS_SENDING = 'sending';
     const DELIVERY_STATUS_SENT = 'sent';
@@ -306,10 +306,10 @@ class CreateInboxSendOfferResponseMessage implements ModelInterface, ArrayAccess
     public function getOfferStatusAllowableValues()
     {
         return [
+            self::OFFER_STATUS_EXPIRED,
             self::OFFER_STATUS_PENDING,
             self::OFFER_STATUS_ACCEPTED,
             self::OFFER_STATUS_DECLINED,
-            self::OFFER_STATUS_EXPIRED,
             self::OFFER_STATUS_VOIDED,
         ];
     }

@@ -1702,14 +1702,15 @@ class SourceSyncApi
      * Update a store&#39;s source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
      *
      * @param  string $platform platform (required)
+     * @param  \Crossly\Model\Source\UpdateSourceSyncRequest $update_source_sync_request update_source_sync_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Source\ListSourceSyncItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateSourceSync($platform)
+    public function updateSourceSync($platform, $update_source_sync_request = null)
     {
-        list($response) = $this->updateSourceSyncWithHttpInfo($platform);
+        list($response) = $this->updateSourceSyncWithHttpInfo($platform, $update_source_sync_request);
         return $response;
     }
 
@@ -1719,14 +1720,15 @@ class SourceSyncApi
      * Update a store&#39;s source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
      *
      * @param  string $platform (required)
+     * @param  \Crossly\Model\Source\UpdateSourceSyncRequest $update_source_sync_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Source\ListSourceSyncItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateSourceSyncWithHttpInfo($platform)
+    public function updateSourceSyncWithHttpInfo($platform, $update_source_sync_request = null)
     {
-        $request = $this->updateSourceSyncRequest($platform);
+        $request = $this->updateSourceSyncRequest($platform, $update_source_sync_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1932,13 +1934,14 @@ class SourceSyncApi
      * Update a store&#39;s source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
      *
      * @param  string $platform (required)
+     * @param  \Crossly\Model\Source\UpdateSourceSyncRequest $update_source_sync_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSourceSyncAsync($platform)
+    public function updateSourceSyncAsync($platform, $update_source_sync_request = null)
     {
-        return $this->updateSourceSyncAsyncWithHttpInfo($platform)
+        return $this->updateSourceSyncAsyncWithHttpInfo($platform, $update_source_sync_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1952,14 +1955,15 @@ class SourceSyncApi
      * Update a store&#39;s source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
      *
      * @param  string $platform (required)
+     * @param  \Crossly\Model\Source\UpdateSourceSyncRequest $update_source_sync_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateSourceSyncAsyncWithHttpInfo($platform)
+    public function updateSourceSyncAsyncWithHttpInfo($platform, $update_source_sync_request = null)
     {
         $returnType = '\Crossly\Model\Source\ListSourceSyncItem';
-        $request = $this->updateSourceSyncRequest($platform);
+        $request = $this->updateSourceSyncRequest($platform, $update_source_sync_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1998,11 +2002,12 @@ class SourceSyncApi
      * Create request for operation 'updateSourceSync'
      *
      * @param  string $platform (required)
+     * @param  \Crossly\Model\Source\UpdateSourceSyncRequest $update_source_sync_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateSourceSyncRequest($platform)
+    public function updateSourceSyncRequest($platform, $update_source_sync_request = null)
     {
         // verify the required parameter 'platform' is set
         if ($platform === null || (is_array($platform) && count($platform) === 0)) {
@@ -2037,12 +2042,18 @@ class SourceSyncApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_source_sync_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_source_sync_request));
+            } else {
+                $httpBody = $update_source_sync_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

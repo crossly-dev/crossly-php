@@ -497,14 +497,15 @@ class WorldsMoneyApi
      * Declare a drop table for a paid random item: cosmetic or in-experience outcomes only. Crossly pre-simulates and hashes it.
      *
      * @param  string $experience_id experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceDropTableRequest $create_world_experience_drop_table_request create_world_experience_drop_table_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldExperienceDropTableResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldExperienceDropTable($experience_id)
+    public function createWorldExperienceDropTable($experience_id, $create_world_experience_drop_table_request = null)
     {
-        list($response) = $this->createWorldExperienceDropTableWithHttpInfo($experience_id);
+        list($response) = $this->createWorldExperienceDropTableWithHttpInfo($experience_id, $create_world_experience_drop_table_request);
         return $response;
     }
 
@@ -514,14 +515,15 @@ class WorldsMoneyApi
      * Declare a drop table for a paid random item: cosmetic or in-experience outcomes only. Crossly pre-simulates and hashes it.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceDropTableRequest $create_world_experience_drop_table_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldExperienceDropTableResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldExperienceDropTableWithHttpInfo($experience_id)
+    public function createWorldExperienceDropTableWithHttpInfo($experience_id, $create_world_experience_drop_table_request = null)
     {
-        $request = $this->createWorldExperienceDropTableRequest($experience_id);
+        $request = $this->createWorldExperienceDropTableRequest($experience_id, $create_world_experience_drop_table_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -727,13 +729,14 @@ class WorldsMoneyApi
      * Declare a drop table for a paid random item: cosmetic or in-experience outcomes only. Crossly pre-simulates and hashes it.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceDropTableRequest $create_world_experience_drop_table_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperienceDropTableAsync($experience_id)
+    public function createWorldExperienceDropTableAsync($experience_id, $create_world_experience_drop_table_request = null)
     {
-        return $this->createWorldExperienceDropTableAsyncWithHttpInfo($experience_id)
+        return $this->createWorldExperienceDropTableAsyncWithHttpInfo($experience_id, $create_world_experience_drop_table_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -747,14 +750,15 @@ class WorldsMoneyApi
      * Declare a drop table for a paid random item: cosmetic or in-experience outcomes only. Crossly pre-simulates and hashes it.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceDropTableRequest $create_world_experience_drop_table_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperienceDropTableAsyncWithHttpInfo($experience_id)
+    public function createWorldExperienceDropTableAsyncWithHttpInfo($experience_id, $create_world_experience_drop_table_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldExperienceDropTableResponse';
-        $request = $this->createWorldExperienceDropTableRequest($experience_id);
+        $request = $this->createWorldExperienceDropTableRequest($experience_id, $create_world_experience_drop_table_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -793,11 +797,12 @@ class WorldsMoneyApi
      * Create request for operation 'createWorldExperienceDropTable'
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceDropTableRequest $create_world_experience_drop_table_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldExperienceDropTableRequest($experience_id)
+    public function createWorldExperienceDropTableRequest($experience_id, $create_world_experience_drop_table_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -832,12 +837,18 @@ class WorldsMoneyApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_experience_drop_table_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_experience_drop_table_request));
+            } else {
+                $httpBody = $create_world_experience_drop_table_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -892,14 +903,15 @@ class WorldsMoneyApi
      * Create a product: price 50-100,000 cents (a private server may be free), optional per-country prices. Paid random items need an approved drop table and are never tradeable.
      *
      * @param  string $experience_id experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceProductRequest $create_world_experience_product_request create_world_experience_product_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WorldExperienceProductResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldExperienceProduct($experience_id)
+    public function createWorldExperienceProduct($experience_id, $create_world_experience_product_request = null)
     {
-        list($response) = $this->createWorldExperienceProductWithHttpInfo($experience_id);
+        list($response) = $this->createWorldExperienceProductWithHttpInfo($experience_id, $create_world_experience_product_request);
         return $response;
     }
 
@@ -909,14 +921,15 @@ class WorldsMoneyApi
      * Create a product: price 50-100,000 cents (a private server may be free), optional per-country prices. Paid random items need an approved drop table and are never tradeable.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceProductRequest $create_world_experience_product_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WorldExperienceProductResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldExperienceProductWithHttpInfo($experience_id)
+    public function createWorldExperienceProductWithHttpInfo($experience_id, $create_world_experience_product_request = null)
     {
-        $request = $this->createWorldExperienceProductRequest($experience_id);
+        $request = $this->createWorldExperienceProductRequest($experience_id, $create_world_experience_product_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1122,13 +1135,14 @@ class WorldsMoneyApi
      * Create a product: price 50-100,000 cents (a private server may be free), optional per-country prices. Paid random items need an approved drop table and are never tradeable.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceProductRequest $create_world_experience_product_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperienceProductAsync($experience_id)
+    public function createWorldExperienceProductAsync($experience_id, $create_world_experience_product_request = null)
     {
-        return $this->createWorldExperienceProductAsyncWithHttpInfo($experience_id)
+        return $this->createWorldExperienceProductAsyncWithHttpInfo($experience_id, $create_world_experience_product_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1142,14 +1156,15 @@ class WorldsMoneyApi
      * Create a product: price 50-100,000 cents (a private server may be free), optional per-country prices. Paid random items need an approved drop table and are never tradeable.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceProductRequest $create_world_experience_product_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperienceProductAsyncWithHttpInfo($experience_id)
+    public function createWorldExperienceProductAsyncWithHttpInfo($experience_id, $create_world_experience_product_request = null)
     {
         $returnType = '\Crossly\Model\Common\WorldExperienceProductResponse';
-        $request = $this->createWorldExperienceProductRequest($experience_id);
+        $request = $this->createWorldExperienceProductRequest($experience_id, $create_world_experience_product_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1188,11 +1203,12 @@ class WorldsMoneyApi
      * Create request for operation 'createWorldExperienceProduct'
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperienceProductRequest $create_world_experience_product_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldExperienceProductRequest($experience_id)
+    public function createWorldExperienceProductRequest($experience_id, $create_world_experience_product_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -1227,12 +1243,18 @@ class WorldsMoneyApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_experience_product_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_experience_product_request));
+            } else {
+                $httpBody = $create_world_experience_product_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1701,14 +1723,15 @@ class WorldsMoneyApi
      * Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPath: the player pays only in the Crossly checkout.
      *
      * @param  string $experience_id experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperiencePurchaseRequest $create_world_experience_purchase_request create_world_experience_purchase_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldExperiencePurchaseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorldExperiencePurchase($experience_id)
+    public function createWorldExperiencePurchase($experience_id, $create_world_experience_purchase_request = null)
     {
-        list($response) = $this->createWorldExperiencePurchaseWithHttpInfo($experience_id);
+        list($response) = $this->createWorldExperiencePurchaseWithHttpInfo($experience_id, $create_world_experience_purchase_request);
         return $response;
     }
 
@@ -1718,14 +1741,15 @@ class WorldsMoneyApi
      * Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPath: the player pays only in the Crossly checkout.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperiencePurchaseRequest $create_world_experience_purchase_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldExperiencePurchaseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorldExperiencePurchaseWithHttpInfo($experience_id)
+    public function createWorldExperiencePurchaseWithHttpInfo($experience_id, $create_world_experience_purchase_request = null)
     {
-        $request = $this->createWorldExperiencePurchaseRequest($experience_id);
+        $request = $this->createWorldExperiencePurchaseRequest($experience_id, $create_world_experience_purchase_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1931,13 +1955,14 @@ class WorldsMoneyApi
      * Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPath: the player pays only in the Crossly checkout.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperiencePurchaseRequest $create_world_experience_purchase_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperiencePurchaseAsync($experience_id)
+    public function createWorldExperiencePurchaseAsync($experience_id, $create_world_experience_purchase_request = null)
     {
-        return $this->createWorldExperiencePurchaseAsyncWithHttpInfo($experience_id)
+        return $this->createWorldExperiencePurchaseAsyncWithHttpInfo($experience_id, $create_world_experience_purchase_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1951,14 +1976,15 @@ class WorldsMoneyApi
      * Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPath: the player pays only in the Crossly checkout.
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperiencePurchaseRequest $create_world_experience_purchase_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorldExperiencePurchaseAsyncWithHttpInfo($experience_id)
+    public function createWorldExperiencePurchaseAsyncWithHttpInfo($experience_id, $create_world_experience_purchase_request = null)
     {
         $returnType = '\Crossly\Model\World\CreateWorldExperiencePurchaseResponse';
-        $request = $this->createWorldExperiencePurchaseRequest($experience_id);
+        $request = $this->createWorldExperiencePurchaseRequest($experience_id, $create_world_experience_purchase_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1997,11 +2023,12 @@ class WorldsMoneyApi
      * Create request for operation 'createWorldExperiencePurchase'
      *
      * @param  string $experience_id (required)
+     * @param  \Crossly\Model\World\CreateWorldExperiencePurchaseRequest $create_world_experience_purchase_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorldExperiencePurchaseRequest($experience_id)
+    public function createWorldExperiencePurchaseRequest($experience_id, $create_world_experience_purchase_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -2036,12 +2063,18 @@ class WorldsMoneyApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_world_experience_purchase_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_world_experience_purchase_request));
+            } else {
+                $httpBody = $create_world_experience_purchase_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -6778,14 +6811,16 @@ class WorldsMoneyApi
      *
      * Your creator ledger, newest first: every earning and reversal. Cursor-paged.
      *
+     * @param  string $cursor cursor (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\ListWorldEarningLedgerResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWorldEarningLedger()
+    public function listWorldEarningLedger($cursor = null, $limit = null)
     {
-        list($response) = $this->listWorldEarningLedgerWithHttpInfo();
+        list($response) = $this->listWorldEarningLedgerWithHttpInfo($cursor, $limit);
         return $response;
     }
 
@@ -6794,14 +6829,16 @@ class WorldsMoneyApi
      *
      * Your creator ledger, newest first: every earning and reversal. Cursor-paged.
      *
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\ListWorldEarningLedgerResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWorldEarningLedgerWithHttpInfo()
+    public function listWorldEarningLedgerWithHttpInfo($cursor = null, $limit = null)
     {
-        $request = $this->listWorldEarningLedgerRequest();
+        $request = $this->listWorldEarningLedgerRequest($cursor, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7006,13 +7043,15 @@ class WorldsMoneyApi
      *
      * Your creator ledger, newest first: every earning and reversal. Cursor-paged.
      *
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldEarningLedgerAsync()
+    public function listWorldEarningLedgerAsync($cursor = null, $limit = null)
     {
-        return $this->listWorldEarningLedgerAsyncWithHttpInfo()
+        return $this->listWorldEarningLedgerAsyncWithHttpInfo($cursor, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7025,14 +7064,16 @@ class WorldsMoneyApi
      *
      * Your creator ledger, newest first: every earning and reversal. Cursor-paged.
      *
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldEarningLedgerAsyncWithHttpInfo()
+    public function listWorldEarningLedgerAsyncWithHttpInfo($cursor = null, $limit = null)
     {
         $returnType = '\Crossly\Model\World\ListWorldEarningLedgerResponse';
-        $request = $this->listWorldEarningLedgerRequest();
+        $request = $this->listWorldEarningLedgerRequest($cursor, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7070,11 +7111,13 @@ class WorldsMoneyApi
     /**
      * Create request for operation 'listWorldEarningLedger'
      *
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWorldEarningLedgerRequest()
+    public function listWorldEarningLedgerRequest($cursor = null, $limit = null)
     {
 
         $resourcePath = '/v1/worlds/earnings/ledger';
@@ -7084,6 +7127,28 @@ class WorldsMoneyApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($cursor !== null) {
+            if('form' === 'form' && is_array($cursor)) {
+                foreach($cursor as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['cursor'] = $cursor;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -8321,14 +8386,17 @@ class WorldsMoneyApi
      * Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted/refunded/revoked). Cursor-paged; ?since&#x3D;.
      *
      * @param  string $experience_id experience_id (required)
+     * @param  string $cursor cursor (optional)
+     * @param  float $limit limit (optional)
+     * @param  string $since since (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\ListWorldExperienceReceiptsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listWorldExperienceReceipts($experience_id)
+    public function listWorldExperienceReceipts($experience_id, $cursor = null, $limit = null, $since = null)
     {
-        list($response) = $this->listWorldExperienceReceiptsWithHttpInfo($experience_id);
+        list($response) = $this->listWorldExperienceReceiptsWithHttpInfo($experience_id, $cursor, $limit, $since);
         return $response;
     }
 
@@ -8338,14 +8406,17 @@ class WorldsMoneyApi
      * Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted/refunded/revoked). Cursor-paged; ?since&#x3D;.
      *
      * @param  string $experience_id (required)
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
+     * @param  string $since (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\ListWorldExperienceReceiptsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listWorldExperienceReceiptsWithHttpInfo($experience_id)
+    public function listWorldExperienceReceiptsWithHttpInfo($experience_id, $cursor = null, $limit = null, $since = null)
     {
-        $request = $this->listWorldExperienceReceiptsRequest($experience_id);
+        $request = $this->listWorldExperienceReceiptsRequest($experience_id, $cursor, $limit, $since);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8551,13 +8622,16 @@ class WorldsMoneyApi
      * Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted/refunded/revoked). Cursor-paged; ?since&#x3D;.
      *
      * @param  string $experience_id (required)
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
+     * @param  string $since (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldExperienceReceiptsAsync($experience_id)
+    public function listWorldExperienceReceiptsAsync($experience_id, $cursor = null, $limit = null, $since = null)
     {
-        return $this->listWorldExperienceReceiptsAsyncWithHttpInfo($experience_id)
+        return $this->listWorldExperienceReceiptsAsyncWithHttpInfo($experience_id, $cursor, $limit, $since)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8571,14 +8645,17 @@ class WorldsMoneyApi
      * Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted/refunded/revoked). Cursor-paged; ?since&#x3D;.
      *
      * @param  string $experience_id (required)
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
+     * @param  string $since (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listWorldExperienceReceiptsAsyncWithHttpInfo($experience_id)
+    public function listWorldExperienceReceiptsAsyncWithHttpInfo($experience_id, $cursor = null, $limit = null, $since = null)
     {
         $returnType = '\Crossly\Model\World\ListWorldExperienceReceiptsResponse';
-        $request = $this->listWorldExperienceReceiptsRequest($experience_id);
+        $request = $this->listWorldExperienceReceiptsRequest($experience_id, $cursor, $limit, $since);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8617,11 +8694,14 @@ class WorldsMoneyApi
      * Create request for operation 'listWorldExperienceReceipts'
      *
      * @param  string $experience_id (required)
+     * @param  string $cursor (optional)
+     * @param  float $limit (optional)
+     * @param  string $since (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listWorldExperienceReceiptsRequest($experience_id)
+    public function listWorldExperienceReceiptsRequest($experience_id, $cursor = null, $limit = null, $since = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -8637,6 +8717,39 @@ class WorldsMoneyApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($cursor !== null) {
+            if('form' === 'form' && is_array($cursor)) {
+                foreach($cursor as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['cursor'] = $cursor;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
+        // query params
+        if ($since !== null) {
+            if('form' === 'form' && is_array($since)) {
+                foreach($since as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['since'] = $since;
+            }
+        }
 
 
         // path params
@@ -9093,14 +9206,15 @@ class WorldsMoneyApi
      *
      * @param  string $experience_id experience_id (required)
      * @param  string $product_id product_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceProductRequest $update_world_experience_product_request update_world_experience_product_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WorldExperienceProductResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateWorldExperienceProduct($experience_id, $product_id)
+    public function updateWorldExperienceProduct($experience_id, $product_id, $update_world_experience_product_request = null)
     {
-        list($response) = $this->updateWorldExperienceProductWithHttpInfo($experience_id, $product_id);
+        list($response) = $this->updateWorldExperienceProductWithHttpInfo($experience_id, $product_id, $update_world_experience_product_request);
         return $response;
     }
 
@@ -9111,14 +9225,15 @@ class WorldsMoneyApi
      *
      * @param  string $experience_id (required)
      * @param  string $product_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceProductRequest $update_world_experience_product_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WorldExperienceProductResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateWorldExperienceProductWithHttpInfo($experience_id, $product_id)
+    public function updateWorldExperienceProductWithHttpInfo($experience_id, $product_id, $update_world_experience_product_request = null)
     {
-        $request = $this->updateWorldExperienceProductRequest($experience_id, $product_id);
+        $request = $this->updateWorldExperienceProductRequest($experience_id, $product_id, $update_world_experience_product_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9325,13 +9440,14 @@ class WorldsMoneyApi
      *
      * @param  string $experience_id (required)
      * @param  string $product_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceProductRequest $update_world_experience_product_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceProductAsync($experience_id, $product_id)
+    public function updateWorldExperienceProductAsync($experience_id, $product_id, $update_world_experience_product_request = null)
     {
-        return $this->updateWorldExperienceProductAsyncWithHttpInfo($experience_id, $product_id)
+        return $this->updateWorldExperienceProductAsyncWithHttpInfo($experience_id, $product_id, $update_world_experience_product_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9346,14 +9462,15 @@ class WorldsMoneyApi
      *
      * @param  string $experience_id (required)
      * @param  string $product_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceProductRequest $update_world_experience_product_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateWorldExperienceProductAsyncWithHttpInfo($experience_id, $product_id)
+    public function updateWorldExperienceProductAsyncWithHttpInfo($experience_id, $product_id, $update_world_experience_product_request = null)
     {
         $returnType = '\Crossly\Model\Common\WorldExperienceProductResponse';
-        $request = $this->updateWorldExperienceProductRequest($experience_id, $product_id);
+        $request = $this->updateWorldExperienceProductRequest($experience_id, $product_id, $update_world_experience_product_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9393,11 +9510,12 @@ class WorldsMoneyApi
      *
      * @param  string $experience_id (required)
      * @param  string $product_id (required)
+     * @param  \Crossly\Model\World\UpdateWorldExperienceProductRequest $update_world_experience_product_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateWorldExperienceProductRequest($experience_id, $product_id)
+    public function updateWorldExperienceProductRequest($experience_id, $product_id, $update_world_experience_product_request = null)
     {
         // verify the required parameter 'experience_id' is set
         if ($experience_id === null || (is_array($experience_id) && count($experience_id) === 0)) {
@@ -9446,12 +9564,18 @@ class WorldsMoneyApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_world_experience_product_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_world_experience_product_request));
+            } else {
+                $httpBody = $update_world_experience_product_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

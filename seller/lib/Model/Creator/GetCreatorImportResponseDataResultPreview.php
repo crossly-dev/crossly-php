@@ -193,6 +193,7 @@ class GetCreatorImportResponseDataResultPreview implements ModelInterface, Array
     const FORMAT_MODEL = 'model';
     const FORMAT_DECOR = 'decor';
     const FORMAT_INTERACTIVE = 'interactive';
+    const FORMAT_CARD_GAME = 'card_game';
 
     /**
      * Gets allowable values of the enum
@@ -207,6 +208,7 @@ class GetCreatorImportResponseDataResultPreview implements ModelInterface, Array
             self::FORMAT_MODEL,
             self::FORMAT_DECOR,
             self::FORMAT_INTERACTIVE,
+            self::FORMAT_CARD_GAME,
         ];
     }
 

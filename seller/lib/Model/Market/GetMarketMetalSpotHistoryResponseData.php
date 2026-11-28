@@ -177,9 +177,9 @@ class GetMarketMetalSpotHistoryResponseData implements ModelInterface, ArrayAcce
     const METAL_SILVER = 'silver';
     const METAL_PLATINUM = 'platinum';
     const METAL_PALLADIUM = 'palladium';
-    const RANGE__1D = '1d';
     const RANGE__7D = '7d';
     const RANGE__30D = '30d';
+    const RANGE__1D = '1d';
     const RANGE__1Y = '1y';
 
     /**
@@ -205,9 +205,9 @@ class GetMarketMetalSpotHistoryResponseData implements ModelInterface, ArrayAcce
     public function getRangeAllowableValues()
     {
         return [
-            self::RANGE__1D,
             self::RANGE__7D,
             self::RANGE__30D,
+            self::RANGE__1D,
             self::RANGE__1Y,
         ];
     }

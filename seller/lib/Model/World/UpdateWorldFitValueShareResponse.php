@@ -60,7 +60,7 @@ class UpdateWorldFitValueShareResponse implements ModelInterface, ArrayAccess, \
       * @var string[]
       */
     protected static $openAPITypes = [
-        'data' => '\Crossly\Model\World\UpdateWorldFitValueShareResponseData'
+        'data' => '\Crossly\Model\World\UpdateWorldFitValueShareRequest'
     ];
 
     /**
@@ -212,7 +212,7 @@ class UpdateWorldFitValueShareResponse implements ModelInterface, ArrayAccess, \
     /**
      * Gets data
      *
-     * @return \Crossly\Model\World\UpdateWorldFitValueShareResponseData
+     * @return \Crossly\Model\World\UpdateWorldFitValueShareRequest
      */
     public function getData()
     {
@@ -222,7 +222,7 @@ class UpdateWorldFitValueShareResponse implements ModelInterface, ArrayAccess, \
     /**
      * Sets data
      *
-     * @param \Crossly\Model\World\UpdateWorldFitValueShareResponseData $data data
+     * @param \Crossly\Model\World\UpdateWorldFitValueShareRequest $data data
      *
      * @return self
      */

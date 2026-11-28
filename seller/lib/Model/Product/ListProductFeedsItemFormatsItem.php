@@ -44,11 +44,15 @@ class ListProductFeedsItemFormatsItem
     /**
      * Possible values of this enum
      */
+    const JSON = 'json';
+
+    const CSV = 'csv';
+
     const XML = 'xml';
 
     const TSV = 'tsv';
 
-    const CSV = 'csv';
+    const ATOM = 'atom';
 
     /**
      * Gets allowable values of the enum
@@ -57,9 +61,11 @@ class ListProductFeedsItemFormatsItem
     public static function getAllowableEnumValues()
     {
         return [
+            self::JSON,
+            self::CSV,
             self::XML,
             self::TSV,
-            self::CSV
+            self::ATOM
         ];
     }
 }

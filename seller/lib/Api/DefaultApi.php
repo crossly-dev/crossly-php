@@ -118,30 +118,30 @@ class DefaultApi
     /**
      * Operation createCosmDesignerChainAutoUnlock
      *
-     * @param  array<string,mixed> $request_body request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerChainAutoUnlockRequest $create_cosm_designer_chain_auto_unlock_request create_cosm_designer_chain_auto_unlock_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\CreateCosmDesignerChainAutoUnlockResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCosmDesignerChainAutoUnlock($request_body)
+    public function createCosmDesignerChainAutoUnlock($create_cosm_designer_chain_auto_unlock_request)
     {
-        list($response) = $this->createCosmDesignerChainAutoUnlockWithHttpInfo($request_body);
+        list($response) = $this->createCosmDesignerChainAutoUnlockWithHttpInfo($create_cosm_designer_chain_auto_unlock_request);
         return $response;
     }
 
     /**
      * Operation createCosmDesignerChainAutoUnlockWithHttpInfo
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerChainAutoUnlockRequest $create_cosm_designer_chain_auto_unlock_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\CreateCosmDesignerChainAutoUnlockResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCosmDesignerChainAutoUnlockWithHttpInfo($request_body)
+    public function createCosmDesignerChainAutoUnlockWithHttpInfo($create_cosm_designer_chain_auto_unlock_request)
     {
-        $request = $this->createCosmDesignerChainAutoUnlockRequest($request_body);
+        $request = $this->createCosmDesignerChainAutoUnlockRequest($create_cosm_designer_chain_auto_unlock_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -344,14 +344,14 @@ class DefaultApi
     /**
      * Operation createCosmDesignerChainAutoUnlockAsync
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerChainAutoUnlockRequest $create_cosm_designer_chain_auto_unlock_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmDesignerChainAutoUnlockAsync($request_body)
+    public function createCosmDesignerChainAutoUnlockAsync($create_cosm_designer_chain_auto_unlock_request)
     {
-        return $this->createCosmDesignerChainAutoUnlockAsyncWithHttpInfo($request_body)
+        return $this->createCosmDesignerChainAutoUnlockAsyncWithHttpInfo($create_cosm_designer_chain_auto_unlock_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -362,15 +362,15 @@ class DefaultApi
     /**
      * Operation createCosmDesignerChainAutoUnlockAsyncWithHttpInfo
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerChainAutoUnlockRequest $create_cosm_designer_chain_auto_unlock_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmDesignerChainAutoUnlockAsyncWithHttpInfo($request_body)
+    public function createCosmDesignerChainAutoUnlockAsyncWithHttpInfo($create_cosm_designer_chain_auto_unlock_request)
     {
         $returnType = '\Crossly\Model\Cosm\CreateCosmDesignerChainAutoUnlockResponse';
-        $request = $this->createCosmDesignerChainAutoUnlockRequest($request_body);
+        $request = $this->createCosmDesignerChainAutoUnlockRequest($create_cosm_designer_chain_auto_unlock_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -408,17 +408,17 @@ class DefaultApi
     /**
      * Create request for operation 'createCosmDesignerChainAutoUnlock'
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerChainAutoUnlockRequest $create_cosm_designer_chain_auto_unlock_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCosmDesignerChainAutoUnlockRequest($request_body)
+    public function createCosmDesignerChainAutoUnlockRequest($create_cosm_designer_chain_auto_unlock_request)
     {
-        // verify the required parameter 'request_body' is set
-        if ($request_body === null || (is_array($request_body) && count($request_body) === 0)) {
+        // verify the required parameter 'create_cosm_designer_chain_auto_unlock_request' is set
+        if ($create_cosm_designer_chain_auto_unlock_request === null || (is_array($create_cosm_designer_chain_auto_unlock_request) && count($create_cosm_designer_chain_auto_unlock_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $request_body when calling createCosmDesignerChainAutoUnlock'
+                'Missing the required parameter $create_cosm_designer_chain_auto_unlock_request when calling createCosmDesignerChainAutoUnlock'
             );
         }
 
@@ -445,11 +445,11 @@ class DefaultApi
         }
 
         // for model (json/xml)
-        if (isset($request_body)) {
+        if (isset($create_cosm_designer_chain_auto_unlock_request)) {
             if ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($request_body));
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cosm_designer_chain_auto_unlock_request));
             } else {
-                $httpBody = $request_body;
+                $httpBody = $create_cosm_designer_chain_auto_unlock_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -503,30 +503,30 @@ class DefaultApi
     /**
      * Operation createCosmDesignerChainUnlock
      *
-     * @param  array<string,mixed> $request_body request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerChainUnlockRequest $create_cosm_designer_chain_unlock_request create_cosm_designer_chain_unlock_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\CreateCosmDesignerChainUnlockResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCosmDesignerChainUnlock($request_body)
+    public function createCosmDesignerChainUnlock($create_cosm_designer_chain_unlock_request)
     {
-        list($response) = $this->createCosmDesignerChainUnlockWithHttpInfo($request_body);
+        list($response) = $this->createCosmDesignerChainUnlockWithHttpInfo($create_cosm_designer_chain_unlock_request);
         return $response;
     }
 
     /**
      * Operation createCosmDesignerChainUnlockWithHttpInfo
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerChainUnlockRequest $create_cosm_designer_chain_unlock_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\CreateCosmDesignerChainUnlockResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCosmDesignerChainUnlockWithHttpInfo($request_body)
+    public function createCosmDesignerChainUnlockWithHttpInfo($create_cosm_designer_chain_unlock_request)
     {
-        $request = $this->createCosmDesignerChainUnlockRequest($request_body);
+        $request = $this->createCosmDesignerChainUnlockRequest($create_cosm_designer_chain_unlock_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -729,14 +729,14 @@ class DefaultApi
     /**
      * Operation createCosmDesignerChainUnlockAsync
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerChainUnlockRequest $create_cosm_designer_chain_unlock_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmDesignerChainUnlockAsync($request_body)
+    public function createCosmDesignerChainUnlockAsync($create_cosm_designer_chain_unlock_request)
     {
-        return $this->createCosmDesignerChainUnlockAsyncWithHttpInfo($request_body)
+        return $this->createCosmDesignerChainUnlockAsyncWithHttpInfo($create_cosm_designer_chain_unlock_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -747,15 +747,15 @@ class DefaultApi
     /**
      * Operation createCosmDesignerChainUnlockAsyncWithHttpInfo
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerChainUnlockRequest $create_cosm_designer_chain_unlock_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmDesignerChainUnlockAsyncWithHttpInfo($request_body)
+    public function createCosmDesignerChainUnlockAsyncWithHttpInfo($create_cosm_designer_chain_unlock_request)
     {
         $returnType = '\Crossly\Model\Cosm\CreateCosmDesignerChainUnlockResponse';
-        $request = $this->createCosmDesignerChainUnlockRequest($request_body);
+        $request = $this->createCosmDesignerChainUnlockRequest($create_cosm_designer_chain_unlock_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -793,17 +793,17 @@ class DefaultApi
     /**
      * Create request for operation 'createCosmDesignerChainUnlock'
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerChainUnlockRequest $create_cosm_designer_chain_unlock_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCosmDesignerChainUnlockRequest($request_body)
+    public function createCosmDesignerChainUnlockRequest($create_cosm_designer_chain_unlock_request)
     {
-        // verify the required parameter 'request_body' is set
-        if ($request_body === null || (is_array($request_body) && count($request_body) === 0)) {
+        // verify the required parameter 'create_cosm_designer_chain_unlock_request' is set
+        if ($create_cosm_designer_chain_unlock_request === null || (is_array($create_cosm_designer_chain_unlock_request) && count($create_cosm_designer_chain_unlock_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $request_body when calling createCosmDesignerChainUnlock'
+                'Missing the required parameter $create_cosm_designer_chain_unlock_request when calling createCosmDesignerChainUnlock'
             );
         }
 
@@ -830,11 +830,11 @@ class DefaultApi
         }
 
         // for model (json/xml)
-        if (isset($request_body)) {
+        if (isset($create_cosm_designer_chain_unlock_request)) {
             if ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($request_body));
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cosm_designer_chain_unlock_request));
             } else {
-                $httpBody = $request_body;
+                $httpBody = $create_cosm_designer_chain_unlock_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -888,30 +888,30 @@ class DefaultApi
     /**
      * Operation createCosmDesignerMaterialise
      *
-     * @param  array<string,mixed> $request_body request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseRequest $create_cosm_designer_materialise_request create_cosm_designer_materialise_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCosmDesignerMaterialise($request_body)
+    public function createCosmDesignerMaterialise($create_cosm_designer_materialise_request)
     {
-        list($response) = $this->createCosmDesignerMaterialiseWithHttpInfo($request_body);
+        list($response) = $this->createCosmDesignerMaterialiseWithHttpInfo($create_cosm_designer_materialise_request);
         return $response;
     }
 
     /**
      * Operation createCosmDesignerMaterialiseWithHttpInfo
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseRequest $create_cosm_designer_materialise_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCosmDesignerMaterialiseWithHttpInfo($request_body)
+    public function createCosmDesignerMaterialiseWithHttpInfo($create_cosm_designer_materialise_request)
     {
-        $request = $this->createCosmDesignerMaterialiseRequest($request_body);
+        $request = $this->createCosmDesignerMaterialiseRequest($create_cosm_designer_materialise_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1114,14 +1114,14 @@ class DefaultApi
     /**
      * Operation createCosmDesignerMaterialiseAsync
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseRequest $create_cosm_designer_materialise_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmDesignerMaterialiseAsync($request_body)
+    public function createCosmDesignerMaterialiseAsync($create_cosm_designer_materialise_request)
     {
-        return $this->createCosmDesignerMaterialiseAsyncWithHttpInfo($request_body)
+        return $this->createCosmDesignerMaterialiseAsyncWithHttpInfo($create_cosm_designer_materialise_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1132,15 +1132,15 @@ class DefaultApi
     /**
      * Operation createCosmDesignerMaterialiseAsyncWithHttpInfo
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseRequest $create_cosm_designer_materialise_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmDesignerMaterialiseAsyncWithHttpInfo($request_body)
+    public function createCosmDesignerMaterialiseAsyncWithHttpInfo($create_cosm_designer_materialise_request)
     {
         $returnType = '\Crossly\Model\Cosm\CreateCosmDesignerMaterialiseResponse';
-        $request = $this->createCosmDesignerMaterialiseRequest($request_body);
+        $request = $this->createCosmDesignerMaterialiseRequest($create_cosm_designer_materialise_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1178,17 +1178,17 @@ class DefaultApi
     /**
      * Create request for operation 'createCosmDesignerMaterialise'
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseRequest $create_cosm_designer_materialise_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCosmDesignerMaterialiseRequest($request_body)
+    public function createCosmDesignerMaterialiseRequest($create_cosm_designer_materialise_request)
     {
-        // verify the required parameter 'request_body' is set
-        if ($request_body === null || (is_array($request_body) && count($request_body) === 0)) {
+        // verify the required parameter 'create_cosm_designer_materialise_request' is set
+        if ($create_cosm_designer_materialise_request === null || (is_array($create_cosm_designer_materialise_request) && count($create_cosm_designer_materialise_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $request_body when calling createCosmDesignerMaterialise'
+                'Missing the required parameter $create_cosm_designer_materialise_request when calling createCosmDesignerMaterialise'
             );
         }
 
@@ -1215,11 +1215,11 @@ class DefaultApi
         }
 
         // for model (json/xml)
-        if (isset($request_body)) {
+        if (isset($create_cosm_designer_materialise_request)) {
             if ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($request_body));
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cosm_designer_materialise_request));
             } else {
-                $httpBody = $request_body;
+                $httpBody = $create_cosm_designer_materialise_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -1273,30 +1273,30 @@ class DefaultApi
     /**
      * Operation createCosmDesignerMaterialiseConfirm
      *
-     * @param  array<string,mixed> $request_body request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseConfirmRequest $create_cosm_designer_materialise_confirm_request create_cosm_designer_materialise_confirm_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseConfirmResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCosmDesignerMaterialiseConfirm($request_body)
+    public function createCosmDesignerMaterialiseConfirm($create_cosm_designer_materialise_confirm_request)
     {
-        list($response) = $this->createCosmDesignerMaterialiseConfirmWithHttpInfo($request_body);
+        list($response) = $this->createCosmDesignerMaterialiseConfirmWithHttpInfo($create_cosm_designer_materialise_confirm_request);
         return $response;
     }
 
     /**
      * Operation createCosmDesignerMaterialiseConfirmWithHttpInfo
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseConfirmRequest $create_cosm_designer_materialise_confirm_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseConfirmResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCosmDesignerMaterialiseConfirmWithHttpInfo($request_body)
+    public function createCosmDesignerMaterialiseConfirmWithHttpInfo($create_cosm_designer_materialise_confirm_request)
     {
-        $request = $this->createCosmDesignerMaterialiseConfirmRequest($request_body);
+        $request = $this->createCosmDesignerMaterialiseConfirmRequest($create_cosm_designer_materialise_confirm_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1499,14 +1499,14 @@ class DefaultApi
     /**
      * Operation createCosmDesignerMaterialiseConfirmAsync
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseConfirmRequest $create_cosm_designer_materialise_confirm_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmDesignerMaterialiseConfirmAsync($request_body)
+    public function createCosmDesignerMaterialiseConfirmAsync($create_cosm_designer_materialise_confirm_request)
     {
-        return $this->createCosmDesignerMaterialiseConfirmAsyncWithHttpInfo($request_body)
+        return $this->createCosmDesignerMaterialiseConfirmAsyncWithHttpInfo($create_cosm_designer_materialise_confirm_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1517,15 +1517,15 @@ class DefaultApi
     /**
      * Operation createCosmDesignerMaterialiseConfirmAsyncWithHttpInfo
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseConfirmRequest $create_cosm_designer_materialise_confirm_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmDesignerMaterialiseConfirmAsyncWithHttpInfo($request_body)
+    public function createCosmDesignerMaterialiseConfirmAsyncWithHttpInfo($create_cosm_designer_materialise_confirm_request)
     {
         $returnType = '\Crossly\Model\Cosm\CreateCosmDesignerMaterialiseConfirmResponse';
-        $request = $this->createCosmDesignerMaterialiseConfirmRequest($request_body);
+        $request = $this->createCosmDesignerMaterialiseConfirmRequest($create_cosm_designer_materialise_confirm_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1563,17 +1563,17 @@ class DefaultApi
     /**
      * Create request for operation 'createCosmDesignerMaterialiseConfirm'
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseConfirmRequest $create_cosm_designer_materialise_confirm_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCosmDesignerMaterialiseConfirmRequest($request_body)
+    public function createCosmDesignerMaterialiseConfirmRequest($create_cosm_designer_materialise_confirm_request)
     {
-        // verify the required parameter 'request_body' is set
-        if ($request_body === null || (is_array($request_body) && count($request_body) === 0)) {
+        // verify the required parameter 'create_cosm_designer_materialise_confirm_request' is set
+        if ($create_cosm_designer_materialise_confirm_request === null || (is_array($create_cosm_designer_materialise_confirm_request) && count($create_cosm_designer_materialise_confirm_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $request_body when calling createCosmDesignerMaterialiseConfirm'
+                'Missing the required parameter $create_cosm_designer_materialise_confirm_request when calling createCosmDesignerMaterialiseConfirm'
             );
         }
 
@@ -1600,11 +1600,11 @@ class DefaultApi
         }
 
         // for model (json/xml)
-        if (isset($request_body)) {
+        if (isset($create_cosm_designer_materialise_confirm_request)) {
             if ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($request_body));
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cosm_designer_materialise_confirm_request));
             } else {
-                $httpBody = $request_body;
+                $httpBody = $create_cosm_designer_materialise_confirm_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -1658,30 +1658,30 @@ class DefaultApi
     /**
      * Operation createCosmDesignerMaterialiseRelease
      *
-     * @param  array<string,mixed> $request_body request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseReleaseRequest $create_cosm_designer_materialise_release_request create_cosm_designer_materialise_release_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\World\CreateWorldJobShiftReleaseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCosmDesignerMaterialiseRelease($request_body)
+    public function createCosmDesignerMaterialiseRelease($create_cosm_designer_materialise_release_request)
     {
-        list($response) = $this->createCosmDesignerMaterialiseReleaseWithHttpInfo($request_body);
+        list($response) = $this->createCosmDesignerMaterialiseReleaseWithHttpInfo($create_cosm_designer_materialise_release_request);
         return $response;
     }
 
     /**
      * Operation createCosmDesignerMaterialiseReleaseWithHttpInfo
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseReleaseRequest $create_cosm_designer_materialise_release_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\World\CreateWorldJobShiftReleaseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCosmDesignerMaterialiseReleaseWithHttpInfo($request_body)
+    public function createCosmDesignerMaterialiseReleaseWithHttpInfo($create_cosm_designer_materialise_release_request)
     {
-        $request = $this->createCosmDesignerMaterialiseReleaseRequest($request_body);
+        $request = $this->createCosmDesignerMaterialiseReleaseRequest($create_cosm_designer_materialise_release_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1884,14 +1884,14 @@ class DefaultApi
     /**
      * Operation createCosmDesignerMaterialiseReleaseAsync
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseReleaseRequest $create_cosm_designer_materialise_release_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmDesignerMaterialiseReleaseAsync($request_body)
+    public function createCosmDesignerMaterialiseReleaseAsync($create_cosm_designer_materialise_release_request)
     {
-        return $this->createCosmDesignerMaterialiseReleaseAsyncWithHttpInfo($request_body)
+        return $this->createCosmDesignerMaterialiseReleaseAsyncWithHttpInfo($create_cosm_designer_materialise_release_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1902,15 +1902,15 @@ class DefaultApi
     /**
      * Operation createCosmDesignerMaterialiseReleaseAsyncWithHttpInfo
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseReleaseRequest $create_cosm_designer_materialise_release_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmDesignerMaterialiseReleaseAsyncWithHttpInfo($request_body)
+    public function createCosmDesignerMaterialiseReleaseAsyncWithHttpInfo($create_cosm_designer_materialise_release_request)
     {
         $returnType = '\Crossly\Model\World\CreateWorldJobShiftReleaseResponse';
-        $request = $this->createCosmDesignerMaterialiseReleaseRequest($request_body);
+        $request = $this->createCosmDesignerMaterialiseReleaseRequest($create_cosm_designer_materialise_release_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1948,17 +1948,17 @@ class DefaultApi
     /**
      * Create request for operation 'createCosmDesignerMaterialiseRelease'
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseReleaseRequest $create_cosm_designer_materialise_release_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCosmDesignerMaterialiseReleaseRequest($request_body)
+    public function createCosmDesignerMaterialiseReleaseRequest($create_cosm_designer_materialise_release_request)
     {
-        // verify the required parameter 'request_body' is set
-        if ($request_body === null || (is_array($request_body) && count($request_body) === 0)) {
+        // verify the required parameter 'create_cosm_designer_materialise_release_request' is set
+        if ($create_cosm_designer_materialise_release_request === null || (is_array($create_cosm_designer_materialise_release_request) && count($create_cosm_designer_materialise_release_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $request_body when calling createCosmDesignerMaterialiseRelease'
+                'Missing the required parameter $create_cosm_designer_materialise_release_request when calling createCosmDesignerMaterialiseRelease'
             );
         }
 
@@ -1985,11 +1985,11 @@ class DefaultApi
         }
 
         // for model (json/xml)
-        if (isset($request_body)) {
+        if (isset($create_cosm_designer_materialise_release_request)) {
             if ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($request_body));
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cosm_designer_materialise_release_request));
             } else {
-                $httpBody = $request_body;
+                $httpBody = $create_cosm_designer_materialise_release_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -2043,30 +2043,30 @@ class DefaultApi
     /**
      * Operation createCosmDesignerSubmitForReview
      *
-     * @param  array<string,mixed> $request_body request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerChainUnlockRequest $create_cosm_designer_chain_unlock_request create_cosm_designer_chain_unlock_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\CreateCosmDesignerSubmitForReviewResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCosmDesignerSubmitForReview($request_body)
+    public function createCosmDesignerSubmitForReview($create_cosm_designer_chain_unlock_request)
     {
-        list($response) = $this->createCosmDesignerSubmitForReviewWithHttpInfo($request_body);
+        list($response) = $this->createCosmDesignerSubmitForReviewWithHttpInfo($create_cosm_designer_chain_unlock_request);
         return $response;
     }
 
     /**
      * Operation createCosmDesignerSubmitForReviewWithHttpInfo
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerChainUnlockRequest $create_cosm_designer_chain_unlock_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\CreateCosmDesignerSubmitForReviewResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCosmDesignerSubmitForReviewWithHttpInfo($request_body)
+    public function createCosmDesignerSubmitForReviewWithHttpInfo($create_cosm_designer_chain_unlock_request)
     {
-        $request = $this->createCosmDesignerSubmitForReviewRequest($request_body);
+        $request = $this->createCosmDesignerSubmitForReviewRequest($create_cosm_designer_chain_unlock_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2269,14 +2269,14 @@ class DefaultApi
     /**
      * Operation createCosmDesignerSubmitForReviewAsync
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerChainUnlockRequest $create_cosm_designer_chain_unlock_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmDesignerSubmitForReviewAsync($request_body)
+    public function createCosmDesignerSubmitForReviewAsync($create_cosm_designer_chain_unlock_request)
     {
-        return $this->createCosmDesignerSubmitForReviewAsyncWithHttpInfo($request_body)
+        return $this->createCosmDesignerSubmitForReviewAsyncWithHttpInfo($create_cosm_designer_chain_unlock_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2287,15 +2287,15 @@ class DefaultApi
     /**
      * Operation createCosmDesignerSubmitForReviewAsyncWithHttpInfo
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerChainUnlockRequest $create_cosm_designer_chain_unlock_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmDesignerSubmitForReviewAsyncWithHttpInfo($request_body)
+    public function createCosmDesignerSubmitForReviewAsyncWithHttpInfo($create_cosm_designer_chain_unlock_request)
     {
         $returnType = '\Crossly\Model\Cosm\CreateCosmDesignerSubmitForReviewResponse';
-        $request = $this->createCosmDesignerSubmitForReviewRequest($request_body);
+        $request = $this->createCosmDesignerSubmitForReviewRequest($create_cosm_designer_chain_unlock_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2333,17 +2333,17 @@ class DefaultApi
     /**
      * Create request for operation 'createCosmDesignerSubmitForReview'
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerChainUnlockRequest $create_cosm_designer_chain_unlock_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCosmDesignerSubmitForReviewRequest($request_body)
+    public function createCosmDesignerSubmitForReviewRequest($create_cosm_designer_chain_unlock_request)
     {
-        // verify the required parameter 'request_body' is set
-        if ($request_body === null || (is_array($request_body) && count($request_body) === 0)) {
+        // verify the required parameter 'create_cosm_designer_chain_unlock_request' is set
+        if ($create_cosm_designer_chain_unlock_request === null || (is_array($create_cosm_designer_chain_unlock_request) && count($create_cosm_designer_chain_unlock_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $request_body when calling createCosmDesignerSubmitForReview'
+                'Missing the required parameter $create_cosm_designer_chain_unlock_request when calling createCosmDesignerSubmitForReview'
             );
         }
 
@@ -2370,11 +2370,11 @@ class DefaultApi
         }
 
         // for model (json/xml)
-        if (isset($request_body)) {
+        if (isset($create_cosm_designer_chain_unlock_request)) {
             if ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($request_body));
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cosm_designer_chain_unlock_request));
             } else {
-                $httpBody = $request_body;
+                $httpBody = $create_cosm_designer_chain_unlock_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -2428,30 +2428,30 @@ class DefaultApi
     /**
      * Operation createCosmDesignerTerm
      *
-     * @param  array<string,mixed> $request_body request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerTermRequest $create_cosm_designer_term_request create_cosm_designer_term_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cosm\CreateCosmDesignerTermResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCosmDesignerTerm($request_body)
+    public function createCosmDesignerTerm($create_cosm_designer_term_request)
     {
-        list($response) = $this->createCosmDesignerTermWithHttpInfo($request_body);
+        list($response) = $this->createCosmDesignerTermWithHttpInfo($create_cosm_designer_term_request);
         return $response;
     }
 
     /**
      * Operation createCosmDesignerTermWithHttpInfo
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerTermRequest $create_cosm_designer_term_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cosm\CreateCosmDesignerTermResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCosmDesignerTermWithHttpInfo($request_body)
+    public function createCosmDesignerTermWithHttpInfo($create_cosm_designer_term_request)
     {
-        $request = $this->createCosmDesignerTermRequest($request_body);
+        $request = $this->createCosmDesignerTermRequest($create_cosm_designer_term_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2654,14 +2654,14 @@ class DefaultApi
     /**
      * Operation createCosmDesignerTermAsync
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerTermRequest $create_cosm_designer_term_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmDesignerTermAsync($request_body)
+    public function createCosmDesignerTermAsync($create_cosm_designer_term_request)
     {
-        return $this->createCosmDesignerTermAsyncWithHttpInfo($request_body)
+        return $this->createCosmDesignerTermAsyncWithHttpInfo($create_cosm_designer_term_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2672,15 +2672,15 @@ class DefaultApi
     /**
      * Operation createCosmDesignerTermAsyncWithHttpInfo
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerTermRequest $create_cosm_designer_term_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCosmDesignerTermAsyncWithHttpInfo($request_body)
+    public function createCosmDesignerTermAsyncWithHttpInfo($create_cosm_designer_term_request)
     {
         $returnType = '\Crossly\Model\Cosm\CreateCosmDesignerTermResponse';
-        $request = $this->createCosmDesignerTermRequest($request_body);
+        $request = $this->createCosmDesignerTermRequest($create_cosm_designer_term_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2718,17 +2718,17 @@ class DefaultApi
     /**
      * Create request for operation 'createCosmDesignerTerm'
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Cosm\CreateCosmDesignerTermRequest $create_cosm_designer_term_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCosmDesignerTermRequest($request_body)
+    public function createCosmDesignerTermRequest($create_cosm_designer_term_request)
     {
-        // verify the required parameter 'request_body' is set
-        if ($request_body === null || (is_array($request_body) && count($request_body) === 0)) {
+        // verify the required parameter 'create_cosm_designer_term_request' is set
+        if ($create_cosm_designer_term_request === null || (is_array($create_cosm_designer_term_request) && count($create_cosm_designer_term_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $request_body when calling createCosmDesignerTerm'
+                'Missing the required parameter $create_cosm_designer_term_request when calling createCosmDesignerTerm'
             );
         }
 
@@ -2755,11 +2755,11 @@ class DefaultApi
         }
 
         // for model (json/xml)
-        if (isset($request_body)) {
+        if (isset($create_cosm_designer_term_request)) {
             if ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($request_body));
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cosm_designer_term_request));
             } else {
-                $httpBody = $request_body;
+                $httpBody = $create_cosm_designer_term_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {

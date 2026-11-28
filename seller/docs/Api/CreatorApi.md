@@ -14,7 +14,7 @@ Method | HTTP request | Description
 ## `createCreatorExperienceKey()`
 
 ```php
-createCreatorExperienceKey(): \Crossly\Model\Creator\CreateCreatorExperienceKeyResponse
+createCreatorExperienceKey($create_creator_experience_key_request): \Crossly\Model\Creator\CreateCreatorExperienceKeyResponse
 ```
 
 Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
@@ -36,9 +36,10 @@ $apiInstance = new Crossly\Api\CreatorApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_creator_experience_key_request = new \Crossly\Model\Creator\CreateCreatorExperienceKeyRequest(); // \Crossly\Model\Creator\CreateCreatorExperienceKeyRequest
 
 try {
-    $result = $apiInstance->createCreatorExperienceKey();
+    $result = $apiInstance->createCreatorExperienceKey($create_creator_experience_key_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CreatorApi->createCreatorExperienceKey: ', $e->getMessage(), PHP_EOL;
@@ -47,7 +48,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_creator_experience_key_request** | **\Crossly\Model\Creator\CreateCreatorExperienceKeyRequest**|  | [optional]
 
 ### Return type
 
@@ -59,7 +62,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -68,7 +71,7 @@ This endpoint does not need any parameter.
 ## `createCreatorExperienceKeyRotate()`
 
 ```php
-createCreatorExperienceKeyRotate($id): \Crossly\Model\Creator\CreateCreatorExperienceKeyRotateResponse
+createCreatorExperienceKeyRotate($id, $create_creator_experience_key_rotate_request): \Crossly\Model\Creator\CreateCreatorExperienceKeyRotateResponse
 ```
 
 Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 = revoke now, max 168).
@@ -91,9 +94,10 @@ $apiInstance = new Crossly\Api\CreatorApi(
     $config
 );
 $id = 'id_example'; // string
+$create_creator_experience_key_rotate_request = new \Crossly\Model\Creator\CreateCreatorExperienceKeyRotateRequest(); // \Crossly\Model\Creator\CreateCreatorExperienceKeyRotateRequest
 
 try {
-    $result = $apiInstance->createCreatorExperienceKeyRotate($id);
+    $result = $apiInstance->createCreatorExperienceKeyRotate($id, $create_creator_experience_key_rotate_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CreatorApi->createCreatorExperienceKeyRotate: ', $e->getMessage(), PHP_EOL;
@@ -105,6 +109,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_creator_experience_key_rotate_request** | **\Crossly\Model\Creator\CreateCreatorExperienceKeyRotateRequest**|  | [optional]
 
 ### Return type
 
@@ -116,7 +121,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -236,7 +241,7 @@ This endpoint does not need any parameter.
 ## `listCreatorExperienceKeys()`
 
 ```php
-listCreatorExperienceKeys(): \Crossly\Model\Creator\ListCreatorExperienceKeysResponse
+listCreatorExperienceKeys($include_revoked, $experience_id): \Crossly\Model\Creator\ListCreatorExperienceKeysResponse
 ```
 
 Your experience API keys, newest first (never the secret). ?includeRevoked=true for the history; ?experienceId= for the keys that reach one game (a game's own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor=.
@@ -258,9 +263,11 @@ $apiInstance = new Crossly\Api\CreatorApi(
     new GuzzleHttp\Client(),
     $config
 );
+$include_revoked = 'include_revoked_example'; // string
+$experience_id = 'experience_id_example'; // string
 
 try {
-    $result = $apiInstance->listCreatorExperienceKeys();
+    $result = $apiInstance->listCreatorExperienceKeys($include_revoked, $experience_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling CreatorApi->listCreatorExperienceKeys: ', $e->getMessage(), PHP_EOL;
@@ -269,7 +276,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **include_revoked** | **string**|  | [optional]
+ **experience_id** | **string**|  | [optional]
 
 ### Return type
 

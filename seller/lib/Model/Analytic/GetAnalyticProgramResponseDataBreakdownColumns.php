@@ -174,12 +174,12 @@ class GetAnalyticProgramResponseDataBreakdownColumns implements ModelInterface, 
     }
 
     const KIND_DATE = 'date';
+    const KIND_TEXT = 'text';
     const KIND_DAYS = 'days';
     const KIND_COUNT = 'count';
     const KIND_RATE = 'rate';
     const KIND_CENTS = 'cents';
     const KIND_RATIO = 'ratio';
-    const KIND_TEXT = 'text';
 
     /**
      * Gets allowable values of the enum
@@ -190,12 +190,12 @@ class GetAnalyticProgramResponseDataBreakdownColumns implements ModelInterface, 
     {
         return [
             self::KIND_DATE,
+            self::KIND_TEXT,
             self::KIND_DAYS,
             self::KIND_COUNT,
             self::KIND_RATE,
             self::KIND_CENTS,
             self::KIND_RATIO,
-            self::KIND_TEXT,
         ];
     }
 

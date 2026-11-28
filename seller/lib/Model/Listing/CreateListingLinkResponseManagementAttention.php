@@ -187,11 +187,11 @@ class CreateListingLinkResponseManagementAttention implements ModelInterface, Ar
     const TYPE_CANCEL_ORDER = 'cancel_order';
     const TYPE_REFUND_ORDER = 'refund_order';
     const TYPE_MESSAGE_BUYER = 'message_buyer';
+    const STATE_EXPIRED = 'expired';
     const STATE_PENDING = 'pending';
     const STATE_COMPLETED = 'completed';
     const STATE_CANCELLED = 'cancelled';
     const STATE_FAILED = 'failed';
-    const STATE_EXPIRED = 'expired';
     const STATE_ACKED = 'acked';
 
     /**
@@ -221,11 +221,11 @@ class CreateListingLinkResponseManagementAttention implements ModelInterface, Ar
     public function getStateAllowableValues()
     {
         return [
+            self::STATE_EXPIRED,
             self::STATE_PENDING,
             self::STATE_COMPLETED,
             self::STATE_CANCELLED,
             self::STATE_FAILED,
-            self::STATE_EXPIRED,
             self::STATE_ACKED,
         ];
     }

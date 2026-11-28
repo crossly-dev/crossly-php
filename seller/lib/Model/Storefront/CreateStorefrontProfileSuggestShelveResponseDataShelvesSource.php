@@ -228,10 +228,10 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSource implements M
         return self::$openAPIModelName;
     }
 
+    const MODE_ALL = 'all';
     const MODE_CATEGORY = 'category';
     const MODE_TAGS = 'tags';
     const MODE_MANUAL = 'manual';
-    const MODE_ALL = 'all';
     const MODE_SMART = 'smart';
     const TAG_MATCH_ALL = 'all';
     const TAG_MATCH_ANY = 'any';
@@ -259,10 +259,10 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSource implements M
     public function getModeAllowableValues()
     {
         return [
+            self::MODE_ALL,
             self::MODE_CATEGORY,
             self::MODE_TAGS,
             self::MODE_MANUAL,
-            self::MODE_ALL,
             self::MODE_SMART,
         ];
     }

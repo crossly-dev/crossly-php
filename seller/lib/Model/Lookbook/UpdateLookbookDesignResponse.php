@@ -60,7 +60,7 @@ class UpdateLookbookDesignResponse implements ModelInterface, ArrayAccess, \Json
       * @var string[]
       */
     protected static $openAPITypes = [
-        'data' => '\Crossly\Model\Lookbook\UpdateLookbookDesignResponseData'
+        'data' => '\Crossly\Model\World\CreateWorldExperienceConfigRollbackRequest'
     ];
 
     /**
@@ -212,7 +212,7 @@ class UpdateLookbookDesignResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Gets data
      *
-     * @return \Crossly\Model\Lookbook\UpdateLookbookDesignResponseData
+     * @return \Crossly\Model\World\CreateWorldExperienceConfigRollbackRequest
      */
     public function getData()
     {
@@ -222,7 +222,7 @@ class UpdateLookbookDesignResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets data
      *
-     * @param \Crossly\Model\Lookbook\UpdateLookbookDesignResponseData $data data
+     * @param \Crossly\Model\World\CreateWorldExperienceConfigRollbackRequest $data data
      *
      * @return self
      */

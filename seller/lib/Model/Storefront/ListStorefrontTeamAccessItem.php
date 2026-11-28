@@ -66,7 +66,10 @@ class ListStorefrontTeamAccessItem implements ModelInterface, ArrayAccess, \Json
         'scopes' => 'string[]',
         'owner_user_id' => 'string',
         'storefront_id' => 'string',
-        'member_user_id' => 'string'
+        'member_user_id' => 'string',
+        'spending_cap_cents' => 'float',
+        'limits' => 'array<string,mixed>',
+        'updated_by_user_id' => 'string'
     ];
 
     /**
@@ -83,7 +86,10 @@ class ListStorefrontTeamAccessItem implements ModelInterface, ArrayAccess, \Json
         'scopes' => null,
         'owner_user_id' => null,
         'storefront_id' => null,
-        'member_user_id' => null
+        'member_user_id' => null,
+        'spending_cap_cents' => null,
+        'limits' => null,
+        'updated_by_user_id' => null
     ];
 
     /**
@@ -119,7 +125,10 @@ class ListStorefrontTeamAccessItem implements ModelInterface, ArrayAccess, \Json
         'scopes' => 'scopes',
         'owner_user_id' => 'ownerUserId',
         'storefront_id' => 'storefrontId',
-        'member_user_id' => 'memberUserId'
+        'member_user_id' => 'memberUserId',
+        'spending_cap_cents' => 'spendingCapCents',
+        'limits' => 'limits',
+        'updated_by_user_id' => 'updatedByUserId'
     ];
 
     /**
@@ -134,7 +143,10 @@ class ListStorefrontTeamAccessItem implements ModelInterface, ArrayAccess, \Json
         'scopes' => 'setScopes',
         'owner_user_id' => 'setOwnerUserId',
         'storefront_id' => 'setStorefrontId',
-        'member_user_id' => 'setMemberUserId'
+        'member_user_id' => 'setMemberUserId',
+        'spending_cap_cents' => 'setSpendingCapCents',
+        'limits' => 'setLimits',
+        'updated_by_user_id' => 'setUpdatedByUserId'
     ];
 
     /**
@@ -149,7 +161,10 @@ class ListStorefrontTeamAccessItem implements ModelInterface, ArrayAccess, \Json
         'scopes' => 'getScopes',
         'owner_user_id' => 'getOwnerUserId',
         'storefront_id' => 'getStorefrontId',
-        'member_user_id' => 'getMemberUserId'
+        'member_user_id' => 'getMemberUserId',
+        'spending_cap_cents' => 'getSpendingCapCents',
+        'limits' => 'getLimits',
+        'updated_by_user_id' => 'getUpdatedByUserId'
     ];
 
     /**
@@ -216,6 +231,9 @@ class ListStorefrontTeamAccessItem implements ModelInterface, ArrayAccess, \Json
         $this->container['owner_user_id'] = $data['owner_user_id'] ?? null;
         $this->container['storefront_id'] = $data['storefront_id'] ?? null;
         $this->container['member_user_id'] = $data['member_user_id'] ?? null;
+        $this->container['spending_cap_cents'] = $data['spending_cap_cents'] ?? null;
+        $this->container['limits'] = $data['limits'] ?? null;
+        $this->container['updated_by_user_id'] = $data['updated_by_user_id'] ?? null;
     }
 
     /**
@@ -241,6 +259,9 @@ class ListStorefrontTeamAccessItem implements ModelInterface, ArrayAccess, \Json
         }
         if ($this->container['member_user_id'] === null) {
             $invalidProperties[] = "'member_user_id' can't be null";
+        }
+        if ($this->container['limits'] === null) {
+            $invalidProperties[] = "'limits' can't be null";
         }
         return $invalidProperties;
     }
@@ -421,6 +442,78 @@ class ListStorefrontTeamAccessItem implements ModelInterface, ArrayAccess, \Json
     public function setMemberUserId($member_user_id)
     {
         $this->container['member_user_id'] = $member_user_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets spending_cap_cents
+     *
+     * @return float|null
+     */
+    public function getSpendingCapCents()
+    {
+        return $this->container['spending_cap_cents'];
+    }
+
+    /**
+     * Sets spending_cap_cents
+     *
+     * @param float|null $spending_cap_cents spending_cap_cents
+     *
+     * @return self
+     */
+    public function setSpendingCapCents($spending_cap_cents)
+    {
+        $this->container['spending_cap_cents'] = $spending_cap_cents;
+
+        return $this;
+    }
+
+    /**
+     * Gets limits
+     *
+     * @return array<string,mixed>
+     */
+    public function getLimits()
+    {
+        return $this->container['limits'];
+    }
+
+    /**
+     * Sets limits
+     *
+     * @param array<string,mixed> $limits limits
+     *
+     * @return self
+     */
+    public function setLimits($limits)
+    {
+        $this->container['limits'] = $limits;
+
+        return $this;
+    }
+
+    /**
+     * Gets updated_by_user_id
+     *
+     * @return string|null
+     */
+    public function getUpdatedByUserId()
+    {
+        return $this->container['updated_by_user_id'];
+    }
+
+    /**
+     * Sets updated_by_user_id
+     *
+     * @param string|null $updated_by_user_id updated_by_user_id
+     *
+     * @return self
+     */
+    public function setUpdatedByUserId($updated_by_user_id)
+    {
+        $this->container['updated_by_user_id'] = $updated_by_user_id;
 
         return $this;
     }

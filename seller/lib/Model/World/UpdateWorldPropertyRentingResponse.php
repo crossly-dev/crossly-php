@@ -60,7 +60,7 @@ class UpdateWorldPropertyRentingResponse implements ModelInterface, ArrayAccess,
       * @var string[]
       */
     protected static $openAPITypes = [
-        'data' => '\Crossly\Model\World\UpdateWorldPropertyRentingResponseData'
+        'data' => '\Crossly\Model\World\UpdateWorldPropertyRentingRequest'
     ];
 
     /**
@@ -212,7 +212,7 @@ class UpdateWorldPropertyRentingResponse implements ModelInterface, ArrayAccess,
     /**
      * Gets data
      *
-     * @return \Crossly\Model\World\UpdateWorldPropertyRentingResponseData
+     * @return \Crossly\Model\World\UpdateWorldPropertyRentingRequest
      */
     public function getData()
     {
@@ -222,7 +222,7 @@ class UpdateWorldPropertyRentingResponse implements ModelInterface, ArrayAccess,
     /**
      * Sets data
      *
-     * @param \Crossly\Model\World\UpdateWorldPropertyRentingResponseData $data data
+     * @param \Crossly\Model\World\UpdateWorldPropertyRentingRequest $data data
      *
      * @return self
      */

@@ -61,7 +61,7 @@ class GetPolicyResponseShipping implements ModelInterface, ArrayAccess, \JsonSer
       */
     protected static $openAPITypes = [
         'default_preset_id' => 'string',
-        'presets' => '\Crossly\Model\Policy\ListPolicyPresetsItem[]'
+        'presets' => '\Crossly\Model\Policy\GetPolicyResponseShippingPresets[]'
     ];
 
     /**
@@ -242,7 +242,7 @@ class GetPolicyResponseShipping implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets presets
      *
-     * @return \Crossly\Model\Policy\ListPolicyPresetsItem[]
+     * @return \Crossly\Model\Policy\GetPolicyResponseShippingPresets[]
      */
     public function getPresets()
     {
@@ -252,7 +252,7 @@ class GetPolicyResponseShipping implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets presets
      *
-     * @param \Crossly\Model\Policy\ListPolicyPresetsItem[] $presets presets
+     * @param \Crossly\Model\Policy\GetPolicyResponseShippingPresets[] $presets presets
      *
      * @return self
      */

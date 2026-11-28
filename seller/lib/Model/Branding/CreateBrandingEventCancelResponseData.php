@@ -65,12 +65,12 @@ class CreateBrandingEventCancelResponseData implements ModelInterface, ArrayAcce
         'updated_at' => '\DateTime',
         'description' => 'string',
         'status' => 'string',
-        'title' => 'string',
         'slug' => 'string',
         'storefront_id' => 'string',
+        'kind' => 'string',
+        'title' => 'string',
         'ends_at' => '\DateTime',
         'cancelled_at' => '\DateTime',
-        'kind' => 'string',
         'config' => 'array<string,mixed>',
         'seller_user_id' => 'string',
         'cover_image_url' => 'string',
@@ -112,12 +112,12 @@ class CreateBrandingEventCancelResponseData implements ModelInterface, ArrayAcce
         'updated_at' => 'date-time',
         'description' => null,
         'status' => null,
-        'title' => null,
         'slug' => null,
         'storefront_id' => null,
+        'kind' => null,
+        'title' => null,
         'ends_at' => 'date-time',
         'cancelled_at' => 'date-time',
-        'kind' => null,
         'config' => null,
         'seller_user_id' => null,
         'cover_image_url' => null,
@@ -178,12 +178,12 @@ class CreateBrandingEventCancelResponseData implements ModelInterface, ArrayAcce
         'updated_at' => 'updatedAt',
         'description' => 'description',
         'status' => 'status',
-        'title' => 'title',
         'slug' => 'slug',
         'storefront_id' => 'storefrontId',
+        'kind' => 'kind',
+        'title' => 'title',
         'ends_at' => 'endsAt',
         'cancelled_at' => 'cancelledAt',
-        'kind' => 'kind',
         'config' => 'config',
         'seller_user_id' => 'sellerUserId',
         'cover_image_url' => 'coverImageUrl',
@@ -223,12 +223,12 @@ class CreateBrandingEventCancelResponseData implements ModelInterface, ArrayAcce
         'updated_at' => 'setUpdatedAt',
         'description' => 'setDescription',
         'status' => 'setStatus',
-        'title' => 'setTitle',
         'slug' => 'setSlug',
         'storefront_id' => 'setStorefrontId',
+        'kind' => 'setKind',
+        'title' => 'setTitle',
         'ends_at' => 'setEndsAt',
         'cancelled_at' => 'setCancelledAt',
-        'kind' => 'setKind',
         'config' => 'setConfig',
         'seller_user_id' => 'setSellerUserId',
         'cover_image_url' => 'setCoverImageUrl',
@@ -268,12 +268,12 @@ class CreateBrandingEventCancelResponseData implements ModelInterface, ArrayAcce
         'updated_at' => 'getUpdatedAt',
         'description' => 'getDescription',
         'status' => 'getStatus',
-        'title' => 'getTitle',
         'slug' => 'getSlug',
         'storefront_id' => 'getStorefrontId',
+        'kind' => 'getKind',
+        'title' => 'getTitle',
         'ends_at' => 'getEndsAt',
         'cancelled_at' => 'getCancelledAt',
-        'kind' => 'getKind',
         'config' => 'getConfig',
         'seller_user_id' => 'getSellerUserId',
         'cover_image_url' => 'getCoverImageUrl',
@@ -364,12 +364,12 @@ class CreateBrandingEventCancelResponseData implements ModelInterface, ArrayAcce
         $this->container['updated_at'] = $data['updated_at'] ?? null;
         $this->container['description'] = $data['description'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
-        $this->container['title'] = $data['title'] ?? null;
         $this->container['slug'] = $data['slug'] ?? null;
         $this->container['storefront_id'] = $data['storefront_id'] ?? null;
+        $this->container['kind'] = $data['kind'] ?? null;
+        $this->container['title'] = $data['title'] ?? null;
         $this->container['ends_at'] = $data['ends_at'] ?? null;
         $this->container['cancelled_at'] = $data['cancelled_at'] ?? null;
-        $this->container['kind'] = $data['kind'] ?? null;
         $this->container['config'] = $data['config'] ?? null;
         $this->container['seller_user_id'] = $data['seller_user_id'] ?? null;
         $this->container['cover_image_url'] = $data['cover_image_url'] ?? null;
@@ -419,14 +419,14 @@ class CreateBrandingEventCancelResponseData implements ModelInterface, ArrayAcce
         if ($this->container['status'] === null) {
             $invalidProperties[] = "'status' can't be null";
         }
-        if ($this->container['title'] === null) {
-            $invalidProperties[] = "'title' can't be null";
-        }
         if ($this->container['slug'] === null) {
             $invalidProperties[] = "'slug' can't be null";
         }
         if ($this->container['kind'] === null) {
             $invalidProperties[] = "'kind' can't be null";
+        }
+        if ($this->container['title'] === null) {
+            $invalidProperties[] = "'title' can't be null";
         }
         if ($this->container['config'] === null) {
             $invalidProperties[] = "'config' can't be null";
@@ -603,30 +603,6 @@ class CreateBrandingEventCancelResponseData implements ModelInterface, ArrayAcce
     }
 
     /**
-     * Gets title
-     *
-     * @return string
-     */
-    public function getTitle()
-    {
-        return $this->container['title'];
-    }
-
-    /**
-     * Sets title
-     *
-     * @param string $title title
-     *
-     * @return self
-     */
-    public function setTitle($title)
-    {
-        $this->container['title'] = $title;
-
-        return $this;
-    }
-
-    /**
      * Gets slug
      *
      * @return string
@@ -675,6 +651,54 @@ class CreateBrandingEventCancelResponseData implements ModelInterface, ArrayAcce
     }
 
     /**
+     * Gets kind
+     *
+     * @return string
+     */
+    public function getKind()
+    {
+        return $this->container['kind'];
+    }
+
+    /**
+     * Sets kind
+     *
+     * @param string $kind kind
+     *
+     * @return self
+     */
+    public function setKind($kind)
+    {
+        $this->container['kind'] = $kind;
+
+        return $this;
+    }
+
+    /**
+     * Gets title
+     *
+     * @return string
+     */
+    public function getTitle()
+    {
+        return $this->container['title'];
+    }
+
+    /**
+     * Sets title
+     *
+     * @param string $title title
+     *
+     * @return self
+     */
+    public function setTitle($title)
+    {
+        $this->container['title'] = $title;
+
+        return $this;
+    }
+
+    /**
      * Gets ends_at
      *
      * @return \DateTime|null
@@ -718,30 +742,6 @@ class CreateBrandingEventCancelResponseData implements ModelInterface, ArrayAcce
     public function setCancelledAt($cancelled_at)
     {
         $this->container['cancelled_at'] = $cancelled_at;
-
-        return $this;
-    }
-
-    /**
-     * Gets kind
-     *
-     * @return string
-     */
-    public function getKind()
-    {
-        return $this->container['kind'];
-    }
-
-    /**
-     * Sets kind
-     *
-     * @param string $kind kind
-     *
-     * @return self
-     */
-    public function setKind($kind)
-    {
-        $this->container['kind'] = $kind;
 
         return $this;
     }

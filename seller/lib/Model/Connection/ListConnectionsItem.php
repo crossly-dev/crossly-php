@@ -60,6 +60,7 @@ class ListConnectionsItem implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var string[]
       */
     protected static $openAPITypes = [
+        'attached_to_store' => 'bool',
         'id' => 'string',
         'platform' => 'string',
         'is_active' => 'bool',
@@ -77,6 +78,7 @@ class ListConnectionsItem implements ModelInterface, ArrayAccess, \JsonSerializa
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'attached_to_store' => null,
         'id' => null,
         'platform' => null,
         'is_active' => null,
@@ -113,6 +115,7 @@ class ListConnectionsItem implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $attributeMap = [
+        'attached_to_store' => 'attachedToStore',
         'id' => 'id',
         'platform' => 'platform',
         'is_active' => 'isActive',
@@ -128,6 +131,7 @@ class ListConnectionsItem implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $setters = [
+        'attached_to_store' => 'setAttachedToStore',
         'id' => 'setId',
         'platform' => 'setPlatform',
         'is_active' => 'setIsActive',
@@ -143,6 +147,7 @@ class ListConnectionsItem implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $getters = [
+        'attached_to_store' => 'getAttachedToStore',
         'id' => 'getId',
         'platform' => 'getPlatform',
         'is_active' => 'getIsActive',
@@ -209,6 +214,7 @@ class ListConnectionsItem implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     public function __construct(array $data = null)
     {
+        $this->container['attached_to_store'] = $data['attached_to_store'] ?? null;
         $this->container['id'] = $data['id'] ?? null;
         $this->container['platform'] = $data['platform'] ?? null;
         $this->container['is_active'] = $data['is_active'] ?? null;
@@ -250,6 +256,30 @@ class ListConnectionsItem implements ModelInterface, ArrayAccess, \JsonSerializa
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets attached_to_store
+     *
+     * @return bool|null
+     */
+    public function getAttachedToStore()
+    {
+        return $this->container['attached_to_store'];
+    }
+
+    /**
+     * Sets attached_to_store
+     *
+     * @param bool|null $attached_to_store attached_to_store
+     *
+     * @return self
+     */
+    public function setAttachedToStore($attached_to_store)
+    {
+        $this->container['attached_to_store'] = $attached_to_store;
+
+        return $this;
+    }
 
     /**
      * Gets id

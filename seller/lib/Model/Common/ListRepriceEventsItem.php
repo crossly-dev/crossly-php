@@ -68,14 +68,14 @@ class ListRepriceEventsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'platform_listing_id' => 'string',
         'reason' => 'string',
         'rule_id' => 'string',
+        'floor_cents' => 'float',
+        'decided_at' => '\DateTime',
         'strategy' => 'string',
+        'approval' => 'string',
         'old_price_cents' => 'float',
         'new_price_cents' => 'float',
         'changed' => 'bool',
-        'floor_cents' => 'float',
-        'floor_was_net' => 'bool',
-        'approval' => 'string',
-        'decided_at' => '\DateTime'
+        'floor_was_net' => 'bool'
     ];
 
     /**
@@ -94,14 +94,14 @@ class ListRepriceEventsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'platform_listing_id' => null,
         'reason' => null,
         'rule_id' => null,
+        'floor_cents' => null,
+        'decided_at' => 'date-time',
         'strategy' => null,
+        'approval' => null,
         'old_price_cents' => null,
         'new_price_cents' => null,
         'changed' => null,
-        'floor_cents' => null,
-        'floor_was_net' => null,
-        'approval' => null,
-        'decided_at' => 'date-time'
+        'floor_was_net' => null
     ];
 
     /**
@@ -139,14 +139,14 @@ class ListRepriceEventsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'platform_listing_id' => 'platformListingId',
         'reason' => 'reason',
         'rule_id' => 'ruleId',
+        'floor_cents' => 'floorCents',
+        'decided_at' => 'decidedAt',
         'strategy' => 'strategy',
+        'approval' => 'approval',
         'old_price_cents' => 'oldPriceCents',
         'new_price_cents' => 'newPriceCents',
         'changed' => 'changed',
-        'floor_cents' => 'floorCents',
-        'floor_was_net' => 'floorWasNet',
-        'approval' => 'approval',
-        'decided_at' => 'decidedAt'
+        'floor_was_net' => 'floorWasNet'
     ];
 
     /**
@@ -163,14 +163,14 @@ class ListRepriceEventsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'platform_listing_id' => 'setPlatformListingId',
         'reason' => 'setReason',
         'rule_id' => 'setRuleId',
+        'floor_cents' => 'setFloorCents',
+        'decided_at' => 'setDecidedAt',
         'strategy' => 'setStrategy',
+        'approval' => 'setApproval',
         'old_price_cents' => 'setOldPriceCents',
         'new_price_cents' => 'setNewPriceCents',
         'changed' => 'setChanged',
-        'floor_cents' => 'setFloorCents',
-        'floor_was_net' => 'setFloorWasNet',
-        'approval' => 'setApproval',
-        'decided_at' => 'setDecidedAt'
+        'floor_was_net' => 'setFloorWasNet'
     ];
 
     /**
@@ -187,14 +187,14 @@ class ListRepriceEventsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'platform_listing_id' => 'getPlatformListingId',
         'reason' => 'getReason',
         'rule_id' => 'getRuleId',
+        'floor_cents' => 'getFloorCents',
+        'decided_at' => 'getDecidedAt',
         'strategy' => 'getStrategy',
+        'approval' => 'getApproval',
         'old_price_cents' => 'getOldPriceCents',
         'new_price_cents' => 'getNewPriceCents',
         'changed' => 'getChanged',
-        'floor_cents' => 'getFloorCents',
-        'floor_was_net' => 'getFloorWasNet',
-        'approval' => 'getApproval',
-        'decided_at' => 'getDecidedAt'
+        'floor_was_net' => 'getFloorWasNet'
     ];
 
     /**
@@ -262,14 +262,14 @@ class ListRepriceEventsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->container['platform_listing_id'] = $data['platform_listing_id'] ?? null;
         $this->container['reason'] = $data['reason'] ?? null;
         $this->container['rule_id'] = $data['rule_id'] ?? null;
+        $this->container['floor_cents'] = $data['floor_cents'] ?? null;
+        $this->container['decided_at'] = $data['decided_at'] ?? null;
         $this->container['strategy'] = $data['strategy'] ?? null;
+        $this->container['approval'] = $data['approval'] ?? null;
         $this->container['old_price_cents'] = $data['old_price_cents'] ?? null;
         $this->container['new_price_cents'] = $data['new_price_cents'] ?? null;
         $this->container['changed'] = $data['changed'] ?? null;
-        $this->container['floor_cents'] = $data['floor_cents'] ?? null;
         $this->container['floor_was_net'] = $data['floor_was_net'] ?? null;
-        $this->container['approval'] = $data['approval'] ?? null;
-        $this->container['decided_at'] = $data['decided_at'] ?? null;
     }
 
     /**
@@ -510,6 +510,54 @@ class ListRepriceEventsItem implements ModelInterface, ArrayAccess, \JsonSeriali
     }
 
     /**
+     * Gets floor_cents
+     *
+     * @return float|null
+     */
+    public function getFloorCents()
+    {
+        return $this->container['floor_cents'];
+    }
+
+    /**
+     * Sets floor_cents
+     *
+     * @param float|null $floor_cents floor_cents
+     *
+     * @return self
+     */
+    public function setFloorCents($floor_cents)
+    {
+        $this->container['floor_cents'] = $floor_cents;
+
+        return $this;
+    }
+
+    /**
+     * Gets decided_at
+     *
+     * @return \DateTime|null
+     */
+    public function getDecidedAt()
+    {
+        return $this->container['decided_at'];
+    }
+
+    /**
+     * Sets decided_at
+     *
+     * @param \DateTime|null $decided_at decided_at
+     *
+     * @return self
+     */
+    public function setDecidedAt($decided_at)
+    {
+        $this->container['decided_at'] = $decided_at;
+
+        return $this;
+    }
+
+    /**
      * Gets strategy
      *
      * @return string
@@ -529,6 +577,30 @@ class ListRepriceEventsItem implements ModelInterface, ArrayAccess, \JsonSeriali
     public function setStrategy($strategy)
     {
         $this->container['strategy'] = $strategy;
+
+        return $this;
+    }
+
+    /**
+     * Gets approval
+     *
+     * @return string|null
+     */
+    public function getApproval()
+    {
+        return $this->container['approval'];
+    }
+
+    /**
+     * Sets approval
+     *
+     * @param string|null $approval approval
+     *
+     * @return self
+     */
+    public function setApproval($approval)
+    {
+        $this->container['approval'] = $approval;
 
         return $this;
     }
@@ -606,30 +678,6 @@ class ListRepriceEventsItem implements ModelInterface, ArrayAccess, \JsonSeriali
     }
 
     /**
-     * Gets floor_cents
-     *
-     * @return float|null
-     */
-    public function getFloorCents()
-    {
-        return $this->container['floor_cents'];
-    }
-
-    /**
-     * Sets floor_cents
-     *
-     * @param float|null $floor_cents floor_cents
-     *
-     * @return self
-     */
-    public function setFloorCents($floor_cents)
-    {
-        $this->container['floor_cents'] = $floor_cents;
-
-        return $this;
-    }
-
-    /**
      * Gets floor_was_net
      *
      * @return bool
@@ -649,54 +697,6 @@ class ListRepriceEventsItem implements ModelInterface, ArrayAccess, \JsonSeriali
     public function setFloorWasNet($floor_was_net)
     {
         $this->container['floor_was_net'] = $floor_was_net;
-
-        return $this;
-    }
-
-    /**
-     * Gets approval
-     *
-     * @return string|null
-     */
-    public function getApproval()
-    {
-        return $this->container['approval'];
-    }
-
-    /**
-     * Sets approval
-     *
-     * @param string|null $approval approval
-     *
-     * @return self
-     */
-    public function setApproval($approval)
-    {
-        $this->container['approval'] = $approval;
-
-        return $this;
-    }
-
-    /**
-     * Gets decided_at
-     *
-     * @return \DateTime|null
-     */
-    public function getDecidedAt()
-    {
-        return $this->container['decided_at'];
-    }
-
-    /**
-     * Sets decided_at
-     *
-     * @param \DateTime|null $decided_at decided_at
-     *
-     * @return self
-     */
-    public function setDecidedAt($decided_at)
-    {
-        $this->container['decided_at'] = $decided_at;
 
         return $this;
     }

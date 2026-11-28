@@ -173,12 +173,12 @@ class ListActionLogItemDetailInitiatedBy implements ModelInterface, ArrayAccess,
         return self::$openAPIModelName;
     }
 
+    const KIND_APP = 'app';
     const KIND_PERSON = 'person';
     const KIND_RULE = 'rule';
     const KIND_SALE = 'sale';
     const KIND_BULK = 'bulk';
     const KIND_SCHEDULE = 'schedule';
-    const KIND_APP = 'app';
     const KIND_SYSTEM = 'system';
 
     /**
@@ -189,12 +189,12 @@ class ListActionLogItemDetailInitiatedBy implements ModelInterface, ArrayAccess,
     public function getKindAllowableValues()
     {
         return [
+            self::KIND_APP,
             self::KIND_PERSON,
             self::KIND_RULE,
             self::KIND_SALE,
             self::KIND_BULK,
             self::KIND_SCHEDULE,
-            self::KIND_APP,
             self::KIND_SYSTEM,
         ];
     }

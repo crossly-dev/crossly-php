@@ -64,11 +64,11 @@ class ListStorefrontSectionsItem implements ModelInterface, ArrayAccess, \JsonSe
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime',
         'user_id' => 'string',
-        'title' => 'string',
         'storefront_id' => 'string',
+        'kind' => 'string',
+        'title' => 'string',
         'visible' => 'bool',
         'position' => 'float',
-        'kind' => 'string',
         'listing_ids' => 'string[]'
     ];
 
@@ -84,11 +84,11 @@ class ListStorefrontSectionsItem implements ModelInterface, ArrayAccess, \JsonSe
         'created_at' => 'date-time',
         'updated_at' => 'date-time',
         'user_id' => null,
-        'title' => null,
         'storefront_id' => null,
+        'kind' => null,
+        'title' => null,
         'visible' => null,
         'position' => null,
-        'kind' => null,
         'listing_ids' => null
     ];
 
@@ -123,11 +123,11 @@ class ListStorefrontSectionsItem implements ModelInterface, ArrayAccess, \JsonSe
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt',
         'user_id' => 'userId',
-        'title' => 'title',
         'storefront_id' => 'storefrontId',
+        'kind' => 'kind',
+        'title' => 'title',
         'visible' => 'visible',
         'position' => 'position',
-        'kind' => 'kind',
         'listing_ids' => 'listingIds'
     ];
 
@@ -141,11 +141,11 @@ class ListStorefrontSectionsItem implements ModelInterface, ArrayAccess, \JsonSe
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt',
         'user_id' => 'setUserId',
-        'title' => 'setTitle',
         'storefront_id' => 'setStorefrontId',
+        'kind' => 'setKind',
+        'title' => 'setTitle',
         'visible' => 'setVisible',
         'position' => 'setPosition',
-        'kind' => 'setKind',
         'listing_ids' => 'setListingIds'
     ];
 
@@ -159,11 +159,11 @@ class ListStorefrontSectionsItem implements ModelInterface, ArrayAccess, \JsonSe
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt',
         'user_id' => 'getUserId',
-        'title' => 'getTitle',
         'storefront_id' => 'getStorefrontId',
+        'kind' => 'getKind',
+        'title' => 'getTitle',
         'visible' => 'getVisible',
         'position' => 'getPosition',
-        'kind' => 'getKind',
         'listing_ids' => 'getListingIds'
     ];
 
@@ -228,11 +228,11 @@ class ListStorefrontSectionsItem implements ModelInterface, ArrayAccess, \JsonSe
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['updated_at'] = $data['updated_at'] ?? null;
         $this->container['user_id'] = $data['user_id'] ?? null;
-        $this->container['title'] = $data['title'] ?? null;
         $this->container['storefront_id'] = $data['storefront_id'] ?? null;
+        $this->container['kind'] = $data['kind'] ?? null;
+        $this->container['title'] = $data['title'] ?? null;
         $this->container['visible'] = $data['visible'] ?? null;
         $this->container['position'] = $data['position'] ?? null;
-        $this->container['kind'] = $data['kind'] ?? null;
         $this->container['listing_ids'] = $data['listing_ids'] ?? null;
     }
 
@@ -257,6 +257,9 @@ class ListStorefrontSectionsItem implements ModelInterface, ArrayAccess, \JsonSe
         if ($this->container['user_id'] === null) {
             $invalidProperties[] = "'user_id' can't be null";
         }
+        if ($this->container['kind'] === null) {
+            $invalidProperties[] = "'kind' can't be null";
+        }
         if ($this->container['title'] === null) {
             $invalidProperties[] = "'title' can't be null";
         }
@@ -265,9 +268,6 @@ class ListStorefrontSectionsItem implements ModelInterface, ArrayAccess, \JsonSe
         }
         if ($this->container['position'] === null) {
             $invalidProperties[] = "'position' can't be null";
-        }
-        if ($this->container['kind'] === null) {
-            $invalidProperties[] = "'kind' can't be null";
         }
         if ($this->container['listing_ids'] === null) {
             $invalidProperties[] = "'listing_ids' can't be null";
@@ -384,30 +384,6 @@ class ListStorefrontSectionsItem implements ModelInterface, ArrayAccess, \JsonSe
     }
 
     /**
-     * Gets title
-     *
-     * @return string
-     */
-    public function getTitle()
-    {
-        return $this->container['title'];
-    }
-
-    /**
-     * Sets title
-     *
-     * @param string $title title
-     *
-     * @return self
-     */
-    public function setTitle($title)
-    {
-        $this->container['title'] = $title;
-
-        return $this;
-    }
-
-    /**
      * Gets storefront_id
      *
      * @return string|null
@@ -427,6 +403,54 @@ class ListStorefrontSectionsItem implements ModelInterface, ArrayAccess, \JsonSe
     public function setStorefrontId($storefront_id)
     {
         $this->container['storefront_id'] = $storefront_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets kind
+     *
+     * @return string
+     */
+    public function getKind()
+    {
+        return $this->container['kind'];
+    }
+
+    /**
+     * Sets kind
+     *
+     * @param string $kind kind
+     *
+     * @return self
+     */
+    public function setKind($kind)
+    {
+        $this->container['kind'] = $kind;
+
+        return $this;
+    }
+
+    /**
+     * Gets title
+     *
+     * @return string
+     */
+    public function getTitle()
+    {
+        return $this->container['title'];
+    }
+
+    /**
+     * Sets title
+     *
+     * @param string $title title
+     *
+     * @return self
+     */
+    public function setTitle($title)
+    {
+        $this->container['title'] = $title;
 
         return $this;
     }
@@ -475,30 +499,6 @@ class ListStorefrontSectionsItem implements ModelInterface, ArrayAccess, \JsonSe
     public function setPosition($position)
     {
         $this->container['position'] = $position;
-
-        return $this;
-    }
-
-    /**
-     * Gets kind
-     *
-     * @return string
-     */
-    public function getKind()
-    {
-        return $this->container['kind'];
-    }
-
-    /**
-     * Sets kind
-     *
-     * @param string $kind kind
-     *
-     * @return self
-     */
-    public function setKind($kind)
-    {
-        $this->container['kind'] = $kind;
 
         return $this;
     }

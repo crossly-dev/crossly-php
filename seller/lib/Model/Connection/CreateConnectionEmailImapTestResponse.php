@@ -60,8 +60,8 @@ class CreateConnectionEmailImapTestResponse implements ModelInterface, ArrayAcce
       * @var string[]
       */
     protected static $openAPITypes = [
-        'success' => 'bool',
-        'message' => 'string'
+        'data' => '\Crossly\Model\Ai\CreateAiKeyTestResponse',
+        'success' => 'bool'
     ];
 
     /**
@@ -72,8 +72,8 @@ class CreateConnectionEmailImapTestResponse implements ModelInterface, ArrayAcce
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'success' => null,
-        'message' => null
+        'data' => null,
+        'success' => null
     ];
 
     /**
@@ -103,8 +103,8 @@ class CreateConnectionEmailImapTestResponse implements ModelInterface, ArrayAcce
      * @var string[]
      */
     protected static $attributeMap = [
-        'success' => 'success',
-        'message' => 'message'
+        'data' => 'data',
+        'success' => 'success'
     ];
 
     /**
@@ -113,8 +113,8 @@ class CreateConnectionEmailImapTestResponse implements ModelInterface, ArrayAcce
      * @var string[]
      */
     protected static $setters = [
-        'success' => 'setSuccess',
-        'message' => 'setMessage'
+        'data' => 'setData',
+        'success' => 'setSuccess'
     ];
 
     /**
@@ -123,8 +123,8 @@ class CreateConnectionEmailImapTestResponse implements ModelInterface, ArrayAcce
      * @var string[]
      */
     protected static $getters = [
-        'success' => 'getSuccess',
-        'message' => 'getMessage'
+        'data' => 'getData',
+        'success' => 'getSuccess'
     ];
 
     /**
@@ -184,8 +184,8 @@ class CreateConnectionEmailImapTestResponse implements ModelInterface, ArrayAcce
      */
     public function __construct(array $data = null)
     {
+        $this->container['data'] = $data['data'] ?? null;
         $this->container['success'] = $data['success'] ?? null;
-        $this->container['message'] = $data['message'] ?? null;
     }
 
     /**
@@ -197,11 +197,11 @@ class CreateConnectionEmailImapTestResponse implements ModelInterface, ArrayAcce
     {
         $invalidProperties = [];
 
+        if ($this->container['data'] === null) {
+            $invalidProperties[] = "'data' can't be null";
+        }
         if ($this->container['success'] === null) {
             $invalidProperties[] = "'success' can't be null";
-        }
-        if ($this->container['message'] === null) {
-            $invalidProperties[] = "'message' can't be null";
         }
         return $invalidProperties;
     }
@@ -217,6 +217,30 @@ class CreateConnectionEmailImapTestResponse implements ModelInterface, ArrayAcce
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets data
+     *
+     * @return \Crossly\Model\Ai\CreateAiKeyTestResponse
+     */
+    public function getData()
+    {
+        return $this->container['data'];
+    }
+
+    /**
+     * Sets data
+     *
+     * @param \Crossly\Model\Ai\CreateAiKeyTestResponse $data data
+     *
+     * @return self
+     */
+    public function setData($data)
+    {
+        $this->container['data'] = $data;
+
+        return $this;
+    }
 
     /**
      * Gets success
@@ -238,30 +262,6 @@ class CreateConnectionEmailImapTestResponse implements ModelInterface, ArrayAcce
     public function setSuccess($success)
     {
         $this->container['success'] = $success;
-
-        return $this;
-    }
-
-    /**
-     * Gets message
-     *
-     * @return string
-     */
-    public function getMessage()
-    {
-        return $this->container['message'];
-    }
-
-    /**
-     * Sets message
-     *
-     * @param string $message message
-     *
-     * @return self
-     */
-    public function setMessage($message)
-    {
-        $this->container['message'] = $message;
 
         return $this;
     }

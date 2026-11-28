@@ -185,25 +185,25 @@ class CreateLookbookResponseDataBrand implements ModelInterface, ArrayAccess, \J
 
     const HEADING_FONT_SYSTEM = 'system';
     const HEADING_FONT_INTER = 'inter';
-    const HEADING_FONT_PLAYFAIR = 'playfair';
-    const HEADING_FONT_DM_SERIF = 'dm-serif';
-    const HEADING_FONT_CORMORANT = 'cormorant';
     const HEADING_FONT_SPACE_GROTESK = 'space-grotesk';
+    const HEADING_FONT_PLAYFAIR = 'playfair';
+    const HEADING_FONT_CORMORANT = 'cormorant';
+    const HEADING_FONT_ARCHIVO_BLACK = 'archivo-black';
+    const HEADING_FONT_DM_SERIF = 'dm-serif';
     const HEADING_FONT_SYNE = 'syne';
     const HEADING_FONT_BEBAS = 'bebas';
-    const HEADING_FONT_ARCHIVO_BLACK = 'archivo-black';
     const HEADING_FONT_CAVEAT = 'caveat';
     const HEADING_FONT_MONO = 'mono';
     const HEADING_FONT_SERIF = 'serif';
     const BODY_FONT_SYSTEM = 'system';
     const BODY_FONT_INTER = 'inter';
-    const BODY_FONT_PLAYFAIR = 'playfair';
-    const BODY_FONT_DM_SERIF = 'dm-serif';
-    const BODY_FONT_CORMORANT = 'cormorant';
     const BODY_FONT_SPACE_GROTESK = 'space-grotesk';
+    const BODY_FONT_PLAYFAIR = 'playfair';
+    const BODY_FONT_CORMORANT = 'cormorant';
+    const BODY_FONT_ARCHIVO_BLACK = 'archivo-black';
+    const BODY_FONT_DM_SERIF = 'dm-serif';
     const BODY_FONT_SYNE = 'syne';
     const BODY_FONT_BEBAS = 'bebas';
-    const BODY_FONT_ARCHIVO_BLACK = 'archivo-black';
     const BODY_FONT_CAVEAT = 'caveat';
     const BODY_FONT_MONO = 'mono';
     const BODY_FONT_SERIF = 'serif';
@@ -218,13 +218,13 @@ class CreateLookbookResponseDataBrand implements ModelInterface, ArrayAccess, \J
         return [
             self::HEADING_FONT_SYSTEM,
             self::HEADING_FONT_INTER,
-            self::HEADING_FONT_PLAYFAIR,
-            self::HEADING_FONT_DM_SERIF,
-            self::HEADING_FONT_CORMORANT,
             self::HEADING_FONT_SPACE_GROTESK,
+            self::HEADING_FONT_PLAYFAIR,
+            self::HEADING_FONT_CORMORANT,
+            self::HEADING_FONT_ARCHIVO_BLACK,
+            self::HEADING_FONT_DM_SERIF,
             self::HEADING_FONT_SYNE,
             self::HEADING_FONT_BEBAS,
-            self::HEADING_FONT_ARCHIVO_BLACK,
             self::HEADING_FONT_CAVEAT,
             self::HEADING_FONT_MONO,
             self::HEADING_FONT_SERIF,
@@ -241,13 +241,13 @@ class CreateLookbookResponseDataBrand implements ModelInterface, ArrayAccess, \J
         return [
             self::BODY_FONT_SYSTEM,
             self::BODY_FONT_INTER,
-            self::BODY_FONT_PLAYFAIR,
-            self::BODY_FONT_DM_SERIF,
-            self::BODY_FONT_CORMORANT,
             self::BODY_FONT_SPACE_GROTESK,
+            self::BODY_FONT_PLAYFAIR,
+            self::BODY_FONT_CORMORANT,
+            self::BODY_FONT_ARCHIVO_BLACK,
+            self::BODY_FONT_DM_SERIF,
             self::BODY_FONT_SYNE,
             self::BODY_FONT_BEBAS,
-            self::BODY_FONT_ARCHIVO_BLACK,
             self::BODY_FONT_CAVEAT,
             self::BODY_FONT_MONO,
             self::BODY_FONT_SERIF,

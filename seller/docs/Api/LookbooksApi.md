@@ -18,13 +18,14 @@ Method | HTTP request | Description
 [**listLookbookCampaigns()**](LookbooksApi.md#listLookbookCampaigns) | **GET** /v1/lookbook-campaigns | Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
 [**listLookbooks()**](LookbooksApi.md#listLookbooks) | **GET** /v1/lookbooks | Your lookbooks: id, slug, title, published, current design version and item count.
 [**listPrintMailJobs()**](LookbooksApi.md#listPrintMailJobs) | **GET** /v1/print-mail/jobs | Print-and-mail jobs (beta): provider, format, pieces, estimate, status and per-piece results.
+[**updateEmailProviderUs()**](LookbooksApi.md#updateEmailProviderUs) | **PUT** /v1/email-providers/{id}/uses | Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices &#x3D; wholesale invoices and quotes, receipts &#x3D; other buyer notices, sent from this address instead of from Crossly.
 [**updateLookbookDesign()**](LookbooksApi.md#updateLookbookDesign) | **PUT** /v1/lookbooks/{id}/design | Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
 
 
 ## `createLookbook()`
 
 ```php
-createLookbook(): \Crossly\Model\Lookbook\CreateLookbookResponse
+createLookbook($create_lookbook_request): \Crossly\Model\Lookbook\CreateLookbookResponse
 ```
 
 Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
@@ -46,9 +47,10 @@ $apiInstance = new Crossly\Api\LookbooksApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_lookbook_request = new \Crossly\Model\Lookbook\CreateLookbookRequest(); // \Crossly\Model\Lookbook\CreateLookbookRequest
 
 try {
-    $result = $apiInstance->createLookbook();
+    $result = $apiInstance->createLookbook($create_lookbook_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling LookbooksApi->createLookbook: ', $e->getMessage(), PHP_EOL;
@@ -57,7 +59,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_lookbook_request** | **\Crossly\Model\Lookbook\CreateLookbookRequest**|  | [optional]
 
 ### Return type
 
@@ -69,7 +73,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -78,7 +82,7 @@ This endpoint does not need any parameter.
 ## `createLookbookCampaign()`
 
 ```php
-createLookbookCampaign(): \Crossly\Model\Common\LookbookCampaignResponse
+createLookbookCampaign($create_lookbook_campaign_request): \Crossly\Model\Common\LookbookCampaignResponse
 ```
 
 Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
@@ -100,9 +104,10 @@ $apiInstance = new Crossly\Api\LookbooksApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_lookbook_campaign_request = new \Crossly\Model\Lookbook\CreateLookbookCampaignRequest(); // \Crossly\Model\Lookbook\CreateLookbookCampaignRequest
 
 try {
-    $result = $apiInstance->createLookbookCampaign();
+    $result = $apiInstance->createLookbookCampaign($create_lookbook_campaign_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling LookbooksApi->createLookbookCampaign: ', $e->getMessage(), PHP_EOL;
@@ -111,7 +116,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_lookbook_campaign_request** | **\Crossly\Model\Lookbook\CreateLookbookCampaignRequest**|  | [optional]
 
 ### Return type
 
@@ -123,7 +130,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -189,7 +196,7 @@ Name | Type | Description  | Notes
 ## `createLookbookCampaignPreview()`
 
 ```php
-createLookbookCampaignPreview(): \Crossly\Model\Lookbook\CreateLookbookCampaignPreviewResponse
+createLookbookCampaignPreview($create_lookbook_campaign_request): \Crossly\Model\Lookbook\CreateLookbookCampaignPreviewResponse
 ```
 
 Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
@@ -211,9 +218,10 @@ $apiInstance = new Crossly\Api\LookbooksApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_lookbook_campaign_request = new \Crossly\Model\Lookbook\CreateLookbookCampaignRequest(); // \Crossly\Model\Lookbook\CreateLookbookCampaignRequest
 
 try {
-    $result = $apiInstance->createLookbookCampaignPreview();
+    $result = $apiInstance->createLookbookCampaignPreview($create_lookbook_campaign_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling LookbooksApi->createLookbookCampaignPreview: ', $e->getMessage(), PHP_EOL;
@@ -222,7 +230,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_lookbook_campaign_request** | **\Crossly\Model\Lookbook\CreateLookbookCampaignRequest**|  | [optional]
 
 ### Return type
 
@@ -234,7 +244,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -243,7 +253,7 @@ This endpoint does not need any parameter.
 ## `createLookbookShareLink()`
 
 ```php
-createLookbookShareLink($id): \Crossly\Model\Lookbook\CreateLookbookShareLinkResponse
+createLookbookShareLink($id, $create_lookbook_share_link_request): \Crossly\Model\Lookbook\CreateLookbookShareLinkResponse
 ```
 
 Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once.
@@ -266,9 +276,10 @@ $apiInstance = new Crossly\Api\LookbooksApi(
     $config
 );
 $id = 'id_example'; // string
+$create_lookbook_share_link_request = new \Crossly\Model\Lookbook\CreateLookbookShareLinkRequest(); // \Crossly\Model\Lookbook\CreateLookbookShareLinkRequest
 
 try {
-    $result = $apiInstance->createLookbookShareLink($id);
+    $result = $apiInstance->createLookbookShareLink($id, $create_lookbook_share_link_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling LookbooksApi->createLookbookShareLink: ', $e->getMessage(), PHP_EOL;
@@ -280,6 +291,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_lookbook_share_link_request** | **\Crossly\Model\Lookbook\CreateLookbookShareLinkRequest**|  | [optional]
 
 ### Return type
 
@@ -291,7 +303,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -300,7 +312,7 @@ Name | Type | Description  | Notes
 ## `createPrintMailJob()`
 
 ```php
-createPrintMailJob(): \Crossly\Model\Print\CreatePrintMailJobResponse
+createPrintMailJob($create_print_mail_job_request): \Crossly\Model\Print\CreatePrintMailJobResponse
 ```
 
 Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
@@ -322,9 +334,10 @@ $apiInstance = new Crossly\Api\LookbooksApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_print_mail_job_request = new \Crossly\Model\Print\CreatePrintMailJobRequest(); // \Crossly\Model\Print\CreatePrintMailJobRequest
 
 try {
-    $result = $apiInstance->createPrintMailJob();
+    $result = $apiInstance->createPrintMailJob($create_print_mail_job_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling LookbooksApi->createPrintMailJob: ', $e->getMessage(), PHP_EOL;
@@ -333,7 +346,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_print_mail_job_request** | **\Crossly\Model\Print\CreatePrintMailJobRequest**|  | [optional]
 
 ### Return type
 
@@ -345,7 +360,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -354,7 +369,7 @@ This endpoint does not need any parameter.
 ## `createPrintMailJobConfirm()`
 
 ```php
-createPrintMailJobConfirm($id): \Crossly\Model\Print\CreatePrintMailJobConfirmResponse
+createPrintMailJobConfirm($id, $create_print_mail_job_confirm_request): \Crossly\Model\Print\CreatePrintMailJobConfirmResponse
 ```
 
 Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job's piece count. Your Lob or PostGrid account is billed.
@@ -377,9 +392,10 @@ $apiInstance = new Crossly\Api\LookbooksApi(
     $config
 );
 $id = 'id_example'; // string
+$create_print_mail_job_confirm_request = new \Crossly\Model\Print\CreatePrintMailJobConfirmRequest(); // \Crossly\Model\Print\CreatePrintMailJobConfirmRequest
 
 try {
-    $result = $apiInstance->createPrintMailJobConfirm($id);
+    $result = $apiInstance->createPrintMailJobConfirm($id, $create_print_mail_job_confirm_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling LookbooksApi->createPrintMailJobConfirm: ', $e->getMessage(), PHP_EOL;
@@ -391,6 +407,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_print_mail_job_confirm_request** | **\Crossly\Model\Print\CreatePrintMailJobConfirmRequest**|  | [optional]
 
 ### Return type
 
@@ -402,7 +419,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -579,7 +596,7 @@ This endpoint does not need any parameter.
 ## `listLookbookCampaignRecipients()`
 
 ```php
-listLookbookCampaignRecipients($id): \Crossly\Model\Lookbook\ListLookbookCampaignRecipientsResponse
+listLookbookCampaignRecipients($id, $status, $page, $limit): \Crossly\Model\Lookbook\ListLookbookCampaignRecipientsResponse
 ```
 
 Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
@@ -602,9 +619,12 @@ $apiInstance = new Crossly\Api\LookbooksApi(
     $config
 );
 $id = 'id_example'; // string
+$status = 'status_example'; // string
+$page = 3.4; // float
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listLookbookCampaignRecipients($id);
+    $result = $apiInstance->listLookbookCampaignRecipients($id, $status, $page, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling LookbooksApi->listLookbookCampaignRecipients: ', $e->getMessage(), PHP_EOL;
@@ -616,6 +636,9 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **status** | **string**|  | [optional]
+ **page** | **float**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -636,7 +659,7 @@ Name | Type | Description  | Notes
 ## `listLookbookCampaigns()`
 
 ```php
-listLookbookCampaigns(): \Crossly\Model\Lookbook\ListLookbookCampaignsResponse
+listLookbookCampaigns($collection_id): \Crossly\Model\Lookbook\ListLookbookCampaignsResponse
 ```
 
 Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
@@ -658,9 +681,10 @@ $apiInstance = new Crossly\Api\LookbooksApi(
     new GuzzleHttp\Client(),
     $config
 );
+$collection_id = 'collection_id_example'; // string
 
 try {
-    $result = $apiInstance->listLookbookCampaigns();
+    $result = $apiInstance->listLookbookCampaigns($collection_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling LookbooksApi->listLookbookCampaigns: ', $e->getMessage(), PHP_EOL;
@@ -669,7 +693,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **collection_id** | **string**|  | [optional]
 
 ### Return type
 
@@ -795,10 +821,69 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `updateEmailProviderUs()`
+
+```php
+updateEmailProviderUs($id, $update_email_provider_us_request): \Crossly\Model\Email\UpdateEmailProviderUsResponse
+```
+
+Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices = wholesale invoices and quotes, receipts = other buyer notices, sent from this address instead of from Crossly.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\LookbooksApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$update_email_provider_us_request = new \Crossly\Model\Email\UpdateEmailProviderUsRequest(); // \Crossly\Model\Email\UpdateEmailProviderUsRequest
+
+try {
+    $result = $apiInstance->updateEmailProviderUs($id, $update_email_provider_us_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling LookbooksApi->updateEmailProviderUs: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **update_email_provider_us_request** | **\Crossly\Model\Email\UpdateEmailProviderUsRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Email\UpdateEmailProviderUsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `updateLookbookDesign()`
 
 ```php
-updateLookbookDesign($id): \Crossly\Model\Lookbook\UpdateLookbookDesignResponse
+updateLookbookDesign($id, $update_lookbook_design_request): \Crossly\Model\Lookbook\UpdateLookbookDesignResponse
 ```
 
 Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
@@ -821,9 +906,10 @@ $apiInstance = new Crossly\Api\LookbooksApi(
     $config
 );
 $id = 'id_example'; // string
+$update_lookbook_design_request = new \Crossly\Model\Lookbook\UpdateLookbookDesignRequest(); // \Crossly\Model\Lookbook\UpdateLookbookDesignRequest
 
 try {
-    $result = $apiInstance->updateLookbookDesign($id);
+    $result = $apiInstance->updateLookbookDesign($id, $update_lookbook_design_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling LookbooksApi->updateLookbookDesign: ', $e->getMessage(), PHP_EOL;
@@ -835,6 +921,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_lookbook_design_request** | **\Crossly\Model\Lookbook\UpdateLookbookDesignRequest**|  | [optional]
 
 ### Return type
 
@@ -846,7 +933,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

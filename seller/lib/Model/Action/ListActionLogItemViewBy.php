@@ -169,14 +169,14 @@ class ListActionLogItemViewBy implements ModelInterface, ArrayAccess, \JsonSeria
         return self::$openAPIModelName;
     }
 
+    const KIND_APP = 'app';
+    const KIND_UNKNOWN = 'unknown';
     const KIND_PERSON = 'person';
     const KIND_RULE = 'rule';
     const KIND_SALE = 'sale';
     const KIND_BULK = 'bulk';
     const KIND_SCHEDULE = 'schedule';
-    const KIND_APP = 'app';
     const KIND_SYSTEM = 'system';
-    const KIND_UNKNOWN = 'unknown';
 
     /**
      * Gets allowable values of the enum
@@ -186,14 +186,14 @@ class ListActionLogItemViewBy implements ModelInterface, ArrayAccess, \JsonSeria
     public function getKindAllowableValues()
     {
         return [
+            self::KIND_APP,
+            self::KIND_UNKNOWN,
             self::KIND_PERSON,
             self::KIND_RULE,
             self::KIND_SALE,
             self::KIND_BULK,
             self::KIND_SCHEDULE,
-            self::KIND_APP,
             self::KIND_SYSTEM,
-            self::KIND_UNKNOWN,
         ];
     }
 

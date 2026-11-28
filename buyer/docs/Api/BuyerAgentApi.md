@@ -70,7 +70,7 @@ This endpoint does not need any parameter.
 ## `createBuyerAgentSessionAct()`
 
 ```php
-createBuyerAgentSessionAct($id): \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionActResponse
+createBuyerAgentSessionAct($id, $create_buyer_agent_session_act_request): \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionActResponse
 ```
 
 Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
@@ -93,9 +93,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerAgentApi(
     $config
 );
 $id = 'id_example'; // string
+$create_buyer_agent_session_act_request = new \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionActRequest(); // \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionActRequest
 
 try {
-    $result = $apiInstance->createBuyerAgentSessionAct($id);
+    $result = $apiInstance->createBuyerAgentSessionAct($id, $create_buyer_agent_session_act_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerAgentApi->createBuyerAgentSessionAct: ', $e->getMessage(), PHP_EOL;
@@ -107,6 +108,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_buyer_agent_session_act_request** | **\Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionActRequest**|  |
 
 ### Return type
 
@@ -118,7 +120,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -127,7 +129,7 @@ Name | Type | Description  | Notes
 ## `createBuyerAgentSessionReact()`
 
 ```php
-createBuyerAgentSessionReact($id): \Crossly\Buyer\Model\Agent\DeleteBuyerAgentSessionResponse
+createBuyerAgentSessionReact($id, $create_buyer_agent_session_react_request): \Crossly\Buyer\Model\Agent\DeleteBuyerAgentSessionResponse
 ```
 
 Like or dislike an option; the next search leans toward likes and drops dislikes.
@@ -150,9 +152,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerAgentApi(
     $config
 );
 $id = 'id_example'; // string
+$create_buyer_agent_session_react_request = new \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionReactRequest(); // \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionReactRequest
 
 try {
-    $result = $apiInstance->createBuyerAgentSessionReact($id);
+    $result = $apiInstance->createBuyerAgentSessionReact($id, $create_buyer_agent_session_react_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerAgentApi->createBuyerAgentSessionReact: ', $e->getMessage(), PHP_EOL;
@@ -164,6 +167,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_buyer_agent_session_react_request** | **\Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionReactRequest**|  |
 
 ### Return type
 
@@ -175,7 +179,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -184,7 +188,7 @@ Name | Type | Description  | Notes
 ## `createBuyerAgentSessionTurn()`
 
 ```php
-createBuyerAgentSessionTurn($id): \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionTurnResponse
+createBuyerAgentSessionTurn($id, $create_buyer_agent_session_turn_request): \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionTurnResponse
 ```
 
 Say something to the agent: what you want, a critique of the options (\"cheaper\", \"more like #2\"), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
@@ -207,9 +211,10 @@ $apiInstance = new Crossly\Buyer\Api\BuyerAgentApi(
     $config
 );
 $id = 'id_example'; // string
+$create_buyer_agent_session_turn_request = new \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionTurnRequest(); // \Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionTurnRequest
 
 try {
-    $result = $apiInstance->createBuyerAgentSessionTurn($id);
+    $result = $apiInstance->createBuyerAgentSessionTurn($id, $create_buyer_agent_session_turn_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerAgentApi->createBuyerAgentSessionTurn: ', $e->getMessage(), PHP_EOL;
@@ -221,6 +226,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_buyer_agent_session_turn_request** | **\Crossly\Buyer\Model\Agent\CreateBuyerAgentSessionTurnRequest**|  |
 
 ### Return type
 
@@ -232,7 +238,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

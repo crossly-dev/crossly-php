@@ -63,6 +63,7 @@ class GetBuyerRentalResponseDataExtensions implements ModelInterface, ArrayAcces
         'id' => 'string',
         'days' => 'float',
         'cents' => 'float',
+        'free_days' => 'float',
         'status' => 'string',
         'created_at' => 'string',
         'decided_at' => 'string'
@@ -79,6 +80,7 @@ class GetBuyerRentalResponseDataExtensions implements ModelInterface, ArrayAcces
         'id' => null,
         'days' => null,
         'cents' => null,
+        'free_days' => null,
         'status' => null,
         'created_at' => null,
         'decided_at' => null
@@ -114,6 +116,7 @@ class GetBuyerRentalResponseDataExtensions implements ModelInterface, ArrayAcces
         'id' => 'id',
         'days' => 'days',
         'cents' => 'cents',
+        'free_days' => 'freeDays',
         'status' => 'status',
         'created_at' => 'createdAt',
         'decided_at' => 'decidedAt'
@@ -128,6 +131,7 @@ class GetBuyerRentalResponseDataExtensions implements ModelInterface, ArrayAcces
         'id' => 'setId',
         'days' => 'setDays',
         'cents' => 'setCents',
+        'free_days' => 'setFreeDays',
         'status' => 'setStatus',
         'created_at' => 'setCreatedAt',
         'decided_at' => 'setDecidedAt'
@@ -142,6 +146,7 @@ class GetBuyerRentalResponseDataExtensions implements ModelInterface, ArrayAcces
         'id' => 'getId',
         'days' => 'getDays',
         'cents' => 'getCents',
+        'free_days' => 'getFreeDays',
         'status' => 'getStatus',
         'created_at' => 'getCreatedAt',
         'decided_at' => 'getDecidedAt'
@@ -207,6 +212,7 @@ class GetBuyerRentalResponseDataExtensions implements ModelInterface, ArrayAcces
         $this->container['id'] = $data['id'] ?? null;
         $this->container['days'] = $data['days'] ?? null;
         $this->container['cents'] = $data['cents'] ?? null;
+        $this->container['free_days'] = $data['free_days'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['decided_at'] = $data['decided_at'] ?? null;
@@ -229,6 +235,9 @@ class GetBuyerRentalResponseDataExtensions implements ModelInterface, ArrayAcces
         }
         if ($this->container['cents'] === null) {
             $invalidProperties[] = "'cents' can't be null";
+        }
+        if ($this->container['free_days'] === null) {
+            $invalidProperties[] = "'free_days' can't be null";
         }
         if ($this->container['status'] === null) {
             $invalidProperties[] = "'status' can't be null";
@@ -319,6 +328,30 @@ class GetBuyerRentalResponseDataExtensions implements ModelInterface, ArrayAcces
     public function setCents($cents)
     {
         $this->container['cents'] = $cents;
+
+        return $this;
+    }
+
+    /**
+     * Gets free_days
+     *
+     * @return float
+     */
+    public function getFreeDays()
+    {
+        return $this->container['free_days'];
+    }
+
+    /**
+     * Sets free_days
+     *
+     * @param float $free_days free_days
+     *
+     * @return self
+     */
+    public function setFreeDays($free_days)
+    {
+        $this->container['free_days'] = $free_days;
 
         return $this;
     }

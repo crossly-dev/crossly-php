@@ -14,7 +14,7 @@ Method | HTTP request | Description
 ## `createWorldExperienceHttpDomain()`
 
 ```php
-createWorldExperienceHttpDomain($experience_id): \Crossly\Model\World\CreateWorldExperienceHttpDomainResponse
+createWorldExperienceHttpDomain($experience_id, $create_world_experience_http_domain_request): \Crossly\Model\World\CreateWorldExperienceHttpDomainResponse
 ```
 
 Declare a domain server scripts may call (example.com or *.example.com). It is reviewed by a person before it works.
@@ -37,9 +37,10 @@ $apiInstance = new Crossly\Api\WorldsHttpApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
+$create_world_experience_http_domain_request = new \Crossly\Model\World\CreateWorldExperienceHttpDomainRequest(); // \Crossly\Model\World\CreateWorldExperienceHttpDomainRequest
 
 try {
-    $result = $apiInstance->createWorldExperienceHttpDomain($experience_id);
+    $result = $apiInstance->createWorldExperienceHttpDomain($experience_id, $create_world_experience_http_domain_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsHttpApi->createWorldExperienceHttpDomain: ', $e->getMessage(), PHP_EOL;
@@ -51,6 +52,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
+ **create_world_experience_http_domain_request** | **\Crossly\Model\World\CreateWorldExperienceHttpDomainRequest**|  | [optional]
 
 ### Return type
 
@@ -62,7 +64,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -246,7 +248,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceHttpSecret()`
 
 ```php
-updateWorldExperienceHttpSecret($experience_id, $name): \Crossly\Model\World\UpdateWorldExperienceHttpSecretResponse
+updateWorldExperienceHttpSecret($experience_id, $name, $update_world_experience_http_secret_request): \Crossly\Model\World\UpdateWorldExperienceHttpSecretResponse
 ```
 
 Set a secret (UPPER_SNAKE name). Scripts reference it as Http.secret(\"NAME\"); the value is never returned.
@@ -270,9 +272,10 @@ $apiInstance = new Crossly\Api\WorldsHttpApi(
 );
 $experience_id = 'experience_id_example'; // string
 $name = 'name_example'; // string
+$update_world_experience_http_secret_request = new \Crossly\Model\World\UpdateWorldExperienceHttpSecretRequest(); // \Crossly\Model\World\UpdateWorldExperienceHttpSecretRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceHttpSecret($experience_id, $name);
+    $result = $apiInstance->updateWorldExperienceHttpSecret($experience_id, $name, $update_world_experience_http_secret_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsHttpApi->updateWorldExperienceHttpSecret: ', $e->getMessage(), PHP_EOL;
@@ -285,6 +288,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **name** | **string**|  |
+ **update_world_experience_http_secret_request** | **\Crossly\Model\World\UpdateWorldExperienceHttpSecretRequest**|  | [optional]
 
 ### Return type
 
@@ -296,7 +300,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

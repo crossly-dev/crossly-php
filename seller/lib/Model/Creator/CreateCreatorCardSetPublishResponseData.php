@@ -65,7 +65,7 @@ class CreateCreatorCardSetPublishResponseData implements ModelInterface, ArrayAc
         'updated_at' => 'string',
         'check' => '\Crossly\Model\Common\CreatorCardSetResponseDataCheck',
         'published_at' => 'string',
-        'submitted' => '\Crossly\Model\Creator\CreateCreatorCardSetPublishResponseDataSubmitted',
+        'submitted' => '\Crossly\Model\Creator\CreateCreatorCardGamePublishResponseDataSubmitted',
         'game_id' => 'string',
         'set_code' => 'string',
         'published_version' => 'float',
@@ -413,7 +413,7 @@ class CreateCreatorCardSetPublishResponseData implements ModelInterface, ArrayAc
     /**
      * Gets submitted
      *
-     * @return \Crossly\Model\Creator\CreateCreatorCardSetPublishResponseDataSubmitted
+     * @return \Crossly\Model\Creator\CreateCreatorCardGamePublishResponseDataSubmitted
      */
     public function getSubmitted()
     {
@@ -423,7 +423,7 @@ class CreateCreatorCardSetPublishResponseData implements ModelInterface, ArrayAc
     /**
      * Sets submitted
      *
-     * @param \Crossly\Model\Creator\CreateCreatorCardSetPublishResponseDataSubmitted $submitted submitted
+     * @param \Crossly\Model\Creator\CreateCreatorCardGamePublishResponseDataSubmitted $submitted submitted
      *
      * @return self
      */

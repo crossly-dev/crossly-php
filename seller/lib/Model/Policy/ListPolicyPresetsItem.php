@@ -69,6 +69,7 @@ class ListPolicyPresetsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'updated_at' => '\DateTime',
         'user_id' => 'string',
         'is_default' => 'bool',
+        'storefront_id' => 'string',
         'kind' => 'string',
         'revision' => 'float',
         'has_domestic_rules' => 'bool'
@@ -91,6 +92,7 @@ class ListPolicyPresetsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'updated_at' => 'date-time',
         'user_id' => null,
         'is_default' => null,
+        'storefront_id' => null,
         'kind' => null,
         'revision' => null,
         'has_domestic_rules' => null
@@ -132,6 +134,7 @@ class ListPolicyPresetsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'updated_at' => 'updatedAt',
         'user_id' => 'userId',
         'is_default' => 'isDefault',
+        'storefront_id' => 'storefrontId',
         'kind' => 'kind',
         'revision' => 'revision',
         'has_domestic_rules' => 'hasDomesticRules'
@@ -152,6 +155,7 @@ class ListPolicyPresetsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'updated_at' => 'setUpdatedAt',
         'user_id' => 'setUserId',
         'is_default' => 'setIsDefault',
+        'storefront_id' => 'setStorefrontId',
         'kind' => 'setKind',
         'revision' => 'setRevision',
         'has_domestic_rules' => 'setHasDomesticRules'
@@ -172,6 +176,7 @@ class ListPolicyPresetsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'updated_at' => 'getUpdatedAt',
         'user_id' => 'getUserId',
         'is_default' => 'getIsDefault',
+        'storefront_id' => 'getStorefrontId',
         'kind' => 'getKind',
         'revision' => 'getRevision',
         'has_domestic_rules' => 'getHasDomesticRules'
@@ -243,6 +248,7 @@ class ListPolicyPresetsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->container['updated_at'] = $data['updated_at'] ?? null;
         $this->container['user_id'] = $data['user_id'] ?? null;
         $this->container['is_default'] = $data['is_default'] ?? null;
+        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
         $this->container['kind'] = $data['kind'] ?? null;
         $this->container['revision'] = $data['revision'] ?? null;
         $this->container['has_domestic_rules'] = $data['has_domestic_rules'] ?? null;
@@ -520,6 +526,30 @@ class ListPolicyPresetsItem implements ModelInterface, ArrayAccess, \JsonSeriali
     public function setIsDefault($is_default)
     {
         $this->container['is_default'] = $is_default;
+
+        return $this;
+    }
+
+    /**
+     * Gets storefront_id
+     *
+     * @return string|null
+     */
+    public function getStorefrontId()
+    {
+        return $this->container['storefront_id'];
+    }
+
+    /**
+     * Sets storefront_id
+     *
+     * @param string|null $storefront_id storefront_id
+     *
+     * @return self
+     */
+    public function setStorefrontId($storefront_id)
+    {
+        $this->container['storefront_id'] = $storefront_id;
 
         return $this;
     }

@@ -208,8 +208,8 @@ class ListAutomaticDiscountsItemAppliesTo implements ModelInterface, ArrayAccess
         return self::$openAPIModelName;
     }
 
-    const MODE_SELECTION = 'selection';
     const MODE_ALL = 'all';
+    const MODE_SELECTION = 'selection';
 
     /**
      * Gets allowable values of the enum
@@ -219,8 +219,8 @@ class ListAutomaticDiscountsItemAppliesTo implements ModelInterface, ArrayAccess
     public function getModeAllowableValues()
     {
         return [
-            self::MODE_SELECTION,
             self::MODE_ALL,
+            self::MODE_SELECTION,
         ];
     }
 

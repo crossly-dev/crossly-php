@@ -69,17 +69,17 @@ class ListWholesaleCatalogsItem implements ModelInterface, ArrayAccess, \JsonSer
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime',
         'description' => 'string',
-        'listed_at' => '\DateTime',
         'slug' => 'string',
         'storefront_id' => 'string',
+        'listed_at' => '\DateTime',
         'min_order_quantity' => 'float',
         'seller_user_id' => 'string',
         'cover_image_url' => 'string',
         'min_order_cents' => 'float',
         'listed' => 'bool',
         'visibility' => 'string',
-        'return_preset_id' => 'string',
         'shipping_preset_id' => 'string',
+        'return_preset_id' => 'string',
         'payment_preset_id' => 'string',
         'auto_approve' => 'string',
         'requires_business_verification' => 'bool',
@@ -113,17 +113,17 @@ class ListWholesaleCatalogsItem implements ModelInterface, ArrayAccess, \JsonSer
         'created_at' => 'date-time',
         'updated_at' => 'date-time',
         'description' => null,
-        'listed_at' => 'date-time',
         'slug' => null,
         'storefront_id' => null,
+        'listed_at' => 'date-time',
         'min_order_quantity' => null,
         'seller_user_id' => null,
         'cover_image_url' => null,
         'min_order_cents' => null,
         'listed' => null,
         'visibility' => null,
-        'return_preset_id' => null,
         'shipping_preset_id' => null,
+        'return_preset_id' => null,
         'payment_preset_id' => null,
         'auto_approve' => null,
         'requires_business_verification' => null,
@@ -176,17 +176,17 @@ class ListWholesaleCatalogsItem implements ModelInterface, ArrayAccess, \JsonSer
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt',
         'description' => 'description',
-        'listed_at' => 'listedAt',
         'slug' => 'slug',
         'storefront_id' => 'storefrontId',
+        'listed_at' => 'listedAt',
         'min_order_quantity' => 'minOrderQuantity',
         'seller_user_id' => 'sellerUserId',
         'cover_image_url' => 'coverImageUrl',
         'min_order_cents' => 'minOrderCents',
         'listed' => 'listed',
         'visibility' => 'visibility',
-        'return_preset_id' => 'returnPresetId',
         'shipping_preset_id' => 'shippingPresetId',
+        'return_preset_id' => 'returnPresetId',
         'payment_preset_id' => 'paymentPresetId',
         'auto_approve' => 'autoApprove',
         'requires_business_verification' => 'requiresBusinessVerification',
@@ -218,17 +218,17 @@ class ListWholesaleCatalogsItem implements ModelInterface, ArrayAccess, \JsonSer
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt',
         'description' => 'setDescription',
-        'listed_at' => 'setListedAt',
         'slug' => 'setSlug',
         'storefront_id' => 'setStorefrontId',
+        'listed_at' => 'setListedAt',
         'min_order_quantity' => 'setMinOrderQuantity',
         'seller_user_id' => 'setSellerUserId',
         'cover_image_url' => 'setCoverImageUrl',
         'min_order_cents' => 'setMinOrderCents',
         'listed' => 'setListed',
         'visibility' => 'setVisibility',
-        'return_preset_id' => 'setReturnPresetId',
         'shipping_preset_id' => 'setShippingPresetId',
+        'return_preset_id' => 'setReturnPresetId',
         'payment_preset_id' => 'setPaymentPresetId',
         'auto_approve' => 'setAutoApprove',
         'requires_business_verification' => 'setRequiresBusinessVerification',
@@ -260,17 +260,17 @@ class ListWholesaleCatalogsItem implements ModelInterface, ArrayAccess, \JsonSer
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt',
         'description' => 'getDescription',
-        'listed_at' => 'getListedAt',
         'slug' => 'getSlug',
         'storefront_id' => 'getStorefrontId',
+        'listed_at' => 'getListedAt',
         'min_order_quantity' => 'getMinOrderQuantity',
         'seller_user_id' => 'getSellerUserId',
         'cover_image_url' => 'getCoverImageUrl',
         'min_order_cents' => 'getMinOrderCents',
         'listed' => 'getListed',
         'visibility' => 'getVisibility',
-        'return_preset_id' => 'getReturnPresetId',
         'shipping_preset_id' => 'getShippingPresetId',
+        'return_preset_id' => 'getReturnPresetId',
         'payment_preset_id' => 'getPaymentPresetId',
         'auto_approve' => 'getAutoApprove',
         'requires_business_verification' => 'getRequiresBusinessVerification',
@@ -353,17 +353,17 @@ class ListWholesaleCatalogsItem implements ModelInterface, ArrayAccess, \JsonSer
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['updated_at'] = $data['updated_at'] ?? null;
         $this->container['description'] = $data['description'] ?? null;
-        $this->container['listed_at'] = $data['listed_at'] ?? null;
         $this->container['slug'] = $data['slug'] ?? null;
         $this->container['storefront_id'] = $data['storefront_id'] ?? null;
+        $this->container['listed_at'] = $data['listed_at'] ?? null;
         $this->container['min_order_quantity'] = $data['min_order_quantity'] ?? null;
         $this->container['seller_user_id'] = $data['seller_user_id'] ?? null;
         $this->container['cover_image_url'] = $data['cover_image_url'] ?? null;
         $this->container['min_order_cents'] = $data['min_order_cents'] ?? null;
         $this->container['listed'] = $data['listed'] ?? null;
         $this->container['visibility'] = $data['visibility'] ?? null;
-        $this->container['return_preset_id'] = $data['return_preset_id'] ?? null;
         $this->container['shipping_preset_id'] = $data['shipping_preset_id'] ?? null;
+        $this->container['return_preset_id'] = $data['return_preset_id'] ?? null;
         $this->container['payment_preset_id'] = $data['payment_preset_id'] ?? null;
         $this->container['auto_approve'] = $data['auto_approve'] ?? null;
         $this->container['requires_business_verification'] = $data['requires_business_verification'] ?? null;
@@ -666,30 +666,6 @@ class ListWholesaleCatalogsItem implements ModelInterface, ArrayAccess, \JsonSer
     }
 
     /**
-     * Gets listed_at
-     *
-     * @return \DateTime|null
-     */
-    public function getListedAt()
-    {
-        return $this->container['listed_at'];
-    }
-
-    /**
-     * Sets listed_at
-     *
-     * @param \DateTime|null $listed_at listed_at
-     *
-     * @return self
-     */
-    public function setListedAt($listed_at)
-    {
-        $this->container['listed_at'] = $listed_at;
-
-        return $this;
-    }
-
-    /**
      * Gets slug
      *
      * @return string
@@ -733,6 +709,30 @@ class ListWholesaleCatalogsItem implements ModelInterface, ArrayAccess, \JsonSer
     public function setStorefrontId($storefront_id)
     {
         $this->container['storefront_id'] = $storefront_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets listed_at
+     *
+     * @return \DateTime|null
+     */
+    public function getListedAt()
+    {
+        return $this->container['listed_at'];
+    }
+
+    /**
+     * Sets listed_at
+     *
+     * @param \DateTime|null $listed_at listed_at
+     *
+     * @return self
+     */
+    public function setListedAt($listed_at)
+    {
+        $this->container['listed_at'] = $listed_at;
 
         return $this;
     }
@@ -882,30 +882,6 @@ class ListWholesaleCatalogsItem implements ModelInterface, ArrayAccess, \JsonSer
     }
 
     /**
-     * Gets return_preset_id
-     *
-     * @return string|null
-     */
-    public function getReturnPresetId()
-    {
-        return $this->container['return_preset_id'];
-    }
-
-    /**
-     * Sets return_preset_id
-     *
-     * @param string|null $return_preset_id return_preset_id
-     *
-     * @return self
-     */
-    public function setReturnPresetId($return_preset_id)
-    {
-        $this->container['return_preset_id'] = $return_preset_id;
-
-        return $this;
-    }
-
-    /**
      * Gets shipping_preset_id
      *
      * @return string|null
@@ -925,6 +901,30 @@ class ListWholesaleCatalogsItem implements ModelInterface, ArrayAccess, \JsonSer
     public function setShippingPresetId($shipping_preset_id)
     {
         $this->container['shipping_preset_id'] = $shipping_preset_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets return_preset_id
+     *
+     * @return string|null
+     */
+    public function getReturnPresetId()
+    {
+        return $this->container['return_preset_id'];
+    }
+
+    /**
+     * Sets return_preset_id
+     *
+     * @param string|null $return_preset_id return_preset_id
+     *
+     * @return self
+     */
+    public function setReturnPresetId($return_preset_id)
+    {
+        $this->container['return_preset_id'] = $return_preset_id;
 
         return $this;
     }

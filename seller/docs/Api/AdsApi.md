@@ -46,7 +46,7 @@ Method | HTTP request | Description
 ## `createAdOffsiteCampaign()`
 
 ```php
-createAdOffsiteCampaign(): \Crossly\Model\Ad\CreateAdOffsiteCampaignResponse
+createAdOffsiteCampaign($create_ad_offsite_campaign_request): \Crossly\Model\Ad\CreateAdOffsiteCampaignResponse
 ```
 
 Launch an offsite campaign for an item.
@@ -70,9 +70,10 @@ $apiInstance = new Crossly\Api\AdsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_ad_offsite_campaign_request = new \Crossly\Model\Ad\CreateAdOffsiteCampaignRequest(); // \Crossly\Model\Ad\CreateAdOffsiteCampaignRequest
 
 try {
-    $result = $apiInstance->createAdOffsiteCampaign();
+    $result = $apiInstance->createAdOffsiteCampaign($create_ad_offsite_campaign_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->createAdOffsiteCampaign: ', $e->getMessage(), PHP_EOL;
@@ -81,7 +82,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_ad_offsite_campaign_request** | **\Crossly\Model\Ad\CreateAdOffsiteCampaignRequest**|  |
 
 ### Return type
 
@@ -93,7 +96,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -158,7 +161,7 @@ This endpoint does not need any parameter.
 ## `createListingAdBulkAdd()`
 
 ```php
-createListingAdBulkAdd(): \Crossly\Model\Listing\CreateListingAdBulkAddResponse
+createListingAdBulkAdd($create_listing_ad_bulk_add_request): \Crossly\Model\Listing\CreateListingAdBulkAddResponse
 ```
 
 Add listings to a campaign by master listing id: each listing's live row on `platform` joins campaignId (a Crossly campaign uuid, or the marketplace's campaign id). A listing not live there is its own failed result.
@@ -180,9 +183,10 @@ $apiInstance = new Crossly\Api\AdsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_ad_bulk_add_request = new \Crossly\Model\Listing\CreateListingAdBulkAddRequest(); // \Crossly\Model\Listing\CreateListingAdBulkAddRequest
 
 try {
-    $result = $apiInstance->createListingAdBulkAdd();
+    $result = $apiInstance->createListingAdBulkAdd($create_listing_ad_bulk_add_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->createListingAdBulkAdd: ', $e->getMessage(), PHP_EOL;
@@ -191,7 +195,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_ad_bulk_add_request** | **\Crossly\Model\Listing\CreateListingAdBulkAddRequest**|  |
 
 ### Return type
 
@@ -203,7 +209,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -212,7 +218,7 @@ This endpoint does not need any parameter.
 ## `createListingAdCampaign()`
 
 ```php
-createListingAdCampaign($platform): \Crossly\Model\Listing\CreateListingAdCampaignResponse
+createListingAdCampaign($platform, $create_listing_ad_campaign_request): \Crossly\Model\Listing\CreateListingAdCampaignResponse
 ```
 
 Create a campaign on the marketplace: program (promoted_listing_rate = eBay General, a % of the sale; cpc_campaign = eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
@@ -235,9 +241,10 @@ $apiInstance = new Crossly\Api\AdsApi(
     $config
 );
 $platform = 'platform_example'; // string
+$create_listing_ad_campaign_request = new \Crossly\Model\Listing\CreateListingAdCampaignRequest(); // \Crossly\Model\Listing\CreateListingAdCampaignRequest
 
 try {
-    $result = $apiInstance->createListingAdCampaign($platform);
+    $result = $apiInstance->createListingAdCampaign($platform, $create_listing_ad_campaign_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->createListingAdCampaign: ', $e->getMessage(), PHP_EOL;
@@ -249,6 +256,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **string**|  |
+ **create_listing_ad_campaign_request** | **\Crossly\Model\Listing\CreateListingAdCampaignRequest**|  |
 
 ### Return type
 
@@ -260,7 +268,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -269,7 +277,7 @@ Name | Type | Description  | Notes
 ## `createListingAdCampaignListing()`
 
 ```php
-createListingAdCampaignListing($platform, $campaign_id): \Crossly\Model\Listing\CreateListingAdCampaignListingResponse
+createListingAdCampaignListing($platform, $campaign_id, $create_listing_ad_campaign_listing_request): \Crossly\Model\Listing\CreateListingAdCampaignListingResponse
 ```
 
 Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing.
@@ -293,9 +301,10 @@ $apiInstance = new Crossly\Api\AdsApi(
 );
 $platform = 'platform_example'; // string
 $campaign_id = 'campaign_id_example'; // string
+$create_listing_ad_campaign_listing_request = new \Crossly\Model\Listing\CreateListingAdCampaignListingRequest(); // \Crossly\Model\Listing\CreateListingAdCampaignListingRequest
 
 try {
-    $result = $apiInstance->createListingAdCampaignListing($platform, $campaign_id);
+    $result = $apiInstance->createListingAdCampaignListing($platform, $campaign_id, $create_listing_ad_campaign_listing_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->createListingAdCampaignListing: ', $e->getMessage(), PHP_EOL;
@@ -308,6 +317,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **string**|  |
  **campaign_id** | **string**|  |
+ **create_listing_ad_campaign_listing_request** | **\Crossly\Model\Listing\CreateListingAdCampaignListingRequest**|  |
 
 ### Return type
 
@@ -319,7 +329,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -328,7 +338,7 @@ Name | Type | Description  | Notes
 ## `createListingAdCampaignListingRemove()`
 
 ```php
-createListingAdCampaignListingRemove($platform, $campaign_id): \Crossly\Model\Listing\CreateListingAdCampaignListingResponse
+createListingAdCampaignListingRemove($platform, $campaign_id, $update_live_stream_lineup_request): \Crossly\Model\Listing\CreateListingAdCampaignListingResponse
 ```
 
 Stop promoting listings in a marketplace campaign. One result per listing.
@@ -352,9 +362,10 @@ $apiInstance = new Crossly\Api\AdsApi(
 );
 $platform = 'platform_example'; // string
 $campaign_id = 'campaign_id_example'; // string
+$update_live_stream_lineup_request = new \Crossly\Model\Live\UpdateLiveStreamLineupRequest(); // \Crossly\Model\Live\UpdateLiveStreamLineupRequest
 
 try {
-    $result = $apiInstance->createListingAdCampaignListingRemove($platform, $campaign_id);
+    $result = $apiInstance->createListingAdCampaignListingRemove($platform, $campaign_id, $update_live_stream_lineup_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->createListingAdCampaignListingRemove: ', $e->getMessage(), PHP_EOL;
@@ -367,6 +378,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **string**|  |
  **campaign_id** | **string**|  |
+ **update_live_stream_lineup_request** | **\Crossly\Model\Live\UpdateLiveStreamLineupRequest**|  |
 
 ### Return type
 
@@ -378,7 +390,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -387,7 +399,7 @@ Name | Type | Description  | Notes
 ## `createSponsoredAdBillingTopupLink()`
 
 ```php
-createSponsoredAdBillingTopupLink(): \Crossly\Model\Sponsored\CreateSponsoredAdBillingTopupLinkResponse
+createSponsoredAdBillingTopupLink($create_sponsored_ad_billing_topup_link_request): \Crossly\Model\Sponsored\CreateSponsoredAdBillingTopupLinkResponse
 ```
 
 A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
@@ -409,9 +421,10 @@ $apiInstance = new Crossly\Api\AdsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_sponsored_ad_billing_topup_link_request = new \Crossly\Model\Sponsored\CreateSponsoredAdBillingTopupLinkRequest(); // \Crossly\Model\Sponsored\CreateSponsoredAdBillingTopupLinkRequest
 
 try {
-    $result = $apiInstance->createSponsoredAdBillingTopupLink();
+    $result = $apiInstance->createSponsoredAdBillingTopupLink($create_sponsored_ad_billing_topup_link_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->createSponsoredAdBillingTopupLink: ', $e->getMessage(), PHP_EOL;
@@ -420,7 +433,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_sponsored_ad_billing_topup_link_request** | **\Crossly\Model\Sponsored\CreateSponsoredAdBillingTopupLinkRequest**|  |
 
 ### Return type
 
@@ -432,7 +447,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -441,7 +456,7 @@ This endpoint does not need any parameter.
 ## `createSponsoredAdBoostRemove()`
 
 ```php
-createSponsoredAdBoostRemove(): \Crossly\Model\Sponsored\CreateSponsoredAdBoostRemoveResponse
+createSponsoredAdBoostRemove($update_live_stream_lineup_request): \Crossly\Model\Sponsored\CreateSponsoredAdBoostRemoveResponse
 ```
 
 Stop boosting listings in bulk.
@@ -463,9 +478,10 @@ $apiInstance = new Crossly\Api\AdsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_live_stream_lineup_request = new \Crossly\Model\Live\UpdateLiveStreamLineupRequest(); // \Crossly\Model\Live\UpdateLiveStreamLineupRequest
 
 try {
-    $result = $apiInstance->createSponsoredAdBoostRemove();
+    $result = $apiInstance->createSponsoredAdBoostRemove($update_live_stream_lineup_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->createSponsoredAdBoostRemove: ', $e->getMessage(), PHP_EOL;
@@ -474,7 +490,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_live_stream_lineup_request** | **\Crossly\Model\Live\UpdateLiveStreamLineupRequest**|  |
 
 ### Return type
 
@@ -486,7 +504,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -719,7 +737,7 @@ This endpoint does not need any parameter.
 ## `getAdOffsiteEligibility()`
 
 ```php
-getAdOffsiteEligibility(): \Crossly\Model\Ad\GetAdOffsiteEligibilityResponse
+getAdOffsiteEligibility($network, $category): \Crossly\Model\Ad\GetAdOffsiteEligibilityResponse
 ```
 
 Whether an item can run offsite, and why not.
@@ -743,9 +761,11 @@ $apiInstance = new Crossly\Api\AdsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$network = 'network_example'; // string
+$category = 'category_example'; // string
 
 try {
-    $result = $apiInstance->getAdOffsiteEligibility();
+    $result = $apiInstance->getAdOffsiteEligibility($network, $category);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->getAdOffsiteEligibility: ', $e->getMessage(), PHP_EOL;
@@ -754,7 +774,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **network** | **string**|  |
+ **category** | **string**|  |
 
 ### Return type
 
@@ -888,7 +911,7 @@ Name | Type | Description  | Notes
 ## `getSponsoredAdBilling()`
 
 ```php
-getSponsoredAdBilling(): \Crossly\Model\Sponsored\GetSponsoredAdBillingResponse
+getSponsoredAdBilling($refresh): \Crossly\Model\Sponsored\GetSponsoredAdBillingResponse
 ```
 
 What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh=true re-reads the balance.
@@ -910,9 +933,10 @@ $apiInstance = new Crossly\Api\AdsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$refresh = 'refresh_example'; // string
 
 try {
-    $result = $apiInstance->getSponsoredAdBilling();
+    $result = $apiInstance->getSponsoredAdBilling($refresh);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->getSponsoredAdBilling: ', $e->getMessage(), PHP_EOL;
@@ -921,7 +945,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **refresh** | **string**|  | [optional]
 
 ### Return type
 
@@ -1113,7 +1139,7 @@ Name | Type | Description  | Notes
 ## `getSponsoredAdCampaign()`
 
 ```php
-getSponsoredAdCampaign($id): \Crossly\Model\Common\SponsoredAdCampaignResponse
+getSponsoredAdCampaign($id, $from, $to): \Crossly\Model\Common\SponsoredAdCampaignResponse
 ```
 
 One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has `catalogs`: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS.
@@ -1136,9 +1162,11 @@ $apiInstance = new Crossly\Api\AdsApi(
     $config
 );
 $id = 'id_example'; // string
+$from = 'from_example'; // string
+$to = 'to_example'; // string
 
 try {
-    $result = $apiInstance->getSponsoredAdCampaign($id);
+    $result = $apiInstance->getSponsoredAdCampaign($id, $from, $to);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->getSponsoredAdCampaign: ', $e->getMessage(), PHP_EOL;
@@ -1150,6 +1178,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **from** | **string**|  | [optional]
+ **to** | **string**|  | [optional]
 
 ### Return type
 
@@ -1170,7 +1200,7 @@ Name | Type | Description  | Notes
 ## `getSponsoredAdFund()`
 
 ```php
-getSponsoredAdFund(): \Crossly\Model\Sponsored\GetSponsoredAdFundResponse
+getSponsoredAdFund($refresh): \Crossly\Model\Sponsored\GetSponsoredAdFundResponse
 ```
 
 What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh=true re-reads CBX.
@@ -1192,9 +1222,10 @@ $apiInstance = new Crossly\Api\AdsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$refresh = 'refresh_example'; // string
 
 try {
-    $result = $apiInstance->getSponsoredAdFund();
+    $result = $apiInstance->getSponsoredAdFund($refresh);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->getSponsoredAdFund: ', $e->getMessage(), PHP_EOL;
@@ -1203,7 +1234,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **refresh** | **string**|  | [optional]
 
 ### Return type
 
@@ -1224,7 +1257,7 @@ This endpoint does not need any parameter.
 ## `getSponsoredAdReport()`
 
 ```php
-getSponsoredAdReport(): \Crossly\Model\Sponsored\GetSponsoredAdReportResponse
+getSponsoredAdReport($from, $to): \Crossly\Model\Sponsored\GetSponsoredAdReportResponse
 ```
 
 Sponsored report for a range: totals (spend, impressions, clicks, CTR, average CPC, attributed orders and revenue, ROAS), a zero-filled daily series, per-campaign rows (targetType listings | wholesale_catalog) and `catalogs`, one row per boosted catalog. Listing orders are Crossly purchases of the advertised listing within 7 days of a click by the same buyer; catalog orders are trade orders with that seller within 7 days of a catalog click by the same buyer. Catalog impressions count once per viewer per day.
@@ -1246,9 +1279,11 @@ $apiInstance = new Crossly\Api\AdsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$from = 'from_example'; // string
+$to = 'to_example'; // string
 
 try {
-    $result = $apiInstance->getSponsoredAdReport();
+    $result = $apiInstance->getSponsoredAdReport($from, $to);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->getSponsoredAdReport: ', $e->getMessage(), PHP_EOL;
@@ -1257,7 +1292,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **string**|  | [optional]
+ **to** | **string**|  | [optional]
 
 ### Return type
 
@@ -1332,7 +1370,7 @@ This endpoint does not need any parameter.
 ## `listListingAdCampaigns()`
 
 ```php
-listListingAdCampaigns($platform): \Crossly\Model\Listing\ListListingAdCampaignsResponse
+listListingAdCampaigns($platform, $refresh): \Crossly\Model\Listing\ListListingAdCampaignsResponse
 ```
 
 Your ad campaigns on one marketplace (cached up to 15 minutes; refresh=true asks the marketplace now).
@@ -1355,9 +1393,10 @@ $apiInstance = new Crossly\Api\AdsApi(
     $config
 );
 $platform = 'platform_example'; // string
+$refresh = 'refresh_example'; // string
 
 try {
-    $result = $apiInstance->listListingAdCampaigns($platform);
+    $result = $apiInstance->listListingAdCampaigns($platform, $refresh);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->listListingAdCampaigns: ', $e->getMessage(), PHP_EOL;
@@ -1369,6 +1408,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **string**|  |
+ **refresh** | **string**|  | [optional]
 
 ### Return type
 
@@ -1443,7 +1483,7 @@ This endpoint does not need any parameter.
 ## `listSponsoredAdBillingHistory()`
 
 ```php
-listSponsoredAdBillingHistory(): \Crossly\Model\Sponsored\ListSponsoredAdBillingHistoryResponse
+listSponsoredAdBillingHistory($kind, $before, $limit): \Crossly\Model\Sponsored\ListSponsoredAdBillingHistoryResponse
 ```
 
 Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
@@ -1465,9 +1505,12 @@ $apiInstance = new Crossly\Api\AdsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$kind = 'kind_example'; // string
+$before = 'before_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listSponsoredAdBillingHistory();
+    $result = $apiInstance->listSponsoredAdBillingHistory($kind, $before, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->listSponsoredAdBillingHistory: ', $e->getMessage(), PHP_EOL;
@@ -1476,7 +1519,11 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **string**|  | [optional]
+ **before** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -1605,7 +1652,7 @@ This endpoint does not need any parameter.
 ## `listSponsoredAdCampaigns()`
 
 ```php
-listSponsoredAdCampaigns(): \Crossly\Model\Sponsored\ListSponsoredAdCampaignsResponse
+listSponsoredAdCampaigns($from, $to): \Crossly\Model\Sponsored\ListSponsoredAdCampaignsResponse
 ```
 
 Your Sponsored Listings campaigns with status, pacing (spent today, daily cap reached), budgets, bids, placements and stats for the range (from/to, YYYY-MM-DD; default last 30 days).
@@ -1627,9 +1674,11 @@ $apiInstance = new Crossly\Api\AdsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$from = 'from_example'; // string
+$to = 'to_example'; // string
 
 try {
-    $result = $apiInstance->listSponsoredAdCampaigns();
+    $result = $apiInstance->listSponsoredAdCampaigns($from, $to);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->listSponsoredAdCampaigns: ', $e->getMessage(), PHP_EOL;
@@ -1638,7 +1687,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **string**|  | [optional]
+ **to** | **string**|  | [optional]
 
 ### Return type
 
@@ -1659,7 +1711,7 @@ This endpoint does not need any parameter.
 ## `listSponsoredAdListings()`
 
 ```php
-listSponsoredAdListings(): \Crossly\Model\Sponsored\ListSponsoredAdListingsResponse
+listSponsoredAdListings($from, $to): \Crossly\Model\Sponsored\ListSponsoredAdListingsResponse
 ```
 
 Per-listing ad performance across campaigns for a range, plus suggestions: live listings with views but few sales that are not sponsored yet, with a suggested bid.
@@ -1681,9 +1733,11 @@ $apiInstance = new Crossly\Api\AdsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$from = 'from_example'; // string
+$to = 'to_example'; // string
 
 try {
-    $result = $apiInstance->listSponsoredAdListings();
+    $result = $apiInstance->listSponsoredAdListings($from, $to);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->listSponsoredAdListings: ', $e->getMessage(), PHP_EOL;
@@ -1692,7 +1746,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **string**|  | [optional]
+ **to** | **string**|  | [optional]
 
 ### Return type
 
@@ -1713,7 +1770,7 @@ This endpoint does not need any parameter.
 ## `updateAdOffsite()`
 
 ```php
-updateAdOffsite(): \Crossly\Model\Ad\UpdateAdOffsiteResponse
+updateAdOffsite($update_ad_offsite_request): \Crossly\Model\Ad\UpdateAdOffsiteResponse
 ```
 
 Turn offsite ads on or off. Yours alone to set.
@@ -1737,9 +1794,10 @@ $apiInstance = new Crossly\Api\AdsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_ad_offsite_request = new \Crossly\Model\Ad\UpdateAdOffsiteRequest(); // \Crossly\Model\Ad\UpdateAdOffsiteRequest
 
 try {
-    $result = $apiInstance->updateAdOffsite();
+    $result = $apiInstance->updateAdOffsite($update_ad_offsite_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->updateAdOffsite: ', $e->getMessage(), PHP_EOL;
@@ -1748,7 +1806,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_ad_offsite_request** | **\Crossly\Model\Ad\UpdateAdOffsiteRequest**|  |
 
 ### Return type
 
@@ -1760,7 +1820,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1769,7 +1829,7 @@ This endpoint does not need any parameter.
 ## `updateListingAdCampaign()`
 
 ```php
-updateListingAdCampaign($platform, $campaign_id): \Crossly\Model\Listing\CreateListingAdCampaignResponse
+updateListingAdCampaign($platform, $campaign_id, $update_listing_ad_campaign_request): \Crossly\Model\Listing\CreateListingAdCampaignResponse
 ```
 
 Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended.
@@ -1793,9 +1853,10 @@ $apiInstance = new Crossly\Api\AdsApi(
 );
 $platform = 'platform_example'; // string
 $campaign_id = 'campaign_id_example'; // string
+$update_listing_ad_campaign_request = new \Crossly\Model\Listing\UpdateListingAdCampaignRequest(); // \Crossly\Model\Listing\UpdateListingAdCampaignRequest
 
 try {
-    $result = $apiInstance->updateListingAdCampaign($platform, $campaign_id);
+    $result = $apiInstance->updateListingAdCampaign($platform, $campaign_id, $update_listing_ad_campaign_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->updateListingAdCampaign: ', $e->getMessage(), PHP_EOL;
@@ -1808,6 +1869,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **string**|  |
  **campaign_id** | **string**|  |
+ **update_listing_ad_campaign_request** | **\Crossly\Model\Listing\UpdateListingAdCampaignRequest**|  |
 
 ### Return type
 
@@ -1819,7 +1881,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1828,7 +1890,7 @@ Name | Type | Description  | Notes
 ## `updateListingAdListingRate()`
 
 ```php
-updateListingAdListingRate($platform, $platform_listing_id): \Crossly\Model\Listing\UpdateListingAdListingRateResponse
+updateListingAdListingRate($platform, $platform_listing_id, $update_listing_ad_listing_rate_request): \Crossly\Model\Listing\UpdateListingAdListingRateResponse
 ```
 
 Change one promoted listing's ad rate (percent of the sale) in the campaign it is in.
@@ -1852,9 +1914,10 @@ $apiInstance = new Crossly\Api\AdsApi(
 );
 $platform = 'platform_example'; // string
 $platform_listing_id = 'platform_listing_id_example'; // string
+$update_listing_ad_listing_rate_request = new \Crossly\Model\Listing\UpdateListingAdListingRateRequest(); // \Crossly\Model\Listing\UpdateListingAdListingRateRequest
 
 try {
-    $result = $apiInstance->updateListingAdListingRate($platform, $platform_listing_id);
+    $result = $apiInstance->updateListingAdListingRate($platform, $platform_listing_id, $update_listing_ad_listing_rate_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->updateListingAdListingRate: ', $e->getMessage(), PHP_EOL;
@@ -1867,6 +1930,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **string**|  |
  **platform_listing_id** | **string**|  |
+ **update_listing_ad_listing_rate_request** | **\Crossly\Model\Listing\UpdateListingAdListingRateRequest**|  |
 
 ### Return type
 
@@ -1878,7 +1942,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1887,7 +1951,7 @@ Name | Type | Description  | Notes
 ## `updateSponsoredAdBillingAutoTopup()`
 
 ```php
-updateSponsoredAdBillingAutoTopup(): \Crossly\Model\Common\SponsoredAdResponse
+updateSponsoredAdBillingAutoTopup($update_sponsored_ad_billing_auto_topup_request): \Crossly\Model\Common\SponsoredAdResponse
 ```
 
 Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
@@ -1909,9 +1973,10 @@ $apiInstance = new Crossly\Api\AdsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_sponsored_ad_billing_auto_topup_request = new \Crossly\Model\Sponsored\UpdateSponsoredAdBillingAutoTopupRequest(); // \Crossly\Model\Sponsored\UpdateSponsoredAdBillingAutoTopupRequest
 
 try {
-    $result = $apiInstance->updateSponsoredAdBillingAutoTopup();
+    $result = $apiInstance->updateSponsoredAdBillingAutoTopup($update_sponsored_ad_billing_auto_topup_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->updateSponsoredAdBillingAutoTopup: ', $e->getMessage(), PHP_EOL;
@@ -1920,7 +1985,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_sponsored_ad_billing_auto_topup_request** | **\Crossly\Model\Sponsored\UpdateSponsoredAdBillingAutoTopupRequest**|  |
 
 ### Return type
 
@@ -1932,7 +1999,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1941,7 +2008,7 @@ This endpoint does not need any parameter.
 ## `updateSponsoredAdBoost()`
 
 ```php
-updateSponsoredAdBoost(): \Crossly\Model\Sponsored\UpdateSponsoredAdBoostResponse
+updateSponsoredAdBoost($update_sponsored_ad_boost_request): \Crossly\Model\Sponsored\UpdateSponsoredAdBoostResponse
 ```
 
 Boost listings in bulk (platformListingIds, upliftBps 100–2000 = 1–20%), or change their rate. Your own live Crossly listings only.
@@ -1963,9 +2030,10 @@ $apiInstance = new Crossly\Api\AdsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_sponsored_ad_boost_request = new \Crossly\Model\Sponsored\UpdateSponsoredAdBoostRequest(); // \Crossly\Model\Sponsored\UpdateSponsoredAdBoostRequest
 
 try {
-    $result = $apiInstance->updateSponsoredAdBoost();
+    $result = $apiInstance->updateSponsoredAdBoost($update_sponsored_ad_boost_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AdsApi->updateSponsoredAdBoost: ', $e->getMessage(), PHP_EOL;
@@ -1974,7 +2042,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_sponsored_ad_boost_request** | **\Crossly\Model\Sponsored\UpdateSponsoredAdBoostRequest**|  |
 
 ### Return type
 
@@ -1986,7 +2056,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

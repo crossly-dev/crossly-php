@@ -120,14 +120,15 @@ class SourcingApi
      *
      * Append a parsed receipt to the sourcing ledger.
      *
+     * @param  \Crossly\Model\Sourcing\CreateSourcingReceiptRequest $create_sourcing_receipt_request create_sourcing_receipt_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Sourcing\CreateSourcingReceiptResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createSourcingReceipt()
+    public function createSourcingReceipt($create_sourcing_receipt_request)
     {
-        list($response) = $this->createSourcingReceiptWithHttpInfo();
+        list($response) = $this->createSourcingReceiptWithHttpInfo($create_sourcing_receipt_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class SourcingApi
      *
      * Append a parsed receipt to the sourcing ledger.
      *
+     * @param  \Crossly\Model\Sourcing\CreateSourcingReceiptRequest $create_sourcing_receipt_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Sourcing\CreateSourcingReceiptResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSourcingReceiptWithHttpInfo()
+    public function createSourcingReceiptWithHttpInfo($create_sourcing_receipt_request)
     {
-        $request = $this->createSourcingReceiptRequest();
+        $request = $this->createSourcingReceiptRequest($create_sourcing_receipt_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class SourcingApi
      *
      * Append a parsed receipt to the sourcing ledger.
      *
+     * @param  \Crossly\Model\Sourcing\CreateSourcingReceiptRequest $create_sourcing_receipt_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSourcingReceiptAsync()
+    public function createSourcingReceiptAsync($create_sourcing_receipt_request)
     {
-        return $this->createSourcingReceiptAsyncWithHttpInfo()
+        return $this->createSourcingReceiptAsyncWithHttpInfo($create_sourcing_receipt_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class SourcingApi
      *
      * Append a parsed receipt to the sourcing ledger.
      *
+     * @param  \Crossly\Model\Sourcing\CreateSourcingReceiptRequest $create_sourcing_receipt_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSourcingReceiptAsyncWithHttpInfo()
+    public function createSourcingReceiptAsyncWithHttpInfo($create_sourcing_receipt_request)
     {
         $returnType = '\Crossly\Model\Sourcing\CreateSourcingReceiptResponse';
-        $request = $this->createSourcingReceiptRequest();
+        $request = $this->createSourcingReceiptRequest($create_sourcing_receipt_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class SourcingApi
     /**
      * Create request for operation 'createSourcingReceipt'
      *
+     * @param  \Crossly\Model\Sourcing\CreateSourcingReceiptRequest $create_sourcing_receipt_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSourcingReceiptRequest()
+    public function createSourcingReceiptRequest($create_sourcing_receipt_request)
     {
+        // verify the required parameter 'create_sourcing_receipt_request' is set
+        if ($create_sourcing_receipt_request === null || (is_array($create_sourcing_receipt_request) && count($create_sourcing_receipt_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_sourcing_receipt_request when calling createSourcingReceipt'
+            );
+        }
 
         $resourcePath = '/v1/sourcing/receipts';
         $formParams = [];
@@ -437,12 +448,18 @@ class SourcingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_sourcing_receipt_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_sourcing_receipt_request));
+            } else {
+                $httpBody = $create_sourcing_receipt_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

@@ -121,14 +121,15 @@ class GradingApi
      * Hold a slot in a Grading Run. Free now; charged on your saved card only if the run locks. Full-access token and Idempotency-Key required.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Grading\CreateGradingRunReserveRequest $create_grading_run_reserve_request create_grading_run_reserve_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\IdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createGradingRunReserve($id)
+    public function createGradingRunReserve($id, $create_grading_run_reserve_request = null)
     {
-        list($response) = $this->createGradingRunReserveWithHttpInfo($id);
+        list($response) = $this->createGradingRunReserveWithHttpInfo($id, $create_grading_run_reserve_request);
         return $response;
     }
 
@@ -138,14 +139,15 @@ class GradingApi
      * Hold a slot in a Grading Run. Free now; charged on your saved card only if the run locks. Full-access token and Idempotency-Key required.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Grading\CreateGradingRunReserveRequest $create_grading_run_reserve_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\IdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createGradingRunReserveWithHttpInfo($id)
+    public function createGradingRunReserveWithHttpInfo($id, $create_grading_run_reserve_request = null)
     {
-        $request = $this->createGradingRunReserveRequest($id);
+        $request = $this->createGradingRunReserveRequest($id, $create_grading_run_reserve_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -351,13 +353,14 @@ class GradingApi
      * Hold a slot in a Grading Run. Free now; charged on your saved card only if the run locks. Full-access token and Idempotency-Key required.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Grading\CreateGradingRunReserveRequest $create_grading_run_reserve_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createGradingRunReserveAsync($id)
+    public function createGradingRunReserveAsync($id, $create_grading_run_reserve_request = null)
     {
-        return $this->createGradingRunReserveAsyncWithHttpInfo($id)
+        return $this->createGradingRunReserveAsyncWithHttpInfo($id, $create_grading_run_reserve_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -371,14 +374,15 @@ class GradingApi
      * Hold a slot in a Grading Run. Free now; charged on your saved card only if the run locks. Full-access token and Idempotency-Key required.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Grading\CreateGradingRunReserveRequest $create_grading_run_reserve_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createGradingRunReserveAsyncWithHttpInfo($id)
+    public function createGradingRunReserveAsyncWithHttpInfo($id, $create_grading_run_reserve_request = null)
     {
         $returnType = '\Crossly\Model\Common\IdResponse';
-        $request = $this->createGradingRunReserveRequest($id);
+        $request = $this->createGradingRunReserveRequest($id, $create_grading_run_reserve_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -417,11 +421,12 @@ class GradingApi
      * Create request for operation 'createGradingRunReserve'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Grading\CreateGradingRunReserveRequest $create_grading_run_reserve_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createGradingRunReserveRequest($id)
+    public function createGradingRunReserveRequest($id, $create_grading_run_reserve_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -456,12 +461,18 @@ class GradingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_grading_run_reserve_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_grading_run_reserve_request));
+            } else {
+                $httpBody = $create_grading_run_reserve_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -911,14 +922,15 @@ class GradingApi
      * Say you mailed a charged card to the hub, with optional tracking.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Grading\CreateGradingSubmissionShippedRequest $create_grading_submission_shipped_request create_grading_submission_shipped_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\OkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createGradingSubmissionShipped($id)
+    public function createGradingSubmissionShipped($id, $create_grading_submission_shipped_request = null)
     {
-        list($response) = $this->createGradingSubmissionShippedWithHttpInfo($id);
+        list($response) = $this->createGradingSubmissionShippedWithHttpInfo($id, $create_grading_submission_shipped_request);
         return $response;
     }
 
@@ -928,14 +940,15 @@ class GradingApi
      * Say you mailed a charged card to the hub, with optional tracking.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Grading\CreateGradingSubmissionShippedRequest $create_grading_submission_shipped_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\OkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createGradingSubmissionShippedWithHttpInfo($id)
+    public function createGradingSubmissionShippedWithHttpInfo($id, $create_grading_submission_shipped_request = null)
     {
-        $request = $this->createGradingSubmissionShippedRequest($id);
+        $request = $this->createGradingSubmissionShippedRequest($id, $create_grading_submission_shipped_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1141,13 +1154,14 @@ class GradingApi
      * Say you mailed a charged card to the hub, with optional tracking.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Grading\CreateGradingSubmissionShippedRequest $create_grading_submission_shipped_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createGradingSubmissionShippedAsync($id)
+    public function createGradingSubmissionShippedAsync($id, $create_grading_submission_shipped_request = null)
     {
-        return $this->createGradingSubmissionShippedAsyncWithHttpInfo($id)
+        return $this->createGradingSubmissionShippedAsyncWithHttpInfo($id, $create_grading_submission_shipped_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1161,14 +1175,15 @@ class GradingApi
      * Say you mailed a charged card to the hub, with optional tracking.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Grading\CreateGradingSubmissionShippedRequest $create_grading_submission_shipped_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createGradingSubmissionShippedAsyncWithHttpInfo($id)
+    public function createGradingSubmissionShippedAsyncWithHttpInfo($id, $create_grading_submission_shipped_request = null)
     {
         $returnType = '\Crossly\Model\Common\OkResponse';
-        $request = $this->createGradingSubmissionShippedRequest($id);
+        $request = $this->createGradingSubmissionShippedRequest($id, $create_grading_submission_shipped_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1207,11 +1222,12 @@ class GradingApi
      * Create request for operation 'createGradingSubmissionShipped'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Grading\CreateGradingSubmissionShippedRequest $create_grading_submission_shipped_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createGradingSubmissionShippedRequest($id)
+    public function createGradingSubmissionShippedRequest($id, $create_grading_submission_shipped_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -1246,12 +1262,18 @@ class GradingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_grading_submission_shipped_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_grading_submission_shipped_request));
+            } else {
+                $httpBody = $create_grading_submission_shipped_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1305,14 +1327,15 @@ class GradingApi
      *
      * Look a cert number up with its grader. found&#x3D;false when the grader has no record.
      *
+     * @param  \Crossly\Model\Grading\CreateGradingVerifyCertRequest $create_grading_verify_cert_request create_grading_verify_cert_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Grading\CreateGradingVerifyCertResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createGradingVerifyCert()
+    public function createGradingVerifyCert($create_grading_verify_cert_request = null)
     {
-        list($response) = $this->createGradingVerifyCertWithHttpInfo();
+        list($response) = $this->createGradingVerifyCertWithHttpInfo($create_grading_verify_cert_request);
         return $response;
     }
 
@@ -1321,14 +1344,15 @@ class GradingApi
      *
      * Look a cert number up with its grader. found&#x3D;false when the grader has no record.
      *
+     * @param  \Crossly\Model\Grading\CreateGradingVerifyCertRequest $create_grading_verify_cert_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Grading\CreateGradingVerifyCertResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createGradingVerifyCertWithHttpInfo()
+    public function createGradingVerifyCertWithHttpInfo($create_grading_verify_cert_request = null)
     {
-        $request = $this->createGradingVerifyCertRequest();
+        $request = $this->createGradingVerifyCertRequest($create_grading_verify_cert_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1533,13 +1557,14 @@ class GradingApi
      *
      * Look a cert number up with its grader. found&#x3D;false when the grader has no record.
      *
+     * @param  \Crossly\Model\Grading\CreateGradingVerifyCertRequest $create_grading_verify_cert_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createGradingVerifyCertAsync()
+    public function createGradingVerifyCertAsync($create_grading_verify_cert_request = null)
     {
-        return $this->createGradingVerifyCertAsyncWithHttpInfo()
+        return $this->createGradingVerifyCertAsyncWithHttpInfo($create_grading_verify_cert_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1552,14 +1577,15 @@ class GradingApi
      *
      * Look a cert number up with its grader. found&#x3D;false when the grader has no record.
      *
+     * @param  \Crossly\Model\Grading\CreateGradingVerifyCertRequest $create_grading_verify_cert_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createGradingVerifyCertAsyncWithHttpInfo()
+    public function createGradingVerifyCertAsyncWithHttpInfo($create_grading_verify_cert_request = null)
     {
         $returnType = '\Crossly\Model\Grading\CreateGradingVerifyCertResponse';
-        $request = $this->createGradingVerifyCertRequest();
+        $request = $this->createGradingVerifyCertRequest($create_grading_verify_cert_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1597,11 +1623,12 @@ class GradingApi
     /**
      * Create request for operation 'createGradingVerifyCert'
      *
+     * @param  \Crossly\Model\Grading\CreateGradingVerifyCertRequest $create_grading_verify_cert_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createGradingVerifyCertRequest()
+    public function createGradingVerifyCertRequest($create_grading_verify_cert_request = null)
     {
 
         $resourcePath = '/v1/grading/verify-cert';
@@ -1622,12 +1649,18 @@ class GradingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_grading_verify_cert_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_grading_verify_cert_request));
+            } else {
+                $httpBody = $create_grading_verify_cert_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1681,14 +1714,15 @@ class GradingApi
      *
      * Start a grading submission: cards (vault units or inventory items) to one grader at one service. Priced from the price book; vault units are held. Nothing is charged until you pay.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradingOrderRequest $create_vault_market_grading_order_request create_vault_market_grading_order_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketGradingOrderResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketGradingOrder()
+    public function createVaultMarketGradingOrder($create_vault_market_grading_order_request = null)
     {
-        list($response) = $this->createVaultMarketGradingOrderWithHttpInfo();
+        list($response) = $this->createVaultMarketGradingOrderWithHttpInfo($create_vault_market_grading_order_request);
         return $response;
     }
 
@@ -1697,14 +1731,15 @@ class GradingApi
      *
      * Start a grading submission: cards (vault units or inventory items) to one grader at one service. Priced from the price book; vault units are held. Nothing is charged until you pay.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradingOrderRequest $create_vault_market_grading_order_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketGradingOrderResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketGradingOrderWithHttpInfo()
+    public function createVaultMarketGradingOrderWithHttpInfo($create_vault_market_grading_order_request = null)
     {
-        $request = $this->createVaultMarketGradingOrderRequest();
+        $request = $this->createVaultMarketGradingOrderRequest($create_vault_market_grading_order_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1909,13 +1944,14 @@ class GradingApi
      *
      * Start a grading submission: cards (vault units or inventory items) to one grader at one service. Priced from the price book; vault units are held. Nothing is charged until you pay.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradingOrderRequest $create_vault_market_grading_order_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketGradingOrderAsync()
+    public function createVaultMarketGradingOrderAsync($create_vault_market_grading_order_request = null)
     {
-        return $this->createVaultMarketGradingOrderAsyncWithHttpInfo()
+        return $this->createVaultMarketGradingOrderAsyncWithHttpInfo($create_vault_market_grading_order_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1928,14 +1964,15 @@ class GradingApi
      *
      * Start a grading submission: cards (vault units or inventory items) to one grader at one service. Priced from the price book; vault units are held. Nothing is charged until you pay.
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradingOrderRequest $create_vault_market_grading_order_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketGradingOrderAsyncWithHttpInfo()
+    public function createVaultMarketGradingOrderAsyncWithHttpInfo($create_vault_market_grading_order_request = null)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketGradingOrderResponse';
-        $request = $this->createVaultMarketGradingOrderRequest();
+        $request = $this->createVaultMarketGradingOrderRequest($create_vault_market_grading_order_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1973,11 +2010,12 @@ class GradingApi
     /**
      * Create request for operation 'createVaultMarketGradingOrder'
      *
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradingOrderRequest $create_vault_market_grading_order_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketGradingOrderRequest()
+    public function createVaultMarketGradingOrderRequest($create_vault_market_grading_order_request = null)
     {
 
         $resourcePath = '/v1/vault-markets/grading/orders';
@@ -1998,12 +2036,18 @@ class GradingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_grading_order_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_grading_order_request));
+            } else {
+                $httpBody = $create_vault_market_grading_order_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2453,14 +2497,15 @@ class GradingApi
      * Pay for a draft submission. savedCard: true charges your saved card (paid, or requires_action with a client secret for 3-D Secure). Full-access token and Idempotency-Key required.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradingOrderPayRequest $create_vault_market_grading_order_pay_request create_vault_market_grading_order_pay_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\CreateVaultMarketGradingOrderPayResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketGradingOrderPay($id)
+    public function createVaultMarketGradingOrderPay($id, $create_vault_market_grading_order_pay_request = null)
     {
-        list($response) = $this->createVaultMarketGradingOrderPayWithHttpInfo($id);
+        list($response) = $this->createVaultMarketGradingOrderPayWithHttpInfo($id, $create_vault_market_grading_order_pay_request);
         return $response;
     }
 
@@ -2470,14 +2515,15 @@ class GradingApi
      * Pay for a draft submission. savedCard: true charges your saved card (paid, or requires_action with a client secret for 3-D Secure). Full-access token and Idempotency-Key required.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradingOrderPayRequest $create_vault_market_grading_order_pay_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\CreateVaultMarketGradingOrderPayResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketGradingOrderPayWithHttpInfo($id)
+    public function createVaultMarketGradingOrderPayWithHttpInfo($id, $create_vault_market_grading_order_pay_request = null)
     {
-        $request = $this->createVaultMarketGradingOrderPayRequest($id);
+        $request = $this->createVaultMarketGradingOrderPayRequest($id, $create_vault_market_grading_order_pay_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2683,13 +2729,14 @@ class GradingApi
      * Pay for a draft submission. savedCard: true charges your saved card (paid, or requires_action with a client secret for 3-D Secure). Full-access token and Idempotency-Key required.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradingOrderPayRequest $create_vault_market_grading_order_pay_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketGradingOrderPayAsync($id)
+    public function createVaultMarketGradingOrderPayAsync($id, $create_vault_market_grading_order_pay_request = null)
     {
-        return $this->createVaultMarketGradingOrderPayAsyncWithHttpInfo($id)
+        return $this->createVaultMarketGradingOrderPayAsyncWithHttpInfo($id, $create_vault_market_grading_order_pay_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2703,14 +2750,15 @@ class GradingApi
      * Pay for a draft submission. savedCard: true charges your saved card (paid, or requires_action with a client secret for 3-D Secure). Full-access token and Idempotency-Key required.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradingOrderPayRequest $create_vault_market_grading_order_pay_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketGradingOrderPayAsyncWithHttpInfo($id)
+    public function createVaultMarketGradingOrderPayAsyncWithHttpInfo($id, $create_vault_market_grading_order_pay_request = null)
     {
         $returnType = '\Crossly\Model\Vault\CreateVaultMarketGradingOrderPayResponse';
-        $request = $this->createVaultMarketGradingOrderPayRequest($id);
+        $request = $this->createVaultMarketGradingOrderPayRequest($id, $create_vault_market_grading_order_pay_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2749,11 +2797,12 @@ class GradingApi
      * Create request for operation 'createVaultMarketGradingOrderPay'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradingOrderPayRequest $create_vault_market_grading_order_pay_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketGradingOrderPayRequest($id)
+    public function createVaultMarketGradingOrderPayRequest($id, $create_vault_market_grading_order_pay_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -2788,12 +2837,18 @@ class GradingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_grading_order_pay_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_grading_order_pay_request));
+            } else {
+                $httpBody = $create_vault_market_grading_order_pay_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2848,14 +2903,15 @@ class GradingApi
      * After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe and mark the submission paid.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradingOrderPayConfirmRequest $create_vault_market_grading_order_pay_confirm_request create_vault_market_grading_order_pay_confirm_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\StatusResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createVaultMarketGradingOrderPayConfirm($id)
+    public function createVaultMarketGradingOrderPayConfirm($id, $create_vault_market_grading_order_pay_confirm_request = null)
     {
-        list($response) = $this->createVaultMarketGradingOrderPayConfirmWithHttpInfo($id);
+        list($response) = $this->createVaultMarketGradingOrderPayConfirmWithHttpInfo($id, $create_vault_market_grading_order_pay_confirm_request);
         return $response;
     }
 
@@ -2865,14 +2921,15 @@ class GradingApi
      * After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe and mark the submission paid.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradingOrderPayConfirmRequest $create_vault_market_grading_order_pay_confirm_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\StatusResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createVaultMarketGradingOrderPayConfirmWithHttpInfo($id)
+    public function createVaultMarketGradingOrderPayConfirmWithHttpInfo($id, $create_vault_market_grading_order_pay_confirm_request = null)
     {
-        $request = $this->createVaultMarketGradingOrderPayConfirmRequest($id);
+        $request = $this->createVaultMarketGradingOrderPayConfirmRequest($id, $create_vault_market_grading_order_pay_confirm_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3078,13 +3135,14 @@ class GradingApi
      * After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe and mark the submission paid.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradingOrderPayConfirmRequest $create_vault_market_grading_order_pay_confirm_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketGradingOrderPayConfirmAsync($id)
+    public function createVaultMarketGradingOrderPayConfirmAsync($id, $create_vault_market_grading_order_pay_confirm_request = null)
     {
-        return $this->createVaultMarketGradingOrderPayConfirmAsyncWithHttpInfo($id)
+        return $this->createVaultMarketGradingOrderPayConfirmAsyncWithHttpInfo($id, $create_vault_market_grading_order_pay_confirm_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3098,14 +3156,15 @@ class GradingApi
      * After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe and mark the submission paid.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradingOrderPayConfirmRequest $create_vault_market_grading_order_pay_confirm_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createVaultMarketGradingOrderPayConfirmAsyncWithHttpInfo($id)
+    public function createVaultMarketGradingOrderPayConfirmAsyncWithHttpInfo($id, $create_vault_market_grading_order_pay_confirm_request = null)
     {
         $returnType = '\Crossly\Model\Common\StatusResponse';
-        $request = $this->createVaultMarketGradingOrderPayConfirmRequest($id);
+        $request = $this->createVaultMarketGradingOrderPayConfirmRequest($id, $create_vault_market_grading_order_pay_confirm_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3144,11 +3203,12 @@ class GradingApi
      * Create request for operation 'createVaultMarketGradingOrderPayConfirm'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Vault\CreateVaultMarketGradingOrderPayConfirmRequest $create_vault_market_grading_order_pay_confirm_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createVaultMarketGradingOrderPayConfirmRequest($id)
+    public function createVaultMarketGradingOrderPayConfirmRequest($id, $create_vault_market_grading_order_pay_confirm_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -3183,12 +3243,18 @@ class GradingApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_vault_market_grading_order_pay_confirm_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_vault_market_grading_order_pay_confirm_request));
+            } else {
+                $httpBody = $create_vault_market_grading_order_pay_confirm_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3542,6 +3608,382 @@ class GradingApi
     {
 
         $resourcePath = '/v1/grading/price-book';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getGradingSetting
+     *
+     * Your grading defaults: defaultGrader (null &#x3D; ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Grading\GetGradingSettingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function getGradingSetting()
+    {
+        list($response) = $this->getGradingSettingWithHttpInfo();
+        return $response;
+    }
+
+    /**
+     * Operation getGradingSettingWithHttpInfo
+     *
+     * Your grading defaults: defaultGrader (null &#x3D; ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Grading\GetGradingSettingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getGradingSettingWithHttpInfo()
+    {
+        $request = $this->getGradingSettingRequest();
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Grading\GetGradingSettingResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Grading\GetGradingSettingResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Grading\GetGradingSettingResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Grading\GetGradingSettingResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getGradingSettingAsync
+     *
+     * Your grading defaults: defaultGrader (null &#x3D; ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getGradingSettingAsync()
+    {
+        return $this->getGradingSettingAsyncWithHttpInfo()
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getGradingSettingAsyncWithHttpInfo
+     *
+     * Your grading defaults: defaultGrader (null &#x3D; ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getGradingSettingAsyncWithHttpInfo()
+    {
+        $returnType = '\Crossly\Model\Grading\GetGradingSettingResponse';
+        $request = $this->getGradingSettingRequest();
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getGradingSetting'
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getGradingSettingRequest()
+    {
+
+        $resourcePath = '/v1/grading/settings';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -5552,14 +5994,15 @@ class GradingApi
      *
      * What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
      *
+     * @param  string $q q (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketGradingCandidatesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listVaultMarketGradingCandidates()
+    public function listVaultMarketGradingCandidates($q = null)
     {
-        list($response) = $this->listVaultMarketGradingCandidatesWithHttpInfo();
+        list($response) = $this->listVaultMarketGradingCandidatesWithHttpInfo($q);
         return $response;
     }
 
@@ -5568,14 +6011,15 @@ class GradingApi
      *
      * What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
      *
+     * @param  string $q (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketGradingCandidatesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listVaultMarketGradingCandidatesWithHttpInfo()
+    public function listVaultMarketGradingCandidatesWithHttpInfo($q = null)
     {
-        $request = $this->listVaultMarketGradingCandidatesRequest();
+        $request = $this->listVaultMarketGradingCandidatesRequest($q);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5780,13 +6224,14 @@ class GradingApi
      *
      * What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
      *
+     * @param  string $q (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listVaultMarketGradingCandidatesAsync()
+    public function listVaultMarketGradingCandidatesAsync($q = null)
     {
-        return $this->listVaultMarketGradingCandidatesAsyncWithHttpInfo()
+        return $this->listVaultMarketGradingCandidatesAsyncWithHttpInfo($q)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5799,14 +6244,15 @@ class GradingApi
      *
      * What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
      *
+     * @param  string $q (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listVaultMarketGradingCandidatesAsyncWithHttpInfo()
+    public function listVaultMarketGradingCandidatesAsyncWithHttpInfo($q = null)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketGradingCandidatesResponse';
-        $request = $this->listVaultMarketGradingCandidatesRequest();
+        $request = $this->listVaultMarketGradingCandidatesRequest($q);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5844,11 +6290,12 @@ class GradingApi
     /**
      * Create request for operation 'listVaultMarketGradingCandidates'
      *
+     * @param  string $q (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listVaultMarketGradingCandidatesRequest()
+    public function listVaultMarketGradingCandidatesRequest($q = null)
     {
 
         $resourcePath = '/v1/vault-markets/grading/candidates';
@@ -5858,6 +6305,17 @@ class GradingApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($q !== null) {
+            if('form' === 'form' && is_array($q)) {
+                foreach($q as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['q'] = $q;
+            }
+        }
 
 
 
@@ -5928,14 +6386,23 @@ class GradingApi
      *
      * Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
      *
+     * @param  string $status status (optional)
+     * @param  string $active active (optional)
+     * @param  string $grader grader (optional)
+     * @param  string $tier tier (optional)
+     * @param  string $q q (optional)
+     * @param  string $from from (optional)
+     * @param  string $to to (optional)
+     * @param  float $limit limit (optional)
+     * @param  float $offset offset (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Vault\ListVaultMarketGradingOrdersResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listVaultMarketGradingOrders()
+    public function listVaultMarketGradingOrders($status = null, $active = null, $grader = null, $tier = null, $q = null, $from = null, $to = null, $limit = null, $offset = null)
     {
-        list($response) = $this->listVaultMarketGradingOrdersWithHttpInfo();
+        list($response) = $this->listVaultMarketGradingOrdersWithHttpInfo($status, $active, $grader, $tier, $q, $from, $to, $limit, $offset);
         return $response;
     }
 
@@ -5944,14 +6411,23 @@ class GradingApi
      *
      * Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
      *
+     * @param  string $status (optional)
+     * @param  string $active (optional)
+     * @param  string $grader (optional)
+     * @param  string $tier (optional)
+     * @param  string $q (optional)
+     * @param  string $from (optional)
+     * @param  string $to (optional)
+     * @param  float $limit (optional)
+     * @param  float $offset (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Vault\ListVaultMarketGradingOrdersResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listVaultMarketGradingOrdersWithHttpInfo()
+    public function listVaultMarketGradingOrdersWithHttpInfo($status = null, $active = null, $grader = null, $tier = null, $q = null, $from = null, $to = null, $limit = null, $offset = null)
     {
-        $request = $this->listVaultMarketGradingOrdersRequest();
+        $request = $this->listVaultMarketGradingOrdersRequest($status, $active, $grader, $tier, $q, $from, $to, $limit, $offset);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6156,13 +6632,22 @@ class GradingApi
      *
      * Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
      *
+     * @param  string $status (optional)
+     * @param  string $active (optional)
+     * @param  string $grader (optional)
+     * @param  string $tier (optional)
+     * @param  string $q (optional)
+     * @param  string $from (optional)
+     * @param  string $to (optional)
+     * @param  float $limit (optional)
+     * @param  float $offset (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listVaultMarketGradingOrdersAsync()
+    public function listVaultMarketGradingOrdersAsync($status = null, $active = null, $grader = null, $tier = null, $q = null, $from = null, $to = null, $limit = null, $offset = null)
     {
-        return $this->listVaultMarketGradingOrdersAsyncWithHttpInfo()
+        return $this->listVaultMarketGradingOrdersAsyncWithHttpInfo($status, $active, $grader, $tier, $q, $from, $to, $limit, $offset)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6175,14 +6660,23 @@ class GradingApi
      *
      * Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
      *
+     * @param  string $status (optional)
+     * @param  string $active (optional)
+     * @param  string $grader (optional)
+     * @param  string $tier (optional)
+     * @param  string $q (optional)
+     * @param  string $from (optional)
+     * @param  string $to (optional)
+     * @param  float $limit (optional)
+     * @param  float $offset (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listVaultMarketGradingOrdersAsyncWithHttpInfo()
+    public function listVaultMarketGradingOrdersAsyncWithHttpInfo($status = null, $active = null, $grader = null, $tier = null, $q = null, $from = null, $to = null, $limit = null, $offset = null)
     {
         $returnType = '\Crossly\Model\Vault\ListVaultMarketGradingOrdersResponse';
-        $request = $this->listVaultMarketGradingOrdersRequest();
+        $request = $this->listVaultMarketGradingOrdersRequest($status, $active, $grader, $tier, $q, $from, $to, $limit, $offset);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6220,11 +6714,20 @@ class GradingApi
     /**
      * Create request for operation 'listVaultMarketGradingOrders'
      *
+     * @param  string $status (optional)
+     * @param  string $active (optional)
+     * @param  string $grader (optional)
+     * @param  string $tier (optional)
+     * @param  string $q (optional)
+     * @param  string $from (optional)
+     * @param  string $to (optional)
+     * @param  float $limit (optional)
+     * @param  float $offset (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listVaultMarketGradingOrdersRequest()
+    public function listVaultMarketGradingOrdersRequest($status = null, $active = null, $grader = null, $tier = null, $q = null, $from = null, $to = null, $limit = null, $offset = null)
     {
 
         $resourcePath = '/v1/vault-markets/grading/orders';
@@ -6234,6 +6737,105 @@ class GradingApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($status !== null) {
+            if('form' === 'form' && is_array($status)) {
+                foreach($status as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['status'] = $status;
+            }
+        }
+        // query params
+        if ($active !== null) {
+            if('form' === 'form' && is_array($active)) {
+                foreach($active as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['active'] = $active;
+            }
+        }
+        // query params
+        if ($grader !== null) {
+            if('form' === 'form' && is_array($grader)) {
+                foreach($grader as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['grader'] = $grader;
+            }
+        }
+        // query params
+        if ($tier !== null) {
+            if('form' === 'form' && is_array($tier)) {
+                foreach($tier as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['tier'] = $tier;
+            }
+        }
+        // query params
+        if ($q !== null) {
+            if('form' === 'form' && is_array($q)) {
+                foreach($q as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['q'] = $q;
+            }
+        }
+        // query params
+        if ($from !== null) {
+            if('form' === 'form' && is_array($from)) {
+                foreach($from as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['from'] = $from;
+            }
+        }
+        // query params
+        if ($to !== null) {
+            if('form' === 'form' && is_array($to)) {
+                foreach($to as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['to'] = $to;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
+        // query params
+        if ($offset !== null) {
+            if('form' === 'form' && is_array($offset)) {
+                foreach($offset as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['offset'] = $offset;
+            }
+        }
 
 
 
@@ -6293,6 +6895,393 @@ class GradingApi
         $query = \GuzzleHttp\Psr7\Query::build($queryParams);
         return new Request(
             'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateGradingSetting
+     *
+     * Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \&quot;return\&quot; is saved as vault). Logged to Activity. Returns the saved defaults.
+     *
+     * @param  \Crossly\Model\Grading\UpdateGradingSettingRequest $update_grading_setting_request update_grading_setting_request (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Grading\GetGradingSettingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function updateGradingSetting($update_grading_setting_request = null)
+    {
+        list($response) = $this->updateGradingSettingWithHttpInfo($update_grading_setting_request);
+        return $response;
+    }
+
+    /**
+     * Operation updateGradingSettingWithHttpInfo
+     *
+     * Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \&quot;return\&quot; is saved as vault). Logged to Activity. Returns the saved defaults.
+     *
+     * @param  \Crossly\Model\Grading\UpdateGradingSettingRequest $update_grading_setting_request (optional)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Grading\GetGradingSettingResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateGradingSettingWithHttpInfo($update_grading_setting_request = null)
+    {
+        $request = $this->updateGradingSettingRequest($update_grading_setting_request);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Grading\GetGradingSettingResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Grading\GetGradingSettingResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Grading\GetGradingSettingResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Grading\GetGradingSettingResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateGradingSettingAsync
+     *
+     * Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \&quot;return\&quot; is saved as vault). Logged to Activity. Returns the saved defaults.
+     *
+     * @param  \Crossly\Model\Grading\UpdateGradingSettingRequest $update_grading_setting_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateGradingSettingAsync($update_grading_setting_request = null)
+    {
+        return $this->updateGradingSettingAsyncWithHttpInfo($update_grading_setting_request)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateGradingSettingAsyncWithHttpInfo
+     *
+     * Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \&quot;return\&quot; is saved as vault). Logged to Activity. Returns the saved defaults.
+     *
+     * @param  \Crossly\Model\Grading\UpdateGradingSettingRequest $update_grading_setting_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateGradingSettingAsyncWithHttpInfo($update_grading_setting_request = null)
+    {
+        $returnType = '\Crossly\Model\Grading\GetGradingSettingResponse';
+        $request = $this->updateGradingSettingRequest($update_grading_setting_request);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateGradingSetting'
+     *
+     * @param  \Crossly\Model\Grading\UpdateGradingSettingRequest $update_grading_setting_request (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateGradingSettingRequest($update_grading_setting_request = null)
+    {
+
+        $resourcePath = '/v1/grading/settings';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($update_grading_setting_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_grading_setting_request));
+            } else {
+                $httpBody = $update_grading_setting_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'PUT',
             $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

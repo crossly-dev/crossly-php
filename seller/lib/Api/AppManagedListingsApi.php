@@ -516,14 +516,15 @@ class AppManagedListingsApi
      * Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Listing\CreateListingCommandCompleteRequest $create_listing_command_complete_request create_listing_command_complete_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Listing\ListListingCommandsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createListingCommandComplete($id)
+    public function createListingCommandComplete($id, $create_listing_command_complete_request = null)
     {
-        list($response) = $this->createListingCommandCompleteWithHttpInfo($id);
+        list($response) = $this->createListingCommandCompleteWithHttpInfo($id, $create_listing_command_complete_request);
         return $response;
     }
 
@@ -533,14 +534,15 @@ class AppManagedListingsApi
      * Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Listing\CreateListingCommandCompleteRequest $create_listing_command_complete_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Listing\ListListingCommandsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createListingCommandCompleteWithHttpInfo($id)
+    public function createListingCommandCompleteWithHttpInfo($id, $create_listing_command_complete_request = null)
     {
-        $request = $this->createListingCommandCompleteRequest($id);
+        $request = $this->createListingCommandCompleteRequest($id, $create_listing_command_complete_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -746,13 +748,14 @@ class AppManagedListingsApi
      * Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Listing\CreateListingCommandCompleteRequest $create_listing_command_complete_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingCommandCompleteAsync($id)
+    public function createListingCommandCompleteAsync($id, $create_listing_command_complete_request = null)
     {
-        return $this->createListingCommandCompleteAsyncWithHttpInfo($id)
+        return $this->createListingCommandCompleteAsyncWithHttpInfo($id, $create_listing_command_complete_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -766,14 +769,15 @@ class AppManagedListingsApi
      * Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Listing\CreateListingCommandCompleteRequest $create_listing_command_complete_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingCommandCompleteAsyncWithHttpInfo($id)
+    public function createListingCommandCompleteAsyncWithHttpInfo($id, $create_listing_command_complete_request = null)
     {
         $returnType = '\Crossly\Model\Listing\ListListingCommandsItem';
-        $request = $this->createListingCommandCompleteRequest($id);
+        $request = $this->createListingCommandCompleteRequest($id, $create_listing_command_complete_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -812,11 +816,12 @@ class AppManagedListingsApi
      * Create request for operation 'createListingCommandComplete'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Listing\CreateListingCommandCompleteRequest $create_listing_command_complete_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createListingCommandCompleteRequest($id)
+    public function createListingCommandCompleteRequest($id, $create_listing_command_complete_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -851,12 +856,18 @@ class AppManagedListingsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_command_complete_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_command_complete_request));
+            } else {
+                $httpBody = $create_listing_command_complete_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -911,14 +922,15 @@ class AppManagedListingsApi
      * Report a command failed, with a reason the seller will see.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Listing\CreateListingCommandFailRequest $create_listing_command_fail_request create_listing_command_fail_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Listing\ListListingCommandsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createListingCommandFail($id)
+    public function createListingCommandFail($id, $create_listing_command_fail_request)
     {
-        list($response) = $this->createListingCommandFailWithHttpInfo($id);
+        list($response) = $this->createListingCommandFailWithHttpInfo($id, $create_listing_command_fail_request);
         return $response;
     }
 
@@ -928,14 +940,15 @@ class AppManagedListingsApi
      * Report a command failed, with a reason the seller will see.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Listing\CreateListingCommandFailRequest $create_listing_command_fail_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Listing\ListListingCommandsItem|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createListingCommandFailWithHttpInfo($id)
+    public function createListingCommandFailWithHttpInfo($id, $create_listing_command_fail_request)
     {
-        $request = $this->createListingCommandFailRequest($id);
+        $request = $this->createListingCommandFailRequest($id, $create_listing_command_fail_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1141,13 +1154,14 @@ class AppManagedListingsApi
      * Report a command failed, with a reason the seller will see.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Listing\CreateListingCommandFailRequest $create_listing_command_fail_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingCommandFailAsync($id)
+    public function createListingCommandFailAsync($id, $create_listing_command_fail_request)
     {
-        return $this->createListingCommandFailAsyncWithHttpInfo($id)
+        return $this->createListingCommandFailAsyncWithHttpInfo($id, $create_listing_command_fail_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1161,14 +1175,15 @@ class AppManagedListingsApi
      * Report a command failed, with a reason the seller will see.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Listing\CreateListingCommandFailRequest $create_listing_command_fail_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingCommandFailAsyncWithHttpInfo($id)
+    public function createListingCommandFailAsyncWithHttpInfo($id, $create_listing_command_fail_request)
     {
         $returnType = '\Crossly\Model\Listing\ListListingCommandsItem';
-        $request = $this->createListingCommandFailRequest($id);
+        $request = $this->createListingCommandFailRequest($id, $create_listing_command_fail_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1207,16 +1222,23 @@ class AppManagedListingsApi
      * Create request for operation 'createListingCommandFail'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Listing\CreateListingCommandFailRequest $create_listing_command_fail_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createListingCommandFailRequest($id)
+    public function createListingCommandFailRequest($id, $create_listing_command_fail_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createListingCommandFail'
+            );
+        }
+        // verify the required parameter 'create_listing_command_fail_request' is set
+        if ($create_listing_command_fail_request === null || (is_array($create_listing_command_fail_request) && count($create_listing_command_fail_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_listing_command_fail_request when calling createListingCommandFail'
             );
         }
 
@@ -1246,12 +1268,18 @@ class AppManagedListingsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_command_fail_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_command_fail_request));
+            } else {
+                $httpBody = $create_listing_command_fail_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1306,14 +1334,15 @@ class AppManagedListingsApi
      * Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Listing\CreateListingEventRequest $create_listing_event_request create_listing_event_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Listing\CreateListingEventResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createListingEvent($id)
+    public function createListingEvent($id, $create_listing_event_request)
     {
-        list($response) = $this->createListingEventWithHttpInfo($id);
+        list($response) = $this->createListingEventWithHttpInfo($id, $create_listing_event_request);
         return $response;
     }
 
@@ -1323,14 +1352,15 @@ class AppManagedListingsApi
      * Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Listing\CreateListingEventRequest $create_listing_event_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Listing\CreateListingEventResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createListingEventWithHttpInfo($id)
+    public function createListingEventWithHttpInfo($id, $create_listing_event_request)
     {
-        $request = $this->createListingEventRequest($id);
+        $request = $this->createListingEventRequest($id, $create_listing_event_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1536,13 +1566,14 @@ class AppManagedListingsApi
      * Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Listing\CreateListingEventRequest $create_listing_event_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingEventAsync($id)
+    public function createListingEventAsync($id, $create_listing_event_request)
     {
-        return $this->createListingEventAsyncWithHttpInfo($id)
+        return $this->createListingEventAsyncWithHttpInfo($id, $create_listing_event_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1556,14 +1587,15 @@ class AppManagedListingsApi
      * Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Listing\CreateListingEventRequest $create_listing_event_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingEventAsyncWithHttpInfo($id)
+    public function createListingEventAsyncWithHttpInfo($id, $create_listing_event_request)
     {
         $returnType = '\Crossly\Model\Listing\CreateListingEventResponse';
-        $request = $this->createListingEventRequest($id);
+        $request = $this->createListingEventRequest($id, $create_listing_event_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1602,16 +1634,23 @@ class AppManagedListingsApi
      * Create request for operation 'createListingEvent'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Listing\CreateListingEventRequest $create_listing_event_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createListingEventRequest($id)
+    public function createListingEventRequest($id, $create_listing_event_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createListingEvent'
+            );
+        }
+        // verify the required parameter 'create_listing_event_request' is set
+        if ($create_listing_event_request === null || (is_array($create_listing_event_request) && count($create_listing_event_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_listing_event_request when calling createListingEvent'
             );
         }
 
@@ -1641,12 +1680,18 @@ class AppManagedListingsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_event_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_event_request));
+            } else {
+                $httpBody = $create_listing_event_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1700,14 +1745,15 @@ class AppManagedListingsApi
      *
      * Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
      *
+     * @param  \Crossly\Model\Listing\CreateListingEvent2Request $create_listing_event2_request create_listing_event2_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Listing\CreateListingEvent2Response|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createListingEvent2()
+    public function createListingEvent2($create_listing_event2_request)
     {
-        list($response) = $this->createListingEvent2WithHttpInfo();
+        list($response) = $this->createListingEvent2WithHttpInfo($create_listing_event2_request);
         return $response;
     }
 
@@ -1716,14 +1762,15 @@ class AppManagedListingsApi
      *
      * Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
      *
+     * @param  \Crossly\Model\Listing\CreateListingEvent2Request $create_listing_event2_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Listing\CreateListingEvent2Response|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createListingEvent2WithHttpInfo()
+    public function createListingEvent2WithHttpInfo($create_listing_event2_request)
     {
-        $request = $this->createListingEvent2Request();
+        $request = $this->createListingEvent2Request($create_listing_event2_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1928,13 +1975,14 @@ class AppManagedListingsApi
      *
      * Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
      *
+     * @param  \Crossly\Model\Listing\CreateListingEvent2Request $create_listing_event2_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingEvent2Async()
+    public function createListingEvent2Async($create_listing_event2_request)
     {
-        return $this->createListingEvent2AsyncWithHttpInfo()
+        return $this->createListingEvent2AsyncWithHttpInfo($create_listing_event2_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1947,14 +1995,15 @@ class AppManagedListingsApi
      *
      * Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
      *
+     * @param  \Crossly\Model\Listing\CreateListingEvent2Request $create_listing_event2_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingEvent2AsyncWithHttpInfo()
+    public function createListingEvent2AsyncWithHttpInfo($create_listing_event2_request)
     {
         $returnType = '\Crossly\Model\Listing\CreateListingEvent2Response';
-        $request = $this->createListingEvent2Request();
+        $request = $this->createListingEvent2Request($create_listing_event2_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1992,12 +2041,19 @@ class AppManagedListingsApi
     /**
      * Create request for operation 'createListingEvent2'
      *
+     * @param  \Crossly\Model\Listing\CreateListingEvent2Request $create_listing_event2_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createListingEvent2Request()
+    public function createListingEvent2Request($create_listing_event2_request)
     {
+        // verify the required parameter 'create_listing_event2_request' is set
+        if ($create_listing_event2_request === null || (is_array($create_listing_event2_request) && count($create_listing_event2_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_listing_event2_request when calling createListingEvent2'
+            );
+        }
 
         $resourcePath = '/v1/listings/events';
         $formParams = [];
@@ -2017,12 +2073,18 @@ class AppManagedListingsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_event2_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_event2_request));
+            } else {
+                $httpBody = $create_listing_event2_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2076,14 +2138,15 @@ class AppManagedListingsApi
      *
      * Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
      *
+     * @param  \Crossly\Model\Listing\CreateListingLinkRequest $create_listing_link_request create_listing_link_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Listing\CreateListingLinkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createListingLink()
+    public function createListingLink($create_listing_link_request)
     {
-        list($response) = $this->createListingLinkWithHttpInfo();
+        list($response) = $this->createListingLinkWithHttpInfo($create_listing_link_request);
         return $response;
     }
 
@@ -2092,14 +2155,15 @@ class AppManagedListingsApi
      *
      * Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
      *
+     * @param  \Crossly\Model\Listing\CreateListingLinkRequest $create_listing_link_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Listing\CreateListingLinkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createListingLinkWithHttpInfo()
+    public function createListingLinkWithHttpInfo($create_listing_link_request)
     {
-        $request = $this->createListingLinkRequest();
+        $request = $this->createListingLinkRequest($create_listing_link_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2304,13 +2368,14 @@ class AppManagedListingsApi
      *
      * Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
      *
+     * @param  \Crossly\Model\Listing\CreateListingLinkRequest $create_listing_link_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingLinkAsync()
+    public function createListingLinkAsync($create_listing_link_request)
     {
-        return $this->createListingLinkAsyncWithHttpInfo()
+        return $this->createListingLinkAsyncWithHttpInfo($create_listing_link_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2323,14 +2388,15 @@ class AppManagedListingsApi
      *
      * Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
      *
+     * @param  \Crossly\Model\Listing\CreateListingLinkRequest $create_listing_link_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingLinkAsyncWithHttpInfo()
+    public function createListingLinkAsyncWithHttpInfo($create_listing_link_request)
     {
         $returnType = '\Crossly\Model\Listing\CreateListingLinkResponse';
-        $request = $this->createListingLinkRequest();
+        $request = $this->createListingLinkRequest($create_listing_link_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2368,12 +2434,19 @@ class AppManagedListingsApi
     /**
      * Create request for operation 'createListingLink'
      *
+     * @param  \Crossly\Model\Listing\CreateListingLinkRequest $create_listing_link_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createListingLinkRequest()
+    public function createListingLinkRequest($create_listing_link_request)
     {
+        // verify the required parameter 'create_listing_link_request' is set
+        if ($create_listing_link_request === null || (is_array($create_listing_link_request) && count($create_listing_link_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_listing_link_request when calling createListingLink'
+            );
+        }
 
         $resourcePath = '/v1/listings/link';
         $formParams = [];
@@ -2393,12 +2466,18 @@ class AppManagedListingsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_link_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_link_request));
+            } else {
+                $httpBody = $create_listing_link_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2452,14 +2531,15 @@ class AppManagedListingsApi
      *
      * Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
      *
+     * @param  \Crossly\Model\Listing\CreateListingLinkBulkRequest $create_listing_link_bulk_request create_listing_link_bulk_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Listing\CreateListingLinkBulkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createListingLinkBulk()
+    public function createListingLinkBulk($create_listing_link_bulk_request)
     {
-        list($response) = $this->createListingLinkBulkWithHttpInfo();
+        list($response) = $this->createListingLinkBulkWithHttpInfo($create_listing_link_bulk_request);
         return $response;
     }
 
@@ -2468,14 +2548,15 @@ class AppManagedListingsApi
      *
      * Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
      *
+     * @param  \Crossly\Model\Listing\CreateListingLinkBulkRequest $create_listing_link_bulk_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Listing\CreateListingLinkBulkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createListingLinkBulkWithHttpInfo()
+    public function createListingLinkBulkWithHttpInfo($create_listing_link_bulk_request)
     {
-        $request = $this->createListingLinkBulkRequest();
+        $request = $this->createListingLinkBulkRequest($create_listing_link_bulk_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2680,13 +2761,14 @@ class AppManagedListingsApi
      *
      * Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
      *
+     * @param  \Crossly\Model\Listing\CreateListingLinkBulkRequest $create_listing_link_bulk_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingLinkBulkAsync()
+    public function createListingLinkBulkAsync($create_listing_link_bulk_request)
     {
-        return $this->createListingLinkBulkAsyncWithHttpInfo()
+        return $this->createListingLinkBulkAsyncWithHttpInfo($create_listing_link_bulk_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2699,14 +2781,15 @@ class AppManagedListingsApi
      *
      * Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
      *
+     * @param  \Crossly\Model\Listing\CreateListingLinkBulkRequest $create_listing_link_bulk_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingLinkBulkAsyncWithHttpInfo()
+    public function createListingLinkBulkAsyncWithHttpInfo($create_listing_link_bulk_request)
     {
         $returnType = '\Crossly\Model\Listing\CreateListingLinkBulkResponse';
-        $request = $this->createListingLinkBulkRequest();
+        $request = $this->createListingLinkBulkRequest($create_listing_link_bulk_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2744,12 +2827,19 @@ class AppManagedListingsApi
     /**
      * Create request for operation 'createListingLinkBulk'
      *
+     * @param  \Crossly\Model\Listing\CreateListingLinkBulkRequest $create_listing_link_bulk_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createListingLinkBulkRequest()
+    public function createListingLinkBulkRequest($create_listing_link_bulk_request)
     {
+        // verify the required parameter 'create_listing_link_bulk_request' is set
+        if ($create_listing_link_bulk_request === null || (is_array($create_listing_link_bulk_request) && count($create_listing_link_bulk_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_listing_link_bulk_request when calling createListingLinkBulk'
+            );
+        }
 
         $resourcePath = '/v1/listings/link/bulk';
         $formParams = [];
@@ -2769,12 +2859,18 @@ class AppManagedListingsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_link_bulk_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_link_bulk_request));
+            } else {
+                $httpBody = $create_listing_link_bulk_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2830,14 +2926,15 @@ class AppManagedListingsApi
      *
      * @param  string $id id (required)
      * @param  string $platform platform (required)
+     * @param  \Crossly\Model\Listing\CreateListingPlatformRecloneRequest $create_listing_platform_reclone_request create_listing_platform_reclone_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Listing\CreateListingPlatformRecloneResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createListingPlatformReclone($id, $platform)
+    public function createListingPlatformReclone($id, $platform, $create_listing_platform_reclone_request = null)
     {
-        list($response) = $this->createListingPlatformRecloneWithHttpInfo($id, $platform);
+        list($response) = $this->createListingPlatformRecloneWithHttpInfo($id, $platform, $create_listing_platform_reclone_request);
         return $response;
     }
 
@@ -2848,14 +2945,15 @@ class AppManagedListingsApi
      *
      * @param  string $id (required)
      * @param  string $platform (required)
+     * @param  \Crossly\Model\Listing\CreateListingPlatformRecloneRequest $create_listing_platform_reclone_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Listing\CreateListingPlatformRecloneResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createListingPlatformRecloneWithHttpInfo($id, $platform)
+    public function createListingPlatformRecloneWithHttpInfo($id, $platform, $create_listing_platform_reclone_request = null)
     {
-        $request = $this->createListingPlatformRecloneRequest($id, $platform);
+        $request = $this->createListingPlatformRecloneRequest($id, $platform, $create_listing_platform_reclone_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3062,13 +3160,14 @@ class AppManagedListingsApi
      *
      * @param  string $id (required)
      * @param  string $platform (required)
+     * @param  \Crossly\Model\Listing\CreateListingPlatformRecloneRequest $create_listing_platform_reclone_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingPlatformRecloneAsync($id, $platform)
+    public function createListingPlatformRecloneAsync($id, $platform, $create_listing_platform_reclone_request = null)
     {
-        return $this->createListingPlatformRecloneAsyncWithHttpInfo($id, $platform)
+        return $this->createListingPlatformRecloneAsyncWithHttpInfo($id, $platform, $create_listing_platform_reclone_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3083,14 +3182,15 @@ class AppManagedListingsApi
      *
      * @param  string $id (required)
      * @param  string $platform (required)
+     * @param  \Crossly\Model\Listing\CreateListingPlatformRecloneRequest $create_listing_platform_reclone_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingPlatformRecloneAsyncWithHttpInfo($id, $platform)
+    public function createListingPlatformRecloneAsyncWithHttpInfo($id, $platform, $create_listing_platform_reclone_request = null)
     {
         $returnType = '\Crossly\Model\Listing\CreateListingPlatformRecloneResponse';
-        $request = $this->createListingPlatformRecloneRequest($id, $platform);
+        $request = $this->createListingPlatformRecloneRequest($id, $platform, $create_listing_platform_reclone_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3130,11 +3230,12 @@ class AppManagedListingsApi
      *
      * @param  string $id (required)
      * @param  string $platform (required)
+     * @param  \Crossly\Model\Listing\CreateListingPlatformRecloneRequest $create_listing_platform_reclone_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createListingPlatformRecloneRequest($id, $platform)
+    public function createListingPlatformRecloneRequest($id, $platform, $create_listing_platform_reclone_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -3183,12 +3284,18 @@ class AppManagedListingsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_listing_platform_reclone_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_listing_platform_reclone_request));
+            } else {
+                $httpBody = $create_listing_platform_reclone_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4072,14 +4179,15 @@ class AppManagedListingsApi
      *
      * @param  string $id id (required)
      * @param  string $platform platform (required)
+     * @param  \Crossly\Model\Order\CreateOrderTakeOverRequest $create_order_take_over_request create_order_take_over_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Listing\CreateListingPlatformTakeOverResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createListingPlatformTakeOver($id, $platform)
+    public function createListingPlatformTakeOver($id, $platform, $create_order_take_over_request = null)
     {
-        list($response) = $this->createListingPlatformTakeOverWithHttpInfo($id, $platform);
+        list($response) = $this->createListingPlatformTakeOverWithHttpInfo($id, $platform, $create_order_take_over_request);
         return $response;
     }
 
@@ -4090,14 +4198,15 @@ class AppManagedListingsApi
      *
      * @param  string $id (required)
      * @param  string $platform (required)
+     * @param  \Crossly\Model\Order\CreateOrderTakeOverRequest $create_order_take_over_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Listing\CreateListingPlatformTakeOverResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createListingPlatformTakeOverWithHttpInfo($id, $platform)
+    public function createListingPlatformTakeOverWithHttpInfo($id, $platform, $create_order_take_over_request = null)
     {
-        $request = $this->createListingPlatformTakeOverRequest($id, $platform);
+        $request = $this->createListingPlatformTakeOverRequest($id, $platform, $create_order_take_over_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4304,13 +4413,14 @@ class AppManagedListingsApi
      *
      * @param  string $id (required)
      * @param  string $platform (required)
+     * @param  \Crossly\Model\Order\CreateOrderTakeOverRequest $create_order_take_over_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingPlatformTakeOverAsync($id, $platform)
+    public function createListingPlatformTakeOverAsync($id, $platform, $create_order_take_over_request = null)
     {
-        return $this->createListingPlatformTakeOverAsyncWithHttpInfo($id, $platform)
+        return $this->createListingPlatformTakeOverAsyncWithHttpInfo($id, $platform, $create_order_take_over_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4325,14 +4435,15 @@ class AppManagedListingsApi
      *
      * @param  string $id (required)
      * @param  string $platform (required)
+     * @param  \Crossly\Model\Order\CreateOrderTakeOverRequest $create_order_take_over_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createListingPlatformTakeOverAsyncWithHttpInfo($id, $platform)
+    public function createListingPlatformTakeOverAsyncWithHttpInfo($id, $platform, $create_order_take_over_request = null)
     {
         $returnType = '\Crossly\Model\Listing\CreateListingPlatformTakeOverResponse';
-        $request = $this->createListingPlatformTakeOverRequest($id, $platform);
+        $request = $this->createListingPlatformTakeOverRequest($id, $platform, $create_order_take_over_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4372,11 +4483,12 @@ class AppManagedListingsApi
      *
      * @param  string $id (required)
      * @param  string $platform (required)
+     * @param  \Crossly\Model\Order\CreateOrderTakeOverRequest $create_order_take_over_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createListingPlatformTakeOverRequest($id, $platform)
+    public function createListingPlatformTakeOverRequest($id, $platform, $create_order_take_over_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -4425,12 +4537,18 @@ class AppManagedListingsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_order_take_over_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_order_take_over_request));
+            } else {
+                $httpBody = $create_order_take_over_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4879,14 +4997,15 @@ class AppManagedListingsApi
      *
      * Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
      *
+     * @param  \Crossly\Model\Order\CreateOrderEventRequest $create_order_event_request create_order_event_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Order\CreateOrderEventResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createOrderEvent()
+    public function createOrderEvent($create_order_event_request)
     {
-        list($response) = $this->createOrderEventWithHttpInfo();
+        list($response) = $this->createOrderEventWithHttpInfo($create_order_event_request);
         return $response;
     }
 
@@ -4895,14 +5014,15 @@ class AppManagedListingsApi
      *
      * Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
      *
+     * @param  \Crossly\Model\Order\CreateOrderEventRequest $create_order_event_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Order\CreateOrderEventResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createOrderEventWithHttpInfo()
+    public function createOrderEventWithHttpInfo($create_order_event_request)
     {
-        $request = $this->createOrderEventRequest();
+        $request = $this->createOrderEventRequest($create_order_event_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5107,13 +5227,14 @@ class AppManagedListingsApi
      *
      * Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
      *
+     * @param  \Crossly\Model\Order\CreateOrderEventRequest $create_order_event_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createOrderEventAsync()
+    public function createOrderEventAsync($create_order_event_request)
     {
-        return $this->createOrderEventAsyncWithHttpInfo()
+        return $this->createOrderEventAsyncWithHttpInfo($create_order_event_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5126,14 +5247,15 @@ class AppManagedListingsApi
      *
      * Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
      *
+     * @param  \Crossly\Model\Order\CreateOrderEventRequest $create_order_event_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createOrderEventAsyncWithHttpInfo()
+    public function createOrderEventAsyncWithHttpInfo($create_order_event_request)
     {
         $returnType = '\Crossly\Model\Order\CreateOrderEventResponse';
-        $request = $this->createOrderEventRequest();
+        $request = $this->createOrderEventRequest($create_order_event_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5171,12 +5293,19 @@ class AppManagedListingsApi
     /**
      * Create request for operation 'createOrderEvent'
      *
+     * @param  \Crossly\Model\Order\CreateOrderEventRequest $create_order_event_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createOrderEventRequest()
+    public function createOrderEventRequest($create_order_event_request)
     {
+        // verify the required parameter 'create_order_event_request' is set
+        if ($create_order_event_request === null || (is_array($create_order_event_request) && count($create_order_event_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_order_event_request when calling createOrderEvent'
+            );
+        }
 
         $resourcePath = '/v1/orders/events';
         $formParams = [];
@@ -5196,12 +5325,18 @@ class AppManagedListingsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_order_event_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_order_event_request));
+            } else {
+                $httpBody = $create_order_event_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -5256,14 +5391,15 @@ class AppManagedListingsApi
      * Take over the app-managed item behind an order; its actions then go through your own connection.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Order\CreateOrderTakeOverRequest $create_order_take_over_request create_order_take_over_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Order\CreateOrderTakeOverResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createOrderTakeOver($id)
+    public function createOrderTakeOver($id, $create_order_take_over_request = null)
     {
-        list($response) = $this->createOrderTakeOverWithHttpInfo($id);
+        list($response) = $this->createOrderTakeOverWithHttpInfo($id, $create_order_take_over_request);
         return $response;
     }
 
@@ -5273,14 +5409,15 @@ class AppManagedListingsApi
      * Take over the app-managed item behind an order; its actions then go through your own connection.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Order\CreateOrderTakeOverRequest $create_order_take_over_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Order\CreateOrderTakeOverResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createOrderTakeOverWithHttpInfo($id)
+    public function createOrderTakeOverWithHttpInfo($id, $create_order_take_over_request = null)
     {
-        $request = $this->createOrderTakeOverRequest($id);
+        $request = $this->createOrderTakeOverRequest($id, $create_order_take_over_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5486,13 +5623,14 @@ class AppManagedListingsApi
      * Take over the app-managed item behind an order; its actions then go through your own connection.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Order\CreateOrderTakeOverRequest $create_order_take_over_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createOrderTakeOverAsync($id)
+    public function createOrderTakeOverAsync($id, $create_order_take_over_request = null)
     {
-        return $this->createOrderTakeOverAsyncWithHttpInfo($id)
+        return $this->createOrderTakeOverAsyncWithHttpInfo($id, $create_order_take_over_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5506,14 +5644,15 @@ class AppManagedListingsApi
      * Take over the app-managed item behind an order; its actions then go through your own connection.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Order\CreateOrderTakeOverRequest $create_order_take_over_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createOrderTakeOverAsyncWithHttpInfo($id)
+    public function createOrderTakeOverAsyncWithHttpInfo($id, $create_order_take_over_request = null)
     {
         $returnType = '\Crossly\Model\Order\CreateOrderTakeOverResponse';
-        $request = $this->createOrderTakeOverRequest($id);
+        $request = $this->createOrderTakeOverRequest($id, $create_order_take_over_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5552,11 +5691,12 @@ class AppManagedListingsApi
      * Create request for operation 'createOrderTakeOver'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Order\CreateOrderTakeOverRequest $create_order_take_over_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createOrderTakeOverRequest($id)
+    public function createOrderTakeOverRequest($id, $create_order_take_over_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -5591,12 +5731,18 @@ class AppManagedListingsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_order_take_over_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_order_take_over_request));
+            } else {
+                $httpBody = $create_order_take_over_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

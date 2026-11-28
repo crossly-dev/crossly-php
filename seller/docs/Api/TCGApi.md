@@ -36,7 +36,7 @@ Method | HTTP request | Description
 ## `createTcgChallenge()`
 
 ```php
-createTcgChallenge($game): \Crossly\Model\Common\TcgResponse
+createTcgChallenge($game, $deck_id_request): \Crossly\Model\Common\TcgResponse
 ```
 
 Open a 1v1 challenge with one of your decks; another player joins it.
@@ -59,9 +59,10 @@ $apiInstance = new Crossly\Api\TCGApi(
     $config
 );
 $game = 'game_example'; // string
+$deck_id_request = new \Crossly\Model\Common\DeckIdRequest(); // \Crossly\Model\Common\DeckIdRequest
 
 try {
-    $result = $apiInstance->createTcgChallenge($game);
+    $result = $apiInstance->createTcgChallenge($game, $deck_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TCGApi->createTcgChallenge: ', $e->getMessage(), PHP_EOL;
@@ -73,6 +74,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **string**|  |
+ **deck_id_request** | **\Crossly\Model\Common\DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -84,7 +86,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -93,7 +95,7 @@ Name | Type | Description  | Notes
 ## `createTcgDeck()`
 
 ```php
-createTcgDeck($game): \Crossly\Model\Tcg\CreateTcgDeckResponse
+createTcgDeck($game, $create_tcg_deck_request): \Crossly\Model\Tcg\CreateTcgDeckResponse
 ```
 
 Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 40 cards you own, checked against the deck rules of its game.
@@ -116,9 +118,10 @@ $apiInstance = new Crossly\Api\TCGApi(
     $config
 );
 $game = 'game_example'; // string
+$create_tcg_deck_request = new \Crossly\Model\Tcg\CreateTcgDeckRequest(); // \Crossly\Model\Tcg\CreateTcgDeckRequest
 
 try {
-    $result = $apiInstance->createTcgDeck($game);
+    $result = $apiInstance->createTcgDeck($game, $create_tcg_deck_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TCGApi->createTcgDeck: ', $e->getMessage(), PHP_EOL;
@@ -130,6 +133,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **string**|  |
+ **create_tcg_deck_request** | **\Crossly\Model\Tcg\CreateTcgDeckRequest**|  | [optional]
 
 ### Return type
 
@@ -141,7 +145,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -150,7 +154,7 @@ Name | Type | Description  | Notes
 ## `createTcgMatchAct()`
 
 ```php
-createTcgMatchAct($id): \Crossly\Model\Common\TcgResponse
+createTcgMatchAct($id, $create_tcg_match_act_request): \Crossly\Model\Common\TcgResponse
 ```
 
 Make one move: { action } as listed in the match's legal moves. The engine checks it.
@@ -173,9 +177,10 @@ $apiInstance = new Crossly\Api\TCGApi(
     $config
 );
 $id = 'id_example'; // string
+$create_tcg_match_act_request = new \Crossly\Model\Tcg\CreateTcgMatchActRequest(); // \Crossly\Model\Tcg\CreateTcgMatchActRequest
 
 try {
-    $result = $apiInstance->createTcgMatchAct($id);
+    $result = $apiInstance->createTcgMatchAct($id, $create_tcg_match_act_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TCGApi->createTcgMatchAct: ', $e->getMessage(), PHP_EOL;
@@ -187,6 +192,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_tcg_match_act_request** | **\Crossly\Model\Tcg\CreateTcgMatchActRequest**|  | [optional]
 
 ### Return type
 
@@ -198,7 +204,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -207,7 +213,7 @@ Name | Type | Description  | Notes
 ## `createTcgMatchJoin()`
 
 ```php
-createTcgMatchJoin($id): \Crossly\Model\Common\TcgResponse
+createTcgMatchJoin($id, $deck_id_request): \Crossly\Model\Common\TcgResponse
 ```
 
 Join an open 1v1 challenge with one of your decks.
@@ -230,9 +236,10 @@ $apiInstance = new Crossly\Api\TCGApi(
     $config
 );
 $id = 'id_example'; // string
+$deck_id_request = new \Crossly\Model\Common\DeckIdRequest(); // \Crossly\Model\Common\DeckIdRequest
 
 try {
-    $result = $apiInstance->createTcgMatchJoin($id);
+    $result = $apiInstance->createTcgMatchJoin($id, $deck_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TCGApi->createTcgMatchJoin: ', $e->getMessage(), PHP_EOL;
@@ -244,6 +251,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **deck_id_request** | **\Crossly\Model\Common\DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -255,7 +263,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -321,7 +329,7 @@ Name | Type | Description  | Notes
 ## `createTcgPractice()`
 
 ```php
-createTcgPractice($game): \Crossly\Model\Common\TcgResponse
+createTcgPractice($game, $deck_id_request): \Crossly\Model\Common\TcgResponse
 ```
 
 Start a practice match against the house bot with one of your decks.
@@ -344,9 +352,10 @@ $apiInstance = new Crossly\Api\TCGApi(
     $config
 );
 $game = 'game_example'; // string
+$deck_id_request = new \Crossly\Model\Common\DeckIdRequest(); // \Crossly\Model\Common\DeckIdRequest
 
 try {
-    $result = $apiInstance->createTcgPractice($game);
+    $result = $apiInstance->createTcgPractice($game, $deck_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TCGApi->createTcgPractice: ', $e->getMessage(), PHP_EOL;
@@ -358,6 +367,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **string**|  |
+ **deck_id_request** | **\Crossly\Model\Common\DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -369,7 +379,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -378,7 +388,7 @@ Name | Type | Description  | Notes
 ## `createTcgQueue()`
 
 ```php
-createTcgQueue($game): \Crossly\Model\Tcg\CreateTcgQueueResponse
+createTcgQueue($game, $deck_id_request): \Crossly\Model\Tcg\CreateTcgQueueResponse
 ```
 
 Join the ranked queue with an owned, legal deck (free). Returns the match at once when an opponent fits.
@@ -401,9 +411,10 @@ $apiInstance = new Crossly\Api\TCGApi(
     $config
 );
 $game = 'game_example'; // string
+$deck_id_request = new \Crossly\Model\Common\DeckIdRequest(); // \Crossly\Model\Common\DeckIdRequest
 
 try {
-    $result = $apiInstance->createTcgQueue($game);
+    $result = $apiInstance->createTcgQueue($game, $deck_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TCGApi->createTcgQueue: ', $e->getMessage(), PHP_EOL;
@@ -415,6 +426,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **string**|  |
+ **deck_id_request** | **\Crossly\Model\Common\DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -426,7 +438,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -435,7 +447,7 @@ Name | Type | Description  | Notes
 ## `createTcgStarter()`
 
 ```php
-createTcgStarter($game): \Crossly\Model\Tcg\CreateTcgStarterResponse
+createTcgStarter($game, $create_tcg_starter_request): \Crossly\Model\Tcg\CreateTcgStarterResponse
 ```
 
 Claim the free starter deck for a game, choosing its faction (once per account; account-bound, untradeable).
@@ -458,9 +470,10 @@ $apiInstance = new Crossly\Api\TCGApi(
     $config
 );
 $game = 'game_example'; // string
+$create_tcg_starter_request = new \Crossly\Model\Tcg\CreateTcgStarterRequest(); // \Crossly\Model\Tcg\CreateTcgStarterRequest
 
 try {
-    $result = $apiInstance->createTcgStarter($game);
+    $result = $apiInstance->createTcgStarter($game, $create_tcg_starter_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TCGApi->createTcgStarter: ', $e->getMessage(), PHP_EOL;
@@ -472,6 +485,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **string**|  |
+ **create_tcg_starter_request** | **\Crossly\Model\Tcg\CreateTcgStarterRequest**|  | [optional]
 
 ### Return type
 
@@ -483,7 +497,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -492,7 +506,7 @@ Name | Type | Description  | Notes
 ## `createTcgTable()`
 
 ```php
-createTcgTable($game): \Crossly\Model\Common\TcgResponse
+createTcgTable($game, $create_tcg_table_request): \Crossly\Model\Common\TcgResponse
 ```
 
 Sit at a table with your free starter deck (claimed now if you never did: starter names it, else one is picked for you): joins the oldest open 1v1 challenge, or opens one; already waiting, your own seat back.
@@ -515,9 +529,10 @@ $apiInstance = new Crossly\Api\TCGApi(
     $config
 );
 $game = 'game_example'; // string
+$create_tcg_table_request = new \Crossly\Model\Tcg\CreateTcgTableRequest(); // \Crossly\Model\Tcg\CreateTcgTableRequest
 
 try {
-    $result = $apiInstance->createTcgTable($game);
+    $result = $apiInstance->createTcgTable($game, $create_tcg_table_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TCGApi->createTcgTable: ', $e->getMessage(), PHP_EOL;
@@ -529,6 +544,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **string**|  |
+ **create_tcg_table_request** | **\Crossly\Model\Tcg\CreateTcgTableRequest**|  | [optional]
 
 ### Return type
 
@@ -540,7 +556,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -549,7 +565,7 @@ Name | Type | Description  | Notes
 ## `createTcgTournament()`
 
 ```php
-createTcgTournament($game): \Crossly\Model\Tcg\CreateTcgTournamentResponse
+createTcgTournament($game, $create_tcg_tournament_request): \Crossly\Model\Tcg\CreateTcgTournamentResponse
 ```
 
 Host a Swiss tournament: name, optional top cut (4 or 8), round length, player cap and start time.
@@ -572,9 +588,10 @@ $apiInstance = new Crossly\Api\TCGApi(
     $config
 );
 $game = 'game_example'; // string
+$create_tcg_tournament_request = new \Crossly\Model\Tcg\CreateTcgTournamentRequest(); // \Crossly\Model\Tcg\CreateTcgTournamentRequest
 
 try {
-    $result = $apiInstance->createTcgTournament($game);
+    $result = $apiInstance->createTcgTournament($game, $create_tcg_tournament_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TCGApi->createTcgTournament: ', $e->getMessage(), PHP_EOL;
@@ -586,6 +603,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **string**|  |
+ **create_tcg_tournament_request** | **\Crossly\Model\Tcg\CreateTcgTournamentRequest**|  | [optional]
 
 ### Return type
 
@@ -597,7 +615,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -663,7 +681,7 @@ Name | Type | Description  | Notes
 ## `createTcgTournamentRegister()`
 
 ```php
-createTcgTournamentRegister($id): \Crossly\Model\Common\TcgTournamentResponse
+createTcgTournamentRegister($id, $deck_id_request): \Crossly\Model\Common\TcgTournamentResponse
 ```
 
 Enter a tournament with an owned, legal deck before it starts.
@@ -686,9 +704,10 @@ $apiInstance = new Crossly\Api\TCGApi(
     $config
 );
 $id = 'id_example'; // string
+$deck_id_request = new \Crossly\Model\Common\DeckIdRequest(); // \Crossly\Model\Common\DeckIdRequest
 
 try {
-    $result = $apiInstance->createTcgTournamentRegister($id);
+    $result = $apiInstance->createTcgTournamentRegister($id, $deck_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TCGApi->createTcgTournamentRegister: ', $e->getMessage(), PHP_EOL;
@@ -700,6 +719,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **deck_id_request** | **\Crossly\Model\Common\DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -711,7 +731,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

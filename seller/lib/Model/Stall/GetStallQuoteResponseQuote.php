@@ -213,8 +213,8 @@ class GetStallQuoteResponseQuote implements ModelInterface, ArrayAccess, \JsonSe
         return self::$openAPIModelName;
     }
 
-    const BOOTH_KIND_BOOTH = 'booth';
     const BOOTH_KIND_CART = 'cart';
+    const BOOTH_KIND_BOOTH = 'booth';
     const BOOTH_KIND_PAVILION = 'pavilion';
 
     /**
@@ -225,8 +225,8 @@ class GetStallQuoteResponseQuote implements ModelInterface, ArrayAccess, \JsonSe
     public function getBoothKindAllowableValues()
     {
         return [
-            self::BOOTH_KIND_BOOTH,
             self::BOOTH_KIND_CART,
+            self::BOOTH_KIND_BOOTH,
             self::BOOTH_KIND_PAVILION,
         ];
     }

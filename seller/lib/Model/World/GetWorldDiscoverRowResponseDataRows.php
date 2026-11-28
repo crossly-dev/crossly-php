@@ -198,8 +198,8 @@ class GetWorldDiscoverRowResponseDataRows implements ModelInterface, ArrayAccess
     const ID_CARD_GAMES = 'card-games';
     const ID_GENRESHOPPING = 'genre:shopping';
     const ID_GENREOTHER = 'genre:other';
-    const ID_GENRESTRATEGY = 'genre:strategy';
     const ID_GENRESOCIAL = 'genre:social';
+    const ID_GENRESTRATEGY = 'genre:strategy';
     const ID_GENREHANGOUT = 'genre:hangout';
     const ID_GENRESIMULATION = 'genre:simulation';
     const ID_GENREOBBY = 'genre:obby';
@@ -216,8 +216,8 @@ class GetWorldDiscoverRowResponseDataRows implements ModelInterface, ArrayAccess
     const CHART_MOST_FAVORITED = 'most-favorited';
     const GENRE_SHOPPING = 'shopping';
     const GENRE_OTHER = 'other';
-    const GENRE_STRATEGY = 'strategy';
     const GENRE_SOCIAL = 'social';
+    const GENRE_STRATEGY = 'strategy';
     const GENRE_HANGOUT = 'hangout';
     const GENRE_SIMULATION = 'simulation';
     const GENRE_OBBY = 'obby';
@@ -250,8 +250,8 @@ class GetWorldDiscoverRowResponseDataRows implements ModelInterface, ArrayAccess
             self::ID_CARD_GAMES,
             self::ID_GENRESHOPPING,
             self::ID_GENREOTHER,
-            self::ID_GENRESTRATEGY,
             self::ID_GENRESOCIAL,
+            self::ID_GENRESTRATEGY,
             self::ID_GENREHANGOUT,
             self::ID_GENRESIMULATION,
             self::ID_GENREOBBY,
@@ -290,8 +290,8 @@ class GetWorldDiscoverRowResponseDataRows implements ModelInterface, ArrayAccess
         return [
             self::GENRE_SHOPPING,
             self::GENRE_OTHER,
-            self::GENRE_STRATEGY,
             self::GENRE_SOCIAL,
+            self::GENRE_STRATEGY,
             self::GENRE_HANGOUT,
             self::GENRE_SIMULATION,
             self::GENRE_OBBY,

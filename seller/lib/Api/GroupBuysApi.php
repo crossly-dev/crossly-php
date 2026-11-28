@@ -120,14 +120,15 @@ class GroupBuysApi
      *
      * Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
      *
+     * @param  \Crossly\Model\Group\CreateGroupBuyRequest $create_group_buy_request create_group_buy_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Breaks\CreateBreakResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createGroupBuy()
+    public function createGroupBuy($create_group_buy_request)
     {
-        list($response) = $this->createGroupBuyWithHttpInfo();
+        list($response) = $this->createGroupBuyWithHttpInfo($create_group_buy_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class GroupBuysApi
      *
      * Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
      *
+     * @param  \Crossly\Model\Group\CreateGroupBuyRequest $create_group_buy_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Breaks\CreateBreakResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createGroupBuyWithHttpInfo()
+    public function createGroupBuyWithHttpInfo($create_group_buy_request)
     {
-        $request = $this->createGroupBuyRequest();
+        $request = $this->createGroupBuyRequest($create_group_buy_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class GroupBuysApi
      *
      * Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
      *
+     * @param  \Crossly\Model\Group\CreateGroupBuyRequest $create_group_buy_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createGroupBuyAsync()
+    public function createGroupBuyAsync($create_group_buy_request)
     {
-        return $this->createGroupBuyAsyncWithHttpInfo()
+        return $this->createGroupBuyAsyncWithHttpInfo($create_group_buy_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class GroupBuysApi
      *
      * Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
      *
+     * @param  \Crossly\Model\Group\CreateGroupBuyRequest $create_group_buy_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createGroupBuyAsyncWithHttpInfo()
+    public function createGroupBuyAsyncWithHttpInfo($create_group_buy_request)
     {
         $returnType = '\Crossly\Model\Breaks\CreateBreakResponse';
-        $request = $this->createGroupBuyRequest();
+        $request = $this->createGroupBuyRequest($create_group_buy_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class GroupBuysApi
     /**
      * Create request for operation 'createGroupBuy'
      *
+     * @param  \Crossly\Model\Group\CreateGroupBuyRequest $create_group_buy_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createGroupBuyRequest()
+    public function createGroupBuyRequest($create_group_buy_request)
     {
+        // verify the required parameter 'create_group_buy_request' is set
+        if ($create_group_buy_request === null || (is_array($create_group_buy_request) && count($create_group_buy_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_group_buy_request when calling createGroupBuy'
+            );
+        }
 
         $resourcePath = '/v1/group-buys';
         $formParams = [];
@@ -437,12 +448,18 @@ class GroupBuysApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_group_buy_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_group_buy_request));
+            } else {
+                $httpBody = $create_group_buy_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1287,14 +1304,15 @@ class GroupBuysApi
      * Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Group\CreateGroupBuyExtendRequest $create_group_buy_extend_request create_group_buy_extend_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Group\CreateGroupBuyExtendResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createGroupBuyExtend($id)
+    public function createGroupBuyExtend($id, $create_group_buy_extend_request = null)
     {
-        list($response) = $this->createGroupBuyExtendWithHttpInfo($id);
+        list($response) = $this->createGroupBuyExtendWithHttpInfo($id, $create_group_buy_extend_request);
         return $response;
     }
 
@@ -1304,14 +1322,15 @@ class GroupBuysApi
      * Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Group\CreateGroupBuyExtendRequest $create_group_buy_extend_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Group\CreateGroupBuyExtendResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createGroupBuyExtendWithHttpInfo($id)
+    public function createGroupBuyExtendWithHttpInfo($id, $create_group_buy_extend_request = null)
     {
-        $request = $this->createGroupBuyExtendRequest($id);
+        $request = $this->createGroupBuyExtendRequest($id, $create_group_buy_extend_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1517,13 +1536,14 @@ class GroupBuysApi
      * Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Group\CreateGroupBuyExtendRequest $create_group_buy_extend_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createGroupBuyExtendAsync($id)
+    public function createGroupBuyExtendAsync($id, $create_group_buy_extend_request = null)
     {
-        return $this->createGroupBuyExtendAsyncWithHttpInfo($id)
+        return $this->createGroupBuyExtendAsyncWithHttpInfo($id, $create_group_buy_extend_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1537,14 +1557,15 @@ class GroupBuysApi
      * Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Group\CreateGroupBuyExtendRequest $create_group_buy_extend_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createGroupBuyExtendAsyncWithHttpInfo($id)
+    public function createGroupBuyExtendAsyncWithHttpInfo($id, $create_group_buy_extend_request = null)
     {
         $returnType = '\Crossly\Model\Group\CreateGroupBuyExtendResponse';
-        $request = $this->createGroupBuyExtendRequest($id);
+        $request = $this->createGroupBuyExtendRequest($id, $create_group_buy_extend_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1583,11 +1604,12 @@ class GroupBuysApi
      * Create request for operation 'createGroupBuyExtend'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Group\CreateGroupBuyExtendRequest $create_group_buy_extend_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createGroupBuyExtendRequest($id)
+    public function createGroupBuyExtendRequest($id, $create_group_buy_extend_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -1622,12 +1644,18 @@ class GroupBuysApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_group_buy_extend_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_group_buy_extend_request));
+            } else {
+                $httpBody = $create_group_buy_extend_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1682,14 +1710,15 @@ class GroupBuysApi
      * Send a notification to every buyer committed to the group buy.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Group\CreateGroupBuyMessageRequest $create_group_buy_message_request create_group_buy_message_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Group\CreateGroupBuyMessageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createGroupBuyMessage($id)
+    public function createGroupBuyMessage($id, $create_group_buy_message_request = null)
     {
-        list($response) = $this->createGroupBuyMessageWithHttpInfo($id);
+        list($response) = $this->createGroupBuyMessageWithHttpInfo($id, $create_group_buy_message_request);
         return $response;
     }
 
@@ -1699,14 +1728,15 @@ class GroupBuysApi
      * Send a notification to every buyer committed to the group buy.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Group\CreateGroupBuyMessageRequest $create_group_buy_message_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Group\CreateGroupBuyMessageResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createGroupBuyMessageWithHttpInfo($id)
+    public function createGroupBuyMessageWithHttpInfo($id, $create_group_buy_message_request = null)
     {
-        $request = $this->createGroupBuyMessageRequest($id);
+        $request = $this->createGroupBuyMessageRequest($id, $create_group_buy_message_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1912,13 +1942,14 @@ class GroupBuysApi
      * Send a notification to every buyer committed to the group buy.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Group\CreateGroupBuyMessageRequest $create_group_buy_message_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createGroupBuyMessageAsync($id)
+    public function createGroupBuyMessageAsync($id, $create_group_buy_message_request = null)
     {
-        return $this->createGroupBuyMessageAsyncWithHttpInfo($id)
+        return $this->createGroupBuyMessageAsyncWithHttpInfo($id, $create_group_buy_message_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1932,14 +1963,15 @@ class GroupBuysApi
      * Send a notification to every buyer committed to the group buy.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Group\CreateGroupBuyMessageRequest $create_group_buy_message_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createGroupBuyMessageAsyncWithHttpInfo($id)
+    public function createGroupBuyMessageAsyncWithHttpInfo($id, $create_group_buy_message_request = null)
     {
         $returnType = '\Crossly\Model\Group\CreateGroupBuyMessageResponse';
-        $request = $this->createGroupBuyMessageRequest($id);
+        $request = $this->createGroupBuyMessageRequest($id, $create_group_buy_message_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1978,11 +2010,12 @@ class GroupBuysApi
      * Create request for operation 'createGroupBuyMessage'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Group\CreateGroupBuyMessageRequest $create_group_buy_message_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createGroupBuyMessageRequest($id)
+    public function createGroupBuyMessageRequest($id, $create_group_buy_message_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -2017,12 +2050,18 @@ class GroupBuysApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_group_buy_message_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_group_buy_message_request));
+            } else {
+                $httpBody = $create_group_buy_message_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3243,14 +3282,15 @@ class GroupBuysApi
      * Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Group\UpdateGroupBuyRequest $update_group_buy_request update_group_buy_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Group\UpdateGroupBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateGroupBuy($id)
+    public function updateGroupBuy($id, $update_group_buy_request = null)
     {
-        list($response) = $this->updateGroupBuyWithHttpInfo($id);
+        list($response) = $this->updateGroupBuyWithHttpInfo($id, $update_group_buy_request);
         return $response;
     }
 
@@ -3260,14 +3300,15 @@ class GroupBuysApi
      * Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Group\UpdateGroupBuyRequest $update_group_buy_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Group\UpdateGroupBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateGroupBuyWithHttpInfo($id)
+    public function updateGroupBuyWithHttpInfo($id, $update_group_buy_request = null)
     {
-        $request = $this->updateGroupBuyRequest($id);
+        $request = $this->updateGroupBuyRequest($id, $update_group_buy_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3473,13 +3514,14 @@ class GroupBuysApi
      * Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Group\UpdateGroupBuyRequest $update_group_buy_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateGroupBuyAsync($id)
+    public function updateGroupBuyAsync($id, $update_group_buy_request = null)
     {
-        return $this->updateGroupBuyAsyncWithHttpInfo($id)
+        return $this->updateGroupBuyAsyncWithHttpInfo($id, $update_group_buy_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3493,14 +3535,15 @@ class GroupBuysApi
      * Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Group\UpdateGroupBuyRequest $update_group_buy_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateGroupBuyAsyncWithHttpInfo($id)
+    public function updateGroupBuyAsyncWithHttpInfo($id, $update_group_buy_request = null)
     {
         $returnType = '\Crossly\Model\Group\UpdateGroupBuyResponse';
-        $request = $this->updateGroupBuyRequest($id);
+        $request = $this->updateGroupBuyRequest($id, $update_group_buy_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3539,11 +3582,12 @@ class GroupBuysApi
      * Create request for operation 'updateGroupBuy'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Group\UpdateGroupBuyRequest $update_group_buy_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateGroupBuyRequest($id)
+    public function updateGroupBuyRequest($id, $update_group_buy_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -3578,12 +3622,18 @@ class GroupBuysApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_group_buy_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_group_buy_request));
+            } else {
+                $httpBody = $update_group_buy_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

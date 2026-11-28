@@ -66,8 +66,11 @@ Method | HTTP request | Description
 [**getPassportPrint()**](ListingsApi.md#getPassportPrint) | **GET** /v1/passports/print/{jobId} | Where a passport print job sent to your agent is: queued, sent, done, failed, expired or duplicate.
 [**getPricingSetting()**](ListingsApi.md#getPricingSetting) | **GET** /v1/pricing/settings | Selling options: own-price match (Crossly sells your items at your own lower price for the same item on another marketplace; dollar-priced copies only) and layaway (buyers may put items on layaway). Both on by default.
 [**getPricingSoldComp()**](ListingsApi.md#getPricingSoldComp) | **GET** /v1/pricing/sold-comps | What one catalog product (market_sku_id, in one condition) actually sold for across Crossly in the last 180 days: median, p25/p75, p10/p90 (null under 10 sales), sale count, last sold, and days from listing to sale (median, p25, p75). Pass marketSkuId (+ optional condition) or one of your listingIds. comps is null until there are 3+ sales from 2+ sellers; holdCode says why there is nothing (no_market_sku, mixed_inventory, below_privacy_floor) — the same reasons a sold_median reprice rule holds.
+[**getRentalPolicy()**](ListingsApi.md#getRentalPolicy) | **GET** /v1/rentals/policy | The return and payment policies a rental inherits from Settings › Policies, resolved for the store (or for one listing with ?listingId): preset ids and names, the level each came from, the return line, protections, arrival photos, the deposit claim window in days, a required deposit in basis points, accepted methods, and editPath.
 [**getRentalSetting()**](ListingsApi.md#getRentalSetting) | **GET** /v1/rentals/settings | The store’s rental defaults (every item inherits them) and its payout timing.
 [**getShopLimit()**](ListingsApi.md#getShopLimit) | **GET** /v1/shop-limits | Your Crossly Shop selling limit: live listings and listed value, used of limit, per store, and the next step.
+[**getStockxCatalog()**](ListingsApi.md#getStockxCatalog) | **GET** /v1/stockx/catalog | Search the StockX catalog (style code, SKU or words) to pick the product a StockX ask is on.
+[**getStockxCatalogVariantMarketData()**](ListingsApi.md#getStockxCatalogVariantMarketData) | **GET** /v1/stockx/catalog/{productId}/variants/{variantId}/market-data | Lowest ask, highest bid and suggested prices for one StockX size.
 [**listEventAttendees()**](ListingsApi.md#listEventAttendees) | **GET** /v1/events/{id}/attendees | Who RSVPd: display name, avatar, going or interested, and when. No contact details.
 [**listEvents()**](ListingsApi.md#listEvents) | **GET** /v1/events | Your events (launches, sales, live shows, drops, meetups, pop-ups, workshops, parties): schedule, status, phase, and going/interested counts.
 [**listListingAiDetections()**](ListingsApi.md#listListingAiDetections) | **GET** /v1/listings/{id}/ai-detections | Crossly&#39;s AI-image detections for a listing&#39;s photos.
@@ -80,11 +83,14 @@ Method | HTTP request | Description
 [**listPassportEvents()**](ListingsApi.md#listPassportEvents) | **GET** /v1/passports/{id}/events | A passport’s event history, newest first (never a buyer or a price).
 [**listPassportPrintTargets()**](ListingsApi.md#listPassportPrintTargets) | **GET** /v1/passports/print-targets | Your printer agents (online, printers, default) and the passport label templates each can print.
 [**listPassports()**](ListingsApi.md#listPassports) | **GET** /v1/passports | Product passports you registered (optionally for one Crossly listing): the code and URL each tag carries.
-[**listRentalOffers()**](ListingsApi.md#listRentalOffers) | **GET** /v1/rentals/offers | What you offer for rent.
+[**listRentalOffers()**](ListingsApi.md#listRentalOffers) | **GET** /v1/rentals/offers | What you offer for rent. Each offer carries &#x60;policy&#x60;: the return and payment policies it inherits from Settings › Policies, resolved (preset ids and names, the level they came from, protections, claim window, deposit, accepted methods, and editPath), with &#x60;returnPolicyOverride&#x60; when the offer writes its own return text.
+[**listStockxCatalogVariants()**](ListingsApi.md#listStockxCatalogVariants) | **GET** /v1/stockx/catalog/{productId}/variants | List the sizes (variants) of a StockX catalog product.
 [**listStories()**](ListingsApi.md#listStories) | **GET** /v1/stories | Your active story slides (newest run first, each run in play order), with their overlays: text, listing stickers, @mentions, links, emoji and drawing.
 [**updateEvent()**](ListingsApi.md#updateEvent) | **PATCH** /v1/events/{id} | Edit an event. Omitted fields are unchanged; null clears.
 [**updateHotspot()**](ListingsApi.md#updateHotspot) | **PUT** /v1/hotspots | Tag your listings at points on a story or lookbook photo (shop the look). Replaces that photo’s tags; at most 12.
 [**updateListing()**](ListingsApi.md#updateListing) | **PATCH** /v1/listings/{id} | Edit a listing and fan out update jobs to existing platform listings.
+[**updateListingAssignee()**](ListingsApi.md#updateListingAssignee) | **PATCH** /v1/listings/assignee | Assign many listings to a teammate, round robin across several, or unassign them (null).
+[**updateListingAssigneeById()**](ListingsApi.md#updateListingAssigneeById) | **PATCH** /v1/listings/{id}/assignee | Assign one listing to a teammate, or unassign it (null).
 [**updateListingCustom()**](ListingsApi.md#updateListingCustom) | **PUT** /v1/listings/{id}/customs | Set a listing’s customs: HS code (6–10 digits), country of origin, and countries this item must not ship to on Crossly. Omitted fields are left alone; null (or [] for restrictedCountries) clears.
 [**updateListingPlatformListing()**](ListingsApi.md#updateListingPlatformListing) | **PATCH** /v1/listings/{id}/platform-listings/{plId} | Set one marketplace copy&#39;s price (e.g. the ebay.com copy of a listing also live on ebay.co.uk), in that copy&#39;s own currency.
 [**updateLiveStream()**](ListingsApi.md#updateLiveStream) | **PATCH** /v1/live-streams/{id} | Edit a show that has not ended: title, description, cover, category, start time (not once live) or connection method (browser | phone | encoder).
@@ -157,7 +163,7 @@ Name | Type | Description  | Notes
 ## `createEvent()`
 
 ```php
-createEvent(): \Crossly\Model\Common\EventResponse
+createEvent($create_event_request): \Crossly\Model\Common\EventResponse
 ```
 
 Create an event. A draft unless publish:true. Linked listings, the live show, the drop and the discount code must all be yours.
@@ -179,9 +185,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_event_request = new \Crossly\Model\Event\CreateEventRequest(); // \Crossly\Model\Event\CreateEventRequest
 
 try {
-    $result = $apiInstance->createEvent();
+    $result = $apiInstance->createEvent($create_event_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createEvent: ', $e->getMessage(), PHP_EOL;
@@ -190,7 +197,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_event_request** | **\Crossly\Model\Event\CreateEventRequest**|  |
 
 ### Return type
 
@@ -202,7 +211,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -268,7 +277,7 @@ Name | Type | Description  | Notes
 ## `createListing()`
 
 ```php
-createListing(): \Crossly\Model\Listing\CreateListingResponse
+createListing($create_listing_request): \Crossly\Model\Listing\CreateListingResponse
 ```
 
 Create a listing and fan out crosspost jobs across platforms.
@@ -292,9 +301,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_request = new \Crossly\Model\Listing\CreateListingRequest(); // \Crossly\Model\Listing\CreateListingRequest
 
 try {
-    $result = $apiInstance->createListing();
+    $result = $apiInstance->createListing($create_listing_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListing: ', $e->getMessage(), PHP_EOL;
@@ -303,7 +313,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_request** | **\Crossly\Model\Listing\CreateListingRequest**|  |
 
 ### Return type
 
@@ -315,7 +327,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -324,7 +336,7 @@ This endpoint does not need any parameter.
 ## `createListingBulk()`
 
 ```php
-createListingBulk(): \Crossly\Model\Listing\CreateListingBulkResponse
+createListingBulk($create_listing_bulk_request): \Crossly\Model\Listing\CreateListingBulkResponse
 ```
 
 Create up to 50 listings in one call, with a result per item.
@@ -348,9 +360,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_bulk_request = new \Crossly\Model\Listing\CreateListingBulkRequest(); // \Crossly\Model\Listing\CreateListingBulkRequest
 
 try {
-    $result = $apiInstance->createListingBulk();
+    $result = $apiInstance->createListingBulk($create_listing_bulk_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListingBulk: ', $e->getMessage(), PHP_EOL;
@@ -359,7 +372,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_bulk_request** | **\Crossly\Model\Listing\CreateListingBulkRequest**|  |
 
 ### Return type
 
@@ -371,7 +386,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -380,7 +395,7 @@ This endpoint does not need any parameter.
 ## `createListingBulkCheckStatus()`
 
 ```php
-createListingBulkCheckStatus(): \Crossly\Model\Listing\CreateListingBulkDeleteResponse
+createListingBulkCheckStatus($create_listing_bulk_delete_request): \Crossly\Model\Listing\CreateListingBulkDeleteResponse
 ```
 
 Check listing status on platforms
@@ -402,9 +417,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_bulk_delete_request = new \Crossly\Model\Listing\CreateListingBulkDeleteRequest(); // \Crossly\Model\Listing\CreateListingBulkDeleteRequest
 
 try {
-    $result = $apiInstance->createListingBulkCheckStatus();
+    $result = $apiInstance->createListingBulkCheckStatus($create_listing_bulk_delete_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListingBulkCheckStatus: ', $e->getMessage(), PHP_EOL;
@@ -413,7 +429,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_bulk_delete_request** | **\Crossly\Model\Listing\CreateListingBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -425,7 +443,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -434,7 +452,7 @@ This endpoint does not need any parameter.
 ## `createListingBulkCrosspost()`
 
 ```php
-createListingBulkCrosspost(): \Crossly\Model\Listing\CreateListingBulkDeleteResponse
+createListingBulkCrosspost($create_listing_bulk_relist_request): \Crossly\Model\Listing\CreateListingBulkDeleteResponse
 ```
 
 Bulk crosspost (no delist phase)
@@ -456,9 +474,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_bulk_relist_request = new \Crossly\Model\Listing\CreateListingBulkRelistRequest(); // \Crossly\Model\Listing\CreateListingBulkRelistRequest
 
 try {
-    $result = $apiInstance->createListingBulkCrosspost();
+    $result = $apiInstance->createListingBulkCrosspost($create_listing_bulk_relist_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListingBulkCrosspost: ', $e->getMessage(), PHP_EOL;
@@ -467,7 +486,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_bulk_relist_request** | **\Crossly\Model\Listing\CreateListingBulkRelistRequest**|  |
 
 ### Return type
 
@@ -479,7 +500,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -488,7 +509,7 @@ This endpoint does not need any parameter.
 ## `createListingBulkDelete()`
 
 ```php
-createListingBulkDelete(): \Crossly\Model\Listing\CreateListingBulkDeleteResponse
+createListingBulkDelete($create_listing_bulk_delete_request): \Crossly\Model\Listing\CreateListingBulkDeleteResponse
 ```
 
 Bulk archive + delist
@@ -510,9 +531,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_bulk_delete_request = new \Crossly\Model\Listing\CreateListingBulkDeleteRequest(); // \Crossly\Model\Listing\CreateListingBulkDeleteRequest
 
 try {
-    $result = $apiInstance->createListingBulkDelete();
+    $result = $apiInstance->createListingBulkDelete($create_listing_bulk_delete_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListingBulkDelete: ', $e->getMessage(), PHP_EOL;
@@ -521,7 +543,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_bulk_delete_request** | **\Crossly\Model\Listing\CreateListingBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -533,7 +557,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -542,7 +566,7 @@ This endpoint does not need any parameter.
 ## `createListingBulkDelist()`
 
 ```php
-createListingBulkDelist(): \Crossly\Model\Listing\CreateListingBulkDeleteResponse
+createListingBulkDelist($create_listing_bulk_delete_request): \Crossly\Model\Listing\CreateListingBulkDeleteResponse
 ```
 
 Bulk delist from platforms
@@ -564,9 +588,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_bulk_delete_request = new \Crossly\Model\Listing\CreateListingBulkDeleteRequest(); // \Crossly\Model\Listing\CreateListingBulkDeleteRequest
 
 try {
-    $result = $apiInstance->createListingBulkDelist();
+    $result = $apiInstance->createListingBulkDelist($create_listing_bulk_delete_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListingBulkDelist: ', $e->getMessage(), PHP_EOL;
@@ -575,7 +600,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_bulk_delete_request** | **\Crossly\Model\Listing\CreateListingBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -587,7 +614,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -596,7 +623,7 @@ This endpoint does not need any parameter.
 ## `createListingBulkDelistPreview()`
 
 ```php
-createListingBulkDelistPreview(): \Crossly\Model\Listing\CreateListingBulkDelistPreviewResponse
+createListingBulkDelistPreview($create_listing_bulk_delete_request): \Crossly\Model\Listing\CreateListingBulkDelistPreviewResponse
 ```
 
 Preview which marketplaces a delist would touch
@@ -618,9 +645,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_bulk_delete_request = new \Crossly\Model\Listing\CreateListingBulkDeleteRequest(); // \Crossly\Model\Listing\CreateListingBulkDeleteRequest
 
 try {
-    $result = $apiInstance->createListingBulkDelistPreview();
+    $result = $apiInstance->createListingBulkDelistPreview($create_listing_bulk_delete_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListingBulkDelistPreview: ', $e->getMessage(), PHP_EOL;
@@ -629,7 +657,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_bulk_delete_request** | **\Crossly\Model\Listing\CreateListingBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -641,7 +671,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -650,7 +680,7 @@ This endpoint does not need any parameter.
 ## `createListingBulkHardDelete()`
 
 ```php
-createListingBulkHardDelete(): \Crossly\Model\Listing\CreateListingBulkHardDeleteResponse
+createListingBulkHardDelete($create_listing_bulk_delete_request): \Crossly\Model\Listing\CreateListingBulkHardDeleteResponse
 ```
 
 Permanently delete listings (live ones need allowLive)
@@ -672,9 +702,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_bulk_delete_request = new \Crossly\Model\Listing\CreateListingBulkDeleteRequest(); // \Crossly\Model\Listing\CreateListingBulkDeleteRequest
 
 try {
-    $result = $apiInstance->createListingBulkHardDelete();
+    $result = $apiInstance->createListingBulkHardDelete($create_listing_bulk_delete_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListingBulkHardDelete: ', $e->getMessage(), PHP_EOL;
@@ -683,7 +714,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_bulk_delete_request** | **\Crossly\Model\Listing\CreateListingBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -695,7 +728,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -704,7 +737,7 @@ This endpoint does not need any parameter.
 ## `createListingBulkRelist()`
 
 ```php
-createListingBulkRelist(): \Crossly\Model\Listing\CreateListingBulkDeleteResponse
+createListingBulkRelist($create_listing_bulk_relist_request): \Crossly\Model\Listing\CreateListingBulkDeleteResponse
 ```
 
 Bulk relist across platforms
@@ -726,9 +759,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_bulk_relist_request = new \Crossly\Model\Listing\CreateListingBulkRelistRequest(); // \Crossly\Model\Listing\CreateListingBulkRelistRequest
 
 try {
-    $result = $apiInstance->createListingBulkRelist();
+    $result = $apiInstance->createListingBulkRelist($create_listing_bulk_relist_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListingBulkRelist: ', $e->getMessage(), PHP_EOL;
@@ -737,7 +771,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_bulk_relist_request** | **\Crossly\Model\Listing\CreateListingBulkRelistRequest**|  |
 
 ### Return type
 
@@ -749,7 +785,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -758,7 +794,7 @@ This endpoint does not need any parameter.
 ## `createListingBulkUpdate()`
 
 ```php
-createListingBulkUpdate(): \Crossly\Model\Listing\CreateListingBulkUpdateResponse
+createListingBulkUpdate($create_listing_bulk_update_request): \Crossly\Model\Listing\CreateListingBulkUpdateResponse
 ```
 
 Bulk update listing fields
@@ -780,9 +816,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_bulk_update_request = new \Crossly\Model\Listing\CreateListingBulkUpdateRequest(); // \Crossly\Model\Listing\CreateListingBulkUpdateRequest
 
 try {
-    $result = $apiInstance->createListingBulkUpdate();
+    $result = $apiInstance->createListingBulkUpdate($create_listing_bulk_update_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListingBulkUpdate: ', $e->getMessage(), PHP_EOL;
@@ -791,7 +828,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_bulk_update_request** | **\Crossly\Model\Listing\CreateListingBulkUpdateRequest**|  |
 
 ### Return type
 
@@ -803,7 +842,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -812,7 +851,7 @@ This endpoint does not need any parameter.
 ## `createListingById()`
 
 ```php
-createListingById(): \Crossly\Model\Listing\CreateListingByIdResponse
+createListingById($create_listing_by_id_request): \Crossly\Model\Listing\CreateListingByIdResponse
 ```
 
 Fetch hydrated listings by ID
@@ -834,9 +873,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_by_id_request = new \Crossly\Model\Listing\CreateListingByIdRequest(); // \Crossly\Model\Listing\CreateListingByIdRequest
 
 try {
-    $result = $apiInstance->createListingById();
+    $result = $apiInstance->createListingById($create_listing_by_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListingById: ', $e->getMessage(), PHP_EOL;
@@ -845,7 +885,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_by_id_request** | **\Crossly\Model\Listing\CreateListingByIdRequest**|  |
 
 ### Return type
 
@@ -857,7 +899,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -866,7 +908,7 @@ This endpoint does not need any parameter.
 ## `createListingCheckDuplicate()`
 
 ```php
-createListingCheckDuplicate(): \Crossly\Model\Listing\CreateListingCheckDuplicateResponse
+createListingCheckDuplicate($create_listing_check_duplicate_request): \Crossly\Model\Listing\CreateListingCheckDuplicateResponse
 ```
 
 Check whether the seller already owns something matching this title/photo, and what to do about it.
@@ -888,9 +930,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_check_duplicate_request = new \Crossly\Model\Listing\CreateListingCheckDuplicateRequest(); // \Crossly\Model\Listing\CreateListingCheckDuplicateRequest
 
 try {
-    $result = $apiInstance->createListingCheckDuplicate();
+    $result = $apiInstance->createListingCheckDuplicate($create_listing_check_duplicate_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListingCheckDuplicate: ', $e->getMessage(), PHP_EOL;
@@ -899,7 +942,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_check_duplicate_request** | **\Crossly\Model\Listing\CreateListingCheckDuplicateRequest**|  | [optional]
 
 ### Return type
 
@@ -911,7 +956,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -920,7 +965,7 @@ This endpoint does not need any parameter.
 ## `createListingCombine()`
 
 ```php
-createListingCombine(): \Crossly\Model\Listing\CreateListingCombineResponse
+createListingCombine($create_listing_merge_request): \Crossly\Model\Listing\CreateListingCombineResponse
 ```
 
 Combine duplicate listings into one: sums their stock, delists and archives the rest.
@@ -942,9 +987,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_merge_request = new \Crossly\Model\Listing\CreateListingMergeRequest(); // \Crossly\Model\Listing\CreateListingMergeRequest
 
 try {
-    $result = $apiInstance->createListingCombine();
+    $result = $apiInstance->createListingCombine($create_listing_merge_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListingCombine: ', $e->getMessage(), PHP_EOL;
@@ -953,7 +999,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_merge_request** | **\Crossly\Model\Listing\CreateListingMergeRequest**|  |
 
 ### Return type
 
@@ -965,7 +1013,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -974,7 +1022,7 @@ This endpoint does not need any parameter.
 ## `createListingDiscrepancyResolve()`
 
 ```php
-createListingDiscrepancyResolve($id, $discrepancy_id): \Crossly\Model\Listing\CreateListingDiscrepancyResolveResponse
+createListingDiscrepancyResolve($id, $discrepancy_id, $create_listing_discrepancy_resolve_request): \Crossly\Model\Listing\CreateListingDiscrepancyResolveResponse
 ```
 
 Resolve a detected marketplace-drift discrepancy: accept the platform value, push ours back, relist to apply it, or dismiss.
@@ -998,9 +1046,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
 );
 $id = 'id_example'; // string
 $discrepancy_id = 'discrepancy_id_example'; // string
+$create_listing_discrepancy_resolve_request = new \Crossly\Model\Listing\CreateListingDiscrepancyResolveRequest(); // \Crossly\Model\Listing\CreateListingDiscrepancyResolveRequest
 
 try {
-    $result = $apiInstance->createListingDiscrepancyResolve($id, $discrepancy_id);
+    $result = $apiInstance->createListingDiscrepancyResolve($id, $discrepancy_id, $create_listing_discrepancy_resolve_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListingDiscrepancyResolve: ', $e->getMessage(), PHP_EOL;
@@ -1013,6 +1062,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
  **discrepancy_id** | **string**|  |
+ **create_listing_discrepancy_resolve_request** | **\Crossly\Model\Listing\CreateListingDiscrepancyResolveRequest**|  |
 
 ### Return type
 
@@ -1024,7 +1074,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1033,7 +1083,7 @@ Name | Type | Description  | Notes
 ## `createListingImportByUrl()`
 
 ```php
-createListingImportByUrl($id): \Crossly\Model\Listing\CreateListingImportByUrlResponse
+createListingImportByUrl($id, $create_listing_import_by_url_request): \Crossly\Model\Listing\CreateListingImportByUrlResponse
 ```
 
 Attach a real platform listing to this listing by pasting its live URL.
@@ -1056,9 +1106,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_listing_import_by_url_request = new \Crossly\Model\Listing\CreateListingImportByUrlRequest(); // \Crossly\Model\Listing\CreateListingImportByUrlRequest
 
 try {
-    $result = $apiInstance->createListingImportByUrl($id);
+    $result = $apiInstance->createListingImportByUrl($id, $create_listing_import_by_url_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListingImportByUrl: ', $e->getMessage(), PHP_EOL;
@@ -1070,6 +1121,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_listing_import_by_url_request** | **\Crossly\Model\Listing\CreateListingImportByUrlRequest**|  |
 
 ### Return type
 
@@ -1081,7 +1133,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1090,7 +1142,7 @@ Name | Type | Description  | Notes
 ## `createListingMagicFill()`
 
 ```php
-createListingMagicFill($id): \Crossly\Model\Listing\CreateListingMagicFillResponse
+createListingMagicFill($id, $create_listing_magic_fill_request): \Crossly\Model\Listing\CreateListingMagicFillResponse
 ```
 
 Auto-fill empty fields on one platform tab from the master listing + AI/deterministic taxonomy resolution.
@@ -1113,9 +1165,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_listing_magic_fill_request = new \Crossly\Model\Listing\CreateListingMagicFillRequest(); // \Crossly\Model\Listing\CreateListingMagicFillRequest
 
 try {
-    $result = $apiInstance->createListingMagicFill($id);
+    $result = $apiInstance->createListingMagicFill($id, $create_listing_magic_fill_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListingMagicFill: ', $e->getMessage(), PHP_EOL;
@@ -1127,6 +1180,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_listing_magic_fill_request** | **\Crossly\Model\Listing\CreateListingMagicFillRequest**|  |
 
 ### Return type
 
@@ -1138,7 +1192,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1147,7 +1201,7 @@ Name | Type | Description  | Notes
 ## `createListingMerge()`
 
 ```php
-createListingMerge(): \Crossly\Model\Listing\CreateListingMergeResponse
+createListingMerge($create_listing_merge_request): \Crossly\Model\Listing\CreateListingMergeResponse
 ```
 
 Merge the same item listed on different marketplaces into one listing; all stay live.
@@ -1169,9 +1223,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_merge_request = new \Crossly\Model\Listing\CreateListingMergeRequest(); // \Crossly\Model\Listing\CreateListingMergeRequest
 
 try {
-    $result = $apiInstance->createListingMerge();
+    $result = $apiInstance->createListingMerge($create_listing_merge_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListingMerge: ', $e->getMessage(), PHP_EOL;
@@ -1180,7 +1235,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_merge_request** | **\Crossly\Model\Listing\CreateListingMergeRequest**|  |
 
 ### Return type
 
@@ -1192,7 +1249,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1201,7 +1258,7 @@ This endpoint does not need any parameter.
 ## `createListingTagBulk()`
 
 ```php
-createListingTagBulk(): \Crossly\Model\Listing\CreateListingTagBulkResponse
+createListingTagBulk($create_listing_tag_bulk_request): \Crossly\Model\Listing\CreateListingTagBulkResponse
 ```
 
 Add and/or remove tags on many listings (yours only; max 30 tags a listing, 40 chars a tag). `dryRun` reports what would change.
@@ -1223,9 +1280,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_tag_bulk_request = new \Crossly\Model\Listing\CreateListingTagBulkRequest(); // \Crossly\Model\Listing\CreateListingTagBulkRequest
 
 try {
-    $result = $apiInstance->createListingTagBulk();
+    $result = $apiInstance->createListingTagBulk($create_listing_tag_bulk_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListingTagBulk: ', $e->getMessage(), PHP_EOL;
@@ -1234,7 +1292,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_tag_bulk_request** | **\Crossly\Model\Listing\CreateListingTagBulkRequest**|  |
 
 ### Return type
 
@@ -1246,7 +1306,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1255,7 +1315,7 @@ This endpoint does not need any parameter.
 ## `createListingTagRename()`
 
 ```php
-createListingTagRename(): \Crossly\Model\Listing\CreateListingTagRenameResponse
+createListingTagRename($create_listing_tag_rename_request): \Crossly\Model\Listing\CreateListingTagRenameResponse
 ```
 
 Rename a tag on every listing; merges into `to` when it already exists.
@@ -1277,9 +1337,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_tag_rename_request = new \Crossly\Model\Listing\CreateListingTagRenameRequest(); // \Crossly\Model\Listing\CreateListingTagRenameRequest
 
 try {
-    $result = $apiInstance->createListingTagRename();
+    $result = $apiInstance->createListingTagRename($create_listing_tag_rename_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createListingTagRename: ', $e->getMessage(), PHP_EOL;
@@ -1288,7 +1349,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_tag_rename_request** | **\Crossly\Model\Listing\CreateListingTagRenameRequest**|  |
 
 ### Return type
 
@@ -1300,7 +1363,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1309,7 +1372,7 @@ This endpoint does not need any parameter.
 ## `createLiveStream()`
 
 ```php
-createLiveStream(): \Crossly\Model\Common\LiveStreamResponse
+createLiveStream($create_live_stream_request): \Crossly\Model\Common\LiveStreamResponse
 ```
 
 Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order).
@@ -1331,9 +1394,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_live_stream_request = new \Crossly\Model\Live\CreateLiveStreamRequest(); // \Crossly\Model\Live\CreateLiveStreamRequest
 
 try {
-    $result = $apiInstance->createLiveStream();
+    $result = $apiInstance->createLiveStream($create_live_stream_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createLiveStream: ', $e->getMessage(), PHP_EOL;
@@ -1342,7 +1406,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_live_stream_request** | **\Crossly\Model\Live\CreateLiveStreamRequest**|  |
 
 ### Return type
 
@@ -1354,7 +1420,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1648,7 +1714,7 @@ Name | Type | Description  | Notes
 ## `createPassport()`
 
 ```php
-createPassport(): \Crossly\Model\Common\PassportResponse
+createPassport($create_passport_request): \Crossly\Model\Common\PassportResponse
 ```
 
 Register a product passport for a Crossly listing or an inventory item you sell, optionally bound to an NFC tag UID (hex). Active at once. Returns the URL to write to the NFC tag or print as a QR; ownership then follows the item’s sales. For several items with photos and labels, use the drafts flow (POST /passports/drafts).
@@ -1670,9 +1736,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_passport_request = new \Crossly\Model\Passport\CreatePassportRequest(); // \Crossly\Model\Passport\CreatePassportRequest
 
 try {
-    $result = $apiInstance->createPassport();
+    $result = $apiInstance->createPassport($create_passport_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createPassport: ', $e->getMessage(), PHP_EOL;
@@ -1681,7 +1748,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_passport_request** | **\Crossly\Model\Passport\CreatePassportRequest**|  |
 
 ### Return type
 
@@ -1693,7 +1762,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1702,7 +1771,7 @@ This endpoint does not need any parameter.
 ## `createPassportDraft()`
 
 ```php
-createPassportDraft(): \Crossly\Model\Common\PassportDraftResponse
+createPassportDraft($create_passport_draft_request): \Crossly\Model\Common\PassportDraftResponse
 ```
 
 Start a passport draft for up to 100 inventory items (or Crossly listings): one draft passport per item with its code reserved. Items whose every unit already has a passport come back in skipped.
@@ -1724,9 +1793,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_passport_draft_request = new \Crossly\Model\Passport\CreatePassportDraftRequest(); // \Crossly\Model\Passport\CreatePassportDraftRequest
 
 try {
-    $result = $apiInstance->createPassportDraft();
+    $result = $apiInstance->createPassportDraft($create_passport_draft_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createPassportDraft: ', $e->getMessage(), PHP_EOL;
@@ -1735,7 +1805,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_passport_draft_request** | **\Crossly\Model\Passport\CreatePassportDraftRequest**|  | [optional]
 
 ### Return type
 
@@ -1747,7 +1819,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1870,7 +1942,7 @@ Name | Type | Description  | Notes
 ## `createPassportPrint()`
 
 ```php
-createPassportPrint(): \Crossly\Model\Passport\CreatePassportPrintResponse
+createPassportPrint($create_passport_print_request): \Crossly\Model\Passport\CreatePassportPrintResponse
 ```
 
 Print passport labels: sent to your printer agent (the Crossly desktop app includes one) when it is online and prints the template, else a signed PDF link with the reason. Templates: sticker-2in, sticker-1in, label-4x6, hang-tag, sheet-letter, sheet-a4, transfer-card.
@@ -1892,9 +1964,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_passport_print_request = new \Crossly\Model\Passport\CreatePassportPrintRequest(); // \Crossly\Model\Passport\CreatePassportPrintRequest
 
 try {
-    $result = $apiInstance->createPassportPrint();
+    $result = $apiInstance->createPassportPrint($create_passport_print_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createPassportPrint: ', $e->getMessage(), PHP_EOL;
@@ -1903,7 +1976,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_passport_print_request** | **\Crossly\Model\Passport\CreatePassportPrintRequest**|  | [optional]
 
 ### Return type
 
@@ -1915,7 +1990,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1981,7 +2056,7 @@ Name | Type | Description  | Notes
 ## `createPassportTag()`
 
 ```php
-createPassportTag($id): \Crossly\Model\Common\PassportResponse
+createPassportTag($id, $create_passport_tag_request): \Crossly\Model\Common\PassportResponse
 ```
 
 Bind (or re-bind) a passport to the NFC tag you wrote its nfcUrl to: the tag UID (hex), and whether you locked the tag read-only. Refused once the item has sold, for a locked tag, or a tag already on another item.
@@ -2004,9 +2079,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_passport_tag_request = new \Crossly\Model\Passport\CreatePassportTagRequest(); // \Crossly\Model\Passport\CreatePassportTagRequest
 
 try {
-    $result = $apiInstance->createPassportTag($id);
+    $result = $apiInstance->createPassportTag($id, $create_passport_tag_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createPassportTag: ', $e->getMessage(), PHP_EOL;
@@ -2018,6 +2094,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_passport_tag_request** | **\Crossly\Model\Passport\CreatePassportTagRequest**|  |
 
 ### Return type
 
@@ -2029,7 +2106,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2038,7 +2115,7 @@ Name | Type | Description  | Notes
 ## `createRentalBulkRentable()`
 
 ```php
-createRentalBulkRentable(): \Crossly\Model\Rental\CreateRentalBulkRentableResponse
+createRentalBulkRentable($create_rental_bulk_rentable_request): \Crossly\Model\Rental\CreateRentalBulkRentableResponse
 ```
 
 Make up to 200 Crossly listings rentable with the same options (a day rate, or a share of each price).
@@ -2060,9 +2137,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_rental_bulk_rentable_request = new \Crossly\Model\Rental\CreateRentalBulkRentableRequest(); // \Crossly\Model\Rental\CreateRentalBulkRentableRequest
 
 try {
-    $result = $apiInstance->createRentalBulkRentable();
+    $result = $apiInstance->createRentalBulkRentable($create_rental_bulk_rentable_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createRentalBulkRentable: ', $e->getMessage(), PHP_EOL;
@@ -2071,7 +2149,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_rental_bulk_rentable_request** | **\Crossly\Model\Rental\CreateRentalBulkRentableRequest**|  |
 
 ### Return type
 
@@ -2083,7 +2163,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2151,7 +2231,7 @@ Name | Type | Description  | Notes
 ## `createStory()`
 
 ```php
-createStory(): \Crossly\Model\Common\CreateStoryResponse
+createStory($create_story_request): \Crossly\Model\Common\CreateStoryResponse
 ```
 
 Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48.
@@ -2173,9 +2253,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_story_request = new \Crossly\Model\Common\CreateStoryRequest(); // \Crossly\Model\Common\CreateStoryRequest
 
 try {
-    $result = $apiInstance->createStory();
+    $result = $apiInstance->createStory($create_story_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createStory: ', $e->getMessage(), PHP_EOL;
@@ -2184,7 +2265,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_story_request** | **\Crossly\Model\Common\CreateStoryRequest**|  |
 
 ### Return type
 
@@ -2196,7 +2279,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2205,7 +2288,7 @@ This endpoint does not need any parameter.
 ## `createVariationGroup()`
 
 ```php
-createVariationGroup(): \Crossly\Model\Variation\CreateVariationGroupResponse
+createVariationGroup($create_variation_group_request): \Crossly\Model\Variation\CreateVariationGroupResponse
 ```
 
 Group listings you already have: a variation (one product, an axis such as Size) or a purchase-rule group (\"buy any 3\").
@@ -2227,9 +2310,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_variation_group_request = new \Crossly\Model\Variation\CreateVariationGroupRequest(); // \Crossly\Model\Variation\CreateVariationGroupRequest
 
 try {
-    $result = $apiInstance->createVariationGroup();
+    $result = $apiInstance->createVariationGroup($create_variation_group_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createVariationGroup: ', $e->getMessage(), PHP_EOL;
@@ -2238,7 +2322,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_variation_group_request** | **\Crossly\Model\Variation\CreateVariationGroupRequest**|  |
 
 ### Return type
 
@@ -2250,7 +2336,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2259,7 +2345,7 @@ This endpoint does not need any parameter.
 ## `createVariationGroupGenerate()`
 
 ```php
-createVariationGroupGenerate(): \Crossly\Model\Variation\CreateVariationGroupGenerateResponse
+createVariationGroupGenerate($create_variation_group_generate_request): \Crossly\Model\Variation\CreateVariationGroupGenerateResponse
 ```
 
 Turn one listing into a variation group: each new value becomes its own listing (a copy, with its own price, quantity and SKU) and all of them one group.
@@ -2281,9 +2367,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_variation_group_generate_request = new \Crossly\Model\Variation\CreateVariationGroupGenerateRequest(); // \Crossly\Model\Variation\CreateVariationGroupGenerateRequest
 
 try {
-    $result = $apiInstance->createVariationGroupGenerate();
+    $result = $apiInstance->createVariationGroupGenerate($create_variation_group_generate_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createVariationGroupGenerate: ', $e->getMessage(), PHP_EOL;
@@ -2292,7 +2379,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_variation_group_generate_request** | **\Crossly\Model\Variation\CreateVariationGroupGenerateRequest**|  |
 
 ### Return type
 
@@ -2304,7 +2393,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2313,7 +2402,7 @@ This endpoint does not need any parameter.
 ## `createVariationGroupGenerateMatrix()`
 
 ```php
-createVariationGroupGenerateMatrix(): \Crossly\Model\Variation\CreateVariationGroupGenerateMatrixResponse
+createVariationGroupGenerateMatrix($create_variation_group_generate_matrix_request): \Crossly\Model\Variation\CreateVariationGroupGenerateMatrixResponse
 ```
 
 Turn one listing into a variation group over up to three axes (Size × Color): each other cell is a listing you already have (listingId) or a new copy of this one with its own price, quantity and SKU.
@@ -2335,9 +2424,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_variation_group_generate_matrix_request = new \Crossly\Model\Variation\CreateVariationGroupGenerateMatrixRequest(); // \Crossly\Model\Variation\CreateVariationGroupGenerateMatrixRequest
 
 try {
-    $result = $apiInstance->createVariationGroupGenerateMatrix();
+    $result = $apiInstance->createVariationGroupGenerateMatrix($create_variation_group_generate_matrix_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createVariationGroupGenerateMatrix: ', $e->getMessage(), PHP_EOL;
@@ -2346,7 +2436,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_variation_group_generate_matrix_request** | **\Crossly\Model\Variation\CreateVariationGroupGenerateMatrixRequest**|  |
 
 ### Return type
 
@@ -2358,7 +2450,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2367,7 +2459,7 @@ This endpoint does not need any parameter.
 ## `createVariationGroupPublish()`
 
 ```php
-createVariationGroupPublish($id): \Crossly\Model\Variation\CreateVariationGroupPublishResponse
+createVariationGroupPublish($id, $create_variation_group_publish_request): \Crossly\Model\Variation\CreateVariationGroupPublishResponse
 ```
 
 Publish a variation group per platform: one listing with a variation picker where the platform supports it (eBay, Shopify, Etsy), one per option elsewhere. Each platform reports its own outcome.
@@ -2390,9 +2482,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_variation_group_publish_request = new \Crossly\Model\Variation\CreateVariationGroupPublishRequest(); // \Crossly\Model\Variation\CreateVariationGroupPublishRequest
 
 try {
-    $result = $apiInstance->createVariationGroupPublish($id);
+    $result = $apiInstance->createVariationGroupPublish($id, $create_variation_group_publish_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createVariationGroupPublish: ', $e->getMessage(), PHP_EOL;
@@ -2404,6 +2497,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_variation_group_publish_request** | **\Crossly\Model\Variation\CreateVariationGroupPublishRequest**|  |
 
 ### Return type
 
@@ -2415,7 +2509,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -2424,7 +2518,7 @@ Name | Type | Description  | Notes
 ## `createVideoStudioFinalize()`
 
 ```php
-createVideoStudioFinalize(): \Crossly\Model\Video\CreateVideoStudioFinalizeResponse
+createVideoStudioFinalize($create_video_studio_finalize_request): \Crossly\Model\Video\CreateVideoStudioFinalizeResponse
 ```
 
 Check an uploaded listing video (exists, MP4, size) and, with listingId, set it as that listing's video.
@@ -2446,9 +2540,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_video_studio_finalize_request = new \Crossly\Model\Video\CreateVideoStudioFinalizeRequest(); // \Crossly\Model\Video\CreateVideoStudioFinalizeRequest
 
 try {
-    $result = $apiInstance->createVideoStudioFinalize();
+    $result = $apiInstance->createVideoStudioFinalize($create_video_studio_finalize_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->createVideoStudioFinalize: ', $e->getMessage(), PHP_EOL;
@@ -2457,7 +2552,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_video_studio_finalize_request** | **\Crossly\Model\Video\CreateVideoStudioFinalizeRequest**|  | [optional]
 
 ### Return type
 
@@ -2469,7 +2566,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -3499,7 +3596,7 @@ This endpoint does not need any parameter.
 ## `getPricingSoldComp()`
 
 ```php
-getPricingSoldComp(): \Crossly\Model\Common\GetPricingSoldCompResponse
+getPricingSoldComp($market_sku_id, $condition, $listing_id): \Crossly\Model\Common\GetPricingSoldCompResponse
 ```
 
 What one catalog product (market_sku_id, in one condition) actually sold for across Crossly in the last 180 days: median, p25/p75, p10/p90 (null under 10 sales), sale count, last sold, and days from listing to sale (median, p25, p75). Pass marketSkuId (+ optional condition) or one of your listingIds. comps is null until there are 3+ sales from 2+ sellers; holdCode says why there is nothing (no_market_sku, mixed_inventory, below_privacy_floor) — the same reasons a sold_median reprice rule holds.
@@ -3521,9 +3618,12 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$market_sku_id = 'market_sku_id_example'; // string
+$condition = 'condition_example'; // string
+$listing_id = 'listing_id_example'; // string
 
 try {
-    $result = $apiInstance->getPricingSoldComp();
+    $result = $apiInstance->getPricingSoldComp($market_sku_id, $condition, $listing_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->getPricingSoldComp: ', $e->getMessage(), PHP_EOL;
@@ -3532,11 +3632,72 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **market_sku_id** | **string**|  | [optional]
+ **condition** | **string**|  | [optional]
+ **listing_id** | **string**|  | [optional]
 
 ### Return type
 
 **\Crossly\Model\Common\GetPricingSoldCompResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getRentalPolicy()`
+
+```php
+getRentalPolicy($listing_id): \Crossly\Model\Rental\GetRentalPolicyResponse
+```
+
+The return and payment policies a rental inherits from Settings › Policies, resolved for the store (or for one listing with ?listingId): preset ids and names, the level each came from, the return line, protections, arrival photos, the deposit claim window in days, a required deposit in basis points, accepted methods, and editPath.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\ListingsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$listing_id = 'listing_id_example'; // string
+
+try {
+    $result = $apiInstance->getRentalPolicy($listing_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ListingsApi->getRentalPolicy: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **listing_id** | **string**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Rental\GetRentalPolicyResponse**
 
 ### Authorization
 
@@ -3647,6 +3808,128 @@ This endpoint does not need any parameter.
 ### Return type
 
 **\Crossly\Model\Shop\GetShopLimitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getStockxCatalog()`
+
+```php
+getStockxCatalog($q, $page, $page_size): \Crossly\Model\Stockx\GetStockxCatalogResponse
+```
+
+Search the StockX catalog (style code, SKU or words) to pick the product a StockX ask is on.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\ListingsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$q = 'q_example'; // string
+$page = 56; // int
+$page_size = 56; // int
+
+try {
+    $result = $apiInstance->getStockxCatalog($q, $page, $page_size);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ListingsApi->getStockxCatalog: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string**|  |
+ **page** | **int**|  | [optional]
+ **page_size** | **int**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Stockx\GetStockxCatalogResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getStockxCatalogVariantMarketData()`
+
+```php
+getStockxCatalogVariantMarketData($product_id, $variant_id, $currency): \Crossly\Model\Stockx\GetStockxCatalogVariantMarketDataResponse
+```
+
+Lowest ask, highest bid and suggested prices for one StockX size.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\ListingsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$product_id = 'product_id_example'; // string
+$variant_id = 'variant_id_example'; // string
+$currency = 'currency_example'; // string
+
+try {
+    $result = $apiInstance->getStockxCatalogVariantMarketData($product_id, $variant_id, $currency);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ListingsApi->getStockxCatalogVariantMarketData: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **product_id** | **string**|  |
+ **variant_id** | **string**|  |
+ **currency** | **string**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Stockx\GetStockxCatalogVariantMarketDataResponse**
 
 ### Authorization
 
@@ -4058,7 +4341,7 @@ Name | Type | Description  | Notes
 ## `listListings()`
 
 ```php
-listListings($page, $limit, $platform, $status, $sku, $updated_since, $kind, $tag, $still_live): \Crossly\Model\Listing\ListListingsResponse
+listListings($page, $limit, $platform, $status, $sku, $updated_since, $kind, $tag, $still_live, $assignee): \Crossly\Model\Listing\ListListingsResponse
 ```
 
 List active platform listings.
@@ -4089,11 +4372,12 @@ $status = 'status_example'; // string
 $sku = 'sku_example'; // string | Exact SKU match: look up the row a supplier product maps to.
 $updated_since = new \DateTime("2013-10-20T19:20:30+01:00"); // \DateTime | Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.
 $kind = 'kind_example'; // string | Physical goods or Web3 assets (NFT listings). Omit for both.
-$tag = new \Crossly\Model\AnyOfStringArray(); // AnyOfStringArray | Only listings carrying ANY of these tags (case-insensitive): repeat `tag` or comma-separate.
+$tag = array('tag_example'); // string[] | Only listings carrying ANY of these tags (case-insensitive): repeat `tag` or comma-separate.
 $still_live = True; // bool | Only listings still active on at least one marketplace. With status=sold: sold items still buyable somewhere (a delist failed, is pending or never ran).
+$assignee = 'assignee_example'; // string | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
 
 try {
-    $result = $apiInstance->listListings($page, $limit, $platform, $status, $sku, $updated_since, $kind, $tag, $still_live);
+    $result = $apiInstance->listListings($page, $limit, $platform, $status, $sku, $updated_since, $kind, $tag, $still_live, $assignee);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->listListings: ', $e->getMessage(), PHP_EOL;
@@ -4111,8 +4395,9 @@ Name | Type | Description  | Notes
  **sku** | **string**| Exact SKU match: look up the row a supplier product maps to. | [optional]
  **updated_since** | **\DateTime**| Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. | [optional]
  **kind** | **string**| Physical goods or Web3 assets (NFT listings). Omit for both. | [optional]
- **tag** | **AnyOfStringArray**| Only listings carrying ANY of these tags (case-insensitive): repeat &#x60;tag&#x60; or comma-separate. | [optional]
+ **tag** | [**string[]**](../Model/string.md)| Only listings carrying ANY of these tags (case-insensitive): repeat &#x60;tag&#x60; or comma-separate. | [optional]
  **still_live** | **bool**| Only listings still active on at least one marketplace. With status&#x3D;sold: sold items still buyable somewhere (a delist failed, is pending or never ran). | [optional]
+ **assignee** | **string**| Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional]
 
 ### Return type
 
@@ -4298,7 +4583,7 @@ This endpoint does not need any parameter.
 ## `listPassports()`
 
 ```php
-listPassports(): \Crossly\Model\Passport\ListPassportsResponse
+listPassports($q, $status, $custody, $tag, $printed, $item_id, $platform_listing_id, $cursor, $limit): \Crossly\Model\Passport\ListPassportsResponse
 ```
 
 Product passports you registered (optionally for one Crossly listing): the code and URL each tag carries.
@@ -4320,9 +4605,18 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$q = 'q_example'; // string
+$status = 'status_example'; // string
+$custody = 'custody_example'; // string
+$tag = 'tag_example'; // string
+$printed = 'printed_example'; // string
+$item_id = 'item_id_example'; // string
+$platform_listing_id = 'platform_listing_id_example'; // string
+$cursor = 'cursor_example'; // string
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listPassports();
+    $result = $apiInstance->listPassports($q, $status, $custody, $tag, $printed, $item_id, $platform_listing_id, $cursor, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->listPassports: ', $e->getMessage(), PHP_EOL;
@@ -4331,7 +4625,17 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string**|  | [optional]
+ **status** | **string**|  | [optional]
+ **custody** | **string**|  | [optional]
+ **tag** | **string**|  | [optional]
+ **printed** | **string**|  | [optional]
+ **item_id** | **string**|  | [optional]
+ **platform_listing_id** | **string**|  | [optional]
+ **cursor** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -4355,7 +4659,7 @@ This endpoint does not need any parameter.
 listRentalOffers(): \Crossly\Model\Rental\ListRentalOffersResponse
 ```
 
-What you offer for rent.
+What you offer for rent. Each offer carries `policy`: the return and payment policies it inherits from Settings › Policies, resolved (preset ids and names, the level they came from, protections, claim window, deposit, accepted methods, and editPath), with `returnPolicyOverride` when the offer writes its own return text.
 
 ### Example
 
@@ -4390,6 +4694,63 @@ This endpoint does not need any parameter.
 ### Return type
 
 **\Crossly\Model\Rental\ListRentalOffersResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `listStockxCatalogVariants()`
+
+```php
+listStockxCatalogVariants($product_id): \Crossly\Model\Stockx\ListStockxCatalogVariantsResponse
+```
+
+List the sizes (variants) of a StockX catalog product.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\ListingsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$product_id = 'product_id_example'; // string
+
+try {
+    $result = $apiInstance->listStockxCatalogVariants($product_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ListingsApi->listStockxCatalogVariants: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **product_id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Stockx\ListStockxCatalogVariantsResponse**
 
 ### Authorization
 
@@ -4460,7 +4821,7 @@ This endpoint does not need any parameter.
 ## `updateEvent()`
 
 ```php
-updateEvent($id): \Crossly\Model\Common\EventResponse
+updateEvent($id, $update_event_request): \Crossly\Model\Common\EventResponse
 ```
 
 Edit an event. Omitted fields are unchanged; null clears.
@@ -4483,9 +4844,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     $config
 );
 $id = 'id_example'; // string
+$update_event_request = new \Crossly\Model\Event\UpdateEventRequest(); // \Crossly\Model\Event\UpdateEventRequest
 
 try {
-    $result = $apiInstance->updateEvent($id);
+    $result = $apiInstance->updateEvent($id, $update_event_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->updateEvent: ', $e->getMessage(), PHP_EOL;
@@ -4497,6 +4859,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_event_request** | **\Crossly\Model\Event\UpdateEventRequest**|  |
 
 ### Return type
 
@@ -4508,7 +4871,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -4517,7 +4880,7 @@ Name | Type | Description  | Notes
 ## `updateHotspot()`
 
 ```php
-updateHotspot(): \Crossly\Model\Common\UpdateHotspotResponse
+updateHotspot($update_hotspot_request): \Crossly\Model\Common\UpdateHotspotResponse
 ```
 
 Tag your listings at points on a story or lookbook photo (shop the look). Replaces that photo’s tags; at most 12.
@@ -4539,9 +4902,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_hotspot_request = new \Crossly\Model\Common\UpdateHotspotRequest(); // \Crossly\Model\Common\UpdateHotspotRequest
 
 try {
-    $result = $apiInstance->updateHotspot();
+    $result = $apiInstance->updateHotspot($update_hotspot_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->updateHotspot: ', $e->getMessage(), PHP_EOL;
@@ -4550,7 +4914,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_hotspot_request** | **\Crossly\Model\Common\UpdateHotspotRequest**|  |
 
 ### Return type
 
@@ -4562,7 +4928,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -4627,10 +4993,121 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `updateListingAssignee()`
+
+```php
+updateListingAssignee(): \Crossly\Model\Order\UpdateOrderAssigneeResponse
+```
+
+Assign many listings to a teammate, round robin across several, or unassign them (null).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\ListingsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->updateListingAssignee();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ListingsApi->updateListingAssignee: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Order\UpdateOrderAssigneeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateListingAssigneeById()`
+
+```php
+updateListingAssigneeById($id): \Crossly\Model\Order\UpdateOrderAssigneeByIdResponse
+```
+
+Assign one listing to a teammate, or unassign it (null).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\ListingsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->updateListingAssigneeById($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ListingsApi->updateListingAssigneeById: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Order\UpdateOrderAssigneeByIdResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `updateListingCustom()`
 
 ```php
-updateListingCustom($id): \Crossly\Model\Listing\UpdateListingCustomResponse
+updateListingCustom($id, $update_listing_custom_request): \Crossly\Model\Listing\UpdateListingCustomResponse
 ```
 
 Set a listing’s customs: HS code (6–10 digits), country of origin, and countries this item must not ship to on Crossly. Omitted fields are left alone; null (or [] for restrictedCountries) clears.
@@ -4653,9 +5130,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     $config
 );
 $id = 'id_example'; // string
+$update_listing_custom_request = new \Crossly\Model\Listing\UpdateListingCustomRequest(); // \Crossly\Model\Listing\UpdateListingCustomRequest
 
 try {
-    $result = $apiInstance->updateListingCustom($id);
+    $result = $apiInstance->updateListingCustom($id, $update_listing_custom_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->updateListingCustom: ', $e->getMessage(), PHP_EOL;
@@ -4667,6 +5145,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_listing_custom_request** | **\Crossly\Model\Listing\UpdateListingCustomRequest**|  |
 
 ### Return type
 
@@ -4678,7 +5157,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -4687,7 +5166,7 @@ Name | Type | Description  | Notes
 ## `updateListingPlatformListing()`
 
 ```php
-updateListingPlatformListing($id, $pl_id): \Crossly\Model\Listing\UpdateListingPlatformListingResponse
+updateListingPlatformListing($id, $pl_id, $update_listing_platform_listing_request): \Crossly\Model\Listing\UpdateListingPlatformListingResponse
 ```
 
 Set one marketplace copy's price (e.g. the ebay.com copy of a listing also live on ebay.co.uk), in that copy's own currency.
@@ -4711,9 +5190,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
 );
 $id = 'id_example'; // string
 $pl_id = 'pl_id_example'; // string
+$update_listing_platform_listing_request = new \Crossly\Model\Listing\UpdateListingPlatformListingRequest(); // \Crossly\Model\Listing\UpdateListingPlatformListingRequest
 
 try {
-    $result = $apiInstance->updateListingPlatformListing($id, $pl_id);
+    $result = $apiInstance->updateListingPlatformListing($id, $pl_id, $update_listing_platform_listing_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->updateListingPlatformListing: ', $e->getMessage(), PHP_EOL;
@@ -4726,6 +5206,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
  **pl_id** | **string**|  |
+ **update_listing_platform_listing_request** | **\Crossly\Model\Listing\UpdateListingPlatformListingRequest**|  |
 
 ### Return type
 
@@ -4737,7 +5218,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -4746,7 +5227,7 @@ Name | Type | Description  | Notes
 ## `updateLiveStream()`
 
 ```php
-updateLiveStream($id): \Crossly\Model\Common\LiveStreamResponse
+updateLiveStream($id, $update_live_stream_request): \Crossly\Model\Common\LiveStreamResponse
 ```
 
 Edit a show that has not ended: title, description, cover, category, start time (not once live) or connection method (browser | phone | encoder).
@@ -4769,9 +5250,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     $config
 );
 $id = 'id_example'; // string
+$update_live_stream_request = new \Crossly\Model\Live\UpdateLiveStreamRequest(); // \Crossly\Model\Live\UpdateLiveStreamRequest
 
 try {
-    $result = $apiInstance->updateLiveStream($id);
+    $result = $apiInstance->updateLiveStream($id, $update_live_stream_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->updateLiveStream: ', $e->getMessage(), PHP_EOL;
@@ -4783,6 +5265,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_live_stream_request** | **\Crossly\Model\Live\UpdateLiveStreamRequest**|  | [optional]
 
 ### Return type
 
@@ -4794,7 +5277,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -4803,7 +5286,7 @@ Name | Type | Description  | Notes
 ## `updateLiveStreamLineup()`
 
 ```php
-updateLiveStreamLineup($id): \Crossly\Model\Live\UpdateLiveStreamLineupResponse
+updateLiveStreamLineup($id, $update_live_stream_lineup_request): \Crossly\Model\Live\UpdateLiveStreamLineupResponse
 ```
 
 Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment.
@@ -4826,9 +5309,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     $config
 );
 $id = 'id_example'; // string
+$update_live_stream_lineup_request = new \Crossly\Model\Live\UpdateLiveStreamLineupRequest(); // \Crossly\Model\Live\UpdateLiveStreamLineupRequest
 
 try {
-    $result = $apiInstance->updateLiveStreamLineup($id);
+    $result = $apiInstance->updateLiveStreamLineup($id, $update_live_stream_lineup_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->updateLiveStreamLineup: ', $e->getMessage(), PHP_EOL;
@@ -4840,6 +5324,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_live_stream_lineup_request** | **\Crossly\Model\Live\UpdateLiveStreamLineupRequest**|  |
 
 ### Return type
 
@@ -4851,7 +5336,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -4860,7 +5345,7 @@ Name | Type | Description  | Notes
 ## `updatePassport()`
 
 ```php
-updatePassport($id): \Crossly\Model\Passport\UpdatePassportResponse
+updatePassport($id, $update_passport_request): \Crossly\Model\Passport\UpdatePassportResponse
 ```
 
 Change what a passport says (title, condition, maker, year, materials, notes) or add photo URLs (photos append: a passport keeps the ones it was registered with).
@@ -4883,9 +5368,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     $config
 );
 $id = 'id_example'; // string
+$update_passport_request = new \Crossly\Model\Passport\UpdatePassportRequest(); // \Crossly\Model\Passport\UpdatePassportRequest
 
 try {
-    $result = $apiInstance->updatePassport($id);
+    $result = $apiInstance->updatePassport($id, $update_passport_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->updatePassport: ', $e->getMessage(), PHP_EOL;
@@ -4897,6 +5383,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_passport_request** | **\Crossly\Model\Passport\UpdatePassportRequest**|  | [optional]
 
 ### Return type
 
@@ -4908,7 +5395,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -4917,7 +5404,7 @@ Name | Type | Description  | Notes
 ## `updatePassportDraft()`
 
 ```php
-updatePassportDraft($id): \Crossly\Model\Common\PassportDraftResponse
+updatePassportDraft($id, $update_passport_draft_request): \Crossly\Model\Common\PassportDraftResponse
 ```
 
 Move a draft to a step, pick its label template, add items or remove draft passports.
@@ -4940,9 +5427,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     $config
 );
 $id = 'id_example'; // string
+$update_passport_draft_request = new \Crossly\Model\Passport\UpdatePassportDraftRequest(); // \Crossly\Model\Passport\UpdatePassportDraftRequest
 
 try {
-    $result = $apiInstance->updatePassportDraft($id);
+    $result = $apiInstance->updatePassportDraft($id, $update_passport_draft_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->updatePassportDraft: ', $e->getMessage(), PHP_EOL;
@@ -4954,6 +5442,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_passport_draft_request** | **\Crossly\Model\Passport\UpdatePassportDraftRequest**|  | [optional]
 
 ### Return type
 
@@ -4965,7 +5454,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -4974,7 +5463,7 @@ Name | Type | Description  | Notes
 ## `updatePricingSetting()`
 
 ```php
-updatePricingSetting(): \Crossly\Model\Common\GetPricingSettingResponse
+updatePricingSetting($update_pricing_setting_request): \Crossly\Model\Common\GetPricingSettingResponse
 ```
 
 Turn own-price match and/or layaway on or off for every one of your stores. One store: PUT /v1/storefronts/{id}/settings.
@@ -4996,9 +5485,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_pricing_setting_request = new \Crossly\Model\Common\UpdatePricingSettingRequest(); // \Crossly\Model\Common\UpdatePricingSettingRequest
 
 try {
-    $result = $apiInstance->updatePricingSetting();
+    $result = $apiInstance->updatePricingSetting($update_pricing_setting_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->updatePricingSetting: ', $e->getMessage(), PHP_EOL;
@@ -5007,7 +5497,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_pricing_setting_request** | **\Crossly\Model\Common\UpdatePricingSettingRequest**|  |
 
 ### Return type
 
@@ -5019,7 +5511,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -5028,7 +5520,7 @@ This endpoint does not need any parameter.
 ## `updateRentalOffer()`
 
 ```php
-updateRentalOffer($platform_listing_id): \Crossly\Model\Rental\UpdateRentalOfferResponse
+updateRentalOffer($platform_listing_id, $update_rental_offer_request): \Crossly\Model\Rental\UpdateRentalOfferResponse
 ```
 
 Offer a Crossly listing for rent: day rate, optional week rate, deposit, min/max days, turnaround buffer, rent-only (off sale while offered), seller approval, unavailable date ranges (blackoutRanges, inclusive YYYY-MM-DD) and a return policy. Keeps the listing’s own rental terms in step. Needs a ship-from address.
@@ -5051,9 +5543,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     $config
 );
 $platform_listing_id = 'platform_listing_id_example'; // string
+$update_rental_offer_request = new \Crossly\Model\Rental\UpdateRentalOfferRequest(); // \Crossly\Model\Rental\UpdateRentalOfferRequest
 
 try {
-    $result = $apiInstance->updateRentalOffer($platform_listing_id);
+    $result = $apiInstance->updateRentalOffer($platform_listing_id, $update_rental_offer_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->updateRentalOffer: ', $e->getMessage(), PHP_EOL;
@@ -5065,6 +5558,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform_listing_id** | **string**|  |
+ **update_rental_offer_request** | **\Crossly\Model\Rental\UpdateRentalOfferRequest**|  |
 
 ### Return type
 
@@ -5076,7 +5570,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -5085,7 +5579,7 @@ Name | Type | Description  | Notes
 ## `updateRentalSetting()`
 
 ```php
-updateRentalSetting(): \Crossly\Model\Rental\GetRentalSettingResponse
+updateRentalSetting($update_rental_setting_request): \Crossly\Model\Rental\GetRentalSettingResponse
 ```
 
 Set the store’s rental defaults and payout timing (on_start needs 3 rentals that came back).
@@ -5107,9 +5601,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_rental_setting_request = new \Crossly\Model\Rental\UpdateRentalSettingRequest(); // \Crossly\Model\Rental\UpdateRentalSettingRequest
 
 try {
-    $result = $apiInstance->updateRentalSetting();
+    $result = $apiInstance->updateRentalSetting($update_rental_setting_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->updateRentalSetting: ', $e->getMessage(), PHP_EOL;
@@ -5118,7 +5613,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_rental_setting_request** | **\Crossly\Model\Rental\UpdateRentalSettingRequest**|  | [optional]
 
 ### Return type
 
@@ -5130,7 +5627,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -5139,7 +5636,7 @@ This endpoint does not need any parameter.
 ## `updateVariationGroup()`
 
 ```php
-updateVariationGroup($id): \Crossly\Model\Variation\CreateVariationGroupResponse
+updateVariationGroup($id, $update_variation_group_request): \Crossly\Model\Variation\CreateVariationGroupResponse
 ```
 
 Retitle a group, rename its axis, or change a group's purchase rule (written into every member's description).
@@ -5162,9 +5659,10 @@ $apiInstance = new Crossly\Api\ListingsApi(
     $config
 );
 $id = 'id_example'; // string
+$update_variation_group_request = new \Crossly\Model\Variation\UpdateVariationGroupRequest(); // \Crossly\Model\Variation\UpdateVariationGroupRequest
 
 try {
-    $result = $apiInstance->updateVariationGroup($id);
+    $result = $apiInstance->updateVariationGroup($id, $update_variation_group_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ListingsApi->updateVariationGroup: ', $e->getMessage(), PHP_EOL;
@@ -5176,6 +5674,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_variation_group_request** | **\Crossly\Model\Variation\UpdateVariationGroupRequest**|  | [optional]
 
 ### Return type
 
@@ -5187,7 +5686,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

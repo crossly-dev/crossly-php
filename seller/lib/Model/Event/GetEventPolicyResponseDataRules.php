@@ -193,8 +193,8 @@ class GetEventPolicyResponseDataRules implements ModelInterface, ArrayAccess, \J
         return self::$openAPIModelName;
     }
 
-    const SCOPE_PLATFORM = 'platform';
     const SCOPE_APP = 'app';
+    const SCOPE_PLATFORM = 'platform';
     const SCOPE__GLOBAL = 'global';
     const EVENT_SALE = 'sale';
     const EVENT_MESSAGE = 'message';
@@ -207,8 +207,8 @@ class GetEventPolicyResponseDataRules implements ModelInterface, ArrayAccess, \J
     const EVENT_DELIVERED = 'delivered';
     const EVENT_PAYOUT_SENT = 'payout_sent';
     const EVENT_LISTING_ENDED = 'listing_ended';
-    const OWNERSHIP_IMPORTED = 'imported';
     const OWNERSHIP_CROSSLY = 'crossly';
+    const OWNERSHIP_IMPORTED = 'imported';
     const OWNERSHIP_OTHER_TOOL = 'other_tool';
     const OWNERSHIP_APP_MANAGED = 'app_managed';
     const OWNERSHIP_UNTRACKED = 'untracked';
@@ -232,8 +232,8 @@ class GetEventPolicyResponseDataRules implements ModelInterface, ArrayAccess, \J
     public function getScopeAllowableValues()
     {
         return [
-            self::SCOPE_PLATFORM,
             self::SCOPE_APP,
+            self::SCOPE_PLATFORM,
             self::SCOPE__GLOBAL,
         ];
     }
@@ -268,8 +268,8 @@ class GetEventPolicyResponseDataRules implements ModelInterface, ArrayAccess, \J
     public function getOwnershipAllowableValues()
     {
         return [
-            self::OWNERSHIP_IMPORTED,
             self::OWNERSHIP_CROSSLY,
+            self::OWNERSHIP_IMPORTED,
             self::OWNERSHIP_OTHER_TOOL,
             self::OWNERSHIP_APP_MANAGED,
             self::OWNERSHIP_UNTRACKED,

@@ -255,9 +255,9 @@ class ListDiscountCodesItem implements ModelInterface, ArrayAccess, \JsonSeriali
     const KIND_SPEND_TIERS = 'spend_tiers';
     const KIND_FIXED_PRICE_SET = 'fixed_price_set';
     const STATUS_ACTIVE = 'active';
+    const STATUS_EXPIRED = 'expired';
     const STATUS_PAUSED = 'paused';
     const STATUS_ARCHIVED = 'archived';
-    const STATUS_EXPIRED = 'expired';
     const STATUS_SCHEDULED = 'scheduled';
     const STATUS_EXHAUSTED = 'exhausted';
     const DISCOUNT_TYPE_FIXED = 'fixed';
@@ -289,9 +289,9 @@ class ListDiscountCodesItem implements ModelInterface, ArrayAccess, \JsonSeriali
     {
         return [
             self::STATUS_ACTIVE,
+            self::STATUS_EXPIRED,
             self::STATUS_PAUSED,
             self::STATUS_ARCHIVED,
-            self::STATUS_EXPIRED,
             self::STATUS_SCHEDULED,
             self::STATUS_EXHAUSTED,
         ];

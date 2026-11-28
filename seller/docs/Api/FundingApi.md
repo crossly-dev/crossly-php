@@ -23,6 +23,7 @@ Method | HTTP request | Description
 [**getFundingControl()**](FundingApi.md#getFundingControl) | **GET** /v1/funding/controls | Your funding spend controls: approved uses, supplier allow/block lists, the approval threshold, the two-person rule and each team member’s funding limit.
 [**getFundingDraw()**](FundingApi.md#getFundingDraw) | **GET** /v1/funding/draws/{id} | One draw: amount, use, supplier, stage and its timeline (requested → approved → disbursed → spent → repaid).
 [**getFundingDrawInvoice()**](FundingApi.md#getFundingDrawInvoice) | **GET** /v1/funding/draws/{id}/invoice | A 15-minute signed link to a draw&#39;s uploaded supplier invoice, with the file&#39;s name, type and size. 404 when the draw has no uploaded file.
+[**getFundingInvoiceAdvanceEligibility()**](FundingApi.md#getFundingInvoiceAdvanceEligibility) | **GET** /v1/funding/invoice-advance-eligibility | What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
 [**getFundingLine()**](FundingApi.md#getFundingLine) | **GET** /v1/funding/line | Your line: limit, available, outstanding (principal + interest), APR, interest accrued since the last posting, the payoff figure, next due date, anything overdue, the per-draw schedule and your auto-repay share.
 [**getFundingOffer()**](FundingApi.md#getFundingOffer) | **GET** /v1/funding/offer | Your pre-qualified Crossly Funding limit and the eligibility checklist: each rule, whether you pass it, and what to do if not. Works with or without a line.
 [**getFundingPool()**](FundingApi.md#getFundingPool) | **GET** /v1/funding/pool | The Crossly Funding pool: live or not and why (no token yet, no pool, no price, no capacity), capacity, utilisation, the reserve, and the uses and suppliers it allows.
@@ -41,7 +42,7 @@ Method | HTTP request | Description
 ## `createFundingApply()`
 
 ```php
-createFundingApply(): \Crossly\Model\Funding\CreateFundingApplyResponse
+createFundingApply($create_funding_apply_request): \Crossly\Model\Funding\CreateFundingApplyResponse
 ```
 
 Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit = 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.
@@ -63,9 +64,10 @@ $apiInstance = new Crossly\Api\FundingApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_funding_apply_request = new \Crossly\Model\Funding\CreateFundingApplyRequest(); // \Crossly\Model\Funding\CreateFundingApplyRequest
 
 try {
-    $result = $apiInstance->createFundingApply();
+    $result = $apiInstance->createFundingApply($create_funding_apply_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FundingApi->createFundingApply: ', $e->getMessage(), PHP_EOL;
@@ -74,7 +76,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_apply_request** | **\Crossly\Model\Funding\CreateFundingApplyRequest**|  |
 
 ### Return type
 
@@ -86,7 +90,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -95,7 +99,7 @@ This endpoint does not need any parameter.
 ## `createFundingDraw()`
 
 ```php
-createFundingDraw(): \Crossly\Model\Funding\CreateFundingDrawResponse
+createFundingDraw($create_funding_draw_request): \Crossly\Model\Funding\CreateFundingDrawResponse
 ```
 
 Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.
@@ -117,9 +121,10 @@ $apiInstance = new Crossly\Api\FundingApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_funding_draw_request = new \Crossly\Model\Funding\CreateFundingDrawRequest(); // \Crossly\Model\Funding\CreateFundingDrawRequest
 
 try {
-    $result = $apiInstance->createFundingDraw();
+    $result = $apiInstance->createFundingDraw($create_funding_draw_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FundingApi->createFundingDraw: ', $e->getMessage(), PHP_EOL;
@@ -128,7 +133,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_draw_request** | **\Crossly\Model\Funding\CreateFundingDrawRequest**|  |
 
 ### Return type
 
@@ -140,7 +147,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -149,7 +156,7 @@ This endpoint does not need any parameter.
 ## `createFundingDrawApprove()`
 
 ```php
-createFundingDrawApprove($id): \Crossly\Model\Funding\CreateFundingDrawRejectResponse
+createFundingDrawApprove($id, $note_request): \Crossly\Model\Funding\CreateFundingDrawRejectResponse
 ```
 
 Approve a held draw. The two-person rule needs two distinct approvers; the requester never approves their own.
@@ -172,9 +179,10 @@ $apiInstance = new Crossly\Api\FundingApi(
     $config
 );
 $id = 'id_example'; // string
+$note_request = new \Crossly\Model\Common\NoteRequest(); // \Crossly\Model\Common\NoteRequest
 
 try {
-    $result = $apiInstance->createFundingDrawApprove($id);
+    $result = $apiInstance->createFundingDrawApprove($id, $note_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FundingApi->createFundingDrawApprove: ', $e->getMessage(), PHP_EOL;
@@ -186,6 +194,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **note_request** | **\Crossly\Model\Common\NoteRequest**|  | [optional]
 
 ### Return type
 
@@ -197,7 +206,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -206,7 +215,7 @@ Name | Type | Description  | Notes
 ## `createFundingDrawQuote()`
 
 ```php
-createFundingDrawQuote(): \Crossly\Model\Funding\CreateFundingDrawQuoteResponse
+createFundingDrawQuote($create_funding_draw_quote_request): \Crossly\Model\Funding\CreateFundingDrawQuoteResponse
 ```
 
 The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.
@@ -228,9 +237,10 @@ $apiInstance = new Crossly\Api\FundingApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_funding_draw_quote_request = new \Crossly\Model\Funding\CreateFundingDrawQuoteRequest(); // \Crossly\Model\Funding\CreateFundingDrawQuoteRequest
 
 try {
-    $result = $apiInstance->createFundingDrawQuote();
+    $result = $apiInstance->createFundingDrawQuote($create_funding_draw_quote_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FundingApi->createFundingDrawQuote: ', $e->getMessage(), PHP_EOL;
@@ -239,7 +249,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_draw_quote_request** | **\Crossly\Model\Funding\CreateFundingDrawQuoteRequest**|  |
 
 ### Return type
 
@@ -251,7 +263,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -260,7 +272,7 @@ This endpoint does not need any parameter.
 ## `createFundingDrawReject()`
 
 ```php
-createFundingDrawReject($id): \Crossly\Model\Funding\CreateFundingDrawRejectResponse
+createFundingDrawReject($id, $note_request): \Crossly\Model\Funding\CreateFundingDrawRejectResponse
 ```
 
 Reject a held draw. Nothing was drawn, so nothing is owed.
@@ -283,9 +295,10 @@ $apiInstance = new Crossly\Api\FundingApi(
     $config
 );
 $id = 'id_example'; // string
+$note_request = new \Crossly\Model\Common\NoteRequest(); // \Crossly\Model\Common\NoteRequest
 
 try {
-    $result = $apiInstance->createFundingDrawReject($id);
+    $result = $apiInstance->createFundingDrawReject($id, $note_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FundingApi->createFundingDrawReject: ', $e->getMessage(), PHP_EOL;
@@ -297,6 +310,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **note_request** | **\Crossly\Model\Common\NoteRequest**|  | [optional]
 
 ### Return type
 
@@ -308,7 +322,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -317,7 +331,7 @@ Name | Type | Description  | Notes
 ## `createFundingDrawUse()`
 
 ```php
-createFundingDrawUse(): \Crossly\Model\Funding\CreateFundingDrawUseResponse
+createFundingDrawUse($create_funding_draw_use_request): \Crossly\Model\Funding\CreateFundingDrawUseResponse
 ```
 
 Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.
@@ -339,9 +353,10 @@ $apiInstance = new Crossly\Api\FundingApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_funding_draw_use_request = new \Crossly\Model\Funding\CreateFundingDrawUseRequest(); // \Crossly\Model\Funding\CreateFundingDrawUseRequest
 
 try {
-    $result = $apiInstance->createFundingDrawUse();
+    $result = $apiInstance->createFundingDrawUse($create_funding_draw_use_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FundingApi->createFundingDrawUse: ', $e->getMessage(), PHP_EOL;
@@ -350,7 +365,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_draw_use_request** | **\Crossly\Model\Funding\CreateFundingDrawUseRequest**|  |
 
 ### Return type
 
@@ -362,7 +379,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -371,7 +388,7 @@ This endpoint does not need any parameter.
 ## `createFundingInvoiceFile()`
 
 ```php
-createFundingInvoiceFile(): \Crossly\Model\Funding\CreateFundingInvoiceFileResponse
+createFundingInvoiceFile($create_funding_invoice_file_request): \Crossly\Model\Funding\CreateFundingInvoiceFileResponse
 ```
 
 Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId = file.id. Stored privately; one draw per file.
@@ -393,9 +410,10 @@ $apiInstance = new Crossly\Api\FundingApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_funding_invoice_file_request = new \Crossly\Model\Funding\CreateFundingInvoiceFileRequest(); // \Crossly\Model\Funding\CreateFundingInvoiceFileRequest
 
 try {
-    $result = $apiInstance->createFundingInvoiceFile();
+    $result = $apiInstance->createFundingInvoiceFile($create_funding_invoice_file_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FundingApi->createFundingInvoiceFile: ', $e->getMessage(), PHP_EOL;
@@ -404,7 +422,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_invoice_file_request** | **\Crossly\Model\Funding\CreateFundingInvoiceFileRequest**|  |
 
 ### Return type
 
@@ -416,7 +436,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -425,7 +445,7 @@ This endpoint does not need any parameter.
 ## `createFundingPayCrosslyFee()`
 
 ```php
-createFundingPayCrosslyFee(): \Crossly\Model\Funding\CreateFundingPayCrosslyFeeResponse
+createFundingPayCrosslyFee($create_funding_pay_crossly_fee_request): \Crossly\Model\Funding\CreateFundingPayCrosslyFeeResponse
 ```
 
 Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.
@@ -447,9 +467,10 @@ $apiInstance = new Crossly\Api\FundingApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_funding_pay_crossly_fee_request = new \Crossly\Model\Funding\CreateFundingPayCrosslyFeeRequest(); // \Crossly\Model\Funding\CreateFundingPayCrosslyFeeRequest
 
 try {
-    $result = $apiInstance->createFundingPayCrosslyFee();
+    $result = $apiInstance->createFundingPayCrosslyFee($create_funding_pay_crossly_fee_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FundingApi->createFundingPayCrosslyFee: ', $e->getMessage(), PHP_EOL;
@@ -458,7 +479,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_pay_crossly_fee_request** | **\Crossly\Model\Funding\CreateFundingPayCrosslyFeeRequest**|  |
 
 ### Return type
 
@@ -470,7 +493,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -479,7 +502,7 @@ This endpoint does not need any parameter.
 ## `createFundingPayShippingLabel()`
 
 ```php
-createFundingPayShippingLabel(): \Crossly\Model\Funding\CreateFundingPayShippingLabelResponse
+createFundingPayShippingLabel($create_funding_pay_shipping_label_request): \Crossly\Model\Funding\CreateFundingPayShippingLabelResponse
 ```
 
 Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.
@@ -501,9 +524,10 @@ $apiInstance = new Crossly\Api\FundingApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_funding_pay_shipping_label_request = new \Crossly\Model\Funding\CreateFundingPayShippingLabelRequest(); // \Crossly\Model\Funding\CreateFundingPayShippingLabelRequest
 
 try {
-    $result = $apiInstance->createFundingPayShippingLabel();
+    $result = $apiInstance->createFundingPayShippingLabel($create_funding_pay_shipping_label_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FundingApi->createFundingPayShippingLabel: ', $e->getMessage(), PHP_EOL;
@@ -512,7 +536,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_pay_shipping_label_request** | **\Crossly\Model\Funding\CreateFundingPayShippingLabelRequest**|  |
 
 ### Return type
 
@@ -524,7 +550,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -533,7 +559,7 @@ This endpoint does not need any parameter.
 ## `createFundingPayVaultFee()`
 
 ```php
-createFundingPayVaultFee(): \Crossly\Model\Funding\CreateFundingPayVaultFeeResponse
+createFundingPayVaultFee($create_funding_pay_vault_fee_request): \Crossly\Model\Funding\CreateFundingPayVaultFeeResponse
 ```
 
 Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.
@@ -555,9 +581,10 @@ $apiInstance = new Crossly\Api\FundingApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_funding_pay_vault_fee_request = new \Crossly\Model\Funding\CreateFundingPayVaultFeeRequest(); // \Crossly\Model\Funding\CreateFundingPayVaultFeeRequest
 
 try {
-    $result = $apiInstance->createFundingPayVaultFee();
+    $result = $apiInstance->createFundingPayVaultFee($create_funding_pay_vault_fee_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FundingApi->createFundingPayVaultFee: ', $e->getMessage(), PHP_EOL;
@@ -566,7 +593,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_pay_vault_fee_request** | **\Crossly\Model\Funding\CreateFundingPayVaultFeeRequest**|  |
 
 ### Return type
 
@@ -578,7 +607,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -587,7 +616,7 @@ This endpoint does not need any parameter.
 ## `createFundingPoolStake()`
 
 ```php
-createFundingPoolStake(): \Crossly\Model\Funding\CreateFundingPoolStakeResponse
+createFundingPoolStake($create_funding_pool_stake_request): \Crossly\Model\Funding\CreateFundingPoolStakeResponse
 ```
 
 Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.
@@ -609,9 +638,10 @@ $apiInstance = new Crossly\Api\FundingApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_funding_pool_stake_request = new \Crossly\Model\Funding\CreateFundingPoolStakeRequest(); // \Crossly\Model\Funding\CreateFundingPoolStakeRequest
 
 try {
-    $result = $apiInstance->createFundingPoolStake();
+    $result = $apiInstance->createFundingPoolStake($create_funding_pool_stake_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FundingApi->createFundingPoolStake: ', $e->getMessage(), PHP_EOL;
@@ -620,7 +650,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_pool_stake_request** | **\Crossly\Model\Funding\CreateFundingPoolStakeRequest**|  |
 
 ### Return type
 
@@ -632,7 +664,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -641,7 +673,7 @@ This endpoint does not need any parameter.
 ## `createFundingPoolUnstake()`
 
 ```php
-createFundingPoolUnstake(): \Crossly\Model\Common\FundingPoolResponse
+createFundingPoolUnstake($create_funding_pool_unstake_request): \Crossly\Model\Common\FundingPoolResponse
 ```
 
 Queue an unstake. Paid first-in first-out once your lockup has passed.
@@ -663,9 +695,10 @@ $apiInstance = new Crossly\Api\FundingApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_funding_pool_unstake_request = new \Crossly\Model\Funding\CreateFundingPoolUnstakeRequest(); // \Crossly\Model\Funding\CreateFundingPoolUnstakeRequest
 
 try {
-    $result = $apiInstance->createFundingPoolUnstake();
+    $result = $apiInstance->createFundingPoolUnstake($create_funding_pool_unstake_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FundingApi->createFundingPoolUnstake: ', $e->getMessage(), PHP_EOL;
@@ -674,7 +707,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_pool_unstake_request** | **\Crossly\Model\Funding\CreateFundingPoolUnstakeRequest**|  |
 
 ### Return type
 
@@ -686,7 +721,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -806,7 +841,7 @@ This endpoint does not need any parameter.
 ## `createFundingRepay()`
 
 ```php
-createFundingRepay(): \Crossly\Model\Funding\CreateFundingRepayResponse
+createFundingRepay($create_funding_repay_request): \Crossly\Model\Funding\CreateFundingRepayResponse
 ```
 
 Repay. source \"balance\" (default) takes it from your available Stripe payout balance and applies it at once. source \"card\" returns a PaymentIntent client secret to confirm with Stripe; source \"checkout\" returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \"cbx\" pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
@@ -828,9 +863,10 @@ $apiInstance = new Crossly\Api\FundingApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_funding_repay_request = new \Crossly\Model\Funding\CreateFundingRepayRequest(); // \Crossly\Model\Funding\CreateFundingRepayRequest
 
 try {
-    $result = $apiInstance->createFundingRepay();
+    $result = $apiInstance->createFundingRepay($create_funding_repay_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FundingApi->createFundingRepay: ', $e->getMessage(), PHP_EOL;
@@ -839,7 +875,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_repay_request** | **\Crossly\Model\Funding\CreateFundingRepayRequest**|  |
 
 ### Return type
 
@@ -851,7 +889,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1069,6 +1107,60 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Funding\GetFundingDrawInvoiceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getFundingInvoiceAdvanceEligibility()`
+
+```php
+getFundingInvoiceAdvanceEligibility(): \Crossly\Model\Funding\GetFundingInvoiceAdvanceEligibilityResponse
+```
+
+What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\FundingApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getFundingInvoiceAdvanceEligibility();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FundingApi->getFundingInvoiceAdvanceEligibility: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Funding\GetFundingInvoiceAdvanceEligibilityResponse**
 
 ### Authorization
 
@@ -1517,7 +1609,7 @@ This endpoint does not need any parameter.
 ## `listFundingReceipts()`
 
 ```php
-listFundingReceipts(): \Crossly\Model\Funding\ListFundingReceiptsResponse
+listFundingReceipts($limit): \Crossly\Model\Funding\ListFundingReceiptsResponse
 ```
 
 Your funding payments to Crossly, newest first: the use, what it paid for, cents, status (pending, paid, failed) and the draw it was stamped against.
@@ -1539,9 +1631,10 @@ $apiInstance = new Crossly\Api\FundingApi(
     new GuzzleHttp\Client(),
     $config
 );
+$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listFundingReceipts();
+    $result = $apiInstance->listFundingReceipts($limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FundingApi->listFundingReceipts: ', $e->getMessage(), PHP_EOL;
@@ -1550,7 +1643,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **float**|  | [optional]
 
 ### Return type
 
@@ -1625,7 +1720,7 @@ This endpoint does not need any parameter.
 ## `updateFundingAutorepay()`
 
 ```php
-updateFundingAutorepay(): \Crossly\Model\Funding\UpdateFundingAutorepayResponse
+updateFundingAutorepay($update_funding_autorepay_request): \Crossly\Model\Funding\UpdateFundingAutorepayResponse
 ```
 
 Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.
@@ -1647,9 +1742,10 @@ $apiInstance = new Crossly\Api\FundingApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_funding_autorepay_request = new \Crossly\Model\Funding\UpdateFundingAutorepayRequest(); // \Crossly\Model\Funding\UpdateFundingAutorepayRequest
 
 try {
-    $result = $apiInstance->updateFundingAutorepay();
+    $result = $apiInstance->updateFundingAutorepay($update_funding_autorepay_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FundingApi->updateFundingAutorepay: ', $e->getMessage(), PHP_EOL;
@@ -1658,7 +1754,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_funding_autorepay_request** | **\Crossly\Model\Funding\UpdateFundingAutorepayRequest**|  |
 
 ### Return type
 
@@ -1670,7 +1768,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1679,7 +1777,7 @@ This endpoint does not need any parameter.
 ## `updateFundingControl()`
 
 ```php
-updateFundingControl(): \Crossly\Model\Funding\UpdateFundingControlResponse
+updateFundingControl($update_funding_control_request): \Crossly\Model\Funding\UpdateFundingControlResponse
 ```
 
 Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.
@@ -1701,9 +1799,10 @@ $apiInstance = new Crossly\Api\FundingApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_funding_control_request = new \Crossly\Model\Funding\UpdateFundingControlRequest(); // \Crossly\Model\Funding\UpdateFundingControlRequest
 
 try {
-    $result = $apiInstance->updateFundingControl();
+    $result = $apiInstance->updateFundingControl($update_funding_control_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FundingApi->updateFundingControl: ', $e->getMessage(), PHP_EOL;
@@ -1712,7 +1811,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_funding_control_request** | **\Crossly\Model\Funding\UpdateFundingControlRequest**|  |
 
 ### Return type
 
@@ -1724,7 +1825,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1733,7 +1834,7 @@ This endpoint does not need any parameter.
 ## `updateFundingMember()`
 
 ```php
-updateFundingMember($member_user_id): \Crossly\Model\Funding\UpdateFundingMemberResponse
+updateFundingMember($member_user_id, $update_funding_member_request): \Crossly\Model\Funding\UpdateFundingMemberResponse
 ```
 
 Set a team member’s funding limit (per draw or per month).
@@ -1756,9 +1857,10 @@ $apiInstance = new Crossly\Api\FundingApi(
     $config
 );
 $member_user_id = 'member_user_id_example'; // string
+$update_funding_member_request = new \Crossly\Model\Funding\UpdateFundingMemberRequest(); // \Crossly\Model\Funding\UpdateFundingMemberRequest
 
 try {
-    $result = $apiInstance->updateFundingMember($member_user_id);
+    $result = $apiInstance->updateFundingMember($member_user_id, $update_funding_member_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling FundingApi->updateFundingMember: ', $e->getMessage(), PHP_EOL;
@@ -1770,6 +1872,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **member_user_id** | **string**|  |
+ **update_funding_member_request** | **\Crossly\Model\Funding\UpdateFundingMemberRequest**|  |
 
 ### Return type
 
@@ -1781,7 +1884,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

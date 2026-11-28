@@ -68,10 +68,10 @@ class DiscountCodeResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         'expires_at' => '\DateTime',
         'status' => 'string',
         'storefront_id' => 'string',
-        'batch_id' => 'string',
         'kind' => 'string',
-        'code' => 'string',
+        'batch_id' => 'string',
         'seller_user_id' => 'string',
+        'code' => 'string',
         'starts_at' => '\DateTime',
         'discount_type' => 'string',
         'percent_off_bps' => 'float',
@@ -102,10 +102,10 @@ class DiscountCodeResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         'expires_at' => 'date-time',
         'status' => null,
         'storefront_id' => null,
-        'batch_id' => null,
         'kind' => null,
-        'code' => null,
+        'batch_id' => null,
         'seller_user_id' => null,
+        'code' => null,
         'starts_at' => 'date-time',
         'discount_type' => null,
         'percent_off_bps' => null,
@@ -155,10 +155,10 @@ class DiscountCodeResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         'expires_at' => 'expiresAt',
         'status' => 'status',
         'storefront_id' => 'storefrontId',
-        'batch_id' => 'batchId',
         'kind' => 'kind',
-        'code' => 'code',
+        'batch_id' => 'batchId',
         'seller_user_id' => 'sellerUserId',
+        'code' => 'code',
         'starts_at' => 'startsAt',
         'discount_type' => 'discountType',
         'percent_off_bps' => 'percentOffBps',
@@ -187,10 +187,10 @@ class DiscountCodeResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         'expires_at' => 'setExpiresAt',
         'status' => 'setStatus',
         'storefront_id' => 'setStorefrontId',
-        'batch_id' => 'setBatchId',
         'kind' => 'setKind',
-        'code' => 'setCode',
+        'batch_id' => 'setBatchId',
         'seller_user_id' => 'setSellerUserId',
+        'code' => 'setCode',
         'starts_at' => 'setStartsAt',
         'discount_type' => 'setDiscountType',
         'percent_off_bps' => 'setPercentOffBps',
@@ -219,10 +219,10 @@ class DiscountCodeResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         'expires_at' => 'getExpiresAt',
         'status' => 'getStatus',
         'storefront_id' => 'getStorefrontId',
-        'batch_id' => 'getBatchId',
         'kind' => 'getKind',
-        'code' => 'getCode',
+        'batch_id' => 'getBatchId',
         'seller_user_id' => 'getSellerUserId',
+        'code' => 'getCode',
         'starts_at' => 'getStartsAt',
         'discount_type' => 'getDiscountType',
         'percent_off_bps' => 'getPercentOffBps',
@@ -302,10 +302,10 @@ class DiscountCodeResponseData implements ModelInterface, ArrayAccess, \JsonSeri
         $this->container['expires_at'] = $data['expires_at'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
         $this->container['storefront_id'] = $data['storefront_id'] ?? null;
-        $this->container['batch_id'] = $data['batch_id'] ?? null;
         $this->container['kind'] = $data['kind'] ?? null;
-        $this->container['code'] = $data['code'] ?? null;
+        $this->container['batch_id'] = $data['batch_id'] ?? null;
         $this->container['seller_user_id'] = $data['seller_user_id'] ?? null;
+        $this->container['code'] = $data['code'] ?? null;
         $this->container['starts_at'] = $data['starts_at'] ?? null;
         $this->container['discount_type'] = $data['discount_type'] ?? null;
         $this->container['percent_off_bps'] = $data['percent_off_bps'] ?? null;
@@ -570,30 +570,6 @@ class DiscountCodeResponseData implements ModelInterface, ArrayAccess, \JsonSeri
     }
 
     /**
-     * Gets batch_id
-     *
-     * @return string|null
-     */
-    public function getBatchId()
-    {
-        return $this->container['batch_id'];
-    }
-
-    /**
-     * Sets batch_id
-     *
-     * @param string|null $batch_id batch_id
-     *
-     * @return self
-     */
-    public function setBatchId($batch_id)
-    {
-        $this->container['batch_id'] = $batch_id;
-
-        return $this;
-    }
-
-    /**
      * Gets kind
      *
      * @return string|null
@@ -618,25 +594,25 @@ class DiscountCodeResponseData implements ModelInterface, ArrayAccess, \JsonSeri
     }
 
     /**
-     * Gets code
+     * Gets batch_id
      *
-     * @return string
+     * @return string|null
      */
-    public function getCode()
+    public function getBatchId()
     {
-        return $this->container['code'];
+        return $this->container['batch_id'];
     }
 
     /**
-     * Sets code
+     * Sets batch_id
      *
-     * @param string $code code
+     * @param string|null $batch_id batch_id
      *
      * @return self
      */
-    public function setCode($code)
+    public function setBatchId($batch_id)
     {
-        $this->container['code'] = $code;
+        $this->container['batch_id'] = $batch_id;
 
         return $this;
     }
@@ -661,6 +637,30 @@ class DiscountCodeResponseData implements ModelInterface, ArrayAccess, \JsonSeri
     public function setSellerUserId($seller_user_id)
     {
         $this->container['seller_user_id'] = $seller_user_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets code
+     *
+     * @return string
+     */
+    public function getCode()
+    {
+        return $this->container['code'];
+    }
+
+    /**
+     * Sets code
+     *
+     * @param string $code code
+     *
+     * @return self
+     */
+    public function setCode($code)
+    {
+        $this->container['code'] = $code;
 
         return $this;
     }

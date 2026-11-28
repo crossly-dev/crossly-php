@@ -206,8 +206,8 @@ class CreateProductionDesignSpecResponsePrefsSpec implements ModelInterface, Arr
     const COMPLEXITY_SIMPLE = 'simple';
     const COMPLEXITY_MODERATE = 'moderate';
     const COMPLEXITY_COMPLEX = 'complex';
-    const PACKAGING_POLY = 'poly';
     const PACKAGING_BOX = 'box';
+    const PACKAGING_POLY = 'poly';
     const PACKAGING_PREMIUM_BOX = 'premium_box';
 
     /**
@@ -274,8 +274,8 @@ class CreateProductionDesignSpecResponsePrefsSpec implements ModelInterface, Arr
     public function getPackagingAllowableValues()
     {
         return [
-            self::PACKAGING_POLY,
             self::PACKAGING_BOX,
+            self::PACKAGING_POLY,
             self::PACKAGING_PREMIUM_BOX,
         ];
     }

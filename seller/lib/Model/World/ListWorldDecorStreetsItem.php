@@ -64,7 +64,9 @@ class ListWorldDecorStreetsItem implements ModelInterface, ArrayAccess, \JsonSer
         'name' => 'string',
         'platform' => 'bool',
         'can_edit' => 'bool',
-        'decor' => '\Crossly\Model\World\ListWorldDecorStreetsItemDecor'
+        'decor' => '\Crossly\Model\World\ListWorldDecorStreetsItemDecor',
+        'store_id' => 'string',
+        'store' => '\Crossly\Model\Common\IdName2'
     ];
 
     /**
@@ -79,7 +81,9 @@ class ListWorldDecorStreetsItem implements ModelInterface, ArrayAccess, \JsonSer
         'name' => null,
         'platform' => null,
         'can_edit' => null,
-        'decor' => null
+        'decor' => null,
+        'store_id' => null,
+        'store' => null
     ];
 
     /**
@@ -113,7 +117,9 @@ class ListWorldDecorStreetsItem implements ModelInterface, ArrayAccess, \JsonSer
         'name' => 'name',
         'platform' => 'platform',
         'can_edit' => 'canEdit',
-        'decor' => 'decor'
+        'decor' => 'decor',
+        'store_id' => 'storeId',
+        'store' => 'store'
     ];
 
     /**
@@ -126,7 +132,9 @@ class ListWorldDecorStreetsItem implements ModelInterface, ArrayAccess, \JsonSer
         'name' => 'setName',
         'platform' => 'setPlatform',
         'can_edit' => 'setCanEdit',
-        'decor' => 'setDecor'
+        'decor' => 'setDecor',
+        'store_id' => 'setStoreId',
+        'store' => 'setStore'
     ];
 
     /**
@@ -139,7 +147,9 @@ class ListWorldDecorStreetsItem implements ModelInterface, ArrayAccess, \JsonSer
         'name' => 'getName',
         'platform' => 'getPlatform',
         'can_edit' => 'getCanEdit',
-        'decor' => 'getDecor'
+        'decor' => 'getDecor',
+        'store_id' => 'getStoreId',
+        'store' => 'getStore'
     ];
 
     /**
@@ -204,6 +214,8 @@ class ListWorldDecorStreetsItem implements ModelInterface, ArrayAccess, \JsonSer
         $this->container['platform'] = $data['platform'] ?? null;
         $this->container['can_edit'] = $data['can_edit'] ?? null;
         $this->container['decor'] = $data['decor'] ?? null;
+        $this->container['store_id'] = $data['store_id'] ?? null;
+        $this->container['store'] = $data['store'] ?? null;
     }
 
     /**
@@ -361,6 +373,54 @@ class ListWorldDecorStreetsItem implements ModelInterface, ArrayAccess, \JsonSer
     public function setDecor($decor)
     {
         $this->container['decor'] = $decor;
+
+        return $this;
+    }
+
+    /**
+     * Gets store_id
+     *
+     * @return string|null
+     */
+    public function getStoreId()
+    {
+        return $this->container['store_id'];
+    }
+
+    /**
+     * Sets store_id
+     *
+     * @param string|null $store_id The store the street belongs to (s5-65; null: a platform street, or not stamped yet = the default store).
+     *
+     * @return self
+     */
+    public function setStoreId($store_id)
+    {
+        $this->container['store_id'] = $store_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets store
+     *
+     * @return \Crossly\Model\Common\IdName2|null
+     */
+    public function getStore()
+    {
+        return $this->container['store'];
+    }
+
+    /**
+     * Sets store
+     *
+     * @param \Crossly\Model\Common\IdName2|null $store store
+     *
+     * @return self
+     */
+    public function setStore($store)
+    {
+        $this->container['store'] = $store;
 
         return $this;
     }

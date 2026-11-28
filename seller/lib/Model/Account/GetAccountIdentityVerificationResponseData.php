@@ -199,9 +199,9 @@ class GetAccountIdentityVerificationResponseData implements ModelInterface, Arra
     }
 
     const STATUS_VERIFIED = 'verified';
+    const STATUS_PROCESSING = 'processing';
     const STATUS_UNVERIFIED = 'unverified';
     const STATUS_REQUIRES_INPUT = 'requires_input';
-    const STATUS_PROCESSING = 'processing';
     const STATUS_CANCELED = 'canceled';
 
     /**
@@ -213,9 +213,9 @@ class GetAccountIdentityVerificationResponseData implements ModelInterface, Arra
     {
         return [
             self::STATUS_VERIFIED,
+            self::STATUS_PROCESSING,
             self::STATUS_UNVERIFIED,
             self::STATUS_REQUIRES_INPUT,
-            self::STATUS_PROCESSING,
             self::STATUS_CANCELED,
         ];
     }

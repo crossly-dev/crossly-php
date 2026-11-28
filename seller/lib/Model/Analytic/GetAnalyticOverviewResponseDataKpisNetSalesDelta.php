@@ -183,10 +183,10 @@ class GetAnalyticOverviewResponseDataKpisNetSalesDelta implements ModelInterface
         return self::$openAPIModelName;
     }
 
+    const STATE_FLAT = 'flat';
     const STATE_NONE = 'none';
     const STATE_UP = 'up';
     const STATE_DOWN = 'down';
-    const STATE_FLAT = 'flat';
     const STATE__NEW = 'new';
     const STATE_INSUFFICIENT = 'insufficient';
 
@@ -198,10 +198,10 @@ class GetAnalyticOverviewResponseDataKpisNetSalesDelta implements ModelInterface
     public function getStateAllowableValues()
     {
         return [
+            self::STATE_FLAT,
             self::STATE_NONE,
             self::STATE_UP,
             self::STATE_DOWN,
-            self::STATE_FLAT,
             self::STATE__NEW,
             self::STATE_INSUFFICIENT,
         ];

@@ -15,6 +15,7 @@ Method | HTTP request | Description
 [**createInventoryCatalogMatchRefresh()**](InventoryApi.md#createInventoryCatalogMatchRefresh) | **POST** /v1/inventory/{id}/catalog-matches/refresh | Run catalog matching for one item now. An identifier (UPC, style code, catalogue number) that resolves to exactly one product links it; otherwise likely products are returned as suggestions to confirm.
 [**createInventoryCsvExport()**](InventoryApi.md#createInventoryCsvExport) | **POST** /v1/inventory/csv/export | Export inventory as CSV. Round-trips back through csv/import.
 [**createInventoryCsvImport()**](InventoryApi.md#createInventoryCsvImport) | **POST** /v1/inventory/csv/import | Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
+[**createInventoryHoldRelease()**](InventoryApi.md#createInventoryHoldRelease) | **POST** /v1/inventory/holds/{holdId}/release | Release an inventory hold.
 [**createInventoryLabelRename()**](InventoryApi.md#createInventoryLabelRename) | **POST** /v1/inventory/labels/rename | Rename a label across every inventory item.
 [**createInventoryMerge()**](InventoryApi.md#createInventoryMerge) | **POST** /v1/inventory/merge | Merge inventory items that are the same physical item into one (stock is not summed).
 [**createInventoryUnitIdentifier()**](InventoryApi.md#createInventoryUnitIdentifier) | **POST** /v1/inventory/{id}/units/identifiers | Record a serial, IMEI, or licence key against an inventory item.
@@ -35,7 +36,6 @@ Method | HTTP request | Description
 [**createSpatialStreetRequestFound()**](InventoryApi.md#createSpatialStreetRequestFound) | **POST** /v1/spatial/streets/requests/{id}/found | Found an approved street, in CBX.
 [**deleteInventory()**](InventoryApi.md#deleteInventory) | **DELETE** /v1/inventory/{id} | Soft-archive an inventory item.
 [**deleteSpatialStreetPlot()**](InventoryApi.md#deleteSpatialStreetPlot) | **DELETE** /v1/spatial/streets/{slug}/plot | Take your shop off a street.
-[**getAnalyticInventory()**](InventoryApi.md#getAnalyticInventory) | **GET** /v1/analytics/inventory | Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
 [**getGameEventSummary()**](InventoryApi.md#getGameEventSummary) | **GET** /v1/games/events/{eventId}/summary | The results of one of your metaverse events (a Branding event of type scavenger_hunt or pack_break): for a hunt -- status, place, coins and clues, players, finishers, winners (place, masked name, when) and the rewards paid or failed per kind; for a pack break -- status, whether it is live on the stage, spots, spots sold and hits revealed. 404 for an event that is not a World event of yours.
 [**getGameHuntBuild()**](InventoryApi.md#getGameHuntBuild) | **GET** /v1/games/hunts/{id}/build | One of your scavenger hunts as the in-world builder sees it: place, rules (days, time limit, hints, winners, ordered), rewards, the build document (coins and clue signs with positions), what still blocks publishing, and buildLink -- the Worlds app link that opens the builder. Read-only: coins are placed in the World.
 [**getGameLeaderboard()**](InventoryApi.md#getGameLeaderboard) | **GET** /v1/games/leaderboards | Game leaderboards: for each of Price Guess (wins, then points), scavenger hunts (finished) and speed trades (won), the top ten this week (Monday 00:00 UTC on) under week and of all time under all -- rank, name, named, value and, for Price Guess, score. A name appears only for somebody who chose to be seen by name in Crossly World; everyone else is \&quot;A player\&quot; in their place.
@@ -82,6 +82,8 @@ Method | HTTP request | Description
 [**listHomeOfTheWeek()**](InventoryApi.md#listHomeOfTheWeek) | **GET** /v1/homes/of-the-week | Home of the week: open homes by how many different people signed their guestbook in the last 7 days, most first.
 [**listInventory()**](InventoryApi.md#listInventory) | **GET** /v1/inventory | List inventory items.
 [**listInventoryActivity()**](InventoryApi.md#listInventoryActivity) | **GET** /v1/inventory/{id}/activity | Activity log for an inventory item (created/sold/edited/etc.).
+[**listInventoryHoldIssues()**](InventoryApi.md#listInventoryHoldIssues) | **GET** /v1/inventory/holds/issues | List the stock problems the holds ledger finds.
+[**listInventoryHolds()**](InventoryApi.md#listInventoryHolds) | **GET** /v1/inventory/{id}/holds | List the holds on an inventory item.
 [**listInventoryIds()**](InventoryApi.md#listInventoryIds) | **GET** /v1/inventory/ids | Filter inventory → return matching id list.
 [**listInventoryUnits()**](InventoryApi.md#listInventoryUnits) | **GET** /v1/inventory/{id}/units | List the individually identified units of an inventory item.
 [**listJobAppraisals()**](InventoryApi.md#listJobAppraisals) | **GET** /v1/jobs/appraisals | Open price checks appraisers can answer (Collector level 3+ holding 3+ pieces in the category), newest first, optionally one market category. Each has its bounty; meta.payOn says whether bounties are paid yet.
@@ -100,12 +102,14 @@ Method | HTTP request | Description
 [**listSpatialScenes()**](InventoryApi.md#listSpatialScenes) | **GET** /v1/spatial/scenes | The rooms this account has.
 [**listSpatialShopAddresses()**](InventoryApi.md#listSpatialShopAddresses) | **GET** /v1/spatial/shop/addresses | Your shop&#39;s addresses.
 [**listSpatialStaffing()**](InventoryApi.md#listSpatialStaffing) | **GET** /v1/spatial/staffing | Shops you work in.
-[**listSpatialStreetMine()**](InventoryApi.md#listSpatialStreetMine) | **GET** /v1/spatial/streets/mine | Your streets.
+[**listSpatialStreetMine()**](InventoryApi.md#listSpatialStreetMine) | **GET** /v1/spatial/streets/mine | Streets your store holds.
 [**listSpatialStreets()**](InventoryApi.md#listSpatialStreets) | **GET** /v1/spatial/streets | Every street in the world.
 [**listWorldBlocks()**](InventoryApi.md#listWorldBlocks) | **GET** /v1/world/blocks | The people you blocked in Crossly World, as you saw them (label, never the account behind a pseudonym), oldest first. Blocks are made in a room, on the person.
 [**listWorldItemSearch()**](InventoryApi.md#listWorldItemSearch) | **GET** /v1/world/items/search | Find an item on a shelf anywhere in Crossly World: what public rooms have for sale now, by title or catalogue name (q, 2+ characters). Each hit names the room (roomSlug) and the item (itemId); /c/&lt;roomSlug&gt;?item&#x3D;&lt;itemId&gt; opens it there.
 [**listWorldRoomWants()**](InventoryApi.md#listWorldRoomWants) | **GET** /v1/world/rooms/{sceneId}/wants | Items your room shows but does not sell that visitors said they would buy (\&quot;I&#39;d buy this\&quot;), most wanted first: itemId and how many people.
 [**updateInventory()**](InventoryApi.md#updateInventory) | **PATCH** /v1/inventory/{id} | Update an inventory item (partial).
+[**updateInventoryAssignee()**](InventoryApi.md#updateInventoryAssignee) | **PATCH** /v1/inventory/assignee | Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+[**updateInventoryAssigneeById()**](InventoryApi.md#updateInventoryAssigneeById) | **PATCH** /v1/inventory/{id}/assignee | Assign one inventory item to a teammate, or unassign it (null).
 [**updateSpatialEmployeeConfig()**](InventoryApi.md#updateSpatialEmployeeConfig) | **PUT** /v1/spatial/employee/config | Create or replace the shop employee in one of your rooms.
 [**updateSpatialShopStaffWage()**](InventoryApi.md#updateSpatialShopStaffWage) | **PUT** /v1/spatial/shop/staff/{grantId}/wage | Set a staff member&#39;s weekly wage.
 
@@ -227,7 +231,7 @@ Name | Type | Description  | Notes
 ## `createInventory()`
 
 ```php
-createInventory(): \Crossly\Model\Inventory\CreateInventoryResponse
+createInventory($create_inventory_request): \Crossly\Model\Inventory\CreateInventoryResponse
 ```
 
 Create a new inventory item.
@@ -249,9 +253,10 @@ $apiInstance = new Crossly\Api\InventoryApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_inventory_request = new \Crossly\Model\Inventory\CreateInventoryRequest(); // \Crossly\Model\Inventory\CreateInventoryRequest
 
 try {
-    $result = $apiInstance->createInventory();
+    $result = $apiInstance->createInventory($create_inventory_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->createInventory: ', $e->getMessage(), PHP_EOL;
@@ -260,7 +265,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inventory_request** | **\Crossly\Model\Inventory\CreateInventoryRequest**|  |
 
 ### Return type
 
@@ -272,7 +279,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -281,7 +288,7 @@ This endpoint does not need any parameter.
 ## `createInventoryBulkArchive()`
 
 ```php
-createInventoryBulkArchive(): \Crossly\Model\Inventory\CreateInventoryBulkArchiveResponse
+createInventoryBulkArchive($create_listing_by_id_request): \Crossly\Model\Inventory\CreateInventoryBulkArchiveResponse
 ```
 
 Bulk archive inventory items (soft).
@@ -303,9 +310,10 @@ $apiInstance = new Crossly\Api\InventoryApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_by_id_request = new \Crossly\Model\Listing\CreateListingByIdRequest(); // \Crossly\Model\Listing\CreateListingByIdRequest
 
 try {
-    $result = $apiInstance->createInventoryBulkArchive();
+    $result = $apiInstance->createInventoryBulkArchive($create_listing_by_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->createInventoryBulkArchive: ', $e->getMessage(), PHP_EOL;
@@ -314,7 +322,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_by_id_request** | **\Crossly\Model\Listing\CreateListingByIdRequest**|  |
 
 ### Return type
 
@@ -326,7 +336,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -335,7 +345,7 @@ This endpoint does not need any parameter.
 ## `createInventoryBulkDelete()`
 
 ```php
-createInventoryBulkDelete(): \Crossly\Model\Inventory\CreateInventoryBulkDeleteResponse
+createInventoryBulkDelete($create_inventory_bulk_delete_request): \Crossly\Model\Inventory\CreateInventoryBulkDeleteResponse
 ```
 
 Bulk delete inventory items (delinks listings).
@@ -357,9 +367,10 @@ $apiInstance = new Crossly\Api\InventoryApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_inventory_bulk_delete_request = new \Crossly\Model\Inventory\CreateInventoryBulkDeleteRequest(); // \Crossly\Model\Inventory\CreateInventoryBulkDeleteRequest
 
 try {
-    $result = $apiInstance->createInventoryBulkDelete();
+    $result = $apiInstance->createInventoryBulkDelete($create_inventory_bulk_delete_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->createInventoryBulkDelete: ', $e->getMessage(), PHP_EOL;
@@ -368,7 +379,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inventory_bulk_delete_request** | **\Crossly\Model\Inventory\CreateInventoryBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -380,7 +393,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -389,7 +402,7 @@ This endpoint does not need any parameter.
 ## `createInventoryBulkLabel()`
 
 ```php
-createInventoryBulkLabel(): \Crossly\Model\Listing\CreateListingBulkUpdateResponse
+createInventoryBulkLabel($create_inventory_bulk_label_request): \Crossly\Model\Listing\CreateListingBulkUpdateResponse
 ```
 
 Bulk add/remove labels on inventory items.
@@ -411,9 +424,10 @@ $apiInstance = new Crossly\Api\InventoryApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_inventory_bulk_label_request = new \Crossly\Model\Inventory\CreateInventoryBulkLabelRequest(); // \Crossly\Model\Inventory\CreateInventoryBulkLabelRequest
 
 try {
-    $result = $apiInstance->createInventoryBulkLabel();
+    $result = $apiInstance->createInventoryBulkLabel($create_inventory_bulk_label_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->createInventoryBulkLabel: ', $e->getMessage(), PHP_EOL;
@@ -422,7 +436,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inventory_bulk_label_request** | **\Crossly\Model\Inventory\CreateInventoryBulkLabelRequest**|  |
 
 ### Return type
 
@@ -434,7 +450,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -499,7 +515,7 @@ This endpoint does not need any parameter.
 ## `createInventoryBulkRestore()`
 
 ```php
-createInventoryBulkRestore(): \Crossly\Model\Inventory\CreateInventoryBulkRestoreResponse
+createInventoryBulkRestore($create_listing_by_id_request): \Crossly\Model\Inventory\CreateInventoryBulkRestoreResponse
 ```
 
 Restore archived inventory items (status returns to active, or sold_out when no stock).
@@ -521,9 +537,10 @@ $apiInstance = new Crossly\Api\InventoryApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_by_id_request = new \Crossly\Model\Listing\CreateListingByIdRequest(); // \Crossly\Model\Listing\CreateListingByIdRequest
 
 try {
-    $result = $apiInstance->createInventoryBulkRestore();
+    $result = $apiInstance->createInventoryBulkRestore($create_listing_by_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->createInventoryBulkRestore: ', $e->getMessage(), PHP_EOL;
@@ -532,7 +549,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_by_id_request** | **\Crossly\Model\Listing\CreateListingByIdRequest**|  |
 
 ### Return type
 
@@ -544,7 +563,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -610,7 +629,7 @@ Name | Type | Description  | Notes
 ## `createInventoryCsvExport()`
 
 ```php
-createInventoryCsvExport(): string
+createInventoryCsvExport($create_inventory_csv_export_request): string
 ```
 
 Export inventory as CSV. Round-trips back through csv/import.
@@ -632,9 +651,10 @@ $apiInstance = new Crossly\Api\InventoryApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_inventory_csv_export_request = new \Crossly\Model\Inventory\CreateInventoryCsvExportRequest(); // \Crossly\Model\Inventory\CreateInventoryCsvExportRequest
 
 try {
-    $result = $apiInstance->createInventoryCsvExport();
+    $result = $apiInstance->createInventoryCsvExport($create_inventory_csv_export_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->createInventoryCsvExport: ', $e->getMessage(), PHP_EOL;
@@ -643,7 +663,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inventory_csv_export_request** | **\Crossly\Model\Inventory\CreateInventoryCsvExportRequest**|  | [optional]
 
 ### Return type
 
@@ -655,7 +677,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -664,7 +686,7 @@ This endpoint does not need any parameter.
 ## `createInventoryCsvImport()`
 
 ```php
-createInventoryCsvImport(): \Crossly\Model\Inventory\CreateInventoryCsvImportResponse
+createInventoryCsvImport($create_inventory_csv_import_request): \Crossly\Model\Inventory\CreateInventoryCsvImportResponse
 ```
 
 Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
@@ -686,9 +708,10 @@ $apiInstance = new Crossly\Api\InventoryApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_inventory_csv_import_request = new \Crossly\Model\Inventory\CreateInventoryCsvImportRequest(); // \Crossly\Model\Inventory\CreateInventoryCsvImportRequest
 
 try {
-    $result = $apiInstance->createInventoryCsvImport();
+    $result = $apiInstance->createInventoryCsvImport($create_inventory_csv_import_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->createInventoryCsvImport: ', $e->getMessage(), PHP_EOL;
@@ -697,7 +720,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inventory_csv_import_request** | **\Crossly\Model\Inventory\CreateInventoryCsvImportRequest**|  |
 
 ### Return type
 
@@ -709,7 +734,68 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createInventoryHoldRelease()`
+
+```php
+createInventoryHoldRelease($hold_id, $create_inventory_hold_release_request): \Crossly\Model\Inventory\CreateInventoryHoldReleaseResponse
+```
+
+Release an inventory hold.
+
+Ends a hold now and puts its units back on sale. 404 for a hold that is not yours; 409 `hold_already_released` for one that already ended (released, converted to an order or expired).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$hold_id = 'hold_id_example'; // string
+$create_inventory_hold_release_request = new \Crossly\Model\Inventory\CreateInventoryHoldReleaseRequest(); // \Crossly\Model\Inventory\CreateInventoryHoldReleaseRequest
+
+try {
+    $result = $apiInstance->createInventoryHoldRelease($hold_id, $create_inventory_hold_release_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->createInventoryHoldRelease: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **hold_id** | **string**|  |
+ **create_inventory_hold_release_request** | **\Crossly\Model\Inventory\CreateInventoryHoldReleaseRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Inventory\CreateInventoryHoldReleaseResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -718,7 +804,7 @@ This endpoint does not need any parameter.
 ## `createInventoryLabelRename()`
 
 ```php
-createInventoryLabelRename(): \Crossly\Model\Common\UpdatedResponse
+createInventoryLabelRename($create_listing_tag_rename_request): \Crossly\Model\Common\UpdatedResponse
 ```
 
 Rename a label across every inventory item.
@@ -740,9 +826,10 @@ $apiInstance = new Crossly\Api\InventoryApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_tag_rename_request = new \Crossly\Model\Listing\CreateListingTagRenameRequest(); // \Crossly\Model\Listing\CreateListingTagRenameRequest
 
 try {
-    $result = $apiInstance->createInventoryLabelRename();
+    $result = $apiInstance->createInventoryLabelRename($create_listing_tag_rename_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->createInventoryLabelRename: ', $e->getMessage(), PHP_EOL;
@@ -751,7 +838,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_tag_rename_request** | **\Crossly\Model\Listing\CreateListingTagRenameRequest**|  |
 
 ### Return type
 
@@ -763,7 +852,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -772,7 +861,7 @@ This endpoint does not need any parameter.
 ## `createInventoryMerge()`
 
 ```php
-createInventoryMerge(): \Crossly\Model\Inventory\CreateInventoryMergeResponse
+createInventoryMerge($create_inventory_merge_request): \Crossly\Model\Inventory\CreateInventoryMergeResponse
 ```
 
 Merge inventory items that are the same physical item into one (stock is not summed).
@@ -794,9 +883,10 @@ $apiInstance = new Crossly\Api\InventoryApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_inventory_merge_request = new \Crossly\Model\Inventory\CreateInventoryMergeRequest(); // \Crossly\Model\Inventory\CreateInventoryMergeRequest
 
 try {
-    $result = $apiInstance->createInventoryMerge();
+    $result = $apiInstance->createInventoryMerge($create_inventory_merge_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->createInventoryMerge: ', $e->getMessage(), PHP_EOL;
@@ -805,7 +895,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inventory_merge_request** | **\Crossly\Model\Inventory\CreateInventoryMergeRequest**|  |
 
 ### Return type
 
@@ -817,7 +909,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -826,7 +918,7 @@ This endpoint does not need any parameter.
 ## `createInventoryUnitIdentifier()`
 
 ```php
-createInventoryUnitIdentifier($id): \Crossly\Model\Inventory\CreateInventoryUnitIdentifierResponse
+createInventoryUnitIdentifier($id, $create_inventory_unit_identifier_request): \Crossly\Model\Inventory\CreateInventoryUnitIdentifierResponse
 ```
 
 Record a serial, IMEI, or licence key against an inventory item.
@@ -851,9 +943,10 @@ $apiInstance = new Crossly\Api\InventoryApi(
     $config
 );
 $id = 'id_example'; // string
+$create_inventory_unit_identifier_request = new \Crossly\Model\Inventory\CreateInventoryUnitIdentifierRequest(); // \Crossly\Model\Inventory\CreateInventoryUnitIdentifierRequest
 
 try {
-    $result = $apiInstance->createInventoryUnitIdentifier($id);
+    $result = $apiInstance->createInventoryUnitIdentifier($id, $create_inventory_unit_identifier_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->createInventoryUnitIdentifier: ', $e->getMessage(), PHP_EOL;
@@ -865,6 +958,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_inventory_unit_identifier_request** | **\Crossly\Model\Inventory\CreateInventoryUnitIdentifierRequest**|  |
 
 ### Return type
 
@@ -876,7 +970,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -885,7 +979,7 @@ Name | Type | Description  | Notes
 ## `createInventoryUnitLookup()`
 
 ```php
-createInventoryUnitLookup(): \Crossly\Model\Inventory\CreateInventoryUnitLookupResponse
+createInventoryUnitLookup($create_inventory_unit_lookup_request): \Crossly\Model\Inventory\CreateInventoryUnitLookupResponse
 ```
 
 Find a unit by identifier.
@@ -909,9 +1003,10 @@ $apiInstance = new Crossly\Api\InventoryApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_inventory_unit_lookup_request = new \Crossly\Model\Inventory\CreateInventoryUnitLookupRequest(); // \Crossly\Model\Inventory\CreateInventoryUnitLookupRequest
 
 try {
-    $result = $apiInstance->createInventoryUnitLookup();
+    $result = $apiInstance->createInventoryUnitLookup($create_inventory_unit_lookup_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->createInventoryUnitLookup: ', $e->getMessage(), PHP_EOL;
@@ -920,7 +1015,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inventory_unit_lookup_request** | **\Crossly\Model\Inventory\CreateInventoryUnitLookupRequest**|  |
 
 ### Return type
 
@@ -932,7 +1029,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1879,85 +1976,6 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
-## `getAnalyticInventory()`
-
-```php
-getAnalyticInventory($range, $from, $to, $compare, $cmp_from, $cmp_to, $labels, $platforms, $category, $brand, $tz, $maturity): \Crossly\Model\Analytic\GetAnalyticInventoryResponse
-```
-
-Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
-
-### Example
-
-```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer authorization: PersonalAccessToken
-$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new Crossly\Api\InventoryApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$range = 'range_example'; // string | Reporting window. Default 30d. custom needs from and to.
-$from = 'from_example'; // string | YYYY-MM-DD, inclusive, in tz. Only with range=custom.
-$to = 'to_example'; // string | YYYY-MM-DD, inclusive, in tz. Only with range=custom.
-$compare = 'compare_example'; // string | Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
-$cmp_from = 'cmp_from_example'; // string | YYYY-MM-DD. Only with compare=custom.
-$cmp_to = 'cmp_to_example'; // string | YYYY-MM-DD. Only with compare=custom.
-$labels = 'labels_example'; // string | Comma-separated inventory labels (any of them).
-$platforms = 'platforms_example'; // string | Comma-separated platform ids.
-$category = 'category_example'; // string | Canonical main-category key.
-$brand = 'brand_example'; // string | Brand name.
-$tz = 'tz_example'; // string | IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
-$maturity = 56; // int | Days an item has to sell within to count as sold in the cohort. Default 30.
-
-try {
-    $result = $apiInstance->getAnalyticInventory($range, $from, $to, $compare, $cmp_from, $cmp_to, $labels, $platforms, $category, $brand, $tz, $maturity);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling InventoryApi->getAnalyticInventory: ', $e->getMessage(), PHP_EOL;
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **range** | **string**| Reporting window. Default 30d. custom needs from and to. | [optional]
- **from** | **string**| YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. | [optional]
- **to** | **string**| YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. | [optional]
- **compare** | **string**| Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). | [optional]
- **cmp_from** | **string**| YYYY-MM-DD. Only with compare&#x3D;custom. | [optional]
- **cmp_to** | **string**| YYYY-MM-DD. Only with compare&#x3D;custom. | [optional]
- **labels** | **string**| Comma-separated inventory labels (any of them). | [optional]
- **platforms** | **string**| Comma-separated platform ids. | [optional]
- **category** | **string**| Canonical main-category key. | [optional]
- **brand** | **string**| Brand name. | [optional]
- **tz** | **string**| IANA time zone for day boundaries. Default UTC. An invalid name is a 400. | [optional]
- **maturity** | **int**| Days an item has to sell within to count as sold in the cohort. Default 30. | [optional]
-
-### Return type
-
-**\Crossly\Model\Analytic\GetAnalyticInventoryResponse**
-
-### Authorization
-
-[PersonalAccessToken](../../README.md#PersonalAccessToken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to README]](../../README.md)
-
 ## `getGameEventSummary()`
 
 ```php
@@ -2570,7 +2588,7 @@ This endpoint does not need any parameter.
 ## `getInventorySellThrough()`
 
 ```php
-getInventorySellThrough(): \Crossly\Model\Inventory\GetInventorySellThroughResponse
+getInventorySellThrough($start, $end): \Crossly\Model\Inventory\GetInventorySellThroughResponse
 ```
 
 Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
@@ -2592,9 +2610,11 @@ $apiInstance = new Crossly\Api\InventoryApi(
     new GuzzleHttp\Client(),
     $config
 );
+$start = 'start_example'; // string
+$end = 'end_example'; // string
 
 try {
-    $result = $apiInstance->getInventorySellThrough();
+    $result = $apiInstance->getInventorySellThrough($start, $end);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->getInventorySellThrough: ', $e->getMessage(), PHP_EOL;
@@ -2603,7 +2623,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **start** | **string**|  | [optional]
+ **end** | **string**|  | [optional]
 
 ### Return type
 
@@ -2681,7 +2704,7 @@ Name | Type | Description  | Notes
 ## `getInventoryValueHistory()`
 
 ```php
-getInventoryValueHistory(): \Crossly\Model\Inventory\GetInventoryValueHistoryResponse
+getInventoryValueHistory($days): \Crossly\Model\Inventory\GetInventoryValueHistoryResponse
 ```
 
 Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
@@ -2703,9 +2726,10 @@ $apiInstance = new Crossly\Api\InventoryApi(
     new GuzzleHttp\Client(),
     $config
 );
+$days = 3.4; // float
 
 try {
-    $result = $apiInstance->getInventoryValueHistory();
+    $result = $apiInstance->getInventoryValueHistory($days);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->getInventoryValueHistory: ', $e->getMessage(), PHP_EOL;
@@ -2714,7 +2738,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **days** | **float**|  | [optional]
 
 ### Return type
 
@@ -4432,7 +4458,7 @@ This endpoint does not need any parameter.
 ## `listInventory()`
 
 ```php
-listInventory($page, $limit, $search, $status, $kind, $platforms, $platform_mode, $sku, $updated_since): \Crossly\Model\Inventory\ListInventoryResponse
+listInventory($page, $limit, $search, $status, $kind, $platforms, $platform_mode, $assignee, $sku, $updated_since): \Crossly\Model\Inventory\ListInventoryResponse
 ```
 
 List inventory items.
@@ -4461,11 +4487,12 @@ $status = 'status_example'; // string
 $kind = 'kind_example'; // string | Physical goods or Web3 assets (NFTs). Omit for both.
 $platforms = 'platforms_example'; // string | Comma-separated marketplaces, e.g. \"ebay,vinted\". Items live (an active listing) on any of them.
 $platform_mode = 'platform_mode_example'; // string | \"not_listed\" inverts `platforms`: items live on none of them. Default \"listed\".
+$assignee = 'assignee_example'; // string | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
 $sku = 'sku_example'; // string | Exact SKU match: look up the row a supplier product maps to.
 $updated_since = new \DateTime("2013-10-20T19:20:30+01:00"); // \DateTime | Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.
 
 try {
-    $result = $apiInstance->listInventory($page, $limit, $search, $status, $kind, $platforms, $platform_mode, $sku, $updated_since);
+    $result = $apiInstance->listInventory($page, $limit, $search, $status, $kind, $platforms, $platform_mode, $assignee, $sku, $updated_since);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->listInventory: ', $e->getMessage(), PHP_EOL;
@@ -4483,6 +4510,7 @@ Name | Type | Description  | Notes
  **kind** | **string**| Physical goods or Web3 assets (NFTs). Omit for both. | [optional]
  **platforms** | **string**| Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them. | [optional]
  **platform_mode** | **string**| \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;. | [optional]
+ **assignee** | **string**| Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional]
  **sku** | **string**| Exact SKU match: look up the row a supplier product maps to. | [optional]
  **updated_since** | **\DateTime**| Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. | [optional]
 
@@ -4548,6 +4576,123 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Inventory\ListInventoryActivityResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `listInventoryHoldIssues()`
+
+```php
+listInventoryHoldIssues(): \Crossly\Model\Inventory\ListInventoryHoldIssuesResponse
+```
+
+List the stock problems the holds ledger finds.
+
+`held_but_listed`: every unit of an item is held for a program while a marketplace listing is still live. `expired_hold_unreleased`: a hold ran past its expiry and still keeps its units off sale.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->listInventoryHoldIssues();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->listInventoryHoldIssues: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Inventory\ListInventoryHoldIssuesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `listInventoryHolds()`
+
+```php
+listInventoryHolds($id, $history): \Crossly\Model\Inventory\ListInventoryHoldsResponse
+```
+
+List the holds on an inventory item.
+
+Each hold names the program that set units aside (`sourceKind`: wholesale_quote, rental_booking, live_lineup, cart, vault_submission, consignment, manual), its record (`sourceId`), how many units and until when. `state` is `active`, `lapsed` (past its expiry, not released yet) or `released`. Holds in force by default; `history=true` adds released ones.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$history = 'history_example'; // string
+
+try {
+    $result = $apiInstance->listInventoryHolds($id, $history);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->listInventoryHolds: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **history** | **string**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Inventory\ListInventoryHoldsResponse**
 
 ### Authorization
 
@@ -5608,9 +5753,9 @@ This endpoint does not need any parameter.
 listSpatialStreetMine(): \Crossly\Model\Spatial\ListSpatialStreetMineResponse
 ```
 
-Your streets.
+Streets your store holds.
 
-Streets you hold or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.
+Streets the store (`X-Storefront-Id`, else your default store) holds or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.
 
 ### Example
 
@@ -5885,7 +6030,7 @@ Name | Type | Description  | Notes
 ## `updateInventory()`
 
 ```php
-updateInventory($id): \Crossly\Model\Inventory\CreateInventoryResponse
+updateInventory($id, $update_inventory_request): \Crossly\Model\Inventory\CreateInventoryResponse
 ```
 
 Update an inventory item (partial).
@@ -5908,9 +6053,10 @@ $apiInstance = new Crossly\Api\InventoryApi(
     $config
 );
 $id = 'id_example'; // string
+$update_inventory_request = new \Crossly\Model\Inventory\UpdateInventoryRequest(); // \Crossly\Model\Inventory\UpdateInventoryRequest
 
 try {
-    $result = $apiInstance->updateInventory($id);
+    $result = $apiInstance->updateInventory($id, $update_inventory_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->updateInventory: ', $e->getMessage(), PHP_EOL;
@@ -5922,10 +6068,122 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_inventory_request** | **\Crossly\Model\Inventory\UpdateInventoryRequest**|  |
 
 ### Return type
 
 **\Crossly\Model\Inventory\CreateInventoryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateInventoryAssignee()`
+
+```php
+updateInventoryAssignee(): \Crossly\Model\Order\UpdateOrderAssigneeResponse
+```
+
+Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->updateInventoryAssignee();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->updateInventoryAssignee: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Order\UpdateOrderAssigneeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateInventoryAssigneeById()`
+
+```php
+updateInventoryAssigneeById($id): \Crossly\Model\Order\UpdateOrderAssigneeByIdResponse
+```
+
+Assign one inventory item to a teammate, or unassign it (null).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->updateInventoryAssigneeById($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->updateInventoryAssigneeById: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Order\UpdateOrderAssigneeByIdResponse**
 
 ### Authorization
 
@@ -5942,7 +6200,7 @@ Name | Type | Description  | Notes
 ## `updateSpatialEmployeeConfig()`
 
 ```php
-updateSpatialEmployeeConfig(): \Crossly\Model\Spatial\UpdateSpatialEmployeeConfigResponse
+updateSpatialEmployeeConfig($update_spatial_employee_config_request): \Crossly\Model\Spatial\UpdateSpatialEmployeeConfigResponse
 ```
 
 Create or replace the shop employee in one of your rooms.
@@ -5966,9 +6224,10 @@ $apiInstance = new Crossly\Api\InventoryApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_spatial_employee_config_request = new \Crossly\Model\Spatial\UpdateSpatialEmployeeConfigRequest(); // \Crossly\Model\Spatial\UpdateSpatialEmployeeConfigRequest
 
 try {
-    $result = $apiInstance->updateSpatialEmployeeConfig();
+    $result = $apiInstance->updateSpatialEmployeeConfig($update_spatial_employee_config_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->updateSpatialEmployeeConfig: ', $e->getMessage(), PHP_EOL;
@@ -5977,7 +6236,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_spatial_employee_config_request** | **\Crossly\Model\Spatial\UpdateSpatialEmployeeConfigRequest**|  | [optional]
 
 ### Return type
 
@@ -5989,7 +6250,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

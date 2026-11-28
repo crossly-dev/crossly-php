@@ -65,7 +65,7 @@ class ListVaultMarketShareAutoInvestItem implements ModelInterface, ArrayAccess,
         'practice' => 'bool',
         'target_kind' => 'string',
         'basket_id' => 'string',
-        'targets' => '\Crossly\Model\Vault\ListVaultMarketShareAutoInvestItemTargets[]',
+        'targets' => '\Crossly\Model\Common\SeriesIdWeightBps[]',
         'amount_cents' => 'float',
         'every' => 'string',
         'carry_cents' => 'float',
@@ -542,7 +542,7 @@ class ListVaultMarketShareAutoInvestItem implements ModelInterface, ArrayAccess,
     /**
      * Gets targets
      *
-     * @return \Crossly\Model\Vault\ListVaultMarketShareAutoInvestItemTargets[]
+     * @return \Crossly\Model\Common\SeriesIdWeightBps[]
      */
     public function getTargets()
     {
@@ -552,7 +552,7 @@ class ListVaultMarketShareAutoInvestItem implements ModelInterface, ArrayAccess,
     /**
      * Sets targets
      *
-     * @param \Crossly\Model\Vault\ListVaultMarketShareAutoInvestItemTargets[] $targets targets
+     * @param \Crossly\Model\Common\SeriesIdWeightBps[] $targets targets
      *
      * @return self
      */

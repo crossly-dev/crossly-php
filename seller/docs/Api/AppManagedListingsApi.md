@@ -83,7 +83,7 @@ Name | Type | Description  | Notes
 ## `createListingCommandComplete()`
 
 ```php
-createListingCommandComplete($id): \Crossly\Model\Listing\ListListingCommandsItem
+createListingCommandComplete($id, $create_listing_command_complete_request): \Crossly\Model\Listing\ListListingCommandsItem
 ```
 
 Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
@@ -106,9 +106,10 @@ $apiInstance = new Crossly\Api\AppManagedListingsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_listing_command_complete_request = new \Crossly\Model\Listing\CreateListingCommandCompleteRequest(); // \Crossly\Model\Listing\CreateListingCommandCompleteRequest
 
 try {
-    $result = $apiInstance->createListingCommandComplete($id);
+    $result = $apiInstance->createListingCommandComplete($id, $create_listing_command_complete_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppManagedListingsApi->createListingCommandComplete: ', $e->getMessage(), PHP_EOL;
@@ -120,6 +121,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_listing_command_complete_request** | **\Crossly\Model\Listing\CreateListingCommandCompleteRequest**|  | [optional]
 
 ### Return type
 
@@ -131,7 +133,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -140,7 +142,7 @@ Name | Type | Description  | Notes
 ## `createListingCommandFail()`
 
 ```php
-createListingCommandFail($id): \Crossly\Model\Listing\ListListingCommandsItem
+createListingCommandFail($id, $create_listing_command_fail_request): \Crossly\Model\Listing\ListListingCommandsItem
 ```
 
 Report a command failed, with a reason the seller will see.
@@ -163,9 +165,10 @@ $apiInstance = new Crossly\Api\AppManagedListingsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_listing_command_fail_request = new \Crossly\Model\Listing\CreateListingCommandFailRequest(); // \Crossly\Model\Listing\CreateListingCommandFailRequest
 
 try {
-    $result = $apiInstance->createListingCommandFail($id);
+    $result = $apiInstance->createListingCommandFail($id, $create_listing_command_fail_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppManagedListingsApi->createListingCommandFail: ', $e->getMessage(), PHP_EOL;
@@ -177,6 +180,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_listing_command_fail_request** | **\Crossly\Model\Listing\CreateListingCommandFailRequest**|  |
 
 ### Return type
 
@@ -188,7 +192,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -197,7 +201,7 @@ Name | Type | Description  | Notes
 ## `createListingEvent()`
 
 ```php
-createListingEvent($id): \Crossly\Model\Listing\CreateListingEventResponse
+createListingEvent($id, $create_listing_event_request): \Crossly\Model\Listing\CreateListingEventResponse
 ```
 
 Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
@@ -222,9 +226,10 @@ $apiInstance = new Crossly\Api\AppManagedListingsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_listing_event_request = new \Crossly\Model\Listing\CreateListingEventRequest(); // \Crossly\Model\Listing\CreateListingEventRequest
 
 try {
-    $result = $apiInstance->createListingEvent($id);
+    $result = $apiInstance->createListingEvent($id, $create_listing_event_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppManagedListingsApi->createListingEvent: ', $e->getMessage(), PHP_EOL;
@@ -236,6 +241,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_listing_event_request** | **\Crossly\Model\Listing\CreateListingEventRequest**|  |
 
 ### Return type
 
@@ -247,7 +253,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -256,7 +262,7 @@ Name | Type | Description  | Notes
 ## `createListingEvent2()`
 
 ```php
-createListingEvent2(): \Crossly\Model\Listing\CreateListingEvent2Response
+createListingEvent2($create_listing_event2_request): \Crossly\Model\Listing\CreateListingEvent2Response
 ```
 
 Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
@@ -278,9 +284,10 @@ $apiInstance = new Crossly\Api\AppManagedListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_event2_request = new \Crossly\Model\Listing\CreateListingEvent2Request(); // \Crossly\Model\Listing\CreateListingEvent2Request
 
 try {
-    $result = $apiInstance->createListingEvent2();
+    $result = $apiInstance->createListingEvent2($create_listing_event2_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppManagedListingsApi->createListingEvent2: ', $e->getMessage(), PHP_EOL;
@@ -289,7 +296,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_event2_request** | **\Crossly\Model\Listing\CreateListingEvent2Request**|  |
 
 ### Return type
 
@@ -301,7 +310,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -310,7 +319,7 @@ This endpoint does not need any parameter.
 ## `createListingLink()`
 
 ```php
-createListingLink(): \Crossly\Model\Listing\CreateListingLinkResponse
+createListingLink($create_listing_link_request): \Crossly\Model\Listing\CreateListingLinkResponse
 ```
 
 Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
@@ -334,9 +343,10 @@ $apiInstance = new Crossly\Api\AppManagedListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_link_request = new \Crossly\Model\Listing\CreateListingLinkRequest(); // \Crossly\Model\Listing\CreateListingLinkRequest
 
 try {
-    $result = $apiInstance->createListingLink();
+    $result = $apiInstance->createListingLink($create_listing_link_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppManagedListingsApi->createListingLink: ', $e->getMessage(), PHP_EOL;
@@ -345,7 +355,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_link_request** | **\Crossly\Model\Listing\CreateListingLinkRequest**|  |
 
 ### Return type
 
@@ -357,7 +369,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -366,7 +378,7 @@ This endpoint does not need any parameter.
 ## `createListingLinkBulk()`
 
 ```php
-createListingLinkBulk(): \Crossly\Model\Listing\CreateListingLinkBulkResponse
+createListingLinkBulk($create_listing_link_bulk_request): \Crossly\Model\Listing\CreateListingLinkBulkResponse
 ```
 
 Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
@@ -388,9 +400,10 @@ $apiInstance = new Crossly\Api\AppManagedListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_listing_link_bulk_request = new \Crossly\Model\Listing\CreateListingLinkBulkRequest(); // \Crossly\Model\Listing\CreateListingLinkBulkRequest
 
 try {
-    $result = $apiInstance->createListingLinkBulk();
+    $result = $apiInstance->createListingLinkBulk($create_listing_link_bulk_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppManagedListingsApi->createListingLinkBulk: ', $e->getMessage(), PHP_EOL;
@@ -399,7 +412,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_listing_link_bulk_request** | **\Crossly\Model\Listing\CreateListingLinkBulkRequest**|  |
 
 ### Return type
 
@@ -411,7 +426,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -420,7 +435,7 @@ This endpoint does not need any parameter.
 ## `createListingPlatformReclone()`
 
 ```php
-createListingPlatformReclone($id, $platform): \Crossly\Model\Listing\CreateListingPlatformRecloneResponse
+createListingPlatformReclone($id, $platform, $create_listing_platform_reclone_request): \Crossly\Model\Listing\CreateListingPlatformRecloneResponse
 ```
 
 End this marketplace item and relist it under Crossly. Requires consent: true.
@@ -446,9 +461,10 @@ $apiInstance = new Crossly\Api\AppManagedListingsApi(
 );
 $id = 'id_example'; // string
 $platform = 'platform_example'; // string
+$create_listing_platform_reclone_request = new \Crossly\Model\Listing\CreateListingPlatformRecloneRequest(); // \Crossly\Model\Listing\CreateListingPlatformRecloneRequest
 
 try {
-    $result = $apiInstance->createListingPlatformReclone($id, $platform);
+    $result = $apiInstance->createListingPlatformReclone($id, $platform, $create_listing_platform_reclone_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppManagedListingsApi->createListingPlatformReclone: ', $e->getMessage(), PHP_EOL;
@@ -461,6 +477,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
  **platform** | **string**|  |
+ **create_listing_platform_reclone_request** | **\Crossly\Model\Listing\CreateListingPlatformRecloneRequest**|  | [optional]
 
 ### Return type
 
@@ -472,7 +489,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -599,7 +616,7 @@ Name | Type | Description  | Notes
 ## `createListingPlatformTakeOver()`
 
 ```php
-createListingPlatformTakeOver($id, $platform): \Crossly\Model\Listing\CreateListingPlatformTakeOverResponse
+createListingPlatformTakeOver($id, $platform, $create_order_take_over_request): \Crossly\Model\Listing\CreateListingPlatformTakeOverResponse
 ```
 
 Take over an app-managed item: Crossly acts on the marketplace itself (needs your own connection).
@@ -625,9 +642,10 @@ $apiInstance = new Crossly\Api\AppManagedListingsApi(
 );
 $id = 'id_example'; // string
 $platform = 'platform_example'; // string
+$create_order_take_over_request = new \Crossly\Model\Order\CreateOrderTakeOverRequest(); // \Crossly\Model\Order\CreateOrderTakeOverRequest
 
 try {
-    $result = $apiInstance->createListingPlatformTakeOver($id, $platform);
+    $result = $apiInstance->createListingPlatformTakeOver($id, $platform, $create_order_take_over_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppManagedListingsApi->createListingPlatformTakeOver: ', $e->getMessage(), PHP_EOL;
@@ -640,6 +658,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
  **platform** | **string**|  |
+ **create_order_take_over_request** | **\Crossly\Model\Order\CreateOrderTakeOverRequest**|  | [optional]
 
 ### Return type
 
@@ -651,7 +670,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -717,7 +736,7 @@ Name | Type | Description  | Notes
 ## `createOrderEvent()`
 
 ```php
-createOrderEvent(): \Crossly\Model\Order\CreateOrderEventResponse
+createOrderEvent($create_order_event_request): \Crossly\Model\Order\CreateOrderEventResponse
 ```
 
 Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
@@ -739,9 +758,10 @@ $apiInstance = new Crossly\Api\AppManagedListingsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_order_event_request = new \Crossly\Model\Order\CreateOrderEventRequest(); // \Crossly\Model\Order\CreateOrderEventRequest
 
 try {
-    $result = $apiInstance->createOrderEvent();
+    $result = $apiInstance->createOrderEvent($create_order_event_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppManagedListingsApi->createOrderEvent: ', $e->getMessage(), PHP_EOL;
@@ -750,7 +770,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_order_event_request** | **\Crossly\Model\Order\CreateOrderEventRequest**|  |
 
 ### Return type
 
@@ -762,7 +784,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -771,7 +793,7 @@ This endpoint does not need any parameter.
 ## `createOrderTakeOver()`
 
 ```php
-createOrderTakeOver($id): \Crossly\Model\Order\CreateOrderTakeOverResponse
+createOrderTakeOver($id, $create_order_take_over_request): \Crossly\Model\Order\CreateOrderTakeOverResponse
 ```
 
 Take over the app-managed item behind an order; its actions then go through your own connection.
@@ -794,9 +816,10 @@ $apiInstance = new Crossly\Api\AppManagedListingsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_order_take_over_request = new \Crossly\Model\Order\CreateOrderTakeOverRequest(); // \Crossly\Model\Order\CreateOrderTakeOverRequest
 
 try {
-    $result = $apiInstance->createOrderTakeOver($id);
+    $result = $apiInstance->createOrderTakeOver($id, $create_order_take_over_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AppManagedListingsApi->createOrderTakeOver: ', $e->getMessage(), PHP_EOL;
@@ -808,6 +831,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_order_take_over_request** | **\Crossly\Model\Order\CreateOrderTakeOverRequest**|  | [optional]
 
 ### Return type
 
@@ -819,7 +843,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

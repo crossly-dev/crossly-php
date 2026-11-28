@@ -213,9 +213,9 @@ class ListVaultMarketOptionRfqItem implements ModelInterface, ArrayAccess, \Json
         return self::$openAPIModelName;
     }
 
+    const STATUS_EXPIRED = 'expired';
     const STATUS_CANCELLED = 'cancelled';
     const STATUS_OPEN = 'open';
-    const STATUS_EXPIRED = 'expired';
     const STATUS_FILLED = 'filled';
     const SIDE_BUY = 'buy';
     const SIDE_SELL = 'sell';
@@ -228,9 +228,9 @@ class ListVaultMarketOptionRfqItem implements ModelInterface, ArrayAccess, \Json
     public function getStatusAllowableValues()
     {
         return [
+            self::STATUS_EXPIRED,
             self::STATUS_CANCELLED,
             self::STATUS_OPEN,
-            self::STATUS_EXPIRED,
             self::STATUS_FILLED,
         ];
     }

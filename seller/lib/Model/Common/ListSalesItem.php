@@ -64,14 +64,15 @@ class ListSalesItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'string',
         'user_id' => 'string',
         'platform' => 'string',
+        'currency' => 'string',
+        'storefront_id' => 'string',
+        'variant_id' => 'string',
         'net_profit' => 'string',
         'shipping_cost' => 'string',
         'shipping_charged' => 'string',
         'inventory_item_id' => 'string',
-        'currency' => 'string',
         'listing_id' => 'string',
         'platform_listing_id' => 'string',
-        'storefront_id' => 'string',
         'platform_order_id' => 'string',
         'cost_of_goods' => 'string',
         'cancelled_at' => '\DateTime',
@@ -86,8 +87,7 @@ class ListSalesItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'documents' => '\Crossly\Model\Common\ListSalesItemDocuments[]',
         'refunded_amount' => 'string',
         'details_pending' => 'bool',
-        'variant_sku' => 'string',
-        'variant_id' => 'string'
+        'variant_sku' => 'string'
     ];
 
     /**
@@ -102,14 +102,15 @@ class ListSalesItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => null,
         'user_id' => null,
         'platform' => null,
+        'currency' => null,
+        'storefront_id' => null,
+        'variant_id' => null,
         'net_profit' => null,
         'shipping_cost' => null,
         'shipping_charged' => null,
         'inventory_item_id' => null,
-        'currency' => null,
         'listing_id' => null,
         'platform_listing_id' => null,
-        'storefront_id' => null,
         'platform_order_id' => null,
         'cost_of_goods' => null,
         'cancelled_at' => 'date-time',
@@ -124,8 +125,7 @@ class ListSalesItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'documents' => null,
         'refunded_amount' => null,
         'details_pending' => null,
-        'variant_sku' => null,
-        'variant_id' => null
+        'variant_sku' => null
     ];
 
     /**
@@ -159,14 +159,15 @@ class ListSalesItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'id',
         'user_id' => 'userId',
         'platform' => 'platform',
+        'currency' => 'currency',
+        'storefront_id' => 'storefrontId',
+        'variant_id' => 'variantId',
         'net_profit' => 'netProfit',
         'shipping_cost' => 'shippingCost',
         'shipping_charged' => 'shippingCharged',
         'inventory_item_id' => 'inventoryItemId',
-        'currency' => 'currency',
         'listing_id' => 'listingId',
         'platform_listing_id' => 'platformListingId',
-        'storefront_id' => 'storefrontId',
         'platform_order_id' => 'platformOrderId',
         'cost_of_goods' => 'costOfGoods',
         'cancelled_at' => 'cancelledAt',
@@ -181,8 +182,7 @@ class ListSalesItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'documents' => 'documents',
         'refunded_amount' => 'refundedAmount',
         'details_pending' => 'detailsPending',
-        'variant_sku' => 'variantSku',
-        'variant_id' => 'variantId'
+        'variant_sku' => 'variantSku'
     ];
 
     /**
@@ -195,14 +195,15 @@ class ListSalesItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'setId',
         'user_id' => 'setUserId',
         'platform' => 'setPlatform',
+        'currency' => 'setCurrency',
+        'storefront_id' => 'setStorefrontId',
+        'variant_id' => 'setVariantId',
         'net_profit' => 'setNetProfit',
         'shipping_cost' => 'setShippingCost',
         'shipping_charged' => 'setShippingCharged',
         'inventory_item_id' => 'setInventoryItemId',
-        'currency' => 'setCurrency',
         'listing_id' => 'setListingId',
         'platform_listing_id' => 'setPlatformListingId',
-        'storefront_id' => 'setStorefrontId',
         'platform_order_id' => 'setPlatformOrderId',
         'cost_of_goods' => 'setCostOfGoods',
         'cancelled_at' => 'setCancelledAt',
@@ -217,8 +218,7 @@ class ListSalesItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'documents' => 'setDocuments',
         'refunded_amount' => 'setRefundedAmount',
         'details_pending' => 'setDetailsPending',
-        'variant_sku' => 'setVariantSku',
-        'variant_id' => 'setVariantId'
+        'variant_sku' => 'setVariantSku'
     ];
 
     /**
@@ -231,14 +231,15 @@ class ListSalesItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'getId',
         'user_id' => 'getUserId',
         'platform' => 'getPlatform',
+        'currency' => 'getCurrency',
+        'storefront_id' => 'getStorefrontId',
+        'variant_id' => 'getVariantId',
         'net_profit' => 'getNetProfit',
         'shipping_cost' => 'getShippingCost',
         'shipping_charged' => 'getShippingCharged',
         'inventory_item_id' => 'getInventoryItemId',
-        'currency' => 'getCurrency',
         'listing_id' => 'getListingId',
         'platform_listing_id' => 'getPlatformListingId',
-        'storefront_id' => 'getStorefrontId',
         'platform_order_id' => 'getPlatformOrderId',
         'cost_of_goods' => 'getCostOfGoods',
         'cancelled_at' => 'getCancelledAt',
@@ -253,8 +254,7 @@ class ListSalesItem implements ModelInterface, ArrayAccess, \JsonSerializable
         'documents' => 'getDocuments',
         'refunded_amount' => 'getRefundedAmount',
         'details_pending' => 'getDetailsPending',
-        'variant_sku' => 'getVariantSku',
-        'variant_id' => 'getVariantId'
+        'variant_sku' => 'getVariantSku'
     ];
 
     /**
@@ -318,14 +318,15 @@ class ListSalesItem implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->container['id'] = $data['id'] ?? null;
         $this->container['user_id'] = $data['user_id'] ?? null;
         $this->container['platform'] = $data['platform'] ?? null;
+        $this->container['currency'] = $data['currency'] ?? null;
+        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
+        $this->container['variant_id'] = $data['variant_id'] ?? null;
         $this->container['net_profit'] = $data['net_profit'] ?? null;
         $this->container['shipping_cost'] = $data['shipping_cost'] ?? null;
         $this->container['shipping_charged'] = $data['shipping_charged'] ?? null;
         $this->container['inventory_item_id'] = $data['inventory_item_id'] ?? null;
-        $this->container['currency'] = $data['currency'] ?? null;
         $this->container['listing_id'] = $data['listing_id'] ?? null;
         $this->container['platform_listing_id'] = $data['platform_listing_id'] ?? null;
-        $this->container['storefront_id'] = $data['storefront_id'] ?? null;
         $this->container['platform_order_id'] = $data['platform_order_id'] ?? null;
         $this->container['cost_of_goods'] = $data['cost_of_goods'] ?? null;
         $this->container['cancelled_at'] = $data['cancelled_at'] ?? null;
@@ -341,7 +342,6 @@ class ListSalesItem implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->container['refunded_amount'] = $data['refunded_amount'] ?? null;
         $this->container['details_pending'] = $data['details_pending'] ?? null;
         $this->container['variant_sku'] = $data['variant_sku'] ?? null;
-        $this->container['variant_id'] = $data['variant_id'] ?? null;
     }
 
     /**
@@ -483,6 +483,78 @@ class ListSalesItem implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets currency
+     *
+     * @return string|null
+     */
+    public function getCurrency()
+    {
+        return $this->container['currency'];
+    }
+
+    /**
+     * Sets currency
+     *
+     * @param string|null $currency currency
+     *
+     * @return self
+     */
+    public function setCurrency($currency)
+    {
+        $this->container['currency'] = $currency;
+
+        return $this;
+    }
+
+    /**
+     * Gets storefront_id
+     *
+     * @return string|null
+     */
+    public function getStorefrontId()
+    {
+        return $this->container['storefront_id'];
+    }
+
+    /**
+     * Sets storefront_id
+     *
+     * @param string|null $storefront_id storefront_id
+     *
+     * @return self
+     */
+    public function setStorefrontId($storefront_id)
+    {
+        $this->container['storefront_id'] = $storefront_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets variant_id
+     *
+     * @return string|null
+     */
+    public function getVariantId()
+    {
+        return $this->container['variant_id'];
+    }
+
+    /**
+     * Sets variant_id
+     *
+     * @param string|null $variant_id variant_id
+     *
+     * @return self
+     */
+    public function setVariantId($variant_id)
+    {
+        $this->container['variant_id'] = $variant_id;
+
+        return $this;
+    }
+
+    /**
      * Gets net_profit
      *
      * @return string|null
@@ -579,30 +651,6 @@ class ListSalesItem implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets currency
-     *
-     * @return string|null
-     */
-    public function getCurrency()
-    {
-        return $this->container['currency'];
-    }
-
-    /**
-     * Sets currency
-     *
-     * @param string|null $currency currency
-     *
-     * @return self
-     */
-    public function setCurrency($currency)
-    {
-        $this->container['currency'] = $currency;
-
-        return $this;
-    }
-
-    /**
      * Gets listing_id
      *
      * @return string|null
@@ -646,30 +694,6 @@ class ListSalesItem implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setPlatformListingId($platform_listing_id)
     {
         $this->container['platform_listing_id'] = $platform_listing_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets storefront_id
-     *
-     * @return string|null
-     */
-    public function getStorefrontId()
-    {
-        return $this->container['storefront_id'];
-    }
-
-    /**
-     * Sets storefront_id
-     *
-     * @param string|null $storefront_id storefront_id
-     *
-     * @return self
-     */
-    public function setStorefrontId($storefront_id)
-    {
-        $this->container['storefront_id'] = $storefront_id;
 
         return $this;
     }
@@ -1030,30 +1054,6 @@ class ListSalesItem implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setVariantSku($variant_sku)
     {
         $this->container['variant_sku'] = $variant_sku;
-
-        return $this;
-    }
-
-    /**
-     * Gets variant_id
-     *
-     * @return string|null
-     */
-    public function getVariantId()
-    {
-        return $this->container['variant_id'];
-    }
-
-    /**
-     * Sets variant_id
-     *
-     * @param string|null $variant_id variant_id
-     *
-     * @return self
-     */
-    public function setVariantId($variant_id)
-    {
-        $this->container['variant_id'] = $variant_id;
 
         return $this;
     }

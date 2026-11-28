@@ -120,14 +120,15 @@ class ImportsApi
      *
      * Start a bulk-import job for an existing platform connection.
      *
+     * @param  \Crossly\Model\Imports\CreateImportRequest $create_import_request create_import_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Imports\CreateImportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createImport()
+    public function createImport($create_import_request)
     {
-        list($response) = $this->createImportWithHttpInfo();
+        list($response) = $this->createImportWithHttpInfo($create_import_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class ImportsApi
      *
      * Start a bulk-import job for an existing platform connection.
      *
+     * @param  \Crossly\Model\Imports\CreateImportRequest $create_import_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Imports\CreateImportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createImportWithHttpInfo()
+    public function createImportWithHttpInfo($create_import_request)
     {
-        $request = $this->createImportRequest();
+        $request = $this->createImportRequest($create_import_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class ImportsApi
      *
      * Start a bulk-import job for an existing platform connection.
      *
+     * @param  \Crossly\Model\Imports\CreateImportRequest $create_import_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createImportAsync()
+    public function createImportAsync($create_import_request)
     {
-        return $this->createImportAsyncWithHttpInfo()
+        return $this->createImportAsyncWithHttpInfo($create_import_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class ImportsApi
      *
      * Start a bulk-import job for an existing platform connection.
      *
+     * @param  \Crossly\Model\Imports\CreateImportRequest $create_import_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createImportAsyncWithHttpInfo()
+    public function createImportAsyncWithHttpInfo($create_import_request)
     {
         $returnType = '\Crossly\Model\Imports\CreateImportResponse';
-        $request = $this->createImportRequest();
+        $request = $this->createImportRequest($create_import_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class ImportsApi
     /**
      * Create request for operation 'createImport'
      *
+     * @param  \Crossly\Model\Imports\CreateImportRequest $create_import_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createImportRequest()
+    public function createImportRequest($create_import_request)
     {
+        // verify the required parameter 'create_import_request' is set
+        if ($create_import_request === null || (is_array($create_import_request) && count($create_import_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_import_request when calling createImport'
+            );
+        }
 
         $resourcePath = '/v1/imports';
         $formParams = [];
@@ -437,12 +448,18 @@ class ImportsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_import_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_import_request));
+            } else {
+                $httpBody = $create_import_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

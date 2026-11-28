@@ -120,14 +120,15 @@ class CBXApi
      *
      * Record cashback a user earned, in cents.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAccrualRequest $create_cbx_accrual_request create_cbx_accrual_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxAccrualResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxAccrual()
+    public function createCbxAccrual($create_cbx_accrual_request)
     {
-        list($response) = $this->createCbxAccrualWithHttpInfo();
+        list($response) = $this->createCbxAccrualWithHttpInfo($create_cbx_accrual_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class CBXApi
      *
      * Record cashback a user earned, in cents.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAccrualRequest $create_cbx_accrual_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxAccrualResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxAccrualWithHttpInfo()
+    public function createCbxAccrualWithHttpInfo($create_cbx_accrual_request)
     {
-        $request = $this->createCbxAccrualRequest();
+        $request = $this->createCbxAccrualRequest($create_cbx_accrual_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class CBXApi
      *
      * Record cashback a user earned, in cents.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAccrualRequest $create_cbx_accrual_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxAccrualAsync()
+    public function createCbxAccrualAsync($create_cbx_accrual_request)
     {
-        return $this->createCbxAccrualAsyncWithHttpInfo()
+        return $this->createCbxAccrualAsyncWithHttpInfo($create_cbx_accrual_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class CBXApi
      *
      * Record cashback a user earned, in cents.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAccrualRequest $create_cbx_accrual_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxAccrualAsyncWithHttpInfo()
+    public function createCbxAccrualAsyncWithHttpInfo($create_cbx_accrual_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxAccrualResponse';
-        $request = $this->createCbxAccrualRequest();
+        $request = $this->createCbxAccrualRequest($create_cbx_accrual_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxAccrual'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAccrualRequest $create_cbx_accrual_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxAccrualRequest()
+    public function createCbxAccrualRequest($create_cbx_accrual_request)
     {
+        // verify the required parameter 'create_cbx_accrual_request' is set
+        if ($create_cbx_accrual_request === null || (is_array($create_cbx_accrual_request) && count($create_cbx_accrual_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_accrual_request when calling createCbxAccrual'
+            );
+        }
 
         $resourcePath = '/v1/cbx/accruals';
         $formParams = [];
@@ -437,12 +448,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_accrual_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_accrual_request));
+            } else {
+                $httpBody = $create_cbx_accrual_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -496,14 +513,15 @@ class CBXApi
      *
      * Accrue cashback for an order at the resolved rate.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAccrualPurchaseRequest $create_cbx_accrual_purchase_request create_cbx_accrual_purchase_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxAccrualPurchaseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxAccrualPurchase()
+    public function createCbxAccrualPurchase($create_cbx_accrual_purchase_request)
     {
-        list($response) = $this->createCbxAccrualPurchaseWithHttpInfo();
+        list($response) = $this->createCbxAccrualPurchaseWithHttpInfo($create_cbx_accrual_purchase_request);
         return $response;
     }
 
@@ -512,14 +530,15 @@ class CBXApi
      *
      * Accrue cashback for an order at the resolved rate.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAccrualPurchaseRequest $create_cbx_accrual_purchase_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxAccrualPurchaseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxAccrualPurchaseWithHttpInfo()
+    public function createCbxAccrualPurchaseWithHttpInfo($create_cbx_accrual_purchase_request)
     {
-        $request = $this->createCbxAccrualPurchaseRequest();
+        $request = $this->createCbxAccrualPurchaseRequest($create_cbx_accrual_purchase_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -724,13 +743,14 @@ class CBXApi
      *
      * Accrue cashback for an order at the resolved rate.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAccrualPurchaseRequest $create_cbx_accrual_purchase_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxAccrualPurchaseAsync()
+    public function createCbxAccrualPurchaseAsync($create_cbx_accrual_purchase_request)
     {
-        return $this->createCbxAccrualPurchaseAsyncWithHttpInfo()
+        return $this->createCbxAccrualPurchaseAsyncWithHttpInfo($create_cbx_accrual_purchase_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -743,14 +763,15 @@ class CBXApi
      *
      * Accrue cashback for an order at the resolved rate.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAccrualPurchaseRequest $create_cbx_accrual_purchase_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxAccrualPurchaseAsyncWithHttpInfo()
+    public function createCbxAccrualPurchaseAsyncWithHttpInfo($create_cbx_accrual_purchase_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxAccrualPurchaseResponse';
-        $request = $this->createCbxAccrualPurchaseRequest();
+        $request = $this->createCbxAccrualPurchaseRequest($create_cbx_accrual_purchase_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -788,12 +809,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxAccrualPurchase'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAccrualPurchaseRequest $create_cbx_accrual_purchase_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxAccrualPurchaseRequest()
+    public function createCbxAccrualPurchaseRequest($create_cbx_accrual_purchase_request)
     {
+        // verify the required parameter 'create_cbx_accrual_purchase_request' is set
+        if ($create_cbx_accrual_purchase_request === null || (is_array($create_cbx_accrual_purchase_request) && count($create_cbx_accrual_purchase_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_accrual_purchase_request when calling createCbxAccrualPurchase'
+            );
+        }
 
         $resourcePath = '/v1/cbx/accruals/purchase';
         $formParams = [];
@@ -813,12 +841,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_accrual_purchase_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_accrual_purchase_request));
+            } else {
+                $httpBody = $create_cbx_accrual_purchase_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -873,14 +907,15 @@ class CBXApi
      * Claw back a pending accrual — a refund, a cancellation, fraud.
      *
      * @param  string $accrual_id accrual_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request reason_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxSpendReverseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxAccrualReverse($accrual_id)
+    public function createCbxAccrualReverse($accrual_id, $reason_request)
     {
-        list($response) = $this->createCbxAccrualReverseWithHttpInfo($accrual_id);
+        list($response) = $this->createCbxAccrualReverseWithHttpInfo($accrual_id, $reason_request);
         return $response;
     }
 
@@ -890,14 +925,15 @@ class CBXApi
      * Claw back a pending accrual — a refund, a cancellation, fraud.
      *
      * @param  string $accrual_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxSpendReverseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxAccrualReverseWithHttpInfo($accrual_id)
+    public function createCbxAccrualReverseWithHttpInfo($accrual_id, $reason_request)
     {
-        $request = $this->createCbxAccrualReverseRequest($accrual_id);
+        $request = $this->createCbxAccrualReverseRequest($accrual_id, $reason_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1103,13 +1139,14 @@ class CBXApi
      * Claw back a pending accrual — a refund, a cancellation, fraud.
      *
      * @param  string $accrual_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxAccrualReverseAsync($accrual_id)
+    public function createCbxAccrualReverseAsync($accrual_id, $reason_request)
     {
-        return $this->createCbxAccrualReverseAsyncWithHttpInfo($accrual_id)
+        return $this->createCbxAccrualReverseAsyncWithHttpInfo($accrual_id, $reason_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1123,14 +1160,15 @@ class CBXApi
      * Claw back a pending accrual — a refund, a cancellation, fraud.
      *
      * @param  string $accrual_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxAccrualReverseAsyncWithHttpInfo($accrual_id)
+    public function createCbxAccrualReverseAsyncWithHttpInfo($accrual_id, $reason_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxSpendReverseResponse';
-        $request = $this->createCbxAccrualReverseRequest($accrual_id);
+        $request = $this->createCbxAccrualReverseRequest($accrual_id, $reason_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1169,16 +1207,23 @@ class CBXApi
      * Create request for operation 'createCbxAccrualReverse'
      *
      * @param  string $accrual_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxAccrualReverseRequest($accrual_id)
+    public function createCbxAccrualReverseRequest($accrual_id, $reason_request)
     {
         // verify the required parameter 'accrual_id' is set
         if ($accrual_id === null || (is_array($accrual_id) && count($accrual_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $accrual_id when calling createCbxAccrualReverse'
+            );
+        }
+        // verify the required parameter 'reason_request' is set
+        if ($reason_request === null || (is_array($reason_request) && count($reason_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $reason_request when calling createCbxAccrualReverse'
             );
         }
 
@@ -1208,12 +1253,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($reason_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($reason_request));
+            } else {
+                $httpBody = $reason_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1267,14 +1318,15 @@ class CBXApi
      *
      * Claim ad credit against a CBX transfer you sent.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAdCreditPurchaseRequest $create_cbx_ad_credit_purchase_request create_cbx_ad_credit_purchase_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxAdCreditPurchaseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxAdCreditPurchase()
+    public function createCbxAdCreditPurchase($create_cbx_ad_credit_purchase_request)
     {
-        list($response) = $this->createCbxAdCreditPurchaseWithHttpInfo();
+        list($response) = $this->createCbxAdCreditPurchaseWithHttpInfo($create_cbx_ad_credit_purchase_request);
         return $response;
     }
 
@@ -1283,14 +1335,15 @@ class CBXApi
      *
      * Claim ad credit against a CBX transfer you sent.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAdCreditPurchaseRequest $create_cbx_ad_credit_purchase_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxAdCreditPurchaseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxAdCreditPurchaseWithHttpInfo()
+    public function createCbxAdCreditPurchaseWithHttpInfo($create_cbx_ad_credit_purchase_request)
     {
-        $request = $this->createCbxAdCreditPurchaseRequest();
+        $request = $this->createCbxAdCreditPurchaseRequest($create_cbx_ad_credit_purchase_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1495,13 +1548,14 @@ class CBXApi
      *
      * Claim ad credit against a CBX transfer you sent.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAdCreditPurchaseRequest $create_cbx_ad_credit_purchase_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxAdCreditPurchaseAsync()
+    public function createCbxAdCreditPurchaseAsync($create_cbx_ad_credit_purchase_request)
     {
-        return $this->createCbxAdCreditPurchaseAsyncWithHttpInfo()
+        return $this->createCbxAdCreditPurchaseAsyncWithHttpInfo($create_cbx_ad_credit_purchase_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1514,14 +1568,15 @@ class CBXApi
      *
      * Claim ad credit against a CBX transfer you sent.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAdCreditPurchaseRequest $create_cbx_ad_credit_purchase_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxAdCreditPurchaseAsyncWithHttpInfo()
+    public function createCbxAdCreditPurchaseAsyncWithHttpInfo($create_cbx_ad_credit_purchase_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxAdCreditPurchaseResponse';
-        $request = $this->createCbxAdCreditPurchaseRequest();
+        $request = $this->createCbxAdCreditPurchaseRequest($create_cbx_ad_credit_purchase_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1559,12 +1614,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxAdCreditPurchase'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAdCreditPurchaseRequest $create_cbx_ad_credit_purchase_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxAdCreditPurchaseRequest()
+    public function createCbxAdCreditPurchaseRequest($create_cbx_ad_credit_purchase_request)
     {
+        // verify the required parameter 'create_cbx_ad_credit_purchase_request' is set
+        if ($create_cbx_ad_credit_purchase_request === null || (is_array($create_cbx_ad_credit_purchase_request) && count($create_cbx_ad_credit_purchase_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_ad_credit_purchase_request when calling createCbxAdCreditPurchase'
+            );
+        }
 
         $resourcePath = '/v1/cbx/ad-credit/purchase';
         $formParams = [];
@@ -1584,12 +1646,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_ad_credit_purchase_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_ad_credit_purchase_request));
+            } else {
+                $httpBody = $create_cbx_ad_credit_purchase_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1643,14 +1711,15 @@ class CBXApi
      *
      * What a given number of tokens buys in ad credit.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectStakeRequest $create_cbx_subject_stake_request create_cbx_subject_stake_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxAdCreditQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxAdCreditQuote()
+    public function createCbxAdCreditQuote($create_cbx_subject_stake_request)
     {
-        list($response) = $this->createCbxAdCreditQuoteWithHttpInfo();
+        list($response) = $this->createCbxAdCreditQuoteWithHttpInfo($create_cbx_subject_stake_request);
         return $response;
     }
 
@@ -1659,14 +1728,15 @@ class CBXApi
      *
      * What a given number of tokens buys in ad credit.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectStakeRequest $create_cbx_subject_stake_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxAdCreditQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxAdCreditQuoteWithHttpInfo()
+    public function createCbxAdCreditQuoteWithHttpInfo($create_cbx_subject_stake_request)
     {
-        $request = $this->createCbxAdCreditQuoteRequest();
+        $request = $this->createCbxAdCreditQuoteRequest($create_cbx_subject_stake_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1871,13 +1941,14 @@ class CBXApi
      *
      * What a given number of tokens buys in ad credit.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectStakeRequest $create_cbx_subject_stake_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxAdCreditQuoteAsync()
+    public function createCbxAdCreditQuoteAsync($create_cbx_subject_stake_request)
     {
-        return $this->createCbxAdCreditQuoteAsyncWithHttpInfo()
+        return $this->createCbxAdCreditQuoteAsyncWithHttpInfo($create_cbx_subject_stake_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1890,14 +1961,15 @@ class CBXApi
      *
      * What a given number of tokens buys in ad credit.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectStakeRequest $create_cbx_subject_stake_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxAdCreditQuoteAsyncWithHttpInfo()
+    public function createCbxAdCreditQuoteAsyncWithHttpInfo($create_cbx_subject_stake_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxAdCreditQuoteResponse';
-        $request = $this->createCbxAdCreditQuoteRequest();
+        $request = $this->createCbxAdCreditQuoteRequest($create_cbx_subject_stake_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1935,12 +2007,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxAdCreditQuote'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectStakeRequest $create_cbx_subject_stake_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxAdCreditQuoteRequest()
+    public function createCbxAdCreditQuoteRequest($create_cbx_subject_stake_request)
     {
+        // verify the required parameter 'create_cbx_subject_stake_request' is set
+        if ($create_cbx_subject_stake_request === null || (is_array($create_cbx_subject_stake_request) && count($create_cbx_subject_stake_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_subject_stake_request when calling createCbxAdCreditQuote'
+            );
+        }
 
         $resourcePath = '/v1/cbx/ad-credit/quote';
         $formParams = [];
@@ -1960,12 +2039,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_subject_stake_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_subject_stake_request));
+            } else {
+                $httpBody = $create_cbx_subject_stake_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2019,14 +2104,15 @@ class CBXApi
      *
      * Consume credit for a billing period.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAdCreditSpendRequest $create_cbx_ad_credit_spend_request create_cbx_ad_credit_spend_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxAdCreditSpendResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxAdCreditSpend()
+    public function createCbxAdCreditSpend($create_cbx_ad_credit_spend_request)
     {
-        list($response) = $this->createCbxAdCreditSpendWithHttpInfo();
+        list($response) = $this->createCbxAdCreditSpendWithHttpInfo($create_cbx_ad_credit_spend_request);
         return $response;
     }
 
@@ -2035,14 +2121,15 @@ class CBXApi
      *
      * Consume credit for a billing period.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAdCreditSpendRequest $create_cbx_ad_credit_spend_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxAdCreditSpendResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxAdCreditSpendWithHttpInfo()
+    public function createCbxAdCreditSpendWithHttpInfo($create_cbx_ad_credit_spend_request)
     {
-        $request = $this->createCbxAdCreditSpendRequest();
+        $request = $this->createCbxAdCreditSpendRequest($create_cbx_ad_credit_spend_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2247,13 +2334,14 @@ class CBXApi
      *
      * Consume credit for a billing period.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAdCreditSpendRequest $create_cbx_ad_credit_spend_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxAdCreditSpendAsync()
+    public function createCbxAdCreditSpendAsync($create_cbx_ad_credit_spend_request)
     {
-        return $this->createCbxAdCreditSpendAsyncWithHttpInfo()
+        return $this->createCbxAdCreditSpendAsyncWithHttpInfo($create_cbx_ad_credit_spend_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2266,14 +2354,15 @@ class CBXApi
      *
      * Consume credit for a billing period.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAdCreditSpendRequest $create_cbx_ad_credit_spend_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxAdCreditSpendAsyncWithHttpInfo()
+    public function createCbxAdCreditSpendAsyncWithHttpInfo($create_cbx_ad_credit_spend_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxAdCreditSpendResponse';
-        $request = $this->createCbxAdCreditSpendRequest();
+        $request = $this->createCbxAdCreditSpendRequest($create_cbx_ad_credit_spend_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2311,12 +2400,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxAdCreditSpend'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxAdCreditSpendRequest $create_cbx_ad_credit_spend_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxAdCreditSpendRequest()
+    public function createCbxAdCreditSpendRequest($create_cbx_ad_credit_spend_request)
     {
+        // verify the required parameter 'create_cbx_ad_credit_spend_request' is set
+        if ($create_cbx_ad_credit_spend_request === null || (is_array($create_cbx_ad_credit_spend_request) && count($create_cbx_ad_credit_spend_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_ad_credit_spend_request when calling createCbxAdCreditSpend'
+            );
+        }
 
         $resourcePath = '/v1/cbx/ad-credit/spend';
         $formParams = [];
@@ -2336,12 +2432,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_ad_credit_spend_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_ad_credit_spend_request));
+            } else {
+                $httpBody = $create_cbx_ad_credit_spend_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2395,14 +2497,15 @@ class CBXApi
      *
      * Fund elevated cashback on matching items.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxBoostRequest $create_cbx_boost_request create_cbx_boost_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxBoostResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxBoost()
+    public function createCbxBoost($create_cbx_boost_request)
     {
-        list($response) = $this->createCbxBoostWithHttpInfo();
+        list($response) = $this->createCbxBoostWithHttpInfo($create_cbx_boost_request);
         return $response;
     }
 
@@ -2411,14 +2514,15 @@ class CBXApi
      *
      * Fund elevated cashback on matching items.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxBoostRequest $create_cbx_boost_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxBoostResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxBoostWithHttpInfo()
+    public function createCbxBoostWithHttpInfo($create_cbx_boost_request)
     {
-        $request = $this->createCbxBoostRequest();
+        $request = $this->createCbxBoostRequest($create_cbx_boost_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2623,13 +2727,14 @@ class CBXApi
      *
      * Fund elevated cashback on matching items.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxBoostRequest $create_cbx_boost_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxBoostAsync()
+    public function createCbxBoostAsync($create_cbx_boost_request)
     {
-        return $this->createCbxBoostAsyncWithHttpInfo()
+        return $this->createCbxBoostAsyncWithHttpInfo($create_cbx_boost_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2642,14 +2747,15 @@ class CBXApi
      *
      * Fund elevated cashback on matching items.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxBoostRequest $create_cbx_boost_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxBoostAsyncWithHttpInfo()
+    public function createCbxBoostAsyncWithHttpInfo($create_cbx_boost_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxBoostResponse';
-        $request = $this->createCbxBoostRequest();
+        $request = $this->createCbxBoostRequest($create_cbx_boost_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2687,12 +2793,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxBoost'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxBoostRequest $create_cbx_boost_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxBoostRequest()
+    public function createCbxBoostRequest($create_cbx_boost_request)
     {
+        // verify the required parameter 'create_cbx_boost_request' is set
+        if ($create_cbx_boost_request === null || (is_array($create_cbx_boost_request) && count($create_cbx_boost_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_boost_request when calling createCbxBoost'
+            );
+        }
 
         $resourcePath = '/v1/cbx/boosts';
         $formParams = [];
@@ -2712,12 +2825,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_boost_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_boost_request));
+            } else {
+                $httpBody = $create_cbx_boost_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3166,14 +3285,15 @@ class CBXApi
      *
      * Create a campaign in draft.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCampaignRequest $create_cbx_campaign_request create_cbx_campaign_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxCampaignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxCampaign()
+    public function createCbxCampaign($create_cbx_campaign_request)
     {
-        list($response) = $this->createCbxCampaignWithHttpInfo();
+        list($response) = $this->createCbxCampaignWithHttpInfo($create_cbx_campaign_request);
         return $response;
     }
 
@@ -3182,14 +3302,15 @@ class CBXApi
      *
      * Create a campaign in draft.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCampaignRequest $create_cbx_campaign_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxCampaignResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxCampaignWithHttpInfo()
+    public function createCbxCampaignWithHttpInfo($create_cbx_campaign_request)
     {
-        $request = $this->createCbxCampaignRequest();
+        $request = $this->createCbxCampaignRequest($create_cbx_campaign_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3394,13 +3515,14 @@ class CBXApi
      *
      * Create a campaign in draft.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCampaignRequest $create_cbx_campaign_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxCampaignAsync()
+    public function createCbxCampaignAsync($create_cbx_campaign_request)
     {
-        return $this->createCbxCampaignAsyncWithHttpInfo()
+        return $this->createCbxCampaignAsyncWithHttpInfo($create_cbx_campaign_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3413,14 +3535,15 @@ class CBXApi
      *
      * Create a campaign in draft.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCampaignRequest $create_cbx_campaign_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxCampaignAsyncWithHttpInfo()
+    public function createCbxCampaignAsyncWithHttpInfo($create_cbx_campaign_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxCampaignResponse';
-        $request = $this->createCbxCampaignRequest();
+        $request = $this->createCbxCampaignRequest($create_cbx_campaign_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3458,12 +3581,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxCampaign'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCampaignRequest $create_cbx_campaign_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxCampaignRequest()
+    public function createCbxCampaignRequest($create_cbx_campaign_request)
     {
+        // verify the required parameter 'create_cbx_campaign_request' is set
+        if ($create_cbx_campaign_request === null || (is_array($create_cbx_campaign_request) && count($create_cbx_campaign_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_campaign_request when calling createCbxCampaign'
+            );
+        }
 
         $resourcePath = '/v1/cbx/campaigns';
         $formParams = [];
@@ -3483,12 +3613,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_campaign_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_campaign_request));
+            } else {
+                $httpBody = $create_cbx_campaign_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3938,14 +4074,15 @@ class CBXApi
      * Pay an approved campaign.
      *
      * @param  string $campaign_id campaign_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxCampaignExecuteByCampaignIdRequest $create_cbx_campaign_execute_by_campaign_id_request create_cbx_campaign_execute_by_campaign_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxCampaignExecuteByCampaignIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxCampaignExecuteByCampaignId($campaign_id)
+    public function createCbxCampaignExecuteByCampaignId($campaign_id, $create_cbx_campaign_execute_by_campaign_id_request)
     {
-        list($response) = $this->createCbxCampaignExecuteByCampaignIdWithHttpInfo($campaign_id);
+        list($response) = $this->createCbxCampaignExecuteByCampaignIdWithHttpInfo($campaign_id, $create_cbx_campaign_execute_by_campaign_id_request);
         return $response;
     }
 
@@ -3955,14 +4092,15 @@ class CBXApi
      * Pay an approved campaign.
      *
      * @param  string $campaign_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxCampaignExecuteByCampaignIdRequest $create_cbx_campaign_execute_by_campaign_id_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxCampaignExecuteByCampaignIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxCampaignExecuteByCampaignIdWithHttpInfo($campaign_id)
+    public function createCbxCampaignExecuteByCampaignIdWithHttpInfo($campaign_id, $create_cbx_campaign_execute_by_campaign_id_request)
     {
-        $request = $this->createCbxCampaignExecuteByCampaignIdRequest($campaign_id);
+        $request = $this->createCbxCampaignExecuteByCampaignIdRequest($campaign_id, $create_cbx_campaign_execute_by_campaign_id_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4168,13 +4306,14 @@ class CBXApi
      * Pay an approved campaign.
      *
      * @param  string $campaign_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxCampaignExecuteByCampaignIdRequest $create_cbx_campaign_execute_by_campaign_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxCampaignExecuteByCampaignIdAsync($campaign_id)
+    public function createCbxCampaignExecuteByCampaignIdAsync($campaign_id, $create_cbx_campaign_execute_by_campaign_id_request)
     {
-        return $this->createCbxCampaignExecuteByCampaignIdAsyncWithHttpInfo($campaign_id)
+        return $this->createCbxCampaignExecuteByCampaignIdAsyncWithHttpInfo($campaign_id, $create_cbx_campaign_execute_by_campaign_id_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4188,14 +4327,15 @@ class CBXApi
      * Pay an approved campaign.
      *
      * @param  string $campaign_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxCampaignExecuteByCampaignIdRequest $create_cbx_campaign_execute_by_campaign_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxCampaignExecuteByCampaignIdAsyncWithHttpInfo($campaign_id)
+    public function createCbxCampaignExecuteByCampaignIdAsyncWithHttpInfo($campaign_id, $create_cbx_campaign_execute_by_campaign_id_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxCampaignExecuteByCampaignIdResponse';
-        $request = $this->createCbxCampaignExecuteByCampaignIdRequest($campaign_id);
+        $request = $this->createCbxCampaignExecuteByCampaignIdRequest($campaign_id, $create_cbx_campaign_execute_by_campaign_id_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4234,16 +4374,23 @@ class CBXApi
      * Create request for operation 'createCbxCampaignExecuteByCampaignId'
      *
      * @param  string $campaign_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxCampaignExecuteByCampaignIdRequest $create_cbx_campaign_execute_by_campaign_id_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxCampaignExecuteByCampaignIdRequest($campaign_id)
+    public function createCbxCampaignExecuteByCampaignIdRequest($campaign_id, $create_cbx_campaign_execute_by_campaign_id_request)
     {
         // verify the required parameter 'campaign_id' is set
         if ($campaign_id === null || (is_array($campaign_id) && count($campaign_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $campaign_id when calling createCbxCampaignExecuteByCampaignId'
+            );
+        }
+        // verify the required parameter 'create_cbx_campaign_execute_by_campaign_id_request' is set
+        if ($create_cbx_campaign_execute_by_campaign_id_request === null || (is_array($create_cbx_campaign_execute_by_campaign_id_request) && count($create_cbx_campaign_execute_by_campaign_id_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_campaign_execute_by_campaign_id_request when calling createCbxCampaignExecuteByCampaignId'
             );
         }
 
@@ -4273,12 +4420,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_campaign_execute_by_campaign_id_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_campaign_execute_by_campaign_id_request));
+            } else {
+                $httpBody = $create_cbx_campaign_execute_by_campaign_id_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4727,14 +4880,15 @@ class CBXApi
      *
      * Reserve a claim. Debits the balance and queues the transfer.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxClaimRequest $create_cbx_claim_request create_cbx_claim_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxClaimResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxClaim()
+    public function createCbxClaim($create_cbx_claim_request)
     {
-        list($response) = $this->createCbxClaimWithHttpInfo();
+        list($response) = $this->createCbxClaimWithHttpInfo($create_cbx_claim_request);
         return $response;
     }
 
@@ -4743,14 +4897,15 @@ class CBXApi
      *
      * Reserve a claim. Debits the balance and queues the transfer.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxClaimRequest $create_cbx_claim_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxClaimResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxClaimWithHttpInfo()
+    public function createCbxClaimWithHttpInfo($create_cbx_claim_request)
     {
-        $request = $this->createCbxClaimRequest();
+        $request = $this->createCbxClaimRequest($create_cbx_claim_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4955,13 +5110,14 @@ class CBXApi
      *
      * Reserve a claim. Debits the balance and queues the transfer.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxClaimRequest $create_cbx_claim_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxClaimAsync()
+    public function createCbxClaimAsync($create_cbx_claim_request)
     {
-        return $this->createCbxClaimAsyncWithHttpInfo()
+        return $this->createCbxClaimAsyncWithHttpInfo($create_cbx_claim_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4974,14 +5130,15 @@ class CBXApi
      *
      * Reserve a claim. Debits the balance and queues the transfer.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxClaimRequest $create_cbx_claim_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxClaimAsyncWithHttpInfo()
+    public function createCbxClaimAsyncWithHttpInfo($create_cbx_claim_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxClaimResponse';
-        $request = $this->createCbxClaimRequest();
+        $request = $this->createCbxClaimRequest($create_cbx_claim_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5019,12 +5176,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxClaim'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxClaimRequest $create_cbx_claim_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxClaimRequest()
+    public function createCbxClaimRequest($create_cbx_claim_request)
     {
+        // verify the required parameter 'create_cbx_claim_request' is set
+        if ($create_cbx_claim_request === null || (is_array($create_cbx_claim_request) && count($create_cbx_claim_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_claim_request when calling createCbxClaim'
+            );
+        }
 
         $resourcePath = '/v1/cbx/claims';
         $formParams = [];
@@ -5044,12 +5208,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_claim_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_claim_request));
+            } else {
+                $httpBody = $create_cbx_claim_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -5103,14 +5273,15 @@ class CBXApi
      *
      * What a claim would cost, without committing to it.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxClaimQuoteRequest $create_cbx_claim_quote_request create_cbx_claim_quote_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxClaimQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxClaimQuote()
+    public function createCbxClaimQuote($create_cbx_claim_quote_request)
     {
-        list($response) = $this->createCbxClaimQuoteWithHttpInfo();
+        list($response) = $this->createCbxClaimQuoteWithHttpInfo($create_cbx_claim_quote_request);
         return $response;
     }
 
@@ -5119,14 +5290,15 @@ class CBXApi
      *
      * What a claim would cost, without committing to it.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxClaimQuoteRequest $create_cbx_claim_quote_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxClaimQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxClaimQuoteWithHttpInfo()
+    public function createCbxClaimQuoteWithHttpInfo($create_cbx_claim_quote_request)
     {
-        $request = $this->createCbxClaimQuoteRequest();
+        $request = $this->createCbxClaimQuoteRequest($create_cbx_claim_quote_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5331,13 +5503,14 @@ class CBXApi
      *
      * What a claim would cost, without committing to it.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxClaimQuoteRequest $create_cbx_claim_quote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxClaimQuoteAsync()
+    public function createCbxClaimQuoteAsync($create_cbx_claim_quote_request)
     {
-        return $this->createCbxClaimQuoteAsyncWithHttpInfo()
+        return $this->createCbxClaimQuoteAsyncWithHttpInfo($create_cbx_claim_quote_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5350,14 +5523,15 @@ class CBXApi
      *
      * What a claim would cost, without committing to it.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxClaimQuoteRequest $create_cbx_claim_quote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxClaimQuoteAsyncWithHttpInfo()
+    public function createCbxClaimQuoteAsyncWithHttpInfo($create_cbx_claim_quote_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxClaimQuoteResponse';
-        $request = $this->createCbxClaimQuoteRequest();
+        $request = $this->createCbxClaimQuoteRequest($create_cbx_claim_quote_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5395,12 +5569,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxClaimQuote'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxClaimQuoteRequest $create_cbx_claim_quote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxClaimQuoteRequest()
+    public function createCbxClaimQuoteRequest($create_cbx_claim_quote_request)
     {
+        // verify the required parameter 'create_cbx_claim_quote_request' is set
+        if ($create_cbx_claim_quote_request === null || (is_array($create_cbx_claim_quote_request) && count($create_cbx_claim_quote_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_claim_quote_request when calling createCbxClaimQuote'
+            );
+        }
 
         $resourcePath = '/v1/cbx/claims/quote';
         $formParams = [];
@@ -5420,12 +5601,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_claim_quote_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_claim_quote_request));
+            } else {
+                $httpBody = $create_cbx_claim_quote_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -5874,14 +6061,15 @@ class CBXApi
      *
      * Draw against a line, receiving grant credit.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCreditDrawRequest $create_cbx_credit_draw_request create_cbx_credit_draw_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxCreditDrawResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxCreditDraw()
+    public function createCbxCreditDraw($create_cbx_credit_draw_request)
     {
-        list($response) = $this->createCbxCreditDrawWithHttpInfo();
+        list($response) = $this->createCbxCreditDrawWithHttpInfo($create_cbx_credit_draw_request);
         return $response;
     }
 
@@ -5890,14 +6078,15 @@ class CBXApi
      *
      * Draw against a line, receiving grant credit.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCreditDrawRequest $create_cbx_credit_draw_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxCreditDrawResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxCreditDrawWithHttpInfo()
+    public function createCbxCreditDrawWithHttpInfo($create_cbx_credit_draw_request)
     {
-        $request = $this->createCbxCreditDrawRequest();
+        $request = $this->createCbxCreditDrawRequest($create_cbx_credit_draw_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6102,13 +6291,14 @@ class CBXApi
      *
      * Draw against a line, receiving grant credit.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCreditDrawRequest $create_cbx_credit_draw_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxCreditDrawAsync()
+    public function createCbxCreditDrawAsync($create_cbx_credit_draw_request)
     {
-        return $this->createCbxCreditDrawAsyncWithHttpInfo()
+        return $this->createCbxCreditDrawAsyncWithHttpInfo($create_cbx_credit_draw_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6121,14 +6311,15 @@ class CBXApi
      *
      * Draw against a line, receiving grant credit.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCreditDrawRequest $create_cbx_credit_draw_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxCreditDrawAsyncWithHttpInfo()
+    public function createCbxCreditDrawAsyncWithHttpInfo($create_cbx_credit_draw_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxCreditDrawResponse';
-        $request = $this->createCbxCreditDrawRequest();
+        $request = $this->createCbxCreditDrawRequest($create_cbx_credit_draw_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6166,12 +6357,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxCreditDraw'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCreditDrawRequest $create_cbx_credit_draw_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxCreditDrawRequest()
+    public function createCbxCreditDrawRequest($create_cbx_credit_draw_request)
     {
+        // verify the required parameter 'create_cbx_credit_draw_request' is set
+        if ($create_cbx_credit_draw_request === null || (is_array($create_cbx_credit_draw_request) && count($create_cbx_credit_draw_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_credit_draw_request when calling createCbxCreditDraw'
+            );
+        }
 
         $resourcePath = '/v1/cbx/credit/draw';
         $formParams = [];
@@ -6191,12 +6389,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_credit_draw_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_credit_draw_request));
+            } else {
+                $httpBody = $create_cbx_credit_draw_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -6250,14 +6454,15 @@ class CBXApi
      *
      * Stop new draws. Leaves the drawn balance on its terms.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCreditFreezeRequest $create_cbx_credit_freeze_request create_cbx_credit_freeze_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxCreditFreezeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxCreditFreeze()
+    public function createCbxCreditFreeze($create_cbx_credit_freeze_request)
     {
-        list($response) = $this->createCbxCreditFreezeWithHttpInfo();
+        list($response) = $this->createCbxCreditFreezeWithHttpInfo($create_cbx_credit_freeze_request);
         return $response;
     }
 
@@ -6266,14 +6471,15 @@ class CBXApi
      *
      * Stop new draws. Leaves the drawn balance on its terms.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCreditFreezeRequest $create_cbx_credit_freeze_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxCreditFreezeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxCreditFreezeWithHttpInfo()
+    public function createCbxCreditFreezeWithHttpInfo($create_cbx_credit_freeze_request)
     {
-        $request = $this->createCbxCreditFreezeRequest();
+        $request = $this->createCbxCreditFreezeRequest($create_cbx_credit_freeze_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6478,13 +6684,14 @@ class CBXApi
      *
      * Stop new draws. Leaves the drawn balance on its terms.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCreditFreezeRequest $create_cbx_credit_freeze_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxCreditFreezeAsync()
+    public function createCbxCreditFreezeAsync($create_cbx_credit_freeze_request)
     {
-        return $this->createCbxCreditFreezeAsyncWithHttpInfo()
+        return $this->createCbxCreditFreezeAsyncWithHttpInfo($create_cbx_credit_freeze_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6497,14 +6704,15 @@ class CBXApi
      *
      * Stop new draws. Leaves the drawn balance on its terms.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCreditFreezeRequest $create_cbx_credit_freeze_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxCreditFreezeAsyncWithHttpInfo()
+    public function createCbxCreditFreezeAsyncWithHttpInfo($create_cbx_credit_freeze_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxCreditFreezeResponse';
-        $request = $this->createCbxCreditFreezeRequest();
+        $request = $this->createCbxCreditFreezeRequest($create_cbx_credit_freeze_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6542,12 +6750,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxCreditFreeze'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCreditFreezeRequest $create_cbx_credit_freeze_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxCreditFreezeRequest()
+    public function createCbxCreditFreezeRequest($create_cbx_credit_freeze_request)
     {
+        // verify the required parameter 'create_cbx_credit_freeze_request' is set
+        if ($create_cbx_credit_freeze_request === null || (is_array($create_cbx_credit_freeze_request) && count($create_cbx_credit_freeze_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_credit_freeze_request when calling createCbxCreditFreeze'
+            );
+        }
 
         $resourcePath = '/v1/cbx/credit/freeze';
         $formParams = [];
@@ -6567,12 +6782,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_credit_freeze_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_credit_freeze_request));
+            } else {
+                $httpBody = $create_cbx_credit_freeze_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -7002,14 +7223,15 @@ class CBXApi
      *
      * Apply a repayment to a line.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCreditRepayRequest $create_cbx_credit_repay_request create_cbx_credit_repay_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxCreditRepayResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxCreditRepay()
+    public function createCbxCreditRepay($create_cbx_credit_repay_request)
     {
-        list($response) = $this->createCbxCreditRepayWithHttpInfo();
+        list($response) = $this->createCbxCreditRepayWithHttpInfo($create_cbx_credit_repay_request);
         return $response;
     }
 
@@ -7018,14 +7240,15 @@ class CBXApi
      *
      * Apply a repayment to a line.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCreditRepayRequest $create_cbx_credit_repay_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxCreditRepayResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxCreditRepayWithHttpInfo()
+    public function createCbxCreditRepayWithHttpInfo($create_cbx_credit_repay_request)
     {
-        $request = $this->createCbxCreditRepayRequest();
+        $request = $this->createCbxCreditRepayRequest($create_cbx_credit_repay_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7230,13 +7453,14 @@ class CBXApi
      *
      * Apply a repayment to a line.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCreditRepayRequest $create_cbx_credit_repay_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxCreditRepayAsync()
+    public function createCbxCreditRepayAsync($create_cbx_credit_repay_request)
     {
-        return $this->createCbxCreditRepayAsyncWithHttpInfo()
+        return $this->createCbxCreditRepayAsyncWithHttpInfo($create_cbx_credit_repay_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7249,14 +7473,15 @@ class CBXApi
      *
      * Apply a repayment to a line.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCreditRepayRequest $create_cbx_credit_repay_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxCreditRepayAsyncWithHttpInfo()
+    public function createCbxCreditRepayAsyncWithHttpInfo($create_cbx_credit_repay_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxCreditRepayResponse';
-        $request = $this->createCbxCreditRepayRequest();
+        $request = $this->createCbxCreditRepayRequest($create_cbx_credit_repay_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7294,12 +7519,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxCreditRepay'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxCreditRepayRequest $create_cbx_credit_repay_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxCreditRepayRequest()
+    public function createCbxCreditRepayRequest($create_cbx_credit_repay_request)
     {
+        // verify the required parameter 'create_cbx_credit_repay_request' is set
+        if ($create_cbx_credit_repay_request === null || (is_array($create_cbx_credit_repay_request) && count($create_cbx_credit_repay_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_credit_repay_request when calling createCbxCreditRepay'
+            );
+        }
 
         $resourcePath = '/v1/cbx/credit/repay';
         $formParams = [];
@@ -7319,12 +7551,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_credit_repay_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_credit_repay_request));
+            } else {
+                $httpBody = $create_cbx_credit_repay_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -7378,14 +7616,15 @@ class CBXApi
      *
      * Fire a distribution when the events pool crosses a threshold.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxDisbursementRuleRequest $create_cbx_disbursement_rule_request create_cbx_disbursement_rule_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxDisbursementRuleResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxDisbursementRule()
+    public function createCbxDisbursementRule($create_cbx_disbursement_rule_request)
     {
-        list($response) = $this->createCbxDisbursementRuleWithHttpInfo();
+        list($response) = $this->createCbxDisbursementRuleWithHttpInfo($create_cbx_disbursement_rule_request);
         return $response;
     }
 
@@ -7394,14 +7633,15 @@ class CBXApi
      *
      * Fire a distribution when the events pool crosses a threshold.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxDisbursementRuleRequest $create_cbx_disbursement_rule_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxDisbursementRuleResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxDisbursementRuleWithHttpInfo()
+    public function createCbxDisbursementRuleWithHttpInfo($create_cbx_disbursement_rule_request)
     {
-        $request = $this->createCbxDisbursementRuleRequest();
+        $request = $this->createCbxDisbursementRuleRequest($create_cbx_disbursement_rule_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7606,13 +7846,14 @@ class CBXApi
      *
      * Fire a distribution when the events pool crosses a threshold.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxDisbursementRuleRequest $create_cbx_disbursement_rule_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxDisbursementRuleAsync()
+    public function createCbxDisbursementRuleAsync($create_cbx_disbursement_rule_request)
     {
-        return $this->createCbxDisbursementRuleAsyncWithHttpInfo()
+        return $this->createCbxDisbursementRuleAsyncWithHttpInfo($create_cbx_disbursement_rule_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7625,14 +7866,15 @@ class CBXApi
      *
      * Fire a distribution when the events pool crosses a threshold.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxDisbursementRuleRequest $create_cbx_disbursement_rule_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxDisbursementRuleAsyncWithHttpInfo()
+    public function createCbxDisbursementRuleAsyncWithHttpInfo($create_cbx_disbursement_rule_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxDisbursementRuleResponse';
-        $request = $this->createCbxDisbursementRuleRequest();
+        $request = $this->createCbxDisbursementRuleRequest($create_cbx_disbursement_rule_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7670,12 +7912,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxDisbursementRule'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxDisbursementRuleRequest $create_cbx_disbursement_rule_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxDisbursementRuleRequest()
+    public function createCbxDisbursementRuleRequest($create_cbx_disbursement_rule_request)
     {
+        // verify the required parameter 'create_cbx_disbursement_rule_request' is set
+        if ($create_cbx_disbursement_rule_request === null || (is_array($create_cbx_disbursement_rule_request) && count($create_cbx_disbursement_rule_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_disbursement_rule_request when calling createCbxDisbursementRule'
+            );
+        }
 
         $resourcePath = '/v1/cbx/disbursement-rules';
         $formParams = [];
@@ -7695,12 +7944,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_disbursement_rule_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_disbursement_rule_request));
+            } else {
+                $httpBody = $create_cbx_disbursement_rule_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -8544,14 +8799,15 @@ class CBXApi
      *
      * Define an earn term.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxEarnTierRequest $create_cbx_earn_tier_request create_cbx_earn_tier_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxEarnTierResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxEarnTier()
+    public function createCbxEarnTier($create_cbx_earn_tier_request)
     {
-        list($response) = $this->createCbxEarnTierWithHttpInfo();
+        list($response) = $this->createCbxEarnTierWithHttpInfo($create_cbx_earn_tier_request);
         return $response;
     }
 
@@ -8560,14 +8816,15 @@ class CBXApi
      *
      * Define an earn term.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxEarnTierRequest $create_cbx_earn_tier_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxEarnTierResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxEarnTierWithHttpInfo()
+    public function createCbxEarnTierWithHttpInfo($create_cbx_earn_tier_request)
     {
-        $request = $this->createCbxEarnTierRequest();
+        $request = $this->createCbxEarnTierRequest($create_cbx_earn_tier_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8772,13 +9029,14 @@ class CBXApi
      *
      * Define an earn term.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxEarnTierRequest $create_cbx_earn_tier_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxEarnTierAsync()
+    public function createCbxEarnTierAsync($create_cbx_earn_tier_request)
     {
-        return $this->createCbxEarnTierAsyncWithHttpInfo()
+        return $this->createCbxEarnTierAsyncWithHttpInfo($create_cbx_earn_tier_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8791,14 +9049,15 @@ class CBXApi
      *
      * Define an earn term.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxEarnTierRequest $create_cbx_earn_tier_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxEarnTierAsyncWithHttpInfo()
+    public function createCbxEarnTierAsyncWithHttpInfo($create_cbx_earn_tier_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxEarnTierResponse';
-        $request = $this->createCbxEarnTierRequest();
+        $request = $this->createCbxEarnTierRequest($create_cbx_earn_tier_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8836,12 +9095,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxEarnTier'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxEarnTierRequest $create_cbx_earn_tier_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxEarnTierRequest()
+    public function createCbxEarnTierRequest($create_cbx_earn_tier_request)
     {
+        // verify the required parameter 'create_cbx_earn_tier_request' is set
+        if ($create_cbx_earn_tier_request === null || (is_array($create_cbx_earn_tier_request) && count($create_cbx_earn_tier_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_earn_tier_request when calling createCbxEarnTier'
+            );
+        }
 
         $resourcePath = '/v1/cbx/earn-tiers';
         $formParams = [];
@@ -8861,12 +9127,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_earn_tier_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_earn_tier_request));
+            } else {
+                $httpBody = $create_cbx_earn_tier_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -8920,14 +9192,15 @@ class CBXApi
      *
      * What would this order earn, and why.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRateQuoteRequest $create_cbx_rate_quote_request create_cbx_rate_quote_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxRateQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxRateQuote()
+    public function createCbxRateQuote($create_cbx_rate_quote_request)
     {
-        list($response) = $this->createCbxRateQuoteWithHttpInfo();
+        list($response) = $this->createCbxRateQuoteWithHttpInfo($create_cbx_rate_quote_request);
         return $response;
     }
 
@@ -8936,14 +9209,15 @@ class CBXApi
      *
      * What would this order earn, and why.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRateQuoteRequest $create_cbx_rate_quote_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxRateQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxRateQuoteWithHttpInfo()
+    public function createCbxRateQuoteWithHttpInfo($create_cbx_rate_quote_request)
     {
-        $request = $this->createCbxRateQuoteRequest();
+        $request = $this->createCbxRateQuoteRequest($create_cbx_rate_quote_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9148,13 +9422,14 @@ class CBXApi
      *
      * What would this order earn, and why.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRateQuoteRequest $create_cbx_rate_quote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxRateQuoteAsync()
+    public function createCbxRateQuoteAsync($create_cbx_rate_quote_request)
     {
-        return $this->createCbxRateQuoteAsyncWithHttpInfo()
+        return $this->createCbxRateQuoteAsyncWithHttpInfo($create_cbx_rate_quote_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9167,14 +9442,15 @@ class CBXApi
      *
      * What would this order earn, and why.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRateQuoteRequest $create_cbx_rate_quote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxRateQuoteAsyncWithHttpInfo()
+    public function createCbxRateQuoteAsyncWithHttpInfo($create_cbx_rate_quote_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxRateQuoteResponse';
-        $request = $this->createCbxRateQuoteRequest();
+        $request = $this->createCbxRateQuoteRequest($create_cbx_rate_quote_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9212,12 +9488,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxRateQuote'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRateQuoteRequest $create_cbx_rate_quote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxRateQuoteRequest()
+    public function createCbxRateQuoteRequest($create_cbx_rate_quote_request)
     {
+        // verify the required parameter 'create_cbx_rate_quote_request' is set
+        if ($create_cbx_rate_quote_request === null || (is_array($create_cbx_rate_quote_request) && count($create_cbx_rate_quote_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_rate_quote_request when calling createCbxRateQuote'
+            );
+        }
 
         $resourcePath = '/v1/cbx/rates/quote';
         $formParams = [];
@@ -9237,12 +9520,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_rate_quote_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_rate_quote_request));
+            } else {
+                $httpBody = $create_cbx_rate_quote_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -9296,14 +9585,15 @@ class CBXApi
      *
      * Pay for a service in CBX.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRedemptionRequest $create_cbx_redemption_request create_cbx_redemption_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxRedemptionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxRedemption()
+    public function createCbxRedemption($create_cbx_redemption_request)
     {
-        list($response) = $this->createCbxRedemptionWithHttpInfo();
+        list($response) = $this->createCbxRedemptionWithHttpInfo($create_cbx_redemption_request);
         return $response;
     }
 
@@ -9312,14 +9602,15 @@ class CBXApi
      *
      * Pay for a service in CBX.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRedemptionRequest $create_cbx_redemption_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxRedemptionResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxRedemptionWithHttpInfo()
+    public function createCbxRedemptionWithHttpInfo($create_cbx_redemption_request)
     {
-        $request = $this->createCbxRedemptionRequest();
+        $request = $this->createCbxRedemptionRequest($create_cbx_redemption_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9524,13 +9815,14 @@ class CBXApi
      *
      * Pay for a service in CBX.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRedemptionRequest $create_cbx_redemption_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxRedemptionAsync()
+    public function createCbxRedemptionAsync($create_cbx_redemption_request)
     {
-        return $this->createCbxRedemptionAsyncWithHttpInfo()
+        return $this->createCbxRedemptionAsyncWithHttpInfo($create_cbx_redemption_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9543,14 +9835,15 @@ class CBXApi
      *
      * Pay for a service in CBX.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRedemptionRequest $create_cbx_redemption_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxRedemptionAsyncWithHttpInfo()
+    public function createCbxRedemptionAsyncWithHttpInfo($create_cbx_redemption_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxRedemptionResponse';
-        $request = $this->createCbxRedemptionRequest();
+        $request = $this->createCbxRedemptionRequest($create_cbx_redemption_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9588,12 +9881,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxRedemption'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRedemptionRequest $create_cbx_redemption_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxRedemptionRequest()
+    public function createCbxRedemptionRequest($create_cbx_redemption_request)
     {
+        // verify the required parameter 'create_cbx_redemption_request' is set
+        if ($create_cbx_redemption_request === null || (is_array($create_cbx_redemption_request) && count($create_cbx_redemption_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_redemption_request when calling createCbxRedemption'
+            );
+        }
 
         $resourcePath = '/v1/cbx/redemptions';
         $formParams = [];
@@ -9613,12 +9913,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_redemption_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_redemption_request));
+            } else {
+                $httpBody = $create_cbx_redemption_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -9672,14 +9978,15 @@ class CBXApi
      *
      * What a service costs in tokens right now.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRedemptionQuoteRequest $create_cbx_redemption_quote_request create_cbx_redemption_quote_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxRedemptionQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxRedemptionQuote()
+    public function createCbxRedemptionQuote($create_cbx_redemption_quote_request)
     {
-        list($response) = $this->createCbxRedemptionQuoteWithHttpInfo();
+        list($response) = $this->createCbxRedemptionQuoteWithHttpInfo($create_cbx_redemption_quote_request);
         return $response;
     }
 
@@ -9688,14 +9995,15 @@ class CBXApi
      *
      * What a service costs in tokens right now.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRedemptionQuoteRequest $create_cbx_redemption_quote_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxRedemptionQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxRedemptionQuoteWithHttpInfo()
+    public function createCbxRedemptionQuoteWithHttpInfo($create_cbx_redemption_quote_request)
     {
-        $request = $this->createCbxRedemptionQuoteRequest();
+        $request = $this->createCbxRedemptionQuoteRequest($create_cbx_redemption_quote_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9900,13 +10208,14 @@ class CBXApi
      *
      * What a service costs in tokens right now.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRedemptionQuoteRequest $create_cbx_redemption_quote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxRedemptionQuoteAsync()
+    public function createCbxRedemptionQuoteAsync($create_cbx_redemption_quote_request)
     {
-        return $this->createCbxRedemptionQuoteAsyncWithHttpInfo()
+        return $this->createCbxRedemptionQuoteAsyncWithHttpInfo($create_cbx_redemption_quote_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9919,14 +10228,15 @@ class CBXApi
      *
      * What a service costs in tokens right now.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRedemptionQuoteRequest $create_cbx_redemption_quote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxRedemptionQuoteAsyncWithHttpInfo()
+    public function createCbxRedemptionQuoteAsyncWithHttpInfo($create_cbx_redemption_quote_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxRedemptionQuoteResponse';
-        $request = $this->createCbxRedemptionQuoteRequest();
+        $request = $this->createCbxRedemptionQuoteRequest($create_cbx_redemption_quote_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9964,12 +10274,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxRedemptionQuote'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRedemptionQuoteRequest $create_cbx_redemption_quote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxRedemptionQuoteRequest()
+    public function createCbxRedemptionQuoteRequest($create_cbx_redemption_quote_request)
     {
+        // verify the required parameter 'create_cbx_redemption_quote_request' is set
+        if ($create_cbx_redemption_quote_request === null || (is_array($create_cbx_redemption_quote_request) && count($create_cbx_redemption_quote_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_redemption_quote_request when calling createCbxRedemptionQuote'
+            );
+        }
 
         $resourcePath = '/v1/cbx/redemptions/quote';
         $formParams = [];
@@ -9989,12 +10306,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_redemption_quote_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_redemption_quote_request));
+            } else {
+                $httpBody = $create_cbx_redemption_quote_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -10048,14 +10371,15 @@ class CBXApi
      *
      * Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxReserveRequest $create_cbx_reserve_request create_cbx_reserve_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxReserveResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxReserve()
+    public function createCbxReserve($create_cbx_reserve_request)
     {
-        list($response) = $this->createCbxReserveWithHttpInfo();
+        list($response) = $this->createCbxReserveWithHttpInfo($create_cbx_reserve_request);
         return $response;
     }
 
@@ -10064,14 +10388,15 @@ class CBXApi
      *
      * Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxReserveRequest $create_cbx_reserve_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxReserveResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxReserveWithHttpInfo()
+    public function createCbxReserveWithHttpInfo($create_cbx_reserve_request)
     {
-        $request = $this->createCbxReserveRequest();
+        $request = $this->createCbxReserveRequest($create_cbx_reserve_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10276,13 +10601,14 @@ class CBXApi
      *
      * Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxReserveRequest $create_cbx_reserve_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxReserveAsync()
+    public function createCbxReserveAsync($create_cbx_reserve_request)
     {
-        return $this->createCbxReserveAsyncWithHttpInfo()
+        return $this->createCbxReserveAsyncWithHttpInfo($create_cbx_reserve_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10295,14 +10621,15 @@ class CBXApi
      *
      * Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxReserveRequest $create_cbx_reserve_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxReserveAsyncWithHttpInfo()
+    public function createCbxReserveAsyncWithHttpInfo($create_cbx_reserve_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxReserveResponse';
-        $request = $this->createCbxReserveRequest();
+        $request = $this->createCbxReserveRequest($create_cbx_reserve_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -10340,12 +10667,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxReserve'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxReserveRequest $create_cbx_reserve_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxReserveRequest()
+    public function createCbxReserveRequest($create_cbx_reserve_request)
     {
+        // verify the required parameter 'create_cbx_reserve_request' is set
+        if ($create_cbx_reserve_request === null || (is_array($create_cbx_reserve_request) && count($create_cbx_reserve_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_reserve_request when calling createCbxReserve'
+            );
+        }
 
         $resourcePath = '/v1/cbx/reserve';
         $formParams = [];
@@ -10365,12 +10699,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_reserve_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_reserve_request));
+            } else {
+                $httpBody = $create_cbx_reserve_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -10424,14 +10764,15 @@ class CBXApi
      *
      * Move accrued revenue from the reserve to your revenue wallet.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRevenueSweepRequest $create_cbx_revenue_sweep_request create_cbx_revenue_sweep_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxRevenueSweepResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxRevenueSweep()
+    public function createCbxRevenueSweep($create_cbx_revenue_sweep_request = null)
     {
-        list($response) = $this->createCbxRevenueSweepWithHttpInfo();
+        list($response) = $this->createCbxRevenueSweepWithHttpInfo($create_cbx_revenue_sweep_request);
         return $response;
     }
 
@@ -10440,14 +10781,15 @@ class CBXApi
      *
      * Move accrued revenue from the reserve to your revenue wallet.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRevenueSweepRequest $create_cbx_revenue_sweep_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxRevenueSweepResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxRevenueSweepWithHttpInfo()
+    public function createCbxRevenueSweepWithHttpInfo($create_cbx_revenue_sweep_request = null)
     {
-        $request = $this->createCbxRevenueSweepRequest();
+        $request = $this->createCbxRevenueSweepRequest($create_cbx_revenue_sweep_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -10652,13 +10994,14 @@ class CBXApi
      *
      * Move accrued revenue from the reserve to your revenue wallet.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRevenueSweepRequest $create_cbx_revenue_sweep_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxRevenueSweepAsync()
+    public function createCbxRevenueSweepAsync($create_cbx_revenue_sweep_request = null)
     {
-        return $this->createCbxRevenueSweepAsyncWithHttpInfo()
+        return $this->createCbxRevenueSweepAsyncWithHttpInfo($create_cbx_revenue_sweep_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -10671,14 +11014,15 @@ class CBXApi
      *
      * Move accrued revenue from the reserve to your revenue wallet.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRevenueSweepRequest $create_cbx_revenue_sweep_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxRevenueSweepAsyncWithHttpInfo()
+    public function createCbxRevenueSweepAsyncWithHttpInfo($create_cbx_revenue_sweep_request = null)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxRevenueSweepResponse';
-        $request = $this->createCbxRevenueSweepRequest();
+        $request = $this->createCbxRevenueSweepRequest($create_cbx_revenue_sweep_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -10716,11 +11060,12 @@ class CBXApi
     /**
      * Create request for operation 'createCbxRevenueSweep'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxRevenueSweepRequest $create_cbx_revenue_sweep_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxRevenueSweepRequest()
+    public function createCbxRevenueSweepRequest($create_cbx_revenue_sweep_request = null)
     {
 
         $resourcePath = '/v1/cbx/revenue/sweep';
@@ -10741,12 +11086,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_revenue_sweep_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_revenue_sweep_request));
+            } else {
+                $httpBody = $create_cbx_revenue_sweep_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -10800,14 +11151,15 @@ class CBXApi
      *
      * Redeem a user&#39;s CBX against an order.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxSpendRequest $create_cbx_spend_request create_cbx_spend_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxSpendResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxSpend()
+    public function createCbxSpend($create_cbx_spend_request)
     {
-        list($response) = $this->createCbxSpendWithHttpInfo();
+        list($response) = $this->createCbxSpendWithHttpInfo($create_cbx_spend_request);
         return $response;
     }
 
@@ -10816,14 +11168,15 @@ class CBXApi
      *
      * Redeem a user&#39;s CBX against an order.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxSpendRequest $create_cbx_spend_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxSpendResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxSpendWithHttpInfo()
+    public function createCbxSpendWithHttpInfo($create_cbx_spend_request)
     {
-        $request = $this->createCbxSpendRequest();
+        $request = $this->createCbxSpendRequest($create_cbx_spend_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11028,13 +11381,14 @@ class CBXApi
      *
      * Redeem a user&#39;s CBX against an order.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxSpendRequest $create_cbx_spend_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxSpendAsync()
+    public function createCbxSpendAsync($create_cbx_spend_request)
     {
-        return $this->createCbxSpendAsyncWithHttpInfo()
+        return $this->createCbxSpendAsyncWithHttpInfo($create_cbx_spend_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11047,14 +11401,15 @@ class CBXApi
      *
      * Redeem a user&#39;s CBX against an order.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxSpendRequest $create_cbx_spend_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxSpendAsyncWithHttpInfo()
+    public function createCbxSpendAsyncWithHttpInfo($create_cbx_spend_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxSpendResponse';
-        $request = $this->createCbxSpendRequest();
+        $request = $this->createCbxSpendRequest($create_cbx_spend_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11092,12 +11447,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxSpend'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxSpendRequest $create_cbx_spend_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxSpendRequest()
+    public function createCbxSpendRequest($create_cbx_spend_request)
     {
+        // verify the required parameter 'create_cbx_spend_request' is set
+        if ($create_cbx_spend_request === null || (is_array($create_cbx_spend_request) && count($create_cbx_spend_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_spend_request when calling createCbxSpend'
+            );
+        }
 
         $resourcePath = '/v1/cbx/spends';
         $formParams = [];
@@ -11117,12 +11479,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_spend_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_spend_request));
+            } else {
+                $httpBody = $create_cbx_spend_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -11177,14 +11545,15 @@ class CBXApi
      * Refund a spend — give the tokens back and claw the skim back.
      *
      * @param  string $external_id external_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request reason_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxSpendReverseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxSpendReverse($external_id)
+    public function createCbxSpendReverse($external_id, $reason_request)
     {
-        list($response) = $this->createCbxSpendReverseWithHttpInfo($external_id);
+        list($response) = $this->createCbxSpendReverseWithHttpInfo($external_id, $reason_request);
         return $response;
     }
 
@@ -11194,14 +11563,15 @@ class CBXApi
      * Refund a spend — give the tokens back and claw the skim back.
      *
      * @param  string $external_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxSpendReverseResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxSpendReverseWithHttpInfo($external_id)
+    public function createCbxSpendReverseWithHttpInfo($external_id, $reason_request)
     {
-        $request = $this->createCbxSpendReverseRequest($external_id);
+        $request = $this->createCbxSpendReverseRequest($external_id, $reason_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11407,13 +11777,14 @@ class CBXApi
      * Refund a spend — give the tokens back and claw the skim back.
      *
      * @param  string $external_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxSpendReverseAsync($external_id)
+    public function createCbxSpendReverseAsync($external_id, $reason_request)
     {
-        return $this->createCbxSpendReverseAsyncWithHttpInfo($external_id)
+        return $this->createCbxSpendReverseAsyncWithHttpInfo($external_id, $reason_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11427,14 +11798,15 @@ class CBXApi
      * Refund a spend — give the tokens back and claw the skim back.
      *
      * @param  string $external_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxSpendReverseAsyncWithHttpInfo($external_id)
+    public function createCbxSpendReverseAsyncWithHttpInfo($external_id, $reason_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxSpendReverseResponse';
-        $request = $this->createCbxSpendReverseRequest($external_id);
+        $request = $this->createCbxSpendReverseRequest($external_id, $reason_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11473,16 +11845,23 @@ class CBXApi
      * Create request for operation 'createCbxSpendReverse'
      *
      * @param  string $external_id (required)
+     * @param  \Crossly\Model\Common\ReasonRequest $reason_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxSpendReverseRequest($external_id)
+    public function createCbxSpendReverseRequest($external_id, $reason_request)
     {
         // verify the required parameter 'external_id' is set
         if ($external_id === null || (is_array($external_id) && count($external_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $external_id when calling createCbxSpendReverse'
+            );
+        }
+        // verify the required parameter 'reason_request' is set
+        if ($reason_request === null || (is_array($reason_request) && count($reason_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $reason_request when calling createCbxSpendReverse'
             );
         }
 
@@ -11512,12 +11891,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($reason_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($reason_request));
+            } else {
+                $httpBody = $reason_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -11571,14 +11956,15 @@ class CBXApi
      *
      * Define a staking tier.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxStakeTierRequest $create_cbx_stake_tier_request create_cbx_stake_tier_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxStakeTierResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxStakeTier()
+    public function createCbxStakeTier($create_cbx_stake_tier_request)
     {
-        list($response) = $this->createCbxStakeTierWithHttpInfo();
+        list($response) = $this->createCbxStakeTierWithHttpInfo($create_cbx_stake_tier_request);
         return $response;
     }
 
@@ -11587,14 +11973,15 @@ class CBXApi
      *
      * Define a staking tier.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxStakeTierRequest $create_cbx_stake_tier_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxStakeTierResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxStakeTierWithHttpInfo()
+    public function createCbxStakeTierWithHttpInfo($create_cbx_stake_tier_request)
     {
-        $request = $this->createCbxStakeTierRequest();
+        $request = $this->createCbxStakeTierRequest($create_cbx_stake_tier_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -11799,13 +12186,14 @@ class CBXApi
      *
      * Define a staking tier.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxStakeTierRequest $create_cbx_stake_tier_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxStakeTierAsync()
+    public function createCbxStakeTierAsync($create_cbx_stake_tier_request)
     {
-        return $this->createCbxStakeTierAsyncWithHttpInfo()
+        return $this->createCbxStakeTierAsyncWithHttpInfo($create_cbx_stake_tier_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11818,14 +12206,15 @@ class CBXApi
      *
      * Define a staking tier.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxStakeTierRequest $create_cbx_stake_tier_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxStakeTierAsyncWithHttpInfo()
+    public function createCbxStakeTierAsyncWithHttpInfo($create_cbx_stake_tier_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxStakeTierResponse';
-        $request = $this->createCbxStakeTierRequest();
+        $request = $this->createCbxStakeTierRequest($create_cbx_stake_tier_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11863,12 +12252,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxStakeTier'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxStakeTierRequest $create_cbx_stake_tier_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxStakeTierRequest()
+    public function createCbxStakeTierRequest($create_cbx_stake_tier_request)
     {
+        // verify the required parameter 'create_cbx_stake_tier_request' is set
+        if ($create_cbx_stake_tier_request === null || (is_array($create_cbx_stake_tier_request) && count($create_cbx_stake_tier_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_stake_tier_request when calling createCbxStakeTier'
+            );
+        }
 
         $resourcePath = '/v1/cbx/stake-tiers';
         $formParams = [];
@@ -11888,12 +12284,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_stake_tier_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_stake_tier_request));
+            } else {
+                $httpBody = $create_cbx_stake_tier_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -11947,14 +12349,15 @@ class CBXApi
      *
      * Map one of your user ids to a CBX subject.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectRequest $create_cbx_subject_request create_cbx_subject_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxSubjectResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxSubject()
+    public function createCbxSubject($create_cbx_subject_request)
     {
-        list($response) = $this->createCbxSubjectWithHttpInfo();
+        list($response) = $this->createCbxSubjectWithHttpInfo($create_cbx_subject_request);
         return $response;
     }
 
@@ -11963,14 +12366,15 @@ class CBXApi
      *
      * Map one of your user ids to a CBX subject.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectRequest $create_cbx_subject_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxSubjectResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxSubjectWithHttpInfo()
+    public function createCbxSubjectWithHttpInfo($create_cbx_subject_request)
     {
-        $request = $this->createCbxSubjectRequest();
+        $request = $this->createCbxSubjectRequest($create_cbx_subject_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -12175,13 +12579,14 @@ class CBXApi
      *
      * Map one of your user ids to a CBX subject.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectRequest $create_cbx_subject_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxSubjectAsync()
+    public function createCbxSubjectAsync($create_cbx_subject_request)
     {
-        return $this->createCbxSubjectAsyncWithHttpInfo()
+        return $this->createCbxSubjectAsyncWithHttpInfo($create_cbx_subject_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -12194,14 +12599,15 @@ class CBXApi
      *
      * Map one of your user ids to a CBX subject.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectRequest $create_cbx_subject_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxSubjectAsyncWithHttpInfo()
+    public function createCbxSubjectAsyncWithHttpInfo($create_cbx_subject_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxSubjectResponse';
-        $request = $this->createCbxSubjectRequest();
+        $request = $this->createCbxSubjectRequest($create_cbx_subject_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -12239,12 +12645,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxSubject'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectRequest $create_cbx_subject_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxSubjectRequest()
+    public function createCbxSubjectRequest($create_cbx_subject_request)
     {
+        // verify the required parameter 'create_cbx_subject_request' is set
+        if ($create_cbx_subject_request === null || (is_array($create_cbx_subject_request) && count($create_cbx_subject_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_subject_request when calling createCbxSubject'
+            );
+        }
 
         $resourcePath = '/v1/cbx/subjects';
         $formParams = [];
@@ -12264,12 +12677,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_subject_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_subject_request));
+            } else {
+                $httpBody = $create_cbx_subject_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -12324,14 +12743,15 @@ class CBXApi
      * Issue grant credit — in-platform, non-withdrawable.
      *
      * @param  string $subject_id subject_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectGrantRequest $create_cbx_subject_grant_request create_cbx_subject_grant_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxSubjectGrantResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxSubjectGrant($subject_id)
+    public function createCbxSubjectGrant($subject_id, $create_cbx_subject_grant_request)
     {
-        list($response) = $this->createCbxSubjectGrantWithHttpInfo($subject_id);
+        list($response) = $this->createCbxSubjectGrantWithHttpInfo($subject_id, $create_cbx_subject_grant_request);
         return $response;
     }
 
@@ -12341,14 +12761,15 @@ class CBXApi
      * Issue grant credit — in-platform, non-withdrawable.
      *
      * @param  string $subject_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectGrantRequest $create_cbx_subject_grant_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxSubjectGrantResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxSubjectGrantWithHttpInfo($subject_id)
+    public function createCbxSubjectGrantWithHttpInfo($subject_id, $create_cbx_subject_grant_request)
     {
-        $request = $this->createCbxSubjectGrantRequest($subject_id);
+        $request = $this->createCbxSubjectGrantRequest($subject_id, $create_cbx_subject_grant_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -12554,13 +12975,14 @@ class CBXApi
      * Issue grant credit — in-platform, non-withdrawable.
      *
      * @param  string $subject_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectGrantRequest $create_cbx_subject_grant_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxSubjectGrantAsync($subject_id)
+    public function createCbxSubjectGrantAsync($subject_id, $create_cbx_subject_grant_request)
     {
-        return $this->createCbxSubjectGrantAsyncWithHttpInfo($subject_id)
+        return $this->createCbxSubjectGrantAsyncWithHttpInfo($subject_id, $create_cbx_subject_grant_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -12574,14 +12996,15 @@ class CBXApi
      * Issue grant credit — in-platform, non-withdrawable.
      *
      * @param  string $subject_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectGrantRequest $create_cbx_subject_grant_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxSubjectGrantAsyncWithHttpInfo($subject_id)
+    public function createCbxSubjectGrantAsyncWithHttpInfo($subject_id, $create_cbx_subject_grant_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxSubjectGrantResponse';
-        $request = $this->createCbxSubjectGrantRequest($subject_id);
+        $request = $this->createCbxSubjectGrantRequest($subject_id, $create_cbx_subject_grant_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -12620,16 +13043,23 @@ class CBXApi
      * Create request for operation 'createCbxSubjectGrant'
      *
      * @param  string $subject_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectGrantRequest $create_cbx_subject_grant_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxSubjectGrantRequest($subject_id)
+    public function createCbxSubjectGrantRequest($subject_id, $create_cbx_subject_grant_request)
     {
         // verify the required parameter 'subject_id' is set
         if ($subject_id === null || (is_array($subject_id) && count($subject_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $subject_id when calling createCbxSubjectGrant'
+            );
+        }
+        // verify the required parameter 'create_cbx_subject_grant_request' is set
+        if ($create_cbx_subject_grant_request === null || (is_array($create_cbx_subject_grant_request) && count($create_cbx_subject_grant_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_subject_grant_request when calling createCbxSubjectGrant'
             );
         }
 
@@ -12659,12 +13089,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_subject_grant_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_subject_grant_request));
+            } else {
+                $httpBody = $create_cbx_subject_grant_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -12719,14 +13155,15 @@ class CBXApi
      * Which balances would pay for a spend, and in what order.
      *
      * @param  string $subject_id subject_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectSpendPlanRequest $create_cbx_subject_spend_plan_request create_cbx_subject_spend_plan_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxSubjectSpendPlanResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxSubjectSpendPlan($subject_id)
+    public function createCbxSubjectSpendPlan($subject_id, $create_cbx_subject_spend_plan_request)
     {
-        list($response) = $this->createCbxSubjectSpendPlanWithHttpInfo($subject_id);
+        list($response) = $this->createCbxSubjectSpendPlanWithHttpInfo($subject_id, $create_cbx_subject_spend_plan_request);
         return $response;
     }
 
@@ -12736,14 +13173,15 @@ class CBXApi
      * Which balances would pay for a spend, and in what order.
      *
      * @param  string $subject_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectSpendPlanRequest $create_cbx_subject_spend_plan_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxSubjectSpendPlanResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxSubjectSpendPlanWithHttpInfo($subject_id)
+    public function createCbxSubjectSpendPlanWithHttpInfo($subject_id, $create_cbx_subject_spend_plan_request)
     {
-        $request = $this->createCbxSubjectSpendPlanRequest($subject_id);
+        $request = $this->createCbxSubjectSpendPlanRequest($subject_id, $create_cbx_subject_spend_plan_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -12949,13 +13387,14 @@ class CBXApi
      * Which balances would pay for a spend, and in what order.
      *
      * @param  string $subject_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectSpendPlanRequest $create_cbx_subject_spend_plan_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxSubjectSpendPlanAsync($subject_id)
+    public function createCbxSubjectSpendPlanAsync($subject_id, $create_cbx_subject_spend_plan_request)
     {
-        return $this->createCbxSubjectSpendPlanAsyncWithHttpInfo($subject_id)
+        return $this->createCbxSubjectSpendPlanAsyncWithHttpInfo($subject_id, $create_cbx_subject_spend_plan_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -12969,14 +13408,15 @@ class CBXApi
      * Which balances would pay for a spend, and in what order.
      *
      * @param  string $subject_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectSpendPlanRequest $create_cbx_subject_spend_plan_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxSubjectSpendPlanAsyncWithHttpInfo($subject_id)
+    public function createCbxSubjectSpendPlanAsyncWithHttpInfo($subject_id, $create_cbx_subject_spend_plan_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxSubjectSpendPlanResponse';
-        $request = $this->createCbxSubjectSpendPlanRequest($subject_id);
+        $request = $this->createCbxSubjectSpendPlanRequest($subject_id, $create_cbx_subject_spend_plan_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -13015,16 +13455,23 @@ class CBXApi
      * Create request for operation 'createCbxSubjectSpendPlan'
      *
      * @param  string $subject_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectSpendPlanRequest $create_cbx_subject_spend_plan_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxSubjectSpendPlanRequest($subject_id)
+    public function createCbxSubjectSpendPlanRequest($subject_id, $create_cbx_subject_spend_plan_request)
     {
         // verify the required parameter 'subject_id' is set
         if ($subject_id === null || (is_array($subject_id) && count($subject_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $subject_id when calling createCbxSubjectSpendPlan'
+            );
+        }
+        // verify the required parameter 'create_cbx_subject_spend_plan_request' is set
+        if ($create_cbx_subject_spend_plan_request === null || (is_array($create_cbx_subject_spend_plan_request) && count($create_cbx_subject_spend_plan_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_subject_spend_plan_request when calling createCbxSubjectSpendPlan'
             );
         }
 
@@ -13054,12 +13501,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_subject_spend_plan_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_subject_spend_plan_request));
+            } else {
+                $httpBody = $create_cbx_subject_spend_plan_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -13114,14 +13567,15 @@ class CBXApi
      * Lock a subject&#39;s tokens for a tier.
      *
      * @param  string $subject_id subject_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectStakeRequest $create_cbx_subject_stake_request create_cbx_subject_stake_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxSubjectStakeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxSubjectStake($subject_id)
+    public function createCbxSubjectStake($subject_id, $create_cbx_subject_stake_request)
     {
-        list($response) = $this->createCbxSubjectStakeWithHttpInfo($subject_id);
+        list($response) = $this->createCbxSubjectStakeWithHttpInfo($subject_id, $create_cbx_subject_stake_request);
         return $response;
     }
 
@@ -13131,14 +13585,15 @@ class CBXApi
      * Lock a subject&#39;s tokens for a tier.
      *
      * @param  string $subject_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectStakeRequest $create_cbx_subject_stake_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxSubjectStakeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxSubjectStakeWithHttpInfo($subject_id)
+    public function createCbxSubjectStakeWithHttpInfo($subject_id, $create_cbx_subject_stake_request)
     {
-        $request = $this->createCbxSubjectStakeRequest($subject_id);
+        $request = $this->createCbxSubjectStakeRequest($subject_id, $create_cbx_subject_stake_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -13344,13 +13799,14 @@ class CBXApi
      * Lock a subject&#39;s tokens for a tier.
      *
      * @param  string $subject_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectStakeRequest $create_cbx_subject_stake_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxSubjectStakeAsync($subject_id)
+    public function createCbxSubjectStakeAsync($subject_id, $create_cbx_subject_stake_request)
     {
-        return $this->createCbxSubjectStakeAsyncWithHttpInfo($subject_id)
+        return $this->createCbxSubjectStakeAsyncWithHttpInfo($subject_id, $create_cbx_subject_stake_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -13364,14 +13820,15 @@ class CBXApi
      * Lock a subject&#39;s tokens for a tier.
      *
      * @param  string $subject_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectStakeRequest $create_cbx_subject_stake_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxSubjectStakeAsyncWithHttpInfo($subject_id)
+    public function createCbxSubjectStakeAsyncWithHttpInfo($subject_id, $create_cbx_subject_stake_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxSubjectStakeResponse';
-        $request = $this->createCbxSubjectStakeRequest($subject_id);
+        $request = $this->createCbxSubjectStakeRequest($subject_id, $create_cbx_subject_stake_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -13410,16 +13867,23 @@ class CBXApi
      * Create request for operation 'createCbxSubjectStake'
      *
      * @param  string $subject_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxSubjectStakeRequest $create_cbx_subject_stake_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxSubjectStakeRequest($subject_id)
+    public function createCbxSubjectStakeRequest($subject_id, $create_cbx_subject_stake_request)
     {
         // verify the required parameter 'subject_id' is set
         if ($subject_id === null || (is_array($subject_id) && count($subject_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $subject_id when calling createCbxSubjectStake'
+            );
+        }
+        // verify the required parameter 'create_cbx_subject_stake_request' is set
+        if ($create_cbx_subject_stake_request === null || (is_array($create_cbx_subject_stake_request) && count($create_cbx_subject_stake_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_subject_stake_request when calling createCbxSubjectStake'
             );
         }
 
@@ -13449,12 +13913,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_subject_stake_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_subject_stake_request));
+            } else {
+                $httpBody = $create_cbx_subject_stake_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -13903,14 +14373,15 @@ class CBXApi
      *
      * Start wallet verification. Returns a message for the user to sign.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletChallengeRequest $create_cbx_wallet_challenge_request create_cbx_wallet_challenge_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxWalletChallengeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxWalletChallenge()
+    public function createCbxWalletChallenge($create_cbx_wallet_challenge_request)
     {
-        list($response) = $this->createCbxWalletChallengeWithHttpInfo();
+        list($response) = $this->createCbxWalletChallengeWithHttpInfo($create_cbx_wallet_challenge_request);
         return $response;
     }
 
@@ -13919,14 +14390,15 @@ class CBXApi
      *
      * Start wallet verification. Returns a message for the user to sign.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletChallengeRequest $create_cbx_wallet_challenge_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxWalletChallengeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxWalletChallengeWithHttpInfo()
+    public function createCbxWalletChallengeWithHttpInfo($create_cbx_wallet_challenge_request)
     {
-        $request = $this->createCbxWalletChallengeRequest();
+        $request = $this->createCbxWalletChallengeRequest($create_cbx_wallet_challenge_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -14131,13 +14603,14 @@ class CBXApi
      *
      * Start wallet verification. Returns a message for the user to sign.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletChallengeRequest $create_cbx_wallet_challenge_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxWalletChallengeAsync()
+    public function createCbxWalletChallengeAsync($create_cbx_wallet_challenge_request)
     {
-        return $this->createCbxWalletChallengeAsyncWithHttpInfo()
+        return $this->createCbxWalletChallengeAsyncWithHttpInfo($create_cbx_wallet_challenge_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -14150,14 +14623,15 @@ class CBXApi
      *
      * Start wallet verification. Returns a message for the user to sign.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletChallengeRequest $create_cbx_wallet_challenge_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxWalletChallengeAsyncWithHttpInfo()
+    public function createCbxWalletChallengeAsyncWithHttpInfo($create_cbx_wallet_challenge_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxWalletChallengeResponse';
-        $request = $this->createCbxWalletChallengeRequest();
+        $request = $this->createCbxWalletChallengeRequest($create_cbx_wallet_challenge_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -14195,12 +14669,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxWalletChallenge'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletChallengeRequest $create_cbx_wallet_challenge_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxWalletChallengeRequest()
+    public function createCbxWalletChallengeRequest($create_cbx_wallet_challenge_request)
     {
+        // verify the required parameter 'create_cbx_wallet_challenge_request' is set
+        if ($create_cbx_wallet_challenge_request === null || (is_array($create_cbx_wallet_challenge_request) && count($create_cbx_wallet_challenge_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_wallet_challenge_request when calling createCbxWalletChallenge'
+            );
+        }
 
         $resourcePath = '/v1/cbx/wallets/challenge';
         $formParams = [];
@@ -14220,12 +14701,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_wallet_challenge_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_wallet_challenge_request));
+            } else {
+                $httpBody = $create_cbx_wallet_challenge_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -14279,14 +14766,15 @@ class CBXApi
      *
      * Present the signature. Returns a ship / do-not-ship decision.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletPaymentConfirmRequest $create_cbx_wallet_payment_confirm_request create_cbx_wallet_payment_confirm_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxWalletPaymentConfirmResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxWalletPaymentConfirm()
+    public function createCbxWalletPaymentConfirm($create_cbx_wallet_payment_confirm_request)
     {
-        list($response) = $this->createCbxWalletPaymentConfirmWithHttpInfo();
+        list($response) = $this->createCbxWalletPaymentConfirmWithHttpInfo($create_cbx_wallet_payment_confirm_request);
         return $response;
     }
 
@@ -14295,14 +14783,15 @@ class CBXApi
      *
      * Present the signature. Returns a ship / do-not-ship decision.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletPaymentConfirmRequest $create_cbx_wallet_payment_confirm_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxWalletPaymentConfirmResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxWalletPaymentConfirmWithHttpInfo()
+    public function createCbxWalletPaymentConfirmWithHttpInfo($create_cbx_wallet_payment_confirm_request)
     {
-        $request = $this->createCbxWalletPaymentConfirmRequest();
+        $request = $this->createCbxWalletPaymentConfirmRequest($create_cbx_wallet_payment_confirm_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -14507,13 +14996,14 @@ class CBXApi
      *
      * Present the signature. Returns a ship / do-not-ship decision.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletPaymentConfirmRequest $create_cbx_wallet_payment_confirm_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxWalletPaymentConfirmAsync()
+    public function createCbxWalletPaymentConfirmAsync($create_cbx_wallet_payment_confirm_request)
     {
-        return $this->createCbxWalletPaymentConfirmAsyncWithHttpInfo()
+        return $this->createCbxWalletPaymentConfirmAsyncWithHttpInfo($create_cbx_wallet_payment_confirm_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -14526,14 +15016,15 @@ class CBXApi
      *
      * Present the signature. Returns a ship / do-not-ship decision.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletPaymentConfirmRequest $create_cbx_wallet_payment_confirm_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxWalletPaymentConfirmAsyncWithHttpInfo()
+    public function createCbxWalletPaymentConfirmAsyncWithHttpInfo($create_cbx_wallet_payment_confirm_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxWalletPaymentConfirmResponse';
-        $request = $this->createCbxWalletPaymentConfirmRequest();
+        $request = $this->createCbxWalletPaymentConfirmRequest($create_cbx_wallet_payment_confirm_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -14571,12 +15062,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxWalletPaymentConfirm'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletPaymentConfirmRequest $create_cbx_wallet_payment_confirm_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxWalletPaymentConfirmRequest()
+    public function createCbxWalletPaymentConfirmRequest($create_cbx_wallet_payment_confirm_request)
     {
+        // verify the required parameter 'create_cbx_wallet_payment_confirm_request' is set
+        if ($create_cbx_wallet_payment_confirm_request === null || (is_array($create_cbx_wallet_payment_confirm_request) && count($create_cbx_wallet_payment_confirm_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_wallet_payment_confirm_request when calling createCbxWalletPaymentConfirm'
+            );
+        }
 
         $resourcePath = '/v1/cbx/wallet-payments/confirm';
         $formParams = [];
@@ -14596,12 +15094,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_wallet_payment_confirm_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_wallet_payment_confirm_request));
+            } else {
+                $httpBody = $create_cbx_wallet_payment_confirm_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -14655,14 +15159,15 @@ class CBXApi
      *
      * Build a transfer for the buyer to sign themselves.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletPaymentQuoteRequest $create_cbx_wallet_payment_quote_request create_cbx_wallet_payment_quote_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxWalletPaymentQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxWalletPaymentQuote()
+    public function createCbxWalletPaymentQuote($create_cbx_wallet_payment_quote_request)
     {
-        list($response) = $this->createCbxWalletPaymentQuoteWithHttpInfo();
+        list($response) = $this->createCbxWalletPaymentQuoteWithHttpInfo($create_cbx_wallet_payment_quote_request);
         return $response;
     }
 
@@ -14671,14 +15176,15 @@ class CBXApi
      *
      * Build a transfer for the buyer to sign themselves.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletPaymentQuoteRequest $create_cbx_wallet_payment_quote_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxWalletPaymentQuoteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxWalletPaymentQuoteWithHttpInfo()
+    public function createCbxWalletPaymentQuoteWithHttpInfo($create_cbx_wallet_payment_quote_request)
     {
-        $request = $this->createCbxWalletPaymentQuoteRequest();
+        $request = $this->createCbxWalletPaymentQuoteRequest($create_cbx_wallet_payment_quote_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -14883,13 +15389,14 @@ class CBXApi
      *
      * Build a transfer for the buyer to sign themselves.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletPaymentQuoteRequest $create_cbx_wallet_payment_quote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxWalletPaymentQuoteAsync()
+    public function createCbxWalletPaymentQuoteAsync($create_cbx_wallet_payment_quote_request)
     {
-        return $this->createCbxWalletPaymentQuoteAsyncWithHttpInfo()
+        return $this->createCbxWalletPaymentQuoteAsyncWithHttpInfo($create_cbx_wallet_payment_quote_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -14902,14 +15409,15 @@ class CBXApi
      *
      * Build a transfer for the buyer to sign themselves.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletPaymentQuoteRequest $create_cbx_wallet_payment_quote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxWalletPaymentQuoteAsyncWithHttpInfo()
+    public function createCbxWalletPaymentQuoteAsyncWithHttpInfo($create_cbx_wallet_payment_quote_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxWalletPaymentQuoteResponse';
-        $request = $this->createCbxWalletPaymentQuoteRequest();
+        $request = $this->createCbxWalletPaymentQuoteRequest($create_cbx_wallet_payment_quote_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -14947,12 +15455,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxWalletPaymentQuote'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletPaymentQuoteRequest $create_cbx_wallet_payment_quote_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxWalletPaymentQuoteRequest()
+    public function createCbxWalletPaymentQuoteRequest($create_cbx_wallet_payment_quote_request)
     {
+        // verify the required parameter 'create_cbx_wallet_payment_quote_request' is set
+        if ($create_cbx_wallet_payment_quote_request === null || (is_array($create_cbx_wallet_payment_quote_request) && count($create_cbx_wallet_payment_quote_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_wallet_payment_quote_request when calling createCbxWalletPaymentQuote'
+            );
+        }
 
         $resourcePath = '/v1/cbx/wallet-payments/quote';
         $formParams = [];
@@ -14972,12 +15487,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_wallet_payment_quote_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_wallet_payment_quote_request));
+            } else {
+                $httpBody = $create_cbx_wallet_payment_quote_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -15032,14 +15553,15 @@ class CBXApi
      * A human decides on a held payment.
      *
      * @param  string $payment_id payment_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletPaymentResolveRequest $create_cbx_wallet_payment_resolve_request create_cbx_wallet_payment_resolve_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxWalletPaymentResolveResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxWalletPaymentResolve($payment_id)
+    public function createCbxWalletPaymentResolve($payment_id, $create_cbx_wallet_payment_resolve_request)
     {
-        list($response) = $this->createCbxWalletPaymentResolveWithHttpInfo($payment_id);
+        list($response) = $this->createCbxWalletPaymentResolveWithHttpInfo($payment_id, $create_cbx_wallet_payment_resolve_request);
         return $response;
     }
 
@@ -15049,14 +15571,15 @@ class CBXApi
      * A human decides on a held payment.
      *
      * @param  string $payment_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletPaymentResolveRequest $create_cbx_wallet_payment_resolve_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxWalletPaymentResolveResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxWalletPaymentResolveWithHttpInfo($payment_id)
+    public function createCbxWalletPaymentResolveWithHttpInfo($payment_id, $create_cbx_wallet_payment_resolve_request)
     {
-        $request = $this->createCbxWalletPaymentResolveRequest($payment_id);
+        $request = $this->createCbxWalletPaymentResolveRequest($payment_id, $create_cbx_wallet_payment_resolve_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -15262,13 +15785,14 @@ class CBXApi
      * A human decides on a held payment.
      *
      * @param  string $payment_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletPaymentResolveRequest $create_cbx_wallet_payment_resolve_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxWalletPaymentResolveAsync($payment_id)
+    public function createCbxWalletPaymentResolveAsync($payment_id, $create_cbx_wallet_payment_resolve_request)
     {
-        return $this->createCbxWalletPaymentResolveAsyncWithHttpInfo($payment_id)
+        return $this->createCbxWalletPaymentResolveAsyncWithHttpInfo($payment_id, $create_cbx_wallet_payment_resolve_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -15282,14 +15806,15 @@ class CBXApi
      * A human decides on a held payment.
      *
      * @param  string $payment_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletPaymentResolveRequest $create_cbx_wallet_payment_resolve_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxWalletPaymentResolveAsyncWithHttpInfo($payment_id)
+    public function createCbxWalletPaymentResolveAsyncWithHttpInfo($payment_id, $create_cbx_wallet_payment_resolve_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxWalletPaymentResolveResponse';
-        $request = $this->createCbxWalletPaymentResolveRequest($payment_id);
+        $request = $this->createCbxWalletPaymentResolveRequest($payment_id, $create_cbx_wallet_payment_resolve_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -15328,16 +15853,23 @@ class CBXApi
      * Create request for operation 'createCbxWalletPaymentResolve'
      *
      * @param  string $payment_id (required)
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletPaymentResolveRequest $create_cbx_wallet_payment_resolve_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxWalletPaymentResolveRequest($payment_id)
+    public function createCbxWalletPaymentResolveRequest($payment_id, $create_cbx_wallet_payment_resolve_request)
     {
         // verify the required parameter 'payment_id' is set
         if ($payment_id === null || (is_array($payment_id) && count($payment_id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $payment_id when calling createCbxWalletPaymentResolve'
+            );
+        }
+        // verify the required parameter 'create_cbx_wallet_payment_resolve_request' is set
+        if ($create_cbx_wallet_payment_resolve_request === null || (is_array($create_cbx_wallet_payment_resolve_request) && count($create_cbx_wallet_payment_resolve_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_wallet_payment_resolve_request when calling createCbxWalletPaymentResolve'
             );
         }
 
@@ -15367,12 +15899,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_wallet_payment_resolve_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_wallet_payment_resolve_request));
+            } else {
+                $httpBody = $create_cbx_wallet_payment_resolve_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -15426,14 +15964,15 @@ class CBXApi
      *
      * Complete wallet verification with the user&#39;s signature.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletVerifyRequest $create_cbx_wallet_verify_request create_cbx_wallet_verify_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Cbx\CreateCbxWalletVerifyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCbxWalletVerify()
+    public function createCbxWalletVerify($create_cbx_wallet_verify_request)
     {
-        list($response) = $this->createCbxWalletVerifyWithHttpInfo();
+        list($response) = $this->createCbxWalletVerifyWithHttpInfo($create_cbx_wallet_verify_request);
         return $response;
     }
 
@@ -15442,14 +15981,15 @@ class CBXApi
      *
      * Complete wallet verification with the user&#39;s signature.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletVerifyRequest $create_cbx_wallet_verify_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Cbx\CreateCbxWalletVerifyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCbxWalletVerifyWithHttpInfo()
+    public function createCbxWalletVerifyWithHttpInfo($create_cbx_wallet_verify_request)
     {
-        $request = $this->createCbxWalletVerifyRequest();
+        $request = $this->createCbxWalletVerifyRequest($create_cbx_wallet_verify_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -15654,13 +16194,14 @@ class CBXApi
      *
      * Complete wallet verification with the user&#39;s signature.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletVerifyRequest $create_cbx_wallet_verify_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxWalletVerifyAsync()
+    public function createCbxWalletVerifyAsync($create_cbx_wallet_verify_request)
     {
-        return $this->createCbxWalletVerifyAsyncWithHttpInfo()
+        return $this->createCbxWalletVerifyAsyncWithHttpInfo($create_cbx_wallet_verify_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -15673,14 +16214,15 @@ class CBXApi
      *
      * Complete wallet verification with the user&#39;s signature.
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletVerifyRequest $create_cbx_wallet_verify_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCbxWalletVerifyAsyncWithHttpInfo()
+    public function createCbxWalletVerifyAsyncWithHttpInfo($create_cbx_wallet_verify_request)
     {
         $returnType = '\Crossly\Model\Cbx\CreateCbxWalletVerifyResponse';
-        $request = $this->createCbxWalletVerifyRequest();
+        $request = $this->createCbxWalletVerifyRequest($create_cbx_wallet_verify_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -15718,12 +16260,19 @@ class CBXApi
     /**
      * Create request for operation 'createCbxWalletVerify'
      *
+     * @param  \Crossly\Model\Cbx\CreateCbxWalletVerifyRequest $create_cbx_wallet_verify_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCbxWalletVerifyRequest()
+    public function createCbxWalletVerifyRequest($create_cbx_wallet_verify_request)
     {
+        // verify the required parameter 'create_cbx_wallet_verify_request' is set
+        if ($create_cbx_wallet_verify_request === null || (is_array($create_cbx_wallet_verify_request) && count($create_cbx_wallet_verify_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_cbx_wallet_verify_request when calling createCbxWalletVerify'
+            );
+        }
 
         $resourcePath = '/v1/cbx/wallets/verify';
         $formParams = [];
@@ -15743,12 +16292,18 @@ class CBXApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_cbx_wallet_verify_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_cbx_wallet_verify_request));
+            } else {
+                $httpBody = $create_cbx_wallet_verify_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

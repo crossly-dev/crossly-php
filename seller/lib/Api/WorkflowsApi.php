@@ -1320,15 +1320,16 @@ class WorkflowsApi
      *
      * Create a multi-step workflow chain.
      *
+     * @param  \Crossly\Model\Workflow\CreateWorkflowChainRequest $create_workflow_chain_request create_workflow_chain_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\IdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      * @deprecated
      */
-    public function createWorkflowChain()
+    public function createWorkflowChain($create_workflow_chain_request)
     {
-        list($response) = $this->createWorkflowChainWithHttpInfo();
+        list($response) = $this->createWorkflowChainWithHttpInfo($create_workflow_chain_request);
         return $response;
     }
 
@@ -1337,15 +1338,16 @@ class WorkflowsApi
      *
      * Create a multi-step workflow chain.
      *
+     * @param  \Crossly\Model\Workflow\CreateWorkflowChainRequest $create_workflow_chain_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\IdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      * @deprecated
      */
-    public function createWorkflowChainWithHttpInfo()
+    public function createWorkflowChainWithHttpInfo($create_workflow_chain_request)
     {
-        $request = $this->createWorkflowChainRequest();
+        $request = $this->createWorkflowChainRequest($create_workflow_chain_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1550,14 +1552,15 @@ class WorkflowsApi
      *
      * Create a multi-step workflow chain.
      *
+     * @param  \Crossly\Model\Workflow\CreateWorkflowChainRequest $create_workflow_chain_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      * @deprecated
      */
-    public function createWorkflowChainAsync()
+    public function createWorkflowChainAsync($create_workflow_chain_request)
     {
-        return $this->createWorkflowChainAsyncWithHttpInfo()
+        return $this->createWorkflowChainAsyncWithHttpInfo($create_workflow_chain_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1570,15 +1573,16 @@ class WorkflowsApi
      *
      * Create a multi-step workflow chain.
      *
+     * @param  \Crossly\Model\Workflow\CreateWorkflowChainRequest $create_workflow_chain_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      * @deprecated
      */
-    public function createWorkflowChainAsyncWithHttpInfo()
+    public function createWorkflowChainAsyncWithHttpInfo($create_workflow_chain_request)
     {
         $returnType = '\Crossly\Model\Common\IdResponse';
-        $request = $this->createWorkflowChainRequest();
+        $request = $this->createWorkflowChainRequest($create_workflow_chain_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1616,13 +1620,20 @@ class WorkflowsApi
     /**
      * Create request for operation 'createWorkflowChain'
      *
+     * @param  \Crossly\Model\Workflow\CreateWorkflowChainRequest $create_workflow_chain_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      * @deprecated
      */
-    public function createWorkflowChainRequest()
+    public function createWorkflowChainRequest($create_workflow_chain_request)
     {
+        // verify the required parameter 'create_workflow_chain_request' is set
+        if ($create_workflow_chain_request === null || (is_array($create_workflow_chain_request) && count($create_workflow_chain_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_workflow_chain_request when calling createWorkflowChain'
+            );
+        }
 
         $resourcePath = '/v1/workflow-chains';
         $formParams = [];
@@ -1642,12 +1653,18 @@ class WorkflowsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_workflow_chain_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_workflow_chain_request));
+            } else {
+                $httpBody = $create_workflow_chain_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3701,15 +3718,15 @@ class WorkflowsApi
      *
      * Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
      *
-     * @param  array<string,mixed> $request_body request_body (required)
+     * @param  \Crossly\Model\Workflow\CreateWorkflowImportRequest $create_workflow_import_request create_workflow_import_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Workflow\CreateWorkflowImportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorkflowImport($request_body)
+    public function createWorkflowImport($create_workflow_import_request = null)
     {
-        list($response) = $this->createWorkflowImportWithHttpInfo($request_body);
+        list($response) = $this->createWorkflowImportWithHttpInfo($create_workflow_import_request);
         return $response;
     }
 
@@ -3718,15 +3735,15 @@ class WorkflowsApi
      *
      * Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Workflow\CreateWorkflowImportRequest $create_workflow_import_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Workflow\CreateWorkflowImportResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorkflowImportWithHttpInfo($request_body)
+    public function createWorkflowImportWithHttpInfo($create_workflow_import_request = null)
     {
-        $request = $this->createWorkflowImportRequest($request_body);
+        $request = $this->createWorkflowImportRequest($create_workflow_import_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3931,14 +3948,14 @@ class WorkflowsApi
      *
      * Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Workflow\CreateWorkflowImportRequest $create_workflow_import_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorkflowImportAsync($request_body)
+    public function createWorkflowImportAsync($create_workflow_import_request = null)
     {
-        return $this->createWorkflowImportAsyncWithHttpInfo($request_body)
+        return $this->createWorkflowImportAsyncWithHttpInfo($create_workflow_import_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3951,15 +3968,15 @@ class WorkflowsApi
      *
      * Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Workflow\CreateWorkflowImportRequest $create_workflow_import_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorkflowImportAsyncWithHttpInfo($request_body)
+    public function createWorkflowImportAsyncWithHttpInfo($create_workflow_import_request = null)
     {
         $returnType = '\Crossly\Model\Workflow\CreateWorkflowImportResponse';
-        $request = $this->createWorkflowImportRequest($request_body);
+        $request = $this->createWorkflowImportRequest($create_workflow_import_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3997,19 +4014,13 @@ class WorkflowsApi
     /**
      * Create request for operation 'createWorkflowImport'
      *
-     * @param  array<string,mixed> $request_body (required)
+     * @param  \Crossly\Model\Workflow\CreateWorkflowImportRequest $create_workflow_import_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorkflowImportRequest($request_body)
+    public function createWorkflowImportRequest($create_workflow_import_request = null)
     {
-        // verify the required parameter 'request_body' is set
-        if ($request_body === null || (is_array($request_body) && count($request_body) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $request_body when calling createWorkflowImport'
-            );
-        }
 
         $resourcePath = '/v1/workflows/import';
         $formParams = [];
@@ -4034,11 +4045,11 @@ class WorkflowsApi
         }
 
         // for model (json/xml)
-        if (isset($request_body)) {
+        if (isset($create_workflow_import_request)) {
             if ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($request_body));
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_workflow_import_request));
             } else {
-                $httpBody = $request_body;
+                $httpBody = $create_workflow_import_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -7303,14 +7314,15 @@ class WorkflowsApi
      *
      * @param  string $id Workflow id. (required)
      * @param  int $v The version number to restore. (required)
+     * @param  \Crossly\Model\Workflow\CreateWorkflowVersionRestoreRequest $create_workflow_version_restore_request create_workflow_version_restore_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\WorkflowResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createWorkflowVersionRestore($id, $v)
+    public function createWorkflowVersionRestore($id, $v, $create_workflow_version_restore_request = null)
     {
-        list($response) = $this->createWorkflowVersionRestoreWithHttpInfo($id, $v);
+        list($response) = $this->createWorkflowVersionRestoreWithHttpInfo($id, $v, $create_workflow_version_restore_request);
         return $response;
     }
 
@@ -7321,14 +7333,15 @@ class WorkflowsApi
      *
      * @param  string $id Workflow id. (required)
      * @param  int $v The version number to restore. (required)
+     * @param  \Crossly\Model\Workflow\CreateWorkflowVersionRestoreRequest $create_workflow_version_restore_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\WorkflowResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorkflowVersionRestoreWithHttpInfo($id, $v)
+    public function createWorkflowVersionRestoreWithHttpInfo($id, $v, $create_workflow_version_restore_request = null)
     {
-        $request = $this->createWorkflowVersionRestoreRequest($id, $v);
+        $request = $this->createWorkflowVersionRestoreRequest($id, $v, $create_workflow_version_restore_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7535,13 +7548,14 @@ class WorkflowsApi
      *
      * @param  string $id Workflow id. (required)
      * @param  int $v The version number to restore. (required)
+     * @param  \Crossly\Model\Workflow\CreateWorkflowVersionRestoreRequest $create_workflow_version_restore_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorkflowVersionRestoreAsync($id, $v)
+    public function createWorkflowVersionRestoreAsync($id, $v, $create_workflow_version_restore_request = null)
     {
-        return $this->createWorkflowVersionRestoreAsyncWithHttpInfo($id, $v)
+        return $this->createWorkflowVersionRestoreAsyncWithHttpInfo($id, $v, $create_workflow_version_restore_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7556,14 +7570,15 @@ class WorkflowsApi
      *
      * @param  string $id Workflow id. (required)
      * @param  int $v The version number to restore. (required)
+     * @param  \Crossly\Model\Workflow\CreateWorkflowVersionRestoreRequest $create_workflow_version_restore_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorkflowVersionRestoreAsyncWithHttpInfo($id, $v)
+    public function createWorkflowVersionRestoreAsyncWithHttpInfo($id, $v, $create_workflow_version_restore_request = null)
     {
         $returnType = '\Crossly\Model\Common\WorkflowResponse';
-        $request = $this->createWorkflowVersionRestoreRequest($id, $v);
+        $request = $this->createWorkflowVersionRestoreRequest($id, $v, $create_workflow_version_restore_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7603,11 +7618,12 @@ class WorkflowsApi
      *
      * @param  string $id Workflow id. (required)
      * @param  int $v The version number to restore. (required)
+     * @param  \Crossly\Model\Workflow\CreateWorkflowVersionRestoreRequest $create_workflow_version_restore_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorkflowVersionRestoreRequest($id, $v)
+    public function createWorkflowVersionRestoreRequest($id, $v, $create_workflow_version_restore_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -7660,12 +7676,18 @@ class WorkflowsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_workflow_version_restore_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_workflow_version_restore_request));
+            } else {
+                $httpBody = $create_workflow_version_restore_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -15217,15 +15239,16 @@ class WorkflowsApi
      * Replace a workflow chain wholesale.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Workflow\CreateWorkflowChainRequest $create_workflow_chain_request create_workflow_chain_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\OkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      * @deprecated
      */
-    public function updateWorkflowChain($id)
+    public function updateWorkflowChain($id, $create_workflow_chain_request)
     {
-        list($response) = $this->updateWorkflowChainWithHttpInfo($id);
+        list($response) = $this->updateWorkflowChainWithHttpInfo($id, $create_workflow_chain_request);
         return $response;
     }
 
@@ -15235,15 +15258,16 @@ class WorkflowsApi
      * Replace a workflow chain wholesale.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Workflow\CreateWorkflowChainRequest $create_workflow_chain_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\OkResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      * @deprecated
      */
-    public function updateWorkflowChainWithHttpInfo($id)
+    public function updateWorkflowChainWithHttpInfo($id, $create_workflow_chain_request)
     {
-        $request = $this->updateWorkflowChainRequest($id);
+        $request = $this->updateWorkflowChainRequest($id, $create_workflow_chain_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -15449,14 +15473,15 @@ class WorkflowsApi
      * Replace a workflow chain wholesale.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Workflow\CreateWorkflowChainRequest $create_workflow_chain_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      * @deprecated
      */
-    public function updateWorkflowChainAsync($id)
+    public function updateWorkflowChainAsync($id, $create_workflow_chain_request)
     {
-        return $this->updateWorkflowChainAsyncWithHttpInfo($id)
+        return $this->updateWorkflowChainAsyncWithHttpInfo($id, $create_workflow_chain_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -15470,15 +15495,16 @@ class WorkflowsApi
      * Replace a workflow chain wholesale.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Workflow\CreateWorkflowChainRequest $create_workflow_chain_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      * @deprecated
      */
-    public function updateWorkflowChainAsyncWithHttpInfo($id)
+    public function updateWorkflowChainAsyncWithHttpInfo($id, $create_workflow_chain_request)
     {
         $returnType = '\Crossly\Model\Common\OkResponse';
-        $request = $this->updateWorkflowChainRequest($id);
+        $request = $this->updateWorkflowChainRequest($id, $create_workflow_chain_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -15517,17 +15543,24 @@ class WorkflowsApi
      * Create request for operation 'updateWorkflowChain'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Workflow\CreateWorkflowChainRequest $create_workflow_chain_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      * @deprecated
      */
-    public function updateWorkflowChainRequest($id)
+    public function updateWorkflowChainRequest($id, $create_workflow_chain_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateWorkflowChain'
+            );
+        }
+        // verify the required parameter 'create_workflow_chain_request' is set
+        if ($create_workflow_chain_request === null || (is_array($create_workflow_chain_request) && count($create_workflow_chain_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_workflow_chain_request when calling updateWorkflowChain'
             );
         }
 
@@ -15557,12 +15590,18 @@ class WorkflowsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_workflow_chain_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_workflow_chain_request));
+            } else {
+                $httpBody = $create_workflow_chain_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

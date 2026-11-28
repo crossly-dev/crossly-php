@@ -183,9 +183,9 @@ class GetVaultMarketOptionComboRfqResponseAnswers implements ModelInterface, Arr
         return self::$openAPIModelName;
     }
 
+    const STATUS_EXPIRED = 'expired';
     const STATUS_LIVE = 'live';
     const STATUS_ACCEPTED = 'accepted';
-    const STATUS_EXPIRED = 'expired';
     const STATUS_WITHDRAWN = 'withdrawn';
 
     /**
@@ -196,9 +196,9 @@ class GetVaultMarketOptionComboRfqResponseAnswers implements ModelInterface, Arr
     public function getStatusAllowableValues()
     {
         return [
+            self::STATUS_EXPIRED,
             self::STATUS_LIVE,
             self::STATUS_ACCEPTED,
-            self::STATUS_EXPIRED,
             self::STATUS_WITHDRAWN,
         ];
     }

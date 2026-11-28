@@ -33,7 +33,7 @@ Method | HTTP request | Description
 ## `createCosmDesignerChainAutoUnlock()`
 
 ```php
-createCosmDesignerChainAutoUnlock($request_body): \Crossly\Model\Cosm\CreateCosmDesignerChainAutoUnlockResponse
+createCosmDesignerChainAutoUnlock($create_cosm_designer_chain_auto_unlock_request): \Crossly\Model\Cosm\CreateCosmDesignerChainAutoUnlockResponse
 ```
 
 
@@ -57,10 +57,10 @@ $apiInstance = new Crossly\Api\DefaultApi(
     new GuzzleHttp\Client(),
     $config
 );
-$request_body = NULL; // array<string,mixed>
+$create_cosm_designer_chain_auto_unlock_request = new \Crossly\Model\Cosm\CreateCosmDesignerChainAutoUnlockRequest(); // \Crossly\Model\Cosm\CreateCosmDesignerChainAutoUnlockRequest
 
 try {
-    $result = $apiInstance->createCosmDesignerChainAutoUnlock($request_body);
+    $result = $apiInstance->createCosmDesignerChainAutoUnlock($create_cosm_designer_chain_auto_unlock_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DefaultApi->createCosmDesignerChainAutoUnlock: ', $e->getMessage(), PHP_EOL;
@@ -71,7 +71,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **request_body** | **array<string,mixed>**|  |
+ **create_cosm_designer_chain_auto_unlock_request** | **\Crossly\Model\Cosm\CreateCosmDesignerChainAutoUnlockRequest**|  |
 
 ### Return type
 
@@ -92,7 +92,7 @@ Name | Type | Description  | Notes
 ## `createCosmDesignerChainUnlock()`
 
 ```php
-createCosmDesignerChainUnlock($request_body): \Crossly\Model\Cosm\CreateCosmDesignerChainUnlockResponse
+createCosmDesignerChainUnlock($create_cosm_designer_chain_unlock_request): \Crossly\Model\Cosm\CreateCosmDesignerChainUnlockResponse
 ```
 
 
@@ -116,10 +116,10 @@ $apiInstance = new Crossly\Api\DefaultApi(
     new GuzzleHttp\Client(),
     $config
 );
-$request_body = NULL; // array<string,mixed>
+$create_cosm_designer_chain_unlock_request = new \Crossly\Model\Cosm\CreateCosmDesignerChainUnlockRequest(); // \Crossly\Model\Cosm\CreateCosmDesignerChainUnlockRequest
 
 try {
-    $result = $apiInstance->createCosmDesignerChainUnlock($request_body);
+    $result = $apiInstance->createCosmDesignerChainUnlock($create_cosm_designer_chain_unlock_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DefaultApi->createCosmDesignerChainUnlock: ', $e->getMessage(), PHP_EOL;
@@ -130,7 +130,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **request_body** | **array<string,mixed>**|  |
+ **create_cosm_designer_chain_unlock_request** | **\Crossly\Model\Cosm\CreateCosmDesignerChainUnlockRequest**|  |
 
 ### Return type
 
@@ -151,7 +151,7 @@ Name | Type | Description  | Notes
 ## `createCosmDesignerMaterialise()`
 
 ```php
-createCosmDesignerMaterialise($request_body): \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseResponse
+createCosmDesignerMaterialise($create_cosm_designer_materialise_request): \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseResponse
 ```
 
 
@@ -175,10 +175,10 @@ $apiInstance = new Crossly\Api\DefaultApi(
     new GuzzleHttp\Client(),
     $config
 );
-$request_body = NULL; // array<string,mixed>
+$create_cosm_designer_materialise_request = new \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseRequest(); // \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseRequest
 
 try {
-    $result = $apiInstance->createCosmDesignerMaterialise($request_body);
+    $result = $apiInstance->createCosmDesignerMaterialise($create_cosm_designer_materialise_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DefaultApi->createCosmDesignerMaterialise: ', $e->getMessage(), PHP_EOL;
@@ -189,7 +189,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **request_body** | **array<string,mixed>**|  |
+ **create_cosm_designer_materialise_request** | **\Crossly\Model\Cosm\CreateCosmDesignerMaterialiseRequest**|  |
 
 ### Return type
 
@@ -210,7 +210,7 @@ Name | Type | Description  | Notes
 ## `createCosmDesignerMaterialiseConfirm()`
 
 ```php
-createCosmDesignerMaterialiseConfirm($request_body): \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseConfirmResponse
+createCosmDesignerMaterialiseConfirm($create_cosm_designer_materialise_confirm_request): \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseConfirmResponse
 ```
 
 
@@ -234,10 +234,10 @@ $apiInstance = new Crossly\Api\DefaultApi(
     new GuzzleHttp\Client(),
     $config
 );
-$request_body = NULL; // array<string,mixed>
+$create_cosm_designer_materialise_confirm_request = new \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseConfirmRequest(); // \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseConfirmRequest
 
 try {
-    $result = $apiInstance->createCosmDesignerMaterialiseConfirm($request_body);
+    $result = $apiInstance->createCosmDesignerMaterialiseConfirm($create_cosm_designer_materialise_confirm_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DefaultApi->createCosmDesignerMaterialiseConfirm: ', $e->getMessage(), PHP_EOL;
@@ -248,7 +248,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **request_body** | **array<string,mixed>**|  |
+ **create_cosm_designer_materialise_confirm_request** | **\Crossly\Model\Cosm\CreateCosmDesignerMaterialiseConfirmRequest**|  |
 
 ### Return type
 
@@ -269,7 +269,7 @@ Name | Type | Description  | Notes
 ## `createCosmDesignerMaterialiseRelease()`
 
 ```php
-createCosmDesignerMaterialiseRelease($request_body): \Crossly\Model\World\CreateWorldJobShiftReleaseResponse
+createCosmDesignerMaterialiseRelease($create_cosm_designer_materialise_release_request): \Crossly\Model\World\CreateWorldJobShiftReleaseResponse
 ```
 
 
@@ -293,10 +293,10 @@ $apiInstance = new Crossly\Api\DefaultApi(
     new GuzzleHttp\Client(),
     $config
 );
-$request_body = NULL; // array<string,mixed>
+$create_cosm_designer_materialise_release_request = new \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseReleaseRequest(); // \Crossly\Model\Cosm\CreateCosmDesignerMaterialiseReleaseRequest
 
 try {
-    $result = $apiInstance->createCosmDesignerMaterialiseRelease($request_body);
+    $result = $apiInstance->createCosmDesignerMaterialiseRelease($create_cosm_designer_materialise_release_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DefaultApi->createCosmDesignerMaterialiseRelease: ', $e->getMessage(), PHP_EOL;
@@ -307,7 +307,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **request_body** | **array<string,mixed>**|  |
+ **create_cosm_designer_materialise_release_request** | **\Crossly\Model\Cosm\CreateCosmDesignerMaterialiseReleaseRequest**|  |
 
 ### Return type
 
@@ -328,7 +328,7 @@ Name | Type | Description  | Notes
 ## `createCosmDesignerSubmitForReview()`
 
 ```php
-createCosmDesignerSubmitForReview($request_body): \Crossly\Model\Cosm\CreateCosmDesignerSubmitForReviewResponse
+createCosmDesignerSubmitForReview($create_cosm_designer_chain_unlock_request): \Crossly\Model\Cosm\CreateCosmDesignerSubmitForReviewResponse
 ```
 
 
@@ -352,10 +352,10 @@ $apiInstance = new Crossly\Api\DefaultApi(
     new GuzzleHttp\Client(),
     $config
 );
-$request_body = NULL; // array<string,mixed>
+$create_cosm_designer_chain_unlock_request = new \Crossly\Model\Cosm\CreateCosmDesignerChainUnlockRequest(); // \Crossly\Model\Cosm\CreateCosmDesignerChainUnlockRequest
 
 try {
-    $result = $apiInstance->createCosmDesignerSubmitForReview($request_body);
+    $result = $apiInstance->createCosmDesignerSubmitForReview($create_cosm_designer_chain_unlock_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DefaultApi->createCosmDesignerSubmitForReview: ', $e->getMessage(), PHP_EOL;
@@ -366,7 +366,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **request_body** | **array<string,mixed>**|  |
+ **create_cosm_designer_chain_unlock_request** | **\Crossly\Model\Cosm\CreateCosmDesignerChainUnlockRequest**|  |
 
 ### Return type
 
@@ -387,7 +387,7 @@ Name | Type | Description  | Notes
 ## `createCosmDesignerTerm()`
 
 ```php
-createCosmDesignerTerm($request_body): \Crossly\Model\Cosm\CreateCosmDesignerTermResponse
+createCosmDesignerTerm($create_cosm_designer_term_request): \Crossly\Model\Cosm\CreateCosmDesignerTermResponse
 ```
 
 
@@ -411,10 +411,10 @@ $apiInstance = new Crossly\Api\DefaultApi(
     new GuzzleHttp\Client(),
     $config
 );
-$request_body = NULL; // array<string,mixed>
+$create_cosm_designer_term_request = new \Crossly\Model\Cosm\CreateCosmDesignerTermRequest(); // \Crossly\Model\Cosm\CreateCosmDesignerTermRequest
 
 try {
-    $result = $apiInstance->createCosmDesignerTerm($request_body);
+    $result = $apiInstance->createCosmDesignerTerm($create_cosm_designer_term_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DefaultApi->createCosmDesignerTerm: ', $e->getMessage(), PHP_EOL;
@@ -425,7 +425,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **request_body** | **array<string,mixed>**|  |
+ **create_cosm_designer_term_request** | **\Crossly\Model\Cosm\CreateCosmDesignerTermRequest**|  |
 
 ### Return type
 

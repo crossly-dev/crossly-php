@@ -1771,14 +1771,16 @@ class StallsApi
      * A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
      *
      * @param  string $slug slug (required)
+     * @param  string $from from (optional)
+     * @param  float $days days (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Stall\GetStallStreetAerialResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function getStallStreetAerial($slug)
+    public function getStallStreetAerial($slug, $from = null, $days = null)
     {
-        list($response) = $this->getStallStreetAerialWithHttpInfo($slug);
+        list($response) = $this->getStallStreetAerialWithHttpInfo($slug, $from, $days);
         return $response;
     }
 
@@ -1788,14 +1790,16 @@ class StallsApi
      * A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
      *
      * @param  string $slug (required)
+     * @param  string $from (optional)
+     * @param  float $days (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Stall\GetStallStreetAerialResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getStallStreetAerialWithHttpInfo($slug)
+    public function getStallStreetAerialWithHttpInfo($slug, $from = null, $days = null)
     {
-        $request = $this->getStallStreetAerialRequest($slug);
+        $request = $this->getStallStreetAerialRequest($slug, $from, $days);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2001,13 +2005,15 @@ class StallsApi
      * A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
      *
      * @param  string $slug (required)
+     * @param  string $from (optional)
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getStallStreetAerialAsync($slug)
+    public function getStallStreetAerialAsync($slug, $from = null, $days = null)
     {
-        return $this->getStallStreetAerialAsyncWithHttpInfo($slug)
+        return $this->getStallStreetAerialAsyncWithHttpInfo($slug, $from, $days)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2021,14 +2027,16 @@ class StallsApi
      * A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
      *
      * @param  string $slug (required)
+     * @param  string $from (optional)
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getStallStreetAerialAsyncWithHttpInfo($slug)
+    public function getStallStreetAerialAsyncWithHttpInfo($slug, $from = null, $days = null)
     {
         $returnType = '\Crossly\Model\Stall\GetStallStreetAerialResponse';
-        $request = $this->getStallStreetAerialRequest($slug);
+        $request = $this->getStallStreetAerialRequest($slug, $from, $days);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2067,11 +2075,13 @@ class StallsApi
      * Create request for operation 'getStallStreetAerial'
      *
      * @param  string $slug (required)
+     * @param  string $from (optional)
+     * @param  float $days (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getStallStreetAerialRequest($slug)
+    public function getStallStreetAerialRequest($slug, $from = null, $days = null)
     {
         // verify the required parameter 'slug' is set
         if ($slug === null || (is_array($slug) && count($slug) === 0)) {
@@ -2087,6 +2097,28 @@ class StallsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($from !== null) {
+            if('form' === 'form' && is_array($from)) {
+                foreach($from as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['from'] = $from;
+            }
+        }
+        // query params
+        if ($days !== null) {
+            if('form' === 'form' && is_array($days)) {
+                foreach($days as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['days'] = $days;
+            }
+        }
 
 
         // path params
@@ -3708,14 +3740,15 @@ class StallsApi
      * Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Stall\UpdateStallBookingRequest $update_stall_booking_request update_stall_booking_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Stall\CreateStallBookResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateStallBooking($id)
+    public function updateStallBooking($id, $update_stall_booking_request = null)
     {
-        list($response) = $this->updateStallBookingWithHttpInfo($id);
+        list($response) = $this->updateStallBookingWithHttpInfo($id, $update_stall_booking_request);
         return $response;
     }
 
@@ -3725,14 +3758,15 @@ class StallsApi
      * Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Stall\UpdateStallBookingRequest $update_stall_booking_request (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Stall\CreateStallBookResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateStallBookingWithHttpInfo($id)
+    public function updateStallBookingWithHttpInfo($id, $update_stall_booking_request = null)
     {
-        $request = $this->updateStallBookingRequest($id);
+        $request = $this->updateStallBookingRequest($id, $update_stall_booking_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3938,13 +3972,14 @@ class StallsApi
      * Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Stall\UpdateStallBookingRequest $update_stall_booking_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStallBookingAsync($id)
+    public function updateStallBookingAsync($id, $update_stall_booking_request = null)
     {
-        return $this->updateStallBookingAsyncWithHttpInfo($id)
+        return $this->updateStallBookingAsyncWithHttpInfo($id, $update_stall_booking_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3958,14 +3993,15 @@ class StallsApi
      * Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Stall\UpdateStallBookingRequest $update_stall_booking_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateStallBookingAsyncWithHttpInfo($id)
+    public function updateStallBookingAsyncWithHttpInfo($id, $update_stall_booking_request = null)
     {
         $returnType = '\Crossly\Model\Stall\CreateStallBookResponse';
-        $request = $this->updateStallBookingRequest($id);
+        $request = $this->updateStallBookingRequest($id, $update_stall_booking_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4004,11 +4040,12 @@ class StallsApi
      * Create request for operation 'updateStallBooking'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Stall\UpdateStallBookingRequest $update_stall_booking_request (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateStallBookingRequest($id)
+    public function updateStallBookingRequest($id, $update_stall_booking_request = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -4043,12 +4080,18 @@ class StallsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_stall_booking_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_stall_booking_request));
+            } else {
+                $httpBody = $update_stall_booking_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

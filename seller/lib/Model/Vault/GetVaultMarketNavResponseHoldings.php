@@ -70,7 +70,7 @@ class GetVaultMarketNavResponseHoldings implements ModelInterface, ArrayAccess, 
         'lent_units' => 'float',
         'insured_value_cents' => 'float',
         'mark' => '\Crossly\Model\Vault\GetVaultMarketNavResponseHoldingsMark',
-        'asc820' => '\Crossly\Model\Vault\GetVaultMarketNavResponseHoldingsAsc820',
+        'asc820' => '\Crossly\Model\Common\ReasonRequest',
         'mark_value_cents' => 'float',
         'bid' => '\Crossly\Model\Vault\GetVaultMarketNavResponseHoldingsBid',
         'liquidation' => '\Crossly\Model\Vault\GetVaultMarketNavResponseHoldingsLiquidation',
@@ -566,7 +566,7 @@ class GetVaultMarketNavResponseHoldings implements ModelInterface, ArrayAccess, 
     /**
      * Gets asc820
      *
-     * @return \Crossly\Model\Vault\GetVaultMarketNavResponseHoldingsAsc820
+     * @return \Crossly\Model\Common\ReasonRequest
      */
     public function getAsc820()
     {
@@ -576,7 +576,7 @@ class GetVaultMarketNavResponseHoldings implements ModelInterface, ArrayAccess, 
     /**
      * Sets asc820
      *
-     * @param \Crossly\Model\Vault\GetVaultMarketNavResponseHoldingsAsc820 $asc820 asc820
+     * @param \Crossly\Model\Common\ReasonRequest $asc820 asc820
      *
      * @return self
      */

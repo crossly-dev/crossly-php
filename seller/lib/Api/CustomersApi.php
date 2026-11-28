@@ -120,14 +120,15 @@ class CustomersApi
      *
      * Bulk blocklist customer handles.
      *
+     * @param  \Crossly\Model\Customer\CreateCustomerBulkDeleteRequest $create_customer_bulk_delete_request create_customer_bulk_delete_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Customer\CreateCustomerBulkDeleteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCustomerBulkDelete()
+    public function createCustomerBulkDelete($create_customer_bulk_delete_request)
     {
-        list($response) = $this->createCustomerBulkDeleteWithHttpInfo();
+        list($response) = $this->createCustomerBulkDeleteWithHttpInfo($create_customer_bulk_delete_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class CustomersApi
      *
      * Bulk blocklist customer handles.
      *
+     * @param  \Crossly\Model\Customer\CreateCustomerBulkDeleteRequest $create_customer_bulk_delete_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Customer\CreateCustomerBulkDeleteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCustomerBulkDeleteWithHttpInfo()
+    public function createCustomerBulkDeleteWithHttpInfo($create_customer_bulk_delete_request)
     {
-        $request = $this->createCustomerBulkDeleteRequest();
+        $request = $this->createCustomerBulkDeleteRequest($create_customer_bulk_delete_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class CustomersApi
      *
      * Bulk blocklist customer handles.
      *
+     * @param  \Crossly\Model\Customer\CreateCustomerBulkDeleteRequest $create_customer_bulk_delete_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCustomerBulkDeleteAsync()
+    public function createCustomerBulkDeleteAsync($create_customer_bulk_delete_request)
     {
-        return $this->createCustomerBulkDeleteAsyncWithHttpInfo()
+        return $this->createCustomerBulkDeleteAsyncWithHttpInfo($create_customer_bulk_delete_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class CustomersApi
      *
      * Bulk blocklist customer handles.
      *
+     * @param  \Crossly\Model\Customer\CreateCustomerBulkDeleteRequest $create_customer_bulk_delete_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCustomerBulkDeleteAsyncWithHttpInfo()
+    public function createCustomerBulkDeleteAsyncWithHttpInfo($create_customer_bulk_delete_request)
     {
         $returnType = '\Crossly\Model\Customer\CreateCustomerBulkDeleteResponse';
-        $request = $this->createCustomerBulkDeleteRequest();
+        $request = $this->createCustomerBulkDeleteRequest($create_customer_bulk_delete_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class CustomersApi
     /**
      * Create request for operation 'createCustomerBulkDelete'
      *
+     * @param  \Crossly\Model\Customer\CreateCustomerBulkDeleteRequest $create_customer_bulk_delete_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCustomerBulkDeleteRequest()
+    public function createCustomerBulkDeleteRequest($create_customer_bulk_delete_request)
     {
+        // verify the required parameter 'create_customer_bulk_delete_request' is set
+        if ($create_customer_bulk_delete_request === null || (is_array($create_customer_bulk_delete_request) && count($create_customer_bulk_delete_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_customer_bulk_delete_request when calling createCustomerBulkDelete'
+            );
+        }
 
         $resourcePath = '/v1/customers/bulk-delete';
         $formParams = [];
@@ -437,12 +448,18 @@ class CustomersApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_customer_bulk_delete_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_customer_bulk_delete_request));
+            } else {
+                $httpBody = $create_customer_bulk_delete_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -496,14 +513,15 @@ class CustomersApi
      *
      * Bulk export aggregated customers as CSV.
      *
+     * @param  \Crossly\Model\Customer\CreateCustomerBulkDeleteRequest $create_customer_bulk_delete_request create_customer_bulk_delete_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return string|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createCustomerBulkExport()
+    public function createCustomerBulkExport($create_customer_bulk_delete_request)
     {
-        list($response) = $this->createCustomerBulkExportWithHttpInfo();
+        list($response) = $this->createCustomerBulkExportWithHttpInfo($create_customer_bulk_delete_request);
         return $response;
     }
 
@@ -512,14 +530,15 @@ class CustomersApi
      *
      * Bulk export aggregated customers as CSV.
      *
+     * @param  \Crossly\Model\Customer\CreateCustomerBulkDeleteRequest $create_customer_bulk_delete_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of string|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createCustomerBulkExportWithHttpInfo()
+    public function createCustomerBulkExportWithHttpInfo($create_customer_bulk_delete_request)
     {
-        $request = $this->createCustomerBulkExportRequest();
+        $request = $this->createCustomerBulkExportRequest($create_customer_bulk_delete_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -724,13 +743,14 @@ class CustomersApi
      *
      * Bulk export aggregated customers as CSV.
      *
+     * @param  \Crossly\Model\Customer\CreateCustomerBulkDeleteRequest $create_customer_bulk_delete_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCustomerBulkExportAsync()
+    public function createCustomerBulkExportAsync($create_customer_bulk_delete_request)
     {
-        return $this->createCustomerBulkExportAsyncWithHttpInfo()
+        return $this->createCustomerBulkExportAsyncWithHttpInfo($create_customer_bulk_delete_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -743,14 +763,15 @@ class CustomersApi
      *
      * Bulk export aggregated customers as CSV.
      *
+     * @param  \Crossly\Model\Customer\CreateCustomerBulkDeleteRequest $create_customer_bulk_delete_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createCustomerBulkExportAsyncWithHttpInfo()
+    public function createCustomerBulkExportAsyncWithHttpInfo($create_customer_bulk_delete_request)
     {
         $returnType = 'string';
-        $request = $this->createCustomerBulkExportRequest();
+        $request = $this->createCustomerBulkExportRequest($create_customer_bulk_delete_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -788,12 +809,19 @@ class CustomersApi
     /**
      * Create request for operation 'createCustomerBulkExport'
      *
+     * @param  \Crossly\Model\Customer\CreateCustomerBulkDeleteRequest $create_customer_bulk_delete_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createCustomerBulkExportRequest()
+    public function createCustomerBulkExportRequest($create_customer_bulk_delete_request)
     {
+        // verify the required parameter 'create_customer_bulk_delete_request' is set
+        if ($create_customer_bulk_delete_request === null || (is_array($create_customer_bulk_delete_request) && count($create_customer_bulk_delete_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_customer_bulk_delete_request when calling createCustomerBulkExport'
+            );
+        }
 
         $resourcePath = '/v1/customers/bulk-export';
         $formParams = [];
@@ -808,17 +836,23 @@ class CustomersApi
 
         if ($multipart) {
             $headers = $this->headerSelector->selectHeadersForMultipart(
-                ['application/json']
+                ['text/csv', 'application/json']
             );
         } else {
             $headers = $this->headerSelector->selectHeaders(
-                ['application/json'],
-                []
+                ['text/csv', 'application/json'],
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_customer_bulk_delete_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_customer_bulk_delete_request));
+            } else {
+                $httpBody = $create_customer_bulk_delete_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2453,14 +2487,15 @@ class CustomersApi
      * Record the hash your wallet broadcast; Crossly reads the receipt (now, then on a schedule) and marks it sent or failed.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyAirdropSubmitRequest $create_loyalty_airdrop_submit_request create_loyalty_airdrop_submit_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\LoyaltyAirdropResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createLoyaltyAirdropSubmit($id)
+    public function createLoyaltyAirdropSubmit($id, $create_loyalty_airdrop_submit_request)
     {
-        list($response) = $this->createLoyaltyAirdropSubmitWithHttpInfo($id);
+        list($response) = $this->createLoyaltyAirdropSubmitWithHttpInfo($id, $create_loyalty_airdrop_submit_request);
         return $response;
     }
 
@@ -2470,14 +2505,15 @@ class CustomersApi
      * Record the hash your wallet broadcast; Crossly reads the receipt (now, then on a schedule) and marks it sent or failed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyAirdropSubmitRequest $create_loyalty_airdrop_submit_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\LoyaltyAirdropResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createLoyaltyAirdropSubmitWithHttpInfo($id)
+    public function createLoyaltyAirdropSubmitWithHttpInfo($id, $create_loyalty_airdrop_submit_request)
     {
-        $request = $this->createLoyaltyAirdropSubmitRequest($id);
+        $request = $this->createLoyaltyAirdropSubmitRequest($id, $create_loyalty_airdrop_submit_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2683,13 +2719,14 @@ class CustomersApi
      * Record the hash your wallet broadcast; Crossly reads the receipt (now, then on a schedule) and marks it sent or failed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyAirdropSubmitRequest $create_loyalty_airdrop_submit_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createLoyaltyAirdropSubmitAsync($id)
+    public function createLoyaltyAirdropSubmitAsync($id, $create_loyalty_airdrop_submit_request)
     {
-        return $this->createLoyaltyAirdropSubmitAsyncWithHttpInfo($id)
+        return $this->createLoyaltyAirdropSubmitAsyncWithHttpInfo($id, $create_loyalty_airdrop_submit_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2703,14 +2740,15 @@ class CustomersApi
      * Record the hash your wallet broadcast; Crossly reads the receipt (now, then on a schedule) and marks it sent or failed.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyAirdropSubmitRequest $create_loyalty_airdrop_submit_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createLoyaltyAirdropSubmitAsyncWithHttpInfo($id)
+    public function createLoyaltyAirdropSubmitAsyncWithHttpInfo($id, $create_loyalty_airdrop_submit_request)
     {
         $returnType = '\Crossly\Model\Common\LoyaltyAirdropResponse';
-        $request = $this->createLoyaltyAirdropSubmitRequest($id);
+        $request = $this->createLoyaltyAirdropSubmitRequest($id, $create_loyalty_airdrop_submit_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2749,16 +2787,23 @@ class CustomersApi
      * Create request for operation 'createLoyaltyAirdropSubmit'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyAirdropSubmitRequest $create_loyalty_airdrop_submit_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createLoyaltyAirdropSubmitRequest($id)
+    public function createLoyaltyAirdropSubmitRequest($id, $create_loyalty_airdrop_submit_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createLoyaltyAirdropSubmit'
+            );
+        }
+        // verify the required parameter 'create_loyalty_airdrop_submit_request' is set
+        if ($create_loyalty_airdrop_submit_request === null || (is_array($create_loyalty_airdrop_submit_request) && count($create_loyalty_airdrop_submit_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_loyalty_airdrop_submit_request when calling createLoyaltyAirdropSubmit'
             );
         }
 
@@ -2788,12 +2833,18 @@ class CustomersApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_loyalty_airdrop_submit_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_loyalty_airdrop_submit_request));
+            } else {
+                $httpBody = $create_loyalty_airdrop_submit_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -2847,14 +2898,15 @@ class CustomersApi
      *
      * Invite Crossly buyers to your loyalty program by user id (up to 500); returns how many were newly invited.
      *
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyProgramInviteRequest $create_loyalty_program_invite_request create_loyalty_program_invite_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Loyalty\CreateLoyaltyProgramInviteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createLoyaltyProgramInvite()
+    public function createLoyaltyProgramInvite($create_loyalty_program_invite_request)
     {
-        list($response) = $this->createLoyaltyProgramInviteWithHttpInfo();
+        list($response) = $this->createLoyaltyProgramInviteWithHttpInfo($create_loyalty_program_invite_request);
         return $response;
     }
 
@@ -2863,14 +2915,15 @@ class CustomersApi
      *
      * Invite Crossly buyers to your loyalty program by user id (up to 500); returns how many were newly invited.
      *
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyProgramInviteRequest $create_loyalty_program_invite_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Loyalty\CreateLoyaltyProgramInviteResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createLoyaltyProgramInviteWithHttpInfo()
+    public function createLoyaltyProgramInviteWithHttpInfo($create_loyalty_program_invite_request)
     {
-        $request = $this->createLoyaltyProgramInviteRequest();
+        $request = $this->createLoyaltyProgramInviteRequest($create_loyalty_program_invite_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3075,13 +3128,14 @@ class CustomersApi
      *
      * Invite Crossly buyers to your loyalty program by user id (up to 500); returns how many were newly invited.
      *
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyProgramInviteRequest $create_loyalty_program_invite_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createLoyaltyProgramInviteAsync()
+    public function createLoyaltyProgramInviteAsync($create_loyalty_program_invite_request)
     {
-        return $this->createLoyaltyProgramInviteAsyncWithHttpInfo()
+        return $this->createLoyaltyProgramInviteAsyncWithHttpInfo($create_loyalty_program_invite_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3094,14 +3148,15 @@ class CustomersApi
      *
      * Invite Crossly buyers to your loyalty program by user id (up to 500); returns how many were newly invited.
      *
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyProgramInviteRequest $create_loyalty_program_invite_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createLoyaltyProgramInviteAsyncWithHttpInfo()
+    public function createLoyaltyProgramInviteAsyncWithHttpInfo($create_loyalty_program_invite_request)
     {
         $returnType = '\Crossly\Model\Loyalty\CreateLoyaltyProgramInviteResponse';
-        $request = $this->createLoyaltyProgramInviteRequest();
+        $request = $this->createLoyaltyProgramInviteRequest($create_loyalty_program_invite_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3139,12 +3194,19 @@ class CustomersApi
     /**
      * Create request for operation 'createLoyaltyProgramInvite'
      *
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyProgramInviteRequest $create_loyalty_program_invite_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createLoyaltyProgramInviteRequest()
+    public function createLoyaltyProgramInviteRequest($create_loyalty_program_invite_request)
     {
+        // verify the required parameter 'create_loyalty_program_invite_request' is set
+        if ($create_loyalty_program_invite_request === null || (is_array($create_loyalty_program_invite_request) && count($create_loyalty_program_invite_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_loyalty_program_invite_request when calling createLoyaltyProgramInvite'
+            );
+        }
 
         $resourcePath = '/v1/loyalty/program/invite';
         $formParams = [];
@@ -3164,12 +3226,18 @@ class CustomersApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_loyalty_program_invite_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_loyalty_program_invite_request));
+            } else {
+                $httpBody = $create_loyalty_program_invite_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3224,14 +3292,15 @@ class CustomersApi
      * Pin a member to a tier (tierId null clears the pin), with a reason.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyProgramMemberOverrideRequest $create_loyalty_program_member_override_request create_loyalty_program_member_override_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Loyalty\GetLoyaltyProgramMemberResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createLoyaltyProgramMemberOverride($id)
+    public function createLoyaltyProgramMemberOverride($id, $create_loyalty_program_member_override_request)
     {
-        list($response) = $this->createLoyaltyProgramMemberOverrideWithHttpInfo($id);
+        list($response) = $this->createLoyaltyProgramMemberOverrideWithHttpInfo($id, $create_loyalty_program_member_override_request);
         return $response;
     }
 
@@ -3241,14 +3310,15 @@ class CustomersApi
      * Pin a member to a tier (tierId null clears the pin), with a reason.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyProgramMemberOverrideRequest $create_loyalty_program_member_override_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Loyalty\GetLoyaltyProgramMemberResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createLoyaltyProgramMemberOverrideWithHttpInfo($id)
+    public function createLoyaltyProgramMemberOverrideWithHttpInfo($id, $create_loyalty_program_member_override_request)
     {
-        $request = $this->createLoyaltyProgramMemberOverrideRequest($id);
+        $request = $this->createLoyaltyProgramMemberOverrideRequest($id, $create_loyalty_program_member_override_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3454,13 +3524,14 @@ class CustomersApi
      * Pin a member to a tier (tierId null clears the pin), with a reason.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyProgramMemberOverrideRequest $create_loyalty_program_member_override_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createLoyaltyProgramMemberOverrideAsync($id)
+    public function createLoyaltyProgramMemberOverrideAsync($id, $create_loyalty_program_member_override_request)
     {
-        return $this->createLoyaltyProgramMemberOverrideAsyncWithHttpInfo($id)
+        return $this->createLoyaltyProgramMemberOverrideAsyncWithHttpInfo($id, $create_loyalty_program_member_override_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3474,14 +3545,15 @@ class CustomersApi
      * Pin a member to a tier (tierId null clears the pin), with a reason.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyProgramMemberOverrideRequest $create_loyalty_program_member_override_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createLoyaltyProgramMemberOverrideAsyncWithHttpInfo($id)
+    public function createLoyaltyProgramMemberOverrideAsyncWithHttpInfo($id, $create_loyalty_program_member_override_request)
     {
         $returnType = '\Crossly\Model\Loyalty\GetLoyaltyProgramMemberResponse';
-        $request = $this->createLoyaltyProgramMemberOverrideRequest($id);
+        $request = $this->createLoyaltyProgramMemberOverrideRequest($id, $create_loyalty_program_member_override_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3520,16 +3592,23 @@ class CustomersApi
      * Create request for operation 'createLoyaltyProgramMemberOverride'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyProgramMemberOverrideRequest $create_loyalty_program_member_override_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createLoyaltyProgramMemberOverrideRequest($id)
+    public function createLoyaltyProgramMemberOverrideRequest($id, $create_loyalty_program_member_override_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createLoyaltyProgramMemberOverride'
+            );
+        }
+        // verify the required parameter 'create_loyalty_program_member_override_request' is set
+        if ($create_loyalty_program_member_override_request === null || (is_array($create_loyalty_program_member_override_request) && count($create_loyalty_program_member_override_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_loyalty_program_member_override_request when calling createLoyaltyProgramMemberOverride'
             );
         }
 
@@ -3559,12 +3638,430 @@ class CustomersApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_loyalty_program_member_override_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_loyalty_program_member_override_request));
+            } else {
+                $httpBody = $create_loyalty_program_member_override_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation createLoyaltyProgramMemberPoint
+     *
+     * Give a member points by hand (Idempotency-Key required: the same key awards once). Fires loyalty.points_awarded.
+     *
+     * @param  string $id id (required)
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyProgramMemberPointRequest $create_loyalty_program_member_point_request create_loyalty_program_member_point_request (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Loyalty\CreateLoyaltyProgramMemberPointResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function createLoyaltyProgramMemberPoint($id, $create_loyalty_program_member_point_request)
+    {
+        list($response) = $this->createLoyaltyProgramMemberPointWithHttpInfo($id, $create_loyalty_program_member_point_request);
+        return $response;
+    }
+
+    /**
+     * Operation createLoyaltyProgramMemberPointWithHttpInfo
+     *
+     * Give a member points by hand (Idempotency-Key required: the same key awards once). Fires loyalty.points_awarded.
+     *
+     * @param  string $id (required)
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyProgramMemberPointRequest $create_loyalty_program_member_point_request (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Loyalty\CreateLoyaltyProgramMemberPointResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createLoyaltyProgramMemberPointWithHttpInfo($id, $create_loyalty_program_member_point_request)
+    {
+        $request = $this->createLoyaltyProgramMemberPointRequest($id, $create_loyalty_program_member_point_request);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Loyalty\CreateLoyaltyProgramMemberPointResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Loyalty\CreateLoyaltyProgramMemberPointResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Loyalty\CreateLoyaltyProgramMemberPointResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Loyalty\CreateLoyaltyProgramMemberPointResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createLoyaltyProgramMemberPointAsync
+     *
+     * Give a member points by hand (Idempotency-Key required: the same key awards once). Fires loyalty.points_awarded.
+     *
+     * @param  string $id (required)
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyProgramMemberPointRequest $create_loyalty_program_member_point_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createLoyaltyProgramMemberPointAsync($id, $create_loyalty_program_member_point_request)
+    {
+        return $this->createLoyaltyProgramMemberPointAsyncWithHttpInfo($id, $create_loyalty_program_member_point_request)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createLoyaltyProgramMemberPointAsyncWithHttpInfo
+     *
+     * Give a member points by hand (Idempotency-Key required: the same key awards once). Fires loyalty.points_awarded.
+     *
+     * @param  string $id (required)
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyProgramMemberPointRequest $create_loyalty_program_member_point_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createLoyaltyProgramMemberPointAsyncWithHttpInfo($id, $create_loyalty_program_member_point_request)
+    {
+        $returnType = '\Crossly\Model\Loyalty\CreateLoyaltyProgramMemberPointResponse';
+        $request = $this->createLoyaltyProgramMemberPointRequest($id, $create_loyalty_program_member_point_request);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createLoyaltyProgramMemberPoint'
+     *
+     * @param  string $id (required)
+     * @param  \Crossly\Model\Loyalty\CreateLoyaltyProgramMemberPointRequest $create_loyalty_program_member_point_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createLoyaltyProgramMemberPointRequest($id, $create_loyalty_program_member_point_request)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling createLoyaltyProgramMemberPoint'
+            );
+        }
+        // verify the required parameter 'create_loyalty_program_member_point_request' is set
+        if ($create_loyalty_program_member_point_request === null || (is_array($create_loyalty_program_member_point_request) && count($create_loyalty_program_member_point_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_loyalty_program_member_point_request when calling createLoyaltyProgramMemberPoint'
+            );
+        }
+
+        $resourcePath = '/v1/loyalty/program/members/{id}/points';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($create_loyalty_program_member_point_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_loyalty_program_member_point_request));
+            } else {
+                $httpBody = $create_loyalty_program_member_point_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -3983,6 +4480,401 @@ class CustomersApi
         $query = \GuzzleHttp\Psr7\Query::build($queryParams);
         return new Request(
             'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation deleteLoyaltyReward
+     *
+     * Take a reward off the shelf. Perks already redeemed stay with their buyers.
+     *
+     * @param  string $reward_id reward_id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Group\UpdateGroupBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function deleteLoyaltyReward($reward_id)
+    {
+        list($response) = $this->deleteLoyaltyRewardWithHttpInfo($reward_id);
+        return $response;
+    }
+
+    /**
+     * Operation deleteLoyaltyRewardWithHttpInfo
+     *
+     * Take a reward off the shelf. Perks already redeemed stay with their buyers.
+     *
+     * @param  string $reward_id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Group\UpdateGroupBuyResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function deleteLoyaltyRewardWithHttpInfo($reward_id)
+    {
+        $request = $this->deleteLoyaltyRewardRequest($reward_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Group\UpdateGroupBuyResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Group\UpdateGroupBuyResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Group\UpdateGroupBuyResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Group\UpdateGroupBuyResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation deleteLoyaltyRewardAsync
+     *
+     * Take a reward off the shelf. Perks already redeemed stay with their buyers.
+     *
+     * @param  string $reward_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function deleteLoyaltyRewardAsync($reward_id)
+    {
+        return $this->deleteLoyaltyRewardAsyncWithHttpInfo($reward_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation deleteLoyaltyRewardAsyncWithHttpInfo
+     *
+     * Take a reward off the shelf. Perks already redeemed stay with their buyers.
+     *
+     * @param  string $reward_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function deleteLoyaltyRewardAsyncWithHttpInfo($reward_id)
+    {
+        $returnType = '\Crossly\Model\Group\UpdateGroupBuyResponse';
+        $request = $this->deleteLoyaltyRewardRequest($reward_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'deleteLoyaltyReward'
+     *
+     * @param  string $reward_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function deleteLoyaltyRewardRequest($reward_id)
+    {
+        // verify the required parameter 'reward_id' is set
+        if ($reward_id === null || (is_array($reward_id) && count($reward_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $reward_id when calling deleteLoyaltyReward'
+            );
+        }
+
+        $resourcePath = '/v1/loyalty/rewards/{rewardId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($reward_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'rewardId' . '}',
+                ObjectSerializer::toPathValue($reward_id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'DELETE',
             $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -7097,14 +7989,16 @@ class CustomersApi
      *
      * NFT airdrops your loyalty tiers earned members: queued to send, submitted (waiting on the receipt), sent, failed (with why) or cancelled.
      *
+     * @param  string $status status (optional)
+     * @param  float $limit limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Loyalty\ListLoyaltyAirdropsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listLoyaltyAirdrops()
+    public function listLoyaltyAirdrops($status = null, $limit = null)
     {
-        list($response) = $this->listLoyaltyAirdropsWithHttpInfo();
+        list($response) = $this->listLoyaltyAirdropsWithHttpInfo($status, $limit);
         return $response;
     }
 
@@ -7113,14 +8007,16 @@ class CustomersApi
      *
      * NFT airdrops your loyalty tiers earned members: queued to send, submitted (waiting on the receipt), sent, failed (with why) or cancelled.
      *
+     * @param  string $status (optional)
+     * @param  float $limit (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Loyalty\ListLoyaltyAirdropsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listLoyaltyAirdropsWithHttpInfo()
+    public function listLoyaltyAirdropsWithHttpInfo($status = null, $limit = null)
     {
-        $request = $this->listLoyaltyAirdropsRequest();
+        $request = $this->listLoyaltyAirdropsRequest($status, $limit);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7325,13 +8221,15 @@ class CustomersApi
      *
      * NFT airdrops your loyalty tiers earned members: queued to send, submitted (waiting on the receipt), sent, failed (with why) or cancelled.
      *
+     * @param  string $status (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listLoyaltyAirdropsAsync()
+    public function listLoyaltyAirdropsAsync($status = null, $limit = null)
     {
-        return $this->listLoyaltyAirdropsAsyncWithHttpInfo()
+        return $this->listLoyaltyAirdropsAsyncWithHttpInfo($status, $limit)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7344,14 +8242,16 @@ class CustomersApi
      *
      * NFT airdrops your loyalty tiers earned members: queued to send, submitted (waiting on the receipt), sent, failed (with why) or cancelled.
      *
+     * @param  string $status (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listLoyaltyAirdropsAsyncWithHttpInfo()
+    public function listLoyaltyAirdropsAsyncWithHttpInfo($status = null, $limit = null)
     {
         $returnType = '\Crossly\Model\Loyalty\ListLoyaltyAirdropsResponse';
-        $request = $this->listLoyaltyAirdropsRequest();
+        $request = $this->listLoyaltyAirdropsRequest($status, $limit);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7389,11 +8289,13 @@ class CustomersApi
     /**
      * Create request for operation 'listLoyaltyAirdrops'
      *
+     * @param  string $status (optional)
+     * @param  float $limit (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listLoyaltyAirdropsRequest()
+    public function listLoyaltyAirdropsRequest($status = null, $limit = null)
     {
 
         $resourcePath = '/v1/loyalty/airdrops';
@@ -7403,6 +8305,28 @@ class CustomersApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($status !== null) {
+            if('form' === 'form' && is_array($status)) {
+                foreach($status as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['status'] = $status;
+            }
+        }
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
 
 
 
@@ -8221,6 +9145,401 @@ class CustomersApi
     }
 
     /**
+     * Operation listLoyaltyProgramMemberPoints
+     *
+     * A member’s points history: purchases, hunts, event check-ins, photo reviews, group buys, manual grants and redeemed rewards.
+     *
+     * @param  string $id id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Loyalty\ListLoyaltyProgramMemberPointsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function listLoyaltyProgramMemberPoints($id)
+    {
+        list($response) = $this->listLoyaltyProgramMemberPointsWithHttpInfo($id);
+        return $response;
+    }
+
+    /**
+     * Operation listLoyaltyProgramMemberPointsWithHttpInfo
+     *
+     * A member’s points history: purchases, hunts, event check-ins, photo reviews, group buys, manual grants and redeemed rewards.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Loyalty\ListLoyaltyProgramMemberPointsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listLoyaltyProgramMemberPointsWithHttpInfo($id)
+    {
+        $request = $this->listLoyaltyProgramMemberPointsRequest($id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Loyalty\ListLoyaltyProgramMemberPointsResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Loyalty\ListLoyaltyProgramMemberPointsResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Loyalty\ListLoyaltyProgramMemberPointsResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Loyalty\ListLoyaltyProgramMemberPointsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listLoyaltyProgramMemberPointsAsync
+     *
+     * A member’s points history: purchases, hunts, event check-ins, photo reviews, group buys, manual grants and redeemed rewards.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listLoyaltyProgramMemberPointsAsync($id)
+    {
+        return $this->listLoyaltyProgramMemberPointsAsyncWithHttpInfo($id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listLoyaltyProgramMemberPointsAsyncWithHttpInfo
+     *
+     * A member’s points history: purchases, hunts, event check-ins, photo reviews, group buys, manual grants and redeemed rewards.
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listLoyaltyProgramMemberPointsAsyncWithHttpInfo($id)
+    {
+        $returnType = '\Crossly\Model\Loyalty\ListLoyaltyProgramMemberPointsResponse';
+        $request = $this->listLoyaltyProgramMemberPointsRequest($id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listLoyaltyProgramMemberPoints'
+     *
+     * @param  string $id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listLoyaltyProgramMemberPointsRequest($id)
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling listLoyaltyProgramMemberPoints'
+            );
+        }
+
+        $resourcePath = '/v1/loyalty/program/members/{id}/points';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation listLoyaltyProgramMembers
      *
      * Your loyalty members with tier, standing, grace and overrides; search, tier, status and sort filters.
@@ -8525,6 +9844,382 @@ class CustomersApi
     {
 
         $resourcePath = '/v1/loyalty/program/members';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation listLoyaltyRewards
+     *
+     * Your loyalty rewards shelf: typed perks members buy with points, each with its cost, stock left, per-member limit and how many were redeemed.
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Loyalty\ListLoyaltyRewardsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function listLoyaltyRewards()
+    {
+        list($response) = $this->listLoyaltyRewardsWithHttpInfo();
+        return $response;
+    }
+
+    /**
+     * Operation listLoyaltyRewardsWithHttpInfo
+     *
+     * Your loyalty rewards shelf: typed perks members buy with points, each with its cost, stock left, per-member limit and how many were redeemed.
+     *
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Loyalty\ListLoyaltyRewardsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function listLoyaltyRewardsWithHttpInfo()
+    {
+        $request = $this->listLoyaltyRewardsRequest();
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Loyalty\ListLoyaltyRewardsResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Loyalty\ListLoyaltyRewardsResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Loyalty\ListLoyaltyRewardsResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Loyalty\ListLoyaltyRewardsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation listLoyaltyRewardsAsync
+     *
+     * Your loyalty rewards shelf: typed perks members buy with points, each with its cost, stock left, per-member limit and how many were redeemed.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listLoyaltyRewardsAsync()
+    {
+        return $this->listLoyaltyRewardsAsyncWithHttpInfo()
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation listLoyaltyRewardsAsyncWithHttpInfo
+     *
+     * Your loyalty rewards shelf: typed perks members buy with points, each with its cost, stock left, per-member limit and how many were redeemed.
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function listLoyaltyRewardsAsyncWithHttpInfo()
+    {
+        $returnType = '\Crossly\Model\Loyalty\ListLoyaltyRewardsResponse';
+        $request = $this->listLoyaltyRewardsRequest();
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'listLoyaltyRewards'
+     *
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function listLoyaltyRewardsRequest()
+    {
+
+        $resourcePath = '/v1/loyalty/rewards';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -9013,14 +10708,15 @@ class CustomersApi
      *
      * Create or update your loyalty club: name, on/off, and up to 6 spend tiers each with a discount (≤ 30%) and perks.
      *
+     * @param  \Crossly\Model\Loyalty\UpdateLoyaltyClubRequest $update_loyalty_club_request update_loyalty_club_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Loyalty\GetLoyaltyClubResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateLoyaltyClub()
+    public function updateLoyaltyClub($update_loyalty_club_request)
     {
-        list($response) = $this->updateLoyaltyClubWithHttpInfo();
+        list($response) = $this->updateLoyaltyClubWithHttpInfo($update_loyalty_club_request);
         return $response;
     }
 
@@ -9029,14 +10725,15 @@ class CustomersApi
      *
      * Create or update your loyalty club: name, on/off, and up to 6 spend tiers each with a discount (≤ 30%) and perks.
      *
+     * @param  \Crossly\Model\Loyalty\UpdateLoyaltyClubRequest $update_loyalty_club_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Loyalty\GetLoyaltyClubResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateLoyaltyClubWithHttpInfo()
+    public function updateLoyaltyClubWithHttpInfo($update_loyalty_club_request)
     {
-        $request = $this->updateLoyaltyClubRequest();
+        $request = $this->updateLoyaltyClubRequest($update_loyalty_club_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -9241,13 +10938,14 @@ class CustomersApi
      *
      * Create or update your loyalty club: name, on/off, and up to 6 spend tiers each with a discount (≤ 30%) and perks.
      *
+     * @param  \Crossly\Model\Loyalty\UpdateLoyaltyClubRequest $update_loyalty_club_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateLoyaltyClubAsync()
+    public function updateLoyaltyClubAsync($update_loyalty_club_request)
     {
-        return $this->updateLoyaltyClubAsyncWithHttpInfo()
+        return $this->updateLoyaltyClubAsyncWithHttpInfo($update_loyalty_club_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -9260,14 +10958,15 @@ class CustomersApi
      *
      * Create or update your loyalty club: name, on/off, and up to 6 spend tiers each with a discount (≤ 30%) and perks.
      *
+     * @param  \Crossly\Model\Loyalty\UpdateLoyaltyClubRequest $update_loyalty_club_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateLoyaltyClubAsyncWithHttpInfo()
+    public function updateLoyaltyClubAsyncWithHttpInfo($update_loyalty_club_request)
     {
         $returnType = '\Crossly\Model\Loyalty\GetLoyaltyClubResponse';
-        $request = $this->updateLoyaltyClubRequest();
+        $request = $this->updateLoyaltyClubRequest($update_loyalty_club_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -9305,12 +11004,19 @@ class CustomersApi
     /**
      * Create request for operation 'updateLoyaltyClub'
      *
+     * @param  \Crossly\Model\Loyalty\UpdateLoyaltyClubRequest $update_loyalty_club_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateLoyaltyClubRequest()
+    public function updateLoyaltyClubRequest($update_loyalty_club_request)
     {
+        // verify the required parameter 'update_loyalty_club_request' is set
+        if ($update_loyalty_club_request === null || (is_array($update_loyalty_club_request) && count($update_loyalty_club_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_loyalty_club_request when calling updateLoyaltyClub'
+            );
+        }
 
         $resourcePath = '/v1/loyalty/club';
         $formParams = [];
@@ -9330,12 +11036,18 @@ class CustomersApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_loyalty_club_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_loyalty_club_request));
+            } else {
+                $httpBody = $update_loyalty_club_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -9697,6 +11409,794 @@ class CustomersApi
 
 
 
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'PUT',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateLoyaltyReward
+     *
+     * Replace the rewards shelf (up to 50 rewards). A price perk (% off, $ off, free shipping) is redeemed as a single-use code.
+     *
+     * @param  \Crossly\Model\Loyalty\UpdateLoyaltyRewardRequest $update_loyalty_reward_request update_loyalty_reward_request (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Loyalty\ListLoyaltyRewardsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function updateLoyaltyReward($update_loyalty_reward_request)
+    {
+        list($response) = $this->updateLoyaltyRewardWithHttpInfo($update_loyalty_reward_request);
+        return $response;
+    }
+
+    /**
+     * Operation updateLoyaltyRewardWithHttpInfo
+     *
+     * Replace the rewards shelf (up to 50 rewards). A price perk (% off, $ off, free shipping) is redeemed as a single-use code.
+     *
+     * @param  \Crossly\Model\Loyalty\UpdateLoyaltyRewardRequest $update_loyalty_reward_request (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Loyalty\ListLoyaltyRewardsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateLoyaltyRewardWithHttpInfo($update_loyalty_reward_request)
+    {
+        $request = $this->updateLoyaltyRewardRequest($update_loyalty_reward_request);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Loyalty\ListLoyaltyRewardsResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Loyalty\ListLoyaltyRewardsResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Loyalty\ListLoyaltyRewardsResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Loyalty\ListLoyaltyRewardsResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateLoyaltyRewardAsync
+     *
+     * Replace the rewards shelf (up to 50 rewards). A price perk (% off, $ off, free shipping) is redeemed as a single-use code.
+     *
+     * @param  \Crossly\Model\Loyalty\UpdateLoyaltyRewardRequest $update_loyalty_reward_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateLoyaltyRewardAsync($update_loyalty_reward_request)
+    {
+        return $this->updateLoyaltyRewardAsyncWithHttpInfo($update_loyalty_reward_request)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateLoyaltyRewardAsyncWithHttpInfo
+     *
+     * Replace the rewards shelf (up to 50 rewards). A price perk (% off, $ off, free shipping) is redeemed as a single-use code.
+     *
+     * @param  \Crossly\Model\Loyalty\UpdateLoyaltyRewardRequest $update_loyalty_reward_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateLoyaltyRewardAsyncWithHttpInfo($update_loyalty_reward_request)
+    {
+        $returnType = '\Crossly\Model\Loyalty\ListLoyaltyRewardsResponse';
+        $request = $this->updateLoyaltyRewardRequest($update_loyalty_reward_request);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateLoyaltyReward'
+     *
+     * @param  \Crossly\Model\Loyalty\UpdateLoyaltyRewardRequest $update_loyalty_reward_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateLoyaltyRewardRequest($update_loyalty_reward_request)
+    {
+        // verify the required parameter 'update_loyalty_reward_request' is set
+        if ($update_loyalty_reward_request === null || (is_array($update_loyalty_reward_request) && count($update_loyalty_reward_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_loyalty_reward_request when calling updateLoyaltyReward'
+            );
+        }
+
+        $resourcePath = '/v1/loyalty/rewards';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($update_loyalty_reward_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_loyalty_reward_request));
+            } else {
+                $httpBody = $update_loyalty_reward_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'PUT',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation updateLoyaltyRewardByRewardId
+     *
+     * Add a reward to the shelf, or replace the one with this id.
+     *
+     * @param  string $reward_id reward_id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Loyalty\UpdateLoyaltyRewardByRewardIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function updateLoyaltyRewardByRewardId($reward_id)
+    {
+        list($response) = $this->updateLoyaltyRewardByRewardIdWithHttpInfo($reward_id);
+        return $response;
+    }
+
+    /**
+     * Operation updateLoyaltyRewardByRewardIdWithHttpInfo
+     *
+     * Add a reward to the shelf, or replace the one with this id.
+     *
+     * @param  string $reward_id (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Loyalty\UpdateLoyaltyRewardByRewardIdResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateLoyaltyRewardByRewardIdWithHttpInfo($reward_id)
+    {
+        $request = $this->updateLoyaltyRewardByRewardIdRequest($reward_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Loyalty\UpdateLoyaltyRewardByRewardIdResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Loyalty\UpdateLoyaltyRewardByRewardIdResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Loyalty\UpdateLoyaltyRewardByRewardIdResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Loyalty\UpdateLoyaltyRewardByRewardIdResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation updateLoyaltyRewardByRewardIdAsync
+     *
+     * Add a reward to the shelf, or replace the one with this id.
+     *
+     * @param  string $reward_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateLoyaltyRewardByRewardIdAsync($reward_id)
+    {
+        return $this->updateLoyaltyRewardByRewardIdAsyncWithHttpInfo($reward_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateLoyaltyRewardByRewardIdAsyncWithHttpInfo
+     *
+     * Add a reward to the shelf, or replace the one with this id.
+     *
+     * @param  string $reward_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateLoyaltyRewardByRewardIdAsyncWithHttpInfo($reward_id)
+    {
+        $returnType = '\Crossly\Model\Loyalty\UpdateLoyaltyRewardByRewardIdResponse';
+        $request = $this->updateLoyaltyRewardByRewardIdRequest($reward_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateLoyaltyRewardByRewardId'
+     *
+     * @param  string $reward_id (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateLoyaltyRewardByRewardIdRequest($reward_id)
+    {
+        // verify the required parameter 'reward_id' is set
+        if ($reward_id === null || (is_array($reward_id) && count($reward_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $reward_id when calling updateLoyaltyRewardByRewardId'
+            );
+        }
+
+        $resourcePath = '/v1/loyalty/rewards/{rewardId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($reward_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'rewardId' . '}',
+                ObjectSerializer::toPathValue($reward_id),
+                $resourcePath
+            );
+        }
 
 
         if ($multipart) {

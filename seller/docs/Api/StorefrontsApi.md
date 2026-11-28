@@ -16,7 +16,7 @@ Method | HTTP request | Description
 [**deleteStorefrontSectionBySectionId()**](StorefrontsApi.md#deleteStorefrontSectionBySectionId) | **DELETE** /v1/storefronts/{id}/sections/{sectionId} | Remove a section from a store. Listings on a removed shelf stay live.
 [**deleteStorefrontTeamAccess()**](StorefrontsApi.md#deleteStorefrontTeamAccess) | **DELETE** /v1/storefronts/team-access | Revoke a team member&#39;s access to one store (or their all-stores grant).
 [**getHubSetup()**](StorefrontsApi.md#getHubSetup) | **GET** /v1/hub/setup/{section} | A Hub section&#39;s setup checklist: each step, whether it is done and the page that completes it. Derived from what exists, never stored.
-[**getStorefrontById()**](StorefrontsApi.md#getStorefrontById) | **GET** /v1/storefronts/{id} | One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+[**getStorefrontById()**](StorefrontsApi.md#getStorefrontById) | **GET** /v1/storefronts/{id} | One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null &#x3D; never chosen).
 [**getStorefrontOnboarding()**](StorefrontsApi.md#getStorefrontOnboarding) | **GET** /v1/storefronts/onboarding | Crossly Shop setup state: whether you have a store, the generated name/slug a skip would use, each optional step and whether it is done, the listing-gate requirements, payouts readiness and the public URL once live.
 [**getStorefrontPolicy()**](StorefrontsApi.md#getStorefrontPolicy) | **GET** /v1/storefronts/{id}/policies | A store&#39;s policies: per kind (shipping, return, payment) the preset the store picked (presetId, null &#x3D; your default) and what the store resolves to (resolvedPresetId, resolvedPresetName, level: store | seller_default | legacy | default, body).
 [**getStorefrontRequirement()**](StorefrontsApi.md#getStorefrontRequirement) | **GET** /v1/storefronts/{id}/requirements | What this store still needs before a NEW Crossly listing can publish into it: ship_from, shipping_policy, return_policy, payouts — with where to fix each.
@@ -26,6 +26,7 @@ Method | HTTP request | Description
 [**listStorefrontTeamAccess()**](StorefrontsApi.md#listStorefrontTeamAccess) | **GET** /v1/storefronts/team-access | Every active per-store grant you have made to team members (storefrontId null &#x3D; all stores).
 [**listStorefronts()**](StorefrontsApi.md#listStorefronts) | **GET** /v1/storefronts | Your stores (default first). includeArchived&#x3D;true adds archived ones.
 [**updateStorefrontById()**](StorefrontsApi.md#updateStorefrontById) | **PATCH** /v1/storefronts/{id} | Rename a store. Never changes the slug or your @handle.
+[**updateStorefrontCurrency()**](StorefrontsApi.md#updateStorefrontCurrency) | **PUT** /v1/storefronts/{id}/currency | Set a store&#39;s currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
 [**updateStorefrontDefault()**](StorefrontsApi.md#updateStorefrontDefault) | **PUT** /v1/storefronts/{id}/default | Make this store your default (where a Crossly publish with no storefrontId lands).
 [**updateStorefrontPolicy()**](StorefrontsApi.md#updateStorefrontPolicy) | **PUT** /v1/storefronts/{id}/policies | Set a store&#39;s policies: shippingPresetId, returnPresetId, paymentPresetId (a policy preset of that kind you own, or null for your default). Omitted &#x3D; unchanged. Listings in the store with no preset of their own follow these.
 [**updateStorefrontSectionBySectionId()**](StorefrontsApi.md#updateStorefrontSectionBySectionId) | **PATCH** /v1/storefronts/{id}/sections/{sectionId} | Rename, show/hide, refill (listings shelves) or reconfigure one section of a store.
@@ -718,7 +719,7 @@ Name | Type | Description  | Notes
 getStorefrontById($id): \Crossly\Model\Common\StorefrontResponse
 ```
 
-One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt.
+One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null = never chosen).
 
 ### Example
 
@@ -997,7 +998,7 @@ Name | Type | Description  | Notes
 ## `getStorefrontSlugAvailable()`
 
 ```php
-getStorefrontSlugAvailable(): \Crossly\Model\Storefront\GetStorefrontSlugAvailableResponse
+getStorefrontSlugAvailable($slug): \Crossly\Model\Storefront\GetStorefrontSlugAvailableResponse
 ```
 
 Is this store slug free? Checks shape, reserved words, current slugs and retired ones.
@@ -1019,9 +1020,10 @@ $apiInstance = new Crossly\Api\StorefrontsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$slug = 'slug_example'; // string
 
 try {
-    $result = $apiInstance->getStorefrontSlugAvailable();
+    $result = $apiInstance->getStorefrontSlugAvailable($slug);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontsApi->getStorefrontSlugAvailable: ', $e->getMessage(), PHP_EOL;
@@ -1030,7 +1032,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **slug** | **string**|  |
 
 ### Return type
 
@@ -1162,7 +1166,7 @@ This endpoint does not need any parameter.
 ## `listStorefronts()`
 
 ```php
-listStorefronts(): \Crossly\Model\Storefront\ListStorefrontsResponse
+listStorefronts($include_archived): \Crossly\Model\Storefront\ListStorefrontsResponse
 ```
 
 Your stores (default first). includeArchived=true adds archived ones.
@@ -1184,9 +1188,10 @@ $apiInstance = new Crossly\Api\StorefrontsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$include_archived = 'include_archived_example'; // string
 
 try {
-    $result = $apiInstance->listStorefronts();
+    $result = $apiInstance->listStorefronts($include_archived);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontsApi->listStorefronts: ', $e->getMessage(), PHP_EOL;
@@ -1195,7 +1200,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **include_archived** | **string**|  | [optional]
 
 ### Return type
 
@@ -1245,6 +1252,63 @@ try {
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontsApi->updateStorefrontById: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Common\StorefrontResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateStorefrontCurrency()`
+
+```php
+updateStorefrontCurrency($id): \Crossly\Model\Common\StorefrontResponse
+```
+
+Set a store's currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\StorefrontsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->updateStorefrontCurrency($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling StorefrontsApi->updateStorefrontCurrency: ', $e->getMessage(), PHP_EOL;
 }
 ```
 

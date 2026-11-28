@@ -72,8 +72,8 @@ class GetWholesaleOverviewResponseDataProfile implements ModelInterface, ArrayAc
         'logo_url' => 'string',
         'banner_url' => 'string',
         'return_policy' => 'string',
-        'return_preset_id' => 'string',
         'shipping_preset_id' => 'string',
+        'return_preset_id' => 'string',
         'payment_preset_id' => 'string',
         'requires_business_verification' => 'bool',
         'directory_categories' => 'string[]',
@@ -122,8 +122,8 @@ class GetWholesaleOverviewResponseDataProfile implements ModelInterface, ArrayAc
         'logo_url' => null,
         'banner_url' => null,
         'return_policy' => null,
-        'return_preset_id' => null,
         'shipping_preset_id' => null,
+        'return_preset_id' => null,
         'payment_preset_id' => null,
         'requires_business_verification' => null,
         'directory_categories' => null,
@@ -191,8 +191,8 @@ class GetWholesaleOverviewResponseDataProfile implements ModelInterface, ArrayAc
         'logo_url' => 'logoUrl',
         'banner_url' => 'bannerUrl',
         'return_policy' => 'returnPolicy',
-        'return_preset_id' => 'returnPresetId',
         'shipping_preset_id' => 'shippingPresetId',
+        'return_preset_id' => 'returnPresetId',
         'payment_preset_id' => 'paymentPresetId',
         'requires_business_verification' => 'requiresBusinessVerification',
         'directory_categories' => 'directoryCategories',
@@ -239,8 +239,8 @@ class GetWholesaleOverviewResponseDataProfile implements ModelInterface, ArrayAc
         'logo_url' => 'setLogoUrl',
         'banner_url' => 'setBannerUrl',
         'return_policy' => 'setReturnPolicy',
-        'return_preset_id' => 'setReturnPresetId',
         'shipping_preset_id' => 'setShippingPresetId',
+        'return_preset_id' => 'setReturnPresetId',
         'payment_preset_id' => 'setPaymentPresetId',
         'requires_business_verification' => 'setRequiresBusinessVerification',
         'directory_categories' => 'setDirectoryCategories',
@@ -287,8 +287,8 @@ class GetWholesaleOverviewResponseDataProfile implements ModelInterface, ArrayAc
         'logo_url' => 'getLogoUrl',
         'banner_url' => 'getBannerUrl',
         'return_policy' => 'getReturnPolicy',
-        'return_preset_id' => 'getReturnPresetId',
         'shipping_preset_id' => 'getShippingPresetId',
+        'return_preset_id' => 'getReturnPresetId',
         'payment_preset_id' => 'getPaymentPresetId',
         'requires_business_verification' => 'getRequiresBusinessVerification',
         'directory_categories' => 'getDirectoryCategories',
@@ -386,8 +386,8 @@ class GetWholesaleOverviewResponseDataProfile implements ModelInterface, ArrayAc
         $this->container['logo_url'] = $data['logo_url'] ?? null;
         $this->container['banner_url'] = $data['banner_url'] ?? null;
         $this->container['return_policy'] = $data['return_policy'] ?? null;
-        $this->container['return_preset_id'] = $data['return_preset_id'] ?? null;
         $this->container['shipping_preset_id'] = $data['shipping_preset_id'] ?? null;
+        $this->container['return_preset_id'] = $data['return_preset_id'] ?? null;
         $this->container['payment_preset_id'] = $data['payment_preset_id'] ?? null;
         $this->container['requires_business_verification'] = $data['requires_business_verification'] ?? null;
         $this->container['directory_categories'] = $data['directory_categories'] ?? null;
@@ -771,30 +771,6 @@ class GetWholesaleOverviewResponseDataProfile implements ModelInterface, ArrayAc
     }
 
     /**
-     * Gets return_preset_id
-     *
-     * @return string|null
-     */
-    public function getReturnPresetId()
-    {
-        return $this->container['return_preset_id'];
-    }
-
-    /**
-     * Sets return_preset_id
-     *
-     * @param string|null $return_preset_id return_preset_id
-     *
-     * @return self
-     */
-    public function setReturnPresetId($return_preset_id)
-    {
-        $this->container['return_preset_id'] = $return_preset_id;
-
-        return $this;
-    }
-
-    /**
      * Gets shipping_preset_id
      *
      * @return string|null
@@ -814,6 +790,30 @@ class GetWholesaleOverviewResponseDataProfile implements ModelInterface, ArrayAc
     public function setShippingPresetId($shipping_preset_id)
     {
         $this->container['shipping_preset_id'] = $shipping_preset_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets return_preset_id
+     *
+     * @return string|null
+     */
+    public function getReturnPresetId()
+    {
+        return $this->container['return_preset_id'];
+    }
+
+    /**
+     * Sets return_preset_id
+     *
+     * @param string|null $return_preset_id return_preset_id
+     *
+     * @return self
+     */
+    public function setReturnPresetId($return_preset_id)
+    {
+        $this->container['return_preset_id'] = $return_preset_id;
 
         return $this;
     }

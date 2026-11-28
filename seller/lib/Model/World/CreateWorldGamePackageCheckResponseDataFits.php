@@ -60,8 +60,8 @@ class CreateWorldGamePackageCheckResponseDataFits implements ModelInterface, Arr
       * @var string[]
       */
     protected static $openAPITypes = [
-        'phone' => 'bool',
-        'desktop' => 'bool'
+        'desktop' => 'bool',
+        'phone' => 'bool'
     ];
 
     /**
@@ -72,8 +72,8 @@ class CreateWorldGamePackageCheckResponseDataFits implements ModelInterface, Arr
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'phone' => null,
-        'desktop' => null
+        'desktop' => null,
+        'phone' => null
     ];
 
     /**
@@ -103,8 +103,8 @@ class CreateWorldGamePackageCheckResponseDataFits implements ModelInterface, Arr
      * @var string[]
      */
     protected static $attributeMap = [
-        'phone' => 'phone',
-        'desktop' => 'desktop'
+        'desktop' => 'desktop',
+        'phone' => 'phone'
     ];
 
     /**
@@ -113,8 +113,8 @@ class CreateWorldGamePackageCheckResponseDataFits implements ModelInterface, Arr
      * @var string[]
      */
     protected static $setters = [
-        'phone' => 'setPhone',
-        'desktop' => 'setDesktop'
+        'desktop' => 'setDesktop',
+        'phone' => 'setPhone'
     ];
 
     /**
@@ -123,8 +123,8 @@ class CreateWorldGamePackageCheckResponseDataFits implements ModelInterface, Arr
      * @var string[]
      */
     protected static $getters = [
-        'phone' => 'getPhone',
-        'desktop' => 'getDesktop'
+        'desktop' => 'getDesktop',
+        'phone' => 'getPhone'
     ];
 
     /**
@@ -184,8 +184,8 @@ class CreateWorldGamePackageCheckResponseDataFits implements ModelInterface, Arr
      */
     public function __construct(array $data = null)
     {
-        $this->container['phone'] = $data['phone'] ?? null;
         $this->container['desktop'] = $data['desktop'] ?? null;
+        $this->container['phone'] = $data['phone'] ?? null;
     }
 
     /**
@@ -197,11 +197,11 @@ class CreateWorldGamePackageCheckResponseDataFits implements ModelInterface, Arr
     {
         $invalidProperties = [];
 
-        if ($this->container['phone'] === null) {
-            $invalidProperties[] = "'phone' can't be null";
-        }
         if ($this->container['desktop'] === null) {
             $invalidProperties[] = "'desktop' can't be null";
+        }
+        if ($this->container['phone'] === null) {
+            $invalidProperties[] = "'phone' can't be null";
         }
         return $invalidProperties;
     }
@@ -217,30 +217,6 @@ class CreateWorldGamePackageCheckResponseDataFits implements ModelInterface, Arr
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets phone
-     *
-     * @return bool
-     */
-    public function getPhone()
-    {
-        return $this->container['phone'];
-    }
-
-    /**
-     * Sets phone
-     *
-     * @param bool $phone phone
-     *
-     * @return self
-     */
-    public function setPhone($phone)
-    {
-        $this->container['phone'] = $phone;
-
-        return $this;
-    }
 
     /**
      * Gets desktop
@@ -262,6 +238,30 @@ class CreateWorldGamePackageCheckResponseDataFits implements ModelInterface, Arr
     public function setDesktop($desktop)
     {
         $this->container['desktop'] = $desktop;
+
+        return $this;
+    }
+
+    /**
+     * Gets phone
+     *
+     * @return bool
+     */
+    public function getPhone()
+    {
+        return $this->container['phone'];
+    }
+
+    /**
+     * Sets phone
+     *
+     * @param bool $phone phone
+     *
+     * @return self
+     */
+    public function setPhone($phone)
+    {
+        $this->container['phone'] = $phone;
 
         return $this;
     }

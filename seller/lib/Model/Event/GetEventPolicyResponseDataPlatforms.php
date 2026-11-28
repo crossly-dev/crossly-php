@@ -178,9 +178,9 @@ class GetEventPolicyResponseDataPlatforms implements ModelInterface, ArrayAccess
         return self::$openAPIModelName;
     }
 
+    const KIND_API = 'api';
     const KIND_COOKIE = 'cookie';
     const KIND_CROSSLY = 'crossly';
-    const KIND_API = 'api';
 
     /**
      * Gets allowable values of the enum
@@ -190,9 +190,9 @@ class GetEventPolicyResponseDataPlatforms implements ModelInterface, ArrayAccess
     public function getKindAllowableValues()
     {
         return [
+            self::KIND_API,
             self::KIND_COOKIE,
             self::KIND_CROSSLY,
-            self::KIND_API,
         ];
     }
 

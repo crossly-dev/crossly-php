@@ -120,14 +120,15 @@ class DiscountsApi
      *
      * Create an automatic discount.
      *
+     * @param  \Crossly\Model\Automatic\CreateAutomaticDiscountRequest $create_automatic_discount_request create_automatic_discount_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Automatic\CreateAutomaticDiscountResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createAutomaticDiscount()
+    public function createAutomaticDiscount($create_automatic_discount_request)
     {
-        list($response) = $this->createAutomaticDiscountWithHttpInfo();
+        list($response) = $this->createAutomaticDiscountWithHttpInfo($create_automatic_discount_request);
         return $response;
     }
 
@@ -136,14 +137,15 @@ class DiscountsApi
      *
      * Create an automatic discount.
      *
+     * @param  \Crossly\Model\Automatic\CreateAutomaticDiscountRequest $create_automatic_discount_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Automatic\CreateAutomaticDiscountResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createAutomaticDiscountWithHttpInfo()
+    public function createAutomaticDiscountWithHttpInfo($create_automatic_discount_request)
     {
-        $request = $this->createAutomaticDiscountRequest();
+        $request = $this->createAutomaticDiscountRequest($create_automatic_discount_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -348,13 +350,14 @@ class DiscountsApi
      *
      * Create an automatic discount.
      *
+     * @param  \Crossly\Model\Automatic\CreateAutomaticDiscountRequest $create_automatic_discount_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAutomaticDiscountAsync()
+    public function createAutomaticDiscountAsync($create_automatic_discount_request)
     {
-        return $this->createAutomaticDiscountAsyncWithHttpInfo()
+        return $this->createAutomaticDiscountAsyncWithHttpInfo($create_automatic_discount_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -367,14 +370,15 @@ class DiscountsApi
      *
      * Create an automatic discount.
      *
+     * @param  \Crossly\Model\Automatic\CreateAutomaticDiscountRequest $create_automatic_discount_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAutomaticDiscountAsyncWithHttpInfo()
+    public function createAutomaticDiscountAsyncWithHttpInfo($create_automatic_discount_request)
     {
         $returnType = '\Crossly\Model\Automatic\CreateAutomaticDiscountResponse';
-        $request = $this->createAutomaticDiscountRequest();
+        $request = $this->createAutomaticDiscountRequest($create_automatic_discount_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -412,12 +416,19 @@ class DiscountsApi
     /**
      * Create request for operation 'createAutomaticDiscount'
      *
+     * @param  \Crossly\Model\Automatic\CreateAutomaticDiscountRequest $create_automatic_discount_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createAutomaticDiscountRequest()
+    public function createAutomaticDiscountRequest($create_automatic_discount_request)
     {
+        // verify the required parameter 'create_automatic_discount_request' is set
+        if ($create_automatic_discount_request === null || (is_array($create_automatic_discount_request) && count($create_automatic_discount_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_automatic_discount_request when calling createAutomaticDiscount'
+            );
+        }
 
         $resourcePath = '/v1/automatic-discounts';
         $formParams = [];
@@ -437,12 +448,18 @@ class DiscountsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_automatic_discount_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_automatic_discount_request));
+            } else {
+                $httpBody = $create_automatic_discount_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -496,14 +513,15 @@ class DiscountsApi
      *
      * Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.
      *
+     * @param  \Crossly\Model\Automatic\CreateAutomaticDiscountPreviewRequest $create_automatic_discount_preview_request create_automatic_discount_preview_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Automatic\CreateAutomaticDiscountPreviewResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createAutomaticDiscountPreview()
+    public function createAutomaticDiscountPreview($create_automatic_discount_preview_request)
     {
-        list($response) = $this->createAutomaticDiscountPreviewWithHttpInfo();
+        list($response) = $this->createAutomaticDiscountPreviewWithHttpInfo($create_automatic_discount_preview_request);
         return $response;
     }
 
@@ -512,14 +530,15 @@ class DiscountsApi
      *
      * Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.
      *
+     * @param  \Crossly\Model\Automatic\CreateAutomaticDiscountPreviewRequest $create_automatic_discount_preview_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Automatic\CreateAutomaticDiscountPreviewResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createAutomaticDiscountPreviewWithHttpInfo()
+    public function createAutomaticDiscountPreviewWithHttpInfo($create_automatic_discount_preview_request)
     {
-        $request = $this->createAutomaticDiscountPreviewRequest();
+        $request = $this->createAutomaticDiscountPreviewRequest($create_automatic_discount_preview_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -724,13 +743,14 @@ class DiscountsApi
      *
      * Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.
      *
+     * @param  \Crossly\Model\Automatic\CreateAutomaticDiscountPreviewRequest $create_automatic_discount_preview_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAutomaticDiscountPreviewAsync()
+    public function createAutomaticDiscountPreviewAsync($create_automatic_discount_preview_request)
     {
-        return $this->createAutomaticDiscountPreviewAsyncWithHttpInfo()
+        return $this->createAutomaticDiscountPreviewAsyncWithHttpInfo($create_automatic_discount_preview_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -743,14 +763,15 @@ class DiscountsApi
      *
      * Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.
      *
+     * @param  \Crossly\Model\Automatic\CreateAutomaticDiscountPreviewRequest $create_automatic_discount_preview_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createAutomaticDiscountPreviewAsyncWithHttpInfo()
+    public function createAutomaticDiscountPreviewAsyncWithHttpInfo($create_automatic_discount_preview_request)
     {
         $returnType = '\Crossly\Model\Automatic\CreateAutomaticDiscountPreviewResponse';
-        $request = $this->createAutomaticDiscountPreviewRequest();
+        $request = $this->createAutomaticDiscountPreviewRequest($create_automatic_discount_preview_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -788,12 +809,19 @@ class DiscountsApi
     /**
      * Create request for operation 'createAutomaticDiscountPreview'
      *
+     * @param  \Crossly\Model\Automatic\CreateAutomaticDiscountPreviewRequest $create_automatic_discount_preview_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createAutomaticDiscountPreviewRequest()
+    public function createAutomaticDiscountPreviewRequest($create_automatic_discount_preview_request)
     {
+        // verify the required parameter 'create_automatic_discount_preview_request' is set
+        if ($create_automatic_discount_preview_request === null || (is_array($create_automatic_discount_preview_request) && count($create_automatic_discount_preview_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_automatic_discount_preview_request when calling createAutomaticDiscountPreview'
+            );
+        }
 
         $resourcePath = '/v1/automatic-discounts/preview';
         $formParams = [];
@@ -813,12 +841,18 @@ class DiscountsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_automatic_discount_preview_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_automatic_discount_preview_request));
+            } else {
+                $httpBody = $create_automatic_discount_preview_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -872,14 +906,15 @@ class DiscountsApi
      *
      * Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.
      *
+     * @param  \Crossly\Model\Discount\CreateDiscountCodeRequest $create_discount_code_request create_discount_code_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\DiscountCodeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createDiscountCode()
+    public function createDiscountCode($create_discount_code_request)
     {
-        list($response) = $this->createDiscountCodeWithHttpInfo();
+        list($response) = $this->createDiscountCodeWithHttpInfo($create_discount_code_request);
         return $response;
     }
 
@@ -888,14 +923,15 @@ class DiscountsApi
      *
      * Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.
      *
+     * @param  \Crossly\Model\Discount\CreateDiscountCodeRequest $create_discount_code_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\DiscountCodeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createDiscountCodeWithHttpInfo()
+    public function createDiscountCodeWithHttpInfo($create_discount_code_request)
     {
-        $request = $this->createDiscountCodeRequest();
+        $request = $this->createDiscountCodeRequest($create_discount_code_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1100,13 +1136,14 @@ class DiscountsApi
      *
      * Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.
      *
+     * @param  \Crossly\Model\Discount\CreateDiscountCodeRequest $create_discount_code_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDiscountCodeAsync()
+    public function createDiscountCodeAsync($create_discount_code_request)
     {
-        return $this->createDiscountCodeAsyncWithHttpInfo()
+        return $this->createDiscountCodeAsyncWithHttpInfo($create_discount_code_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1119,14 +1156,15 @@ class DiscountsApi
      *
      * Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.
      *
+     * @param  \Crossly\Model\Discount\CreateDiscountCodeRequest $create_discount_code_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDiscountCodeAsyncWithHttpInfo()
+    public function createDiscountCodeAsyncWithHttpInfo($create_discount_code_request)
     {
         $returnType = '\Crossly\Model\Common\DiscountCodeResponse';
-        $request = $this->createDiscountCodeRequest();
+        $request = $this->createDiscountCodeRequest($create_discount_code_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1164,12 +1202,19 @@ class DiscountsApi
     /**
      * Create request for operation 'createDiscountCode'
      *
+     * @param  \Crossly\Model\Discount\CreateDiscountCodeRequest $create_discount_code_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createDiscountCodeRequest()
+    public function createDiscountCodeRequest($create_discount_code_request)
     {
+        // verify the required parameter 'create_discount_code_request' is set
+        if ($create_discount_code_request === null || (is_array($create_discount_code_request) && count($create_discount_code_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_discount_code_request when calling createDiscountCode'
+            );
+        }
 
         $resourcePath = '/v1/discount-codes';
         $formParams = [];
@@ -1189,12 +1234,18 @@ class DiscountsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_discount_code_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_discount_code_request));
+            } else {
+                $httpBody = $create_discount_code_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1249,14 +1300,15 @@ class DiscountsApi
      * Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Discount\CreateDiscountCodeGenerateRequest $create_discount_code_generate_request create_discount_code_generate_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Discount\CreateDiscountCodeGenerateResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createDiscountCodeGenerate($id)
+    public function createDiscountCodeGenerate($id, $create_discount_code_generate_request)
     {
-        list($response) = $this->createDiscountCodeGenerateWithHttpInfo($id);
+        list($response) = $this->createDiscountCodeGenerateWithHttpInfo($id, $create_discount_code_generate_request);
         return $response;
     }
 
@@ -1266,14 +1318,15 @@ class DiscountsApi
      * Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Discount\CreateDiscountCodeGenerateRequest $create_discount_code_generate_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Discount\CreateDiscountCodeGenerateResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createDiscountCodeGenerateWithHttpInfo($id)
+    public function createDiscountCodeGenerateWithHttpInfo($id, $create_discount_code_generate_request)
     {
-        $request = $this->createDiscountCodeGenerateRequest($id);
+        $request = $this->createDiscountCodeGenerateRequest($id, $create_discount_code_generate_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1479,13 +1532,14 @@ class DiscountsApi
      * Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Discount\CreateDiscountCodeGenerateRequest $create_discount_code_generate_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDiscountCodeGenerateAsync($id)
+    public function createDiscountCodeGenerateAsync($id, $create_discount_code_generate_request)
     {
-        return $this->createDiscountCodeGenerateAsyncWithHttpInfo($id)
+        return $this->createDiscountCodeGenerateAsyncWithHttpInfo($id, $create_discount_code_generate_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1499,14 +1553,15 @@ class DiscountsApi
      * Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Discount\CreateDiscountCodeGenerateRequest $create_discount_code_generate_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDiscountCodeGenerateAsyncWithHttpInfo($id)
+    public function createDiscountCodeGenerateAsyncWithHttpInfo($id, $create_discount_code_generate_request)
     {
         $returnType = '\Crossly\Model\Discount\CreateDiscountCodeGenerateResponse';
-        $request = $this->createDiscountCodeGenerateRequest($id);
+        $request = $this->createDiscountCodeGenerateRequest($id, $create_discount_code_generate_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1545,16 +1600,23 @@ class DiscountsApi
      * Create request for operation 'createDiscountCodeGenerate'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Discount\CreateDiscountCodeGenerateRequest $create_discount_code_generate_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createDiscountCodeGenerateRequest($id)
+    public function createDiscountCodeGenerateRequest($id, $create_discount_code_generate_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createDiscountCodeGenerate'
+            );
+        }
+        // verify the required parameter 'create_discount_code_generate_request' is set
+        if ($create_discount_code_generate_request === null || (is_array($create_discount_code_generate_request) && count($create_discount_code_generate_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_discount_code_generate_request when calling createDiscountCodeGenerate'
             );
         }
 
@@ -1584,12 +1646,411 @@ class DiscountsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_discount_code_generate_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_discount_code_generate_request));
+            } else {
+                $httpBody = $create_discount_code_generate_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if ($this->config->getAccessToken() !== null) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation createDiscountCodePauseAll
+     *
+     * Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
+     *
+     * @param  \Crossly\Model\Discount\CreateDiscountCodePauseAllRequest $create_discount_code_pause_all_request create_discount_code_pause_all_request (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Crossly\Model\Discount\CreateDiscountCodePauseAllResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
+     */
+    public function createDiscountCodePauseAll($create_discount_code_pause_all_request)
+    {
+        list($response) = $this->createDiscountCodePauseAllWithHttpInfo($create_discount_code_pause_all_request);
+        return $response;
+    }
+
+    /**
+     * Operation createDiscountCodePauseAllWithHttpInfo
+     *
+     * Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
+     *
+     * @param  \Crossly\Model\Discount\CreateDiscountCodePauseAllRequest $create_discount_code_pause_all_request (required)
+     *
+     * @throws \Crossly\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Crossly\Model\Discount\CreateDiscountCodePauseAllResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function createDiscountCodePauseAllWithHttpInfo($create_discount_code_pause_all_request)
+    {
+        $request = $this->createDiscountCodePauseAllRequest($create_discount_code_pause_all_request);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\Crossly\Model\Discount\CreateDiscountCodePauseAllResponse' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Discount\CreateDiscountCodePauseAllResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 403:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\Crossly\Model\Common\Error' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Crossly\Model\Common\Error', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Crossly\Model\Discount\CreateDiscountCodePauseAllResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Discount\CreateDiscountCodePauseAllResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Crossly\Model\Common\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation createDiscountCodePauseAllAsync
+     *
+     * Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
+     *
+     * @param  \Crossly\Model\Discount\CreateDiscountCodePauseAllRequest $create_discount_code_pause_all_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createDiscountCodePauseAllAsync($create_discount_code_pause_all_request)
+    {
+        return $this->createDiscountCodePauseAllAsyncWithHttpInfo($create_discount_code_pause_all_request)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation createDiscountCodePauseAllAsyncWithHttpInfo
+     *
+     * Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
+     *
+     * @param  \Crossly\Model\Discount\CreateDiscountCodePauseAllRequest $create_discount_code_pause_all_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function createDiscountCodePauseAllAsyncWithHttpInfo($create_discount_code_pause_all_request)
+    {
+        $returnType = '\Crossly\Model\Discount\CreateDiscountCodePauseAllResponse';
+        $request = $this->createDiscountCodePauseAllRequest($create_discount_code_pause_all_request);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'createDiscountCodePauseAll'
+     *
+     * @param  \Crossly\Model\Discount\CreateDiscountCodePauseAllRequest $create_discount_code_pause_all_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function createDiscountCodePauseAllRequest($create_discount_code_pause_all_request)
+    {
+        // verify the required parameter 'create_discount_code_pause_all_request' is set
+        if ($create_discount_code_pause_all_request === null || (is_array($create_discount_code_pause_all_request) && count($create_discount_code_pause_all_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_discount_code_pause_all_request when calling createDiscountCodePauseAll'
+            );
+        }
+
+        $resourcePath = '/v1/discount-codes/pause-all';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($create_discount_code_pause_all_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_discount_code_pause_all_request));
+            } else {
+                $httpBody = $create_discount_code_pause_all_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -1644,14 +2105,15 @@ class DiscountsApi
      * Pause, resume (active) or archive a discount code.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Discount\CreateDiscountCodeStatusRequest $create_discount_code_status_request create_discount_code_status_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\DiscountCodeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function createDiscountCodeStatus($id)
+    public function createDiscountCodeStatus($id, $create_discount_code_status_request)
     {
-        list($response) = $this->createDiscountCodeStatusWithHttpInfo($id);
+        list($response) = $this->createDiscountCodeStatusWithHttpInfo($id, $create_discount_code_status_request);
         return $response;
     }
 
@@ -1661,14 +2123,15 @@ class DiscountsApi
      * Pause, resume (active) or archive a discount code.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Discount\CreateDiscountCodeStatusRequest $create_discount_code_status_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\DiscountCodeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createDiscountCodeStatusWithHttpInfo($id)
+    public function createDiscountCodeStatusWithHttpInfo($id, $create_discount_code_status_request)
     {
-        $request = $this->createDiscountCodeStatusRequest($id);
+        $request = $this->createDiscountCodeStatusRequest($id, $create_discount_code_status_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1874,13 +2337,14 @@ class DiscountsApi
      * Pause, resume (active) or archive a discount code.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Discount\CreateDiscountCodeStatusRequest $create_discount_code_status_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDiscountCodeStatusAsync($id)
+    public function createDiscountCodeStatusAsync($id, $create_discount_code_status_request)
     {
-        return $this->createDiscountCodeStatusAsyncWithHttpInfo($id)
+        return $this->createDiscountCodeStatusAsyncWithHttpInfo($id, $create_discount_code_status_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1894,14 +2358,15 @@ class DiscountsApi
      * Pause, resume (active) or archive a discount code.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Discount\CreateDiscountCodeStatusRequest $create_discount_code_status_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createDiscountCodeStatusAsyncWithHttpInfo($id)
+    public function createDiscountCodeStatusAsyncWithHttpInfo($id, $create_discount_code_status_request)
     {
         $returnType = '\Crossly\Model\Common\DiscountCodeResponse';
-        $request = $this->createDiscountCodeStatusRequest($id);
+        $request = $this->createDiscountCodeStatusRequest($id, $create_discount_code_status_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1940,16 +2405,23 @@ class DiscountsApi
      * Create request for operation 'createDiscountCodeStatus'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Discount\CreateDiscountCodeStatusRequest $create_discount_code_status_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createDiscountCodeStatusRequest($id)
+    public function createDiscountCodeStatusRequest($id, $create_discount_code_status_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling createDiscountCodeStatus'
+            );
+        }
+        // verify the required parameter 'create_discount_code_status_request' is set
+        if ($create_discount_code_status_request === null || (is_array($create_discount_code_status_request) && count($create_discount_code_status_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_discount_code_status_request when calling createDiscountCodeStatus'
             );
         }
 
@@ -1979,12 +2451,18 @@ class DiscountsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_discount_code_status_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_discount_code_status_request));
+            } else {
+                $httpBody = $create_discount_code_status_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -4766,14 +5244,16 @@ class DiscountsApi
      * A code’s usage history: orders, masked buyers, region, channel and the amount given, newest first.
      *
      * @param  string $id id (required)
+     * @param  float $limit limit (optional)
+     * @param  float $offset offset (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Discount\ListDiscountCodeRedemptionsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listDiscountCodeRedemptions($id)
+    public function listDiscountCodeRedemptions($id, $limit = null, $offset = null)
     {
-        list($response) = $this->listDiscountCodeRedemptionsWithHttpInfo($id);
+        list($response) = $this->listDiscountCodeRedemptionsWithHttpInfo($id, $limit, $offset);
         return $response;
     }
 
@@ -4783,14 +5263,16 @@ class DiscountsApi
      * A code’s usage history: orders, masked buyers, region, channel and the amount given, newest first.
      *
      * @param  string $id (required)
+     * @param  float $limit (optional)
+     * @param  float $offset (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Discount\ListDiscountCodeRedemptionsResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listDiscountCodeRedemptionsWithHttpInfo($id)
+    public function listDiscountCodeRedemptionsWithHttpInfo($id, $limit = null, $offset = null)
     {
-        $request = $this->listDiscountCodeRedemptionsRequest($id);
+        $request = $this->listDiscountCodeRedemptionsRequest($id, $limit, $offset);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4996,13 +5478,15 @@ class DiscountsApi
      * A code’s usage history: orders, masked buyers, region, channel and the amount given, newest first.
      *
      * @param  string $id (required)
+     * @param  float $limit (optional)
+     * @param  float $offset (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listDiscountCodeRedemptionsAsync($id)
+    public function listDiscountCodeRedemptionsAsync($id, $limit = null, $offset = null)
     {
-        return $this->listDiscountCodeRedemptionsAsyncWithHttpInfo($id)
+        return $this->listDiscountCodeRedemptionsAsyncWithHttpInfo($id, $limit, $offset)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5016,14 +5500,16 @@ class DiscountsApi
      * A code’s usage history: orders, masked buyers, region, channel and the amount given, newest first.
      *
      * @param  string $id (required)
+     * @param  float $limit (optional)
+     * @param  float $offset (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listDiscountCodeRedemptionsAsyncWithHttpInfo($id)
+    public function listDiscountCodeRedemptionsAsyncWithHttpInfo($id, $limit = null, $offset = null)
     {
         $returnType = '\Crossly\Model\Discount\ListDiscountCodeRedemptionsResponse';
-        $request = $this->listDiscountCodeRedemptionsRequest($id);
+        $request = $this->listDiscountCodeRedemptionsRequest($id, $limit, $offset);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5062,11 +5548,13 @@ class DiscountsApi
      * Create request for operation 'listDiscountCodeRedemptions'
      *
      * @param  string $id (required)
+     * @param  float $limit (optional)
+     * @param  float $offset (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listDiscountCodeRedemptionsRequest($id)
+    public function listDiscountCodeRedemptionsRequest($id, $limit = null, $offset = null)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
@@ -5082,6 +5570,28 @@ class DiscountsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($limit !== null) {
+            if('form' === 'form' && is_array($limit)) {
+                foreach($limit as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['limit'] = $limit;
+            }
+        }
+        // query params
+        if ($offset !== null) {
+            if('form' === 'form' && is_array($offset)) {
+                foreach($offset as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['offset'] = $offset;
+            }
+        }
 
 
         // path params
@@ -5160,14 +5670,15 @@ class DiscountsApi
      *
      * Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage.
      *
+     * @param  string $archived archived (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Discount\ListDiscountCodesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function listDiscountCodes()
+    public function listDiscountCodes($archived = null)
     {
-        list($response) = $this->listDiscountCodesWithHttpInfo();
+        list($response) = $this->listDiscountCodesWithHttpInfo($archived);
         return $response;
     }
 
@@ -5176,14 +5687,15 @@ class DiscountsApi
      *
      * Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage.
      *
+     * @param  string $archived (optional)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Discount\ListDiscountCodesResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function listDiscountCodesWithHttpInfo()
+    public function listDiscountCodesWithHttpInfo($archived = null)
     {
-        $request = $this->listDiscountCodesRequest();
+        $request = $this->listDiscountCodesRequest($archived);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5388,13 +5900,14 @@ class DiscountsApi
      *
      * Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage.
      *
+     * @param  string $archived (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listDiscountCodesAsync()
+    public function listDiscountCodesAsync($archived = null)
     {
-        return $this->listDiscountCodesAsyncWithHttpInfo()
+        return $this->listDiscountCodesAsyncWithHttpInfo($archived)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5407,14 +5920,15 @@ class DiscountsApi
      *
      * Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage.
      *
+     * @param  string $archived (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function listDiscountCodesAsyncWithHttpInfo()
+    public function listDiscountCodesAsyncWithHttpInfo($archived = null)
     {
         $returnType = '\Crossly\Model\Discount\ListDiscountCodesResponse';
-        $request = $this->listDiscountCodesRequest();
+        $request = $this->listDiscountCodesRequest($archived);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5452,11 +5966,12 @@ class DiscountsApi
     /**
      * Create request for operation 'listDiscountCodes'
      *
+     * @param  string $archived (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function listDiscountCodesRequest()
+    public function listDiscountCodesRequest($archived = null)
     {
 
         $resourcePath = '/v1/discount-codes';
@@ -5466,6 +5981,17 @@ class DiscountsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($archived !== null) {
+            if('form' === 'form' && is_array($archived)) {
+                foreach($archived as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['archived'] = $archived;
+            }
+        }
 
 
 
@@ -5913,14 +6439,15 @@ class DiscountsApi
      * Replace an automatic discount.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Automatic\CreateAutomaticDiscountRequest $create_automatic_discount_request create_automatic_discount_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Automatic\CreateAutomaticDiscountResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateAutomaticDiscount($id)
+    public function updateAutomaticDiscount($id, $create_automatic_discount_request)
     {
-        list($response) = $this->updateAutomaticDiscountWithHttpInfo($id);
+        list($response) = $this->updateAutomaticDiscountWithHttpInfo($id, $create_automatic_discount_request);
         return $response;
     }
 
@@ -5930,14 +6457,15 @@ class DiscountsApi
      * Replace an automatic discount.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Automatic\CreateAutomaticDiscountRequest $create_automatic_discount_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Automatic\CreateAutomaticDiscountResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateAutomaticDiscountWithHttpInfo($id)
+    public function updateAutomaticDiscountWithHttpInfo($id, $create_automatic_discount_request)
     {
-        $request = $this->updateAutomaticDiscountRequest($id);
+        $request = $this->updateAutomaticDiscountRequest($id, $create_automatic_discount_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6143,13 +6671,14 @@ class DiscountsApi
      * Replace an automatic discount.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Automatic\CreateAutomaticDiscountRequest $create_automatic_discount_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateAutomaticDiscountAsync($id)
+    public function updateAutomaticDiscountAsync($id, $create_automatic_discount_request)
     {
-        return $this->updateAutomaticDiscountAsyncWithHttpInfo($id)
+        return $this->updateAutomaticDiscountAsyncWithHttpInfo($id, $create_automatic_discount_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6163,14 +6692,15 @@ class DiscountsApi
      * Replace an automatic discount.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Automatic\CreateAutomaticDiscountRequest $create_automatic_discount_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateAutomaticDiscountAsyncWithHttpInfo($id)
+    public function updateAutomaticDiscountAsyncWithHttpInfo($id, $create_automatic_discount_request)
     {
         $returnType = '\Crossly\Model\Automatic\CreateAutomaticDiscountResponse';
-        $request = $this->updateAutomaticDiscountRequest($id);
+        $request = $this->updateAutomaticDiscountRequest($id, $create_automatic_discount_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6209,16 +6739,23 @@ class DiscountsApi
      * Create request for operation 'updateAutomaticDiscount'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Automatic\CreateAutomaticDiscountRequest $create_automatic_discount_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateAutomaticDiscountRequest($id)
+    public function updateAutomaticDiscountRequest($id, $create_automatic_discount_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateAutomaticDiscount'
+            );
+        }
+        // verify the required parameter 'create_automatic_discount_request' is set
+        if ($create_automatic_discount_request === null || (is_array($create_automatic_discount_request) && count($create_automatic_discount_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $create_automatic_discount_request when calling updateAutomaticDiscount'
             );
         }
 
@@ -6248,12 +6785,18 @@ class DiscountsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($create_automatic_discount_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($create_automatic_discount_request));
+            } else {
+                $httpBody = $create_automatic_discount_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {
@@ -6308,14 +6851,15 @@ class DiscountsApi
      * Update a discount code. The code itself can be renamed only until it is first used.
      *
      * @param  string $id id (required)
+     * @param  \Crossly\Model\Discount\UpdateDiscountCodeRequest $update_discount_code_request update_discount_code_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Crossly\Model\Common\DiscountCodeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error
      */
-    public function updateDiscountCode($id)
+    public function updateDiscountCode($id, $update_discount_code_request)
     {
-        list($response) = $this->updateDiscountCodeWithHttpInfo($id);
+        list($response) = $this->updateDiscountCodeWithHttpInfo($id, $update_discount_code_request);
         return $response;
     }
 
@@ -6325,14 +6869,15 @@ class DiscountsApi
      * Update a discount code. The code itself can be renamed only until it is first used.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Discount\UpdateDiscountCodeRequest $update_discount_code_request (required)
      *
      * @throws \Crossly\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Crossly\Model\Common\DiscountCodeResponse|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error|\Crossly\Model\Common\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function updateDiscountCodeWithHttpInfo($id)
+    public function updateDiscountCodeWithHttpInfo($id, $update_discount_code_request)
     {
-        $request = $this->updateDiscountCodeRequest($id);
+        $request = $this->updateDiscountCodeRequest($id, $update_discount_code_request);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6538,13 +7083,14 @@ class DiscountsApi
      * Update a discount code. The code itself can be renamed only until it is first used.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Discount\UpdateDiscountCodeRequest $update_discount_code_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateDiscountCodeAsync($id)
+    public function updateDiscountCodeAsync($id, $update_discount_code_request)
     {
-        return $this->updateDiscountCodeAsyncWithHttpInfo($id)
+        return $this->updateDiscountCodeAsyncWithHttpInfo($id, $update_discount_code_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6558,14 +7104,15 @@ class DiscountsApi
      * Update a discount code. The code itself can be renamed only until it is first used.
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Discount\UpdateDiscountCodeRequest $update_discount_code_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function updateDiscountCodeAsyncWithHttpInfo($id)
+    public function updateDiscountCodeAsyncWithHttpInfo($id, $update_discount_code_request)
     {
         $returnType = '\Crossly\Model\Common\DiscountCodeResponse';
-        $request = $this->updateDiscountCodeRequest($id);
+        $request = $this->updateDiscountCodeRequest($id, $update_discount_code_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6604,16 +7151,23 @@ class DiscountsApi
      * Create request for operation 'updateDiscountCode'
      *
      * @param  string $id (required)
+     * @param  \Crossly\Model\Discount\UpdateDiscountCodeRequest $update_discount_code_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function updateDiscountCodeRequest($id)
+    public function updateDiscountCodeRequest($id, $update_discount_code_request)
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
                 'Missing the required parameter $id when calling updateDiscountCode'
+            );
+        }
+        // verify the required parameter 'update_discount_code_request' is set
+        if ($update_discount_code_request === null || (is_array($update_discount_code_request) && count($update_discount_code_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $update_discount_code_request when calling updateDiscountCode'
             );
         }
 
@@ -6643,12 +7197,18 @@ class DiscountsApi
         } else {
             $headers = $this->headerSelector->selectHeaders(
                 ['application/json'],
-                []
+                ['application/json']
             );
         }
 
         // for model (json/xml)
-        if (count($formParams) > 0) {
+        if (isset($update_discount_code_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($update_discount_code_request));
+            } else {
+                $httpBody = $update_discount_code_request;
+            }
+        } elseif (count($formParams) > 0) {
             if ($multipart) {
                 $multipartContents = [];
                 foreach ($formParams as $formParamName => $formParamValue) {

@@ -254,6 +254,7 @@ class GetWorkflowCatalogResponseDataNodes implements ModelInterface, ArrayAccess
     const KIND_READ = 'read';
     const KIND_FLOW = 'flow';
     const GROUP_DATA = 'data';
+    const GROUP_STOREFRONT = 'storefront';
     const GROUP_LISTINGS = 'listings';
     const GROUP_INVENTORY = 'inventory';
     const GROUP_ORDERS = 'orders';
@@ -262,7 +263,6 @@ class GetWorkflowCatalogResponseDataNodes implements ModelInterface, ArrayAccess
     const GROUP_OFFERS = 'offers';
     const GROUP_SALES = 'sales';
     const GROUP_INBOX = 'inbox';
-    const GROUP_STOREFRONT = 'storefront';
     const GROUP_NOTIFY = 'notify';
     const GROUP_FLOW = 'flow';
     const GROUP_TRIGGERS = 'triggers';
@@ -281,8 +281,8 @@ class GetWorkflowCatalogResponseDataNodes implements ModelInterface, ArrayAccess
     const DYNAMIC_PORTS_SWITCH_CASES = 'switch_cases';
     const DYNAMIC_PORTS_MERGE_INPUTS = 'merge_inputs';
     const DYNAMIC_PORTS_AB_SPLIT = 'ab_split';
-    const STATUS_READY = 'ready';
     const STATUS_BETA = 'beta';
+    const STATUS_READY = 'ready';
 
     /**
      * Gets allowable values of the enum
@@ -309,6 +309,7 @@ class GetWorkflowCatalogResponseDataNodes implements ModelInterface, ArrayAccess
     {
         return [
             self::GROUP_DATA,
+            self::GROUP_STOREFRONT,
             self::GROUP_LISTINGS,
             self::GROUP_INVENTORY,
             self::GROUP_ORDERS,
@@ -317,7 +318,6 @@ class GetWorkflowCatalogResponseDataNodes implements ModelInterface, ArrayAccess
             self::GROUP_OFFERS,
             self::GROUP_SALES,
             self::GROUP_INBOX,
-            self::GROUP_STOREFRONT,
             self::GROUP_NOTIFY,
             self::GROUP_FLOW,
             self::GROUP_TRIGGERS,
@@ -380,8 +380,8 @@ class GetWorkflowCatalogResponseDataNodes implements ModelInterface, ArrayAccess
     public function getStatusAllowableValues()
     {
         return [
-            self::STATUS_READY,
             self::STATUS_BETA,
+            self::STATUS_READY,
         ];
     }
 

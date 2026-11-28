@@ -75,9 +75,9 @@ class AnalyticExperimentResponseData implements ModelInterface, ArrayAccess, \Js
         'id' => 'string',
         'name' => 'string',
         'status' => 'string',
+        'kind' => 'string',
         'field' => 'string',
         'started_at' => 'string',
-        'kind' => 'string',
         'verdict' => 'string',
         'primary_metric' => 'string',
         'days_running' => 'float',
@@ -107,9 +107,9 @@ class AnalyticExperimentResponseData implements ModelInterface, ArrayAccess, \Js
         'id' => null,
         'name' => null,
         'status' => null,
+        'kind' => null,
         'field' => null,
         'started_at' => null,
-        'kind' => null,
         'verdict' => null,
         'primary_metric' => null,
         'days_running' => null,
@@ -158,9 +158,9 @@ class AnalyticExperimentResponseData implements ModelInterface, ArrayAccess, \Js
         'id' => 'id',
         'name' => 'name',
         'status' => 'status',
+        'kind' => 'kind',
         'field' => 'field',
         'started_at' => 'startedAt',
-        'kind' => 'kind',
         'verdict' => 'verdict',
         'primary_metric' => 'primaryMetric',
         'days_running' => 'daysRunning',
@@ -188,9 +188,9 @@ class AnalyticExperimentResponseData implements ModelInterface, ArrayAccess, \Js
         'id' => 'setId',
         'name' => 'setName',
         'status' => 'setStatus',
+        'kind' => 'setKind',
         'field' => 'setField',
         'started_at' => 'setStartedAt',
-        'kind' => 'setKind',
         'verdict' => 'setVerdict',
         'primary_metric' => 'setPrimaryMetric',
         'days_running' => 'setDaysRunning',
@@ -218,9 +218,9 @@ class AnalyticExperimentResponseData implements ModelInterface, ArrayAccess, \Js
         'id' => 'getId',
         'name' => 'getName',
         'status' => 'getStatus',
+        'kind' => 'getKind',
         'field' => 'getField',
         'started_at' => 'getStartedAt',
-        'kind' => 'getKind',
         'verdict' => 'getVerdict',
         'primary_metric' => 'getPrimaryMetric',
         'days_running' => 'getDaysRunning',
@@ -274,6 +274,8 @@ class AnalyticExperimentResponseData implements ModelInterface, ArrayAccess, \Js
     const STATUS_RUNNING = 'running';
     const STATUS_CONCLUDED = 'concluded';
     const STATUS_STOPPED = 'stopped';
+    const KIND_SPLIT = 'split';
+    const KIND_SEQUENTIAL = 'sequential';
     const FIELD_DESCRIPTION = 'description';
     const FIELD_CATEGORY = 'category';
     const FIELD_SHIPPING = 'shipping';
@@ -282,8 +284,6 @@ class AnalyticExperimentResponseData implements ModelInterface, ArrayAccess, \Js
     const FIELD_PHOTOS = 'photos';
     const FIELD_MARKETPLACE = 'marketplace';
     const FIELD_OTHER = 'other';
-    const KIND_SPLIT = 'split';
-    const KIND_SEQUENTIAL = 'sequential';
     const VERDICT_INSUFFICIENT = 'insufficient';
     const VERDICT_B_BETTER = 'b_better';
     const VERDICT_A_BETTER = 'a_better';
@@ -330,6 +330,19 @@ class AnalyticExperimentResponseData implements ModelInterface, ArrayAccess, \Js
      *
      * @return string[]
      */
+    public function getKindAllowableValues()
+    {
+        return [
+            self::KIND_SPLIT,
+            self::KIND_SEQUENTIAL,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
     public function getFieldAllowableValues()
     {
         return [
@@ -341,19 +354,6 @@ class AnalyticExperimentResponseData implements ModelInterface, ArrayAccess, \Js
             self::FIELD_PHOTOS,
             self::FIELD_MARKETPLACE,
             self::FIELD_OTHER,
-        ];
-    }
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getKindAllowableValues()
-    {
-        return [
-            self::KIND_SPLIT,
-            self::KIND_SEQUENTIAL,
         ];
     }
 
@@ -421,9 +421,9 @@ class AnalyticExperimentResponseData implements ModelInterface, ArrayAccess, \Js
         $this->container['id'] = $data['id'] ?? null;
         $this->container['name'] = $data['name'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
+        $this->container['kind'] = $data['kind'] ?? null;
         $this->container['field'] = $data['field'] ?? null;
         $this->container['started_at'] = $data['started_at'] ?? null;
-        $this->container['kind'] = $data['kind'] ?? null;
         $this->container['verdict'] = $data['verdict'] ?? null;
         $this->container['primary_metric'] = $data['primary_metric'] ?? null;
         $this->container['days_running'] = $data['days_running'] ?? null;
@@ -481,18 +481,6 @@ class AnalyticExperimentResponseData implements ModelInterface, ArrayAccess, \Js
             );
         }
 
-        if ($this->container['field'] === null) {
-            $invalidProperties[] = "'field' can't be null";
-        }
-        $allowedValues = $this->getFieldAllowableValues();
-        if (!is_null($this->container['field']) && !in_array($this->container['field'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'field', must be one of '%s'",
-                $this->container['field'],
-                implode("', '", $allowedValues)
-            );
-        }
-
         if ($this->container['kind'] === null) {
             $invalidProperties[] = "'kind' can't be null";
         }
@@ -501,6 +489,18 @@ class AnalyticExperimentResponseData implements ModelInterface, ArrayAccess, \Js
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'kind', must be one of '%s'",
                 $this->container['kind'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['field'] === null) {
+            $invalidProperties[] = "'field' can't be null";
+        }
+        $allowedValues = $this->getFieldAllowableValues();
+        if (!is_null($this->container['field']) && !in_array($this->container['field'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'field', must be one of '%s'",
+                $this->container['field'],
                 implode("', '", $allowedValues)
             );
         }
@@ -928,6 +928,40 @@ class AnalyticExperimentResponseData implements ModelInterface, ArrayAccess, \Js
     }
 
     /**
+     * Gets kind
+     *
+     * @return string
+     */
+    public function getKind()
+    {
+        return $this->container['kind'];
+    }
+
+    /**
+     * Sets kind
+     *
+     * @param string $kind kind
+     *
+     * @return self
+     */
+    public function setKind($kind)
+    {
+        $allowedValues = $this->getKindAllowableValues();
+        if (!in_array($kind, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'kind', must be one of '%s'",
+                    $kind,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['kind'] = $kind;
+
+        return $this;
+    }
+
+    /**
      * Gets field
      *
      * @return string
@@ -981,40 +1015,6 @@ class AnalyticExperimentResponseData implements ModelInterface, ArrayAccess, \Js
     public function setStartedAt($started_at)
     {
         $this->container['started_at'] = $started_at;
-
-        return $this;
-    }
-
-    /**
-     * Gets kind
-     *
-     * @return string
-     */
-    public function getKind()
-    {
-        return $this->container['kind'];
-    }
-
-    /**
-     * Sets kind
-     *
-     * @param string $kind kind
-     *
-     * @return self
-     */
-    public function setKind($kind)
-    {
-        $allowedValues = $this->getKindAllowableValues();
-        if (!in_array($kind, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'kind', must be one of '%s'",
-                    $kind,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
-        $this->container['kind'] = $kind;
 
         return $this;
     }

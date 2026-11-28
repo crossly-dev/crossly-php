@@ -4,8 +4,10 @@ All URIs are relative to https://crossly.net/api.
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createBillingUpgrade()**](BillingApi.md#createBillingUpgrade) | **POST** /v1/billing/upgrade | Start an upgrade to a higher plan.
+[**createBillingUpgrade()**](BillingApi.md#createBillingUpgrade) | **POST** /v1/billing/upgrade | Start an upgrade of a store&#39;s plan.
+[**getBillingUsage()**](BillingApi.md#getBillingUsage) | **GET** /v1/billing/usage | A store&#39;s plan and its usage against the plan&#39;s limits (used of limit, per metered limit).
 [**listBillingAppAllowances()**](BillingApi.md#listBillingAppAllowances) | **GET** /v1/billing/app-allowances | Your listing allowances through OAuth apps (used of limit, per app, with its platform scope).
+[**listBillingInvoices()**](BillingApi.md#listBillingInvoices) | **GET** /v1/billing/invoices | List a store&#39;s plan invoices, newest first, with search and filters.
 [**listBillingPlans()**](BillingApi.md#listBillingPlans) | **GET** /v1/billing/plans | List the plans with their prices, limits and features.
 
 
@@ -15,9 +17,9 @@ Method | HTTP request | Description
 createBillingUpgrade($create_billing_upgrade_request): \Crossly\Model\Billing\CreateBillingUpgradeResponse
 ```
 
-Start an upgrade to a higher plan.
+Start an upgrade of a store's plan.
 
-Returns a Stripe Checkout URL. Nothing is charged by this call — a person completes the payment. Downgrades and cancellation are not available to a token at all; they stay with the account owner.
+Returns a Stripe Checkout URL. Nothing is charged by this call — a person completes the payment. Downgrades and cancellation are not available to a token at all; they stay with the account owner. Every store has its own plan: the store is `X-Storefront-Id` (omitted: the default store). A store already on a plan answers 409 (change it in Billing); a store sharing a grandfathered plan can pass `separate: true` to take its own.
 
 ### Example
 
@@ -68,6 +70,62 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `getBillingUsage()`
+
+```php
+getBillingUsage(): \Crossly\Model\Billing\GetBillingUsageResponse
+```
+
+A store's plan and its usage against the plan's limits (used of limit, per metered limit).
+
+The store is `X-Storefront-Id` (omitted: the default store). `pooled` is true when one plan covers several stores and its limits are shared by them; `used` is then the sum across those stores. A null `limit` means no cap. `upgradeTier` is the cheapest plan that raises a limit; `resetsAt` is when a monthly count starts again (null for a standing count). A teammate's token needs a billing grant on that store.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\BillingApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getBillingUsage();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling BillingApi->getBillingUsage: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Billing\GetBillingUsageResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `listBillingAppAllowances()`
 
 ```php
@@ -111,6 +169,79 @@ This endpoint does not need any parameter.
 ### Return type
 
 **\Crossly\Model\Billing\ListBillingAppAllowancesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `listBillingInvoices()`
+
+```php
+listBillingInvoices($cursor, $status, $from, $to, $min, $max, $q, $limit): \Crossly\Model\Billing\ListBillingInvoicesResponse
+```
+
+List a store's plan invoices, newest first, with search and filters.
+
+The store is `X-Storefront-Id` (omitted: the default store). Filters: `status`, `from`/`to` (YYYY-MM-DD, inclusive, UTC), `min`/`max` (amount in cents), `q` (part of the invoice number). Paged by `cursor`: pass `meta.nextCursor` of the previous page; null means the last page. Amounts are cents in `currency`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\BillingApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$cursor = 'cursor_example'; // string
+$status = 'status_example'; // string
+$from = 'from_example'; // string
+$to = 'to_example'; // string
+$min = 56; // int
+$max = 56; // int
+$q = 'q_example'; // string
+$limit = 25; // int
+
+try {
+    $result = $apiInstance->listBillingInvoices($cursor, $status, $from, $to, $min, $max, $q, $limit);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling BillingApi->listBillingInvoices: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **string**|  | [optional]
+ **status** | **string**|  | [optional]
+ **from** | **string**|  | [optional]
+ **to** | **string**|  | [optional]
+ **min** | **int**|  | [optional]
+ **max** | **int**|  | [optional]
+ **q** | **string**|  | [optional]
+ **limit** | **int**|  | [optional] [default to 25]
+
+### Return type
+
+**\Crossly\Model\Billing\ListBillingInvoicesResponse**
 
 ### Authorization
 

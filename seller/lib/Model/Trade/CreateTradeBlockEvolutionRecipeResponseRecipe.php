@@ -65,9 +65,9 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe implements ModelInterface, A
         'active' => 'bool',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime',
+        'note' => 'string',
         'version' => 'float',
         'reviewed_at' => '\DateTime',
-        'note' => 'string',
         'merchant_id' => 'string',
         'creator_subject_id' => 'string',
         'output_cosmetic_id' => 'string',
@@ -93,9 +93,9 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe implements ModelInterface, A
         'active' => null,
         'created_at' => 'date-time',
         'updated_at' => 'date-time',
+        'note' => null,
         'version' => null,
         'reviewed_at' => 'date-time',
-        'note' => null,
         'merchant_id' => null,
         'creator_subject_id' => null,
         'output_cosmetic_id' => null,
@@ -140,9 +140,9 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe implements ModelInterface, A
         'active' => 'active',
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt',
+        'note' => 'note',
         'version' => 'version',
         'reviewed_at' => 'reviewedAt',
-        'note' => 'note',
         'merchant_id' => 'merchantId',
         'creator_subject_id' => 'creatorSubjectId',
         'output_cosmetic_id' => 'outputCosmeticId',
@@ -166,9 +166,9 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe implements ModelInterface, A
         'active' => 'setActive',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt',
+        'note' => 'setNote',
         'version' => 'setVersion',
         'reviewed_at' => 'setReviewedAt',
-        'note' => 'setNote',
         'merchant_id' => 'setMerchantId',
         'creator_subject_id' => 'setCreatorSubjectId',
         'output_cosmetic_id' => 'setOutputCosmeticId',
@@ -192,9 +192,9 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe implements ModelInterface, A
         'active' => 'getActive',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt',
+        'note' => 'getNote',
         'version' => 'getVersion',
         'reviewed_at' => 'getReviewedAt',
-        'note' => 'getNote',
         'merchant_id' => 'getMerchantId',
         'creator_subject_id' => 'getCreatorSubjectId',
         'output_cosmetic_id' => 'getOutputCosmeticId',
@@ -269,9 +269,9 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe implements ModelInterface, A
         $this->container['active'] = $data['active'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['updated_at'] = $data['updated_at'] ?? null;
+        $this->container['note'] = $data['note'] ?? null;
         $this->container['version'] = $data['version'] ?? null;
         $this->container['reviewed_at'] = $data['reviewed_at'] ?? null;
-        $this->container['note'] = $data['note'] ?? null;
         $this->container['merchant_id'] = $data['merchant_id'] ?? null;
         $this->container['creator_subject_id'] = $data['creator_subject_id'] ?? null;
         $this->container['output_cosmetic_id'] = $data['output_cosmetic_id'] ?? null;
@@ -459,6 +459,30 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe implements ModelInterface, A
     }
 
     /**
+     * Gets note
+     *
+     * @return string|null
+     */
+    public function getNote()
+    {
+        return $this->container['note'];
+    }
+
+    /**
+     * Sets note
+     *
+     * @param string|null $note note
+     *
+     * @return self
+     */
+    public function setNote($note)
+    {
+        $this->container['note'] = $note;
+
+        return $this;
+    }
+
+    /**
      * Gets version
      *
      * @return float
@@ -502,30 +526,6 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe implements ModelInterface, A
     public function setReviewedAt($reviewed_at)
     {
         $this->container['reviewed_at'] = $reviewed_at;
-
-        return $this;
-    }
-
-    /**
-     * Gets note
-     *
-     * @return string|null
-     */
-    public function getNote()
-    {
-        return $this->container['note'];
-    }
-
-    /**
-     * Sets note
-     *
-     * @param string|null $note note
-     *
-     * @return self
-     */
-    public function setNote($note)
-    {
-        $this->container['note'] = $note;
 
         return $this;
     }

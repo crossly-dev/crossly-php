@@ -61,7 +61,7 @@ class GetWorldGameTemplateResponseData implements ModelInterface, ArrayAccess, \
       */
     protected static $openAPITypes = [
         'kind' => 'string',
-        'files' => '\Crossly\Model\World\GetWorldGameTemplateResponseDataFiles[]'
+        'files' => '\Crossly\Model\Common\PathBase64[]'
     ];
 
     /**
@@ -245,7 +245,7 @@ class GetWorldGameTemplateResponseData implements ModelInterface, ArrayAccess, \
     /**
      * Gets files
      *
-     * @return \Crossly\Model\World\GetWorldGameTemplateResponseDataFiles[]
+     * @return \Crossly\Model\Common\PathBase64[]
      */
     public function getFiles()
     {
@@ -255,7 +255,7 @@ class GetWorldGameTemplateResponseData implements ModelInterface, ArrayAccess, \
     /**
      * Sets files
      *
-     * @param \Crossly\Model\World\GetWorldGameTemplateResponseDataFiles[] $files files
+     * @param \Crossly\Model\Common\PathBase64[] $files files
      *
      * @return self
      */

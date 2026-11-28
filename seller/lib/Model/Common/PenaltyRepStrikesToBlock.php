@@ -231,7 +231,7 @@ class PenaltyRepStrikesToBlock implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets penalty_rep
      *
-     * @param float $penalty_rep Tenths of a star taken off the worker's reputation for a no-show.
+     * @param float $penalty_rep penalty_rep
      *
      * @return self
      */
@@ -255,7 +255,7 @@ class PenaltyRepStrikesToBlock implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets strikes_to_block
      *
-     * @param float $strikes_to_block After this many no-shows for this employer, the worker is put on the posting's blacklist. 0 = never.
+     * @param float $strikes_to_block strikes_to_block
      *
      * @return self
      */

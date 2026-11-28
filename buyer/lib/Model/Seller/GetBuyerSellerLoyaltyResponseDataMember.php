@@ -67,7 +67,8 @@ class GetBuyerSellerLoyaltyResponseDataMember implements ModelInterface, ArrayAc
         'grace_until' => 'string',
         'joined_at' => 'string',
         'perks' => '\Crossly\Buyer\Model\Seller\GetBuyerSellerLoyaltyResponseDataMemberPerks[]',
-        'history' => '\Crossly\Buyer\Model\Seller\GetBuyerSellerLoyaltyResponseDataMemberHistory[]'
+        'history' => '\Crossly\Buyer\Model\Seller\GetBuyerSellerLoyaltyResponseDataMemberHistory[]',
+        'id' => 'string'
     ];
 
     /**
@@ -85,7 +86,8 @@ class GetBuyerSellerLoyaltyResponseDataMember implements ModelInterface, ArrayAc
         'grace_until' => null,
         'joined_at' => null,
         'perks' => null,
-        'history' => null
+        'history' => null,
+        'id' => null
     ];
 
     /**
@@ -122,7 +124,8 @@ class GetBuyerSellerLoyaltyResponseDataMember implements ModelInterface, ArrayAc
         'grace_until' => 'graceUntil',
         'joined_at' => 'joinedAt',
         'perks' => 'perks',
-        'history' => 'history'
+        'history' => 'history',
+        'id' => 'id'
     ];
 
     /**
@@ -138,7 +141,8 @@ class GetBuyerSellerLoyaltyResponseDataMember implements ModelInterface, ArrayAc
         'grace_until' => 'setGraceUntil',
         'joined_at' => 'setJoinedAt',
         'perks' => 'setPerks',
-        'history' => 'setHistory'
+        'history' => 'setHistory',
+        'id' => 'setId'
     ];
 
     /**
@@ -154,7 +158,8 @@ class GetBuyerSellerLoyaltyResponseDataMember implements ModelInterface, ArrayAc
         'grace_until' => 'getGraceUntil',
         'joined_at' => 'getJoinedAt',
         'perks' => 'getPerks',
-        'history' => 'getHistory'
+        'history' => 'getHistory',
+        'id' => 'getId'
     ];
 
     /**
@@ -222,6 +227,7 @@ class GetBuyerSellerLoyaltyResponseDataMember implements ModelInterface, ArrayAc
         $this->container['joined_at'] = $data['joined_at'] ?? null;
         $this->container['perks'] = $data['perks'] ?? null;
         $this->container['history'] = $data['history'] ?? null;
+        $this->container['id'] = $data['id'] ?? null;
     }
 
     /**
@@ -451,6 +457,30 @@ class GetBuyerSellerLoyaltyResponseDataMember implements ModelInterface, ArrayAc
     public function setHistory($history)
     {
         $this->container['history'] = $history;
+
+        return $this;
+    }
+
+    /**
+     * Gets id
+     *
+     * @return string|null
+     */
+    public function getId()
+    {
+        return $this->container['id'];
+    }
+
+    /**
+     * Sets id
+     *
+     * @param string|null $id id
+     *
+     * @return self
+     */
+    public function setId($id)
+    {
+        $this->container['id'] = $id;
 
         return $this;
     }

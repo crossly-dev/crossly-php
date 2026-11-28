@@ -75,6 +75,8 @@ class GetBuyerRentalResponseData implements ModelInterface, ArrayAccess, \JsonSe
         'inspection' => '\Crossly\Buyer\Model\Common\BuyerRentalResponseDataInspection[]',
         'checklist' => 'string[]',
         'return_policy' => 'string',
+        'policy' => 'array<string,mixed>',
+        'claim_window_days' => 'float',
         'cancellation' => '\Crossly\Buyer\Model\Catalog\CreateBuyerCatalogListingRentalQuoteResponseDataCancellation',
         'claim_window_ends_at' => 'string',
         'days_left' => 'float',
@@ -152,6 +154,8 @@ class GetBuyerRentalResponseData implements ModelInterface, ArrayAccess, \JsonSe
         'inspection' => null,
         'checklist' => null,
         'return_policy' => null,
+        'policy' => null,
+        'claim_window_days' => null,
         'cancellation' => null,
         'claim_window_ends_at' => null,
         'days_left' => null,
@@ -248,6 +252,8 @@ class GetBuyerRentalResponseData implements ModelInterface, ArrayAccess, \JsonSe
         'inspection' => 'inspection',
         'checklist' => 'checklist',
         'return_policy' => 'returnPolicy',
+        'policy' => 'policy',
+        'claim_window_days' => 'claimWindowDays',
         'cancellation' => 'cancellation',
         'claim_window_ends_at' => 'claimWindowEndsAt',
         'days_left' => 'daysLeft',
@@ -323,6 +329,8 @@ class GetBuyerRentalResponseData implements ModelInterface, ArrayAccess, \JsonSe
         'inspection' => 'setInspection',
         'checklist' => 'setChecklist',
         'return_policy' => 'setReturnPolicy',
+        'policy' => 'setPolicy',
+        'claim_window_days' => 'setClaimWindowDays',
         'cancellation' => 'setCancellation',
         'claim_window_ends_at' => 'setClaimWindowEndsAt',
         'days_left' => 'setDaysLeft',
@@ -398,6 +406,8 @@ class GetBuyerRentalResponseData implements ModelInterface, ArrayAccess, \JsonSe
         'inspection' => 'getInspection',
         'checklist' => 'getChecklist',
         'return_policy' => 'getReturnPolicy',
+        'policy' => 'getPolicy',
+        'claim_window_days' => 'getClaimWindowDays',
         'cancellation' => 'getCancellation',
         'claim_window_ends_at' => 'getClaimWindowEndsAt',
         'days_left' => 'getDaysLeft',
@@ -545,6 +555,8 @@ class GetBuyerRentalResponseData implements ModelInterface, ArrayAccess, \JsonSe
         $this->container['inspection'] = $data['inspection'] ?? null;
         $this->container['checklist'] = $data['checklist'] ?? null;
         $this->container['return_policy'] = $data['return_policy'] ?? null;
+        $this->container['policy'] = $data['policy'] ?? null;
+        $this->container['claim_window_days'] = $data['claim_window_days'] ?? null;
         $this->container['cancellation'] = $data['cancellation'] ?? null;
         $this->container['claim_window_ends_at'] = $data['claim_window_ends_at'] ?? null;
         $this->container['days_left'] = $data['days_left'] ?? null;
@@ -649,6 +661,9 @@ class GetBuyerRentalResponseData implements ModelInterface, ArrayAccess, \JsonSe
         }
         if ($this->container['checklist'] === null) {
             $invalidProperties[] = "'checklist' can't be null";
+        }
+        if ($this->container['claim_window_days'] === null) {
+            $invalidProperties[] = "'claim_window_days' can't be null";
         }
         if ($this->container['cancellation'] === null) {
             $invalidProperties[] = "'cancellation' can't be null";
@@ -1118,6 +1133,54 @@ class GetBuyerRentalResponseData implements ModelInterface, ArrayAccess, \JsonSe
     public function setReturnPolicy($return_policy)
     {
         $this->container['return_policy'] = $return_policy;
+
+        return $this;
+    }
+
+    /**
+     * Gets policy
+     *
+     * @return array<string,mixed>|null
+     */
+    public function getPolicy()
+    {
+        return $this->container['policy'];
+    }
+
+    /**
+     * Sets policy
+     *
+     * @param array<string,mixed>|null $policy policy
+     *
+     * @return self
+     */
+    public function setPolicy($policy)
+    {
+        $this->container['policy'] = $policy;
+
+        return $this;
+    }
+
+    /**
+     * Gets claim_window_days
+     *
+     * @return float
+     */
+    public function getClaimWindowDays()
+    {
+        return $this->container['claim_window_days'];
+    }
+
+    /**
+     * Sets claim_window_days
+     *
+     * @param float $claim_window_days claim_window_days
+     *
+     * @return self
+     */
+    public function setClaimWindowDays($claim_window_days)
+    {
+        $this->container['claim_window_days'] = $claim_window_days;
 
         return $this;
     }

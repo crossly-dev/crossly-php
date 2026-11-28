@@ -60,7 +60,7 @@ class GetWorldMePrefResponse implements ModelInterface, ArrayAccess, \JsonSerial
       * @var string[]
       */
     protected static $openAPITypes = [
-        'data' => '\Crossly\Model\World\GetWorldMePrefResponseData'
+        'data' => '\Crossly\Model\World\UpdateWorldMePrefRequest'
     ];
 
     /**
@@ -212,7 +212,7 @@ class GetWorldMePrefResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets data
      *
-     * @return \Crossly\Model\World\GetWorldMePrefResponseData
+     * @return \Crossly\Model\World\UpdateWorldMePrefRequest
      */
     public function getData()
     {
@@ -222,7 +222,7 @@ class GetWorldMePrefResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets data
      *
-     * @param \Crossly\Model\World\GetWorldMePrefResponseData $data data
+     * @param \Crossly\Model\World\UpdateWorldMePrefRequest $data data
      *
      * @return self
      */

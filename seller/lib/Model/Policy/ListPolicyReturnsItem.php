@@ -67,6 +67,7 @@ class ListPolicyReturnsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'carrier' => 'string',
         'shipped_at' => '\DateTime',
         'refunded_at' => '\DateTime',
+        'note' => 'string',
         'buyer_user_id' => 'string',
         'reason' => 'string',
         'received_at' => '\DateTime',
@@ -74,7 +75,6 @@ class ListPolicyReturnsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'seller_user_id' => 'string',
         'refund_stripe_id' => 'string',
         'purchase_id' => 'string',
-        'note' => 'string',
         'fee_cents' => 'float',
         'tracking_code' => 'string',
         'fit' => 'string',
@@ -97,6 +97,7 @@ class ListPolicyReturnsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'carrier' => null,
         'shipped_at' => 'date-time',
         'refunded_at' => 'date-time',
+        'note' => null,
         'buyer_user_id' => null,
         'reason' => null,
         'received_at' => 'date-time',
@@ -104,7 +105,6 @@ class ListPolicyReturnsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'seller_user_id' => null,
         'refund_stripe_id' => null,
         'purchase_id' => null,
-        'note' => null,
         'fee_cents' => null,
         'tracking_code' => null,
         'fit' => null,
@@ -146,6 +146,7 @@ class ListPolicyReturnsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'carrier' => 'carrier',
         'shipped_at' => 'shippedAt',
         'refunded_at' => 'refundedAt',
+        'note' => 'note',
         'buyer_user_id' => 'buyerUserId',
         'reason' => 'reason',
         'received_at' => 'receivedAt',
@@ -153,7 +154,6 @@ class ListPolicyReturnsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'seller_user_id' => 'sellerUserId',
         'refund_stripe_id' => 'refundStripeId',
         'purchase_id' => 'purchaseId',
-        'note' => 'note',
         'fee_cents' => 'feeCents',
         'tracking_code' => 'trackingCode',
         'fit' => 'fit',
@@ -174,6 +174,7 @@ class ListPolicyReturnsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'carrier' => 'setCarrier',
         'shipped_at' => 'setShippedAt',
         'refunded_at' => 'setRefundedAt',
+        'note' => 'setNote',
         'buyer_user_id' => 'setBuyerUserId',
         'reason' => 'setReason',
         'received_at' => 'setReceivedAt',
@@ -181,7 +182,6 @@ class ListPolicyReturnsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'seller_user_id' => 'setSellerUserId',
         'refund_stripe_id' => 'setRefundStripeId',
         'purchase_id' => 'setPurchaseId',
-        'note' => 'setNote',
         'fee_cents' => 'setFeeCents',
         'tracking_code' => 'setTrackingCode',
         'fit' => 'setFit',
@@ -202,6 +202,7 @@ class ListPolicyReturnsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'carrier' => 'getCarrier',
         'shipped_at' => 'getShippedAt',
         'refunded_at' => 'getRefundedAt',
+        'note' => 'getNote',
         'buyer_user_id' => 'getBuyerUserId',
         'reason' => 'getReason',
         'received_at' => 'getReceivedAt',
@@ -209,7 +210,6 @@ class ListPolicyReturnsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         'seller_user_id' => 'getSellerUserId',
         'refund_stripe_id' => 'getRefundStripeId',
         'purchase_id' => 'getPurchaseId',
-        'note' => 'getNote',
         'fee_cents' => 'getFeeCents',
         'tracking_code' => 'getTrackingCode',
         'fit' => 'getFit',
@@ -281,6 +281,7 @@ class ListPolicyReturnsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->container['carrier'] = $data['carrier'] ?? null;
         $this->container['shipped_at'] = $data['shipped_at'] ?? null;
         $this->container['refunded_at'] = $data['refunded_at'] ?? null;
+        $this->container['note'] = $data['note'] ?? null;
         $this->container['buyer_user_id'] = $data['buyer_user_id'] ?? null;
         $this->container['reason'] = $data['reason'] ?? null;
         $this->container['received_at'] = $data['received_at'] ?? null;
@@ -288,7 +289,6 @@ class ListPolicyReturnsItem implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->container['seller_user_id'] = $data['seller_user_id'] ?? null;
         $this->container['refund_stripe_id'] = $data['refund_stripe_id'] ?? null;
         $this->container['purchase_id'] = $data['purchase_id'] ?? null;
-        $this->container['note'] = $data['note'] ?? null;
         $this->container['fee_cents'] = $data['fee_cents'] ?? null;
         $this->container['tracking_code'] = $data['tracking_code'] ?? null;
         $this->container['fit'] = $data['fit'] ?? null;
@@ -519,6 +519,30 @@ class ListPolicyReturnsItem implements ModelInterface, ArrayAccess, \JsonSeriali
     }
 
     /**
+     * Gets note
+     *
+     * @return string|null
+     */
+    public function getNote()
+    {
+        return $this->container['note'];
+    }
+
+    /**
+     * Sets note
+     *
+     * @param string|null $note note
+     *
+     * @return self
+     */
+    public function setNote($note)
+    {
+        $this->container['note'] = $note;
+
+        return $this;
+    }
+
+    /**
      * Gets buyer_user_id
      *
      * @return string
@@ -682,30 +706,6 @@ class ListPolicyReturnsItem implements ModelInterface, ArrayAccess, \JsonSeriali
     public function setPurchaseId($purchase_id)
     {
         $this->container['purchase_id'] = $purchase_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets note
-     *
-     * @return string|null
-     */
-    public function getNote()
-    {
-        return $this->container['note'];
-    }
-
-    /**
-     * Sets note
-     *
-     * @param string|null $note note
-     *
-     * @return self
-     */
-    public function setNote($note)
-    {
-        $this->container['note'] = $note;
 
         return $this;
     }

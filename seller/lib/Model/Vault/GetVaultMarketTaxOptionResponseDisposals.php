@@ -67,8 +67,8 @@ class GetVaultMarketTaxOptionResponseDisposals implements ModelInterface, ArrayA
         'contract_id' => 'string',
         'proceeds_cents' => 'float',
         'how' => 'string',
-        'gain_cents' => 'float',
         'term' => 'string',
+        'gain_cents' => 'float',
         'section1256' => 'bool',
         'opened_at' => 'string',
         'closed_at' => 'string'
@@ -89,8 +89,8 @@ class GetVaultMarketTaxOptionResponseDisposals implements ModelInterface, ArrayA
         'contract_id' => null,
         'proceeds_cents' => null,
         'how' => null,
-        'gain_cents' => null,
         'term' => null,
+        'gain_cents' => null,
         'section1256' => null,
         'opened_at' => null,
         'closed_at' => null
@@ -130,8 +130,8 @@ class GetVaultMarketTaxOptionResponseDisposals implements ModelInterface, ArrayA
         'contract_id' => 'contractId',
         'proceeds_cents' => 'proceedsCents',
         'how' => 'how',
-        'gain_cents' => 'gainCents',
         'term' => 'term',
+        'gain_cents' => 'gainCents',
         'section1256' => 'section1256',
         'opened_at' => 'openedAt',
         'closed_at' => 'closedAt'
@@ -150,8 +150,8 @@ class GetVaultMarketTaxOptionResponseDisposals implements ModelInterface, ArrayA
         'contract_id' => 'setContractId',
         'proceeds_cents' => 'setProceedsCents',
         'how' => 'setHow',
-        'gain_cents' => 'setGainCents',
         'term' => 'setTerm',
+        'gain_cents' => 'setGainCents',
         'section1256' => 'setSection1256',
         'opened_at' => 'setOpenedAt',
         'closed_at' => 'setClosedAt'
@@ -170,8 +170,8 @@ class GetVaultMarketTaxOptionResponseDisposals implements ModelInterface, ArrayA
         'contract_id' => 'getContractId',
         'proceeds_cents' => 'getProceedsCents',
         'how' => 'getHow',
-        'gain_cents' => 'getGainCents',
         'term' => 'getTerm',
+        'gain_cents' => 'getGainCents',
         'section1256' => 'getSection1256',
         'opened_at' => 'getOpenedAt',
         'closed_at' => 'getClosedAt'
@@ -286,8 +286,8 @@ class GetVaultMarketTaxOptionResponseDisposals implements ModelInterface, ArrayA
         $this->container['contract_id'] = $data['contract_id'] ?? null;
         $this->container['proceeds_cents'] = $data['proceeds_cents'] ?? null;
         $this->container['how'] = $data['how'] ?? null;
-        $this->container['gain_cents'] = $data['gain_cents'] ?? null;
         $this->container['term'] = $data['term'] ?? null;
+        $this->container['gain_cents'] = $data['gain_cents'] ?? null;
         $this->container['section1256'] = $data['section1256'] ?? null;
         $this->container['opened_at'] = $data['opened_at'] ?? null;
         $this->container['closed_at'] = $data['closed_at'] ?? null;
@@ -341,9 +341,6 @@ class GetVaultMarketTaxOptionResponseDisposals implements ModelInterface, ArrayA
             );
         }
 
-        if ($this->container['gain_cents'] === null) {
-            $invalidProperties[] = "'gain_cents' can't be null";
-        }
         if ($this->container['term'] === null) {
             $invalidProperties[] = "'term' can't be null";
         }
@@ -356,6 +353,9 @@ class GetVaultMarketTaxOptionResponseDisposals implements ModelInterface, ArrayA
             );
         }
 
+        if ($this->container['gain_cents'] === null) {
+            $invalidProperties[] = "'gain_cents' can't be null";
+        }
         if ($this->container['section1256'] === null) {
             $invalidProperties[] = "'section1256' can't be null";
         }
@@ -569,30 +569,6 @@ class GetVaultMarketTaxOptionResponseDisposals implements ModelInterface, ArrayA
     }
 
     /**
-     * Gets gain_cents
-     *
-     * @return float
-     */
-    public function getGainCents()
-    {
-        return $this->container['gain_cents'];
-    }
-
-    /**
-     * Sets gain_cents
-     *
-     * @param float $gain_cents gain_cents
-     *
-     * @return self
-     */
-    public function setGainCents($gain_cents)
-    {
-        $this->container['gain_cents'] = $gain_cents;
-
-        return $this;
-    }
-
-    /**
      * Gets term
      *
      * @return string
@@ -622,6 +598,30 @@ class GetVaultMarketTaxOptionResponseDisposals implements ModelInterface, ArrayA
             );
         }
         $this->container['term'] = $term;
+
+        return $this;
+    }
+
+    /**
+     * Gets gain_cents
+     *
+     * @return float
+     */
+    public function getGainCents()
+    {
+        return $this->container['gain_cents'];
+    }
+
+    /**
+     * Sets gain_cents
+     *
+     * @param float $gain_cents gain_cents
+     *
+     * @return self
+     */
+    public function setGainCents($gain_cents)
+    {
+        $this->container['gain_cents'] = $gain_cents;
 
         return $this;
     }

@@ -10,7 +10,7 @@ Method | HTTP request | Description
 ## `createSpatialAuctionRoomBid()`
 
 ```php
-createSpatialAuctionRoomBid($scene_id): \Crossly\Model\Spatial\CreateSpatialAuctionRoomBidResponse
+createSpatialAuctionRoomBid($scene_id, $create_spatial_auction_room_bid_request): \Crossly\Model\Spatial\CreateSpatialAuctionRoomBidResponse
 ```
 
 Bid on the lot currently up in a room.
@@ -35,9 +35,10 @@ $apiInstance = new Crossly\Api\BuyerApi(
     $config
 );
 $scene_id = 'scene_id_example'; // string
+$create_spatial_auction_room_bid_request = new \Crossly\Model\Spatial\CreateSpatialAuctionRoomBidRequest(); // \Crossly\Model\Spatial\CreateSpatialAuctionRoomBidRequest
 
 try {
-    $result = $apiInstance->createSpatialAuctionRoomBid($scene_id);
+    $result = $apiInstance->createSpatialAuctionRoomBid($scene_id, $create_spatial_auction_room_bid_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling BuyerApi->createSpatialAuctionRoomBid: ', $e->getMessage(), PHP_EOL;
@@ -49,6 +50,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **scene_id** | **string**|  |
+ **create_spatial_auction_room_bid_request** | **\Crossly\Model\Spatial\CreateSpatialAuctionRoomBidRequest**|  |
 
 ### Return type
 
@@ -60,7 +62,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

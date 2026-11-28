@@ -64,10 +64,11 @@ class ListEmailEventsItem implements ModelInterface, ArrayAccess, \JsonSerializa
         'platform' => 'string',
         'event' => 'string',
         'title' => 'string',
-        'price' => '\Crossly\Model\Email\ListEmailEventsItemPrice',
+        'price' => '\Crossly\Model\Common\AmountCurrency',
         'detail' => 'string',
         'created_at' => 'string',
-        'candidates' => '\Crossly\Model\Email\ListEmailEventsItemCandidates[]'
+        'candidates' => '\Crossly\Model\Email\ListEmailEventsItemCandidates[]',
+        'detected_event_id' => 'string'
     ];
 
     /**
@@ -85,7 +86,8 @@ class ListEmailEventsItem implements ModelInterface, ArrayAccess, \JsonSerializa
         'price' => null,
         'detail' => null,
         'created_at' => null,
-        'candidates' => null
+        'candidates' => null,
+        'detected_event_id' => null
     ];
 
     /**
@@ -122,7 +124,8 @@ class ListEmailEventsItem implements ModelInterface, ArrayAccess, \JsonSerializa
         'price' => 'price',
         'detail' => 'detail',
         'created_at' => 'createdAt',
-        'candidates' => 'candidates'
+        'candidates' => 'candidates',
+        'detected_event_id' => 'detectedEventId'
     ];
 
     /**
@@ -138,7 +141,8 @@ class ListEmailEventsItem implements ModelInterface, ArrayAccess, \JsonSerializa
         'price' => 'setPrice',
         'detail' => 'setDetail',
         'created_at' => 'setCreatedAt',
-        'candidates' => 'setCandidates'
+        'candidates' => 'setCandidates',
+        'detected_event_id' => 'setDetectedEventId'
     ];
 
     /**
@@ -154,7 +158,8 @@ class ListEmailEventsItem implements ModelInterface, ArrayAccess, \JsonSerializa
         'price' => 'getPrice',
         'detail' => 'getDetail',
         'created_at' => 'getCreatedAt',
-        'candidates' => 'getCandidates'
+        'candidates' => 'getCandidates',
+        'detected_event_id' => 'getDetectedEventId'
     ];
 
     /**
@@ -222,6 +227,7 @@ class ListEmailEventsItem implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->container['detail'] = $data['detail'] ?? null;
         $this->container['created_at'] = $data['created_at'] ?? null;
         $this->container['candidates'] = $data['candidates'] ?? null;
+        $this->container['detected_event_id'] = $data['detected_event_id'] ?? null;
     }
 
     /**
@@ -356,7 +362,7 @@ class ListEmailEventsItem implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets price
      *
-     * @return \Crossly\Model\Email\ListEmailEventsItemPrice|null
+     * @return \Crossly\Model\Common\AmountCurrency|null
      */
     public function getPrice()
     {
@@ -366,7 +372,7 @@ class ListEmailEventsItem implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets price
      *
-     * @param \Crossly\Model\Email\ListEmailEventsItemPrice|null $price price
+     * @param \Crossly\Model\Common\AmountCurrency|null $price price
      *
      * @return self
      */
@@ -445,6 +451,30 @@ class ListEmailEventsItem implements ModelInterface, ArrayAccess, \JsonSerializa
     public function setCandidates($candidates)
     {
         $this->container['candidates'] = $candidates;
+
+        return $this;
+    }
+
+    /**
+     * Gets detected_event_id
+     *
+     * @return string|null
+     */
+    public function getDetectedEventId()
+    {
+        return $this->container['detected_event_id'];
+    }
+
+    /**
+     * Sets detected_event_id
+     *
+     * @param string|null $detected_event_id The detected event the email was reported as (email_events.detected_event_id): the card's \"Open in History\".
+     *
+     * @return self
+     */
+    public function setDetectedEventId($detected_event_id)
+    {
+        $this->container['detected_event_id'] = $detected_event_id;
 
         return $this;
     }

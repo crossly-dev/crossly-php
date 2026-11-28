@@ -63,10 +63,12 @@ class GetAiStatusResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         'has_key' => 'bool',
         'ai_enabled' => 'bool',
         'active_provider' => 'string',
+        'capabilities' => '\Crossly\Model\Ai\GetAiStatusResponseOneOfCapabilities',
+        'actions' => 'mixed',
+        'limited' => 'bool',
         'providers' => 'array<string,mixed>',
-        'capabilities' => '\Crossly\Model\Ai\GetAiStatusResponseCapabilities',
-        'custom_config' => '\Crossly\Model\Ai\GetAiStatusResponseCustomConfig',
-        'image' => '\Crossly\Model\Ai\GetAiStatusResponseImage'
+        'custom_config' => '\Crossly\Model\Ai\CreateAiKeyResponseKeyCustomConfig',
+        'image' => '\Crossly\Model\Ai\GetAiRoutingResponseImage'
     ];
 
     /**
@@ -80,8 +82,10 @@ class GetAiStatusResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         'has_key' => null,
         'ai_enabled' => null,
         'active_provider' => null,
-        'providers' => null,
         'capabilities' => null,
+        'actions' => null,
+        'limited' => null,
+        'providers' => null,
         'custom_config' => null,
         'image' => null
     ];
@@ -116,8 +120,10 @@ class GetAiStatusResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         'has_key' => 'hasKey',
         'ai_enabled' => 'aiEnabled',
         'active_provider' => 'activeProvider',
-        'providers' => 'providers',
         'capabilities' => 'capabilities',
+        'actions' => 'actions',
+        'limited' => 'limited',
+        'providers' => 'providers',
         'custom_config' => 'customConfig',
         'image' => 'image'
     ];
@@ -131,8 +137,10 @@ class GetAiStatusResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         'has_key' => 'setHasKey',
         'ai_enabled' => 'setAiEnabled',
         'active_provider' => 'setActiveProvider',
-        'providers' => 'setProviders',
         'capabilities' => 'setCapabilities',
+        'actions' => 'setActions',
+        'limited' => 'setLimited',
+        'providers' => 'setProviders',
         'custom_config' => 'setCustomConfig',
         'image' => 'setImage'
     ];
@@ -146,8 +154,10 @@ class GetAiStatusResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         'has_key' => 'getHasKey',
         'ai_enabled' => 'getAiEnabled',
         'active_provider' => 'getActiveProvider',
-        'providers' => 'getProviders',
         'capabilities' => 'getCapabilities',
+        'actions' => 'getActions',
+        'limited' => 'getLimited',
+        'providers' => 'getProviders',
         'custom_config' => 'getCustomConfig',
         'image' => 'getImage'
     ];
@@ -239,8 +249,10 @@ class GetAiStatusResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->container['has_key'] = $data['has_key'] ?? null;
         $this->container['ai_enabled'] = $data['ai_enabled'] ?? null;
         $this->container['active_provider'] = $data['active_provider'] ?? null;
-        $this->container['providers'] = $data['providers'] ?? null;
         $this->container['capabilities'] = $data['capabilities'] ?? null;
+        $this->container['actions'] = $data['actions'] ?? null;
+        $this->container['limited'] = $data['limited'] ?? null;
+        $this->container['providers'] = $data['providers'] ?? null;
         $this->container['custom_config'] = $data['custom_config'] ?? null;
         $this->container['image'] = $data['image'] ?? null;
     }
@@ -260,9 +272,6 @@ class GetAiStatusResponse implements ModelInterface, ArrayAccess, \JsonSerializa
         if ($this->container['ai_enabled'] === null) {
             $invalidProperties[] = "'ai_enabled' can't be null";
         }
-        if ($this->container['active_provider'] === null) {
-            $invalidProperties[] = "'active_provider' can't be null";
-        }
         $allowedValues = $this->getActiveProviderAllowableValues();
         if (!is_null($this->container['active_provider']) && !in_array($this->container['active_provider'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -272,14 +281,11 @@ class GetAiStatusResponse implements ModelInterface, ArrayAccess, \JsonSerializa
             );
         }
 
-        if ($this->container['providers'] === null) {
-            $invalidProperties[] = "'providers' can't be null";
-        }
         if ($this->container['capabilities'] === null) {
             $invalidProperties[] = "'capabilities' can't be null";
         }
-        if ($this->container['image'] === null) {
-            $invalidProperties[] = "'image' can't be null";
+        if ($this->container['actions'] === null) {
+            $invalidProperties[] = "'actions' can't be null";
         }
         return $invalidProperties;
     }
@@ -347,7 +353,7 @@ class GetAiStatusResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets active_provider
      *
-     * @return string
+     * @return string|null
      */
     public function getActiveProvider()
     {
@@ -357,14 +363,14 @@ class GetAiStatusResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets active_provider
      *
-     * @param string $active_provider active_provider
+     * @param string|null $active_provider active_provider
      *
      * @return self
      */
     public function setActiveProvider($active_provider)
     {
         $allowedValues = $this->getActiveProviderAllowableValues();
-        if (!in_array($active_provider, $allowedValues, true)) {
+        if (!is_null($active_provider) && !in_array($active_provider, $allowedValues, true)) {
             throw new \InvalidArgumentException(
                 sprintf(
                     "Invalid value '%s' for 'active_provider', must be one of '%s'",
@@ -379,33 +385,9 @@ class GetAiStatusResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     }
 
     /**
-     * Gets providers
-     *
-     * @return array<string,mixed>
-     */
-    public function getProviders()
-    {
-        return $this->container['providers'];
-    }
-
-    /**
-     * Sets providers
-     *
-     * @param array<string,mixed> $providers providers
-     *
-     * @return self
-     */
-    public function setProviders($providers)
-    {
-        $this->container['providers'] = $providers;
-
-        return $this;
-    }
-
-    /**
      * Gets capabilities
      *
-     * @return \Crossly\Model\Ai\GetAiStatusResponseCapabilities
+     * @return \Crossly\Model\Ai\GetAiStatusResponseOneOfCapabilities
      */
     public function getCapabilities()
     {
@@ -415,7 +397,7 @@ class GetAiStatusResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets capabilities
      *
-     * @param \Crossly\Model\Ai\GetAiStatusResponseCapabilities $capabilities capabilities
+     * @param \Crossly\Model\Ai\GetAiStatusResponseOneOfCapabilities $capabilities capabilities
      *
      * @return self
      */
@@ -427,9 +409,81 @@ class GetAiStatusResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     }
 
     /**
+     * Gets actions
+     *
+     * @return mixed
+     */
+    public function getActions()
+    {
+        return $this->container['actions'];
+    }
+
+    /**
+     * Sets actions
+     *
+     * @param mixed $actions actions
+     *
+     * @return self
+     */
+    public function setActions($actions)
+    {
+        $this->container['actions'] = $actions;
+
+        return $this;
+    }
+
+    /**
+     * Gets limited
+     *
+     * @return bool|null
+     */
+    public function getLimited()
+    {
+        return $this->container['limited'];
+    }
+
+    /**
+     * Sets limited
+     *
+     * @param bool|null $limited limited
+     *
+     * @return self
+     */
+    public function setLimited($limited)
+    {
+        $this->container['limited'] = $limited;
+
+        return $this;
+    }
+
+    /**
+     * Gets providers
+     *
+     * @return array<string,mixed>|null
+     */
+    public function getProviders()
+    {
+        return $this->container['providers'];
+    }
+
+    /**
+     * Sets providers
+     *
+     * @param array<string,mixed>|null $providers providers
+     *
+     * @return self
+     */
+    public function setProviders($providers)
+    {
+        $this->container['providers'] = $providers;
+
+        return $this;
+    }
+
+    /**
      * Gets custom_config
      *
-     * @return \Crossly\Model\Ai\GetAiStatusResponseCustomConfig|null
+     * @return \Crossly\Model\Ai\CreateAiKeyResponseKeyCustomConfig|null
      */
     public function getCustomConfig()
     {
@@ -439,7 +493,7 @@ class GetAiStatusResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets custom_config
      *
-     * @param \Crossly\Model\Ai\GetAiStatusResponseCustomConfig|null $custom_config custom_config
+     * @param \Crossly\Model\Ai\CreateAiKeyResponseKeyCustomConfig|null $custom_config custom_config
      *
      * @return self
      */
@@ -453,7 +507,7 @@ class GetAiStatusResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets image
      *
-     * @return \Crossly\Model\Ai\GetAiStatusResponseImage
+     * @return \Crossly\Model\Ai\GetAiRoutingResponseImage|null
      */
     public function getImage()
     {
@@ -463,7 +517,7 @@ class GetAiStatusResponse implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets image
      *
-     * @param \Crossly\Model\Ai\GetAiStatusResponseImage $image image
+     * @param \Crossly\Model\Ai\GetAiRoutingResponseImage|null $image image
      *
      * @return self
      */
