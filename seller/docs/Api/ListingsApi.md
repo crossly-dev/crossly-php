@@ -59,6 +59,7 @@ Method | HTTP request | Description
 [**getEventAnalytic()**](ListingsApi.md#getEventAnalytic) | **GET** /v1/events/{id}/analytics | Views, RSVPs, and what the linked listings sold on Crossly during the event (orders, units, revenue in cents).
 [**getListing()**](ListingsApi.md#getListing) | **GET** /v1/listings/{id} | Get one listing with its platform rows.
 [**getListingFacet()**](ListingsApi.md#getListingFacet) | **GET** /v1/listings/facets | Distinct brands + categories across listings + inventory.
+[**getListingReadiness()**](ListingsApi.md#getListingReadiness) | **GET** /v1/listings/{id}/readiness | Check whether a listing has everything each marketplace requires before publishing.
 [**getListingSkuExist()**](ListingsApi.md#getListingSkuExist) | **GET** /v1/listings/sku-exists | Check whether a SKU is already used by one of this user&#39;s items.
 [**getLiveStreamRecap()**](ListingsApi.md#getLiveStreamRecap) | **GET** /v1/live-streams/{id}/recap | The show’s numbers: duration, peak viewers, items sold and gross, tips, chat messages, auctions run, lineup size and the replay URL.
 [**getPassport()**](ListingsApi.md#getPassport) | **GET** /v1/passports/{id} | One passport: its item and every listing of it, the event history (created, printed, tag bound, transferred, claimed…), scans per day for 30 days, custody, grading.
@@ -3241,6 +3242,65 @@ This endpoint does not need any parameter.
 ### Return type
 
 **\Crossly\Model\Listing\GetListingFacetResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getListingReadiness()`
+
+```php
+getListingReadiness($id, $platforms): \Crossly\Model\Listing\GetListingReadinessResponse
+```
+
+Check whether a listing has everything each marketplace requires before publishing.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\ListingsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$platforms = 'platforms_example'; // string | Comma-separated platform ids.
+
+try {
+    $result = $apiInstance->getListingReadiness($id, $platforms);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ListingsApi->getListingReadiness: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **platforms** | **string**| Comma-separated platform ids. | [optional]
+
+### Return type
+
+**\Crossly\Model\Listing\GetListingReadinessResponse**
 
 ### Authorization
 

@@ -67,7 +67,7 @@ class GetActionLogExportDownloadResponse implements ModelInterface, ArrayAccess,
         'pipe_to' => 'array<string,mixed>',
         'tee' => 'array<string,mixed>',
         'values' => 'array<string,mixed>',
-        '__async_iterator5986' => 'array<string,mixed>'
+        '__async_iterator5980' => 'array<string,mixed>'
     ];
 
     /**
@@ -85,7 +85,7 @@ class GetActionLogExportDownloadResponse implements ModelInterface, ArrayAccess,
         'pipe_to' => null,
         'tee' => null,
         'values' => null,
-        '__async_iterator5986' => null
+        '__async_iterator5980' => null
     ];
 
     /**
@@ -122,7 +122,7 @@ class GetActionLogExportDownloadResponse implements ModelInterface, ArrayAccess,
         'pipe_to' => 'pipeTo',
         'tee' => 'tee',
         'values' => 'values',
-        '__async_iterator5986' => '__@asyncIterator@5986'
+        '__async_iterator5980' => '__@asyncIterator@5980'
     ];
 
     /**
@@ -138,7 +138,7 @@ class GetActionLogExportDownloadResponse implements ModelInterface, ArrayAccess,
         'pipe_to' => 'setPipeTo',
         'tee' => 'setTee',
         'values' => 'setValues',
-        '__async_iterator5986' => 'setAsyncIterator5986'
+        '__async_iterator5980' => 'setAsyncIterator5980'
     ];
 
     /**
@@ -154,7 +154,7 @@ class GetActionLogExportDownloadResponse implements ModelInterface, ArrayAccess,
         'pipe_to' => 'getPipeTo',
         'tee' => 'getTee',
         'values' => 'getValues',
-        '__async_iterator5986' => 'getAsyncIterator5986'
+        '__async_iterator5980' => 'getAsyncIterator5980'
     ];
 
     /**
@@ -221,7 +221,7 @@ class GetActionLogExportDownloadResponse implements ModelInterface, ArrayAccess,
         $this->container['pipe_to'] = $data['pipe_to'] ?? null;
         $this->container['tee'] = $data['tee'] ?? null;
         $this->container['values'] = $data['values'] ?? null;
-        $this->container['__async_iterator5986'] = $data['__async_iterator5986'] ?? null;
+        $this->container['__async_iterator5980'] = $data['__async_iterator5980'] ?? null;
     }
 
     /**
@@ -254,8 +254,8 @@ class GetActionLogExportDownloadResponse implements ModelInterface, ArrayAccess,
         if ($this->container['values'] === null) {
             $invalidProperties[] = "'values' can't be null";
         }
-        if ($this->container['__async_iterator5986'] === null) {
-            $invalidProperties[] = "'__async_iterator5986' can't be null";
+        if ($this->container['__async_iterator5980'] === null) {
+            $invalidProperties[] = "'__async_iterator5980' can't be null";
         }
         return $invalidProperties;
     }
@@ -441,25 +441,25 @@ class GetActionLogExportDownloadResponse implements ModelInterface, ArrayAccess,
     }
 
     /**
-     * Gets __async_iterator5986
+     * Gets __async_iterator5980
      *
      * @return array<string,mixed>
      */
-    public function getAsyncIterator5986()
+    public function getAsyncIterator5980()
     {
-        return $this->container['__async_iterator5986'];
+        return $this->container['__async_iterator5980'];
     }
 
     /**
-     * Sets __async_iterator5986
+     * Sets __async_iterator5980
      *
-     * @param array<string,mixed> $__async_iterator5986 __async_iterator5986
+     * @param array<string,mixed> $__async_iterator5980 __async_iterator5980
      *
      * @return self
      */
-    public function setAsyncIterator5986($__async_iterator5986)
+    public function setAsyncIterator5980($__async_iterator5980)
     {
-        $this->container['__async_iterator5986'] = $__async_iterator5986;
+        $this->container['__async_iterator5980'] = $__async_iterator5980;
 
         return $this;
     }

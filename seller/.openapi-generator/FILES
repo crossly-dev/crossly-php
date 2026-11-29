@@ -2942,6 +2942,8 @@ lib/Model/GetListingManagementResponseData.php
 lib/Model/GetListingOfferFloorResponse.php
 lib/Model/GetListingPlatformRecloneResponse.php
 lib/Model/GetListingPlatformRecloneResponseData.php
+lib/Model/GetListingReadinessResponse.php
+lib/Model/GetListingReadinessResponsePlatforms.php
 lib/Model/GetListingResponse.php
 lib/Model/GetListingResponsePlatformListings.php
 lib/Model/GetListingResponsePlatformListingsUnmatchedSale.php
