@@ -19,6 +19,7 @@ Method | HTTP request | Description
 [**createFundingPoolUnstakeCancel()**](FundingApi.md#createFundingPoolUnstakeCancel) | **POST** /v1/funding/pool/unstake/{id}/cancel | Cancel a queued unstake that has not been paid yet.
 [**createFundingPoolWaitlist()**](FundingApi.md#createFundingPoolWaitlist) | **POST** /v1/funding/pool/waitlist | Join the staker waitlist: told the moment staking into the funding pool opens.
 [**createFundingRepay()**](FundingApi.md#createFundingRepay) | **POST** /v1/funding/repay | Repay. source \&quot;balance\&quot; (default) takes it from your available Stripe payout balance and applies it at once. source \&quot;card\&quot; returns a PaymentIntent client secret to confirm with Stripe; source \&quot;checkout\&quot; returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \&quot;cbx\&quot; pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
+[**createFundingWaitlist()**](FundingApi.md#createFundingWaitlist) | **POST** /v1/funding/waitlist | Ask to be told when Crossly Funding opens (while the funding pool holds no capital). Idempotent: one entry per seller, the first ask keeps its place; requestedAmountCents (optional) is the amount you have in mind, never a limit. You are notified once, the first time the pool can lend.
 [**deleteFundingMember()**](FundingApi.md#deleteFundingMember) | **DELETE** /v1/funding/members/{memberUserId} | Remove a team member’s funding limit: they can no longer draw.
 [**getFundingControl()**](FundingApi.md#getFundingControl) | **GET** /v1/funding/controls | Your funding spend controls: approved uses, supplier allow/block lists, the approval threshold, the two-person rule and each team member’s funding limit.
 [**getFundingDraw()**](FundingApi.md#getFundingDraw) | **GET** /v1/funding/draws/{id} | One draw: amount, use, supplier, stage and its timeline (requested → approved → disbursed → spent → repaid).
@@ -882,6 +883,63 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Funding\CreateFundingRepayResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createFundingWaitlist()`
+
+```php
+createFundingWaitlist($create_funding_waitlist_request): \Crossly\Model\Funding\CreateFundingWaitlistResponse
+```
+
+Ask to be told when Crossly Funding opens (while the funding pool holds no capital). Idempotent: one entry per seller, the first ask keeps its place; requestedAmountCents (optional) is the amount you have in mind, never a limit. You are notified once, the first time the pool can lend.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\FundingApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_funding_waitlist_request = new \Crossly\Model\Funding\CreateFundingWaitlistRequest(); // \Crossly\Model\Funding\CreateFundingWaitlistRequest
+
+try {
+    $result = $apiInstance->createFundingWaitlist($create_funding_waitlist_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling FundingApi->createFundingWaitlist: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_funding_waitlist_request** | **\Crossly\Model\Funding\CreateFundingWaitlistRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Funding\CreateFundingWaitlistResponse**
 
 ### Authorization
 

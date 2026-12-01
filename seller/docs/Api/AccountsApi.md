@@ -10,6 +10,7 @@ Method | HTTP request | Description
 [**createConnectionEmailImap()**](AccountsApi.md#createConnectionEmailImap) | **POST** /v1/connections/email/imap | Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null &#x3D; all).
 [**createConnectionEmailImapTest()**](AccountsApi.md#createConnectionEmailImapTest) | **POST** /v1/connections/email/imap/test | Check IMAP credentials without saving them. A failure is a 400 with a plain reason.
 [**createConnectionLightspeedXToken()**](AccountsApi.md#createConnectionLightspeedXToken) | **POST** /v1/connections/lightspeed_x/token | Connect Lightspeed X-Series with a personal token (Setup → Personal tokens, Plus plan) and the store prefix.
+[**createConnectionSettingAction()**](AccountsApi.md#createConnectionSettingAction) | **POST** /v1/connections/{accountId}/settings/{panelId}/actions/{actionId} | Run a settings panel&#39;s action (sync_business_policies: import the eBay account&#39;s business policies as Crossly policies).
 [**createConnectionStoreAttach()**](AccountsApi.md#createConnectionStoreAttach) | **POST** /v1/connections/stores/attach | Let this store (X-Storefront-Id) use one of your marketplace accounts.
 [**createConnectionStoreCopy()**](AccountsApi.md#createConnectionStoreCopy) | **POST** /v1/connections/stores/copy | Let several of your stores use a marketplace account at once.
 [**createConnectionStoreDetach()**](AccountsApi.md#createConnectionStoreDetach) | **POST** /v1/connections/stores/detach | Stop this store using a marketplace account. The account stays connected for your other stores.
@@ -26,12 +27,14 @@ Method | HTTP request | Description
 [**getConnectionEmail()**](AccountsApi.md#getConnectionEmail) | **GET** /v1/connections/email/{id} | One email connection: health, last scan, the marketplaces it watches and its 7-day counts.
 [**getConnectionExtensionOnline()**](AccountsApi.md#getConnectionExtensionOnline) | **GET** /v1/connections/extension-online | Check if the browser extension is online.
 [**getConnectionPolicyManagementOption()**](AccountsApi.md#getConnectionPolicyManagementOption) | **GET** /v1/connections/policy-management/{connectionId}/options/{source} | List the live options a marketplace policy field offers (e.g. Allegro delivery methods).
+[**getConnectionSetting()**](AccountsApi.md#getConnectionSetting) | **GET** /v1/connections/{accountId}/settings/{panelId} | One of a marketplace account&#39;s settings panels: every field&#39;s saved value, else its default.
 [**getConnectionStore()**](AccountsApi.md#getConnectionStore) | **GET** /v1/connections/stores | Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
 [**getOauthInit()**](AccountsApi.md#getOauthInit) | **GET** /v1/oauth/{platform}/init | Return the OAuth authorize URL for an API-track platform.
 [**getPlatformLimit()**](AccountsApi.md#getPlatformLimit) | **GET** /v1/platforms/limits | eBay free-tier + Etsy fees aggregate.
 [**listAccounts()**](AccountsApi.md#listAccounts) | **GET** /v1/accounts | List your connected platform accounts.
 [**listConnectionEmail()**](AccountsApi.md#listConnectionEmail) | **GET** /v1/connections/email | List email connections (mailboxes Crossly reads marketplace email from).
 [**listConnectionEmailEmails()**](AccountsApi.md#listConnectionEmailEmails) | **GET** /v1/connections/email/{id}/emails | An email connection&#39;s inbox: the marketplace emails Crossly picked up from it and what it did with each, newest first. Filter by platform, type, matched/unmatched and date; page with next_cursor.
+[**listConnectionHealth()**](AccountsApi.md#listConnectionHealth) | **GET** /v1/connections/health | Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
 [**listConnectionOwnApps()**](AccountsApi.md#listConnectionOwnApps) | **GET** /v1/connections/own-apps | List the marketplaces you can connect with your own developer app, and what you&#39;ve saved.
 [**listConnectionPolicyManagement()**](AccountsApi.md#listConnectionPolicyManagement) | **GET** /v1/connections/policy-management | List eBay and Etsy accounts with whether Crossly manages their policies.
 [**listConnections()**](AccountsApi.md#listConnections) | **GET** /v1/connections | List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it.
@@ -41,6 +44,7 @@ Method | HTTP request | Description
 [**updateConnectionEmailImap()**](AccountsApi.md#updateConnectionEmailImap) | **PATCH** /v1/connections/email/imap/{id} | Change an email connection: label, watchedPlatforms (null &#x3D; every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
 [**updateConnectionOwnApp()**](AccountsApi.md#updateConnectionOwnApp) | **PUT** /v1/connections/own-apps/{platform} | Save your own developer app for a marketplace (client id, secret and any required parameters).
 [**updateConnectionPolicyManagement()**](AccountsApi.md#updateConnectionPolicyManagement) | **PUT** /v1/connections/policy-management/{connectionId} | Turn Crossly policy management on or off for one eBay or Etsy account.
+[**updateConnectionSetting()**](AccountsApi.md#updateConnectionSetting) | **PATCH** /v1/connections/{accountId}/settings/{panelId} | Change some fields of a marketplace account&#39;s settings panel (null puts a field back to its default).
 [**updatePlatformPreference()**](AccountsApi.md#updatePlatformPreference) | **PATCH** /v1/platforms/{platform}/preferences | Update per-platform connection preferences.
 
 
@@ -381,6 +385,67 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createConnectionSettingAction()`
+
+```php
+createConnectionSettingAction($account_id, $panel_id, $action_id): \Crossly\Model\Connection\CreateConnectionSettingActionResponse
+```
+
+Run a settings panel's action (sync_business_policies: import the eBay account's business policies as Crossly policies).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | A marketplace account id (browser-session account or OAuth / key connection).
+$panel_id = 'panel_id_example'; // string | The settings panel; which ones an account has depends on its marketplace.
+$action_id = 'action_id_example'; // string
+
+try {
+    $result = $apiInstance->createConnectionSettingAction($account_id, $panel_id, $action_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountsApi->createConnectionSettingAction: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **account_id** | **string**| A marketplace account id (browser-session account or OAuth / key connection). |
+ **panel_id** | **string**| The settings panel; which ones an account has depends on its marketplace. |
+ **action_id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Connection\CreateConnectionSettingActionResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1300,6 +1365,65 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `getConnectionSetting()`
+
+```php
+getConnectionSetting($account_id, $panel_id): \Crossly\Model\Connection\GetConnectionSettingResponse
+```
+
+One of a marketplace account's settings panels: every field's saved value, else its default.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | A marketplace account id (browser-session account or OAuth / key connection).
+$panel_id = 'panel_id_example'; // string | The settings panel; which ones an account has depends on its marketplace.
+
+try {
+    $result = $apiInstance->getConnectionSetting($account_id, $panel_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountsApi->getConnectionSetting: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **account_id** | **string**| A marketplace account id (browser-session account or OAuth / key connection). |
+ **panel_id** | **string**| The settings panel; which ones an account has depends on its marketplace. |
+
+### Return type
+
+**\Crossly\Model\Connection\GetConnectionSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `getConnectionStore()`
 
 ```php
@@ -1641,6 +1765,60 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Connection\ListConnectionEmailEmailsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `listConnectionHealth()`
+
+```php
+listConnectionHealth(): \Crossly\Model\Connection\ListConnectionHealthResponse
+```
+
+Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->listConnectionHealth();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountsApi->listConnectionHealth: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Connection\ListConnectionHealthResponse**
 
 ### Authorization
 
@@ -2156,6 +2334,67 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Connection\ListConnectionPolicyManagementItem**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateConnectionSetting()`
+
+```php
+updateConnectionSetting($account_id, $panel_id, $request_body): \Crossly\Model\Connection\GetConnectionSettingResponse
+```
+
+Change some fields of a marketplace account's settings panel (null puts a field back to its default).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$account_id = 'account_id_example'; // string | A marketplace account id (browser-session account or OAuth / key connection).
+$panel_id = 'panel_id_example'; // string | The settings panel; which ones an account has depends on its marketplace.
+$request_body = array('key' => new \stdClass); // array<string,object>
+
+try {
+    $result = $apiInstance->updateConnectionSetting($account_id, $panel_id, $request_body);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountsApi->updateConnectionSetting: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **account_id** | **string**| A marketplace account id (browser-session account or OAuth / key connection). |
+ **panel_id** | **string**| The settings panel; which ones an account has depends on its marketplace. |
+ **request_body** | **array<string,object>**|  |
+
+### Return type
+
+**\Crossly\Model\Connection\GetConnectionSettingResponse**
 
 ### Authorization
 

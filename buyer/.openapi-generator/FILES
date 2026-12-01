@@ -762,6 +762,8 @@ lib/Model/ListBuyerSizeMemoryPromptsItem.php
 lib/Model/ListBuyerSizeMemoryPromptsResponse.php
 lib/Model/ListBuyerSizeMemorySizesItem.php
 lib/Model/ListBuyerSizeMemorySizesResponse.php
+lib/Model/ListBuyerStoreCreditItem.php
+lib/Model/ListBuyerStoreCreditResponse.php
 lib/Model/ListBuyerStoreListingsItem.php
 lib/Model/ListBuyerStoreListingsResponse.php
 lib/Model/ListBuyerSubscriptionsItem.php

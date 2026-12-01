@@ -65,9 +65,9 @@ class CreateBuyerWholesaleFreightRequestResponseData implements ModelInterface, 
         'updated_at' => '\DateTime',
         'status' => 'string',
         'note' => 'string',
-        'buyer_user_id' => 'string',
         'seller_user_id' => 'string',
         'lines' => '\Crossly\Buyer\Model\Wholesale\CreateBuyerWholesaleFreightRequestResponseDataLines[]',
+        'buyer_user_id' => 'string',
         'ship_to' => 'array<string,mixed>',
         'seller_note' => 'string',
         'quoted_cents' => 'float',
@@ -87,9 +87,9 @@ class CreateBuyerWholesaleFreightRequestResponseData implements ModelInterface, 
         'updated_at' => 'date-time',
         'status' => null,
         'note' => null,
-        'buyer_user_id' => null,
         'seller_user_id' => null,
         'lines' => null,
+        'buyer_user_id' => null,
         'ship_to' => null,
         'seller_note' => null,
         'quoted_cents' => null,
@@ -128,9 +128,9 @@ class CreateBuyerWholesaleFreightRequestResponseData implements ModelInterface, 
         'updated_at' => 'updatedAt',
         'status' => 'status',
         'note' => 'note',
-        'buyer_user_id' => 'buyerUserId',
         'seller_user_id' => 'sellerUserId',
         'lines' => 'lines',
+        'buyer_user_id' => 'buyerUserId',
         'ship_to' => 'shipTo',
         'seller_note' => 'sellerNote',
         'quoted_cents' => 'quotedCents',
@@ -148,9 +148,9 @@ class CreateBuyerWholesaleFreightRequestResponseData implements ModelInterface, 
         'updated_at' => 'setUpdatedAt',
         'status' => 'setStatus',
         'note' => 'setNote',
-        'buyer_user_id' => 'setBuyerUserId',
         'seller_user_id' => 'setSellerUserId',
         'lines' => 'setLines',
+        'buyer_user_id' => 'setBuyerUserId',
         'ship_to' => 'setShipTo',
         'seller_note' => 'setSellerNote',
         'quoted_cents' => 'setQuotedCents',
@@ -168,9 +168,9 @@ class CreateBuyerWholesaleFreightRequestResponseData implements ModelInterface, 
         'updated_at' => 'getUpdatedAt',
         'status' => 'getStatus',
         'note' => 'getNote',
-        'buyer_user_id' => 'getBuyerUserId',
         'seller_user_id' => 'getSellerUserId',
         'lines' => 'getLines',
+        'buyer_user_id' => 'getBuyerUserId',
         'ship_to' => 'getShipTo',
         'seller_note' => 'getSellerNote',
         'quoted_cents' => 'getQuotedCents',
@@ -239,9 +239,9 @@ class CreateBuyerWholesaleFreightRequestResponseData implements ModelInterface, 
         $this->container['updated_at'] = $data['updated_at'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
         $this->container['note'] = $data['note'] ?? null;
-        $this->container['buyer_user_id'] = $data['buyer_user_id'] ?? null;
         $this->container['seller_user_id'] = $data['seller_user_id'] ?? null;
         $this->container['lines'] = $data['lines'] ?? null;
+        $this->container['buyer_user_id'] = $data['buyer_user_id'] ?? null;
         $this->container['ship_to'] = $data['ship_to'] ?? null;
         $this->container['seller_note'] = $data['seller_note'] ?? null;
         $this->container['quoted_cents'] = $data['quoted_cents'] ?? null;
@@ -269,14 +269,14 @@ class CreateBuyerWholesaleFreightRequestResponseData implements ModelInterface, 
         if ($this->container['status'] === null) {
             $invalidProperties[] = "'status' can't be null";
         }
-        if ($this->container['buyer_user_id'] === null) {
-            $invalidProperties[] = "'buyer_user_id' can't be null";
-        }
         if ($this->container['seller_user_id'] === null) {
             $invalidProperties[] = "'seller_user_id' can't be null";
         }
         if ($this->container['lines'] === null) {
             $invalidProperties[] = "'lines' can't be null";
+        }
+        if ($this->container['buyer_user_id'] === null) {
+            $invalidProperties[] = "'buyer_user_id' can't be null";
         }
         return $invalidProperties;
     }
@@ -414,30 +414,6 @@ class CreateBuyerWholesaleFreightRequestResponseData implements ModelInterface, 
     }
 
     /**
-     * Gets buyer_user_id
-     *
-     * @return string
-     */
-    public function getBuyerUserId()
-    {
-        return $this->container['buyer_user_id'];
-    }
-
-    /**
-     * Sets buyer_user_id
-     *
-     * @param string $buyer_user_id buyer_user_id
-     *
-     * @return self
-     */
-    public function setBuyerUserId($buyer_user_id)
-    {
-        $this->container['buyer_user_id'] = $buyer_user_id;
-
-        return $this;
-    }
-
-    /**
      * Gets seller_user_id
      *
      * @return string
@@ -481,6 +457,30 @@ class CreateBuyerWholesaleFreightRequestResponseData implements ModelInterface, 
     public function setLines($lines)
     {
         $this->container['lines'] = $lines;
+
+        return $this;
+    }
+
+    /**
+     * Gets buyer_user_id
+     *
+     * @return string
+     */
+    public function getBuyerUserId()
+    {
+        return $this->container['buyer_user_id'];
+    }
+
+    /**
+     * Sets buyer_user_id
+     *
+     * @param string $buyer_user_id buyer_user_id
+     *
+     * @return self
+     */
+    public function setBuyerUserId($buyer_user_id)
+    {
+        $this->container['buyer_user_id'] = $buyer_user_id;
 
         return $this;
     }

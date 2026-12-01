@@ -4,19 +4,19 @@ All URIs are relative to https://crossly.net/api.
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createSavedView()**](SavedViewsApi.md#createSavedView) | **POST** /v1/saved-views | Create a saved view preset.
-[**deleteSavedView()**](SavedViewsApi.md#deleteSavedView) | **DELETE** /v1/saved-views/{id} | Delete a saved view preset.
-[**listSavedViews()**](SavedViewsApi.md#listSavedViews) | **GET** /v1/saved-views | List the seller&#39;s saved view presets.
-[**updateSavedView()**](SavedViewsApi.md#updateSavedView) | **PATCH** /v1/saved-views/{id} | Update a saved view preset.
+[**createSavedView()**](SavedViewsApi.md#createSavedView) | **POST** /v1/saved-views | Create a saved view in the store (private or shared, optionally pinned).
+[**deleteSavedView()**](SavedViewsApi.md#deleteSavedView) | **DELETE** /v1/saved-views/{id} | Delete a saved view.
+[**listSavedViews()**](SavedViewsApi.md#listSavedViews) | **GET** /v1/saved-views | List the seller&#39;s saved views in the store (private ones of the caller + the store&#39;s shared ones).
+[**updateSavedView()**](SavedViewsApi.md#updateSavedView) | **PATCH** /v1/saved-views/{id} | Update a saved view, or set it as your default.
 
 
 ## `createSavedView()`
 
 ```php
-createSavedView($create_saved_view_request): \Crossly\Model\Common\ListSavedViewsItem
+createSavedView($create_saved_view_request): \Crossly\Model\Saved\ListSavedViewsItem
 ```
 
-Create a saved view preset.
+Create a saved view in the store (private or shared, optionally pinned).
 
 ### Example
 
@@ -35,7 +35,7 @@ $apiInstance = new Crossly\Api\SavedViewsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$create_saved_view_request = new \Crossly\Model\Common\CreateSavedViewRequest(); // \Crossly\Model\Common\CreateSavedViewRequest
+$create_saved_view_request = new \Crossly\Model\Saved\CreateSavedViewRequest(); // \Crossly\Model\Saved\CreateSavedViewRequest
 
 try {
     $result = $apiInstance->createSavedView($create_saved_view_request);
@@ -49,11 +49,11 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **create_saved_view_request** | **\Crossly\Model\Common\CreateSavedViewRequest**|  |
+ **create_saved_view_request** | **\Crossly\Model\Saved\CreateSavedViewRequest**|  |
 
 ### Return type
 
-**\Crossly\Model\Common\ListSavedViewsItem**
+**\Crossly\Model\Saved\ListSavedViewsItem**
 
 ### Authorization
 
@@ -73,7 +73,7 @@ Name | Type | Description  | Notes
 deleteSavedView($id): \Crossly\Model\Common\OkResponse
 ```
 
-Delete a saved view preset.
+Delete a saved view.
 
 ### Example
 
@@ -127,10 +127,10 @@ Name | Type | Description  | Notes
 ## `listSavedViews()`
 
 ```php
-listSavedViews($resource): \Crossly\Model\Common\ListSavedViewsResponse
+listSavedViews($resource): \Crossly\Model\Saved\ListSavedViewsResponse
 ```
 
-List the seller's saved view presets.
+List the seller's saved views in the store (private ones of the caller + the store's shared ones).
 
 ### Example
 
@@ -167,7 +167,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Common\ListSavedViewsResponse**
+**\Crossly\Model\Saved\ListSavedViewsResponse**
 
 ### Authorization
 
@@ -184,10 +184,10 @@ Name | Type | Description  | Notes
 ## `updateSavedView()`
 
 ```php
-updateSavedView($id, $update_saved_view_request): \Crossly\Model\Common\ListSavedViewsItem
+updateSavedView($id, $update_saved_view_request): \Crossly\Model\Saved\ListSavedViewsItem
 ```
 
-Update a saved view preset.
+Update a saved view, or set it as your default.
 
 ### Example
 
@@ -207,7 +207,7 @@ $apiInstance = new Crossly\Api\SavedViewsApi(
     $config
 );
 $id = 'id_example'; // string
-$update_saved_view_request = new \Crossly\Model\Common\UpdateSavedViewRequest(); // \Crossly\Model\Common\UpdateSavedViewRequest
+$update_saved_view_request = new \Crossly\Model\Saved\UpdateSavedViewRequest(); // \Crossly\Model\Saved\UpdateSavedViewRequest
 
 try {
     $result = $apiInstance->updateSavedView($id, $update_saved_view_request);
@@ -222,11 +222,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
- **update_saved_view_request** | **\Crossly\Model\Common\UpdateSavedViewRequest**|  |
+ **update_saved_view_request** | **\Crossly\Model\Saved\UpdateSavedViewRequest**|  |
 
 ### Return type
 
-**\Crossly\Model\Common\ListSavedViewsItem**
+**\Crossly\Model\Saved\ListSavedViewsItem**
 
 ### Authorization
 

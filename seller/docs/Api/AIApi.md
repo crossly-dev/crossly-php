@@ -23,6 +23,7 @@ Method | HTTP request | Description
 [**deleteAiKey()**](AIApi.md#deleteAiKey) | **DELETE** /v1/ai/key | Remove the store&#39;s BYO-key for a provider.
 [**deleteAiKeyById()**](AIApi.md#deleteAiKeyById) | **DELETE** /v1/ai/keys/{id} | Disconnect an AI provider key.
 [**getAiKey()**](AIApi.md#getAiKey) | **GET** /v1/ai/keys | The store&#39;s AI provider keys with their scopes and priority (never the key).
+[**getAiKeyResolution()**](AIApi.md#getAiKeyResolution) | **GET** /v1/ai/keys/resolution | Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
 [**getAiProvider()**](AIApi.md#getAiProvider) | **GET** /v1/ai/providers | Static catalog of supported AI providers.
 [**getAiRouting()**](AIApi.md#getAiRouting) | **GET** /v1/ai/routing | Which AI provider serves each feature of the store, in order, and whether it is on.
 [**getAiStatus()**](AIApi.md#getAiStatus) | **GET** /v1/ai/status | BYO-key state for the calling user.
@@ -1099,6 +1100,60 @@ This endpoint does not need any parameter.
 ### Return type
 
 **\Crossly\Model\Ai\GetAiKeyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getAiKeyResolution()`
+
+```php
+getAiKeyResolution(): \Crossly\Model\Ai\GetAiKeyResolutionResponse
+```
+
+Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AIApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getAiKeyResolution();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AIApi->getAiKeyResolution: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Ai\GetAiKeyResolutionResponse**
 
 ### Authorization
 

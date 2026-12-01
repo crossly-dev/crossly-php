@@ -5,13 +5,14 @@ All URIs are relative to https://crossly.net/api.
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createMeTemplate()**](TemplatesApi.md#createMeTemplate) | **POST** /v1/me/templates | Create a template.
+[**createMeTemplateApplyBulk()**](TemplatesApi.md#createMeTemplateApplyBulk) | **POST** /v1/me/templates/{id}/apply-bulk | Apply a template to many listings.
 [**createMeTemplateImport()**](TemplatesApi.md#createMeTemplateImport) | **POST** /v1/me/templates/import | Bulk-create templates from an exported payload.
 [**createMeTemplateRender()**](TemplatesApi.md#createMeTemplateRender) | **POST** /v1/me/templates/{id}/render | Render a template&#39;s title + description against a context.
 [**createMeTemplateShare()**](TemplatesApi.md#createMeTemplateShare) | **POST** /v1/me/templates/{id}/share | Mint or return an existing share token for a template.
 [**deleteMeTemplate()**](TemplatesApi.md#deleteMeTemplate) | **DELETE** /v1/me/templates/{id} | Delete a template.
 [**deleteMeTemplateShare()**](TemplatesApi.md#deleteMeTemplateShare) | **DELETE** /v1/me/templates/{id}/share | Revoke a template share link.
 [**getMeTemplate()**](TemplatesApi.md#getMeTemplate) | **GET** /v1/me/templates/{id} | Fetch one template in full.
-[**getMeTemplateSuggest()**](TemplatesApi.md#getMeTemplateSuggest) | **GET** /v1/me/templates/suggest | The seller&#39;s default template for a category.
+[**getMeTemplateSuggest()**](TemplatesApi.md#getMeTemplateSuggest) | **GET** /v1/me/templates/suggest | The seller&#39;s default template for a category (no category: the default for all new listings).
 [**getPublicTemplate()**](TemplatesApi.md#getPublicTemplate) | **GET** /v1/public/templates/{token} | A shared template by its share token (public, no auth).
 [**listMeTemplates()**](TemplatesApi.md#listMeTemplates) | **GET** /v1/me/templates | List the seller&#39;s templates.
 [**updateMeTemplate()**](TemplatesApi.md#updateMeTemplate) | **PATCH** /v1/me/templates/{id} | Patch a template.
@@ -61,6 +62,67 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Me\ListMeTemplatesItem**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createMeTemplateApplyBulk()`
+
+```php
+createMeTemplateApplyBulk($id, $create_me_template_apply_bulk_request): \Crossly\Model\Me\CreateMeTemplateApplyBulkResponse
+```
+
+Apply a template to many listings.
+
+Writes the template into each listing in `ids` (up to 500, the caller's own). `mode` fill_empty (the default) fills only the fields a listing has no value for; overwrite replaces every field the template fills. Title and description render against each listing ({brand}, {size}, …) and are pushed to the marketplaces the listing is live on through a bulk job (`bulkJobId`); the other fields land on the listing and go out with its next publish or sync. Returns { matched, updated, unchanged, bulkJobId }.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\TemplatesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$create_me_template_apply_bulk_request = new \Crossly\Model\Me\CreateMeTemplateApplyBulkRequest(); // \Crossly\Model\Me\CreateMeTemplateApplyBulkRequest
+
+try {
+    $result = $apiInstance->createMeTemplateApplyBulk($id, $create_me_template_apply_bulk_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling TemplatesApi->createMeTemplateApplyBulk: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **create_me_template_apply_bulk_request** | **\Crossly\Model\Me\CreateMeTemplateApplyBulkRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Me\CreateMeTemplateApplyBulkResponse**
 
 ### Authorization
 
@@ -425,7 +487,7 @@ Name | Type | Description  | Notes
 getMeTemplateSuggest(): \Crossly\Model\Me\GetMeTemplateSuggestResponse
 ```
 
-The seller's default template for a category.
+The seller's default template for a category (no category: the default for all new listings).
 
 Returns { template: null } rather than 404 when the seller has no default for that category — \"no default\" is a normal answer, not an error, and callers hydrate a form from it.
 

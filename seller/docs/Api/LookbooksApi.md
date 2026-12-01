@@ -596,7 +596,7 @@ This endpoint does not need any parameter.
 ## `listLookbookCampaignRecipients()`
 
 ```php
-listLookbookCampaignRecipients($id, $status, $page, $limit): \Crossly\Model\Lookbook\ListLookbookCampaignRecipientsResponse
+listLookbookCampaignRecipients($id, $page, $limit, $status): \Crossly\Model\Lookbook\ListLookbookCampaignRecipientsResponse
 ```
 
 Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
@@ -619,12 +619,12 @@ $apiInstance = new Crossly\Api\LookbooksApi(
     $config
 );
 $id = 'id_example'; // string
-$status = 'status_example'; // string
 $page = 3.4; // float
 $limit = 3.4; // float
+$status = 'status_example'; // string
 
 try {
-    $result = $apiInstance->listLookbookCampaignRecipients($id, $status, $page, $limit);
+    $result = $apiInstance->listLookbookCampaignRecipients($id, $page, $limit, $status);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling LookbooksApi->listLookbookCampaignRecipients: ', $e->getMessage(), PHP_EOL;
@@ -636,9 +636,9 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
- **status** | **string**|  | [optional]
  **page** | **float**|  | [optional]
  **limit** | **float**|  | [optional]
+ **status** | **string**|  | [optional]
 
 ### Return type
 

@@ -71,7 +71,7 @@ Name | Type | Description  | Notes
 ## `createRestockPromptRepublish()`
 
 ```php
-createRestockPromptRepublish($id, $create_restock_prompt_republish_request): \Crossly\Model\Common\CreateRestockPromptRepublishResponse
+createRestockPromptRepublish($id, $create_restock_prompt_republish_request): \Crossly\Model\Restock\CreateRestockPromptRepublishResponse
 ```
 
 Republish a restock prompt to platforms.
@@ -94,7 +94,7 @@ $apiInstance = new Crossly\Api\RestockPromptsApi(
     $config
 );
 $id = 'id_example'; // string
-$create_restock_prompt_republish_request = new \Crossly\Model\Common\CreateRestockPromptRepublishRequest(); // \Crossly\Model\Common\CreateRestockPromptRepublishRequest
+$create_restock_prompt_republish_request = new \Crossly\Model\Restock\CreateRestockPromptRepublishRequest(); // \Crossly\Model\Restock\CreateRestockPromptRepublishRequest
 
 try {
     $result = $apiInstance->createRestockPromptRepublish($id, $create_restock_prompt_republish_request);
@@ -109,11 +109,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
- **create_restock_prompt_republish_request** | **\Crossly\Model\Common\CreateRestockPromptRepublishRequest**|  |
+ **create_restock_prompt_republish_request** | **\Crossly\Model\Restock\CreateRestockPromptRepublishRequest**|  |
 
 ### Return type
 
-**\Crossly\Model\Common\CreateRestockPromptRepublishResponse**
+**\Crossly\Model\Restock\CreateRestockPromptRepublishResponse**
 
 ### Authorization
 
@@ -130,7 +130,7 @@ Name | Type | Description  | Notes
 ## `getRestockPromptSetting()`
 
 ```php
-getRestockPromptSetting(): \Crossly\Model\Common\GetRestockPromptSettingResponse
+getRestockPromptSetting(): \Crossly\Model\Restock\GetRestockPromptSettingResponse
 ```
 
 Deprecated: whether every platform account of the store republishes restocked items automatically.
@@ -169,7 +169,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**\Crossly\Model\Common\GetRestockPromptSettingResponse**
+**\Crossly\Model\Restock\GetRestockPromptSettingResponse**
 
 ### Authorization
 
@@ -186,7 +186,7 @@ This endpoint does not need any parameter.
 ## `listRestockPrompts()`
 
 ```php
-listRestockPrompts(): \Crossly\Model\Common\ListRestockPromptsResponse
+listRestockPrompts(): \Crossly\Model\Restock\ListRestockPromptsResponse
 ```
 
 List pending restock prompts.
@@ -223,7 +223,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**\Crossly\Model\Common\ListRestockPromptsResponse**
+**\Crossly\Model\Restock\ListRestockPromptsResponse**
 
 ### Authorization
 
@@ -240,7 +240,7 @@ This endpoint does not need any parameter.
 ## `updateRestockPromptSetting()`
 
 ```php
-updateRestockPromptSetting($get_restock_prompt_setting_response): \Crossly\Model\Common\GetRestockPromptSettingResponse
+updateRestockPromptSetting($get_restock_prompt_setting_response): \Crossly\Model\Restock\GetRestockPromptSettingResponse
 ```
 
 Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
@@ -262,7 +262,7 @@ $apiInstance = new Crossly\Api\RestockPromptsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$get_restock_prompt_setting_response = new \Crossly\Model\Common\GetRestockPromptSettingResponse(); // \Crossly\Model\Common\GetRestockPromptSettingResponse
+$get_restock_prompt_setting_response = new \Crossly\Model\Restock\GetRestockPromptSettingResponse(); // \Crossly\Model\Restock\GetRestockPromptSettingResponse
 
 try {
     $result = $apiInstance->updateRestockPromptSetting($get_restock_prompt_setting_response);
@@ -276,11 +276,11 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **get_restock_prompt_setting_response** | **\Crossly\Model\Common\GetRestockPromptSettingResponse**|  |
+ **get_restock_prompt_setting_response** | **\Crossly\Model\Restock\GetRestockPromptSettingResponse**|  |
 
 ### Return type
 
-**\Crossly\Model\Common\GetRestockPromptSettingResponse**
+**\Crossly\Model\Restock\GetRestockPromptSettingResponse**
 
 ### Authorization
 

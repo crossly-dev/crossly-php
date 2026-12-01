@@ -271,6 +271,7 @@ Method | HTTP request | Description
 [**listBuyerSizeMemoryPrompts()**](BuyerApi.md#listBuyerSizeMemoryPrompts) | **GET** /v1/buyer/size-memory/prompts | Delivered orders with a size that you haven’t said how they fit (the last 60 days).
 [**listBuyerSizeMemorySizes()**](BuyerApi.md#listBuyerSizeMemorySizes) | **GET** /v1/buyer/size-memory/sizes | The sizes learned from what you bought and kept, by kind of item (shoes, tops, bottoms, dresses, outerwear) and department.
 [**listBuyerSplits()**](BuyerApi.md#listBuyerSplits) | **GET** /v1/buyer/splits | Purchases you split, with each share’s status.
+[**listBuyerStoreCredit()**](BuyerApi.md#listBuyerStoreCredit) | **GET** /v1/buyer/store-credit | Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
 [**listBuyerStoreListings()**](BuyerApi.md#listBuyerStoreListings) | **GET** /v1/buyer/stores/{slug}/listings | A store&#39;s live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
 [**listBuyerSubscriptions()**](BuyerApi.md#listBuyerSubscriptions) | **GET** /v1/buyer/subscriptions | Your subscribe &amp; save standing orders.
 [**listBuyerTogether()**](BuyerApi.md#listBuyerTogether) | **GET** /v1/buyer/together | Shop-together rooms you are in.
@@ -4616,7 +4617,7 @@ Name | Type | Description  | Notes
 ## `createBuyerSellerReport()`
 
 ```php
-createBuyerSellerReport($username, $create_buyer_seller_report_request): \Crossly\Buyer\Model\Common\CreateBuyerStoreReportResponse
+createBuyerSellerReport($username, $create_buyer_seller_report_request): \Crossly\Buyer\Model\Store\CreateBuyerStoreReportResponse
 ```
 
 Report a seller to Crossly’s trust team.
@@ -4660,7 +4661,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Buyer\Model\Common\CreateBuyerStoreReportResponse**
+**\Crossly\Buyer\Model\Store\CreateBuyerStoreReportResponse**
 
 ### Authorization
 
@@ -4734,7 +4735,7 @@ Name | Type | Description  | Notes
 ## `createBuyerStoreReport()`
 
 ```php
-createBuyerStoreReport($slug, $create_buyer_seller_report_request): \Crossly\Buyer\Model\Common\CreateBuyerStoreReportResponse
+createBuyerStoreReport($slug, $create_buyer_seller_report_request): \Crossly\Buyer\Model\Store\CreateBuyerStoreReportResponse
 ```
 
 Report a store to Crossly’s trust team.
@@ -4778,7 +4779,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Buyer\Model\Common\CreateBuyerStoreReportResponse**
+**\Crossly\Buyer\Model\Store\CreateBuyerStoreReportResponse**
 
 ### Authorization
 
@@ -15497,10 +15498,64 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `listBuyerStoreCredit()`
+
+```php
+listBuyerStoreCredit(): \Crossly\Buyer\Model\Store\ListBuyerStoreCreditResponse
+```
+
+Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BuyerOAuth
+$config = Crossly\Buyer\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Buyer\Api\BuyerApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->listBuyerStoreCredit();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling BuyerApi->listBuyerStoreCredit: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Buyer\Model\Store\ListBuyerStoreCreditResponse**
+
+### Authorization
+
+[BuyerOAuth](../../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `listBuyerStoreListings()`
 
 ```php
-listBuyerStoreListings($slug, $tag, $category, $sub, $q, $sort, $f, $limit, $offset): \Crossly\Buyer\Model\Common\ListBuyerStoreListingsResponse
+listBuyerStoreListings($slug, $tag, $category, $sub, $q, $sort, $f, $limit, $offset): \Crossly\Buyer\Model\Store\ListBuyerStoreListingsResponse
 ```
 
 A store's live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
@@ -15556,7 +15611,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Buyer\Model\Common\ListBuyerStoreListingsResponse**
+**\Crossly\Buyer\Model\Store\ListBuyerStoreListingsResponse**
 
 ### Authorization
 

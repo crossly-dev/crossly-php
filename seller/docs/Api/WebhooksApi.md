@@ -4,15 +4,16 @@ All URIs are relative to https://crossly.net/api.
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createWebhook()**](WebhooksApi.md#createWebhook) | **POST** /v1/webhooks | Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false &#x3D; automation only (notify.* steps). Returns the signing secret once (json).
+[**createWebhook()**](WebhooksApi.md#createWebhook) | **POST** /v1/webhooks | Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|basecamp|zapier; default json). eventDelivery false &#x3D; automation only (notify.* steps). Returns the signing secret once (json).
 [**createWebhookDeliveryRedeliver()**](WebhooksApi.md#createWebhookDeliveryRedeliver) | **POST** /v1/webhooks/{id}/deliveries/{deliveryId}/redeliver | Redeliver one past delivery: a new delivery (new Crossly-Delivery-Id) of the same event id and payload.
-[**createWebhookRotateSecret()**](WebhooksApi.md#createWebhookRotateSecret) | **POST** /v1/webhooks/{id}/rotate-secret | Rotate the signing secret of a webhook, keeping its id, events and delivery history.
+[**createWebhookRotateSecret()**](WebhooksApi.md#createWebhookRotateSecret) | **POST** /v1/webhooks/{id}/rotate-secret | Rotate a signed (json) webhook’s signing secret. Returns the new secret once; for 24 h every delivery is signed with the old and the new secret (two v1 values in Crossly-Signature), so you can swap it without missing a delivery.
 [**createWebhookTest()**](WebhooksApi.md#createWebhookTest) | **POST** /v1/webhooks/{id}/test | Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
 [**deleteWebhook()**](WebhooksApi.md#deleteWebhook) | **DELETE** /v1/webhooks/{id} | Delete a webhook endpoint.
+[**getWebhookDelivery()**](WebhooksApi.md#getWebhookDelivery) | **GET** /v1/webhooks/{id}/deliveries/{deliveryId} | Get one delivery to a webhook: event, status, attempts, the request sent (body and non-secret headers) and the response (HTTP status, body truncated to 2,000 characters, latency).
 [**getWebhookStream()**](WebhooksApi.md#getWebhookStream) | **GET** /v1/webhooks/stream | Stream this account&#39;s webhook events as they happen (SSE).
 [**listWebhookDeliveries()**](WebhooksApi.md#listWebhookDeliveries) | **GET** /v1/webhooks/{id}/deliveries | List deliveries to one webhook (30 days, newest first): event, status, attempts, last HTTP status and error, payload.
 [**listWebhookEvents()**](WebhooksApi.md#listWebhookEvents) | **GET** /v1/webhooks/events | List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
-[**listWebhookTypes()**](WebhooksApi.md#listWebhookTypes) | **GET** /v1/webhooks/types | List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+[**listWebhookTypes()**](WebhooksApi.md#listWebhookTypes) | **GET** /v1/webhooks/types | List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, basecamp, zapier) with their fields and hosts.
 [**listWebhooks()**](WebhooksApi.md#listWebhooks) | **GET** /v1/webhooks | List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing&#x3D;true, page, pageSize.
 [**updateWebhook()**](WebhooksApi.md#updateWebhook) | **PATCH** /v1/webhooks/{id} | Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
 
@@ -23,7 +24,7 @@ Method | HTTP request | Description
 createWebhook($create_webhook_request): \Crossly\Model\Webhook\CreateWebhookResponse
 ```
 
-Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
+Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|basecamp|zapier; default json). eventDelivery false = automation only (notify.* steps). Returns the signing secret once (json).
 
 ### Example
 
@@ -139,9 +140,7 @@ Name | Type | Description  | Notes
 createWebhookRotateSecret($id): \Crossly\Model\Webhook\CreateWebhookRotateSecretResponse
 ```
 
-Rotate the signing secret of a webhook, keeping its id, events and delivery history.
-
-Returns the new `secret` once. Every delivery from this moment on, retries of earlier deliveries included, is signed with it: update the receiver as soon as you have it. Only signed (json) webhooks have a secret; other types answer 400.
+Rotate a signed (json) webhook’s signing secret. Returns the new secret once; for 24 h every delivery is signed with the old and the new secret (two v1 values in Crossly-Signature), so you can swap it without missing a delivery.
 
 ### Example
 
@@ -295,6 +294,65 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Common\OkResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getWebhookDelivery()`
+
+```php
+getWebhookDelivery($id, $delivery_id): \Crossly\Model\Webhook\GetWebhookDeliveryResponse
+```
+
+Get one delivery to a webhook: event, status, attempts, the request sent (body and non-secret headers) and the response (HTTP status, body truncated to 2,000 characters, latency).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\WebhooksApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$delivery_id = 'delivery_id_example'; // string
+
+try {
+    $result = $apiInstance->getWebhookDelivery($id, $delivery_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WebhooksApi->getWebhookDelivery: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **delivery_id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Webhook\GetWebhookDeliveryResponse**
 
 ### Authorization
 
@@ -485,7 +543,7 @@ This endpoint does not need any parameter.
 listWebhookTypes(): \Crossly\Model\Webhook\ListWebhookTypesResponse
 ```
 
-List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, basecamp, zapier) with their fields and hosts.
 
 ### Example
 

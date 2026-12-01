@@ -4,11 +4,15 @@ All URIs are relative to https://crossly.net/api.
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createPolicyReturnReceived()**](ReturnsApi.md#createPolicyReturnReceived) | **POST** /v1/policy-returns/{id}/received | Mark a return received: refunds the buyer, less the restocking or try fee you keep.
+[**createPolicyReturnReceived()**](ReturnsApi.md#createPolicyReturnReceived) | **POST** /v1/policy-returns/{id}/received | Mark a return received: refunds the buyer, less the restocking or try fee you keep. &#x60;refundAs: \&quot;store_credit\&quot;&#x60; refunds it as store credit at your store (plus your return bonus) instead of to the card.
 [**createReturn()**](ReturnsApi.md#createReturn) | **POST** /v1/returns | Open a return record on an order (rejects if another open return exists).
 [**createReturnAccept()**](ReturnsApi.md#createReturnAccept) | **POST** /v1/returns/{id}/accept | Accept a Crossly-marketplace return request: a prepaid return label to your return address (the buyer has 14 days to ship), a return record linked to it, and optionally a refund now (refund: { amount? } in dollars; needs orders:refund). Without one, the rest is refunded when the return is delivered. Safe to repeat. Crossposted orders: not_supported_on_platform.
 [**createReturnDecline()**](ReturnsApi.md#createReturnDecline) | **POST** /v1/returns/{id}/decline | Decline a Crossly-marketplace return request with a reason (required, 8-2000 chars), posted to the buyer as your response. It does not close the request: the buyer can reply or ask Crossly to decide. Not after the label is issued.
+[**createReturnLabel()**](ReturnsApi.md#createReturnLabel) | **POST** /v1/returns/{id}/label | Buy a prepaid return label for a return record on any order (the order addresses swapped, paid from the shipping wallet). Returns the buyer-shareable label link; sendToBuyer posts it to the buyer through the order messages. A return that has its label returns it (alreadyPurchased).
+[**createReturnLabelSend()**](ReturnsApi.md#createReturnLabelSend) | **POST** /v1/returns/{id}/label/send | Send a return record&#39;s label link to the buyer through the order messages.
 [**getReturn()**](ReturnsApi.md#getReturn) | **GET** /v1/returns/{id} | Get one return record.
+[**getReturnBackToSelling()**](ReturnsApi.md#getReturnBackToSelling) | **GET** /v1/returns/{id}/back-to-selling | What an inspected or restocked return can do next (\&quot;Back to selling\&quot;): relist on the marketplaces it came off (restockPrompt: republish with POST /v1/restock-prompts/{id}/republish), the condition downgrades (apply with the listing bulk update), and whether grading (worth &gt;&#x3D; $100), rentals and wholesale apply. choices lists what applies now. Read-only.
+[**getReturnRefundQuote()**](ReturnsApi.md#getReturnRefundQuote) | **GET** /v1/returns/{id}/refund-quote | What a refund on this return sends back, in cents: what is left on the order (capCents less refundedCents) less the restocking fee, plus the fee the store return policy would set (policy.percent / policy.cents).
 [**listPolicyReturns()**](ReturnsApi.md#listPolicyReturns) | **GET** /v1/policy-returns | Returns Crossly buyers opened under your return policy or try at home; filter by orderId.
 [**listReturns()**](ReturnsApi.md#listReturns) | **GET** /v1/returns | List returns. Default: your return records (the physical-return workflow), status&#x3D;open|closed|&lt;exact&gt;. source&#x3D;request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
 [**updateReturn()**](ReturnsApi.md#updateReturn) | **PATCH** /v1/returns/{id} | Transition return status (received/inspected/restocked) and bump inventory on restock.
@@ -19,10 +23,10 @@ Method | HTTP request | Description
 ## `createPolicyReturnReceived()`
 
 ```php
-createPolicyReturnReceived($id): \Crossly\Model\Policy\CreatePolicyReturnReceivedResponse
+createPolicyReturnReceived($id, $create_policy_return_received_request): \Crossly\Model\Policy\CreatePolicyReturnReceivedResponse
 ```
 
-Mark a return received: refunds the buyer, less the restocking or try fee you keep.
+Mark a return received: refunds the buyer, less the restocking or try fee you keep. `refundAs: \"store_credit\"` refunds it as store credit at your store (plus your return bonus) instead of to the card.
 
 ### Example
 
@@ -42,9 +46,10 @@ $apiInstance = new Crossly\Api\ReturnsApi(
     $config
 );
 $id = 'id_example'; // string
+$create_policy_return_received_request = new \Crossly\Model\Policy\CreatePolicyReturnReceivedRequest(); // \Crossly\Model\Policy\CreatePolicyReturnReceivedRequest
 
 try {
-    $result = $apiInstance->createPolicyReturnReceived($id);
+    $result = $apiInstance->createPolicyReturnReceived($id, $create_policy_return_received_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ReturnsApi->createPolicyReturnReceived: ', $e->getMessage(), PHP_EOL;
@@ -56,6 +61,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **create_policy_return_received_request** | **\Crossly\Model\Policy\CreatePolicyReturnReceivedRequest**|  | [optional]
 
 ### Return type
 
@@ -67,7 +73,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -76,7 +82,7 @@ Name | Type | Description  | Notes
 ## `createReturn()`
 
 ```php
-createReturn($order_id_reason_request): \Crossly\Model\Returns\GetReturnResponse
+createReturn($create_return_request): \Crossly\Model\Returns\GetReturnResponse
 ```
 
 Open a return record on an order (rejects if another open return exists).
@@ -98,10 +104,10 @@ $apiInstance = new Crossly\Api\ReturnsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$order_id_reason_request = new \Crossly\Model\Common\OrderIdReasonRequest(); // \Crossly\Model\Common\OrderIdReasonRequest
+$create_return_request = new \Crossly\Model\Returns\CreateReturnRequest(); // \Crossly\Model\Returns\CreateReturnRequest
 
 try {
-    $result = $apiInstance->createReturn($order_id_reason_request);
+    $result = $apiInstance->createReturn($create_return_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ReturnsApi->createReturn: ', $e->getMessage(), PHP_EOL;
@@ -112,7 +118,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **order_id_reason_request** | **\Crossly\Model\Common\OrderIdReasonRequest**|  |
+ **create_return_request** | **\Crossly\Model\Returns\CreateReturnRequest**|  |
 
 ### Return type
 
@@ -248,6 +254,122 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `createReturnLabel()`
+
+```php
+createReturnLabel($id, $create_return_label_request): \Crossly\Model\Returns\CreateReturnLabelResponse
+```
+
+Buy a prepaid return label for a return record on any order (the order addresses swapped, paid from the shipping wallet). Returns the buyer-shareable label link; sendToBuyer posts it to the buyer through the order messages. A return that has its label returns it (alreadyPurchased).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\ReturnsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$create_return_label_request = new \Crossly\Model\Returns\CreateReturnLabelRequest(); // \Crossly\Model\Returns\CreateReturnLabelRequest
+
+try {
+    $result = $apiInstance->createReturnLabel($id, $create_return_label_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ReturnsApi->createReturnLabel: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **create_return_label_request** | **\Crossly\Model\Returns\CreateReturnLabelRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Returns\CreateReturnLabelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createReturnLabelSend()`
+
+```php
+createReturnLabelSend($id): \Crossly\Model\Returns\CreateReturnLabelResponse
+```
+
+Send a return record's label link to the buyer through the order messages.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\ReturnsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->createReturnLabelSend($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ReturnsApi->createReturnLabelSend: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Returns\CreateReturnLabelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `getReturn()`
 
 ```php
@@ -292,6 +414,120 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Returns\GetReturnResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getReturnBackToSelling()`
+
+```php
+getReturnBackToSelling($id): \Crossly\Model\Returns\GetReturnBackToSellingResponse
+```
+
+What an inspected or restocked return can do next (\"Back to selling\"): relist on the marketplaces it came off (restockPrompt: republish with POST /v1/restock-prompts/{id}/republish), the condition downgrades (apply with the listing bulk update), and whether grading (worth >= $100), rentals and wholesale apply. choices lists what applies now. Read-only.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\ReturnsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->getReturnBackToSelling($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ReturnsApi->getReturnBackToSelling: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Returns\GetReturnBackToSellingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getReturnRefundQuote()`
+
+```php
+getReturnRefundQuote($id): \Crossly\Model\Returns\GetReturnRefundQuoteResponse
+```
+
+What a refund on this return sends back, in cents: what is left on the order (capCents less refundedCents) less the restocking fee, plus the fee the store return policy would set (policy.percent / policy.cents).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\ReturnsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->getReturnRefundQuote($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ReturnsApi->getReturnRefundQuote: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Returns\GetReturnRefundQuoteResponse**
 
 ### Authorization
 
@@ -365,7 +601,7 @@ Name | Type | Description  | Notes
 ## `listReturns()`
 
 ```php
-listReturns($assignee): \Crossly\Model\Returns\ListReturnsResponse
+listReturns($status, $source, $page, $limit, $assignee): \Crossly\Model\Returns\ListReturnsResponse
 ```
 
 List returns. Default: your return records (the physical-return workflow), status=open|closed|<exact>. source=request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
@@ -387,10 +623,14 @@ $apiInstance = new Crossly\Api\ReturnsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$status = 'status_example'; // string | 'open' (requested … inspected), 'closed' (restocked, damaged, resold, cancelled) or one exact status.
+$source = 'source_example'; // string | 'request': the open buyer return requests from the Crossly marketplace instead of your return records.
+$page = 1; // int
+$limit = 25; // int | Page size, at most 100.
 $assignee = 'assignee_example'; // string | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
 
 try {
-    $result = $apiInstance->listReturns($assignee);
+    $result = $apiInstance->listReturns($status, $source, $page, $limit, $assignee);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ReturnsApi->listReturns: ', $e->getMessage(), PHP_EOL;
@@ -401,6 +641,10 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **status** | **string**| &#39;open&#39; (requested … inspected), &#39;closed&#39; (restocked, damaged, resold, cancelled) or one exact status. | [optional]
+ **source** | **string**| &#39;request&#39;: the open buyer return requests from the Crossly marketplace instead of your return records. | [optional]
+ **page** | **int**|  | [optional] [default to 1]
+ **limit** | **int**| Page size, at most 100. | [optional] [default to 25]
  **assignee** | **string**| Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional]
 
 ### Return type

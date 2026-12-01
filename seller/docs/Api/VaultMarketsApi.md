@@ -524,6 +524,7 @@ Method | HTTP request | Description
 [**listVaultMarketGradeToVault()**](VaultMarketsApi.md#listVaultMarketGradeToVault) | **GET** /v1/vault-markets/grade-to-vault | Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. &#x60;live&#x3D;1&#x60; for those still going.
 [**listVaultMarketGrading()**](VaultMarketsApi.md#listVaultMarketGrading) | **GET** /v1/vault-markets/grading | Your vault units sent to grading: where each card is in its run, and the grade once it is back.
 [**listVaultMarketHallLenders()**](VaultMarketsApi.md#listVaultMarketHallLenders) | **GET** /v1/vault-markets/hall/lenders | The vault units lent to this week&#39;s Hall of Grails exhibition and on show now, in plinth order: the item (skuId, name, imageUrl, grade), the lender as the plate names them (a display name, or \&quot;a collector\&quot;), the plate lines and how many exhibitions the unit has stood in. meta.exhibition is the week (key, title, endsAt). Names no ids and no amounts.
+[**listVaultMarketHoldingSellSources()**](VaultMarketsApi.md#listVaultMarketHoldingSellSources) | **GET** /v1/vault-markets/holdings/sell-sources | Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (&#x60;valueCents&#x60;, &#x60;valueSource&#x60;), the Crossly listing of its inventory item (&#x60;platformListingId&#x60;, &#x60;listingId&#x60;, &#x60;priceCents&#x60;) and, when it cannot go on the block yet, why (&#x60;blocked&#x60;: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup &#x60;fromVault&#x60;, or POST /api/v1/live-streams/next/lineup.
 [**listVaultMarketHoldings()**](VaultMarketsApi.md#listVaultMarketHoldings) | **GET** /v1/vault-markets/holdings | Everything you own in the Crossly vault, newest activity first: each unit with its status (inbound, stored, listed, withdraw_requested…) and situation (lent, pledged, in_grading…), what it is worth (&#x60;valueCents&#x60; with &#x60;valueSource&#x60; mark | last_sale | declared | none), declared and insured value, storage owed, its open ask, the deposit toggles when you sent it in, and what you may do with it now (&#x60;actions&#x60;). Units sold or shipped home in the last 90 days have &#x60;past: true&#x60;. &#x60;meta&#x60; carries the totals (units, value, declared, insured, storage owed), your recent boxes and their labels, the ship-home prices and the lending gate.
 [**listVaultMarketIndexCommitteeMinutes()**](VaultMarketsApi.md#listVaultMarketIndexCommitteeMinutes) | **GET** /v1/vault-markets/index-committee/minutes | Published Index Committee minutes, newest first: attendees (names and roles), quorum, agenda, minutes and decisions.
 [**listVaultMarketIndexComplaints()**](VaultMarketsApi.md#listVaultMarketIndexComplaints) | **GET** /v1/vault-markets/index-complaints | Your complaints and their answers, newest first.
@@ -29670,6 +29671,60 @@ This endpoint does not need any parameter.
 ### Return type
 
 **\Crossly\Model\Vault\ListVaultMarketHallLendersResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `listVaultMarketHoldingSellSources()`
+
+```php
+listVaultMarketHoldingSellSources(): \Crossly\Model\Vault\ListVaultMarketHoldingSellSourcesResponse
+```
+
+Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (`valueCents`, `valueSource`), the Crossly listing of its inventory item (`platformListingId`, `listingId`, `priceCents`) and, when it cannot go on the block yet, why (`blocked`: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup `fromVault`, or POST /api/v1/live-streams/next/lineup.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\VaultMarketsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->listVaultMarketHoldingSellSources();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling VaultMarketsApi->listVaultMarketHoldingSellSources: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Vault\ListVaultMarketHoldingSellSourcesResponse**
 
 ### Authorization
 

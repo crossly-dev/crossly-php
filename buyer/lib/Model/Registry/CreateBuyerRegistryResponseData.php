@@ -65,9 +65,9 @@ class CreateBuyerRegistryResponseData implements ModelInterface, ArrayAccess, \J
         'updated_at' => '\DateTime',
         'owner_user_id' => 'string',
         'kind' => 'string',
+        'token' => 'string',
         'message' => 'string',
         'wishlist_id' => 'string',
-        'token' => 'string',
         'event_date' => 'string',
         'ship_address_id' => 'string'
     ];
@@ -85,9 +85,9 @@ class CreateBuyerRegistryResponseData implements ModelInterface, ArrayAccess, \J
         'updated_at' => 'date-time',
         'owner_user_id' => null,
         'kind' => null,
+        'token' => null,
         'message' => null,
         'wishlist_id' => null,
-        'token' => null,
         'event_date' => null,
         'ship_address_id' => null
     ];
@@ -124,9 +124,9 @@ class CreateBuyerRegistryResponseData implements ModelInterface, ArrayAccess, \J
         'updated_at' => 'updatedAt',
         'owner_user_id' => 'ownerUserId',
         'kind' => 'kind',
+        'token' => 'token',
         'message' => 'message',
         'wishlist_id' => 'wishlistId',
-        'token' => 'token',
         'event_date' => 'eventDate',
         'ship_address_id' => 'shipAddressId'
     ];
@@ -142,9 +142,9 @@ class CreateBuyerRegistryResponseData implements ModelInterface, ArrayAccess, \J
         'updated_at' => 'setUpdatedAt',
         'owner_user_id' => 'setOwnerUserId',
         'kind' => 'setKind',
+        'token' => 'setToken',
         'message' => 'setMessage',
         'wishlist_id' => 'setWishlistId',
-        'token' => 'setToken',
         'event_date' => 'setEventDate',
         'ship_address_id' => 'setShipAddressId'
     ];
@@ -160,9 +160,9 @@ class CreateBuyerRegistryResponseData implements ModelInterface, ArrayAccess, \J
         'updated_at' => 'getUpdatedAt',
         'owner_user_id' => 'getOwnerUserId',
         'kind' => 'getKind',
+        'token' => 'getToken',
         'message' => 'getMessage',
         'wishlist_id' => 'getWishlistId',
-        'token' => 'getToken',
         'event_date' => 'getEventDate',
         'ship_address_id' => 'getShipAddressId'
     ];
@@ -229,9 +229,9 @@ class CreateBuyerRegistryResponseData implements ModelInterface, ArrayAccess, \J
         $this->container['updated_at'] = $data['updated_at'] ?? null;
         $this->container['owner_user_id'] = $data['owner_user_id'] ?? null;
         $this->container['kind'] = $data['kind'] ?? null;
+        $this->container['token'] = $data['token'] ?? null;
         $this->container['message'] = $data['message'] ?? null;
         $this->container['wishlist_id'] = $data['wishlist_id'] ?? null;
-        $this->container['token'] = $data['token'] ?? null;
         $this->container['event_date'] = $data['event_date'] ?? null;
         $this->container['ship_address_id'] = $data['ship_address_id'] ?? null;
     }
@@ -260,11 +260,11 @@ class CreateBuyerRegistryResponseData implements ModelInterface, ArrayAccess, \J
         if ($this->container['kind'] === null) {
             $invalidProperties[] = "'kind' can't be null";
         }
-        if ($this->container['wishlist_id'] === null) {
-            $invalidProperties[] = "'wishlist_id' can't be null";
-        }
         if ($this->container['token'] === null) {
             $invalidProperties[] = "'token' can't be null";
+        }
+        if ($this->container['wishlist_id'] === null) {
+            $invalidProperties[] = "'wishlist_id' can't be null";
         }
         return $invalidProperties;
     }
@@ -402,6 +402,30 @@ class CreateBuyerRegistryResponseData implements ModelInterface, ArrayAccess, \J
     }
 
     /**
+     * Gets token
+     *
+     * @return string
+     */
+    public function getToken()
+    {
+        return $this->container['token'];
+    }
+
+    /**
+     * Sets token
+     *
+     * @param string $token token
+     *
+     * @return self
+     */
+    public function setToken($token)
+    {
+        $this->container['token'] = $token;
+
+        return $this;
+    }
+
+    /**
      * Gets message
      *
      * @return string|null
@@ -445,30 +469,6 @@ class CreateBuyerRegistryResponseData implements ModelInterface, ArrayAccess, \J
     public function setWishlistId($wishlist_id)
     {
         $this->container['wishlist_id'] = $wishlist_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets token
-     *
-     * @return string
-     */
-    public function getToken()
-    {
-        return $this->container['token'];
-    }
-
-    /**
-     * Sets token
-     *
-     * @param string $token token
-     *
-     * @return self
-     */
-    public function setToken($token)
-    {
-        $this->container['token'] = $token;
 
         return $this;
     }

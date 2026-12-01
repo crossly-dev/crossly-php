@@ -14,7 +14,7 @@ Method | HTTP request | Description
 ## `createPriceRulePreview()`
 
 ```php
-createPriceRulePreview(): \Crossly\Model\Common\CreatePriceRulePreviewResponse
+createPriceRulePreview(): \Crossly\Model\Price\CreatePriceRulePreviewResponse
 ```
 
 Compute the price each marketplace would list a listing (or a price) at.
@@ -51,7 +51,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**\Crossly\Model\Common\CreatePriceRulePreviewResponse**
+**\Crossly\Model\Price\CreatePriceRulePreviewResponse**
 
 ### Authorization
 
@@ -125,7 +125,7 @@ Name | Type | Description  | Notes
 ## `listPriceRules()`
 
 ```php
-listPriceRules($platform): \Crossly\Model\Common\ListPriceRulesResponse
+listPriceRules($platform): \Crossly\Model\Price\ListPriceRulesResponse
 ```
 
 List the seller's per-channel price rules.
@@ -165,7 +165,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Common\ListPriceRulesResponse**
+**\Crossly\Model\Price\ListPriceRulesResponse**
 
 ### Authorization
 
@@ -182,7 +182,7 @@ Name | Type | Description  | Notes
 ## `updatePriceRule()`
 
 ```php
-updatePriceRule(): \Crossly\Model\Common\ListPriceRulesItem
+updatePriceRule($update_price_rule_request): \Crossly\Model\Price\ListPriceRulesItem
 ```
 
 Create or replace the price rule for a platform (and optional account / category).
@@ -204,9 +204,10 @@ $apiInstance = new Crossly\Api\PriceRulesApi(
     new GuzzleHttp\Client(),
     $config
 );
+$update_price_rule_request = new \Crossly\Model\Price\UpdatePriceRuleRequest(); // \Crossly\Model\Price\UpdatePriceRuleRequest
 
 try {
-    $result = $apiInstance->updatePriceRule();
+    $result = $apiInstance->updatePriceRule($update_price_rule_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PriceRulesApi->updatePriceRule: ', $e->getMessage(), PHP_EOL;
@@ -215,11 +216,13 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_price_rule_request** | **\Crossly\Model\Price\UpdatePriceRuleRequest**|  |
 
 ### Return type
 
-**\Crossly\Model\Common\ListPriceRulesItem**
+**\Crossly\Model\Price\ListPriceRulesItem**
 
 ### Authorization
 
@@ -227,7 +230,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -236,7 +239,7 @@ This endpoint does not need any parameter.
 ## `updatePriceRuleById()`
 
 ```php
-updatePriceRuleById($id): \Crossly\Model\Common\ListPriceRulesItem
+updatePriceRuleById($id, $update_price_rule_by_id_request): \Crossly\Model\Price\ListPriceRulesItem
 ```
 
 Update a price rule.
@@ -259,9 +262,10 @@ $apiInstance = new Crossly\Api\PriceRulesApi(
     $config
 );
 $id = 'id_example'; // string
+$update_price_rule_by_id_request = new \Crossly\Model\Price\UpdatePriceRuleByIdRequest(); // \Crossly\Model\Price\UpdatePriceRuleByIdRequest
 
 try {
-    $result = $apiInstance->updatePriceRuleById($id);
+    $result = $apiInstance->updatePriceRuleById($id, $update_price_rule_by_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PriceRulesApi->updatePriceRuleById: ', $e->getMessage(), PHP_EOL;
@@ -273,10 +277,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_price_rule_by_id_request** | **\Crossly\Model\Price\UpdatePriceRuleByIdRequest**|  |
 
 ### Return type
 
-**\Crossly\Model\Common\ListPriceRulesItem**
+**\Crossly\Model\Price\ListPriceRulesItem**
 
 ### Authorization
 
@@ -284,7 +289,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

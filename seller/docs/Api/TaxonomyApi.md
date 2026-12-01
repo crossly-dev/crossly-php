@@ -372,7 +372,7 @@ Name | Type | Description  | Notes
 ## `listCategorySearch()`
 
 ```php
-listCategorySearch($q, $path, $limit): \Crossly\Model\Category\ListCategorySearchResponse
+listCategorySearch($q, $node_path, $limit): \Crossly\Model\Category\ListCategorySearchResponse
 ```
 
 Search or browse Crossly's canonical categories (the ids listings take as categoryId).
@@ -397,11 +397,11 @@ $apiInstance = new Crossly\Api\TaxonomyApi(
     $config
 );
 $q = 'q_example'; // string
-$path = 'path_example'; // string
+$node_path = 'node_path_example'; // string
 $limit = 25; // int
 
 try {
-    $result = $apiInstance->listCategorySearch($q, $path, $limit);
+    $result = $apiInstance->listCategorySearch($q, $node_path, $limit);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TaxonomyApi->listCategorySearch: ', $e->getMessage(), PHP_EOL;
@@ -413,7 +413,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **q** | **string**|  | [optional]
- **path** | **string**|  | [optional]
+ **node_path** | **string**|  | [optional]
  **limit** | **int**|  | [optional] [default to 25]
 
 ### Return type

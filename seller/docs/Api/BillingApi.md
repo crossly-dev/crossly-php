@@ -6,9 +6,11 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createBillingUpgrade()**](BillingApi.md#createBillingUpgrade) | **POST** /v1/billing/upgrade | Start an upgrade of a store&#39;s plan.
 [**getBillingUsage()**](BillingApi.md#getBillingUsage) | **GET** /v1/billing/usage | A store&#39;s plan and its usage against the plan&#39;s limits (used of limit, per metered limit).
+[**getBillingUsagePolicy()**](BillingApi.md#getBillingUsagePolicy) | **GET** /v1/billing/usage-policy | A store&#39;s usage policy: what happens at 100% of a monthly plan limit.
 [**listBillingAppAllowances()**](BillingApi.md#listBillingAppAllowances) | **GET** /v1/billing/app-allowances | Your listing allowances through OAuth apps (used of limit, per app, with its platform scope).
 [**listBillingInvoices()**](BillingApi.md#listBillingInvoices) | **GET** /v1/billing/invoices | List a store&#39;s plan invoices, newest first, with search and filters.
 [**listBillingPlans()**](BillingApi.md#listBillingPlans) | **GET** /v1/billing/plans | List the plans with their prices, limits and features.
+[**updateBillingUsagePolicy()**](BillingApi.md#updateBillingUsagePolicy) | **PUT** /v1/billing/usage-policy | Set a store&#39;s usage policy: what happens at 100% of a monthly plan limit.
 
 
 ## `createBillingUpgrade()`
@@ -126,6 +128,62 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `getBillingUsagePolicy()`
+
+```php
+getBillingUsagePolicy(): \Crossly\Model\Billing\GetBillingUsagePolicyResponse
+```
+
+A store's usage policy: what happens at 100% of a monthly plan limit.
+
+`atLimit` is `notify` (tell me only, the default) or `pause_low_priority` (workflows tagged `low-priority` wait until the monthly count resets or the limit goes up). `pausedUntil` is set while they are held, with the limit that caused it in `pausedBy`. The store is `X-Storefront-Id` (omitted: the default store).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\BillingApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getBillingUsagePolicy();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling BillingApi->getBillingUsagePolicy: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Billing\GetBillingUsagePolicyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `listBillingAppAllowances()`
 
 ```php
@@ -190,7 +248,7 @@ listBillingInvoices($cursor, $status, $from, $to, $min, $max, $q, $limit): \Cros
 
 List a store's plan invoices, newest first, with search and filters.
 
-The store is `X-Storefront-Id` (omitted: the default store). Filters: `status`, `from`/`to` (YYYY-MM-DD, inclusive, UTC), `min`/`max` (amount in cents), `q` (part of the invoice number). Paged by `cursor`: pass `meta.nextCursor` of the previous page; null means the last page. Amounts are cents in `currency`.
+The store is `X-Storefront-Id` (omitted: the default store). Filters: `status`, `from`/`to` (YYYY-MM-DD, inclusive, UTC), `min`/`max` (amount in cents), `q` (part of the invoice number). Paged by `cursor`: pass `pagination.nextCursor` (also in `meta.nextCursor`) of the previous page; null means the last page. Amounts are cents in `currency`.
 
 ### Example
 
@@ -306,6 +364,65 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateBillingUsagePolicy()`
+
+```php
+updateBillingUsagePolicy($update_billing_usage_policy_request): \Crossly\Model\Billing\GetBillingUsagePolicyResponse
+```
+
+Set a store's usage policy: what happens at 100% of a monthly plan limit.
+
+`notify` tells the seller only (75%, 90% and 100% notices and the `billing.usage_threshold` event); `pause_low_priority` also holds workflows tagged `low-priority` until the count resets on the 1st or the limit goes up. Switching to `notify` releases a hold at once. The store is `X-Storefront-Id`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\BillingApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$update_billing_usage_policy_request = new \Crossly\Model\Billing\UpdateBillingUsagePolicyRequest(); // \Crossly\Model\Billing\UpdateBillingUsagePolicyRequest
+
+try {
+    $result = $apiInstance->updateBillingUsagePolicy($update_billing_usage_policy_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling BillingApi->updateBillingUsagePolicy: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_billing_usage_policy_request** | **\Crossly\Model\Billing\UpdateBillingUsagePolicyRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Billing\GetBillingUsagePolicyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

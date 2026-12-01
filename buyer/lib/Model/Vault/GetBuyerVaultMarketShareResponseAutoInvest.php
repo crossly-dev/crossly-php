@@ -240,8 +240,8 @@ class GetBuyerVaultMarketShareResponseAutoInvest implements ModelInterface, Arra
 
     const TARGET_KIND_SERIES = 'series';
     const TARGET_KIND_BASKET = 'basket';
-    const EVERY_MONTHLY = 'monthly';
     const EVERY_WEEKLY = 'weekly';
+    const EVERY_MONTHLY = 'monthly';
     const STATUS_ACTIVE = 'active';
     const STATUS_PAUSED = 'paused';
     const STATUS_CANCELLED = 'cancelled';
@@ -267,8 +267,8 @@ class GetBuyerVaultMarketShareResponseAutoInvest implements ModelInterface, Arra
     public function getEveryAllowableValues()
     {
         return [
-            self::EVERY_MONTHLY,
             self::EVERY_WEEKLY,
+            self::EVERY_MONTHLY,
         ];
     }
 

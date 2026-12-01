@@ -633,7 +633,7 @@ Name | Type | Description  | Notes
 ## `deleteWorldExperiencePlaceStudioScript()`
 
 ```php
-deleteWorldExperiencePlaceStudioScript($experience_id, $place_id, $path): \Crossly\Model\World\DeleteWorldExperiencePlaceCollabScriptResponse
+deleteWorldExperiencePlaceStudioScript($experience_id, $place_id, $node_path): \Crossly\Model\World\DeleteWorldExperiencePlaceCollabScriptResponse
 ```
 
 Discard your draft of a script.
@@ -657,10 +657,10 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
-$path = 'path_example'; // string
+$node_path = 'node_path_example'; // string
 
 try {
-    $result = $apiInstance->deleteWorldExperiencePlaceStudioScript($experience_id, $place_id, $path);
+    $result = $apiInstance->deleteWorldExperiencePlaceStudioScript($experience_id, $place_id, $node_path);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->deleteWorldExperiencePlaceStudioScript: ', $e->getMessage(), PHP_EOL;
@@ -673,7 +673,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
- **path** | **string**|  |
+ **node_path** | **string**|  |
 
 ### Return type
 
@@ -815,7 +815,7 @@ Name | Type | Description  | Notes
 ## `getWorldExperiencePlaceStudioInstance()`
 
 ```php
-getWorldExperiencePlaceStudioInstance($experience_id, $place_id, $path, $id): \Crossly\Model\World\GetWorldExperiencePlaceStudioInstanceResponse
+getWorldExperiencePlaceStudioInstance($experience_id, $place_id, $node_path, $id): \Crossly\Model\World\GetWorldExperiencePlaceStudioInstanceResponse
 ```
 
 One instance by path (or session id): class, properties, attributes, tags, children. Script source is read with …/studio/script.
@@ -839,11 +839,11 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
-$path = 'path_example'; // string
+$node_path = 'node_path_example'; // string
 $id = 'id_example'; // string
 
 try {
-    $result = $apiInstance->getWorldExperiencePlaceStudioInstance($experience_id, $place_id, $path, $id);
+    $result = $apiInstance->getWorldExperiencePlaceStudioInstance($experience_id, $place_id, $node_path, $id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->getWorldExperiencePlaceStudioInstance: ', $e->getMessage(), PHP_EOL;
@@ -856,7 +856,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
- **path** | **string**|  | [optional]
+ **node_path** | **string**|  | [optional]
  **id** | **string**|  | [optional]
 
 ### Return type
@@ -1006,7 +1006,7 @@ Name | Type | Description  | Notes
 ## `getWorldExperiencePlaceStudioScript()`
 
 ```php
-getWorldExperiencePlaceStudioScript($experience_id, $place_id, $path): \Crossly\Model\World\GetWorldExperiencePlaceStudioScriptResponse
+getWorldExperiencePlaceStudioScript($experience_id, $place_id, $node_path): \Crossly\Model\World\GetWorldExperiencePlaceStudioScriptResponse
 ```
 
 A script's current source, your draft of it (if any, with whether someone committed since) and the lint of each.
@@ -1030,10 +1030,10 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
-$path = 'path_example'; // string
+$node_path = 'node_path_example'; // string
 
 try {
-    $result = $apiInstance->getWorldExperiencePlaceStudioScript($experience_id, $place_id, $path);
+    $result = $apiInstance->getWorldExperiencePlaceStudioScript($experience_id, $place_id, $node_path);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->getWorldExperiencePlaceStudioScript: ', $e->getMessage(), PHP_EOL;
@@ -1046,7 +1046,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
- **path** | **string**|  |
+ **node_path** | **string**|  |
 
 ### Return type
 
@@ -1067,7 +1067,7 @@ Name | Type | Description  | Notes
 ## `getWorldExperiencePlaceStudioSnapshot()`
 
 ```php
-getWorldExperiencePlaceStudioSnapshot($experience_id, $place_id, $path, $view, $labels): \Crossly\Model\World\GetWorldExperiencePlaceStudioSnapshotResponse
+getWorldExperiencePlaceStudioSnapshot($experience_id, $place_id, $node_path, $view, $labels): \Crossly\Model\World\GetWorldExperiencePlaceStudioSnapshotResponse
 ```
 
 A plan (top) or front drawing of the parts under a path as SVG, with bounds, spawns and unanchored parts that will fall.
@@ -1091,12 +1091,12 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
-$path = 'path_example'; // string
+$node_path = 'node_path_example'; // string
 $view = 'view_example'; // string
-$labels = 'labels_example'; // string
+$labels = True; // bool
 
 try {
-    $result = $apiInstance->getWorldExperiencePlaceStudioSnapshot($experience_id, $place_id, $path, $view, $labels);
+    $result = $apiInstance->getWorldExperiencePlaceStudioSnapshot($experience_id, $place_id, $node_path, $view, $labels);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->getWorldExperiencePlaceStudioSnapshot: ', $e->getMessage(), PHP_EOL;
@@ -1109,9 +1109,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
- **path** | **string**|  | [optional]
+ **node_path** | **string**|  | [optional]
  **view** | **string**|  | [optional]
- **labels** | **string**|  | [optional]
+ **labels** | **bool**|  | [optional]
 
 ### Return type
 
@@ -1132,7 +1132,7 @@ Name | Type | Description  | Notes
 ## `getWorldExperiencePlaceStudioTree()`
 
 ```php
-getWorldExperiencePlaceStudioTree($experience_id, $place_id, $path, $depth): \Crossly\Model\World\GetWorldExperiencePlaceStudioTreeResponse
+getWorldExperiencePlaceStudioTree($experience_id, $place_id, $node_path, $depth): \Crossly\Model\World\GetWorldExperiencePlaceStudioTreeResponse
 ```
 
 The live instance tree (what every open Studio shows) by dotted path, depth levels down (default 3, max 12).
@@ -1156,11 +1156,11 @@ $apiInstance = new Crossly\Api\WorldsStudioApi(
 );
 $experience_id = 'experience_id_example'; // string
 $place_id = 'place_id_example'; // string
-$path = 'path_example'; // string
+$node_path = 'node_path_example'; // string
 $depth = 3.4; // float
 
 try {
-    $result = $apiInstance->getWorldExperiencePlaceStudioTree($experience_id, $place_id, $path, $depth);
+    $result = $apiInstance->getWorldExperiencePlaceStudioTree($experience_id, $place_id, $node_path, $depth);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsStudioApi->getWorldExperiencePlaceStudioTree: ', $e->getMessage(), PHP_EOL;
@@ -1173,7 +1173,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
  **place_id** | **string**|  |
- **path** | **string**|  | [optional]
+ **node_path** | **string**|  | [optional]
  **depth** | **float**|  | [optional]
 
 ### Return type

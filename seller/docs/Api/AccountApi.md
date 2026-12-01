@@ -23,6 +23,7 @@ Method | HTTP request | Description
 [**listAuthSessions()**](AccountApi.md#listAuthSessions) | **GET** /v1/auth/sessions | List, search and filter your sign-in sessions.
 [**listConnectedApps()**](AccountApi.md#listConnectedApps) | **GET** /v1/connected-apps | List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
 [**updateAccountNotificationPreference()**](AccountApi.md#updateAccountNotificationPreference) | **PUT** /v1/account/notification-preferences | Turn notifications on or off per event and channel (email, push, in-app).
+[**updateAccountNotificationPreference2()**](AccountApi.md#updateAccountNotificationPreference2) | **PATCH** /v1/account/notification-preferences | Set quiet hours and the daily or weekly digest, for you or for one store you work in.
 
 
 ## `createAccountCancelDeletion()`
@@ -1076,6 +1077,63 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **update_account_notification_preference_request** | **\Crossly\Model\Account\UpdateAccountNotificationPreferenceRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Account\GetAccountNotificationPreferenceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateAccountNotificationPreference2()`
+
+```php
+updateAccountNotificationPreference2($update_account_notification_preference2_request): \Crossly\Model\Account\GetAccountNotificationPreferenceResponse
+```
+
+Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AccountApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$update_account_notification_preference2_request = new \Crossly\Model\Account\UpdateAccountNotificationPreference2Request(); // \Crossly\Model\Account\UpdateAccountNotificationPreference2Request
+
+try {
+    $result = $apiInstance->updateAccountNotificationPreference2($update_account_notification_preference2_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AccountApi->updateAccountNotificationPreference2: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_account_notification_preference2_request** | **\Crossly\Model\Account\UpdateAccountNotificationPreference2Request**|  |
 
 ### Return type
 

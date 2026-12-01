@@ -2488,7 +2488,7 @@ Name | Type | Description  | Notes
 ## `createWorldConventionPaid()`
 
 ```php
-createWorldConventionPaid($id, $create_world_convention_paid_request): \Crossly\Model\Group\UpdateGroupBuyResponse
+createWorldConventionPaid($id, $create_world_convention_paid_request): \Crossly\Model\Live\DeleteLiveClipResponse
 ```
 
 As host, record that a seller (username) paid their table fee off-platform. Moves no money.
@@ -2530,7 +2530,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Group\UpdateGroupBuyResponse**
+**\Crossly\Model\Live\DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -2665,7 +2665,7 @@ Name | Type | Description  | Notes
 ## `createWorldConventionWithdraw()`
 
 ```php
-createWorldConventionWithdraw($id, $create_world_convention_withdraw_request): \Crossly\Model\Group\UpdateGroupBuyResponse
+createWorldConventionWithdraw($id, $create_world_convention_withdraw_request): \Crossly\Model\Live\DeleteLiveClipResponse
 ```
 
 Withdraw your table or decline your invitation; as host, decline someone (username).
@@ -2707,7 +2707,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Group\UpdateGroupBuyResponse**
+**\Crossly\Model\Live\DeleteLiveClipResponse**
 
 ### Authorization
 

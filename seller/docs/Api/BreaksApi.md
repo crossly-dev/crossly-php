@@ -73,7 +73,7 @@ Name | Type | Description  | Notes
 ## `createBreakCancel()`
 
 ```php
-createBreakCancel($id): \Crossly\Model\Group\UpdateGroupBuyResponse
+createBreakCancel($id): \Crossly\Model\Live\DeleteLiveClipResponse
 ```
 
 Cancel a break before any spot is paid for; after that, refund those orders instead (409).
@@ -113,7 +113,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Group\UpdateGroupBuyResponse**
+**\Crossly\Model\Live\DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -187,7 +187,7 @@ Name | Type | Description  | Notes
 ## `createBreakOpened()`
 
 ```php
-createBreakOpened($id): \Crossly\Model\Group\UpdateGroupBuyResponse
+createBreakOpened($id): \Crossly\Model\Live\DeleteLiveClipResponse
 ```
 
 Mark the product opened on stream.
@@ -227,7 +227,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Group\UpdateGroupBuyResponse**
+**\Crossly\Model\Live\DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -244,7 +244,7 @@ Name | Type | Description  | Notes
 ## `createBreakSpotHit()`
 
 ```php
-createBreakSpotHit($id, $spot_id, $create_break_spot_hit_request): \Crossly\Model\Group\UpdateGroupBuyResponse
+createBreakSpotHit($id, $spot_id, $create_break_spot_hit_request): \Crossly\Model\Live\DeleteLiveClipResponse
 ```
 
 Record what a spot pulled.
@@ -288,7 +288,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Group\UpdateGroupBuyResponse**
+**\Crossly\Model\Live\DeleteLiveClipResponse**
 
 ### Authorization
 

@@ -168,10 +168,10 @@ class GetBuyerHomePlaceableResponseDataItemsRef implements ModelInterface, Array
         return self::$openAPIModelName;
     }
 
-    const KIND_INVENTORY = 'inventory';
     const KIND_VAULT = 'vault';
-    const KIND_PORTAL = 'portal';
     const KIND_TOKEN = 'token';
+    const KIND_INVENTORY = 'inventory';
+    const KIND_PORTAL = 'portal';
     const KIND_PURCHASE = 'purchase';
     const KIND_NFT = 'nft';
     const KIND_PORTFOLIO = 'portfolio';
@@ -184,10 +184,10 @@ class GetBuyerHomePlaceableResponseDataItemsRef implements ModelInterface, Array
     public function getKindAllowableValues()
     {
         return [
-            self::KIND_INVENTORY,
             self::KIND_VAULT,
-            self::KIND_PORTAL,
             self::KIND_TOKEN,
+            self::KIND_INVENTORY,
+            self::KIND_PORTAL,
             self::KIND_PURCHASE,
             self::KIND_NFT,
             self::KIND_PORTFOLIO,

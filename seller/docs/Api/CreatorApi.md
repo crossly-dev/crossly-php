@@ -263,7 +263,7 @@ $apiInstance = new Crossly\Api\CreatorApi(
     new GuzzleHttp\Client(),
     $config
 );
-$include_revoked = 'include_revoked_example'; // string
+$include_revoked = True; // bool
 $experience_id = 'experience_id_example'; // string
 
 try {
@@ -278,7 +278,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **include_revoked** | **string**|  | [optional]
+ **include_revoked** | **bool**|  | [optional]
  **experience_id** | **string**|  | [optional]
 
 ### Return type

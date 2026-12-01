@@ -5960,7 +5960,7 @@ This endpoint does not need any parameter.
 ## `listWeb3Listings()`
 
 ```php
-listWeb3Listings($chain, $contract, $sort, $page, $limit): \Crossly\Model\Web3\ListWeb3ListingsResponse
+listWeb3Listings($page, $limit, $chain, $contract, $sort): \Crossly\Model\Web3\ListWeb3ListingsResponse
 ```
 
 Open NFT listings in the Crossly book — the cheapest per token.
@@ -5982,14 +5982,14 @@ $apiInstance = new Crossly\Api\Web3Api(
     new GuzzleHttp\Client(),
     $config
 );
+$page = 3.4; // float
+$limit = 3.4; // float
 $chain = 'chain_example'; // string
 $contract = 'contract_example'; // string
 $sort = 'sort_example'; // string
-$page = 3.4; // float
-$limit = 3.4; // float
 
 try {
-    $result = $apiInstance->listWeb3Listings($chain, $contract, $sort, $page, $limit);
+    $result = $apiInstance->listWeb3Listings($page, $limit, $chain, $contract, $sort);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling Web3Api->listWeb3Listings: ', $e->getMessage(), PHP_EOL;
@@ -6000,11 +6000,11 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **page** | **float**|  | [optional]
+ **limit** | **float**|  | [optional]
  **chain** | **string**|  | [optional]
  **contract** | **string**|  | [optional]
  **sort** | **string**|  | [optional]
- **page** | **float**|  | [optional]
- **limit** | **float**|  | [optional]
 
 ### Return type
 

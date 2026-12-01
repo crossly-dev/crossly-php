@@ -475,7 +475,7 @@ This endpoint does not need any parameter.
 ## `updateGroupBuy()`
 
 ```php
-updateGroupBuy($id, $update_group_buy_request): \Crossly\Model\Group\UpdateGroupBuyResponse
+updateGroupBuy($id, $update_group_buy_request): \Crossly\Model\Live\DeleteLiveClipResponse
 ```
 
 Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
@@ -517,7 +517,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Group\UpdateGroupBuyResponse**
+**\Crossly\Model\Live\DeleteLiveClipResponse**
 
 ### Authorization
 

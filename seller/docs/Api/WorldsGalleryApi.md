@@ -312,7 +312,7 @@ Name | Type | Description  | Notes
 ## `updateWorldExperienceGalleryOrder()`
 
 ```php
-updateWorldExperienceGalleryOrder($experience_id, $create_listing_by_id_request): \Crossly\Model\World\UpdateWorldExperienceGalleryRoleResponse
+updateWorldExperienceGalleryOrder($experience_id, $create_sale_bulk_delete_request): \Crossly\Model\World\UpdateWorldExperienceGalleryRoleResponse
 ```
 
 Set the order on the game's page: the ids you list first, the rest after in their current order.
@@ -335,10 +335,10 @@ $apiInstance = new Crossly\Api\WorldsGalleryApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
-$create_listing_by_id_request = new \Crossly\Model\Listing\CreateListingByIdRequest(); // \Crossly\Model\Listing\CreateListingByIdRequest
+$create_sale_bulk_delete_request = new \Crossly\Model\Common\CreateSaleBulkDeleteRequest(); // \Crossly\Model\Common\CreateSaleBulkDeleteRequest
 
 try {
-    $result = $apiInstance->updateWorldExperienceGalleryOrder($experience_id, $create_listing_by_id_request);
+    $result = $apiInstance->updateWorldExperienceGalleryOrder($experience_id, $create_sale_bulk_delete_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorldsGalleryApi->updateWorldExperienceGalleryOrder: ', $e->getMessage(), PHP_EOL;
@@ -350,7 +350,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
- **create_listing_by_id_request** | **\Crossly\Model\Listing\CreateListingByIdRequest**|  | [optional]
+ **create_sale_bulk_delete_request** | **\Crossly\Model\Common\CreateSaleBulkDeleteRequest**|  | [optional]
 
 ### Return type
 

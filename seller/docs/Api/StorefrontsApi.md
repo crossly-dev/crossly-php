@@ -4,6 +4,7 @@ All URIs are relative to https://crossly.net/api.
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**createSetupStoreDismiss()**](StorefrontsApi.md#createSetupStoreDismiss) | **POST** /v1/setup/store/{stepId}/dismiss | Dismiss one step of the store&#39;s setup checklist (staying on Free, keeping the default detection rules). A dismissed step counts as handled. Idempotent. Answers the checklist again.
 [**createStorefront()**](StorefrontsApi.md#createStorefront) | **POST** /v1/storefronts | Create a store: name (1-60) and optional slug (3-40 lowercase letters, numbers, hyphens; derived from the name when omitted). Your first store becomes the default.
 [**createStorefrontListingMove()**](StorefrontsApi.md#createStorefrontListingMove) | **POST** /v1/storefronts/{id}/listings/{platformListingId}/move | Move a Crossly listing (by its platform_listing id) into this store.
 [**createStorefrontOnboardingSkip()**](StorefrontsApi.md#createStorefrontOnboardingSkip) | **POST** /v1/storefronts/onboarding/skip | Skip (or dismiss) the setup wizard: ensures your default store exists, with a generated name you can rename any time. Idempotent.
@@ -15,7 +16,10 @@ Method | HTTP request | Description
 [**deleteStorefront()**](StorefrontsApi.md#deleteStorefront) | **DELETE** /v1/storefronts/{id} | Archive a store. If it was the default, your oldest remaining store becomes the default.
 [**deleteStorefrontSectionBySectionId()**](StorefrontsApi.md#deleteStorefrontSectionBySectionId) | **DELETE** /v1/storefronts/{id}/sections/{sectionId} | Remove a section from a store. Listings on a removed shelf stay live.
 [**deleteStorefrontTeamAccess()**](StorefrontsApi.md#deleteStorefrontTeamAccess) | **DELETE** /v1/storefronts/team-access | Revoke a team member&#39;s access to one store (or their all-stores grant).
+[**getHubCapability()**](StorefrontsApi.md#getHubCapability) | **GET** /v1/hub/capabilities | What is usable in the Hub right now, from real state: funding (the pool can lend, you have a line, your notify-me entry), staking (pool deposits open, you hold a position), invoiceAdvance (an advance can be drawn against a wholesale invoice) and decor (showroom decor is provisioned). A surface that is off is hidden in the apps, never shown as unavailable.
 [**getHubSetup()**](StorefrontsApi.md#getHubSetup) | **GET** /v1/hub/setup/{section} | A Hub section&#39;s setup checklist: each step, whether it is done and the page that completes it. Derived from what exists, never stored.
+[**getSetupStore()**](StorefrontsApi.md#getSetupStore) | **GET** /v1/setup/store | The store&#39;s setup checklist: each step (marketplace connected, ship-from, default policies, plan, extension, detected-events rules, and the optional desktop app, email inbox and teammate) with whether it is done, dismissed, optional, and the page that completes it. Derived from live state; &#x60;complete&#x60; once every required step is done or dismissed.
+[**getStorefrontBrandKit()**](StorefrontsApi.md#getStorefrontBrandKit) | **GET** /v1/storefronts/{id}/brand-kit | A store&#39;s brand kit: kit (what you saved: logoUrl, markUrl, colors { primary, accent, ink, paper }, fonts { heading, body }, voice { tone, use, avoid, signOff }, packagingNote; null &#x3D; not set) and effective (the kit with unset logo/colours filled from the store&#39;s theme and Shop profile: what its site, profile, lookbooks, stories and Write with AI start from).
 [**getStorefrontById()**](StorefrontsApi.md#getStorefrontById) | **GET** /v1/storefronts/{id} | One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null &#x3D; never chosen).
 [**getStorefrontOnboarding()**](StorefrontsApi.md#getStorefrontOnboarding) | **GET** /v1/storefronts/onboarding | Crossly Shop setup state: whether you have a store, the generated name/slug a skip would use, each optional step and whether it is done, the listing-gate requirements, payouts readiness and the public URL once live.
 [**getStorefrontPolicy()**](StorefrontsApi.md#getStorefrontPolicy) | **GET** /v1/storefronts/{id}/policies | A store&#39;s policies: per kind (shipping, return, payment) the preset the store picked (presetId, null &#x3D; your default) and what the store resolves to (resolvedPresetId, resolvedPresetName, level: store | seller_default | legacy | default, body).
@@ -25,6 +29,7 @@ Method | HTTP request | Description
 [**listStorefrontSectionsById()**](StorefrontsApi.md#listStorefrontSectionsById) | **GET** /v1/storefronts/{id}/sections | A store&#39;s sections in display order.
 [**listStorefrontTeamAccess()**](StorefrontsApi.md#listStorefrontTeamAccess) | **GET** /v1/storefronts/team-access | Every active per-store grant you have made to team members (storefrontId null &#x3D; all stores).
 [**listStorefronts()**](StorefrontsApi.md#listStorefronts) | **GET** /v1/storefronts | Your stores (default first). includeArchived&#x3D;true adds archived ones.
+[**updateStorefrontBrandKit()**](StorefrontsApi.md#updateStorefrontBrandKit) | **PUT** /v1/storefronts/{id}/brand-kit | Change a store&#39;s brand kit (any subset; null clears a field; colors, fonts and voice merge). Colours are hex (#1a2b3c); fonts one of the curated list (inter, dm-sans, manrope, poppins, montserrat, space-grotesk, syne, playfair, cormorant, fraunces, dm-serif, libre-baskerville, bebas-neue, archivo-black, caveat, jetbrains-mono); voice.tone friendly | professional | playful | minimal; voice.use / voice.avoid up to 20 phrases each.
 [**updateStorefrontById()**](StorefrontsApi.md#updateStorefrontById) | **PATCH** /v1/storefronts/{id} | Rename a store. Never changes the slug or your @handle.
 [**updateStorefrontCurrency()**](StorefrontsApi.md#updateStorefrontCurrency) | **PUT** /v1/storefronts/{id}/currency | Set a store&#39;s currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
 [**updateStorefrontDefault()**](StorefrontsApi.md#updateStorefrontDefault) | **PUT** /v1/storefronts/{id}/default | Make this store your default (where a Crossly publish with no storefrontId lands).
@@ -37,10 +42,67 @@ Method | HTTP request | Description
 [**updateStorefrontTeamAccess()**](StorefrontsApi.md#updateStorefrontTeamAccess) | **PUT** /v1/storefronts/team-access | Grant (or replace) a team member&#39;s access to one store, or to every store (storefrontId null), with scopes.
 
 
+## `createSetupStoreDismiss()`
+
+```php
+createSetupStoreDismiss($step_id): \Crossly\Model\Common\GetSetupStoreResponse
+```
+
+Dismiss one step of the store's setup checklist (staying on Free, keeping the default detection rules). A dismissed step counts as handled. Idempotent. Answers the checklist again.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\StorefrontsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$step_id = 'step_id_example'; // string
+
+try {
+    $result = $apiInstance->createSetupStoreDismiss($step_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling StorefrontsApi->createSetupStoreDismiss: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **step_id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Common\GetSetupStoreResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `createStorefront()`
 
 ```php
-createStorefront(): \Crossly\Model\Common\StorefrontResponse
+createStorefront($create_storefront_request): \Crossly\Model\Common\StorefrontResponse
 ```
 
 Create a store: name (1-60) and optional slug (3-40 lowercase letters, numbers, hyphens; derived from the name when omitted). Your first store becomes the default.
@@ -62,9 +124,10 @@ $apiInstance = new Crossly\Api\StorefrontsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_storefront_request = new \Crossly\Model\Storefront\CreateStorefrontRequest(); // \Crossly\Model\Storefront\CreateStorefrontRequest
 
 try {
-    $result = $apiInstance->createStorefront();
+    $result = $apiInstance->createStorefront($create_storefront_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontsApi->createStorefront: ', $e->getMessage(), PHP_EOL;
@@ -73,7 +136,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_storefront_request** | **\Crossly\Model\Storefront\CreateStorefrontRequest**|  |
 
 ### Return type
 
@@ -85,7 +150,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -656,10 +721,64 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `getHubCapability()`
+
+```php
+getHubCapability(): \Crossly\Model\Hub\GetHubCapabilityResponse
+```
+
+What is usable in the Hub right now, from real state: funding (the pool can lend, you have a line, your notify-me entry), staking (pool deposits open, you hold a position), invoiceAdvance (an advance can be drawn against a wholesale invoice) and decor (showroom decor is provisioned). A surface that is off is hidden in the apps, never shown as unavailable.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\StorefrontsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getHubCapability();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling StorefrontsApi->getHubCapability: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Hub\GetHubCapabilityResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `getHubSetup()`
 
 ```php
-getHubSetup($section): \Crossly\Model\Common\GetHubSetupResponse
+getHubSetup($section): \Crossly\Model\Hub\GetHubSetupResponse
 ```
 
 A Hub section's setup checklist: each step, whether it is done and the page that completes it. Derived from what exists, never stored.
@@ -699,7 +818,118 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Common\GetHubSetupResponse**
+**\Crossly\Model\Hub\GetHubSetupResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getSetupStore()`
+
+```php
+getSetupStore(): \Crossly\Model\Common\GetSetupStoreResponse
+```
+
+The store's setup checklist: each step (marketplace connected, ship-from, default policies, plan, extension, detected-events rules, and the optional desktop app, email inbox and teammate) with whether it is done, dismissed, optional, and the page that completes it. Derived from live state; `complete` once every required step is done or dismissed.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\StorefrontsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getSetupStore();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling StorefrontsApi->getSetupStore: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Common\GetSetupStoreResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getStorefrontBrandKit()`
+
+```php
+getStorefrontBrandKit($id): \Crossly\Model\Storefront\GetStorefrontBrandKitResponse
+```
+
+A store's brand kit: kit (what you saved: logoUrl, markUrl, colors { primary, accent, ink, paper }, fonts { heading, body }, voice { tone, use, avoid, signOff }, packagingNote; null = not set) and effective (the kit with unset logo/colours filled from the store's theme and Shop profile: what its site, profile, lookbooks, stories and Write with AI start from).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\StorefrontsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->getStorefrontBrandKit($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling StorefrontsApi->getStorefrontBrandKit: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Storefront\GetStorefrontBrandKitResponse**
 
 ### Authorization
 
@@ -1188,7 +1418,7 @@ $apiInstance = new Crossly\Api\StorefrontsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$include_archived = 'include_archived_example'; // string
+$include_archived = True; // bool
 
 try {
     $result = $apiInstance->listStorefronts($include_archived);
@@ -1202,7 +1432,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **include_archived** | **string**|  | [optional]
+ **include_archived** | **bool**|  | [optional]
 
 ### Return type
 
@@ -1220,10 +1450,67 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `updateStorefrontBrandKit()`
+
+```php
+updateStorefrontBrandKit($id): \Crossly\Model\Storefront\GetStorefrontBrandKitResponse
+```
+
+Change a store's brand kit (any subset; null clears a field; colors, fonts and voice merge). Colours are hex (#1a2b3c); fonts one of the curated list (inter, dm-sans, manrope, poppins, montserrat, space-grotesk, syne, playfair, cormorant, fraunces, dm-serif, libre-baskerville, bebas-neue, archivo-black, caveat, jetbrains-mono); voice.tone friendly | professional | playful | minimal; voice.use / voice.avoid up to 20 phrases each.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\StorefrontsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->updateStorefrontBrandKit($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling StorefrontsApi->updateStorefrontBrandKit: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Storefront\GetStorefrontBrandKitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `updateStorefrontById()`
 
 ```php
-updateStorefrontById($id): \Crossly\Model\Common\StorefrontResponse
+updateStorefrontById($id, $update_storefront_by_id_request): \Crossly\Model\Common\StorefrontResponse
 ```
 
 Rename a store. Never changes the slug or your @handle.
@@ -1246,9 +1533,10 @@ $apiInstance = new Crossly\Api\StorefrontsApi(
     $config
 );
 $id = 'id_example'; // string
+$update_storefront_by_id_request = new \Crossly\Model\Storefront\UpdateStorefrontByIdRequest(); // \Crossly\Model\Storefront\UpdateStorefrontByIdRequest
 
 try {
-    $result = $apiInstance->updateStorefrontById($id);
+    $result = $apiInstance->updateStorefrontById($id, $update_storefront_by_id_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling StorefrontsApi->updateStorefrontById: ', $e->getMessage(), PHP_EOL;
@@ -1260,6 +1548,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
+ **update_storefront_by_id_request** | **\Crossly\Model\Storefront\UpdateStorefrontByIdRequest**|  |
 
 ### Return type
 
@@ -1271,7 +1560,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

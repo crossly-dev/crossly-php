@@ -36,7 +36,7 @@ Method | HTTP request | Description
 ## `createDeveloperApp()`
 
 ```php
-createDeveloperApp(): \Crossly\Model\Developer\CreateDeveloperAppResponse
+createDeveloperApp($create_developer_app_request): \Crossly\Model\Developer\CreateDeveloperAppResponse
 ```
 
 Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
@@ -58,9 +58,10 @@ $apiInstance = new Crossly\Api\DeveloperAppsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_developer_app_request = new \Crossly\Model\Developer\CreateDeveloperAppRequest(); // \Crossly\Model\Developer\CreateDeveloperAppRequest
 
 try {
-    $result = $apiInstance->createDeveloperApp();
+    $result = $apiInstance->createDeveloperApp($create_developer_app_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DeveloperAppsApi->createDeveloperApp: ', $e->getMessage(), PHP_EOL;
@@ -69,7 +70,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_developer_app_request** | **\Crossly\Model\Developer\CreateDeveloperAppRequest**|  |
 
 ### Return type
 
@@ -81,7 +84,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -1246,7 +1249,7 @@ Name | Type | Description  | Notes
 ## `updateDeveloperApp()`
 
 ```php
-updateDeveloperApp($app_id): \Crossly\Model\Developer\UpdateDeveloperAppResponse
+updateDeveloperApp($app_id, $update_developer_app_request): \Crossly\Model\Developer\UpdateDeveloperAppResponse
 ```
 
 Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
@@ -1269,9 +1272,10 @@ $apiInstance = new Crossly\Api\DeveloperAppsApi(
     $config
 );
 $app_id = 'app_id_example'; // string
+$update_developer_app_request = new \Crossly\Model\Developer\UpdateDeveloperAppRequest(); // \Crossly\Model\Developer\UpdateDeveloperAppRequest
 
 try {
-    $result = $apiInstance->updateDeveloperApp($app_id);
+    $result = $apiInstance->updateDeveloperApp($app_id, $update_developer_app_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DeveloperAppsApi->updateDeveloperApp: ', $e->getMessage(), PHP_EOL;
@@ -1283,6 +1287,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **app_id** | **string**|  |
+ **update_developer_app_request** | **\Crossly\Model\Developer\UpdateDeveloperAppRequest**|  |
 
 ### Return type
 
@@ -1294,7 +1299,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

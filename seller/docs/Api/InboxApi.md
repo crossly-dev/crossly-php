@@ -6,7 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createInboxAiSuggest()**](InboxApi.md#createInboxAiSuggest) | **POST** /v1/inbox/ai-suggest | AI reply suggestion for a conversation.
 [**createInboxCannedResponse()**](InboxApi.md#createInboxCannedResponse) | **POST** /v1/inbox/canned-responses | Create a canned response (added to the end of the list).
-[**createInboxConversationBulk()**](InboxApi.md#createInboxConversationBulk) | **POST** /v1/inbox/conversations/bulk | Bulk mark read / mark unread / soft-delete conversations.
+[**createInboxConversationBulk()**](InboxApi.md#createInboxConversationBulk) | **POST** /v1/inbox/conversations/bulk | Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
 [**createInboxConversationBulkAiRespond()**](InboxApi.md#createInboxConversationBulkAiRespond) | **POST** /v1/inbox/conversations/bulk-ai-respond | AI reply suggestion for multiple conversations — draft or send.
 [**createInboxConversationOfferAction()**](InboxApi.md#createInboxConversationOfferAction) | **POST** /v1/inbox/conversations/{id}/offer-action | Accept / counter / decline an active offer on a conversation.
 [**createInboxMessageTriage()**](InboxApi.md#createInboxMessageTriage) | **POST** /v1/inbox/messages/{id}/triage | Manually re-triage a buyer message.
@@ -18,15 +18,18 @@ Method | HTTP request | Description
 [**createVideoRequestUploadUrl()**](InboxApi.md#createVideoRequestUploadUrl) | **POST** /v1/video-requests/upload-url | A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
 [**deleteInboxCannedResponse()**](InboxApi.md#deleteInboxCannedResponse) | **DELETE** /v1/inbox/canned-responses/{id} | Delete a canned response.
 [**getInbox()**](InboxApi.md#getInbox) | **GET** /v1/inbox/{id} | Get one conversation with its messages and the item it is about (itemTitle, itemThumbnail, itemPrice, itemCurrency, itemUrl on the platform, listingId in Crossly, crosslyListingSlug, canSendOffer). An offer made in the thread is a message with offerAmount + offerStatus.
+[**getInboxAssignee()**](InboxApi.md#getInboxAssignee) | **GET** /v1/inbox/assignees | Who a conversation can be assigned to: the account owner and every active teammate.
 [**getInboxCannedResponse()**](InboxApi.md#getInboxCannedResponse) | **GET** /v1/inbox/canned-responses | List canned responses in the seller&#39;s order.
 [**getInboxConversationMessage()**](InboxApi.md#getInboxConversationMessage) | **GET** /v1/inbox/conversations/{id}/messages | Paginated messages for a conversation.
 [**getInboxConversationUnreadCount()**](InboxApi.md#getInboxConversationUnreadCount) | **GET** /v1/inbox/conversations/unread-count | Unread conversation count (threads only; /v1/inbox/counts adds offers).
 [**getInboxCount()**](InboxApi.md#getInboxCount) | **GET** /v1/inbox/counts | Inbox badges: unread and needs-reply, split into conversations and offers.
-[**listInbox()**](InboxApi.md#listInbox) | **GET** /v1/inbox | List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts.
+[**getInboxSetting()**](InboxApi.md#getInboxSetting) | **GET** /v1/inbox/settings | Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+[**listInbox()**](InboxApi.md#listInbox) | **GET** /v1/inbox | List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts; &#x60;assignee&#x60; (me | none | a user id) and &#x60;snoozed&#x60; to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
 [**listVideoRequests()**](InboxApi.md#listVideoRequests) | **GET** /v1/video-requests | Buyers asking for a video of your items. status: open (default), answered, declined or all.
 [**updateInboxCannedResponse()**](InboxApi.md#updateInboxCannedResponse) | **PUT** /v1/inbox/canned-responses/{id} | Update a canned response.
 [**updateInboxCannedResponseOrder()**](InboxApi.md#updateInboxCannedResponseOrder) | **PUT** /v1/inbox/canned-responses/order | Reorder canned responses.
-[**updateInboxConversation()**](InboxApi.md#updateInboxConversation) | **PATCH** /v1/inbox/conversations/{id} | Mark read / change status / close conversation.
+[**updateInboxConversation()**](InboxApi.md#updateInboxConversation) | **PATCH** /v1/inbox/conversations/{id} | Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null &#x3D; unassign) or snooze it (snoozedUntil ISO, null &#x3D; bring it back).
+[**updateInboxSetting()**](InboxApi.md#updateInboxSetting) | **PUT** /v1/inbox/settings | Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
 
 
 ## `createInboxAiSuggest()`
@@ -149,7 +152,7 @@ Name | Type | Description  | Notes
 createInboxConversationBulk($create_inbox_conversation_bulk_request): \Crossly\Model\Inbox\CreateInboxConversationBulkResponse
 ```
 
-Bulk mark read / mark unread / soft-delete conversations.
+Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
 
 ### Example
 
@@ -838,6 +841,60 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `getInboxAssignee()`
+
+```php
+getInboxAssignee(): \Crossly\Model\Inbox\GetInboxAssigneeResponse
+```
+
+Who a conversation can be assigned to: the account owner and every active teammate.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InboxApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getInboxAssignee();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InboxApi->getInboxAssignee: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Inbox\GetInboxAssigneeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `getInboxCannedResponse()`
 
 ```php
@@ -1057,13 +1114,67 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `getInboxSetting()`
+
+```php
+getInboxSetting(): \Crossly\Model\Inbox\GetInboxSettingResponse
+```
+
+Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InboxApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getInboxSetting();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InboxApi->getInboxSetting: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Inbox\GetInboxSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `listInbox()`
 
 ```php
-listInbox($page, $limit, $filter): \Crossly\Model\Inbox\ListInboxResponse
+listInbox($page, $limit, $filter, $assignee, $snoozed): \Crossly\Model\Inbox\ListInboxResponse
 ```
 
-List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts.
+List conversations. `filter` narrows to the rows GET /v1/inbox/counts counts; `assignee` (me | none | a user id) and `snoozed` to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
 
 ### Example
 
@@ -1085,9 +1196,11 @@ $apiInstance = new Crossly\Api\InboxApi(
 $page = 1; // int
 $limit = 25; // int
 $filter = 'filter_example'; // string | unread | needs_reply (services/inbox/attention.ts). Omit for all.
+$assignee = 'assignee_example'; // string | me (the caller) | none (unassigned) | a user id.
+$snoozed = True; // bool | true = only threads snoozed until later. Otherwise snoozed threads are left out until they wake.
 
 try {
-    $result = $apiInstance->listInbox($page, $limit, $filter);
+    $result = $apiInstance->listInbox($page, $limit, $filter, $assignee, $snoozed);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InboxApi->listInbox: ', $e->getMessage(), PHP_EOL;
@@ -1101,6 +1214,8 @@ Name | Type | Description  | Notes
  **page** | **int**|  | [optional] [default to 1]
  **limit** | **int**|  | [optional] [default to 25]
  **filter** | **string**| unread | needs_reply (services/inbox/attention.ts). Omit for all. | [optional]
+ **assignee** | **string**| me (the caller) | none (unassigned) | a user id. | [optional]
+ **snoozed** | **bool**| true &#x3D; only threads snoozed until later. Otherwise snoozed threads are left out until they wake. | [optional]
 
 ### Return type
 
@@ -1299,7 +1414,7 @@ Name | Type | Description  | Notes
 updateInboxConversation($id, $update_inbox_conversation_request): \Crossly\Model\Inbox\UpdateInboxConversationResponse
 ```
 
-Mark read / change status / close conversation.
+Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null = unassign) or snooze it (snoozedUntil ISO, null = bring it back).
 
 ### Example
 
@@ -1339,6 +1454,63 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Inbox\UpdateInboxConversationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateInboxSetting()`
+
+```php
+updateInboxSetting($update_inbox_setting_request): \Crossly\Model\Inbox\GetInboxSettingResponse
+```
+
+Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InboxApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$update_inbox_setting_request = new \Crossly\Model\Inbox\UpdateInboxSettingRequest(); // \Crossly\Model\Inbox\UpdateInboxSettingRequest
+
+try {
+    $result = $apiInstance->updateInboxSetting($update_inbox_setting_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InboxApi->updateInboxSetting: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_inbox_setting_request** | **\Crossly\Model\Inbox\UpdateInboxSettingRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Inbox\GetInboxSettingResponse**
 
 ### Authorization
 

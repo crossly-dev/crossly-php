@@ -65,8 +65,8 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
         'expires_at' => '\DateTime',
         'status' => 'string',
         'note' => 'string',
-        'amount_cents' => 'float',
         'seller_user_id' => 'string',
+        'amount_cents' => 'float',
         'po_reference' => 'string',
         'decided_at' => '\DateTime',
         'decision_note' => 'string',
@@ -89,8 +89,8 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
         'expires_at' => 'date-time',
         'status' => null,
         'note' => null,
-        'amount_cents' => null,
         'seller_user_id' => null,
+        'amount_cents' => null,
         'po_reference' => null,
         'decided_at' => 'date-time',
         'decision_note' => null,
@@ -132,8 +132,8 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
         'expires_at' => 'expiresAt',
         'status' => 'status',
         'note' => 'note',
-        'amount_cents' => 'amountCents',
         'seller_user_id' => 'sellerUserId',
+        'amount_cents' => 'amountCents',
         'po_reference' => 'poReference',
         'decided_at' => 'decidedAt',
         'decision_note' => 'decisionNote',
@@ -154,8 +154,8 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
         'expires_at' => 'setExpiresAt',
         'status' => 'setStatus',
         'note' => 'setNote',
-        'amount_cents' => 'setAmountCents',
         'seller_user_id' => 'setSellerUserId',
+        'amount_cents' => 'setAmountCents',
         'po_reference' => 'setPoReference',
         'decided_at' => 'setDecidedAt',
         'decision_note' => 'setDecisionNote',
@@ -176,8 +176,8 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
         'expires_at' => 'getExpiresAt',
         'status' => 'getStatus',
         'note' => 'getNote',
-        'amount_cents' => 'getAmountCents',
         'seller_user_id' => 'getSellerUserId',
+        'amount_cents' => 'getAmountCents',
         'po_reference' => 'getPoReference',
         'decided_at' => 'getDecidedAt',
         'decision_note' => 'getDecisionNote',
@@ -249,8 +249,8 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
         $this->container['expires_at'] = $data['expires_at'] ?? null;
         $this->container['status'] = $data['status'] ?? null;
         $this->container['note'] = $data['note'] ?? null;
-        $this->container['amount_cents'] = $data['amount_cents'] ?? null;
         $this->container['seller_user_id'] = $data['seller_user_id'] ?? null;
+        $this->container['amount_cents'] = $data['amount_cents'] ?? null;
         $this->container['po_reference'] = $data['po_reference'] ?? null;
         $this->container['decided_at'] = $data['decided_at'] ?? null;
         $this->container['decision_note'] = $data['decision_note'] ?? null;
@@ -278,11 +278,11 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
         if ($this->container['status'] === null) {
             $invalidProperties[] = "'status' can't be null";
         }
-        if ($this->container['amount_cents'] === null) {
-            $invalidProperties[] = "'amount_cents' can't be null";
-        }
         if ($this->container['seller_user_id'] === null) {
             $invalidProperties[] = "'seller_user_id' can't be null";
+        }
+        if ($this->container['amount_cents'] === null) {
+            $invalidProperties[] = "'amount_cents' can't be null";
         }
         if ($this->container['requester_user_id'] === null) {
             $invalidProperties[] = "'requester_user_id' can't be null";
@@ -426,30 +426,6 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
     }
 
     /**
-     * Gets amount_cents
-     *
-     * @return float
-     */
-    public function getAmountCents()
-    {
-        return $this->container['amount_cents'];
-    }
-
-    /**
-     * Sets amount_cents
-     *
-     * @param float $amount_cents amount_cents
-     *
-     * @return self
-     */
-    public function setAmountCents($amount_cents)
-    {
-        $this->container['amount_cents'] = $amount_cents;
-
-        return $this;
-    }
-
-    /**
      * Gets seller_user_id
      *
      * @return string
@@ -469,6 +445,30 @@ class CreateBuyerCompanyApprovalResponseData implements ModelInterface, ArrayAcc
     public function setSellerUserId($seller_user_id)
     {
         $this->container['seller_user_id'] = $seller_user_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets amount_cents
+     *
+     * @return float
+     */
+    public function getAmountCents()
+    {
+        return $this->container['amount_cents'];
+    }
+
+    /**
+     * Sets amount_cents
+     *
+     * @param float $amount_cents amount_cents
+     *
+     * @return self
+     */
+    public function setAmountCents($amount_cents)
+    {
+        $this->container['amount_cents'] = $amount_cents;
 
         return $this;
     }

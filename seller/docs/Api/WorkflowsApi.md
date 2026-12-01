@@ -4,6 +4,7 @@ All URIs are relative to https://crossly.net/api.
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**createApprovalDecide()**](WorkflowsApi.md#createApprovalDecide) | **POST** /v1/approvals/{kind}/{id}/decide | Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
 [**createWorkflow()**](WorkflowsApi.md#createWorkflow) | **POST** /v1/workflows | Create a workflow: from blank ({ name, graph? }), from a template ({ from: \&quot;template\&quot;, templateId, setup?, activate? }) or from an export document ({ from: \&quot;import\&quot;, document }). New workflows start paused; activate one with POST /v1/workflows/{id}/activate. Returns the workflow and its validation issues.
 [**createWorkflowActivate()**](WorkflowsApi.md#createWorkflowActivate) | **POST** /v1/workflows/{id}/activate | Activate a workflow: its triggers start firing. A graph with blocking issues is refused (422, details.issues).
 [**createWorkflowApprovalDecide()**](WorkflowsApi.md#createWorkflowApprovalDecide) | **POST** /v1/workflow-approvals/{id}/decide | Approve or reject a pending flow.approval request: the waiting run resumes down the approved or rejected port. 409 when it was already decided (another device, Telegram, or the timeout).
@@ -11,6 +12,7 @@ Method | HTTP request | Description
 [**createWorkflowChainRunNow()**](WorkflowsApi.md#createWorkflowChainRunNow) | **POST** /v1/workflow-chains/{id}/run-now | Enqueue an ad-hoc run of a workflow chain.
 [**createWorkflowChainToggle()**](WorkflowsApi.md#createWorkflowChainToggle) | **POST** /v1/workflow-chains/{id}/toggle | Flip a workflow chain between active and inactive.
 [**createWorkflowDeactivate()**](WorkflowsApi.md#createWorkflowDeactivate) | **POST** /v1/workflows/{id}/deactivate | Pause a workflow: its triggers stop firing. Runs already started finish.
+[**createWorkflowDraftFromPrompt()**](WorkflowsApi.md#createWorkflowDraftFromPrompt) | **POST** /v1/workflows/draft-from-prompt | Draft a workflow from a plain-language description (\&quot;every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\&quot;), on the store&#39;s AI provider (Settings › Integrations, \&quot;Describe an automation\&quot;). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
 [**createWorkflowDuplicate()**](WorkflowsApi.md#createWorkflowDuplicate) | **POST** /v1/workflows/{id}/duplicate | Copy a workflow (graph, description, tags) into a new paused workflow.
 [**createWorkflowExpressionPreview()**](WorkflowsApi.md#createWorkflowExpressionPreview) | **POST** /v1/workflows/expressions/preview | Resolve one param value (\&quot;{{ $json.priceCents * 0.9 }}\&quot;) with the engine&#39;s evaluator against an item, the trigger item, earlier nodes&#39; items or a stored run. A bad expression is an answer (ok&#x3D;false with the message), not an HTTP error. Changes nothing.
 [**createWorkflowImport()**](WorkflowsApi.md#createWorkflowImport) | **POST** /v1/workflows/import | Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
@@ -29,9 +31,10 @@ Method | HTTP request | Description
 [**getWorkflow()**](WorkflowsApi.md#getWorkflow) | **GET** /v1/workflows/{id} | Get one workflow with its full graph and current version.
 [**getWorkflowCatalog()**](WorkflowsApi.md#getWorkflowCatalog) | **GET** /v1/workflows/catalog | Everything needed to build a workflow: every node type (params, ports, output fields, risk, platforms capability), which platforms each capability covers and which of those you have connected, the expression helpers and bindings ({{ $json.listingId }}…) and the condition operators. Read this before composing a graph rather than guessing node types or param keys.
 [**getWorkflowChain()**](WorkflowsApi.md#getWorkflowChain) | **GET** /v1/workflow-chains/{id} | Get one workflow chain with its steps.
-[**getWorkflowExport()**](WorkflowsApi.md#getWorkflowExport) | **GET** /v1/workflows/{id}/export | Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData&#x3D;true.
+[**getWorkflowExport()**](WorkflowsApi.md#getWorkflowExport) | **GET** /v1/workflows/{id}/export | Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData&#x3D;true. The document carries \&quot;$schema\&quot;: \&quot;https://crossly.net/schemas/workflow-v1.json\&quot; and downloads as &lt;name&gt;.crossly-workflow.json, so editors validate the saved file.
 [**getWorkflowRun()**](WorkflowsApi.md#getWorkflowRun) | **GET** /v1/workflow-runs/{runId} | One run: its summary, the graph version it ran, and every node execution (status, item counts per port, timing, errors). Item data per node: GET …/nodes/{nodeId}.
 [**getWorkflowRunNode()**](WorkflowsApi.md#getWorkflowRunNode) | **GET** /v1/workflow-runs/{runId}/nodes/{nodeId} | Every execution of one node in a run with its input and output items (each port keeps the first 50 items, 16 KB per item; truncated&#x3D;true when cut). Data older than the retention window, or not kept by settings.saveSuccessData&#x3D;false, is pruned: that execution has input/output null and pruned&#x3D;true, and when every execution is pruned the response is { data: null, meta: { pruned: true } } (never an empty list).
+[**listApprovals()**](WorkflowsApi.md#listApprovals) | **GET** /v1/approvals | Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a &#x60;kind&#x60;. Decide one with POST /v1/approvals/{kind}/{id}/decide.
 [**listWorkflowApprovals()**](WorkflowsApi.md#listWorkflowApprovals) | **GET** /v1/workflow-approvals | Approval requests from flow.approval nodes, newest first (pending only unless status says otherwise). Decide one with POST /v1/workflow-approvals/{id}/decide.
 [**listWorkflowChains()**](WorkflowsApi.md#listWorkflowChains) | **GET** /v1/workflow-chains | List workflow chains with their step graph.
 [**listWorkflowRuns()**](WorkflowsApi.md#listWorkflowRuns) | **GET** /v1/workflows/{id}/runs | Run history of one workflow, newest first, with per-node status and item counts.
@@ -43,6 +46,67 @@ Method | HTTP request | Description
 [**updateWorkflow()**](WorkflowsApi.md#updateWorkflow) | **PUT** /v1/workflows/{id} | Save a workflow. Pass the version you edited: a save over a newer version is 409 version_conflict (re-read and merge). Saving an active workflow validates it like activation does (422 with issues).
 [**updateWorkflowChain()**](WorkflowsApi.md#updateWorkflowChain) | **PUT** /v1/workflow-chains/{id} | Replace a workflow chain wholesale.
 
+
+## `createApprovalDecide()`
+
+```php
+createApprovalDecide($kind, $id, $create_approval_decide_request): \Crossly\Model\Approval\CreateApprovalDecideResponse
+```
+
+Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\WorkflowsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$kind = 'kind_example'; // string | The item kind from GET /v1/approvals.
+$id = 'id_example'; // string | The item id from GET /v1/approvals.
+$create_approval_decide_request = new \Crossly\Model\Approval\CreateApprovalDecideRequest(); // \Crossly\Model\Approval\CreateApprovalDecideRequest
+
+try {
+    $result = $apiInstance->createApprovalDecide($kind, $id, $create_approval_decide_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WorkflowsApi->createApprovalDecide: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **string**| The item kind from GET /v1/approvals. |
+ **id** | **string**| The item id from GET /v1/approvals. |
+ **create_approval_decide_request** | **\Crossly\Model\Approval\CreateApprovalDecideRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Approval\CreateApprovalDecideResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
 
 ## `createWorkflow()`
 
@@ -446,6 +510,63 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createWorkflowDraftFromPrompt()`
+
+```php
+createWorkflowDraftFromPrompt($create_workflow_draft_from_prompt_request): \Crossly\Model\Workflow\CreateWorkflowDraftFromPromptResponse
+```
+
+Draft a workflow from a plain-language description (\"every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\"), on the store's AI provider (Settings › Integrations, \"Describe an automation\"). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\WorkflowsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_workflow_draft_from_prompt_request = new \Crossly\Model\Workflow\CreateWorkflowDraftFromPromptRequest(); // \Crossly\Model\Workflow\CreateWorkflowDraftFromPromptRequest
+
+try {
+    $result = $apiInstance->createWorkflowDraftFromPrompt($create_workflow_draft_from_prompt_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WorkflowsApi->createWorkflowDraftFromPrompt: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_workflow_draft_from_prompt_request** | **\Crossly\Model\Workflow\CreateWorkflowDraftFromPromptRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Workflow\CreateWorkflowDraftFromPromptResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -857,7 +978,7 @@ Name | Type | Description  | Notes
 ## `createWorkflowSaleEnd()`
 
 ```php
-createWorkflowSaleEnd($sale_event_id): \Crossly\Model\Workflow\CreateWorkflowSaleEndResponse
+createWorkflowSaleEnd($sale_event_id): \Crossly\Model\Discount\CreateDiscountSaleEndResponse
 ```
 
 End a sale now. A sale that has not started is cancelled; a live one closes and every discounted price is put back now (reverted = how many listings were restored). 404 for a sale that is not yours.
@@ -897,7 +1018,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Workflow\CreateWorkflowSaleEndResponse**
+**\Crossly\Model\Discount\CreateDiscountSaleEndResponse**
 
 ### Authorization
 
@@ -1500,7 +1621,7 @@ Name | Type | Description  | Notes
 getWorkflowExport($id, $pinned_data): \Crossly\Model\Workflow\GetWorkflowExportResponse
 ```
 
-Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true.
+Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true. The document carries \"$schema\": \"https://crossly.net/schemas/workflow-v1.json\" and downloads as <name>.crossly-workflow.json, so editors validate the saved file.
 
 ### Example
 
@@ -1656,6 +1777,69 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Workflow\GetWorkflowRunNodeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `listApprovals()`
+
+```php
+listApprovals($kinds, $state, $page, $limit): \Crossly\Model\Approval\ListApprovalsResponse
+```
+
+Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a `kind`. Decide one with POST /v1/approvals/{kind}/{id}/decide.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\WorkflowsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$kinds = 'kinds_example'; // string | Comma-separated: workflow, reprice, detected_event. Default all.
+$state = 'pending'; // string | Waiting or decided.
+$page = 1; // int | 1-indexed page.
+$limit = 25; // int | Rows per page (1-100).
+
+try {
+    $result = $apiInstance->listApprovals($kinds, $state, $page, $limit);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WorkflowsApi->listApprovals: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kinds** | **string**| Comma-separated: workflow, reprice, detected_event. Default all. | [optional]
+ **state** | **string**| Waiting or decided. | [optional] [default to &#39;pending&#39;]
+ **page** | **int**| 1-indexed page. | [optional] [default to 1]
+ **limit** | **int**| Rows per page (1-100). | [optional] [default to 25]
+
+### Return type
+
+**\Crossly\Model\Approval\ListApprovalsResponse**
 
 ### Authorization
 
@@ -2099,7 +2283,7 @@ Name | Type | Description  | Notes
 ## `listWorkflows()`
 
 ```php
-listWorkflows($active, $tag, $trigger, $q, $legacy_ref): \Crossly\Model\Workflow\ListWorkflowsResponse
+listWorkflows($active, $tag, $trigger, $trigger_family, $q, $legacy_ref): \Crossly\Model\Workflow\ListWorkflowsResponse
 ```
 
 List workflows, newest change first. A workflow is a graph of nodes: one or more triggers, then actions, lookups and flow nodes (if, switch, wait, approval…). Each row carries its trigger and node types and a 7-day run sparkline, not the graph (GET /v1/workflows/{id} has it).
@@ -2124,11 +2308,12 @@ $apiInstance = new Crossly\Api\WorkflowsApi(
 $active = 'active_example'; // string | Only active (true) or paused (false) workflows.
 $tag = 'tag_example'; // string | Only workflows carrying this tag.
 $trigger = 'trigger_example'; // string | Only workflows started by this trigger node type, e.g. on.listing.sold.
+$trigger_family = 'trigger_family_example'; // string | Only workflows started by any trigger of this group: inbox = a buyer message or offer.
 $q = 'q_example'; // string | Name contains (case-insensitive).
 $legacy_ref = 'legacy_ref_example'; // string | The workflow an old automation became: rule:<id>, chain:<id> or sale_event:<id>.
 
 try {
-    $result = $apiInstance->listWorkflows($active, $tag, $trigger, $q, $legacy_ref);
+    $result = $apiInstance->listWorkflows($active, $tag, $trigger, $trigger_family, $q, $legacy_ref);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WorkflowsApi->listWorkflows: ', $e->getMessage(), PHP_EOL;
@@ -2142,6 +2327,7 @@ Name | Type | Description  | Notes
  **active** | **string**| Only active (true) or paused (false) workflows. | [optional]
  **tag** | **string**| Only workflows carrying this tag. | [optional]
  **trigger** | **string**| Only workflows started by this trigger node type, e.g. on.listing.sold. | [optional]
+ **trigger_family** | **string**| Only workflows started by any trigger of this group: inbox &#x3D; a buyer message or offer. | [optional]
  **q** | **string**| Name contains (case-insensitive). | [optional]
  **legacy_ref** | **string**| The workflow an old automation became: rule:&lt;id&gt;, chain:&lt;id&gt; or sale_event:&lt;id&gt;. | [optional]
 

@@ -11,7 +11,7 @@ Method | HTTP request | Description
 ## `createSaleBulkDelete()`
 
 ```php
-createSaleBulkDelete($create_listing_by_id_request): \Crossly\Model\Common\CreateSaleBulkDeleteResponse
+createSaleBulkDelete($create_sale_bulk_delete_request): \Crossly\Model\Common\CreateSaleBulkDeleteResponse
 ```
 
 Bulk soft-delete sales rows.
@@ -33,10 +33,10 @@ $apiInstance = new Crossly\Api\SalesApi(
     new GuzzleHttp\Client(),
     $config
 );
-$create_listing_by_id_request = new \Crossly\Model\Listing\CreateListingByIdRequest(); // \Crossly\Model\Listing\CreateListingByIdRequest
+$create_sale_bulk_delete_request = new \Crossly\Model\Common\CreateSaleBulkDeleteRequest(); // \Crossly\Model\Common\CreateSaleBulkDeleteRequest
 
 try {
-    $result = $apiInstance->createSaleBulkDelete($create_listing_by_id_request);
+    $result = $apiInstance->createSaleBulkDelete($create_sale_bulk_delete_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SalesApi->createSaleBulkDelete: ', $e->getMessage(), PHP_EOL;
@@ -47,7 +47,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **create_listing_by_id_request** | **\Crossly\Model\Listing\CreateListingByIdRequest**|  |
+ **create_sale_bulk_delete_request** | **\Crossly\Model\Common\CreateSaleBulkDeleteRequest**|  |
 
 ### Return type
 

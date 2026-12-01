@@ -7,18 +7,27 @@ Method | HTTP request | Description
 [**createAnalyticExperiment()**](AnalyticsApi.md#createAnalyticExperiment) | **POST** /v1/analytics/experiments | Start a listing experiment. split: 2-4 live platform listings observed over the same window; sequential: one platform listing, before vs after changeAt (optionally applying a new price).
 [**createAnalyticExperimentDeclare()**](AnalyticsApi.md#createAnalyticExperimentDeclare) | **POST** /v1/analytics/experiments/{id}/declare | Record the outcome: a winning arm, no difference, or inconclusive. Concludes the experiment.
 [**createAnalyticExperimentStop()**](AnalyticsApi.md#createAnalyticExperimentStop) | **POST** /v1/analytics/experiments/{id}/stop | Stop an experiment: no more data is counted after now.
+[**createAnalyticGoal()**](AnalyticsApi.md#createAnalyticGoal) | **POST** /v1/analytics/goals | Set a goal: metric (profit, revenue, units_sold, listings_created, sell_through), period (week, month, quarter, year) and targetValue in the metric unit (integer cents, a count, or a fraction 0-1 for sell_through).
 [**deleteAnalyticExperiment()**](AnalyticsApi.md#deleteAnalyticExperiment) | **DELETE** /v1/analytics/experiments/{id} | Delete an experiment. The listings are untouched.
+[**deleteAnalyticGoal()**](AnalyticsApi.md#deleteAnalyticGoal) | **DELETE** /v1/analytics/goals/{id} | Delete a goal.
+[**getAnalyticAutomation()**](AnalyticsApi.md#getAnalyticAutomation) | **GET** /v1/analytics/automation | Automation impact: runs, touches, attributed orders and net profit, offers accepted and cost per workflow.
+[**getAnalyticAutomationByWorkflowId()**](AnalyticsApi.md#getAnalyticAutomationByWorkflowId) | **GET** /v1/analytics/automation/{workflowId} | One workflow&#39;s automation impact with a daily series.
+[**getAnalyticBenchmark()**](AnalyticsApi.md#getAnalyticBenchmark) | **GET** /v1/analytics/benchmarks | How your sell-through (90 days), days to sell, take rate and average offer discount compare with similar sellers (same marketplace, top-level category and size band): your value, the cohort p25 / p50 / p75 and the share of the cohort you beat, overall, per marketplace and per category. A cohort under 20 sellers is hidden. Empty with sharing false when you opted out.
+[**getAnalyticBenchmarkSharing()**](AnalyticsApi.md#getAnalyticBenchmarkSharing) | **GET** /v1/analytics/benchmarks/sharing | Whether your numbers are shared, anonymously, in seller benchmarks (default on).
 [**getAnalyticBookkeeping()**](AnalyticsApi.md#getAnalyticBookkeeping) | **GET** /v1/analytics/bookkeeping | Monthly P&amp;L + per-platform breakdown for a calendar year.
 [**getAnalyticByPlatform()**](AnalyticsApi.md#getAnalyticByPlatform) | **GET** /v1/analytics/by-platform | Sales, net sales, fees and net profit by platform for the last N days.
 [**getAnalyticCompare()**](AnalyticsApi.md#getAnalyticCompare) | **GET** /v1/analytics/compare | Compare 2-4 of your listings: columns of price, quality, channels, views, favorites, offers and outcome, engagement curves, the fields that differ, and observational tests of favorite rate, view-to-offer rate and views per day.
 [**getAnalyticDashboard()**](AnalyticsApi.md#getAnalyticDashboard) | **GET** /v1/analytics/dashboard | Composite dashboard: KPIs + breakdowns + recent activity.
 [**getAnalyticExperiment()**](AnalyticsApi.md#getAnalyticExperiment) | **GET** /v1/analytics/experiments | Your listing A/B experiments, newest first, with status, days running and the current verdict.
 [**getAnalyticExperimentById()**](AnalyticsApi.md#getAnalyticExperimentById) | **GET** /v1/analytics/experiments/{id} | One experiment: arms with their windows, exposure and rates, the primary-metric test per arm against A, guardrail tests, the daily series and what to do next.
+[**getAnalyticGoal()**](AnalyticsApi.md#getAnalyticGoal) | **GET** /v1/analytics/goals | Your store&#39;s goals: a target for net profit, net sales, units sold, listings or sell-through per week, month, quarter or year.
+[**getAnalyticGoalProgress()**](AnalyticsApi.md#getAnalyticGoalProgress) | **GET** /v1/analytics/goals/progress | Each active goal this period: actual to date, where you should be by now (straight line and by your usual day-of-week pattern), the projection and ahead / on_pace / behind / achieved.
 [**getAnalyticInventory()**](AnalyticsApi.md#getAnalyticInventory) | **GET** /v1/analytics/inventory | Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
 [**getAnalyticItem()**](AnalyticsApi.md#getAnalyticItem) | **GET** /v1/analytics/items | Per-item P&amp;L for sold inventory.
 [**getAnalyticItemByListingId()**](AnalyticsApi.md#getAnalyticItemByListingId) | **GET** /v1/analytics/items/{listingId} | One listing in depth: channels with views, favorites and offers, the merged timeline, engagement series, price history, comps, money waterfall, days on market, offers, messages, experiments and suggestions.
 [**getAnalyticMarketplace()**](AnalyticsApi.md#getAnalyticMarketplace) | **GET** /v1/analytics/marketplaces | Every marketplace side by side: net sales and profit, units, ASP, take rate, margin, shipping subsidy, days to sell, sell-through, cancel and return rates, offers and engagement; with vs&#x3D;2-3 platforms, a head-to-head over listings live on all of them.
 [**getAnalyticMarketplaceByPlatform()**](AnalyticsApi.md#getAnalyticMarketplaceByPlatform) | **GET** /v1/analytics/marketplaces/{platform} | One marketplace in depth: its row, the money series, fee breakdown, days-to-sell and price-realization histograms, categories, top items, at-risk listings, a day-by-hour sales heatmap and offer stats.
+[**getAnalyticOffer()**](AnalyticsApi.md#getAnalyticOffer) | **GET** /v1/analytics/offers | Offers analytics: offers received and sent, accept rate, average offer vs ask, conversion to a sale, sales and net profit from offers and the discount given, with a series, a split by marketplace, by who answered (you, a workflow, a rule, a detected-event policy, the marketplace) and by discount band, and the band that earns the most per offer.
 [**getAnalyticOverview()**](AnalyticsApi.md#getAnalyticOverview) | **GET** /v1/analytics/overview | KPIs with deltas (net sales, net profit, units, ASP, margin, sell-through, median days to sell, active listings, take rate), the trend series, by-marketplace split, top categories, brands and items, sell-through cohort, data health and insights.
 [**getAnalyticPerformance()**](AnalyticsApi.md#getAnalyticPerformance) | **GET** /v1/analytics/performance | Per-listing performance: channels, views, favorites, offers and conversations in the period, units sold, net sales and profit, margin, days to sell and a 0-100 health score, paged and sortable.
 [**getAnalyticProgram()**](AnalyticsApi.md#getAnalyticProgram) | **GET** /v1/analytics/programs/{program} | One program&#39;s report over a date range (default the last 30 days, at most 366): KPIs, a daily trend and a breakdown table. Money in integer cents.
@@ -28,13 +37,15 @@ Method | HTTP request | Description
 [**getAnalyticTimesery()**](AnalyticsApi.md#getAnalyticTimesery) | **GET** /v1/analytics/timeseries | Sales and net sales over the last N days, zero-filled, one row per calendar day.
 [**getAnalyticToday()**](AnalyticsApi.md#getAnalyticToday) | **GET** /v1/analytics/today | Today&#39;s checklist + 14-day activity streak.
 [**listInsightByPlatform()**](AnalyticsApi.md#listInsightByPlatform) | **GET** /v1/insights/by-platform | Platform velocity + margin insight (90-day window): units, net sales, median days to sell, ASP and net after the real marketplace fees.
+[**updateAnalyticBenchmarkSharing()**](AnalyticsApi.md#updateAnalyticBenchmarkSharing) | **PUT** /v1/analytics/benchmarks/sharing | Turn sharing your numbers in the anonymous seller benchmarks on or off. Off: your numbers leave every cohort and you see no benchmarks.
 [**updateAnalyticExperiment()**](AnalyticsApi.md#updateAnalyticExperiment) | **PATCH** /v1/analytics/experiments/{id} | Rename an experiment or change its hypothesis, notes or planned end.
+[**updateAnalyticGoal()**](AnalyticsApi.md#updateAnalyticGoal) | **PATCH** /v1/analytics/goals/{id} | Change a goal’s target or start date, pause it (active false) or resume it.
 
 
 ## `createAnalyticExperiment()`
 
 ```php
-createAnalyticExperiment(): \Crossly\Model\Common\AnalyticExperimentResponse
+createAnalyticExperiment($create_analytic_experiment_request): \Crossly\Model\Common\AnalyticExperimentResponse
 ```
 
 Start a listing experiment. split: 2-4 live platform listings observed over the same window; sequential: one platform listing, before vs after changeAt (optionally applying a new price).
@@ -56,9 +67,10 @@ $apiInstance = new Crossly\Api\AnalyticsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$create_analytic_experiment_request = new \Crossly\Model\Analytic\CreateAnalyticExperimentRequest(); // \Crossly\Model\Analytic\CreateAnalyticExperimentRequest
 
 try {
-    $result = $apiInstance->createAnalyticExperiment();
+    $result = $apiInstance->createAnalyticExperiment($create_analytic_experiment_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AnalyticsApi->createAnalyticExperiment: ', $e->getMessage(), PHP_EOL;
@@ -67,7 +79,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_analytic_experiment_request** | **\Crossly\Model\Analytic\CreateAnalyticExperimentRequest**|  |
 
 ### Return type
 
@@ -79,7 +93,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -88,7 +102,7 @@ This endpoint does not need any parameter.
 ## `createAnalyticExperimentDeclare()`
 
 ```php
-createAnalyticExperimentDeclare($id): \Crossly\Model\Common\AnalyticExperimentResponse
+createAnalyticExperimentDeclare($id, $create_analytic_experiment_declare_request): \Crossly\Model\Common\AnalyticExperimentResponse
 ```
 
 Record the outcome: a winning arm, no difference, or inconclusive. Concludes the experiment.
@@ -111,9 +125,10 @@ $apiInstance = new Crossly\Api\AnalyticsApi(
     $config
 );
 $id = 'id_example'; // string | The experiment id (a uuid; any other id is a 404).
+$create_analytic_experiment_declare_request = new \Crossly\Model\Analytic\CreateAnalyticExperimentDeclareRequest(); // \Crossly\Model\Analytic\CreateAnalyticExperimentDeclareRequest
 
 try {
-    $result = $apiInstance->createAnalyticExperimentDeclare($id);
+    $result = $apiInstance->createAnalyticExperimentDeclare($id, $create_analytic_experiment_declare_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AnalyticsApi->createAnalyticExperimentDeclare: ', $e->getMessage(), PHP_EOL;
@@ -125,6 +140,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**| The experiment id (a uuid; any other id is a 404). |
+ **create_analytic_experiment_declare_request** | **\Crossly\Model\Analytic\CreateAnalyticExperimentDeclareRequest**|  |
 
 ### Return type
 
@@ -136,7 +152,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
@@ -199,10 +215,64 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `createAnalyticGoal()`
+
+```php
+createAnalyticGoal(): \Crossly\Model\Analytic\CreateAnalyticGoalResponse
+```
+
+Set a goal: metric (profit, revenue, units_sold, listings_created, sell_through), period (week, month, quarter, year) and targetValue in the metric unit (integer cents, a count, or a fraction 0-1 for sell_through).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AnalyticsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->createAnalyticGoal();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AnalyticsApi->createAnalyticGoal: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Analytic\CreateAnalyticGoalResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `deleteAnalyticExperiment()`
 
 ```php
-deleteAnalyticExperiment($id): \Crossly\Model\Common\DeleteStoryResponse
+deleteAnalyticExperiment($id): \Crossly\Model\Story\DeleteStoryResponse
 ```
 
 Delete an experiment. The listings are untouched.
@@ -242,7 +312,283 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Common\DeleteStoryResponse**
+**\Crossly\Model\Story\DeleteStoryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `deleteAnalyticGoal()`
+
+```php
+deleteAnalyticGoal($id): \Crossly\Model\Story\DeleteStoryResponse
+```
+
+Delete a goal.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AnalyticsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | The goal id (a uuid; any other id is a 404).
+
+try {
+    $result = $apiInstance->deleteAnalyticGoal($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AnalyticsApi->deleteAnalyticGoal: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**| The goal id (a uuid; any other id is a 404). |
+
+### Return type
+
+**\Crossly\Model\Story\DeleteStoryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getAnalyticAutomation()`
+
+```php
+getAnalyticAutomation(): \Crossly\Model\Analytic\GetAnalyticAutomationResponse
+```
+
+Automation impact: runs, touches, attributed orders and net profit, offers accepted and cost per workflow.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AnalyticsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getAnalyticAutomation();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AnalyticsApi->getAnalyticAutomation: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Analytic\GetAnalyticAutomationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getAnalyticAutomationByWorkflowId()`
+
+```php
+getAnalyticAutomationByWorkflowId($workflow_id): \Crossly\Model\Analytic\GetAnalyticAutomationByWorkflowIdResponse
+```
+
+One workflow's automation impact with a daily series.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AnalyticsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$workflow_id = 'workflow_id_example'; // string
+
+try {
+    $result = $apiInstance->getAnalyticAutomationByWorkflowId($workflow_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AnalyticsApi->getAnalyticAutomationByWorkflowId: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **workflow_id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Analytic\GetAnalyticAutomationByWorkflowIdResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getAnalyticBenchmark()`
+
+```php
+getAnalyticBenchmark(): \Crossly\Model\Analytic\GetAnalyticBenchmarkResponse
+```
+
+How your sell-through (90 days), days to sell, take rate and average offer discount compare with similar sellers (same marketplace, top-level category and size band): your value, the cohort p25 / p50 / p75 and the share of the cohort you beat, overall, per marketplace and per category. A cohort under 20 sellers is hidden. Empty with sharing false when you opted out.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AnalyticsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getAnalyticBenchmark();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AnalyticsApi->getAnalyticBenchmark: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Analytic\GetAnalyticBenchmarkResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getAnalyticBenchmarkSharing()`
+
+```php
+getAnalyticBenchmarkSharing(): \Crossly\Model\Analytic\GetAnalyticBenchmarkSharingResponse
+```
+
+Whether your numbers are shared, anonymously, in seller benchmarks (default on).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AnalyticsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getAnalyticBenchmarkSharing();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AnalyticsApi->getAnalyticBenchmarkSharing: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Analytic\GetAnalyticBenchmarkSharingResponse**
 
 ### Authorization
 
@@ -605,6 +951,120 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Analytic\GetAnalyticExperimentByIdResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getAnalyticGoal()`
+
+```php
+getAnalyticGoal($scope): \Crossly\Model\Analytic\GetAnalyticGoalResponse
+```
+
+Your store's goals: a target for net profit, net sales, units sold, listings or sell-through per week, month, quarter or year.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AnalyticsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$scope = 'scope_example'; // string | 'store' (default): the store X-Storefront-Id names, else your default store. 'all': every store's goals, each naming its store in storefrontId (the account owner or an admin teammate only).
+
+try {
+    $result = $apiInstance->getAnalyticGoal($scope);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AnalyticsApi->getAnalyticGoal: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **string**| &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only). | [optional]
+
+### Return type
+
+**\Crossly\Model\Analytic\GetAnalyticGoalResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getAnalyticGoalProgress()`
+
+```php
+getAnalyticGoalProgress($scope): \Crossly\Model\Analytic\GetAnalyticGoalProgressResponse
+```
+
+Each active goal this period: actual to date, where you should be by now (straight line and by your usual day-of-week pattern), the projection and ahead / on_pace / behind / achieved.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AnalyticsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$scope = 'scope_example'; // string | 'store' (default): the store X-Storefront-Id names, else your default store. 'all': every store's goals, each naming its store in storefrontId (the account owner or an admin teammate only).
+
+try {
+    $result = $apiInstance->getAnalyticGoalProgress($scope);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AnalyticsApi->getAnalyticGoalProgress: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **scope** | **string**| &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only). | [optional]
+
+### Return type
+
+**\Crossly\Model\Analytic\GetAnalyticGoalProgressResponse**
 
 ### Authorization
 
@@ -983,6 +1443,85 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `getAnalyticOffer()`
+
+```php
+getAnalyticOffer($range, $from, $to, $compare, $cmp_from, $cmp_to, $labels, $platforms, $category, $brand, $tz, $platform): \Crossly\Model\Analytic\GetAnalyticOfferResponse
+```
+
+Offers analytics: offers received and sent, accept rate, average offer vs ask, conversion to a sale, sales and net profit from offers and the discount given, with a series, a split by marketplace, by who answered (you, a workflow, a rule, a detected-event policy, the marketplace) and by discount band, and the band that earns the most per offer.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AnalyticsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$range = 'range_example'; // string | Reporting window. Default 30d. custom needs from and to.
+$from = 'from_example'; // string | YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+$to = 'to_example'; // string | YYYY-MM-DD, inclusive, in tz. Only with range=custom.
+$compare = 'compare_example'; // string | Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
+$cmp_from = 'cmp_from_example'; // string | YYYY-MM-DD. Only with compare=custom.
+$cmp_to = 'cmp_to_example'; // string | YYYY-MM-DD. Only with compare=custom.
+$labels = 'labels_example'; // string | Comma-separated inventory labels (any of them).
+$platforms = 'platforms_example'; // string | Comma-separated platform ids.
+$category = 'category_example'; // string | Canonical main-category key.
+$brand = 'brand_example'; // string | Brand name.
+$tz = 'tz_example'; // string | IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
+$platform = 'platform_example'; // string | Only this marketplace (a platform id, e.g. ebay, poshmark).
+
+try {
+    $result = $apiInstance->getAnalyticOffer($range, $from, $to, $compare, $cmp_from, $cmp_to, $labels, $platforms, $category, $brand, $tz, $platform);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AnalyticsApi->getAnalyticOffer: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **range** | **string**| Reporting window. Default 30d. custom needs from and to. | [optional]
+ **from** | **string**| YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. | [optional]
+ **to** | **string**| YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. | [optional]
+ **compare** | **string**| Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). | [optional]
+ **cmp_from** | **string**| YYYY-MM-DD. Only with compare&#x3D;custom. | [optional]
+ **cmp_to** | **string**| YYYY-MM-DD. Only with compare&#x3D;custom. | [optional]
+ **labels** | **string**| Comma-separated inventory labels (any of them). | [optional]
+ **platforms** | **string**| Comma-separated platform ids. | [optional]
+ **category** | **string**| Canonical main-category key. | [optional]
+ **brand** | **string**| Brand name. | [optional]
+ **tz** | **string**| IANA time zone for day boundaries. Default UTC. An invalid name is a 400. | [optional]
+ **platform** | **string**| Only this marketplace (a platform id, e.g. ebay, poshmark). | [optional]
+
+### Return type
+
+**\Crossly\Model\Analytic\GetAnalyticOfferResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `getAnalyticOverview()`
 
 ```php
@@ -1252,7 +1791,7 @@ $platforms = 'platforms_example'; // string | Comma-separated platform ids.
 $category = 'category_example'; // string | Canonical main-category key.
 $brand = 'brand_example'; // string | Brand name.
 $tz = 'tz_example'; // string | IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
-$dim = 'dim_example'; // string | category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it; department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+).
+$dim = 'dim_example'; // string | category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+); label = inventory label and tag = listing or item tag (a sale counts under each one it carries); buyer_region = where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through).
 $sort = 'sort_example'; // string | Default netSales.
 $dir = 'dir_example'; // string | Default desc.
 $min_n = 56; // int | Minimum sample for a row to count as a winner or loser. Default 3.
@@ -1281,7 +1820,7 @@ Name | Type | Description  | Notes
  **category** | **string**| Canonical main-category key. | [optional]
  **brand** | **string**| Brand name. | [optional]
  **tz** | **string**| IANA time zone for day boundaries. Default UTC. An invalid name is a 400. | [optional]
- **dim** | **string**| category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). | [optional]
+ **dim** | **string**| category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through). | [optional]
  **sort** | **string**| Default netSales. | [optional]
  **dir** | **string**| Default desc. | [optional]
  **min_n** | **int**| Minimum sample for a row to count as a winner or loser. Default 3. | [optional]
@@ -1328,7 +1867,7 @@ $apiInstance = new Crossly\Api\AnalyticsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$dim = 'dim_example'; // string | One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand. category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it; department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+).
+$dim = 'dim_example'; // string | One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand, label, tag, buyer_region. category = main category; subcategory = main > sub; brand; condition; size; source = where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand = ask in <$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand = days live at sale or now (<7, 7-30, 30-90, 90+); label = inventory label and tag = listing or item tag (a sale counts under each one it carries); buyer_region = where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through).
 $key = 'key_example'; // string | The segment key from a segments row (URL-encoded). A key with no data in scope is a 404.
 $range = 'range_example'; // string | Reporting window. Default 30d. custom needs from and to.
 $from = 'from_example'; // string | YYYY-MM-DD, inclusive, in tz. Only with range=custom.
@@ -1354,7 +1893,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **dim** | **string**| One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). |
+ **dim** | **string**| One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand, label, tag, buyer_region. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through). |
  **key** | **string**| The segment key from a segments row (URL-encoded). A key with no data in scope is a 404. |
  **range** | **string**| Reporting window. Default 30d. custom needs from and to. | [optional]
  **from** | **string**| YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. | [optional]
@@ -1613,10 +2152,67 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `updateAnalyticBenchmarkSharing()`
+
+```php
+updateAnalyticBenchmarkSharing($update_analytic_benchmark_sharing_request): \Crossly\Model\Analytic\GetAnalyticBenchmarkSharingResponse
+```
+
+Turn sharing your numbers in the anonymous seller benchmarks on or off. Off: your numbers leave every cohort and you see no benchmarks.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AnalyticsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$update_analytic_benchmark_sharing_request = new \Crossly\Model\Analytic\UpdateAnalyticBenchmarkSharingRequest(); // \Crossly\Model\Analytic\UpdateAnalyticBenchmarkSharingRequest
+
+try {
+    $result = $apiInstance->updateAnalyticBenchmarkSharing($update_analytic_benchmark_sharing_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AnalyticsApi->updateAnalyticBenchmarkSharing: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_analytic_benchmark_sharing_request** | **\Crossly\Model\Analytic\UpdateAnalyticBenchmarkSharingRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Analytic\GetAnalyticBenchmarkSharingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `updateAnalyticExperiment()`
 
 ```php
-updateAnalyticExperiment($id): \Crossly\Model\Common\AnalyticExperimentResponse
+updateAnalyticExperiment($id, $update_analytic_experiment_request): \Crossly\Model\Common\AnalyticExperimentResponse
 ```
 
 Rename an experiment or change its hypothesis, notes or planned end.
@@ -1639,9 +2235,10 @@ $apiInstance = new Crossly\Api\AnalyticsApi(
     $config
 );
 $id = 'id_example'; // string | The experiment id (a uuid; any other id is a 404).
+$update_analytic_experiment_request = new \Crossly\Model\Analytic\UpdateAnalyticExperimentRequest(); // \Crossly\Model\Analytic\UpdateAnalyticExperimentRequest
 
 try {
-    $result = $apiInstance->updateAnalyticExperiment($id);
+    $result = $apiInstance->updateAnalyticExperiment($id, $update_analytic_experiment_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling AnalyticsApi->updateAnalyticExperiment: ', $e->getMessage(), PHP_EOL;
@@ -1653,10 +2250,68 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**| The experiment id (a uuid; any other id is a 404). |
+ **update_analytic_experiment_request** | **\Crossly\Model\Analytic\UpdateAnalyticExperimentRequest**|  |
 
 ### Return type
 
 **\Crossly\Model\Common\AnalyticExperimentResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateAnalyticGoal()`
+
+```php
+updateAnalyticGoal($id): \Crossly\Model\Analytic\CreateAnalyticGoalResponse
+```
+
+Change a goal’s target or start date, pause it (active false) or resume it.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\AnalyticsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | The goal id (a uuid; any other id is a 404).
+
+try {
+    $result = $apiInstance->updateAnalyticGoal($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AnalyticsApi->updateAnalyticGoal: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**| The goal id (a uuid; any other id is a 404). |
+
+### Return type
+
+**\Crossly\Model\Analytic\CreateAnalyticGoalResponse**
 
 ### Authorization
 

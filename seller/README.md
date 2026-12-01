@@ -1,6 +1,6 @@
 # OpenAPIClient-php
 
-The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
 
 
 ## Installation & Usage
@@ -95,6 +95,7 @@ Class | Method | HTTP request | Description
 *AIApi* | [**deleteAiKey**](docs/Api/AIApi.md#deleteaikey) | **DELETE** /v1/ai/key | Remove the store&#39;s BYO-key for a provider.
 *AIApi* | [**deleteAiKeyById**](docs/Api/AIApi.md#deleteaikeybyid) | **DELETE** /v1/ai/keys/{id} | Disconnect an AI provider key.
 *AIApi* | [**getAiKey**](docs/Api/AIApi.md#getaikey) | **GET** /v1/ai/keys | The store&#39;s AI provider keys with their scopes and priority (never the key).
+*AIApi* | [**getAiKeyResolution**](docs/Api/AIApi.md#getaikeyresolution) | **GET** /v1/ai/keys/resolution | Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
 *AIApi* | [**getAiProvider**](docs/Api/AIApi.md#getaiprovider) | **GET** /v1/ai/providers | Static catalog of supported AI providers.
 *AIApi* | [**getAiRouting**](docs/Api/AIApi.md#getairouting) | **GET** /v1/ai/routing | Which AI provider serves each feature of the store, in order, and whether it is on.
 *AIApi* | [**getAiStatus**](docs/Api/AIApi.md#getaistatus) | **GET** /v1/ai/status | BYO-key state for the calling user.
@@ -121,12 +122,14 @@ Class | Method | HTTP request | Description
 *AccountApi* | [**listAuthSessions**](docs/Api/AccountApi.md#listauthsessions) | **GET** /v1/auth/sessions | List, search and filter your sign-in sessions.
 *AccountApi* | [**listConnectedApps**](docs/Api/AccountApi.md#listconnectedapps) | **GET** /v1/connected-apps | List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
 *AccountApi* | [**updateAccountNotificationPreference**](docs/Api/AccountApi.md#updateaccountnotificationpreference) | **PUT** /v1/account/notification-preferences | Turn notifications on or off per event and channel (email, push, in-app).
+*AccountApi* | [**updateAccountNotificationPreference2**](docs/Api/AccountApi.md#updateaccountnotificationpreference2) | **PATCH** /v1/account/notification-preferences | Set quiet hours and the daily or weekly digest, for you or for one store you work in.
 *AccountsApi* | [**createAccount**](docs/Api/AccountsApi.md#createaccount) | **POST** /v1/accounts | Connect a new platform account (kicks off OAuth or extension handshake).
 *AccountsApi* | [**createConnectionCardnexusApiKey**](docs/Api/AccountsApi.md#createconnectioncardnexusapikey) | **POST** /v1/connections/cardnexus/api-key | Connect CardNexus with a personal API key (validated live before it is stored).
 *AccountsApi* | [**createConnectionEmailCheck**](docs/Api/AccountsApi.md#createconnectionemailcheck) | **POST** /v1/connections/email/{id}/check | Check an email connection now: sign in to it live (IMAP login, or a working Gmail / Outlook token) and, when that works and it is not paused, scan it straight away. data.ok false carries a plain reason.
 *AccountsApi* | [**createConnectionEmailImap**](docs/Api/AccountsApi.md#createconnectionemailimap) | **POST** /v1/connections/email/imap | Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null &#x3D; all).
 *AccountsApi* | [**createConnectionEmailImapTest**](docs/Api/AccountsApi.md#createconnectionemailimaptest) | **POST** /v1/connections/email/imap/test | Check IMAP credentials without saving them. A failure is a 400 with a plain reason.
 *AccountsApi* | [**createConnectionLightspeedXToken**](docs/Api/AccountsApi.md#createconnectionlightspeedxtoken) | **POST** /v1/connections/lightspeed_x/token | Connect Lightspeed X-Series with a personal token (Setup → Personal tokens, Plus plan) and the store prefix.
+*AccountsApi* | [**createConnectionSettingAction**](docs/Api/AccountsApi.md#createconnectionsettingaction) | **POST** /v1/connections/{accountId}/settings/{panelId}/actions/{actionId} | Run a settings panel&#39;s action (sync_business_policies: import the eBay account&#39;s business policies as Crossly policies).
 *AccountsApi* | [**createConnectionStoreAttach**](docs/Api/AccountsApi.md#createconnectionstoreattach) | **POST** /v1/connections/stores/attach | Let this store (X-Storefront-Id) use one of your marketplace accounts.
 *AccountsApi* | [**createConnectionStoreCopy**](docs/Api/AccountsApi.md#createconnectionstorecopy) | **POST** /v1/connections/stores/copy | Let several of your stores use a marketplace account at once.
 *AccountsApi* | [**createConnectionStoreDetach**](docs/Api/AccountsApi.md#createconnectionstoredetach) | **POST** /v1/connections/stores/detach | Stop this store using a marketplace account. The account stays connected for your other stores.
@@ -143,12 +146,14 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**getConnectionEmail**](docs/Api/AccountsApi.md#getconnectionemail) | **GET** /v1/connections/email/{id} | One email connection: health, last scan, the marketplaces it watches and its 7-day counts.
 *AccountsApi* | [**getConnectionExtensionOnline**](docs/Api/AccountsApi.md#getconnectionextensiononline) | **GET** /v1/connections/extension-online | Check if the browser extension is online.
 *AccountsApi* | [**getConnectionPolicyManagementOption**](docs/Api/AccountsApi.md#getconnectionpolicymanagementoption) | **GET** /v1/connections/policy-management/{connectionId}/options/{source} | List the live options a marketplace policy field offers (e.g. Allegro delivery methods).
+*AccountsApi* | [**getConnectionSetting**](docs/Api/AccountsApi.md#getconnectionsetting) | **GET** /v1/connections/{accountId}/settings/{panelId} | One of a marketplace account&#39;s settings panels: every field&#39;s saved value, else its default.
 *AccountsApi* | [**getConnectionStore**](docs/Api/AccountsApi.md#getconnectionstore) | **GET** /v1/connections/stores | Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
 *AccountsApi* | [**getOauthInit**](docs/Api/AccountsApi.md#getoauthinit) | **GET** /v1/oauth/{platform}/init | Return the OAuth authorize URL for an API-track platform.
 *AccountsApi* | [**getPlatformLimit**](docs/Api/AccountsApi.md#getplatformlimit) | **GET** /v1/platforms/limits | eBay free-tier + Etsy fees aggregate.
 *AccountsApi* | [**listAccounts**](docs/Api/AccountsApi.md#listaccounts) | **GET** /v1/accounts | List your connected platform accounts.
 *AccountsApi* | [**listConnectionEmail**](docs/Api/AccountsApi.md#listconnectionemail) | **GET** /v1/connections/email | List email connections (mailboxes Crossly reads marketplace email from).
 *AccountsApi* | [**listConnectionEmailEmails**](docs/Api/AccountsApi.md#listconnectionemailemails) | **GET** /v1/connections/email/{id}/emails | An email connection&#39;s inbox: the marketplace emails Crossly picked up from it and what it did with each, newest first. Filter by platform, type, matched/unmatched and date; page with next_cursor.
+*AccountsApi* | [**listConnectionHealth**](docs/Api/AccountsApi.md#listconnectionhealth) | **GET** /v1/connections/health | Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
 *AccountsApi* | [**listConnectionOwnApps**](docs/Api/AccountsApi.md#listconnectionownapps) | **GET** /v1/connections/own-apps | List the marketplaces you can connect with your own developer app, and what you&#39;ve saved.
 *AccountsApi* | [**listConnectionPolicyManagement**](docs/Api/AccountsApi.md#listconnectionpolicymanagement) | **GET** /v1/connections/policy-management | List eBay and Etsy accounts with whether Crossly manages their policies.
 *AccountsApi* | [**listConnections**](docs/Api/AccountsApi.md#listconnections) | **GET** /v1/connections | List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it.
@@ -158,10 +163,11 @@ Class | Method | HTTP request | Description
 *AccountsApi* | [**updateConnectionEmailImap**](docs/Api/AccountsApi.md#updateconnectionemailimap) | **PATCH** /v1/connections/email/imap/{id} | Change an email connection: label, watchedPlatforms (null &#x3D; every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
 *AccountsApi* | [**updateConnectionOwnApp**](docs/Api/AccountsApi.md#updateconnectionownapp) | **PUT** /v1/connections/own-apps/{platform} | Save your own developer app for a marketplace (client id, secret and any required parameters).
 *AccountsApi* | [**updateConnectionPolicyManagement**](docs/Api/AccountsApi.md#updateconnectionpolicymanagement) | **PUT** /v1/connections/policy-management/{connectionId} | Turn Crossly policy management on or off for one eBay or Etsy account.
+*AccountsApi* | [**updateConnectionSetting**](docs/Api/AccountsApi.md#updateconnectionsetting) | **PATCH** /v1/connections/{accountId}/settings/{panelId} | Change some fields of a marketplace account&#39;s settings panel (null puts a field back to its default).
 *AccountsApi* | [**updatePlatformPreference**](docs/Api/AccountsApi.md#updateplatformpreference) | **PATCH** /v1/platforms/{platform}/preferences | Update per-platform connection preferences.
 *ActivityApi* | [**createActionLogExport**](docs/Api/ActivityApi.md#createactionlogexport) | **POST** /v1/action-log/exports | Queue an export of the Activity Log: every event (csv, ndjson, pdf) or a summary report (pdf, ndjson). Poll GET /api/v1/action-log/exports/{exportId}, then download it. Exports never contain IP addresses.
 *ActivityApi* | [**createActionLogSearchTranslate**](docs/Api/ActivityApi.md#createactionlogsearchtranslate) | **POST** /v1/action-log/search/translate | Turn a question in words (\&quot;failed delists on Mercari last week\&quot;) into an Activity Log search: pass the returned &#x60;q&#x60; to GET /api/v1/action-log (or the histogram and csv/ndjson exports). Nothing is run. A 404 with details.code &#x60;not_enabled&#x60; means natural-language search is off for this account.
-*ActivityApi* | [**createDetectedEventEventConfirm**](docs/Api/ActivityApi.md#createdetectedeventeventconfirm) | **POST** /v1/detected-events/events/{id}/confirm | Answer an open ask (canConfirm true): optionally which item it is (itemId, one of the match candidates) and which actions to run instead of the ask&#39;s preselected ones. Returns the event. 409 ask_not_open when the event is not waiting.
+*ActivityApi* | [**createDetectedEventEventConfirm**](docs/Api/ActivityApi.md#createdetectedeventeventconfirm) | **POST** /v1/detected-events/events/{id}/confirm | Answer an open ask (canConfirm true): optionally which item it is (itemId, one of the match candidates) and which actions to run instead of the ask&#39;s preselected ones. Returns the event. 409 ask_not_open when the event is not waiting. A legacy review decision from before the rules update (History, legacy: true) confirms here too: it runs what its setting would have done, once (item and actions are ignored).
 *ActivityApi* | [**createDetectedEventEventDismiss**](docs/Api/ActivityApi.md#createdetectedeventeventdismiss) | **POST** /v1/detected-events/events/{id}/dismiss | Close an open ask without acting (status dismissed): nothing runs and nothing is recorded for the event. reason is kept with it. Returns the event. 409 ask_not_open when the event is not waiting.
 *ActivityApi* | [**createDetectedEventEventReject**](docs/Api/ActivityApi.md#createdetectedeventeventreject) | **POST** /v1/detected-events/events/{id}/reject | \&quot;Not this item\&quot;: drop the suggested match of an open ask (itemId: just that candidate; omitted: every candidate). The ask stays open with the remaining candidates, or asks which item it is. Returns the event.
 *ActivityApi* | [**createDetectedEventEventUndo**](docs/Api/ActivityApi.md#createdetectedeventeventundo) | **POST** /v1/detected-events/events/{id}/undo | Undo what Crossly did for an event (canUndo true): every executed action&#39;s stored inverse runs, newest first (restore stock, relist, unlink…). Returns the event. 409 nothing_to_undo when nothing is reversible.
@@ -176,7 +182,7 @@ Class | Method | HTTP request | Description
 *ActivityApi* | [**createEmailEventConfirm**](docs/Api/ActivityApi.md#createemaileventconfirm) | **POST** /v1/email-events/{id}/confirm | Confirm an email-detected event: re-run it as certain (a possible sale records the sale and delists the item elsewhere). When several listings could be meant, pass platformListingDbId to choose one.
 *ActivityApi* | [**createEmailEventDismiss**](docs/Api/ActivityApi.md#createemaileventdismiss) | **POST** /v1/email-events/{id}/dismiss | Dismiss an email-detected event (\&quot;not a sale\&quot;): closes the card without acting.
 *ActivityApi* | [**createEmailEventReprocess**](docs/Api/ActivityApi.md#createemaileventreprocess) | **POST** /v1/email-events/{id}/reprocess | Re-process a marketplace email with the current templates (one Crossly did not recognise, could not finish, or ignored). Refused (409) for an email that already changed something, or once its 30-day copy is gone.
-*ActivityApi* | [**createEventPolicyDecisionConfirm**](docs/Api/ActivityApi.md#createeventpolicydecisionconfirm) | **POST** /v1/event-policies/decisions/{id}/confirm | Confirm a review decision from a webhook, order poller or app relay (canConfirm true): the event runs again with the seller confirmed, so a review rule runs the strongest allowed non-review action for that cell. Returns the new decision. 409 when the decision was already confirmed or is not confirmable (email review decisions are confirmed on their review card).
+*ActivityApi* | [**createEventPolicyDecisionConfirm**](docs/Api/ActivityApi.md#createeventpolicydecisionconfirm) | **POST** /v1/event-policies/decisions/{id}/confirm | Confirm a review decision from a webhook, order poller or app relay (canConfirm true): the event runs again with the seller confirmed, so a review rule runs the strongest allowed non-review action for that cell, once. Returns the decision itself (detail.confirmedAction says what ran; no new decision is written). Prefer POST /api/v1/detected-events/events/{id}/confirm, which takes the same id. 409 when the decision was already confirmed or is not confirmable (email review decisions are confirmed on their review card).
 *ActivityApi* | [**deleteDetectedEventRule**](docs/Api/ActivityApi.md#deletedetectedeventrule) | **DELETE** /v1/detected-events/rules/{id} | Delete a detection rule. Deleting your edit of a default (its id, or default:&lt;key&gt;) brings the shipped default back; deleting a translated event-policy rule deletes that policy rule too.
 *ActivityApi* | [**deleteEventPolicyRule**](docs/Api/ActivityApi.md#deleteeventpolicyrule) | **DELETE** /v1/event-policies/rules/{id} | Delete a rule: its cell falls back to the next scope (platform → global → the built-in default).
 *ActivityApi* | [**getActionLog**](docs/Api/ActivityApi.md#getactionlog) | **GET** /v1/action-log/{id} | One Activity Log event by id, with &#x60;view&#x60; including its steps and, for bulk jobs, its children.
@@ -207,15 +213,21 @@ Class | Method | HTTP request | Description
 *AdsApi* | [**createListingAdCampaign**](docs/Api/AdsApi.md#createlistingadcampaign) | **POST** /v1/listing-ads/{platform}/campaigns | Create a campaign on the marketplace: program (promoted_listing_rate &#x3D; eBay General, a % of the sale; cpc_campaign &#x3D; eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
 *AdsApi* | [**createListingAdCampaignListing**](docs/Api/AdsApi.md#createlistingadcampaignlisting) | **POST** /v1/listing-ads/{platform}/campaigns/{campaignId}/listings | Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing.
 *AdsApi* | [**createListingAdCampaignListingRemove**](docs/Api/AdsApi.md#createlistingadcampaignlistingremove) | **POST** /v1/listing-ads/{platform}/campaigns/{campaignId}/listings/remove | Stop promoting listings in a marketplace campaign. One result per listing.
+*AdsApi* | [**createMarketplaceAdCampaignEnrol**](docs/Api/AdsApi.md#createmarketplaceadcampaignenrol) | **POST** /v1/marketplace-ads/{platform}/campaigns/{campaignId}/enrol | Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+*AdsApi* | [**createMarketplaceAdRule**](docs/Api/AdsApi.md#createmarketplaceadrule) | **POST** /v1/marketplace-ads/rules | Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+*AdsApi* | [**createMarketplaceAdRuleRun**](docs/Api/AdsApi.md#createmarketplaceadrulerun) | **POST** /v1/marketplace-ads/rules/{id}/run | Run an auto-enrol rule now. dryRun&#x3D;true returns the plan (create / remove / skip with the reason) and changes nothing.
 *AdsApi* | [**createSponsoredAdBillingTopupLink**](docs/Api/AdsApi.md#createsponsoredadbillingtopuplink) | **POST** /v1/sponsored-ads/billing/topup-link | A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
 *AdsApi* | [**createSponsoredAdBoostRemove**](docs/Api/AdsApi.md#createsponsoredadboostremove) | **POST** /v1/sponsored-ads/boosts/remove | Stop boosting listings in bulk.
 *AdsApi* | [**createSponsoredAdCampaign**](docs/Api/AdsApi.md#createsponsoredadcampaign) | **POST** /v1/sponsored-ads/campaigns | Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \&quot;auto\&quot;), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \&quot;wholesale_catalog\&quot; + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
 *AdsApi* | [**createSponsoredAdCampaignDuplicate**](docs/Api/AdsApi.md#createsponsoredadcampaignduplicate) | **POST** /v1/sponsored-ads/campaigns/{id}/duplicate | Copy a campaign (settings, listings, keywords) as a new draft.
 *AdsApi* | [**createSponsoredAdCampaignStatus**](docs/Api/AdsApi.md#createsponsoredadcampaignstatus) | **POST** /v1/sponsored-ads/campaigns/{id}/status | Set a campaign active (launch/resume), paused, or ended (final). Resuming with no ad funds to pay for clicks leaves it out_of_budget until you top up.
+*AdsApi* | [**deleteMarketplaceAdRule**](docs/Api/AdsApi.md#deletemarketplaceadrule) | **DELETE** /v1/marketplace-ads/rules/{id} | Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
 *AdsApi* | [**getAdOffsite**](docs/Api/AdsApi.md#getadoffsite) | **GET** /v1/ads/offsite | Your offsite-ads opt-in and its terms.
 *AdsApi* | [**getAdOffsiteEligibility**](docs/Api/AdsApi.md#getadoffsiteeligibility) | **GET** /v1/ads/offsite/eligibility | Whether an item can run offsite, and why not.
 *AdsApi* | [**getAdOffsiteReport**](docs/Api/AdsApi.md#getadoffsitereport) | **GET** /v1/ads/offsite/report | What your offsite budget bought — including the misses.
 *AdsApi* | [**getListingAdListing**](docs/Api/AdsApi.md#getlistingadlisting) | **GET** /v1/listing-ads/listings/{listingId} | Every promotion of one listing: its Crossly campaigns and Boost, and each marketplace ad with status, campaign, rate and last sync.
+*AdsApi* | [**getMarketplaceAdCampaign**](docs/Api/AdsApi.md#getmarketplaceadcampaign) | **GET** /v1/marketplace-ads/{platform}/campaigns/{campaignId} | One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
+*AdsApi* | [**getMarketplaceAdRule**](docs/Api/AdsApi.md#getmarketplaceadrule) | **GET** /v1/marketplace-ads/rules/{id} | One auto-enrol rule.
 *AdsApi* | [**getSponsoredAdBilling**](docs/Api/AdsApi.md#getsponsoredadbilling) | **GET** /v1/sponsored-ads/billing | What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh&#x3D;true re-reads the balance.
 *AdsApi* | [**getSponsoredAdBillingStatement**](docs/Api/AdsApi.md#getsponsoredadbillingstatement) | **GET** /v1/sponsored-ads/billing/statements/{month} | One month&#39;s ads statement: opening and closing ad balance, top-ups, click spend by campaign, how clicks were paid, credits, refunds and Boost fees.
 *AdsApi* | [**getSponsoredAdBillingStatementPdf**](docs/Api/AdsApi.md#getsponsoredadbillingstatementpdf) | **GET** /v1/sponsored-ads/billing/statements/{month}/pdf | One month&#39;s ads statement as a PDF.
@@ -226,6 +238,10 @@ Class | Method | HTTP request | Description
 *AdsApi* | [**getSponsoredAdSetting**](docs/Api/AdsApi.md#getsponsoredadsetting) | **GET** /v1/sponsored-ads/settings | Ads quick settings: adsPaused, accountDailyCapCents and spentTodayCents, defaultBidStrategy, autoTopup.
 *AdsApi* | [**listListingAdCampaigns**](docs/Api/AdsApi.md#listlistingadcampaigns) | **GET** /v1/listing-ads/{platform}/campaigns | Your ad campaigns on one marketplace (cached up to 15 minutes; refresh&#x3D;true asks the marketplace now).
 *AdsApi* | [**listListingAdPlatforms**](docs/Api/AdsApi.md#listlistingadplatforms) | **GET** /v1/listing-ads/platforms | The ads registry: each marketplace that sells promotion, its programs (kind, scope, campaign and listing fields), which verbs are wired / need a capture / are unsupported, and whether you are connected there.
+*AdsApi* | [**listMarketplaceAdCampaignCandidates**](docs/Api/AdsApi.md#listmarketplaceadcampaigncandidates) | **GET** /v1/marketplace-ads/{platform}/campaigns/{campaignId}/candidates | Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+*AdsApi* | [**listMarketplaceAdCampaignListings**](docs/Api/AdsApi.md#listmarketplaceadcampaignlistings) | **GET** /v1/marketplace-ads/{platform}/campaigns/{campaignId}/listings | A marketplace campaign&#39;s enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+*AdsApi* | [**listMarketplaceAdRules**](docs/Api/AdsApi.md#listmarketplaceadrules) | **GET** /v1/marketplace-ads/rules | The store&#39;s auto-enrol rules for marketplace campaigns, with each one&#39;s last run.
+*AdsApi* | [**listMarketplaceAds**](docs/Api/AdsApi.md#listmarketplaceads) | **GET** /v1/marketplace-ads | Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over &#x60;days&#x60;. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
 *AdsApi* | [**listSponsoredAdBillingHistory**](docs/Api/AdsApi.md#listsponsoredadbillinghistory) | **GET** /v1/sponsored-ads/billing/history | Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
 *AdsApi* | [**listSponsoredAdBillingStatements**](docs/Api/AdsApi.md#listsponsoredadbillingstatements) | **GET** /v1/sponsored-ads/billing/statements | Months (YYYY-MM) with any ad billing activity, newest first.
 *AdsApi* | [**listSponsoredAdBoosts**](docs/Api/AdsApi.md#listsponsoredadboosts) | **GET** /v1/sponsored-ads/boosts | Boosted (pay-on-sale) listings: the rate, sales and fees taken so far. A boost lifts organic ranking by up to 10% and costs its rate only when the listing sells on Crossly.
@@ -234,6 +250,7 @@ Class | Method | HTTP request | Description
 *AdsApi* | [**updateAdOffsite**](docs/Api/AdsApi.md#updateadoffsite) | **PUT** /v1/ads/offsite | Turn offsite ads on or off. Yours alone to set.
 *AdsApi* | [**updateListingAdCampaign**](docs/Api/AdsApi.md#updatelistingadcampaign) | **PATCH** /v1/listing-ads/{platform}/campaigns/{campaignId} | Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended.
 *AdsApi* | [**updateListingAdListingRate**](docs/Api/AdsApi.md#updatelistingadlistingrate) | **PUT** /v1/listing-ads/{platform}/listings/{platformListingId}/rate | Change one promoted listing&#39;s ad rate (percent of the sale) in the campaign it is in.
+*AdsApi* | [**updateMarketplaceAdRule**](docs/Api/AdsApi.md#updatemarketplaceadrule) | **PATCH** /v1/marketplace-ads/rules/{id} | Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
 *AdsApi* | [**updateSponsoredAdBillingAutoTopup**](docs/Api/AdsApi.md#updatesponsoredadbillingautotopup) | **PUT** /v1/sponsored-ads/billing/auto-topup | Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
 *AdsApi* | [**updateSponsoredAdBoost**](docs/Api/AdsApi.md#updatesponsoredadboost) | **PUT** /v1/sponsored-ads/boosts | Boost listings in bulk (platformListingIds, upliftBps 100–2000 &#x3D; 1–20%), or change their rate. Your own live Crossly listings only.
 *AdsApi* | [**updateSponsoredAdCampaign**](docs/Api/AdsApi.md#updatesponsoredadcampaign) | **PATCH** /v1/sponsored-ads/campaigns/{id} | Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
@@ -241,18 +258,27 @@ Class | Method | HTTP request | Description
 *AnalyticsApi* | [**createAnalyticExperiment**](docs/Api/AnalyticsApi.md#createanalyticexperiment) | **POST** /v1/analytics/experiments | Start a listing experiment. split: 2-4 live platform listings observed over the same window; sequential: one platform listing, before vs after changeAt (optionally applying a new price).
 *AnalyticsApi* | [**createAnalyticExperimentDeclare**](docs/Api/AnalyticsApi.md#createanalyticexperimentdeclare) | **POST** /v1/analytics/experiments/{id}/declare | Record the outcome: a winning arm, no difference, or inconclusive. Concludes the experiment.
 *AnalyticsApi* | [**createAnalyticExperimentStop**](docs/Api/AnalyticsApi.md#createanalyticexperimentstop) | **POST** /v1/analytics/experiments/{id}/stop | Stop an experiment: no more data is counted after now.
+*AnalyticsApi* | [**createAnalyticGoal**](docs/Api/AnalyticsApi.md#createanalyticgoal) | **POST** /v1/analytics/goals | Set a goal: metric (profit, revenue, units_sold, listings_created, sell_through), period (week, month, quarter, year) and targetValue in the metric unit (integer cents, a count, or a fraction 0-1 for sell_through).
 *AnalyticsApi* | [**deleteAnalyticExperiment**](docs/Api/AnalyticsApi.md#deleteanalyticexperiment) | **DELETE** /v1/analytics/experiments/{id} | Delete an experiment. The listings are untouched.
+*AnalyticsApi* | [**deleteAnalyticGoal**](docs/Api/AnalyticsApi.md#deleteanalyticgoal) | **DELETE** /v1/analytics/goals/{id} | Delete a goal.
+*AnalyticsApi* | [**getAnalyticAutomation**](docs/Api/AnalyticsApi.md#getanalyticautomation) | **GET** /v1/analytics/automation | Automation impact: runs, touches, attributed orders and net profit, offers accepted and cost per workflow.
+*AnalyticsApi* | [**getAnalyticAutomationByWorkflowId**](docs/Api/AnalyticsApi.md#getanalyticautomationbyworkflowid) | **GET** /v1/analytics/automation/{workflowId} | One workflow&#39;s automation impact with a daily series.
+*AnalyticsApi* | [**getAnalyticBenchmark**](docs/Api/AnalyticsApi.md#getanalyticbenchmark) | **GET** /v1/analytics/benchmarks | How your sell-through (90 days), days to sell, take rate and average offer discount compare with similar sellers (same marketplace, top-level category and size band): your value, the cohort p25 / p50 / p75 and the share of the cohort you beat, overall, per marketplace and per category. A cohort under 20 sellers is hidden. Empty with sharing false when you opted out.
+*AnalyticsApi* | [**getAnalyticBenchmarkSharing**](docs/Api/AnalyticsApi.md#getanalyticbenchmarksharing) | **GET** /v1/analytics/benchmarks/sharing | Whether your numbers are shared, anonymously, in seller benchmarks (default on).
 *AnalyticsApi* | [**getAnalyticBookkeeping**](docs/Api/AnalyticsApi.md#getanalyticbookkeeping) | **GET** /v1/analytics/bookkeeping | Monthly P&amp;L + per-platform breakdown for a calendar year.
 *AnalyticsApi* | [**getAnalyticByPlatform**](docs/Api/AnalyticsApi.md#getanalyticbyplatform) | **GET** /v1/analytics/by-platform | Sales, net sales, fees and net profit by platform for the last N days.
 *AnalyticsApi* | [**getAnalyticCompare**](docs/Api/AnalyticsApi.md#getanalyticcompare) | **GET** /v1/analytics/compare | Compare 2-4 of your listings: columns of price, quality, channels, views, favorites, offers and outcome, engagement curves, the fields that differ, and observational tests of favorite rate, view-to-offer rate and views per day.
 *AnalyticsApi* | [**getAnalyticDashboard**](docs/Api/AnalyticsApi.md#getanalyticdashboard) | **GET** /v1/analytics/dashboard | Composite dashboard: KPIs + breakdowns + recent activity.
 *AnalyticsApi* | [**getAnalyticExperiment**](docs/Api/AnalyticsApi.md#getanalyticexperiment) | **GET** /v1/analytics/experiments | Your listing A/B experiments, newest first, with status, days running and the current verdict.
 *AnalyticsApi* | [**getAnalyticExperimentById**](docs/Api/AnalyticsApi.md#getanalyticexperimentbyid) | **GET** /v1/analytics/experiments/{id} | One experiment: arms with their windows, exposure and rates, the primary-metric test per arm against A, guardrail tests, the daily series and what to do next.
+*AnalyticsApi* | [**getAnalyticGoal**](docs/Api/AnalyticsApi.md#getanalyticgoal) | **GET** /v1/analytics/goals | Your store&#39;s goals: a target for net profit, net sales, units sold, listings or sell-through per week, month, quarter or year.
+*AnalyticsApi* | [**getAnalyticGoalProgress**](docs/Api/AnalyticsApi.md#getanalyticgoalprogress) | **GET** /v1/analytics/goals/progress | Each active goal this period: actual to date, where you should be by now (straight line and by your usual day-of-week pattern), the projection and ahead / on_pace / behind / achieved.
 *AnalyticsApi* | [**getAnalyticInventory**](docs/Api/AnalyticsApi.md#getanalyticinventory) | **GET** /v1/analytics/inventory | Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
 *AnalyticsApi* | [**getAnalyticItem**](docs/Api/AnalyticsApi.md#getanalyticitem) | **GET** /v1/analytics/items | Per-item P&amp;L for sold inventory.
 *AnalyticsApi* | [**getAnalyticItemByListingId**](docs/Api/AnalyticsApi.md#getanalyticitembylistingid) | **GET** /v1/analytics/items/{listingId} | One listing in depth: channels with views, favorites and offers, the merged timeline, engagement series, price history, comps, money waterfall, days on market, offers, messages, experiments and suggestions.
 *AnalyticsApi* | [**getAnalyticMarketplace**](docs/Api/AnalyticsApi.md#getanalyticmarketplace) | **GET** /v1/analytics/marketplaces | Every marketplace side by side: net sales and profit, units, ASP, take rate, margin, shipping subsidy, days to sell, sell-through, cancel and return rates, offers and engagement; with vs&#x3D;2-3 platforms, a head-to-head over listings live on all of them.
 *AnalyticsApi* | [**getAnalyticMarketplaceByPlatform**](docs/Api/AnalyticsApi.md#getanalyticmarketplacebyplatform) | **GET** /v1/analytics/marketplaces/{platform} | One marketplace in depth: its row, the money series, fee breakdown, days-to-sell and price-realization histograms, categories, top items, at-risk listings, a day-by-hour sales heatmap and offer stats.
+*AnalyticsApi* | [**getAnalyticOffer**](docs/Api/AnalyticsApi.md#getanalyticoffer) | **GET** /v1/analytics/offers | Offers analytics: offers received and sent, accept rate, average offer vs ask, conversion to a sale, sales and net profit from offers and the discount given, with a series, a split by marketplace, by who answered (you, a workflow, a rule, a detected-event policy, the marketplace) and by discount band, and the band that earns the most per offer.
 *AnalyticsApi* | [**getAnalyticOverview**](docs/Api/AnalyticsApi.md#getanalyticoverview) | **GET** /v1/analytics/overview | KPIs with deltas (net sales, net profit, units, ASP, margin, sell-through, median days to sell, active listings, take rate), the trend series, by-marketplace split, top categories, brands and items, sell-through cohort, data health and insights.
 *AnalyticsApi* | [**getAnalyticPerformance**](docs/Api/AnalyticsApi.md#getanalyticperformance) | **GET** /v1/analytics/performance | Per-listing performance: channels, views, favorites, offers and conversations in the period, units sold, net sales and profit, margin, days to sell and a 0-100 health score, paged and sortable.
 *AnalyticsApi* | [**getAnalyticProgram**](docs/Api/AnalyticsApi.md#getanalyticprogram) | **GET** /v1/analytics/programs/{program} | One program&#39;s report over a date range (default the last 30 days, at most 366): KPIs, a daily trend and a breakdown table. Money in integer cents.
@@ -262,7 +288,9 @@ Class | Method | HTTP request | Description
 *AnalyticsApi* | [**getAnalyticTimesery**](docs/Api/AnalyticsApi.md#getanalytictimesery) | **GET** /v1/analytics/timeseries | Sales and net sales over the last N days, zero-filled, one row per calendar day.
 *AnalyticsApi* | [**getAnalyticToday**](docs/Api/AnalyticsApi.md#getanalytictoday) | **GET** /v1/analytics/today | Today&#39;s checklist + 14-day activity streak.
 *AnalyticsApi* | [**listInsightByPlatform**](docs/Api/AnalyticsApi.md#listinsightbyplatform) | **GET** /v1/insights/by-platform | Platform velocity + margin insight (90-day window): units, net sales, median days to sell, ASP and net after the real marketplace fees.
+*AnalyticsApi* | [**updateAnalyticBenchmarkSharing**](docs/Api/AnalyticsApi.md#updateanalyticbenchmarksharing) | **PUT** /v1/analytics/benchmarks/sharing | Turn sharing your numbers in the anonymous seller benchmarks on or off. Off: your numbers leave every cohort and you see no benchmarks.
 *AnalyticsApi* | [**updateAnalyticExperiment**](docs/Api/AnalyticsApi.md#updateanalyticexperiment) | **PATCH** /v1/analytics/experiments/{id} | Rename an experiment or change its hypothesis, notes or planned end.
+*AnalyticsApi* | [**updateAnalyticGoal**](docs/Api/AnalyticsApi.md#updateanalyticgoal) | **PATCH** /v1/analytics/goals/{id} | Change a goal’s target or start date, pause it (active false) or resume it.
 *AppManagedListingsApi* | [**createListingCommandAck**](docs/Api/AppManagedListingsApi.md#createlistingcommandack) | **POST** /v1/listing-commands/{id}/ack | Acknowledge a command (you will act on it). Extends its deadline: 24 h for listing commands; tracking 2 h, cancel 4 h, refund 24 h, message 1 h.
 *AppManagedListingsApi* | [**createListingCommandComplete**](docs/Api/AppManagedListingsApi.md#createlistingcommandcomplete) | **POST** /v1/listing-commands/{id}/complete | Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
 *AppManagedListingsApi* | [**createListingCommandFail**](docs/Api/AppManagedListingsApi.md#createlistingcommandfail) | **POST** /v1/listing-commands/{id}/fail | Report a command failed, with a reason the seller will see.
@@ -284,37 +312,60 @@ Class | Method | HTTP request | Description
 *AppsApi* | [**getAppEarning**](docs/Api/AppsApi.md#getappearning) | **GET** /v1/apps/{id}/earnings | Your store&#39;s OAuth app&#39;s revenue-share earnings: summary (with the store they pay out to) + ledger. The app&#39;s store owner, or a teammate with apps:read on it.
 *AppsApi* | [**getAppListingAllowance**](docs/Api/AppsApi.md#getapplistingallowance) | **GET** /v1/apps/{id}/listing-allowance | Your OAuth app&#39;s listing allowance (read-only): whether staff let sellers list above their plan through it, its limitMode (separate pool or shared with the plan), limitPeriod (total or monthly), the per-seller limit and the platform scope. Owner only.
 *AppsApi* | [**listApps**](docs/Api/AppsApi.md#listapps) | **GET** /v1/apps | Browse the public Crossly app directories: seller apps, buyer apps or both (search, category, sort, featured, paging).
+*AutomationApi* | [**createAutomationPause**](docs/Api/AutomationApi.md#createautomationpause) | **POST** /v1/automation/pause | Pause every automation of the store.
+*AutomationApi* | [**createAutomationResume**](docs/Api/AutomationApi.md#createautomationresume) | **POST** /v1/automation/resume | Resume the store&#39;s automations.
 *AutomationApi* | [**createAutomationRule**](docs/Api/AutomationApi.md#createautomationrule) | **POST** /v1/automation/rules | Create an automation rule.
 *AutomationApi* | [**createAutomationRuleImport**](docs/Api/AutomationApi.md#createautomationruleimport) | **POST** /v1/automation/rules/import | Import one or more rules from recipe JSON (single or bundle).
 *AutomationApi* | [**createAutomationRuleRunNow**](docs/Api/AutomationApi.md#createautomationrulerunnow) | **POST** /v1/automation/rules/{id}/run-now | Fire an automation rule immediately.
 *AutomationApi* | [**createAutomationRuleToggle**](docs/Api/AutomationApi.md#createautomationruletoggle) | **POST** /v1/automation/rules/{id}/toggle | Flip an automation rule between active and inactive.
 *AutomationApi* | [**createAutomationRuleValidateRecipe**](docs/Api/AutomationApi.md#createautomationrulevalidaterecipe) | **POST** /v1/automation/rules/validate-recipe | Dry-run validate one or more recipes against the live catalog.
+*AutomationApi* | [**createAutomationSharingSchedule**](docs/Api/AutomationApi.md#createautomationsharingschedule) | **POST** /v1/automation/sharing-schedules | Create a sharing schedule for one marketplace: action (share | bump), source (closet | party with partyIds), order, pace, perRunCap, dailyCap, window { start, end }, days (0 &#x3D; Sunday), roundsPerDay, timezone, filters, followBack, returnShare. Unsent settings default; it starts on unless enabled is false.
+*AutomationApi* | [**createAutomationSharingScheduleRun**](docs/Api/AutomationApi.md#createautomationsharingschedulerun) | **POST** /v1/automation/sharing-schedules/{id}/run | Share now: run one round of the schedule right away (the store&#39;s automation guardrails still apply).
 *AutomationApi* | [**createRepriceEventApprove**](docs/Api/AutomationApi.md#createrepriceeventapprove) | **POST** /v1/reprice-events/{id}/approve | Apply a pending reprice proposal: the recorded price goes to the recorded platform listing. Proposals older than three days expire instead.
 *AutomationApi* | [**createRepriceEventSkip**](docs/Api/AutomationApi.md#createrepriceeventskip) | **POST** /v1/reprice-events/{id}/skip | Skip a pending reprice proposal; the price stays as it is.
 *AutomationApi* | [**createRepricingAssignment**](docs/Api/AutomationApi.md#createrepricingassignment) | **POST** /v1/repricing/assignments | Reprice a listing set, a saved listings view or a category with one strategy. The floor is never breached (breakEvenFloor raises it to cover cost); approvalMode \&quot;ask\&quot; records each change for approval instead of applying it.
 *AutomationApi* | [**deleteAutomationRule**](docs/Api/AutomationApi.md#deleteautomationrule) | **DELETE** /v1/automation/rules/{id} | Delete an automation rule.
+*AutomationApi* | [**deleteAutomationSharingSchedule**](docs/Api/AutomationApi.md#deleteautomationsharingschedule) | **DELETE** /v1/automation/sharing-schedules/{id} | Remove a sharing schedule. Its workflow is archived; its runs stay readable.
 *AutomationApi* | [**deleteRepricingAssignment**](docs/Api/AutomationApi.md#deleterepricingassignment) | **DELETE** /v1/repricing/assignments/{id} | Stop a repricing assignment. Its past decisions stay in /v1/reprice-events.
+*AutomationApi* | [**getAutomationActivity**](docs/Api/AutomationApi.md#getautomationactivity) | **GET** /v1/automation/activity | What your sharing and engagement bots did, what runs next, and today&#39;s cap usage.
+*AutomationApi* | [**getAutomationActivityOutcome**](docs/Api/AutomationApi.md#getautomationactivityoutcome) | **GET** /v1/automation/activity/outcomes | What sharing and relisting earned: likes, offers and sales in the 72 hours after.
 *AutomationApi* | [**getAutomationCatalog**](docs/Api/AutomationApi.md#getautomationcatalog) | **GET** /v1/automation/catalog | Supported triggerType / actionType / conditionType values for automation rules.
+*AutomationApi* | [**getAutomationGuardrail**](docs/Api/AutomationApi.md#getautomationguardrail) | **GET** /v1/automation/guardrails | Get the store&#39;s automation guardrails.
+*AutomationApi* | [**getAutomationGuardrailUsage**](docs/Api/AutomationApi.md#getautomationguardrailusage) | **GET** /v1/automation/guardrails/usage | Get today&#39;s automation usage against the daily limits.
 *AutomationApi* | [**getAutomationRule**](docs/Api/AutomationApi.md#getautomationrule) | **GET** /v1/automation/rules/{id} | Get a single automation rule.
 *AutomationApi* | [**getAutomationRuleExport**](docs/Api/AutomationApi.md#getautomationruleexport) | **GET** /v1/automation/rules/export | Export the user&#39;s full rule library as a portable recipe bundle.
 *AutomationApi* | [**getAutomationRuleExportById**](docs/Api/AutomationApi.md#getautomationruleexportbyid) | **GET** /v1/automation/rules/{id}/export | Export a single automation rule as a portable recipe.
+*AutomationApi* | [**getAutomationSharingSchedule**](docs/Api/AutomationApi.md#getautomationsharingschedule) | **GET** /v1/automation/sharing-schedules/{id} | One sharing schedule.
 *AutomationApi* | [**getRepricingStrategy**](docs/Api/AutomationApi.md#getrepricingstrategy) | **GET** /v1/repricing/strategies | The repricing strategies with the settings each takes, the settings every strategy takes, how often an assignment can check, and the approval modes.
+*AutomationApi* | [**listAutomationActivityEvents**](docs/Api/AutomationApi.md#listautomationactivityevents) | **GET** /v1/automation/activity/events | The activity tracker: every share, relist, bump, offer and follow your automations made.
 *AutomationApi* | [**listAutomationRules**](docs/Api/AutomationApi.md#listautomationrules) | **GET** /v1/automation/rules | List automation rules.
 *AutomationApi* | [**listAutomationRuns**](docs/Api/AutomationApi.md#listautomationruns) | **GET** /v1/automation/runs | Per-fire history for automation rules and workflow chain runs.
+*AutomationApi* | [**listAutomationSharingScheduleOptions**](docs/Api/AutomationApi.md#listautomationsharingscheduleoptions) | **GET** /v1/automation/sharing-schedules/options | Every marketplace a sharing schedule can run on, with what it supports: share and/or bump, parties, follow-back and return shares.
+*AutomationApi* | [**listAutomationSharingSchedules**](docs/Api/AutomationApi.md#listautomationsharingschedules) | **GET** /v1/automation/sharing-schedules | Sharing schedules: per marketplace, what is shared or bumped, in which order and pace, in which active window, how many rounds a day, with on/off, the last and the next run.
 *AutomationApi* | [**listRepriceEvents**](docs/Api/AutomationApi.md#listrepriceevents) | **GET** /v1/reprice-events | Reprice decisions, newest first: applied, held at a floor, or pending approval (pending&#x3D;true for only those waiting).
 *AutomationApi* | [**listRepricingAssignments**](docs/Api/AutomationApi.md#listrepricingassignments) | **GET** /v1/repricing/assignments | Repricing assignments: which listings are repriced with which strategy, floor and approval mode, with the last price moved, the next check and how many changes wait for approval.
+*AutomationApi* | [**updateAutomationGuardrail**](docs/Api/AutomationApi.md#updateautomationguardrail) | **PUT** /v1/automation/guardrails | Update the store&#39;s automation guardrails.
 *AutomationApi* | [**updateAutomationRule**](docs/Api/AutomationApi.md#updateautomationrule) | **PUT** /v1/automation/rules/{id} | Update an automation rule (full replace).
+*AutomationApi* | [**updateAutomationSharingSchedule**](docs/Api/AutomationApi.md#updateautomationsharingschedule) | **PATCH** /v1/automation/sharing-schedules/{id} | Change a sharing schedule (any setting; the marketplace is fixed), or pause / resume it with enabled.
 *AutomationApi* | [**updateRepricingAssignment**](docs/Api/AutomationApi.md#updaterepricingassignment) | **PATCH** /v1/repricing/assignments/{id} | Change a repricing assignment (any field; a new strategy starts from the params sent with it), or pause / resume it with enabled.
 *BillingApi* | [**createBillingUpgrade**](docs/Api/BillingApi.md#createbillingupgrade) | **POST** /v1/billing/upgrade | Start an upgrade of a store&#39;s plan.
 *BillingApi* | [**getBillingUsage**](docs/Api/BillingApi.md#getbillingusage) | **GET** /v1/billing/usage | A store&#39;s plan and its usage against the plan&#39;s limits (used of limit, per metered limit).
+*BillingApi* | [**getBillingUsagePolicy**](docs/Api/BillingApi.md#getbillingusagepolicy) | **GET** /v1/billing/usage-policy | A store&#39;s usage policy: what happens at 100% of a monthly plan limit.
 *BillingApi* | [**listBillingAppAllowances**](docs/Api/BillingApi.md#listbillingappallowances) | **GET** /v1/billing/app-allowances | Your listing allowances through OAuth apps (used of limit, per app, with its platform scope).
 *BillingApi* | [**listBillingInvoices**](docs/Api/BillingApi.md#listbillinginvoices) | **GET** /v1/billing/invoices | List a store&#39;s plan invoices, newest first, with search and filters.
 *BillingApi* | [**listBillingPlans**](docs/Api/BillingApi.md#listbillingplans) | **GET** /v1/billing/plans | List the plans with their prices, limits and features.
+*BillingApi* | [**updateBillingUsagePolicy**](docs/Api/BillingApi.md#updatebillingusagepolicy) | **PUT** /v1/billing/usage-policy | Set a store&#39;s usage policy: what happens at 100% of a monthly plan limit.
 *BooksApi* | [**createBookExpense**](docs/Api/BooksApi.md#createbookexpense) | **POST** /v1/books/expenses | Log a business expense: date, amountCents, a Schedule C category, vendor, description, receipt link, optionally recurring monthly or yearly.
+*BooksApi* | [**createBookExpenseImport**](docs/Api/BooksApi.md#createbookexpenseimport) | **POST** /v1/books/expenses/import | Import expenses from CSV text (&#x60;csv&#x60;; headers date, amount, category, vendor, note). With commit false (default) answers a preview: each row with its errors and whether it repeats an expense already in the books (same date, amount and vendor) or an earlier row; commit true imports the valid new rows as source csv.
+*BooksApi* | [**createBookReceiptInboxReceiptAccept**](docs/Api/BooksApi.md#createbookreceiptinboxreceiptaccept) | **POST** /v1/books/receipt-inbox/receipts/{id}/accept | Book a pending receipt as one expense (source email, the attachment as its receipt). Fields given (date, amountCents, category, vendor, description) replace the pre-fill. Accepting twice answers the same expense.
+*BooksApi* | [**createBookReceiptInboxReceiptDismiss**](docs/Api/BooksApi.md#createbookreceiptinboxreceiptdismiss) | **POST** /v1/books/receipt-inbox/receipts/{id}/dismiss | Dismiss a pending receipt: it never reaches the books.
 *BooksApi* | [**deleteBookExpense**](docs/Api/BooksApi.md#deletebookexpense) | **DELETE** /v1/books/expenses/{id} | Delete a logged expense. It leaves the P&amp;L and the exports.
 *BooksApi* | [**getBook**](docs/Api/BooksApi.md#getbook) | **GET** /v1/books | Profit and loss for a year and period on the Schedule C lines: income, COGS, gross profit, expenses (marketplace fees, postage, mileage, your categories), net profit, monthly table, per-marketplace table with 1099-K expectations, Part III COGS, estimated tax and sales tax collected by marketplaces. Money in cents.
 *BooksApi* | [**getBook1099k**](docs/Api/BooksApi.md#getbook1099k) | **GET** /v1/books/1099k | Per marketplace for a year: the 1099-K gross you recorded beside the gross Crossly computed, the difference, and whether a form is expected (federal: over $20,000 and over 200 transactions).
 *BooksApi* | [**getBookExpense**](docs/Api/BooksApi.md#getbookexpense) | **GET** /v1/books/expenses | Your logged business expenses in a year and period (recurring ones expanded), with their Schedule C category. Amounts in cents.
+*BooksApi* | [**getBookNexus**](docs/Api/BooksApi.md#getbooknexus) | **GET** /v1/books/nexus | Sales-tax economic nexus for your direct channels (Crossly storefront, wholesale, POS, live, your own web stores): taxable sales and transactions per ship-to state over the trailing 12 months and the calendar year to date, against the state threshold (as of 2026), with progress and status (below, approaching at 80%, over). Marketplace-facilitated sales, exempt (resale certificate) sales and sales outside the US are reported beside the totals, not in them. Money in cents. Not tax advice.
+*BooksApi* | [**getBookReceiptInbox**](docs/Api/BooksApi.md#getbookreceiptinbox) | **GET** /v1/books/receipt-inbox | Your receipt inbox: the receipts+&lt;token&gt;@email.crossly.net address to email or forward receipts to, whether it is on, how many receipts wait, and when the last one arrived.
+*BooksApi* | [**getBookReceiptInboxReceipt**](docs/Api/BooksApi.md#getbookreceiptinboxreceipt) | **GET** /v1/books/receipt-inbox/receipts | Receipts emailed to your receipt inbox, newest first, with the pre-filled vendor, amount (cents), date, suggested Schedule C category and the attachment link. status pending (default), accepted or dismissed. Paged.
 *BooksApi* | [**getBookTaxProfile**](docs/Api/BooksApi.md#getbooktaxprofile) | **GET** /v1/books/tax-profile | Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
 *BooksApi* | [**getBookTransaction**](docs/Api/BooksApi.md#getbooktransaction) | **GET** /v1/books/transactions | The sale rows behind any P&amp;L line, newest first: gross, refunded, fee and fee source, shipping, COGS, tax collected and net, in cents.
 *BooksApi* | [**updateBook1099k**](docs/Api/BooksApi.md#updatebook1099k) | **PUT** /v1/books/1099k | Record what a marketplace reported on its 1099-K for a year (gross in cents, transactions, notes). Answers the year&#39;s reconciliation, as GET /v1/books/1099k does.
@@ -327,9 +378,10 @@ Class | Method | HTTP request | Description
 *BrandDropsApi* | [**listBrandDrops**](docs/Api/BrandDropsApi.md#listbranddrops) | **GET** /v1/brand-drops | Your brand drops, newest start time first. Filter with ?status&#x3D;draft|pending_review|scheduled|live|sold_out|ended|cancelled. Empty when you are not a partner.
 *BrandDropsApi* | [**updateBrandDrop**](docs/Api/BrandDropsApi.md#updatebranddrop) | **PATCH** /v1/brand-drops/{id} | Edit a brand drop and/or change its status: draft (withdraw / unschedule), pending_review (submit for review), scheduled (only with canSelfPublish — 403 drop_review_required otherwise), cancelled. Editing name, time or description of a reviewed drop sends it back to review. Live and finished drops cannot be changed.
 *BrandDropsApi* | [**updateBrandDropListing**](docs/Api/BrandDropsApi.md#updatebranddroplisting) | **PUT** /v1/brand-drops/{id}/listings | Replace the listings a brand drop releases, by master listing id (up to 100). Each must already be listed on Crossly — otherwise 400 listing_not_on_crossly naming them. Not allowed once the drop is live or finished.
-*BrandingApi* | [**createBrandingDrop**](docs/Api/BrandingApi.md#createbrandingdrop) | **POST** /v1/branding/drops | Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
+*BrandingApi* | [**createBrandingDrop**](docs/Api/BrandingApi.md#createbrandingdrop) | **POST** /v1/branding/drops | Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment, release {platforms, crosslyLeadMinutes, endRule delist|keep|reprice, repriceCents}: drop everywhere). Returns rule problems to fix before publishing. The drop carries releasePlatforms; one drop read also carries releases (per-marketplace state).
 *BrandingApi* | [**createBrandingDropControl**](docs/Api/BrandingApi.md#createbrandingdropcontrol) | **POST** /v1/branding/drops/{id}/controls/{control} | Live controls: pause, resume, extend (body endsAt), release-wave, end, draw (raffle).
 *BrandingApi* | [**createBrandingDropPublish**](docs/Api/BrandingApi.md#createbrandingdroppublish) | **POST** /v1/branding/drops/{id}/publish | Publish: scheduled, or pending_review for a brand partner without self-publish. Brand partners need a verified business on Stripe (403 business_verification_required).
+*BrandingApi* | [**createBrandingDropReleaseRetry**](docs/Api/BrandingApi.md#createbrandingdropreleaseretry) | **POST** /v1/branding/drops/{id}/releases/{platform}/retry | Drop everywhere: resend one marketplace&#39;s failed publishes of a released drop (config.release.platforms). Only listings not already selling there are sent. The drop&#39;s &#x60;releases&#x60; rows show each marketplace&#39;s state. 409 before the marketplaces&#39; turn or after the drop is over.
 *BrandingApi* | [**createBrandingDropRestockRun**](docs/Api/BrandingApi.md#createbrandingdroprestockrun) | **POST** /v1/branding/drops/{id}/restock-run | Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after).
 *BrandingApi* | [**createBrandingEventCancel**](docs/Api/BrandingApi.md#createbrandingeventcancel) | **POST** /v1/branding/events/{id}/cancel | Cancel a published event with the reason attendees see.
 *BrandingApi* | [**createBrandingEventCheckIn**](docs/Api/BrandingApi.md#createbrandingeventcheckin) | **POST** /v1/branding/events/{id}/check-in | Check a ticket in at the door by its QR token.
@@ -344,6 +396,7 @@ Class | Method | HTTP request | Description
 *BrandingApi* | [**listBrandingBrandSellerSearch**](docs/Api/BrandingApi.md#listbrandingbrandsellersearch) | **GET** /v1/branding/brand/sellers/search | Find a store to authorise by its name or slug (?q&#x3D;, at least 2 characters).
 *BrandingApi* | [**listBrandingBrandSellers**](docs/Api/BrandingApi.md#listbrandingbrandsellers) | **GET** /v1/branding/brand/sellers | Your authorised sellers (approved brand partners), each with its store name and status.
 *BrandingApi* | [**listBrandingDropBuyers**](docs/Api/BrandingApi.md#listbrandingdropbuyers) | **GET** /v1/branding/drops/{id}/buyers | A drop&#39;s buyers: public username, units claimed, order id and when, oldest first.
+*BrandingApi* | [**listBrandingDropVaultFulfilment**](docs/Api/BrandingApi.md#listbrandingdropvaultfulfilment) | **GET** /v1/branding/drops/{id}/vault-fulfilment | A vault-held drop&#39;s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it (vault_ships), waits for its ship fee (awaiting_payment) or shipped it, with the tracking.
 *BrandingApi* | [**listBrandingDrops**](docs/Api/BrandingApi.md#listbrandingdrops) | **GET** /v1/branding/drops | Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope&#x3D;upcoming|live|past|drafts|all.
 *BrandingApi* | [**updateBrandingBrand**](docs/Api/BrandingApi.md#updatebrandingbrand) | **PATCH** /v1/branding/brand | Edit your brand profile: logoUrl, bannerUrl, story, links.
 *BrandingApi* | [**updateBrandingBrandSeller**](docs/Api/BrandingApi.md#updatebrandingbrandseller) | **PUT** /v1/branding/brand/sellers | Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }.
@@ -467,11 +520,13 @@ Class | Method | HTTP request | Description
 *CatalogApi* | [**getCatalogLookup**](docs/Api/CatalogApi.md#getcataloglookup) | **GET** /v1/catalog/lookup | Live Crossly offers for a product identifier (barcode, style code, LEGO set…).
 *ChannelInventoryApi* | [**deleteChannelAccountSetting**](docs/Api/ChannelInventoryApi.md#deletechannelaccountsetting) | **DELETE** /v1/channel-accounts/{accountId}/settings | Reset a platform account&#39;s settings in the store to the defaults (no cap, no buffer, sync on, end on sell-out, republish automatically).
 *ChannelInventoryApi* | [**deleteChannelInventory**](docs/Api/ChannelInventoryApi.md#deletechannelinventory) | **DELETE** /v1/channel-inventory/{platform}/{slot} | Deprecated alias of DELETE /api/v1/channel-accounts/:accountId/settings (removed next release).
+*ChannelInventoryApi* | [**getChannelAccountDefault**](docs/Api/ChannelInventoryApi.md#getchannelaccountdefault) | **GET** /v1/channel-accounts/defaults | Get the store&#39;s channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
 *ChannelInventoryApi* | [**getChannelAccountSetting**](docs/Api/ChannelInventoryApi.md#getchannelaccountsetting) | **GET** /v1/channel-accounts/{accountId}/settings | Get one platform account&#39;s inventory and restock settings in the store.
 *ChannelInventoryApi* | [**getChannelInventory**](docs/Api/ChannelInventoryApi.md#getchannelinventory) | **GET** /v1/channel-inventory/{platform}/{slot} | Deprecated alias of GET /api/v1/channel-accounts/:accountId/settings (removed next release).
 *ChannelInventoryApi* | [**listChannelAccounts**](docs/Api/ChannelInventoryApi.md#listchannelaccounts) | **GET** /v1/channel-accounts | List every platform account of the store with its inventory and restock settings.
 *ChannelInventoryApi* | [**listChannelInventory**](docs/Api/ChannelInventoryApi.md#listchannelinventory) | **GET** /v1/channel-inventory | Deprecated alias of GET /api/v1/channel-accounts (removed next release).
-*ChannelInventoryApi* | [**updateChannelAccountSetting**](docs/Api/ChannelInventoryApi.md#updatechannelaccountsetting) | **PUT** /v1/channel-accounts/{accountId}/settings | Set a platform account&#39;s quantity cap, buffer, sync toggle, out-of-stock action, exclusions and restock auto-republish in the store (merge write).
+*ChannelInventoryApi* | [**updateChannelAccountDefault**](docs/Api/ChannelInventoryApi.md#updatechannelaccountdefault) | **PUT** /v1/channel-accounts/defaults | Set the store&#39;s channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
+*ChannelInventoryApi* | [**updateChannelAccountSetting**](docs/Api/ChannelInventoryApi.md#updatechannelaccountsetting) | **PUT** /v1/channel-accounts/{accountId}/settings | Set a platform account&#39;s quantity cap, buffer, sync toggle, out-of-stock action, exclusions, restock auto-republish and stockPush (always | ask | never; null &#x3D; the store default) in the store (merge write).
 *ChannelInventoryApi* | [**updateChannelInventory**](docs/Api/ChannelInventoryApi.md#updatechannelinventory) | **PUT** /v1/channel-inventory/{platform}/{slot} | Deprecated alias of PUT /api/v1/channel-accounts/:accountId/settings (removed next release).
 *CompWatchlistsApi* | [**createCompWatchlist**](docs/Api/CompWatchlistsApi.md#createcompwatchlist) | **POST** /v1/comp-watchlists | Create a sold-comp watchlist.
 *CompWatchlistsApi* | [**createCompWatchlistScrape**](docs/Api/CompWatchlistsApi.md#createcompwatchlistscrape) | **POST** /v1/comp-watchlists/{id}/scrape | Manually trigger a watchlist scrape.
@@ -480,8 +535,12 @@ Class | Method | HTTP request | Description
 *CompWatchlistsApi* | [**listCompWatchlists**](docs/Api/CompWatchlistsApi.md#listcompwatchlists) | **GET** /v1/comp-watchlists | List the seller&#39;s sold-comp watchlists.
 *ConnectionsApi* | [**deleteDevice**](docs/Api/ConnectionsApi.md#deletedevice) | **DELETE** /v1/devices/{id} | Unpair a machine. Its access ends at once and any waiting print job is cancelled.
 *ConnectionsApi* | [**getConnectionHealth**](docs/Api/ConnectionsApi.md#getconnectionhealth) | **GET** /v1/connection-health | Health of each connected marketplace account, with a plain-English diagnosis.
+*ConnectionsApi* | [**getDeviceOverview**](docs/Api/ConnectionsApi.md#getdeviceoverview) | **GET** /v1/devices/overview | Everything Crossly runs on: the browser extension, paired computers, the seller app and print agents.
+*ConnectionsApi* | [**getDeviceSetting**](docs/Api/ConnectionsApi.md#getdevicesetting) | **GET** /v1/devices/{id}/settings | A paired computer&#39;s own controls: keep-warm accounts, backups, printing defaults.
+*ConnectionsApi* | [**listDeviceActivity**](docs/Api/ConnectionsApi.md#listdeviceactivity) | **GET** /v1/devices/{id}/activity | What a paired computer did: keep-warm visits, backups and print jobs, newest first.
 *ConnectionsApi* | [**listDevices**](docs/Api/ConnectionsApi.md#listdevices) | **GET** /v1/devices | Machines paired to this account, and what each can do.
 *ConnectionsApi* | [**updateDevice**](docs/Api/ConnectionsApi.md#updatedevice) | **PATCH** /v1/devices/{id} | Rename a paired machine.
+*ConnectionsApi* | [**updateDeviceSetting**](docs/Api/ConnectionsApi.md#updatedevicesetting) | **PATCH** /v1/devices/{id}/settings | Change a paired computer&#39;s controls. Any subset; null resets a field to Crossly&#39;s default.
 *ConversationsApi* | [**createConversationMessage**](docs/Api/ConversationsApi.md#createconversationmessage) | **POST** /v1/conversations/{id}/messages | Reply to the buyer, on the marketplace the conversation is on (Crossly marketplace: straight into the thread). The message is in the thread at once with deliveryStatus &#39;sending&#39;; it settles to &#39;sent&#39; or &#39;failed&#39;. reply_not_supported when the thread cannot take a reply (a no-reply sender, a platform with no reply wire).
 *ConversationsApi* | [**listConversationMessages**](docs/Api/ConversationsApi.md#listconversationmessages) | **GET** /v1/conversations/{id}/messages | A conversation&#39;s messages, oldest first. sender is buyer | seller; a reply you sent shows deliveryStatus sending → sent | failed. since (ISO 8601): only messages sent at or after it.
 *ConversationsApi* | [**listConversations**](docs/Api/ConversationsApi.md#listconversations) | **GET** /v1/conversations | List buyer conversations, newest activity first. orderId: the conversation(s) about that order (same platform, its listing, its buyer). listingId: about that listing. updatedSince (ISO 8601): only threads with activity at or after it, for polling. search: contains-match on the buyer username or the subject (case-insensitive). Pair with the message.received webhook.
@@ -554,9 +613,23 @@ Class | Method | HTTP request | Description
 *CrosslyWalletApi* | [**createWalletCrossly**](docs/Api/CrosslyWalletApi.md#createwalletcrossly) | **POST** /v1/wallet/crossly | Create your Crossly wallet now (it is otherwise created for you in the background). Idempotent.
 *CrosslyWalletApi* | [**getWalletCrossly**](docs/Api/CrosslyWalletApi.md#getwalletcrossly) | **GET** /v1/wallet/crossly | Your Crossly wallet (self-custody Solana): status, address, whether it is configured, and your card NFT counts by status.
 *CrosslyWalletApi* | [**listTcgNfts**](docs/Api/CrosslyWalletApi.md#listtcgnfts) | **GET** /v1/tcg/{game}/nfts | Your card NFTs for a Crossly TCG game: each copy, its mint status, asset id and whether it is soulbound (starter).
+*CustomDataApi* | [**createCustomChannel**](docs/Api/CustomDataApi.md#createcustomchannel) | **POST** /v1/custom-channels | Add a custom channel to the store: name, an optional chip colour (#rrggbb) and an optional URL template with {sku} / {listing_id} that pre-fills each listing’s link there.
+*CustomDataApi* | [**createCustomField**](docs/Api/CustomDataApi.md#createcustomfield) | **POST** /v1/custom-fields | Add a custom listing field to the store: key (lowercase, e.g. lot_number; fixed once made), label, type (text, number, select, date), the choices of a select, and whether the listings grid shows it.
+*CustomDataApi* | [**deleteCustomChannel**](docs/Api/CustomDataApi.md#deletecustomchannel) | **DELETE** /v1/custom-channels/{id} | Remove a custom channel. Listings’ live and ended rows on it go; sold rows stay as sale history.
+*CustomDataApi* | [**deleteCustomField**](docs/Api/CustomDataApi.md#deletecustomfield) | **DELETE** /v1/custom-fields/{id} | Remove a custom field and every listing’s value of it.
+*CustomDataApi* | [**getCustomChannel**](docs/Api/CustomDataApi.md#getcustomchannel) | **GET** /v1/custom-channels/{id} | Get one custom channel of the store.
+*CustomDataApi* | [**getCustomField**](docs/Api/CustomDataApi.md#getcustomfield) | **GET** /v1/custom-fields/{id} | Get one custom listing field of the store.
+*CustomDataApi* | [**getListingCustomData**](docs/Api/CustomDataApi.md#getlistingcustomdata) | **GET** /v1/listings/{id}/custom-data | A listing&#39;s custom data: its status on each of its store&#39;s custom channels (null &#x3D; not on it) and its custom field values by key.
+*CustomDataApi* | [**listCustomChannels**](docs/Api/CustomDataApi.md#listcustomchannels) | **GET** /v1/custom-channels | List the store&#39;s custom channels: marketplaces Crossly has no integration for (Amazon, a consignment shop) whose listing status the seller sets by hand. Each carries its &#x60;custom:&lt;id&gt;&#x60; platform key.
+*CustomDataApi* | [**listCustomFields**](docs/Api/CustomDataApi.md#listcustomfields) | **GET** /v1/custom-fields | List the store&#39;s custom listing fields in form order: key (the &#x60;cf&#x60; filter and CSV column name), label, type (text, number, select, date), the choices of a select and whether the listings grid shows it.
+*CustomDataApi* | [**updateCustomChannel**](docs/Api/CustomDataApi.md#updatecustomchannel) | **PATCH** /v1/custom-channels/{id} | Rename a custom channel or change its colour or URL template.
+*CustomDataApi* | [**updateCustomField**](docs/Api/CustomDataApi.md#updatecustomfield) | **PATCH** /v1/custom-fields/{id} | Change a custom field’s label, choices (a removed choice is cleared from listings), grid column or order.
+*CustomDataApi* | [**updateListingCustomChannel**](docs/Api/CustomDataApi.md#updatelistingcustomchannel) | **PUT** /v1/listings/{id}/custom-channels/{channelId} | Mark a listing listed, sold or ended on a custom channel, with its link and price there. The first sold records a manual sale of one unit, which ends the item on every other marketplace.
+*CustomDataApi* | [**updateListingCustomField**](docs/Api/CustomDataApi.md#updatelistingcustomfield) | **PUT** /v1/listings/{id}/custom-fields | Set a listing&#39;s custom field values by key; null or an empty string clears one. Keys not sent are kept.
 *CustomersApi* | [**createCustomerBulkDelete**](docs/Api/CustomersApi.md#createcustomerbulkdelete) | **POST** /v1/customers/bulk-delete | Bulk blocklist customer handles.
 *CustomersApi* | [**createCustomerBulkExport**](docs/Api/CustomersApi.md#createcustomerbulkexport) | **POST** /v1/customers/bulk-export | Bulk export aggregated customers as CSV.
 *CustomersApi* | [**createCustomerRefreshProfile**](docs/Api/CustomersApi.md#createcustomerrefreshprofile) | **POST** /v1/customers/{handle}/refresh-profile | Queue a fresh read of a customer&#39;s buyer profiles on every platform they ordered on.
+*CustomersApi* | [**createCustomerSendCoupon**](docs/Api/CustomersApi.md#createcustomersendcoupon) | **POST** /v1/customers/{handle}/send-coupon | Make a single-use coupon for a customer (a quick % off, or a copy of one of your codes) and send it in the buyer&#39;s thread.
 *CustomersApi* | [**createLoyaltyAirdropCancel**](docs/Api/CustomersApi.md#createloyaltyairdropcancel) | **POST** /v1/loyalty/airdrops/{id}/cancel | Cancel a queued or failed airdrop (one already sent is the member’s).
 *CustomersApi* | [**createLoyaltyAirdropCheck**](docs/Api/CustomersApi.md#createloyaltyairdropcheck) | **POST** /v1/loyalty/airdrops/{id}/check | Read a submitted airdrop’s receipt again now.
 *CustomersApi* | [**createLoyaltyAirdropPrepare**](docs/Api/CustomersApi.md#createloyaltyairdropprepare) | **POST** /v1/loyalty/airdrops/{id}/prepare | The mint transaction for your launch owner wallet to send: chain, from, to (your launch contract) and calldata, to the member’s verified wallet. Refused airdrop_not_sendable with a reason when it cannot be built.
@@ -565,14 +638,21 @@ Class | Method | HTTP request | Description
 *CustomersApi* | [**createLoyaltyProgramMemberOverride**](docs/Api/CustomersApi.md#createloyaltyprogrammemberoverride) | **POST** /v1/loyalty/program/members/{id}/override | Pin a member to a tier (tierId null clears the pin), with a reason.
 *CustomersApi* | [**createLoyaltyProgramMemberPoint**](docs/Api/CustomersApi.md#createloyaltyprogrammemberpoint) | **POST** /v1/loyalty/program/members/{id}/points | Give a member points by hand (Idempotency-Key required: the same key awards once). Fires loyalty.points_awarded.
 *CustomersApi* | [**createLoyaltyTier**](docs/Api/CustomersApi.md#createloyaltytier) | **POST** /v1/loyalty/tiers | Add a tier: name, look, threshold and typed perks (% off, free shipping, early access, members-only listings, wholesale access, token gates, airdrops, Bucks, World items, event tickets, …).
+*CustomersApi* | [**createStoreCredit**](docs/Api/CustomersApi.md#createstorecredit) | **POST** /v1/store-credit | Issue store credit to a buyer who has bought from you: amountCents, reason (goodwill, return, loyalty_reward, gift_card), an optional note and expiry (else the store policy). Idempotency-Key makes a retry issue once.
+*CustomersApi* | [**createStoreCreditAccountAdjust**](docs/Api/CustomersApi.md#createstorecreditaccountadjust) | **POST** /v1/store-credit/accounts/{id}/adjust | Adjust a store credit balance up or down (deltaCents, never below 0) with a note. Idempotency-Key makes a retry apply once.
 *CustomersApi* | [**deleteLoyaltyReward**](docs/Api/CustomersApi.md#deleteloyaltyreward) | **DELETE** /v1/loyalty/rewards/{rewardId} | Take a reward off the shelf. Perks already redeemed stay with their buyers.
 *CustomersApi* | [**deleteLoyaltyTier**](docs/Api/CustomersApi.md#deleteloyaltytier) | **DELETE** /v1/loyalty/tiers/{id} | Delete a tier; its members are re-evaluated.
 *CustomersApi* | [**getCustomer**](docs/Api/CustomersApi.md#getcustomer) | **GET** /v1/customers/{handle} | Get one customer: recent 50 orders, buyer profiles per platform, and stats over all of their orders.
 *CustomersApi* | [**getCustomerNote**](docs/Api/CustomersApi.md#getcustomernote) | **GET** /v1/customers/{handle}/notes | Your private notes on a customer (empty when none). Works before their first order.
+*CustomersApi* | [**getCustomerResolve**](docs/Api/CustomersApi.md#getcustomerresolve) | **GET** /v1/customers/resolve | The buyer panel for one buyer handle: lifetime orders and spend across platforms, returns, disputes, last order, loyalty tier and points, open offers, notes and VIP / Problem flags.
 *CustomersApi* | [**getLoyaltyAirdrop**](docs/Api/CustomersApi.md#getloyaltyairdrop) | **GET** /v1/loyalty/airdrops/{id} | One loyalty NFT airdrop: member, collection, recipient wallet, transaction hash and status.
 *CustomersApi* | [**getLoyaltyClub**](docs/Api/CustomersApi.md#getloyaltyclub) | **GET** /v1/loyalty/club | Your loyalty club: tiers and how many members are in each.
 *CustomersApi* | [**getLoyaltyProgram**](docs/Api/CustomersApi.md#getloyaltyprogram) | **GET** /v1/loyalty/program | Your loyalty program: qualification (spend, orders, points), window, joining, downgrade and grace, and its tiers with typed perks.
 *CustomersApi* | [**getLoyaltyProgramMember**](docs/Api/CustomersApi.md#getloyaltyprogrammember) | **GET** /v1/loyalty/program/members/{id} | One member: standing, tier, progress, perks held, history and any override.
+*CustomersApi* | [**getStoreCreditAccount**](docs/Api/CustomersApi.md#getstorecreditaccount) | **GET** /v1/store-credit/accounts/{id} | One buyer’s store credit account with its entry history: issued, spent at checkout, returned on refunds, expired and adjusted.
+*CustomersApi* | [**getStoreCreditCustomer**](docs/Api/CustomersApi.md#getstorecreditcustomer) | **GET** /v1/store-credit/customers/{buyerId} | A customer’s store credit account at your store, or null when they hold none.
+*CustomersApi* | [**getStoreCreditCustomerByHandle**](docs/Api/CustomersApi.md#getstorecreditcustomerbyhandle) | **GET** /v1/store-credit/customers/by-handle/{handle} | The Crossly buyer behind a customer handle (from your Crossly orders under it) and their store credit account; nulls when the handle has no single Crossly buyer.
+*CustomersApi* | [**getStoreCreditPolicy**](docs/Api/CustomersApi.md#getstorecreditpolicy) | **GET** /v1/store-credit/policy | Your store credit policy: how many days newly issued credit lasts (null &#x3D; never expires) and the bonus on returns refunded as credit (basis points).
 *CustomersApi* | [**listCustomers**](docs/Api/CustomersApi.md#listcustomers) | **GET** /v1/customers | List aggregated customers (group-by lower(buyer_username)), each with its best avatar, display name and star rating.
 *CustomersApi* | [**listLoyaltyAirdrops**](docs/Api/CustomersApi.md#listloyaltyairdrops) | **GET** /v1/loyalty/airdrops | NFT airdrops your loyalty tiers earned members: queued to send, submitted (waiting on the receipt), sent, failed (with why) or cancelled.
 *CustomersApi* | [**listLoyaltyMembers**](docs/Api/CustomersApi.md#listloyaltymembers) | **GET** /v1/loyalty/members | Your loyalty club’s members, by spend with you.
@@ -580,12 +660,15 @@ Class | Method | HTTP request | Description
 *CustomersApi* | [**listLoyaltyProgramMemberPoints**](docs/Api/CustomersApi.md#listloyaltyprogrammemberpoints) | **GET** /v1/loyalty/program/members/{id}/points | A member’s points history: purchases, hunts, event check-ins, photo reviews, group buys, manual grants and redeemed rewards.
 *CustomersApi* | [**listLoyaltyProgramMembers**](docs/Api/CustomersApi.md#listloyaltyprogrammembers) | **GET** /v1/loyalty/program/members | Your loyalty members with tier, standing, grace and overrides; search, tier, status and sort filters.
 *CustomersApi* | [**listLoyaltyRewards**](docs/Api/CustomersApi.md#listloyaltyrewards) | **GET** /v1/loyalty/rewards | Your loyalty rewards shelf: typed perks members buy with points, each with its cost, stock left, per-member limit and how many were redeemed.
+*CustomersApi* | [**listStoreCredit**](docs/Api/CustomersApi.md#liststorecredit) | **GET** /v1/store-credit | Your store’s buyers with store credit: balance, the soonest expiry, newest movement; biggest balance first. &#x60;meta.totalCents&#x60; is the credit outstanding.
+*CustomersApi* | [**updateCustomerFlag**](docs/Api/CustomersApi.md#updatecustomerflag) | **PUT** /v1/customers/{handle}/flags | Flag a customer VIP and/or Problem buyer (one flag covers them on every marketplace).
 *CustomersApi* | [**updateCustomerNote**](docs/Api/CustomersApi.md#updatecustomernote) | **PUT** /v1/customers/{handle}/notes | Save your private notes on a customer (an empty string clears them).
 *CustomersApi* | [**updateLoyaltyClub**](docs/Api/CustomersApi.md#updateloyaltyclub) | **PUT** /v1/loyalty/club | Create or update your loyalty club: name, on/off, and up to 6 spend tiers each with a discount (≤ 30%) and perks.
 *CustomersApi* | [**updateLoyaltyProgram**](docs/Api/CustomersApi.md#updateloyaltyprogram) | **PUT** /v1/loyalty/program | Create or update your loyalty program settings.
 *CustomersApi* | [**updateLoyaltyReward**](docs/Api/CustomersApi.md#updateloyaltyreward) | **PUT** /v1/loyalty/rewards | Replace the rewards shelf (up to 50 rewards). A price perk (% off, $ off, free shipping) is redeemed as a single-use code.
 *CustomersApi* | [**updateLoyaltyRewardByRewardId**](docs/Api/CustomersApi.md#updateloyaltyrewardbyrewardid) | **PUT** /v1/loyalty/rewards/{rewardId} | Add a reward to the shelf, or replace the one with this id.
 *CustomersApi* | [**updateLoyaltyTier**](docs/Api/CustomersApi.md#updateloyaltytier) | **PUT** /v1/loyalty/tiers/{id} | Replace a tier. Members holding it get the edited perks.
+*CustomersApi* | [**updateStoreCreditPolicy**](docs/Api/CustomersApi.md#updatestorecreditpolicy) | **PUT** /v1/store-credit/policy | Replace the store credit policy: expiryDays (1-3650 or null) and returnBonusBps (0-5000). Applies to credit issued from now on.
 *DAOApi* | [**createDaoProposal**](docs/Api/DAOApi.md#createdaoproposal) | **POST** /v1/dao/proposals | Raise a proposal. Starts as a draft.
 *DAOApi* | [**createDaoProposalFinalise**](docs/Api/DAOApi.md#createdaoproposalfinalise) | **POST** /v1/dao/proposals/{id}/finalise | Close a proposal whose window has passed and record the outcome.
 *DAOApi* | [**createDaoProposalOpen**](docs/Api/DAOApi.md#createdaoproposalopen) | **POST** /v1/dao/proposals/{id}/open | Put your draft to a vote. Snapshots voting power.
@@ -652,19 +735,39 @@ Class | Method | HTTP request | Description
 *DiscountsApi* | [**createDiscountCodeGenerate**](docs/Api/DiscountsApi.md#creatediscountcodegenerate) | **POST** /v1/discount-codes/{id}/generate | Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
 *DiscountsApi* | [**createDiscountCodePauseAll**](docs/Api/DiscountsApi.md#creatediscountcodepauseall) | **POST** /v1/discount-codes/pause-all | Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
 *DiscountsApi* | [**createDiscountCodeStatus**](docs/Api/DiscountsApi.md#creatediscountcodestatus) | **POST** /v1/discount-codes/{id}/status | Pause, resume (active) or archive a discount code.
+*DiscountsApi* | [**createDiscountGiftCard**](docs/Api/DiscountsApi.md#creatediscountgiftcard) | **POST** /v1/discounts/gift-cards | Issue a store gift card (no payment): &#x60;{ amountCents, recipientEmail, recipientName?, message?, deliverAt? }&#x60;. The code is emailed to the recipient and redeems to credit at the store.
+*DiscountsApi* | [**createDiscountGiftCardResend**](docs/Api/DiscountsApi.md#creatediscountgiftcardresend) | **POST** /v1/discounts/gift-cards/{id}/resend | Re-send a delivered, unredeemed store gift card to its recipient with a NEW code; the old code stops working.
+*DiscountsApi* | [**createDiscountGiftCardVoid**](docs/Api/DiscountsApi.md#creatediscountgiftcardvoid) | **POST** /v1/discounts/gift-cards/{id}/void | Void an unredeemed store gift card: its code stops working. A redeemed card cannot be voided.
 *DiscountsApi* | [**createDiscountHolder**](docs/Api/DiscountsApi.md#creatediscountholder) | **POST** /v1/discounts/holders | Create a Collection holders deal in the store (X-Storefront-Id; default store when omitted).
+*DiscountsApi* | [**createDiscountOfferRuleSendNow**](docs/Api/DiscountsApi.md#creatediscountofferrulesendnow) | **POST** /v1/discounts/offer-rules/send-now | Crossly shop: send a percent-off offer to the watchers of every watched live listing (or &#x60;listingIds&#x60;).
+*DiscountsApi* | [**createDiscountSale**](docs/Api/DiscountsApi.md#creatediscountsale) | **POST** /v1/discounts/sales | Start a timed sale: percent off or one sale price, a window, marketplaces, a listing filter and a floor.
+*DiscountsApi* | [**createDiscountSaleEnd**](docs/Api/DiscountsApi.md#creatediscountsaleend) | **POST** /v1/discounts/sales/{id}/end | End a sale now: a scheduled one is cancelled, a live one has every price put back on the spot.
+*DiscountsApi* | [**createPromoRule**](docs/Api/DiscountsApi.md#createpromorule) | **POST** /v1/promo-rules | Create a store promo rule.
+*DiscountsApi* | [**createPromoRulePreview**](docs/Api/DiscountsApi.md#createpromorulepreview) | **POST** /v1/promo-rules/preview | Preview a hypothetical cart of your listings against your promo rules (or one unsaved draft): what each line gets, free shipping, and why each rule did or did not apply.
+*DiscountsApi* | [**createPromoRuleStatus**](docs/Api/DiscountsApi.md#createpromorulestatus) | **POST** /v1/promo-rules/{id}/status | Pause, resume or archive a store promo rule.
 *DiscountsApi* | [**deleteAutomaticDiscount**](docs/Api/DiscountsApi.md#deleteautomaticdiscount) | **DELETE** /v1/automatic-discounts/{id} | Delete an automatic discount.
 *DiscountsApi* | [**deleteDiscountHolder**](docs/Api/DiscountsApi.md#deletediscountholder) | **DELETE** /v1/discounts/holders/{id} | Delete a Collection holders deal. Returns &#x60;{ ok }&#x60;.
+*DiscountsApi* | [**deletePromoRule**](docs/Api/DiscountsApi.md#deletepromorule) | **DELETE** /v1/promo-rules/{id} | Delete a store promo rule; carts stop getting it at once.
 *DiscountsApi* | [**getDiscountCode**](docs/Api/DiscountsApi.md#getdiscountcode) | **GET** /v1/discount-codes/{id} | One discount code with its rules and usage.
 *DiscountsApi* | [**getDiscountCodeShare**](docs/Api/DiscountsApi.md#getdiscountcodeshare) | **GET** /v1/discount-codes/{id}/share | The share link that pre-applies the code at checkout (the store page with ?code&#x3D;) and a QR code of it as a PNG data URL.
+*DiscountsApi* | [**getDiscountGiftCardSetting**](docs/Api/DiscountsApi.md#getdiscountgiftcardsetting) | **GET** /v1/discounts/gift-cards/settings | The store’s gift card settings: whether it sells them, preset amounts, custom min/max and expiry (null &#x3D; never).
 *DiscountsApi* | [**getDiscountHolder**](docs/Api/DiscountsApi.md#getdiscountholder) | **GET** /v1/discounts/holders/{id} | One Collection holders deal with its usage (uses, cents given).
+*DiscountsApi* | [**getDiscountOfferRule**](docs/Api/DiscountsApi.md#getdiscountofferrule) | **GET** /v1/discounts/offer-rules | Your \&quot;send offers to interested buyers\&quot; rules: price bands, exclusions, per-marketplace switches and minimums, follow-ups.
+*DiscountsApi* | [**getPromoRule**](docs/Api/DiscountsApi.md#getpromorule) | **GET** /v1/promo-rules/{id} | One store promo rule.
 *DiscountsApi* | [**listAutomaticDiscounts**](docs/Api/DiscountsApi.md#listautomaticdiscounts) | **GET** /v1/automatic-discounts | Your automatic discounts (buy more, save more): quantity and mixed-item tiers, scope, channels and schedule.
 *DiscountsApi* | [**listDiscountCodeRedemptions**](docs/Api/DiscountsApi.md#listdiscountcoderedemptions) | **GET** /v1/discount-codes/{id}/redemptions | A code’s usage history: orders, masked buyers, region, channel and the amount given, newest first.
 *DiscountsApi* | [**listDiscountCodes**](docs/Api/DiscountsApi.md#listdiscountcodes) | **GET** /v1/discount-codes | Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage.
+*DiscountsApi* | [**listDiscountGiftCards**](docs/Api/DiscountsApi.md#listdiscountgiftcards) | **GET** /v1/discounts/gift-cards | The store’s own gift cards (sold on its site, issued, or live-show prizes), newest first, with &#x60;meta.summary&#x60;: sold, issued, redeemed and the balance outstanding. Codes are never returned.
 *DiscountsApi* | [**listDiscountHolders**](docs/Api/DiscountsApi.md#listdiscountholders) | **GET** /v1/discounts/holders | The store’s Collection holders deals: a percent off for buyers holding any token of a collection (by chain + contract), with scope, channels, schedule, stacking and limits.
+*DiscountsApi* | [**listDiscountOfferRuleActivity**](docs/Api/DiscountsApi.md#listdiscountofferruleactivity) | **GET** /v1/discounts/offer-rules/activity | Run history of the offer-rule workflows (&#x60;page&#x60;, &#x60;pageSize&#x60;).
+*DiscountsApi* | [**listDiscountSales**](docs/Api/DiscountsApi.md#listdiscountsales) | **GET** /v1/discounts/sales | Your timed sales, newest first: live, scheduled or ended (&#x60;status&#x60; filters), with the workflow that runs each.
+*DiscountsApi* | [**listPromoRules**](docs/Api/DiscountsApi.md#listpromorules) | **GET** /v1/promo-rules | Your store promo rules: tiered bundles, buy one get one, free gifts, spend thresholds and free shipping over a threshold, with conditions, reward, schedule, priority and stacking.
 *DiscountsApi* | [**updateAutomaticDiscount**](docs/Api/DiscountsApi.md#updateautomaticdiscount) | **PUT** /v1/automatic-discounts/{id} | Replace an automatic discount.
 *DiscountsApi* | [**updateDiscountCode**](docs/Api/DiscountsApi.md#updatediscountcode) | **PATCH** /v1/discount-codes/{id} | Update a discount code. The code itself can be renamed only until it is first used.
+*DiscountsApi* | [**updateDiscountGiftCardSetting**](docs/Api/DiscountsApi.md#updatediscountgiftcardsetting) | **PUT** /v1/discounts/gift-cards/settings | Patch the store’s gift card settings: &#x60;{ enabled?, presetsCents?, allowCustom?, minCents?, maxCents?, expiryMonths? (60|84|120|null), headline? }&#x60;.
 *DiscountsApi* | [**updateDiscountHolder**](docs/Api/DiscountsApi.md#updatediscountholder) | **PUT** /v1/discounts/holders/{id} | Replace a Collection holders deal.
+*DiscountsApi* | [**updateDiscountOfferRule**](docs/Api/DiscountsApi.md#updatediscountofferrule) | **PUT** /v1/discounts/offer-rules | Save the offer rules.
+*DiscountsApi* | [**updatePromoRule**](docs/Api/DiscountsApi.md#updatepromorule) | **PUT** /v1/promo-rules/{id} | Replace a store promo rule.
 *DropsApi* | [**createDrop**](docs/Api/DropsApi.md#createdrop) | **POST** /v1/drops | Set up a drop: { title, listingIds (1-10 of your live Crossly listings), units (at most their stock), opensLineAt, releaseAt (ISO), eligibility: \&quot;signed_in\&quot; | \&quot;verified\&quot; }. The line opens at opensLineAt with a published seed commitment; the draw runs at releaseAt.
 *DropsApi* | [**deleteDrop**](docs/Api/DropsApi.md#deletedrop) | **DELETE** /v1/drops/{id} | Call a drop off before its line opens.
 *DropsApi* | [**getDrop**](docs/Api/DropsApi.md#getdrop) | **GET** /v1/drops/{id} | A drop: its listings, units, times, eligibility, the sha256 seed commitment and the entry count. After release also the revealed seed, the sorted entry ids and the draw order (recompute it with drawWinners(seed, dropId, entryIds, units)).
@@ -696,6 +799,7 @@ Class | Method | HTTP request | Description
 *FundingApi* | [**createFundingPoolUnstakeCancel**](docs/Api/FundingApi.md#createfundingpoolunstakecancel) | **POST** /v1/funding/pool/unstake/{id}/cancel | Cancel a queued unstake that has not been paid yet.
 *FundingApi* | [**createFundingPoolWaitlist**](docs/Api/FundingApi.md#createfundingpoolwaitlist) | **POST** /v1/funding/pool/waitlist | Join the staker waitlist: told the moment staking into the funding pool opens.
 *FundingApi* | [**createFundingRepay**](docs/Api/FundingApi.md#createfundingrepay) | **POST** /v1/funding/repay | Repay. source \&quot;balance\&quot; (default) takes it from your available Stripe payout balance and applies it at once. source \&quot;card\&quot; returns a PaymentIntent client secret to confirm with Stripe; source \&quot;checkout\&quot; returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \&quot;cbx\&quot; pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
+*FundingApi* | [**createFundingWaitlist**](docs/Api/FundingApi.md#createfundingwaitlist) | **POST** /v1/funding/waitlist | Ask to be told when Crossly Funding opens (while the funding pool holds no capital). Idempotent: one entry per seller, the first ask keeps its place; requestedAmountCents (optional) is the amount you have in mind, never a limit. You are notified once, the first time the pool can lend.
 *FundingApi* | [**deleteFundingMember**](docs/Api/FundingApi.md#deletefundingmember) | **DELETE** /v1/funding/members/{memberUserId} | Remove a team member’s funding limit: they can no longer draw.
 *FundingApi* | [**getFundingControl**](docs/Api/FundingApi.md#getfundingcontrol) | **GET** /v1/funding/controls | Your funding spend controls: approved uses, supplier allow/block lists, the approval threshold, the two-person rule and each team member’s funding limit.
 *FundingApi* | [**getFundingDraw**](docs/Api/FundingApi.md#getfundingdraw) | **GET** /v1/funding/draws/{id} | One draw: amount, use, supplier, stage and its timeline (requested → approved → disbursed → spent → repaid).
@@ -741,13 +845,20 @@ Class | Method | HTTP request | Description
 *GroupBuysApi* | [**getGroupBuyParticipantsCsv**](docs/Api/GroupBuysApi.md#getgroupbuyparticipantscsv) | **GET** /v1/group-buys/{id}/participants.csv | Every participant of a group buy as CSV: quantity, status, amounts and ship-to.
 *GroupBuysApi* | [**listGroupBuys**](docs/Api/GroupBuysApi.md#listgroupbuys) | **GET** /v1/group-buys | Your group buys, open ones first: tiers, buyers joined, the price reached and when it ends.
 *GroupBuysApi* | [**updateGroupBuy**](docs/Api/GroupBuysApi.md#updategroupbuy) | **PATCH** /v1/group-buys/{id} | Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
+*HubApi* | [**createHubAgentChange**](docs/Api/HubApi.md#createhubagentchange) | **POST** /v1/hub/agent-changes | Stage a Hub write for the seller to approve instead of running it: &#x60;tool&#x60; (discount_code_create, discount_code_update, discount_code_archive, promo_rule_create, sale_create, sale_end, drop_create, drop_schedule, live_show_create, campaign_send, gift_card_issue, review_reply, brand_kit_update, wholesale_lot_create, campaigns_create, campaigns_send), &#x60;params&#x60; (path ids the tool needs), &#x60;fields&#x60; (the body its own /v1 route takes), &#x60;summary&#x60; (one line the seller reads) and &#x60;reason&#x60;. Refused (400 agent_guardrail) past the store’s agent guardrails. The seller is asked on their phone; apply it once approved.
+*HubApi* | [**createHubAgentChangeApply**](docs/Api/HubApi.md#createhubagentchangeapply) | **POST** /v1/hub/agent-changes/{id}/apply | Run an APPROVED agent change: its /v1 route runs now with this token (only the token that staged it). &#x60;statusCode&#x60; and &#x60;response&#x60; are that route’s answer; a 4xx marks the change failed, a 5xx leaves it approved to try again. 409 agent_change_state while it is not approved.
+*HubApi* | [**createHubAgentChangeWithdraw**](docs/Api/HubApi.md#createhubagentchangewithdraw) | **POST** /v1/hub/agent-changes/{id}/withdraw | Withdraw an agent change nobody applied yet (pending or approved): it never runs.
+*HubApi* | [**getHubAgentChange**](docs/Api/HubApi.md#gethubagentchange) | **GET** /v1/hub/agent-changes/{id} | One agent change: what it does, its status, the decision and, once applied, the route’s answer.
+*HubApi* | [**getHubAgentGuardrail**](docs/Api/HubApi.md#gethubagentguardrail) | **GET** /v1/hub/agent-guardrails | The store’s agent guardrails: &#x60;maxDiscountPct&#x60; (the biggest discount an agent may stage), &#x60;offerFloorPct&#x60; (no price under this % of list), &#x60;maxBatchItems&#x60; (most items one change touches), &#x60;expiryHours&#x60; (how long a change waits for a decision). The seller sets them in the app.
+*HubApi* | [**listHubAgentChanges**](docs/Api/HubApi.md#listhubagentchanges) | **GET** /v1/hub/agent-changes | The store’s agent changes, newest first: &#x60;status&#x60; open (pending + approved, default) | all | pending | approved | rejected | applied | failed | cancelled | expired; &#x60;page&#x60;, &#x60;pageSize&#x60; (≤ 100). This is the Hub’s attention queue for agents.
 *ImportsApi* | [**createImport**](docs/Api/ImportsApi.md#createimport) | **POST** /v1/imports | Start a bulk-import job for an existing platform connection.
+*ImportsApi* | [**createImportCompetitor**](docs/Api/ImportsApi.md#createimportcompetitor) | **POST** /v1/imports/competitor | Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
 *ImportsApi* | [**getImport**](docs/Api/ImportsApi.md#getimport) | **GET** /v1/imports/{id} | Get one import job.
 *ImportsApi* | [**getImportSite**](docs/Api/ImportsApi.md#getimportsite) | **GET** /v1/imports/sites | Which sites (eBay marketplaces) an account&#39;s listings are on, with counts — to choose what an import brings in.
 *ImportsApi* | [**listImports**](docs/Api/ImportsApi.md#listimports) | **GET** /v1/imports | List bulk-import jobs.
 *InboxApi* | [**createInboxAiSuggest**](docs/Api/InboxApi.md#createinboxaisuggest) | **POST** /v1/inbox/ai-suggest | AI reply suggestion for a conversation.
 *InboxApi* | [**createInboxCannedResponse**](docs/Api/InboxApi.md#createinboxcannedresponse) | **POST** /v1/inbox/canned-responses | Create a canned response (added to the end of the list).
-*InboxApi* | [**createInboxConversationBulk**](docs/Api/InboxApi.md#createinboxconversationbulk) | **POST** /v1/inbox/conversations/bulk | Bulk mark read / mark unread / soft-delete conversations.
+*InboxApi* | [**createInboxConversationBulk**](docs/Api/InboxApi.md#createinboxconversationbulk) | **POST** /v1/inbox/conversations/bulk | Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
 *InboxApi* | [**createInboxConversationBulkAiRespond**](docs/Api/InboxApi.md#createinboxconversationbulkairespond) | **POST** /v1/inbox/conversations/bulk-ai-respond | AI reply suggestion for multiple conversations — draft or send.
 *InboxApi* | [**createInboxConversationOfferAction**](docs/Api/InboxApi.md#createinboxconversationofferaction) | **POST** /v1/inbox/conversations/{id}/offer-action | Accept / counter / decline an active offer on a conversation.
 *InboxApi* | [**createInboxMessageTriage**](docs/Api/InboxApi.md#createinboxmessagetriage) | **POST** /v1/inbox/messages/{id}/triage | Manually re-triage a buyer message.
@@ -759,21 +870,35 @@ Class | Method | HTTP request | Description
 *InboxApi* | [**createVideoRequestUploadUrl**](docs/Api/InboxApi.md#createvideorequestuploadurl) | **POST** /v1/video-requests/upload-url | A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
 *InboxApi* | [**deleteInboxCannedResponse**](docs/Api/InboxApi.md#deleteinboxcannedresponse) | **DELETE** /v1/inbox/canned-responses/{id} | Delete a canned response.
 *InboxApi* | [**getInbox**](docs/Api/InboxApi.md#getinbox) | **GET** /v1/inbox/{id} | Get one conversation with its messages and the item it is about (itemTitle, itemThumbnail, itemPrice, itemCurrency, itemUrl on the platform, listingId in Crossly, crosslyListingSlug, canSendOffer). An offer made in the thread is a message with offerAmount + offerStatus.
+*InboxApi* | [**getInboxAssignee**](docs/Api/InboxApi.md#getinboxassignee) | **GET** /v1/inbox/assignees | Who a conversation can be assigned to: the account owner and every active teammate.
 *InboxApi* | [**getInboxCannedResponse**](docs/Api/InboxApi.md#getinboxcannedresponse) | **GET** /v1/inbox/canned-responses | List canned responses in the seller&#39;s order.
 *InboxApi* | [**getInboxConversationMessage**](docs/Api/InboxApi.md#getinboxconversationmessage) | **GET** /v1/inbox/conversations/{id}/messages | Paginated messages for a conversation.
 *InboxApi* | [**getInboxConversationUnreadCount**](docs/Api/InboxApi.md#getinboxconversationunreadcount) | **GET** /v1/inbox/conversations/unread-count | Unread conversation count (threads only; /v1/inbox/counts adds offers).
 *InboxApi* | [**getInboxCount**](docs/Api/InboxApi.md#getinboxcount) | **GET** /v1/inbox/counts | Inbox badges: unread and needs-reply, split into conversations and offers.
-*InboxApi* | [**listInbox**](docs/Api/InboxApi.md#listinbox) | **GET** /v1/inbox | List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts.
+*InboxApi* | [**getInboxSetting**](docs/Api/InboxApi.md#getinboxsetting) | **GET** /v1/inbox/settings | Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+*InboxApi* | [**listInbox**](docs/Api/InboxApi.md#listinbox) | **GET** /v1/inbox | List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts; &#x60;assignee&#x60; (me | none | a user id) and &#x60;snoozed&#x60; to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
 *InboxApi* | [**listVideoRequests**](docs/Api/InboxApi.md#listvideorequests) | **GET** /v1/video-requests | Buyers asking for a video of your items. status: open (default), answered, declined or all.
 *InboxApi* | [**updateInboxCannedResponse**](docs/Api/InboxApi.md#updateinboxcannedresponse) | **PUT** /v1/inbox/canned-responses/{id} | Update a canned response.
 *InboxApi* | [**updateInboxCannedResponseOrder**](docs/Api/InboxApi.md#updateinboxcannedresponseorder) | **PUT** /v1/inbox/canned-responses/order | Reorder canned responses.
-*InboxApi* | [**updateInboxConversation**](docs/Api/InboxApi.md#updateinboxconversation) | **PATCH** /v1/inbox/conversations/{id} | Mark read / change status / close conversation.
+*InboxApi* | [**updateInboxConversation**](docs/Api/InboxApi.md#updateinboxconversation) | **PATCH** /v1/inbox/conversations/{id} | Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null &#x3D; unassign) or snooze it (snoozedUntil ISO, null &#x3D; bring it back).
+*InboxApi* | [**updateInboxSetting**](docs/Api/InboxApi.md#updateinboxsetting) | **PUT** /v1/inbox/settings | Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
 *IntegrationsApi* | [**createCrmIntegration**](docs/Api/IntegrationsApi.md#createcrmintegration) | **POST** /v1/crm/integrations | Connect a custom webhook CRM or Mailchimp. HubSpot, Salesforce, Pipedrive and Zoho connect by signing in from the dashboard.
 *IntegrationsApi* | [**createCrmIntegrationTest**](docs/Api/IntegrationsApi.md#createcrmintegrationtest) | **POST** /v1/crm/integrations/{id}/test | Send a sample buyer to the CRM and report whether it arrived, in one sanitized line.
 *IntegrationsApi* | [**createDesignToolImport**](docs/Api/IntegrationsApi.md#createdesigntoolimport) | **POST** /v1/design-tools/import | Import Figma frames or Canva pages as images on the Crossly CDN, for the site editor, share cards, ad creatives, Branding drops or lookbooks.
 *IntegrationsApi* | [**createEmailProvider**](docs/Api/IntegrationsApi.md#createemailprovider) | **POST** /v1/email-providers | Connect an email sender (16 providers). The key is encrypted; the event webhook URL is returned once.
 *IntegrationsApi* | [**createEmailProviderTest**](docs/Api/IntegrationsApi.md#createemailprovidertest) | **POST** /v1/email-providers/{id}/test | Send a real test email through the sender; the result is one sanitized line.
 *IntegrationsApi* | [**createEmailProviderWebhookUrl**](docs/Api/IntegrationsApi.md#createemailproviderwebhookurl) | **POST** /v1/email-providers/{id}/webhook-url | Make a new event webhook URL for the sender (the old one stops working). It is returned once.
+*IntegrationsApi* | [**createIntegrationLinearIssue**](docs/Api/IntegrationsApi.md#createintegrationlinearissue) | **POST** /v1/integrations/linear/issues | Create a Linear issue from a listing, order, inventory item, workflow or marketplace connection, in the connection&#39;s team (or &#x60;teamId&#x60;). The body links back to the record in Crossly.
+*IntegrationsApi* | [**createIntegrationNotionConnectUrl**](docs/Api/IntegrationsApi.md#createintegrationnotionconnecturl) | **POST** /v1/integrations/notion/connect-url | The Notion consent URL to open in a browser. Share one page in Notion&#39;s picker; Crossly makes its databases there.
+*IntegrationsApi* | [**createIntegrationNotionSync**](docs/Api/IntegrationsApi.md#createintegrationnotionsync) | **POST** /v1/integrations/notion/sync | Sync now: queue a full sync (changed rows written, rows gone from Crossly moved to the Notion trash).
+*IntegrationsApi* | [**createIntegrationQuickbookAccountDefault**](docs/Api/IntegrationsApi.md#createintegrationquickbookaccountdefault) | **POST** /v1/integrations/quickbooks/accounts/defaults | Create the default accounts and items the company is missing (Marketplace Sales, Marketplace Fees, …) and map them.
+*IntegrationsApi* | [**createIntegrationQuickbookConnectUrl**](docs/Api/IntegrationsApi.md#createintegrationquickbookconnecturl) | **POST** /v1/integrations/quickbooks/connect-url | Intuit&#39;s consent URL to open in a browser. Connecting lands on the QuickBooks settings page.
+*IntegrationsApi* | [**createIntegrationQuickbookDocRepost**](docs/Api/IntegrationsApi.md#createintegrationquickbookdocrepost) | **POST** /v1/integrations/quickbooks/docs/{id}/repost | Post a failed document, or one deleted or voided in QuickBooks, again (queued with the next sync).
+*IntegrationsApi* | [**createIntegrationQuickbookStart**](docs/Api/IntegrationsApi.md#createintegrationquickbookstart) | **POST** /v1/integrations/quickbooks/start | Start syncing with the current settings: posts every sale since the start date, then keeps posting daily.
+*IntegrationsApi* | [**createIntegrationQuickbookSync**](docs/Api/IntegrationsApi.md#createintegrationquickbooksync) | **POST** /v1/integrations/quickbooks/sync | Sync now: queue a sync (new sales and refunds assigned and posted, failed documents retried).
+*IntegrationsApi* | [**createIntegrationSlackTest**](docs/Api/IntegrationsApi.md#createintegrationslacktest) | **POST** /v1/integrations/slack/{id}/test | Post a test message to the chosen channel.
+*IntegrationsApi* | [**createIntegrationSupabaseConnectUrl**](docs/Api/IntegrationsApi.md#createintegrationsupabaseconnecturl) | **POST** /v1/integrations/supabase/connect-url | The Supabase consent URL to open in a browser. After consent the seller lands on Settings › Integrations › Supabase to pick a project.
+*IntegrationsApi* | [**createIntegrationSupabaseSync**](docs/Api/IntegrationsApi.md#createintegrationsupabasesync) | **POST** /v1/integrations/supabase/sync | Sync now: queue a full sync (every row upserted, rows gone from Crossly removed).
 *IntegrationsApi* | [**createNotificationIntegration**](docs/Api/IntegrationsApi.md#createnotificationintegration) | **POST** /v1/notification-integrations | Deprecated alias: add a Slack/Discord/JSON webhook for automations. Use POST /api/v1/webhooks with kind.
 *IntegrationsApi* | [**createNotificationIntegrationTest**](docs/Api/IntegrationsApi.md#createnotificationintegrationtest) | **POST** /v1/notification-integrations/{id}/test | Deprecated alias: send a test message to a destination. Use POST /api/v1/webhooks/{id}/test.
 *IntegrationsApi* | [**createNotifyAction**](docs/Api/IntegrationsApi.md#createnotifyaction) | **POST** /v1/notify/actions | Decide a notification action from its signed token (an offer, a reprice, a label buy, a workflow approval). Single use; the token must be your own. Errors: expired (410), already decided (409).
@@ -782,24 +907,60 @@ Class | Method | HTTP request | Description
 *IntegrationsApi* | [**createPrintMailCredentialTestById**](docs/Api/IntegrationsApi.md#createprintmailcredentialtestbyid) | **POST** /v1/print-mail/credentials/{id}/test | Re-check a saved Lob or PostGrid key; the result is one sanitized line.
 *IntegrationsApi* | [**deleteCrmIntegration**](docs/Api/IntegrationsApi.md#deletecrmintegration) | **DELETE** /v1/crm/integrations/{id} | Disconnect a CRM. Buyers stop flowing to it; its delivery log goes with it.
 *IntegrationsApi* | [**deleteDesignTool**](docs/Api/IntegrationsApi.md#deletedesigntool) | **DELETE** /v1/design-tools/{tool} | Disconnect Figma or Canva for the store.
+*IntegrationsApi* | [**deleteDiscord**](docs/Api/IntegrationsApi.md#deletediscord) | **DELETE** /v1/discord | Disconnect your Discord account: alerts and store commands stop.
+*IntegrationsApi* | [**deleteDiscordFeed**](docs/Api/IntegrationsApi.md#deletediscordfeed) | **DELETE** /v1/discord/feeds/{id} | Turn off a store feed you set up in a Discord channel.
 *IntegrationsApi* | [**deleteEmailProvider**](docs/Api/IntegrationsApi.md#deleteemailprovider) | **DELETE** /v1/email-providers/{id} | Disconnect an email sender. The next newest becomes the default.
+*IntegrationsApi* | [**deleteIntegrationLinear**](docs/Api/IntegrationsApi.md#deleteintegrationlinear) | **DELETE** /v1/integrations/linear | Disconnect Linear from the store: the token is revoked at Linear and deleted from Crossly.
+*IntegrationsApi* | [**deleteIntegrationNotion**](docs/Api/IntegrationsApi.md#deleteintegrationnotion) | **DELETE** /v1/integrations/notion | Disconnect Notion for this store: Crossly revokes and forgets its token and stops syncing. The databases stay in Notion.
+*IntegrationsApi* | [**deleteIntegrationQuickbook**](docs/Api/IntegrationsApi.md#deleteintegrationquickbook) | **DELETE** /v1/integrations/quickbooks | Disconnect QuickBooks for this store: Crossly revokes and forgets its tokens and stops posting. Posted documents stay in QuickBooks.
+*IntegrationsApi* | [**deleteIntegrationSentry**](docs/Api/IntegrationsApi.md#deleteintegrationsentry) | **DELETE** /v1/integrations/sentry | Disconnect the store&#39;s Sentry integration (its tokens are deleted).
+*IntegrationsApi* | [**deleteIntegrationSentryLink**](docs/Api/IntegrationsApi.md#deleteintegrationsentrylink) | **DELETE** /v1/integrations/sentry/links/{id} | Unlink one Sentry issue from its Crossly record.
+*IntegrationsApi* | [**deleteIntegrationSlack**](docs/Api/IntegrationsApi.md#deleteintegrationslack) | **DELETE** /v1/integrations/slack/{id} | Disconnect a Slack workspace from the store: Slack revokes the bot token and Crossly deletes it.
+*IntegrationsApi* | [**deleteIntegrationSupabase**](docs/Api/IntegrationsApi.md#deleteintegrationsupabase) | **DELETE** /v1/integrations/supabase | Disconnect Supabase: Crossly forgets its tokens and stops syncing. The crossly tables stay in the project.
 *IntegrationsApi* | [**deleteNotificationIntegration**](docs/Api/IntegrationsApi.md#deletenotificationintegration) | **DELETE** /v1/notification-integrations/{id} | Deprecated alias: delete a notification destination. Use DELETE /api/v1/webhooks/{id}.
 *IntegrationsApi* | [**deletePrintMailCredential**](docs/Api/IntegrationsApi.md#deleteprintmailcredential) | **DELETE** /v1/print-mail/credentials/{id} | Remove a print and mail account.
 *IntegrationsApi* | [**getDesignTool**](docs/Api/IntegrationsApi.md#getdesigntool) | **GET** /v1/design-tools/{tool} | Whether Figma or Canva is connected for the store, and as whom. Never the token.
+*IntegrationsApi* | [**getDiscord**](docs/Api/IntegrationsApi.md#getdiscord) | **GET** /v1/discord | Your Crossly Discord app link: Discord account, whether DMs reach you, install links, alert settings and channel feeds.
 *IntegrationsApi* | [**getIntegration**](docs/Api/IntegrationsApi.md#getintegration) | **GET** /v1/integrations | Every connected integration of the store (AI, CRM, email senders, design apps) as uniform rows.
+*IntegrationsApi* | [**getIntegrationLinear**](docs/Api/IntegrationsApi.md#getintegrationlinear) | **GET** /v1/integrations/linear | The store&#39;s Linear connection: workspace, team, project, labels, event toggles and status (never a token). &#x60;configured&#x60; is false when this deployment has no Linear app.
+*IntegrationsApi* | [**getIntegrationNotion**](docs/Api/IntegrationsApi.md#getintegrationnotion) | **GET** /v1/integrations/notion | The store&#39;s Notion sync: workspace, parent page, the Crossly databases, last sync, rows per database, the last error.
+*IntegrationsApi* | [**getIntegrationQuickbook**](docs/Api/IntegrationsApi.md#getintegrationquickbook) | **GET** /v1/integrations/quickbooks | The store&#39;s QuickBooks Online connection: company, settings, last sync, failed and out-of-sync documents, the last error.
+*IntegrationsApi* | [**getIntegrationSentry**](docs/Api/IntegrationsApi.md#getintegrationsentry) | **GET** /v1/integrations/sentry | The store&#39;s Sentry integration: configured, install link, linked org and status.
+*IntegrationsApi* | [**getIntegrationSlack**](docs/Api/IntegrationsApi.md#getintegrationslack) | **GET** /v1/integrations/slack | The store&#39;s Slack workspaces: channel, event toggles and status (never a token). &#x60;configured&#x60; is false when this deployment has no Slack app.
+*IntegrationsApi* | [**getIntegrationSlackChannel**](docs/Api/IntegrationsApi.md#getintegrationslackchannel) | **GET** /v1/integrations/slack/{id}/channels | Channels the Crossly bot can see in that workspace (public, and private ones it was invited to).
+*IntegrationsApi* | [**getIntegrationSupabase**](docs/Api/IntegrationsApi.md#getintegrationsupabase) | **GET** /v1/integrations/supabase | Supabase sync status: the project, the crossly schema version, last sync, row counts per table, the last error.
 *IntegrationsApi* | [**getPrintMailEstimate**](docs/Api/IntegrationsApi.md#getprintmailestimate) | **GET** /v1/print-mail/estimate | Estimate a printed lookbook send: pieces × the seller&#39;s own per-piece price, per format the account&#39;s provider prints.
 *IntegrationsApi* | [**listCrmIntegrationLogs**](docs/Api/IntegrationsApi.md#listcrmintegrationlogs) | **GET** /v1/crm/integrations/{id}/logs | A CRM connection&#39;s delivery log, newest first, paged; filter by status.
 *IntegrationsApi* | [**listCrmIntegrations**](docs/Api/IntegrationsApi.md#listcrmintegrations) | **GET** /v1/crm/integrations | The store&#39;s CRM connections: provider, name, sync settings, health. Secrets are redacted.
+*IntegrationsApi* | [**listIntegrationLinearIssues**](docs/Api/IntegrationsApi.md#listintegrationlinearissues) | **GET** /v1/integrations/linear/issues | Linear issues Crossly filed for the store (newest first): by store events and by hand. Filter by &#x60;recordType&#x60; + &#x60;recordId&#x60;, or &#x60;state&#x60;.
+*IntegrationsApi* | [**listIntegrationLinearTeamLabels**](docs/Api/IntegrationsApi.md#listintegrationlinearteamlabels) | **GET** /v1/integrations/linear/teams/{teamId}/labels | A Linear team&#39;s labels and the workspace&#39;s labels, for &#x60;labelIds&#x60;.
+*IntegrationsApi* | [**listIntegrationLinearTeamProjects**](docs/Api/IntegrationsApi.md#listintegrationlinearteamprojects) | **GET** /v1/integrations/linear/teams/{teamId}/projects | A Linear team&#39;s projects, for &#x60;projectId&#x60;.
+*IntegrationsApi* | [**listIntegrationLinearTeams**](docs/Api/IntegrationsApi.md#listintegrationlinearteams) | **GET** /v1/integrations/linear/teams | Teams in the connected Linear workspace, for &#x60;teamId&#x60;.
+*IntegrationsApi* | [**listIntegrationNotionPages**](docs/Api/IntegrationsApi.md#listintegrationnotionpages) | **GET** /v1/integrations/notion/pages | The Notion pages shared with Crossly (id, title, url, icon), to pick the one the databases go under.
+*IntegrationsApi* | [**listIntegrationQuickbookAccounts**](docs/Api/IntegrationsApi.md#listintegrationquickbookaccounts) | **GET** /v1/integrations/quickbooks/accounts | The QuickBooks company&#39;s active accounts (id, name, type), for the account mapping.
+*IntegrationsApi* | [**listIntegrationQuickbookDocs**](docs/Api/IntegrationsApi.md#listintegrationquickbookdocs) | **GET** /v1/integrations/quickbooks/docs | Sync history: the QuickBooks documents Crossly posted or will post, newest first, with status and error. Page with &#x60;cursor&#x60;.
+*IntegrationsApi* | [**listIntegrationQuickbookTaxCodes**](docs/Api/IntegrationsApi.md#listintegrationquickbooktaxcodes) | **GET** /v1/integrations/quickbooks/tax-codes | The QuickBooks company&#39;s tax codes (companies outside the US pick the exempt one every line carries).
+*IntegrationsApi* | [**listIntegrationSentryActions**](docs/Api/IntegrationsApi.md#listintegrationsentryactions) | **GET** /v1/integrations/sentry/actions | The Sentry Alert Action log: each alert event Crossly acted on and what it did.
+*IntegrationsApi* | [**listIntegrationSentryLinks**](docs/Api/IntegrationsApi.md#listintegrationsentrylinks) | **GET** /v1/integrations/sentry/links | Sentry issues linked to the store&#39;s listings, orders and workflow runs.
+*IntegrationsApi* | [**listIntegrationSupabaseProjects**](docs/Api/IntegrationsApi.md#listintegrationsupabaseprojects) | **GET** /v1/integrations/supabase/projects | The connected Supabase account&#39;s projects (ref, name, region, status), to pick one.
 *IntegrationsApi* | [**listNotificationIntegrations**](docs/Api/IntegrationsApi.md#listnotificationintegrations) | **GET** /v1/notification-integrations | Deprecated (one release; use GET /api/v1/webhooks): every webhook of the seller as an old-style notification destination (provider slack/discord/webhook, plus kind), and any destination not yet copied to webhooks.
 *IntegrationsApi* | [**listPrintMailCredentials**](docs/Api/IntegrationsApi.md#listprintmailcredentials) | **GET** /v1/print-mail/credentials | The store&#39;s Lob and PostGrid accounts: mode, key as last 4, return address, per-piece prices.
 *IntegrationsApi* | [**updateCrmIntegration**](docs/Api/IntegrationsApi.md#updatecrmintegration) | **PATCH** /v1/crm/integrations/{id} | Rename, pause, re-key or change what a CRM receives (sources, opted-in only, field mapping). Blank secrets keep the stored ones.
 *IntegrationsApi* | [**updateDesignTool**](docs/Api/IntegrationsApi.md#updatedesigntool) | **PUT** /v1/design-tools/{tool} | Connect Figma with a personal access token, or save your own Canva Connect app (client id + secret; finish the Canva sign-in in the dashboard).
+*IntegrationsApi* | [**updateDiscordAlert**](docs/Api/IntegrationsApi.md#updatediscordalert) | **PATCH** /v1/discord/alerts | Which alerts reach you in Discord, and instant or one daily summary at an hour of your timezone.
 *IntegrationsApi* | [**updateEmailProvider**](docs/Api/IntegrationsApi.md#updateemailprovider) | **PATCH** /v1/email-providers/{id} | Edit an email sender: label, from address, reply-to, default, settings. Blank secrets keep the stored ones.
+*IntegrationsApi* | [**updateIntegrationLinear**](docs/Api/IntegrationsApi.md#updateintegrationlinear) | **PATCH** /v1/integrations/linear | Set the team issues are filed in (&#x60;teamId&#x60;, null stops automatic issues), the project and labels, and which store events file an issue (&#x60;events&#x60;).
+*IntegrationsApi* | [**updateIntegrationNotionPage**](docs/Api/IntegrationsApi.md#updateintegrationnotionpage) | **PUT** /v1/integrations/notion/page | Sync under this Notion page: makes the Crossly Sales and Inventory databases (and Listings, when on) there now and queues the first full sync.
+*IntegrationsApi* | [**updateIntegrationNotionSetting**](docs/Api/IntegrationsApi.md#updateintegrationnotionsetting) | **PATCH** /v1/integrations/notion/settings | Turn the optional Crossly Listings database on or off.
+*IntegrationsApi* | [**updateIntegrationQuickbookSetting**](docs/Api/IntegrationsApi.md#updateintegrationquickbooksetting) | **PATCH** /v1/integrations/quickbooks/settings | Change the sync settings: summary or per-order mode, start date, time zone, clearing account mode, COGS posting, the account mapping (role → QuickBooks account id) and the tax code.
+*IntegrationsApi* | [**updateIntegrationSlack**](docs/Api/IntegrationsApi.md#updateintegrationslack) | **PATCH** /v1/integrations/slack/{id} | Set the channel Crossly posts to (&#x60;channelId&#x60;, null to stop) and which events it posts (&#x60;notify&#x60;).
+*IntegrationsApi* | [**updateIntegrationSupabaseProject**](docs/Api/IntegrationsApi.md#updateintegrationsupabaseproject) | **PUT** /v1/integrations/supabase/project | Sync into this Supabase project: creates the crossly schema there now and queues the first full sync.
 *IntegrationsApi* | [**updateNotificationIntegration**](docs/Api/IntegrationsApi.md#updatenotificationintegration) | **PATCH** /v1/notification-integrations/{id} | Deprecated alias: edit a notification destination. Use PATCH /api/v1/webhooks/{id}.
 *IntegrationsApi* | [**updatePrintMailCredential**](docs/Api/IntegrationsApi.md#updateprintmailcredential) | **PATCH** /v1/print-mail/credentials/{id} | Change a print and mail account: label, return address, per-piece prices (cents per format).
 *InventoryApi* | [**createCatalogMatchConfirm**](docs/Api/InventoryApi.md#createcatalogmatchconfirm) | **POST** /v1/catalog-matches/{id}/confirm | Confirm a catalog-match suggestion: links the item to the catalog product (sets its market_sku_id), so sold comps and market pricing apply to it.
 *InventoryApi* | [**createCatalogMatchDismiss**](docs/Api/InventoryApi.md#createcatalogmatchdismiss) | **POST** /v1/catalog-matches/{id}/dismiss | Dismiss a catalog-match suggestion. That product is never suggested for this item again.
 *InventoryApi* | [**createInventory**](docs/Api/InventoryApi.md#createinventory) | **POST** /v1/inventory | Create a new inventory item.
+*InventoryApi* | [**createInventoryAdjust**](docs/Api/InventoryApi.md#createinventoryadjust) | **POST** /v1/inventory/{id}/adjust | Adjust stock with a reason.
 *InventoryApi* | [**createInventoryBulkArchive**](docs/Api/InventoryApi.md#createinventorybulkarchive) | **POST** /v1/inventory/bulk-archive | Bulk archive inventory items (soft).
 *InventoryApi* | [**createInventoryBulkDelete**](docs/Api/InventoryApi.md#createinventorybulkdelete) | **POST** /v1/inventory/bulk-delete | Bulk delete inventory items (delinks listings).
 *InventoryApi* | [**createInventoryBulkLabel**](docs/Api/InventoryApi.md#createinventorybulklabel) | **POST** /v1/inventory/bulk-labels | Bulk add/remove labels on inventory items.
@@ -809,10 +970,17 @@ Class | Method | HTTP request | Description
 *InventoryApi* | [**createInventoryCsvExport**](docs/Api/InventoryApi.md#createinventorycsvexport) | **POST** /v1/inventory/csv/export | Export inventory as CSV. Round-trips back through csv/import.
 *InventoryApi* | [**createInventoryCsvImport**](docs/Api/InventoryApi.md#createinventorycsvimport) | **POST** /v1/inventory/csv/import | Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
 *InventoryApi* | [**createInventoryHoldRelease**](docs/Api/InventoryApi.md#createinventoryholdrelease) | **POST** /v1/inventory/holds/{holdId}/release | Release an inventory hold.
+*InventoryApi* | [**createInventoryLabelPrint**](docs/Api/InventoryApi.md#createinventorylabelprint) | **POST** /v1/inventory/labels/print | Print inventory labels: SKU / QR labels for items, or bin labels for locations.
 *InventoryApi* | [**createInventoryLabelRename**](docs/Api/InventoryApi.md#createinventorylabelrename) | **POST** /v1/inventory/labels/rename | Rename a label across every inventory item.
 *InventoryApi* | [**createInventoryMerge**](docs/Api/InventoryApi.md#createinventorymerge) | **POST** /v1/inventory/merge | Merge inventory items that are the same physical item into one (stock is not summed).
+*InventoryApi* | [**createInventoryMove**](docs/Api/InventoryApi.md#createinventorymove) | **POST** /v1/inventory/move | Move inventory items to a location.
+*InventoryApi* | [**createInventoryStockCountApply**](docs/Api/InventoryApi.md#createinventorystockcountapply) | **POST** /v1/inventory/stock-counts/{id}/apply | Apply a stock count as a recount.
 *InventoryApi* | [**createInventoryUnitIdentifier**](docs/Api/InventoryApi.md#createinventoryunitidentifier) | **POST** /v1/inventory/{id}/units/identifiers | Record a serial, IMEI, or licence key against an inventory item.
-*InventoryApi* | [**createInventoryUnitLookup**](docs/Api/InventoryApi.md#createinventoryunitlookup) | **POST** /v1/inventory/units/lookup | Find a unit by identifier.
+*InventoryApi* | [**createInventoryUnitLookup**](docs/Api/InventoryApi.md#createinventoryunitlookup) | **POST** /v1/inventory/units/lookup | Find a unit by identifier, or by any scanned code.
+*InventoryApi* | [**createLocation**](docs/Api/InventoryApi.md#createlocation) | **POST** /v1/locations | Create an inventory location.
+*InventoryApi* | [**createRestockOrder**](docs/Api/InventoryApi.md#createrestockorder) | **POST** /v1/restock-orders | Create a restock purchase order.
+*InventoryApi* | [**createRestockOrderPayWithFunding**](docs/Api/InventoryApi.md#createrestockorderpaywithfunding) | **POST** /v1/restock-orders/{id}/pay-with-funding | Pay a restock purchase order with Crossly Funding.
+*InventoryApi* | [**createRestockOrderReceive**](docs/Api/InventoryApi.md#createrestockorderreceive) | **POST** /v1/restock-orders/{id}/receive | Receive units of a restock purchase order into stock.
 *InventoryApi* | [**createSpatialPropertyDeedLease**](docs/Api/InventoryApi.md#createspatialpropertydeedlease) | **POST** /v1/spatial/property/deeds/{id}/lease | Offer your plot for lease.
 *InventoryApi* | [**createSpatialPropertyDeedList**](docs/Api/InventoryApi.md#createspatialpropertydeedlist) | **POST** /v1/spatial/property/deeds/{id}/list | List your plot for resale.
 *InventoryApi* | [**createSpatialPropertyDeedMaintenance**](docs/Api/InventoryApi.md#createspatialpropertydeedmaintenance) | **POST** /v1/spatial/property/deeds/{id}/maintenance | Pay a plot&#39;s maintenance forward.
@@ -828,6 +996,8 @@ Class | Method | HTTP request | Description
 *InventoryApi* | [**createSpatialStreetRequest**](docs/Api/InventoryApi.md#createspatialstreetrequest) | **POST** /v1/spatial/streets/requests | Ask to found a street.
 *InventoryApi* | [**createSpatialStreetRequestFound**](docs/Api/InventoryApi.md#createspatialstreetrequestfound) | **POST** /v1/spatial/streets/requests/{id}/found | Found an approved street, in CBX.
 *InventoryApi* | [**deleteInventory**](docs/Api/InventoryApi.md#deleteinventory) | **DELETE** /v1/inventory/{id} | Soft-archive an inventory item.
+*InventoryApi* | [**deleteLocation**](docs/Api/InventoryApi.md#deletelocation) | **DELETE** /v1/locations/{id} | Archive an inventory location.
+*InventoryApi* | [**deleteRestockOrder**](docs/Api/InventoryApi.md#deleterestockorder) | **DELETE** /v1/restock-orders/{id} | Delete a draft restock purchase order.
 *InventoryApi* | [**deleteSpatialStreetPlot**](docs/Api/InventoryApi.md#deletespatialstreetplot) | **DELETE** /v1/spatial/streets/{slug}/plot | Take your shop off a street.
 *InventoryApi* | [**getGameEventSummary**](docs/Api/InventoryApi.md#getgameeventsummary) | **GET** /v1/games/events/{eventId}/summary | The results of one of your metaverse events (a Branding event of type scavenger_hunt or pack_break): for a hunt -- status, place, coins and clues, players, finishers, winners (place, masked name, when) and the rewards paid or failed per kind; for a pack break -- status, whether it is live on the stage, spots, spots sold and hits revealed. 404 for an event that is not a World event of yours.
 *InventoryApi* | [**getGameHuntBuild**](docs/Api/InventoryApi.md#getgamehuntbuild) | **GET** /v1/games/hunts/{id}/build | One of your scavenger hunts as the in-world builder sees it: place, rules (days, time limit, hints, winners, ordered), rewards, the build document (coins and clue signs with positions), what still blocks publishing, and buildLink -- the Worlds app link that opens the builder. Read-only: coins are placed in the World.
@@ -838,15 +1008,22 @@ Class | Method | HTTP request | Description
 *InventoryApi* | [**getInventoryAging**](docs/Api/InventoryApi.md#getinventoryaging) | **GET** /v1/inventory/aging | Unsold stock by days since first listed (unlisted, 0-7, 7-30, 30-90, 90+), each bucket with items, units, known cost (items without a cost counted separately) and listed value.
 *InventoryApi* | [**getInventoryCatalogMatch**](docs/Api/InventoryApi.md#getinventorycatalogmatch) | **GET** /v1/inventory/{id}/catalog-matches | One inventory item&#39;s catalog binding (if confirmed) and its pending match suggestions.
 *InventoryApi* | [**getInventoryFacet**](docs/Api/InventoryApi.md#getinventoryfacet) | **GET** /v1/inventory/facets | Distinct brands + categories across this user&#39;s inventory.
+*InventoryApi* | [**getInventoryKit**](docs/Api/InventoryApi.md#getinventorykit) | **GET** /v1/inventory/{id}/kit | Get an inventory kit&#39;s contents.
 *InventoryApi* | [**getInventoryLabel**](docs/Api/InventoryApi.md#getinventorylabel) | **GET** /v1/inventory/labels | List every distinct label across this user&#39;s inventory.
+*InventoryApi* | [**getInventoryLabelPrintSetting**](docs/Api/InventoryApi.md#getinventorylabelprintsetting) | **GET** /v1/inventory/labels/print-settings | The store&#39;s default label template and fields, and every template.
 *InventoryApi* | [**getInventoryLabelStat**](docs/Api/InventoryApi.md#getinventorylabelstat) | **GET** /v1/inventory/labels/stats | List distinct labels with usage counts + colors.
 *InventoryApi* | [**getInventorySellThrough**](docs/Api/InventoryApi.md#getinventorysellthrough) | **GET** /v1/inventory/sell-through | Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
 *InventoryApi* | [**getInventorySkuExist**](docs/Api/InventoryApi.md#getinventoryskuexist) | **GET** /v1/inventory/sku-exists | Check whether a SKU is already in use on this user&#39;s inventory.
+*InventoryApi* | [**getInventoryStale**](docs/Api/InventoryApi.md#getinventorystale) | **GET** /v1/inventory/stale | Stale listings: active listings live at least &#x60;days&#x60; (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+*InventoryApi* | [**getInventoryStockCount**](docs/Api/InventoryApi.md#getinventorystockcount) | **GET** /v1/inventory/stock-counts/{id} | Get a stock count with its lines.
+*InventoryApi* | [**getInventoryStockCountVariance**](docs/Api/InventoryApi.md#getinventorystockcountvariance) | **GET** /v1/inventory/stock-counts/{id}/variance | Get what a stock count found against the books.
 *InventoryApi* | [**getInventoryValueHistory**](docs/Api/InventoryApi.md#getinventoryvaluehistory) | **GET** /v1/inventory/value-history | Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
+*InventoryApi* | [**getLocationContent**](docs/Api/InventoryApi.md#getlocationcontent) | **GET** /v1/locations/{id}/contents | Get what is stored in one inventory location.
 *InventoryApi* | [**getMainStage**](docs/Api/InventoryApi.md#getmainstage) | **GET** /v1/main-stage | The Crossly World Main Stage right now: the live show (title, kind, host lineup), the stream on its big screen while a lineup host is on air, how many people are there (it holds 64 per copy and opens copies as it fills) and what is on next.
 *InventoryApi* | [**getPetMine**](docs/Api/InventoryApi.md#getpetmine) | **GET** /v1/pets/mine | Your Crossly World pets: every kind (cat, dog, slab bot) with whether you own it, when it was earned and the ways to earn it (a quest or a reputation level -- pets are never sold), plus the pet walking beside you and the one greeting visitors at your shop door.
 *InventoryApi* | [**getReputation**](docs/Api/InventoryApi.md#getreputation) | **GET** /v1/reputation/{profile} | Somebody&#39;s public reputation levels by their storefront handle: the level on each track and their nameplate badge. 404 for an unknown handle.
 *InventoryApi* | [**getReputationMine**](docs/Api/InventoryApi.md#getreputationmine) | **GET** /v1/reputation/mine | Your Crossly World reputation: four tracks (trader, collector, seller, host) with points, level, what each level has unlocked and the next unlock, and how the points were earned (recency-weighted; a lost dispute or a failed authentication costs points). Earned from real activity only; nothing buys a level.
+*InventoryApi* | [**getRestockOrder**](docs/Api/InventoryApi.md#getrestockorder) | **GET** /v1/restock-orders/{id} | Get a restock purchase order with its lines and receipts.
 *InventoryApi* | [**getSpatialAddress**](docs/Api/InventoryApi.md#getspatialaddress) | **GET** /v1/spatial/address/{street}/{number} | The shop at an address.
 *InventoryApi* | [**getSpatialAuctionPublic**](docs/Api/InventoryApi.md#getspatialauctionpublic) | **GET** /v1/spatial/auction/public/{slug} | A shared saleroom, opened by its public share handle.
 *InventoryApi* | [**getSpatialAuctionRoom**](docs/Api/InventoryApi.md#getspatialauctionroom) | **GET** /v1/spatial/auction/rooms/{sceneId} | What the rostrum says in this room, right now.
@@ -875,13 +1052,18 @@ Class | Method | HTTP request | Description
 *InventoryApi* | [**listHomeOfTheWeek**](docs/Api/InventoryApi.md#listhomeoftheweek) | **GET** /v1/homes/of-the-week | Home of the week: open homes by how many different people signed their guestbook in the last 7 days, most first.
 *InventoryApi* | [**listInventory**](docs/Api/InventoryApi.md#listinventory) | **GET** /v1/inventory | List inventory items.
 *InventoryApi* | [**listInventoryActivity**](docs/Api/InventoryApi.md#listinventoryactivity) | **GET** /v1/inventory/{id}/activity | Activity log for an inventory item (created/sold/edited/etc.).
+*InventoryApi* | [**listInventoryAdjustments**](docs/Api/InventoryApi.md#listinventoryadjustments) | **GET** /v1/inventory/adjustments | List stock adjustments (the adjustments ledger).
 *InventoryApi* | [**listInventoryHoldIssues**](docs/Api/InventoryApi.md#listinventoryholdissues) | **GET** /v1/inventory/holds/issues | List the stock problems the holds ledger finds.
 *InventoryApi* | [**listInventoryHolds**](docs/Api/InventoryApi.md#listinventoryholds) | **GET** /v1/inventory/{id}/holds | List the holds on an inventory item.
 *InventoryApi* | [**listInventoryIds**](docs/Api/InventoryApi.md#listinventoryids) | **GET** /v1/inventory/ids | Filter inventory → return matching id list.
+*InventoryApi* | [**listInventoryReorder**](docs/Api/InventoryApi.md#listinventoryreorder) | **GET** /v1/inventory/reorder | List items due a restock (at or below their reorder point).
+*InventoryApi* | [**listInventoryStockCounts**](docs/Api/InventoryApi.md#listinventorystockcounts) | **GET** /v1/inventory/stock-counts | List stock counts.
 *InventoryApi* | [**listInventoryUnits**](docs/Api/InventoryApi.md#listinventoryunits) | **GET** /v1/inventory/{id}/units | List the individually identified units of an inventory item.
 *InventoryApi* | [**listJobAppraisals**](docs/Api/InventoryApi.md#listjobappraisals) | **GET** /v1/jobs/appraisals | Open price checks appraisers can answer (Collector level 3+ holding 3+ pieces in the category), newest first, optionally one market category. Each has its bounty; meta.payOn says whether bounties are paid yet.
 *InventoryApi* | [**listJobShifts**](docs/Api/InventoryApi.md#listjobshifts) | **GET** /v1/jobs/shifts | Open shifts on the Crossly World Jobs board, soonest first: shop staff shifts in boutiques and grading-desk helper shifts, each with its window, place and pay. meta.payOn says whether Crossly is paying jobs yet.
+*InventoryApi* | [**listLocations**](docs/Api/InventoryApi.md#listlocations) | **GET** /v1/locations | List the store&#39;s inventory locations (warehouses, zones, shelves, bins).
 *InventoryApi* | [**listMainStageEvents**](docs/Api/InventoryApi.md#listmainstageevents) | **GET** /v1/main-stage/events | Live and upcoming Main Stage events, soonest first: brand launches, creator meetups, talks, live sales and festival shows, each with its window and host lineup.
+*InventoryApi* | [**listRestockOrders**](docs/Api/InventoryApi.md#listrestockorders) | **GET** /v1/restock-orders | List restock purchase orders.
 *InventoryApi* | [**listSpatialAuctionRoomLots**](docs/Api/InventoryApi.md#listspatialauctionroomlots) | **GET** /v1/spatial/auction/rooms/{sceneId}/lots | The catalogue: every lot in the session this room is hosting.
 *InventoryApi* | [**listSpatialAuctionRooms**](docs/Api/InventoryApi.md#listspatialauctionrooms) | **GET** /v1/spatial/auction/rooms | Rooms of yours that are hosting an auction.
 *InventoryApi* | [**listSpatialDeedListings**](docs/Api/InventoryApi.md#listspatialdeedlistings) | **GET** /v1/spatial/deeds/listings | Plots for resale.
@@ -900,9 +1082,14 @@ Class | Method | HTTP request | Description
 *InventoryApi* | [**listWorldBlocks**](docs/Api/InventoryApi.md#listworldblocks) | **GET** /v1/world/blocks | The people you blocked in Crossly World, as you saw them (label, never the account behind a pseudonym), oldest first. Blocks are made in a room, on the person.
 *InventoryApi* | [**listWorldItemSearch**](docs/Api/InventoryApi.md#listworlditemsearch) | **GET** /v1/world/items/search | Find an item on a shelf anywhere in Crossly World: what public rooms have for sale now, by title or catalogue name (q, 2+ characters). Each hit names the room (roomSlug) and the item (itemId); /c/&lt;roomSlug&gt;?item&#x3D;&lt;itemId&gt; opens it there.
 *InventoryApi* | [**listWorldRoomWants**](docs/Api/InventoryApi.md#listworldroomwants) | **GET** /v1/world/rooms/{sceneId}/wants | Items your room shows but does not sell that visitors said they would buy (\&quot;I&#39;d buy this\&quot;), most wanted first: itemId and how many people.
+*InventoryApi* | [**searchInventoryUnits**](docs/Api/InventoryApi.md#searchinventoryunits) | **GET** /v1/inventory/units | Search the identified units of your store (serials, IMEIs) across every item.
 *InventoryApi* | [**updateInventory**](docs/Api/InventoryApi.md#updateinventory) | **PATCH** /v1/inventory/{id} | Update an inventory item (partial).
 *InventoryApi* | [**updateInventoryAssignee**](docs/Api/InventoryApi.md#updateinventoryassignee) | **PATCH** /v1/inventory/assignee | Assign many inventory items to a teammate, round robin across several, or unassign them (null).
 *InventoryApi* | [**updateInventoryAssigneeById**](docs/Api/InventoryApi.md#updateinventoryassigneebyid) | **PATCH** /v1/inventory/{id}/assignee | Assign one inventory item to a teammate, or unassign it (null).
+*InventoryApi* | [**updateInventoryKit**](docs/Api/InventoryApi.md#updateinventorykit) | **PUT** /v1/inventory/{id}/kit | Set an inventory kit&#39;s contents.
+*InventoryApi* | [**updateInventoryLabelPrintSetting**](docs/Api/InventoryApi.md#updateinventorylabelprintsetting) | **PUT** /v1/inventory/labels/print-settings | Set the store&#39;s default label template and fields.
+*InventoryApi* | [**updateLocation**](docs/Api/InventoryApi.md#updatelocation) | **PATCH** /v1/locations/{id} | Change an inventory location.
+*InventoryApi* | [**updateRestockOrder**](docs/Api/InventoryApi.md#updaterestockorder) | **PATCH** /v1/restock-orders/{id} | Update a restock purchase order, send it or close it.
 *InventoryApi* | [**updateSpatialEmployeeConfig**](docs/Api/InventoryApi.md#updatespatialemployeeconfig) | **PUT** /v1/spatial/employee/config | Create or replace the shop employee in one of your rooms.
 *InventoryApi* | [**updateSpatialShopStaffWage**](docs/Api/InventoryApi.md#updatespatialshopstaffwage) | **PUT** /v1/spatial/shop/staff/{grantId}/wage | Set a staff member&#39;s weekly wage.
 *ListingsApi* | [**createAiDetectionDispute**](docs/Api/ListingsApi.md#createaidetectiondispute) | **POST** /v1/ai-detections/{id}/dispute | Dispute an AI-image detection on your photo (sends it to Crossly review).
@@ -910,27 +1097,60 @@ Class | Method | HTTP request | Description
 *ListingsApi* | [**createEventPublish**](docs/Api/ListingsApi.md#createeventpublish) | **POST** /v1/events/{id}/publish | Publish an event: its page goes live, and with notifyFollowers your followers are told once.
 *ListingsApi* | [**createListing**](docs/Api/ListingsApi.md#createlisting) | **POST** /v1/listings | Create a listing and fan out crosspost jobs across platforms.
 *ListingsApi* | [**createListingBulk**](docs/Api/ListingsApi.md#createlistingbulk) | **POST** /v1/listings/bulk | Create up to 50 listings in one call, with a result per item.
+*ListingsApi* | [**createListingBulkAttachShow**](docs/Api/ListingsApi.md#createlistingbulkattachshow) | **POST** /v1/listings/bulk-attach-show | Add listings to a show. source crossly: each listing’s Crossly copy joins the show’s lineup (mode lineup). source whatnot: the listing’s Whatnot tab records the show (mode lineup, reserved_for_live or flash_sale with flash.percent).
+*ListingsApi* | [**createListingBulkAutomation**](docs/Api/ListingsApi.md#createlistingbulkautomation) | **POST** /v1/listings/bulk-automation | Run a one-click bulk automation (offers, share, relist, price drop) on a selection.
+*ListingsApi* | [**createListingBulkAutomationPreview**](docs/Api/ListingsApi.md#createlistingbulkautomationpreview) | **POST** /v1/listings/bulk-automation/preview | Preview a one-click bulk automation: which listings are eligible and why the others are skipped.
 *ListingsApi* | [**createListingBulkCheckStatus**](docs/Api/ListingsApi.md#createlistingbulkcheckstatus) | **POST** /v1/listings/bulk-check-status | Check listing status on platforms
 *ListingsApi* | [**createListingBulkCrosspost**](docs/Api/ListingsApi.md#createlistingbulkcrosspost) | **POST** /v1/listings/bulk-crosspost | Bulk crosspost (no delist phase)
+*ListingsApi* | [**createListingBulkCrosspostPreflight**](docs/Api/ListingsApi.md#createlistingbulkcrosspostpreflight) | **POST** /v1/listings/bulk-crosspost/preflight | Preflight a bulk crosspost: which marketplaces can take the selection
 *ListingsApi* | [**createListingBulkDelete**](docs/Api/ListingsApi.md#createlistingbulkdelete) | **POST** /v1/listings/bulk-delete | Bulk archive + delist
 *ListingsApi* | [**createListingBulkDelist**](docs/Api/ListingsApi.md#createlistingbulkdelist) | **POST** /v1/listings/bulk-delist | Bulk delist from platforms
 *ListingsApi* | [**createListingBulkDelistPreview**](docs/Api/ListingsApi.md#createlistingbulkdelistpreview) | **POST** /v1/listings/bulk-delist-preview | Preview which marketplaces a delist would touch
+*ListingsApi* | [**createListingBulkDuplicate**](docs/Api/ListingsApi.md#createlistingbulkduplicate) | **POST** /v1/listings/bulk-duplicate | One draft copy of each listing (1-100), titled like the original. A listing that cannot be copied is reported on its row; after a plan-limit refusal the rest are reported refused.
 *ListingsApi* | [**createListingBulkHardDelete**](docs/Api/ListingsApi.md#createlistingbulkharddelete) | **POST** /v1/listings/bulk-hard-delete | Permanently delete listings (live ones need allowLive)
 *ListingsApi* | [**createListingBulkRelist**](docs/Api/ListingsApi.md#createlistingbulkrelist) | **POST** /v1/listings/bulk-relist | Bulk relist across platforms
 *ListingsApi* | [**createListingBulkUpdate**](docs/Api/ListingsApi.md#createlistingbulkupdate) | **POST** /v1/listings/bulk-update | Bulk update listing fields
+*ListingsApi* | [**createListingBulkUpdatePreview**](docs/Api/ListingsApi.md#createlistingbulkupdatepreview) | **POST** /v1/listings/bulk-update/preview | Preview a bulk listing field update
 *ListingsApi* | [**createListingById**](docs/Api/ListingsApi.md#createlistingbyid) | **POST** /v1/listings/by-ids | Fetch hydrated listings by ID
+*ListingsApi* | [**createListingChangeSetRevert**](docs/Api/ListingsApi.md#createlistingchangesetrevert) | **POST** /v1/listings/change-sets/{id}/revert | Undo a change set.
 *ListingsApi* | [**createListingCheckDuplicate**](docs/Api/ListingsApi.md#createlistingcheckduplicate) | **POST** /v1/listings/check-duplicates | Check whether the seller already owns something matching this title/photo, and what to do about it.
 *ListingsApi* | [**createListingCombine**](docs/Api/ListingsApi.md#createlistingcombine) | **POST** /v1/listings/combine | Combine duplicate listings into one: sums their stock, delists and archives the rest.
+*ListingsApi* | [**createListingCsvExport**](docs/Api/ListingsApi.md#createlistingcsvexport) | **POST** /v1/listings/csv/export | Export listings as CSV: the listings list query as &#x60;filter&#x60;, or &#x60;listingIds&#x60;, with &#x60;columns&#x60; [{ key, header }] (default: every column). Round-trips through csv/import (keep the Id column to update instead of adding).
+*ListingsApi* | [**createListingCsvImportCommit**](docs/Api/ListingsApi.md#createlistingcsvimportcommit) | **POST** /v1/listings/csv/import/commit | Import a listings CSV, all or nothing: rows without an Id become drafts, rows with one update only the cells that changed (blank cells are left alone). Any row problem is a 400 and nothing is written.
+*ListingsApi* | [**createListingCsvImportValidate**](docs/Api/ListingsApi.md#createlistingcsvimportvalidate) | **POST** /v1/listings/csv/import/validate | Check a listings CSV (at most 1000 rows) without writing: drafts it adds, listings it changes, row problems.
+*ListingsApi* | [**createListingDelistOutcomeRetry**](docs/Api/ListingsApi.md#createlistingdelistoutcomeretry) | **POST** /v1/listings/delist-outcomes/{id}/retry | Retry a sale&#39;s failed delist on one marketplace.
 *ListingsApi* | [**createListingDiscrepancyResolve**](docs/Api/ListingsApi.md#createlistingdiscrepancyresolve) | **POST** /v1/listings/{id}/discrepancies/{discrepancyId}/resolve | Resolve a detected marketplace-drift discrepancy: accept the platform value, push ours back, relist to apply it, or dismiss.
+*ListingsApi* | [**createListingDuplicate**](docs/Api/ListingsApi.md#createlistingduplicate) | **POST** /v1/listings/{id}/duplicate | Copy a listing into 1-50 new drafts titled like the original (no \&quot;[COPY]\&quot; suffix; &#x60;duplicatedFromId&#x60; links back). Content, photos and overrides are copied; marketplace state, stats and sale state never are. Works on sold and archived listings too (list similar).
 *ListingsApi* | [**createListingImportByUrl**](docs/Api/ListingsApi.md#createlistingimportbyurl) | **POST** /v1/listings/{id}/import-by-url | Attach a real platform listing to this listing by pasting its live URL.
+*ListingsApi* | [**createListingIssueDismiss**](docs/Api/ListingsApi.md#createlistingissuedismiss) | **POST** /v1/listings/issues/{key}/dismiss | Dismiss a listing issue for 7 or 30 days, or for good.
+*ListingsApi* | [**createListingIssueFix**](docs/Api/ListingsApi.md#createlistingissuefix) | **POST** /v1/listings/issues/{key}/fix | Run a listing issue&#39;s one-click fix.
 *ListingsApi* | [**createListingMagicFill**](docs/Api/ListingsApi.md#createlistingmagicfill) | **POST** /v1/listings/{id}/magic-fill | Auto-fill empty fields on one platform tab from the master listing + AI/deterministic taxonomy resolution.
+*ListingsApi* | [**createListingMarketplaceFit**](docs/Api/ListingsApi.md#createlistingmarketplacefit) | **POST** /v1/listings/marketplace-fit | Rank your marketplaces for an item: est. net after fees and price rules, days to sell, sell-through.
 *ListingsApi* | [**createListingMerge**](docs/Api/ListingsApi.md#createlistingmerge) | **POST** /v1/listings/merge | Merge the same item listed on different marketplaces into one listing; all stay live.
+*ListingsApi* | [**createListingPhotoCleanup**](docs/Api/ListingsApi.md#createlistingphotocleanup) | **POST** /v1/listings/photos/cleanup | Clean up listing photos in bulk: remove the background, white or colour background, auto-crop, square, shadow. Each edited photo becomes a new photo; the one it replaced is kept and can be put back. Metered against the plan&#39;s monthly photo edits (failed photos are free). Returns a jobId to poll.
+*ListingsApi* | [**createListingPhotoVariantRevert**](docs/Api/ListingsApi.md#createlistingphotovariantrevert) | **POST** /v1/listings/photos/variants/{variantId}/revert | Put back the photo a cleanup replaced (409 when the edited photo is no longer on the listing).
+*ListingsApi* | [**createListingProposal**](docs/Api/ListingsApi.md#createlistingproposal) | **POST** /v1/listings/proposals | Propose listing changes for review.
+*ListingsApi* | [**createListingProposalApply**](docs/Api/ListingsApi.md#createlistingproposalapply) | **POST** /v1/listings/proposals/{id}/apply | Approve proposed changes.
+*ListingsApi* | [**createListingProposalRegenerate**](docs/Api/ListingsApi.md#createlistingproposalregenerate) | **POST** /v1/listings/proposals/{id}/regenerate | Rewrite proposed changes with a new instruction.
+*ListingsApi* | [**createListingProposalReject**](docs/Api/ListingsApi.md#createlistingproposalreject) | **POST** /v1/listings/proposals/{id}/reject | Reject proposed changes.
+*ListingsApi* | [**createListingPublishTaskDiscard**](docs/Api/ListingsApi.md#createlistingpublishtaskdiscard) | **POST** /v1/listings/publish-tasks/{id}/discard | Discard a failed publish task.
+*ListingsApi* | [**createListingPublishTaskRetry**](docs/Api/ListingsApi.md#createlistingpublishtaskretry) | **POST** /v1/listings/publish-tasks/retry | Retry failed publish tasks.
+*ListingsApi* | [**createListingRevisionRestore**](docs/Api/ListingsApi.md#createlistingrevisionrestore) | **POST** /v1/listings/{id}/revisions/{revisionId}/restore | Restore a listing to an earlier version.
+*ListingsApi* | [**createListingSchedule**](docs/Api/ListingsApi.md#createlistingschedule) | **POST** /v1/listings/schedule | Schedule a publish, delist or relist of listings for a time, or on a drip over days.
+*ListingsApi* | [**createListingSearchParse**](docs/Api/ListingsApi.md#createlistingsearchparse) | **POST** /v1/listings/search/parse | Turn a request in words (\&quot;sold Nike over $50 this month\&quot;) into listings filters, a summary and a suggested saved-view name, on your AI key. Invalid filter keys are dropped and named in &#x60;dropped&#x60;.
 *ListingsApi* | [**createListingTagBulk**](docs/Api/ListingsApi.md#createlistingtagbulk) | **POST** /v1/listings/tags/bulk | Add and/or remove tags on many listings (yours only; max 30 tags a listing, 40 chars a tag). &#x60;dryRun&#x60; reports what would change.
 *ListingsApi* | [**createListingTagRename**](docs/Api/ListingsApi.md#createlistingtagrename) | **POST** /v1/listings/tags/rename | Rename a tag on every listing; merges into &#x60;to&#x60; when it already exists.
-*ListingsApi* | [**createLiveStream**](docs/Api/ListingsApi.md#createlivestream) | **POST** /v1/live-streams | Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order).
+*ListingsApi* | [**createListingUnschedule**](docs/Api/ListingsApi.md#createlistingunschedule) | **POST** /v1/listings/{id}/unschedule | Take a listing off the scheduled queue.
+*ListingsApi* | [**createListingWordCheck**](docs/Api/ListingsApi.md#createlistingwordcheck) | **POST** /v1/listings/word-check | Check a listing&#39;s words against the store&#39;s word alerts.
+*ListingsApi* | [**createListingWordRule**](docs/Api/ListingsApi.md#createlistingwordrule) | **POST** /v1/listing-word-rules | Add a word alert to the store.
+*ListingsApi* | [**createLiveDestination**](docs/Api/ListingsApi.md#createlivedestination) | **POST** /v1/live/destinations | Add a simulcast destination: platform (youtube | facebook | tiktok | instagram | custom), streamKey, optional label, rtmpUrl (rtmp:// or rtmps://; YouTube, Facebook and Instagram default to their standard server) and enabled (on for new shows, default true). The key is stored encrypted and never returned.
+*ListingsApi* | [**createLiveDestinationTest**](docs/Api/ListingsApi.md#createlivedestinationtest) | **POST** /v1/live/destinations/{id}/test | Test a simulcast destination: connects to its server (TLS for rtmps) and saves the result as lastTestOk / lastTestError. Does not send the stream key or any video.
+*ListingsApi* | [**createLiveStream**](docs/Api/ListingsApi.md#createlivestream) | **POST** /v1/live-streams | Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order); &#x60;fromVault&#x60; names those that ship from your Crossly vault.
+*ListingsApi* | [**createLiveStreamClip**](docs/Api/ListingsApi.md#createlivestreamclip) | **POST** /v1/live-streams/{id}/clips | Cut a shoppable clip from an ended show’s replay: startSec / endSec (at most 180 s apart), optional title and up to 12 of your listing ids it sells. Needs a Cloudflare Stream replay; the clip shows in the store profile’s Clips block.
 *ListingsApi* | [**createLiveStreamConnection**](docs/Api/ListingsApi.md#createlivestreamconnection) | **POST** /v1/live-streams/{id}/connection | The show’s video connection, minted on first call and identical after: RTMP(S) server + stream key, SRT URL, WHIP URL for browser publishing (null where the ingest has none) and the HLS playback URL. configured&#x3D;false (with a reason) when the deployment has no streaming provider.
 *ListingsApi* | [**createLiveStreamConnectionRotate**](docs/Api/ListingsApi.md#createlivestreamconnectionrotate) | **POST** /v1/live-streams/{id}/connection/rotate | Replace the show’s stream key (e.g. after it was shown on screen). Refused while the show is live.
 *ListingsApi* | [**createLiveStreamEnd**](docs/Api/ListingsApi.md#createlivestreamend) | **POST** /v1/live-streams/{id}/end | End the show. Idempotent.
+*ListingsApi* | [**createLiveStreamNextLineup**](docs/Api/ListingsApi.md#createlivestreamnextlineup) | **POST** /v1/live-streams/next/lineup | Put a vaulted unit on the block: its Crossly listing joins the end of your next scheduled show, shipping from the vault when it sells. The unit must be one you sent in, on the shelf, with its item live on Crossly.
 *ListingsApi* | [**createLiveStreamPinLaunch**](docs/Api/ListingsApi.md#createlivestreampinlaunch) | **POST** /v1/live-streams/{id}/pin-launch | Pin one of your live NFT launches on your live show; viewers mint it from the stream. Returns &#x60;{ ok }&#x60;.
 *ListingsApi* | [**createLiveStreamStart**](docs/Api/ListingsApi.md#createlivestreamstart) | **POST** /v1/live-streams/{id}/start | Go live: the show’s status becomes live and followers are notified once. Idempotent while live; refused once ended.
 *ListingsApi* | [**createPassport**](docs/Api/ListingsApi.md#createpassport) | **POST** /v1/passports | Register a product passport for a Crossly listing or an inventory item you sell, optionally bound to an NFC tag UID (hex). Active at once. Returns the URL to write to the NFC tag or print as a QR; ownership then follows the item’s sales. For several items with photos and labels, use the drafts flow (POST /passports/drafts).
@@ -942,7 +1162,7 @@ Class | Method | HTTP request | Description
 *ListingsApi* | [**createPassportTag**](docs/Api/ListingsApi.md#createpassporttag) | **POST** /v1/passports/{id}/tag | Bind (or re-bind) a passport to the NFC tag you wrote its nfcUrl to: the tag UID (hex), and whether you locked the tag read-only. Refused once the item has sold, for a locked tag, or a tag already on another item.
 *ListingsApi* | [**createRentalBulkRentable**](docs/Api/ListingsApi.md#createrentalbulkrentable) | **POST** /v1/rentals/bulk-rentable | Make up to 200 Crossly listings rentable with the same options (a day rate, or a share of each price).
 *ListingsApi* | [**createShopLimitRequest**](docs/Api/ListingsApi.md#createshoplimitrequest) | **POST** /v1/shop-limits/requests | Ask for a higher Crossly Shop selling limit.
-*ListingsApi* | [**createStory**](docs/Api/ListingsApi.md#createstory) | **POST** /v1/stories | Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48.
+*ListingsApi* | [**createStory**](docs/Api/ListingsApi.md#createstory) | **POST** /v1/stories | Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48; publishAt (ISO, up to 30 days ahead) schedules it: buyers see it from then, and it expires its hours after.
 *ListingsApi* | [**createVariationGroup**](docs/Api/ListingsApi.md#createvariationgroup) | **POST** /v1/variation-groups | Group listings you already have: a variation (one product, an axis such as Size) or a purchase-rule group (\&quot;buy any 3\&quot;).
 *ListingsApi* | [**createVariationGroupGenerate**](docs/Api/ListingsApi.md#createvariationgroupgenerate) | **POST** /v1/variation-groups/generate | Turn one listing into a variation group: each new value becomes its own listing (a copy, with its own price, quantity and SKU) and all of them one group.
 *ListingsApi* | [**createVariationGroupGenerateMatrix**](docs/Api/ListingsApi.md#createvariationgroupgeneratematrix) | **POST** /v1/variation-groups/generate-matrix | Turn one listing into a variation group over up to three axes (Size × Color): each other cell is a listing you already have (listingId) or a new copy of this one with its own price, quantity and SKU.
@@ -952,6 +1172,9 @@ Class | Method | HTTP request | Description
 *ListingsApi* | [**deleteEvent**](docs/Api/ListingsApi.md#deleteevent) | **DELETE** /v1/events/{id} | Delete a draft, or cancel a published event (its page then says it was called off).
 *ListingsApi* | [**deleteListing**](docs/Api/ListingsApi.md#deletelisting) | **DELETE** /v1/listings/{id} | Delist a listing (optionally narrowed to specific platforms via ?platforms&#x3D;).
 *ListingsApi* | [**deleteListingTag**](docs/Api/ListingsApi.md#deletelistingtag) | **DELETE** /v1/listings/tags/{tag} | Remove a tag (any case) from every listing.
+*ListingsApi* | [**deleteListingWordRule**](docs/Api/ListingsApi.md#deletelistingwordrule) | **DELETE** /v1/listing-word-rules/{id} | Remove a word alert.
+*ListingsApi* | [**deleteLiveClip**](docs/Api/ListingsApi.md#deleteliveclip) | **DELETE** /v1/live-clips/{clipId} | Take a clip down.
+*ListingsApi* | [**deleteLiveDestination**](docs/Api/ListingsApi.md#deletelivedestination) | **DELETE** /v1/live/destinations/{id} | Remove a simulcast destination. Refused while a live show is sending to it.
 *ListingsApi* | [**deleteLiveStreamPinLaunch**](docs/Api/ListingsApi.md#deletelivestreampinlaunch) | **DELETE** /v1/live-streams/{id}/pin-launch | Unpin the launch from your live show. Returns &#x60;{ ok }&#x60;.
 *ListingsApi* | [**deleteRentalOffer**](docs/Api/ListingsApi.md#deleterentaloffer) | **DELETE** /v1/rentals/offers/{platformListingId} | Stop offering a listing for rent (existing bookings stand).
 *ListingsApi* | [**deleteStory**](docs/Api/ListingsApi.md#deletestory) | **DELETE** /v1/stories/{id} | Take one story slide down before it expires.
@@ -959,9 +1182,22 @@ Class | Method | HTTP request | Description
 *ListingsApi* | [**getEvent**](docs/Api/ListingsApi.md#getevent) | **GET** /v1/events/{id} | One of your events.
 *ListingsApi* | [**getEventAnalytic**](docs/Api/ListingsApi.md#geteventanalytic) | **GET** /v1/events/{id}/analytics | Views, RSVPs, and what the linked listings sold on Crossly during the event (orders, units, revenue in cents).
 *ListingsApi* | [**getListing**](docs/Api/ListingsApi.md#getlisting) | **GET** /v1/listings/{id} | Get one listing with its platform rows.
+*ListingsApi* | [**getListingChangeSet**](docs/Api/ListingsApi.md#getlistingchangeset) | **GET** /v1/listings/change-sets/{id} | Get a change set with its revisions.
+*ListingsApi* | [**getListingCsvColumn**](docs/Api/ListingsApi.md#getlistingcsvcolumn) | **GET** /v1/listings/csv/columns | The columns a listings CSV export can carry (master fields + each connected marketplace) and the saved presets.
+*ListingsApi* | [**getListingDefault**](docs/Api/ListingsApi.md#getlistingdefault) | **GET** /v1/listing-defaults | Get the store&#39;s listing defaults.
 *ListingsApi* | [**getListingFacet**](docs/Api/ListingsApi.md#getlistingfacet) | **GET** /v1/listings/facets | Distinct brands + categories across listings + inventory.
+*ListingsApi* | [**getListingPhotoCleanup**](docs/Api/ListingsApi.md#getlistingphotocleanup) | **GET** /v1/listings/photos/cleanup/{jobId} | A photo cleanup&#39;s progress and every photo it replaced (sourceUrl → url, with the variant id to revert).
+*ListingsApi* | [**getListingProposal**](docs/Api/ListingsApi.md#getlistingproposal) | **GET** /v1/listings/proposals/{id} | Get a proposal with its items.
 *ListingsApi* | [**getListingReadiness**](docs/Api/ListingsApi.md#getlistingreadiness) | **GET** /v1/listings/{id}/readiness | Check whether a listing has everything each marketplace requires before publishing.
 *ListingsApi* | [**getListingSkuExist**](docs/Api/ListingsApi.md#getlistingskuexist) | **GET** /v1/listings/sku-exists | Check whether a SKU is already used by one of this user&#39;s items.
+*ListingsApi* | [**getListingWordRule**](docs/Api/ListingsApi.md#getlistingwordrule) | **GET** /v1/listing-word-rules | List the store&#39;s word alerts.
+*ListingsApi* | [**getLiveDestination**](docs/Api/ListingsApi.md#getlivedestination) | **GET** /v1/live/destinations | The store&#39;s simulcast destinations: your YouTube, Facebook, TikTok, Instagram or other RTMP channels a live show is re-broadcast to. Each has its server URL, the last four characters of its stream key, whether new shows use it, and its last test. supported&#x3D;false when this deployment&#39;s video provider cannot re-broadcast.
+*ListingsApi* | [**getLiveSetting**](docs/Api/ListingsApi.md#getlivesetting) | **GET** /v1/live-settings | The store&#39;s live-show defaults: the control room&#39;s preselected auction length (seconds), the blocked chat words every new show starts with, and the giveaway tool&#39;s starting entry rule (follow | comment + keyword | tip) and winner count.
+*ListingsApi* | [**getLiveShowUpcoming**](docs/Api/ListingsApi.md#getliveshowupcoming) | **GET** /v1/live/shows/upcoming | Your shows that can still take listings (scheduled or live), soonest first. include&#x3D;whatnot also says whether Whatnot shows can be listed (not yet: Whatnot has no show list wire).
+*ListingsApi* | [**getLiveStreamAnalytic**](docs/Api/ListingsApi.md#getlivestreamanalytic) | **GET** /v1/live-streams/{id}/analytics | A show’s analytics: viewers and sales per minute (points), peak and average viewers, watch minutes, gross and net sales (cents), items sold, tips, new followers, chat messages, giveaway entries, a row per pinned / auctioned / sold item (pinned time, auctions, sold, gross, viewers while shown, conversion 0-1) and a timeline of pins, auctions and sales.
+*ListingsApi* | [**getLiveStreamDestination**](docs/Api/ListingsApi.md#getlivestreamdestination) | **GET** /v1/live-streams/{id}/destinations | Where the show is re-broadcast: every destination of its store with on (sent there), status (off | pending | live | waiting | error | ended | unsupported) and error, plus the show page URL and the overlay line pointing viewers elsewhere back to Crossly&#39;s chat and checkout.
+*ListingsApi* | [**getLiveStreamPromote**](docs/Api/ListingsApi.md#getlivestreampromote) | **GET** /v1/live-streams/{id}/promote | A show’s promo state: its own toggles (overrides), the store defaults, the effective toggles, when the 15-minute reminder is due and what was already sent (stories, pushes, email).
+*ListingsApi* | [**getLiveStreamPromoteSetting**](docs/Api/ListingsApi.md#getlivestreampromotesetting) | **GET** /v1/live-streams/promote-settings | Your store’s live show promo defaults: story, push, email and shareCard toggles, the lookbook the subscriber email features and its postal footer (emailReady says whether email can send).
 *ListingsApi* | [**getLiveStreamRecap**](docs/Api/ListingsApi.md#getlivestreamrecap) | **GET** /v1/live-streams/{id}/recap | The show’s numbers: duration, peak viewers, items sold and gross, tips, chat messages, auctions run, lineup size and the replay URL.
 *ListingsApi* | [**getPassport**](docs/Api/ListingsApi.md#getpassport) | **GET** /v1/passports/{id} | One passport: its item and every listing of it, the event history (created, printed, tag bound, transferred, claimed…), scans per day for 30 days, custody, grading.
 *ListingsApi* | [**getPassportDraft**](docs/Api/ListingsApi.md#getpassportdraft) | **GET** /v1/passports/drafts/{id} | A passport draft and its passports (photos, serial, tag and label state of each).
@@ -973,14 +1209,24 @@ Class | Method | HTTP request | Description
 *ListingsApi* | [**getShopLimit**](docs/Api/ListingsApi.md#getshoplimit) | **GET** /v1/shop-limits | Your Crossly Shop selling limit: live listings and listed value, used of limit, per store, and the next step.
 *ListingsApi* | [**getStockxCatalog**](docs/Api/ListingsApi.md#getstockxcatalog) | **GET** /v1/stockx/catalog | Search the StockX catalog (style code, SKU or words) to pick the product a StockX ask is on.
 *ListingsApi* | [**getStockxCatalogVariantMarketData**](docs/Api/ListingsApi.md#getstockxcatalogvariantmarketdata) | **GET** /v1/stockx/catalog/{productId}/variants/{variantId}/market-data | Lowest ask, highest bid and suggested prices for one StockX size.
+*ListingsApi* | [**getStoryAnalytic**](docs/Api/ListingsApi.md#getstoryanalytic) | **GET** /v1/stories/{id}/analytics | One story run’s numbers (the run the slide id belongs to, live or expired): views (distinct buyers on the first slide), completionPct (reached the last slide), stickerClicks / stickerClickers, addToCarts, attributedSales (Crossly purchases from you by a sticker tapper within 24 h of the tap: count, grossCents) and per slide viewers, reachedPct and dropOffPct. status: scheduled | live | expired.
+*ListingsApi* | [**listCalendar**](docs/Api/ListingsApi.md#listcalendar) | **GET** /v1/calendar | Your store calendar: scheduled listings, drops, live shows, sales, events, rentals, workflow runs, vacation, tax deadlines and goal period ends.
 *ListingsApi* | [**listEventAttendees**](docs/Api/ListingsApi.md#listeventattendees) | **GET** /v1/events/{id}/attendees | Who RSVPd: display name, avatar, going or interested, and when. No contact details.
 *ListingsApi* | [**listEvents**](docs/Api/ListingsApi.md#listevents) | **GET** /v1/events | Your events (launches, sales, live shows, drops, meetups, pop-ups, workshops, parties): schedule, status, phase, and going/interested counts.
 *ListingsApi* | [**listListingAiDetections**](docs/Api/ListingsApi.md#listlistingaidetections) | **GET** /v1/listings/{id}/ai-detections | Crossly&#39;s AI-image detections for a listing&#39;s photos.
+*ListingsApi* | [**listListingChangeSets**](docs/Api/ListingsApi.md#listlistingchangesets) | **GET** /v1/listings/change-sets | List change sets (edits that can be undone).
+*ListingsApi* | [**listListingDelistOutcomes**](docs/Api/ListingsApi.md#listlistingdelistoutcomes) | **GET** /v1/listings/delist-outcomes | List delist outcomes: per sale, what happened on every other marketplace.
 *ListingsApi* | [**listListingDiscrepancies**](docs/Api/ListingsApi.md#listlistingdiscrepancies) | **GET** /v1/listings/{id}/discrepancies | List detected marketplace-drift discrepancies for a listing.
 *ListingsApi* | [**listListingIds**](docs/Api/ListingsApi.md#listlistingids) | **GET** /v1/listings/ids | Filter listings → return matching id list (no pagination).
+*ListingsApi* | [**listListingIssues**](docs/Api/ListingsApi.md#listlistingissues) | **GET** /v1/listings/issues | List listing issues: what needs attention across the inventory, each with a one-click fix.
+*ListingsApi* | [**listListingProposals**](docs/Api/ListingsApi.md#listlistingproposals) | **GET** /v1/listings/proposals | List proposed listing changes.
+*ListingsApi* | [**listListingPublishTasks**](docs/Api/ListingsApi.md#listlistingpublishtasks) | **GET** /v1/listings/publish-tasks | List publish tasks (the Publishing queue).
+*ListingsApi* | [**listListingRevisions**](docs/Api/ListingsApi.md#listlistingrevisions) | **GET** /v1/listings/{id}/revisions | List a listing&#39;s revisions.
+*ListingsApi* | [**listListingScheduled**](docs/Api/ListingsApi.md#listlistingscheduled) | **GET** /v1/listings/scheduled | List the scheduled queue: every publish, delist and relist booked in a window, soonest first.
 *ListingsApi* | [**listListingTagSuggest**](docs/Api/ListingsApi.md#listlistingtagsuggest) | **GET** /v1/listings/tags/suggest | Deterministic tag suggestions for one listing (brand, category, size, condition, colors, style tags, era words in the title); &#x60;known&#x60; &#x3D; you already use the tag.
 *ListingsApi* | [**listListingTags**](docs/Api/ListingsApi.md#listlistingtags) | **GET** /v1/listings/tags | Your listing tags with how many listings carry each, most used first (case-insensitive; &#x60;q&#x60; filters).
 *ListingsApi* | [**listListings**](docs/Api/ListingsApi.md#listlistings) | **GET** /v1/listings | List active platform listings.
+*ListingsApi* | [**listLiveStreamClips**](docs/Api/ListingsApi.md#listlivestreamclips) | **GET** /v1/live-streams/{id}/clips | The show’s shoppable clips, newest first: title, playback + thumbnail URLs, the range of the replay it was cut from and the listings it sells.
 *ListingsApi* | [**listLiveStreams**](docs/Api/ListingsApi.md#listlivestreams) | **GET** /v1/live-streams | Your live shows, newest scheduled first: status, cover, category, connection method and peak viewers.
 *ListingsApi* | [**listPassportEvents**](docs/Api/ListingsApi.md#listpassportevents) | **GET** /v1/passports/{id}/events | A passport’s event history, newest first (never a buyer or a price).
 *ListingsApi* | [**listPassportPrintTargets**](docs/Api/ListingsApi.md#listpassportprinttargets) | **GET** /v1/passports/print-targets | Your printer agents (online, printers, default) and the passport label templates each can print.
@@ -988,20 +1234,30 @@ Class | Method | HTTP request | Description
 *ListingsApi* | [**listRentalOffers**](docs/Api/ListingsApi.md#listrentaloffers) | **GET** /v1/rentals/offers | What you offer for rent. Each offer carries &#x60;policy&#x60;: the return and payment policies it inherits from Settings › Policies, resolved (preset ids and names, the level they came from, protections, claim window, deposit, accepted methods, and editPath), with &#x60;returnPolicyOverride&#x60; when the offer writes its own return text.
 *ListingsApi* | [**listStockxCatalogVariants**](docs/Api/ListingsApi.md#liststockxcatalogvariants) | **GET** /v1/stockx/catalog/{productId}/variants | List the sizes (variants) of a StockX catalog product.
 *ListingsApi* | [**listStories**](docs/Api/ListingsApi.md#liststories) | **GET** /v1/stories | Your active story slides (newest run first, each run in play order), with their overlays: text, listing stickers, @mentions, links, emoji and drawing.
+*ListingsApi* | [**listStoryAuto**](docs/Api/ListingsApi.md#liststoryauto) | **GET** /v1/stories/auto | Auto-stories: stories Crossly posts for you (new_listings: the day’s new listings each evening; drop_starting: a drop in its last hour; price_drops: 3+ markdowns in a day; going_live: a live show starting). Each kind with enabled and the workflow behind it.
 *ListingsApi* | [**updateEvent**](docs/Api/ListingsApi.md#updateevent) | **PATCH** /v1/events/{id} | Edit an event. Omitted fields are unchanged; null clears.
 *ListingsApi* | [**updateHotspot**](docs/Api/ListingsApi.md#updatehotspot) | **PUT** /v1/hotspots | Tag your listings at points on a story or lookbook photo (shop the look). Replaces that photo’s tags; at most 12.
 *ListingsApi* | [**updateListing**](docs/Api/ListingsApi.md#updatelisting) | **PATCH** /v1/listings/{id} | Edit a listing and fan out update jobs to existing platform listings.
 *ListingsApi* | [**updateListingAssignee**](docs/Api/ListingsApi.md#updatelistingassignee) | **PATCH** /v1/listings/assignee | Assign many listings to a teammate, round robin across several, or unassign them (null).
 *ListingsApi* | [**updateListingAssigneeById**](docs/Api/ListingsApi.md#updatelistingassigneebyid) | **PATCH** /v1/listings/{id}/assignee | Assign one listing to a teammate, or unassign it (null).
+*ListingsApi* | [**updateListingCsvPreset**](docs/Api/ListingsApi.md#updatelistingcsvpreset) | **PUT** /v1/listings/csv/presets | Replace the store&#39;s saved listings CSV column presets ({ presets: [{ id?, name, columns: [{ key, header }] }] }).
 *ListingsApi* | [**updateListingCustom**](docs/Api/ListingsApi.md#updatelistingcustom) | **PUT** /v1/listings/{id}/customs | Set a listing’s customs: HS code (6–10 digits), country of origin, and countries this item must not ship to on Crossly. Omitted fields are left alone; null (or [] for restrictedCountries) clears.
+*ListingsApi* | [**updateListingDefault**](docs/Api/ListingsApi.md#updatelistingdefault) | **PUT** /v1/listing-defaults | Update the store&#39;s listing defaults.
 *ListingsApi* | [**updateListingPlatformListing**](docs/Api/ListingsApi.md#updatelistingplatformlisting) | **PATCH** /v1/listings/{id}/platform-listings/{plId} | Set one marketplace copy&#39;s price (e.g. the ebay.com copy of a listing also live on ebay.co.uk), in that copy&#39;s own currency.
+*ListingsApi* | [**updateListingWordRule**](docs/Api/ListingsApi.md#updatelistingwordrule) | **PATCH** /v1/listing-word-rules/{id} | Change a word alert.
+*ListingsApi* | [**updateLiveDestination**](docs/Api/ListingsApi.md#updatelivedestination) | **PATCH** /v1/live/destinations/{id} | Change a simulcast destination: label, rtmpUrl, streamKey (replaces the saved key) or enabled (on for new shows).
+*ListingsApi* | [**updateLiveSetting**](docs/Api/ListingsApi.md#updatelivesetting) | **PUT** /v1/live-settings | Change the store’s live-show defaults (any subset): auctionSeconds (15, 30, 60, 120 or 300), chatBannedKeywords (replaces the list; copied onto shows scheduled after this), giveaway { entryMethod, entryKeyword (comment only), winnersCount 1–50 }.
 *ListingsApi* | [**updateLiveStream**](docs/Api/ListingsApi.md#updatelivestream) | **PATCH** /v1/live-streams/{id} | Edit a show that has not ended: title, description, cover, category, start time (not once live) or connection method (browser | phone | encoder).
-*ListingsApi* | [**updateLiveStreamLineup**](docs/Api/ListingsApi.md#updatelivestreamlineup) | **PUT** /v1/live-streams/{id}/lineup | Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment.
+*ListingsApi* | [**updateLiveStreamDestination**](docs/Api/ListingsApi.md#updatelivestreamdestination) | **PUT** /v1/live-streams/{id}/destinations | Choose where the show is re-broadcast: destinationIds replaces the set. On a live show a newly chosen destination starts at once and a dropped one stops; refused once the show has ended.
+*ListingsApi* | [**updateLiveStreamLineup**](docs/Api/ListingsApi.md#updatelivestreamlineup) | **PUT** /v1/live-streams/{id}/lineup | Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment. &#x60;fromVault&#x60; names the items that ship from your Crossly vault (each listing’s inventory item needs a unit you sent in; omitted &#x3D; every item keeps its source): when one sells the vault ships it, you never pack it.
+*ListingsApi* | [**updateLiveStreamPromote**](docs/Api/ListingsApi.md#updatelivestreampromote) | **PUT** /v1/live-streams/{id}/promote | Set a show’s own promo toggles (story, push, email, shareCard); null for a key goes back to the store default. Refused once the show has ended.
+*ListingsApi* | [**updateLiveStreamPromoteSetting**](docs/Api/ListingsApi.md#updatelivestreampromotesetting) | **PUT** /v1/live-streams/promote-settings | Change your store’s live show promo defaults. Keys left out keep their value; email needs emailLookbookId (one of your lookbooks) and emailFooterAddress.
 *ListingsApi* | [**updatePassport**](docs/Api/ListingsApi.md#updatepassport) | **PATCH** /v1/passports/{id} | Change what a passport says (title, condition, maker, year, materials, notes) or add photo URLs (photos append: a passport keeps the ones it was registered with).
 *ListingsApi* | [**updatePassportDraft**](docs/Api/ListingsApi.md#updatepassportdraft) | **PATCH** /v1/passports/drafts/{id} | Move a draft to a step, pick its label template, add items or remove draft passports.
 *ListingsApi* | [**updatePricingSetting**](docs/Api/ListingsApi.md#updatepricingsetting) | **PUT** /v1/pricing/settings | Turn own-price match and/or layaway on or off for every one of your stores. One store: PUT /v1/storefronts/{id}/settings.
 *ListingsApi* | [**updateRentalOffer**](docs/Api/ListingsApi.md#updaterentaloffer) | **PUT** /v1/rentals/offers/{platformListingId} | Offer a Crossly listing for rent: day rate, optional week rate, deposit, min/max days, turnaround buffer, rent-only (off sale while offered), seller approval, unavailable date ranges (blackoutRanges, inclusive YYYY-MM-DD) and a return policy. Keeps the listing’s own rental terms in step. Needs a ship-from address.
 *ListingsApi* | [**updateRentalSetting**](docs/Api/ListingsApi.md#updaterentalsetting) | **PUT** /v1/rentals/settings | Set the store’s rental defaults and payout timing (on_start needs 3 rentals that came back).
+*ListingsApi* | [**updateStoryAuto**](docs/Api/ListingsApi.md#updatestoryauto) | **PUT** /v1/stories/auto/{kind} | Turn one auto-story kind on or off: { enabled }. The first switch-on creates its workflow from the template (active); later switches flip it, keeping your edits.
 *ListingsApi* | [**updateVariationGroup**](docs/Api/ListingsApi.md#updatevariationgroup) | **PATCH** /v1/variation-groups/{id} | Retitle a group, rename its axis, or change a group&#39;s purchase rule (written into every member&#39;s description).
 *LookbooksApi* | [**createLookbook**](docs/Api/LookbooksApi.md#createlookbook) | **POST** /v1/lookbooks | Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
 *LookbooksApi* | [**createLookbookCampaign**](docs/Api/LookbooksApi.md#createlookbookcampaign) | **POST** /v1/lookbook-campaigns | Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
@@ -1030,6 +1286,31 @@ Class | Method | HTTP request | Description
 *MagicApi* | [**listMagicAutoRunDecisions**](docs/Api/MagicApi.md#listmagicautorundecisions) | **GET** /v1/magic/auto/runs/{runId}/decisions | Every match decision round (automated and seller) for a Magic List run.
 *MagicApi* | [**listMagicRecent**](docs/Api/MagicApi.md#listmagicrecent) | **GET** /v1/magic/recent | Recent Magic List scans for this seller.
 *MagicApi* | [**updateMagicAutoSetting**](docs/Api/MagicApi.md#updatemagicautosetting) | **PUT** /v1/magic/auto/settings | Set the Magic List automated-matching mode (off | auto | review_all).
+*MarketingApi* | [**createMarketingCampaign**](docs/Api/MarketingApi.md#createmarketingcampaign) | **POST** /v1/marketing/campaigns | Create a draft campaign: &#x60;{ name, subject?, preheader?, blocks?, audience?: { kind: subscribers } | { kind: segment, segmentId }, footerAddress?, credentialId? }&#x60;. Blocks: hero, text, listings (picks, newest or a saved listings view), discount (a code), live (a show), drop, button. Nothing is sent until …/send.
+*MarketingApi* | [**createMarketingCampaignCancel**](docs/Api/MarketingApi.md#createmarketingcampaigncancel) | **POST** /v1/marketing/campaigns/{id}/cancel | Unschedule a scheduled campaign (it goes back to draft) or stop one that is sending (what went stays sent).
+*MarketingApi* | [**createMarketingCampaignPreview**](docs/Api/MarketingApi.md#createmarketingcampaignpreview) | **POST** /v1/marketing/campaigns/preview | Preview unsaved campaign content (&#x60;{ edits }&#x60;: any create fields): who would get it and the rendered email, plus blocks that do not resolve. Nothing is saved.
+*MarketingApi* | [**createMarketingCampaignPreviewById**](docs/Api/MarketingApi.md#createmarketingcampaignpreviewbyid) | **POST** /v1/marketing/campaigns/{id}/preview | Who would get it (eligible, skipped) and the email rendered for one sample address, plus any block that does not resolve (a code that ended, a show that is over). &#x60;{ edits? }&#x60; previews unsaved changes.
+*MarketingApi* | [**createMarketingCampaignSend**](docs/Api/MarketingApi.md#createmarketingcampaignsend) | **POST** /v1/marketing/campaigns/{id}/send | Send a draft now or schedule it: &#x60;{ scheduledAt? }&#x60; (ISO time, at most 60 days ahead; omitted &#x3D; now). It emails real people from the store’s own sender: agents stage it as the campaigns_send agent change for a person to approve.
+*MarketingApi* | [**createMarketingCampaignTest**](docs/Api/MarketingApi.md#createmarketingcampaigntest) | **POST** /v1/marketing/campaigns/{id}/test | Send the campaign to one address (&#x60;{ email }&#x60;), subject marked [Test], from the store’s own sender.
+*MarketingApi* | [**createMarketingSegment**](docs/Api/MarketingApi.md#createmarketingsegment) | **POST** /v1/marketing/segments | Create a segment: &#x60;{ name, rules: { match: all|any, conditions: [{ field, op, value }], includeHandles?, includeEmails? } }&#x60;. Fields: orders_count, total_spent_cents, last_order_days, loyalty_tier, watched_not_bought, bought_category, bought_brand, subscriber_source, subscribed, subscriber_tag, store_credit_cents, rental_customer, wholesale_buyer.
+*MarketingApi* | [**createMarketingSegmentMember**](docs/Api/MarketingApi.md#createmarketingsegmentmember) | **POST** /v1/marketing/segments/{id}/members | Add customers to a segment by hand: &#x60;{ handles?: string[], emails?: string[] }&#x60; (≤ 500 each). They are members whatever the conditions say.
+*MarketingApi* | [**createMarketingSegmentPreview**](docs/Api/MarketingApi.md#createmarketingsegmentpreview) | **POST** /v1/marketing/segments/preview | Count who a rule set would hold, without saving it: &#x60;{ count, subscribedCount, sample, truncated }&#x60;.
+*MarketingApi* | [**createMarketingSubscriber**](docs/Api/MarketingApi.md#createmarketingsubscriber) | **POST** /v1/marketing/subscribers | Add one address to the store’s list: &#x60;{ email, name?, tags?, attested: true }&#x60;. &#x60;attested&#x60; confirms the person agreed to get the store’s emails. Someone who unsubscribed cannot be re-added.
+*MarketingApi* | [**createMarketingSubscriberImport**](docs/Api/MarketingApi.md#createmarketingsubscriberimport) | **POST** /v1/marketing/subscribers/import | Import up to 5,000 addresses: &#x60;{ rows: [{ email, name?, tags? }], tags?, attested: true }&#x60;. Answers how many were added and updated, and each skipped row (invalid, duplicate, or a person who unsubscribed).
+*MarketingApi* | [**createMarketingSubscriberUnsubscribe**](docs/Api/MarketingApi.md#createmarketingsubscriberunsubscribe) | **POST** /v1/marketing/subscribers/{id}/unsubscribe | Take a subscriber off the store’s list. Only the person can join again, from the store’s site.
+*MarketingApi* | [**deleteMarketingCampaign**](docs/Api/MarketingApi.md#deletemarketingcampaign) | **DELETE** /v1/marketing/campaigns/{id} | Delete a draft or canceled campaign. A sent campaign keeps its results.
+*MarketingApi* | [**deleteMarketingSegment**](docs/Api/MarketingApi.md#deletemarketingsegment) | **DELETE** /v1/marketing/segments/{id} | Delete a segment. A discount code kept to it stops applying until another segment is picked.
+*MarketingApi* | [**getMarketingCampaign**](docs/Api/MarketingApi.md#getmarketingcampaign) | **GET** /v1/marketing/campaigns/{id} | One campaign: its content, audience, status and counts.
+*MarketingApi* | [**getMarketingSegment**](docs/Api/MarketingApi.md#getmarketingsegment) | **GET** /v1/marketing/segments/{id} | One segment.
+*MarketingApi* | [**listMarketingCampaignSends**](docs/Api/MarketingApi.md#listmarketingcampaignsends) | **GET** /v1/marketing/campaigns/{id}/sends | The per-recipient log: each address with its status (queued, sent, skipped and why, failed) and when it was opened and clicked. &#x60;?status&amp;page&amp;pageSize&#x60; (≤ 200).
+*MarketingApi* | [**listMarketingCampaigns**](docs/Api/MarketingApi.md#listmarketingcampaigns) | **GET** /v1/marketing/campaigns | The store’s email campaigns, newest first, each with its status and counts (sent, opened, clicked, unsubscribed). Filters: &#x60;q&#x60; (name), &#x60;status&#x60;, &#x60;page&#x60;, &#x60;pageSize&#x60; (≤ 100).
+*MarketingApi* | [**listMarketingFlows**](docs/Api/MarketingApi.md#listmarketingflows) | **GET** /v1/marketing/flows | The store’s five prebuilt email flows (abandoned cart, browse abandonment, win-back, back in stock, post-purchase): on or off, delay, auto-code, subject and intro.
+*MarketingApi* | [**listMarketingSegments**](docs/Api/MarketingApi.md#listmarketingsegments) | **GET** /v1/marketing/segments | The store’s segments, newest first, each with its rules and last member count.
+*MarketingApi* | [**listMarketingSubscribers**](docs/Api/MarketingApi.md#listmarketingsubscribers) | **GET** /v1/marketing/subscribers | The store’s email list, newest first. Filters: &#x60;q&#x60; (email or name), &#x60;source&#x60;, &#x60;status&#x60; (subscribed | unsubscribed | all; default subscribed), &#x60;tag&#x60;, &#x60;sort&#x60; (newest | oldest | email), &#x60;page&#x60;, &#x60;pageSize&#x60; (≤ 100).
+*MarketingApi* | [**updateMarketingCampaign**](docs/Api/MarketingApi.md#updatemarketingcampaign) | **PUT** /v1/marketing/campaigns/{id} | Change a draft campaign (any field of create). A scheduled campaign must be unscheduled (…/cancel) first.
+*MarketingApi* | [**updateMarketingFlow**](docs/Api/MarketingApi.md#updatemarketingflow) | **PUT** /v1/marketing/flows/{kind} | Change a flow: &#x60;{ enabled?, delay?, autoCode?: { enabled, percentOff }, subject?, intro?, footerAddress? }&#x60;. Delay is in the flow’s unit (hours, or days for win-back and post-purchase). Switching on needs a postal address and an email sender for the store.
+*MarketingApi* | [**updateMarketingSegment**](docs/Api/MarketingApi.md#updatemarketingsegment) | **PUT** /v1/marketing/segments/{id} | Rename a segment or replace its rules: &#x60;{ name?, rules? }&#x60;. The member count is refreshed.
+*MarketingApi* | [**updateMarketingSubscriberTag**](docs/Api/MarketingApi.md#updatemarketingsubscribertag) | **PUT** /v1/marketing/subscribers/{id}/tags | Replace a subscriber’s tags: &#x60;{ tags: string[] }&#x60; (≤ 20).
 *MobileApi* | [**createMobilePushTest**](docs/Api/MobileApi.md#createmobilepushtest) | **POST** /v1/mobile/push-test | Fire a no-op test push to this user&#39;s devices.
 *MobileApi* | [**createMobilePushToken**](docs/Api/MobileApi.md#createmobilepushtoken) | **POST** /v1/mobile/push-token | Register an Expo push token for this user.
 *MobileApi* | [**deleteMobilePushToken**](docs/Api/MobileApi.md#deletemobilepushtoken) | **DELETE** /v1/mobile/push-tokens | Clear ALL registered push tokens for this user.
@@ -1048,16 +1329,29 @@ Class | Method | HTTP request | Description
 *NetworkApi* | [**listNetworkPoolLog**](docs/Api/NetworkApi.md#listnetworkpoollog) | **GET** /v1/network/pool/log | Recent engagement history — both sent and received.
 *NetworkApi* | [**updateNetworkPool**](docs/Api/NetworkApi.md#updatenetworkpool) | **PATCH** /v1/network/pool | Update per-action toggles + platforms on pool membership.
 *OffersApi* | [**createOfferRespond**](docs/Api/OffersApi.md#createofferrespond) | **POST** /v1/offers/{id}/respond | Accept, decline, or counter a buyer offer on a Crossly marketplace listing. The response carries floorCents and floorSource (listing | item | break_even | null): your floor for that listing, null for a bundle.
+*OffersApi* | [**createOfferRule**](docs/Api/OffersApi.md#createofferrule) | **POST** /v1/offer-rules | Make offer rules for a marketplace.
+*OffersApi* | [**createOfferRuleCopy**](docs/Api/OffersApi.md#createofferrulecopy) | **POST** /v1/offer-rules/{id}/copy | Copy offer rules to other marketplaces.
+*OffersApi* | [**deleteOfferRule**](docs/Api/OffersApi.md#deleteofferrule) | **DELETE** /v1/offer-rules/{id} | Remove offer rules. Their past runs stay in the workflow history.
 *OffersApi* | [**getListingOfferFloor**](docs/Api/OffersApi.md#getlistingofferfloor) | **GET** /v1/listings/{id}/offer-floor | The lowest price an offer may be accepted or countered at for this listing on a platform: grossCents, origin (listing | item | break_even | null), text, and the same as floorCents + floorSource.
 *OffersApi* | [**getOffer**](docs/Api/OffersApi.md#getoffer) | **GET** /v1/offers | List buyer offers on your Crossly marketplace listings, including bundles.
+*OffersApi* | [**getOfferRule**](docs/Api/OffersApi.md#getofferrule) | **GET** /v1/offer-rules/{id} | One offer rule set.
+*OffersApi* | [**listOfferRuleActivity**](docs/Api/OffersApi.md#listofferruleactivity) | **GET** /v1/offer-rules/activity | What the offer rules did, newest first: one row per like or watch, with the offer sent or why it was skipped.
+*OffersApi* | [**listOfferRules**](docs/Api/OffersApi.md#listofferrules) | **GET** /v1/offer-rules | List offer rules: one rule set per marketplace with its price bands, exclusions, delay and follow-ups.
+*OffersApi* | [**updateOfferRule**](docs/Api/OffersApi.md#updateofferrule) | **PATCH** /v1/offer-rules/{id} | Change offer rules (name, the whole config) or turn them on / off with &#x60;active&#x60;.
 *OrdersApi* | [**createLiveShipmentLabel**](docs/Api/OrdersApi.md#createliveshipmentlabel) | **POST** /v1/live-shipments/{id}/label | Buy ONE label for a show box, rated for all its orders packed together; every order takes its tracking and the buyer’s extra postage is refunded.
 *OrdersApi* | [**createLiveShipmentShip**](docs/Api/OrdersApi.md#createliveshipmentship) | **POST** /v1/live-shipments/{id}/ship | Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
+*OrdersApi* | [**createOrderBulkCancel**](docs/Api/OrdersApi.md#createorderbulkcancel) | **POST** /v1/orders/bulk-cancel | Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
 *OrdersApi* | [**createOrderBulkDelete**](docs/Api/OrdersApi.md#createorderbulkdelete) | **POST** /v1/orders/bulk-delete | Bulk soft- or hard-delete orders by id.
 *OrdersApi* | [**createOrderBulkExport**](docs/Api/OrdersApi.md#createorderbulkexport) | **POST** /v1/orders/bulk-export | Bulk export selected orders as CSV.
+*OrdersApi* | [**createOrderBulkMarkCompleted**](docs/Api/OrdersApi.md#createorderbulkmarkcompleted) | **POST** /v1/orders/bulk-mark-completed | Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+*OrdersApi* | [**createOrderBulkMarkDelivered**](docs/Api/OrdersApi.md#createorderbulkmarkdelivered) | **POST** /v1/orders/bulk-mark-delivered | Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
 *OrdersApi* | [**createOrderBulkMarkDisputed**](docs/Api/OrdersApi.md#createorderbulkmarkdisputed) | **POST** /v1/orders/bulk-mark-disputed | Bulk mark orders as disputed with a shared reason.
 *OrdersApi* | [**createOrderBulkMarkShipped**](docs/Api/OrdersApi.md#createorderbulkmarkshipped) | **POST** /v1/orders/bulk-mark-shipped | Bulk flip status&#x3D;shipped, clear the reserved-stock marker, and notify each platform.
+*OrdersApi* | [**createOrderBulkMessage**](docs/Api/OrdersApi.md#createorderbulkmessage) | **POST** /v1/orders/bulk-message | Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order&#39;s channel or its existing conversation. Per-order results.
 *OrdersApi* | [**createOrderBulkPackingSlip**](docs/Api/OrdersApi.md#createorderbulkpackingslip) | **POST** /v1/orders/bulk-packing-slips | Bulk packing slips PDF.
+*OrdersApi* | [**createOrderBulkReprintLabel**](docs/Api/OrdersApi.md#createorderbulkreprintlabel) | **POST** /v1/orders/bulk-reprint-labels | One PDF of the selected orders&#39; existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
 *OrdersApi* | [**createOrderCancel**](docs/Api/OrdersApi.md#createordercancel) | **POST** /v1/orders/{id}/cancel | Cancel an order before it ships. Crossly-marketplace orders refund the buyer (also needs orders:refund) and restock; crossposted orders go to the marketplace, or fail not_supported_on_platform (recordOnly: true records a cancel made on the marketplace). Fires order.cancelled.
+*OrdersApi* | [**createOrderCancelRequestRespond**](docs/Api/OrdersApi.md#createordercancelrequestrespond) | **POST** /v1/orders/{id}/cancel-request/respond | Approve or decline the buyer&#39;s cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
 *OrdersApi* | [**createOrderCorrectTracking**](docs/Api/OrdersApi.md#createordercorrecttracking) | **POST** /v1/orders/{id}/correct-tracking | Correct a wrong tracking number the marketplace already holds.
 *OrdersApi* | [**createOrderDispute**](docs/Api/OrdersApi.md#createorderdispute) | **POST** /v1/orders/{id}/dispute | Flag an order as disputed.
 *OrdersApi* | [**createOrderImport**](docs/Api/OrdersApi.md#createorderimport) | **POST** /v1/orders/import | Manually (re-)pull one or more connected platforms&#39; order history for a day-window.
@@ -1067,7 +1361,7 @@ Class | Method | HTTP request | Description
 *OrdersApi* | [**createOrderLinkListing**](docs/Api/OrdersApi.md#createorderlinklisting) | **POST** /v1/orders/{id}/link-listing | Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
 *OrdersApi* | [**createOrderMessage**](docs/Api/OrdersApi.md#createordermessage) | **POST** /v1/orders/{id}/message | Message the order&#39;s buyer on the marketplace.
 *OrdersApi* | [**createOrderOrderChat**](docs/Api/OrdersApi.md#createorderorderchat) | **POST** /v1/orders/{id}/order-chat | Send a message to the order&#39;s buyer chat on the marketplace. Mirrored into the Crossly inbox.
-*OrdersApi* | [**createOrderPackScan**](docs/Api/OrdersApi.md#createorderpackscan) | **POST** /v1/orders/{id}/pack-scan | Check a scanned item against the order being packed: ok true with matchedBy (sku | custom_label | item_id) and expectedQuantity, or ok false with reason (wrong_item | no_item) and the expected item.
+*OrdersApi* | [**createOrderPackScan**](docs/Api/OrdersApi.md#createorderpackscan) | **POST** /v1/orders/{id}/pack-scan | Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
 *OrdersApi* | [**createOrderPickup**](docs/Api/OrdersApi.md#createorderpickup) | **POST** /v1/orders/pickups | Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
 *OrdersApi* | [**createOrderPickupLabel**](docs/Api/OrdersApi.md#createorderpickuplabel) | **POST** /v1/orders/{id}/pickup-label | Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 *OrdersApi* | [**createOrderPlatformLabelPackage**](docs/Api/OrdersApi.md#createorderplatformlabelpackage) | **POST** /v1/orders/{id}/platform-label/package | Save the package (weight oz, box inches) the marketplace prices the label from.
@@ -1081,6 +1375,7 @@ Class | Method | HTTP request | Description
 *OrdersApi* | [**createOrderRefundById**](docs/Api/OrdersApi.md#createorderrefundbyid) | **POST** /v1/orders/{id}/refunds | Refund an order, in full or in part. &#x60;amount&#x60; is dollars; omit it for everything left (or the line items&#39; value). Crossly-marketplace orders refund the buyer&#39;s card; crossposted orders refund through the marketplace, or fail not_supported_on_platform. Never refunds past the order (refund_exceeds_remaining). The same request twice refunds once: send an Idempotency-Key (without one, the body is the key). A partial refund keeps the order&#39;s status. What the platform takes (full/partial, its own reason keys, a comment) is GET /v1/orders/{id}/refund-options; a request outside it fails partial_refund_unsupported, invalid_refund_reason or refund_exceeds_item_amount. Fires order.refunded.
 *OrdersApi* | [**createOrderRefundResolve**](docs/Api/OrdersApi.md#createorderrefundresolve) | **POST** /v1/orders/{id}/refunds/{refundId}/resolve | Settle an &#x60;unverified&#x60; refund (one Crossly could not confirm with the marketplace after its request was interrupted) once you have checked the marketplace: succeeded (with the amount actually refunded, dollars) or failed (nothing moved; the same Idempotency-Key can then try again). Crossly-marketplace refunds are confirmed by support instead.
 *OrdersApi* | [**createOrderScanForm**](docs/Api/OrdersApi.md#createorderscanform) | **POST** /v1/orders/scan-forms | Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet.
+*OrdersApi* | [**createOrderShipGroupLabel**](docs/Api/OrdersApi.md#createordershipgrouplabel) | **POST** /v1/orders/ship-groups/{key}/label | Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member&#39;s marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
 *OrdersApi* | [**createOrderTracking**](docs/Api/OrdersApi.md#createordertracking) | **POST** /v1/orders/{id}/tracking | Submit tracking number + carrier and notify the platform.
 *OrdersApi* | [**createOrderWhatnotLabel**](docs/Api/OrdersApi.md#createorderwhatnotlabel) | **POST** /v1/orders/{id}/whatnot/label | Generate the Whatnot shipping label and record it on the order.
 *OrdersApi* | [**createOrderWhatnotPackage**](docs/Api/OrdersApi.md#createorderwhatnotpackage) | **POST** /v1/orders/{id}/whatnot/package | Save a Whatnot shipment package (weight oz, box inches).
@@ -1100,6 +1395,7 @@ Class | Method | HTTP request | Description
 *OrdersApi* | [**getDeviceScale**](docs/Api/OrdersApi.md#getdevicescale) | **GET** /v1/devices/scale | Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
 *OrdersApi* | [**getOrder**](docs/Api/OrdersApi.md#getorder) | **GET** /v1/orders/{id} | Get one order, with its sale price, fees, SKU and line items.
 *OrdersApi* | [**getOrderCancelEligibility**](docs/Api/OrdersApi.md#getordercanceleligibility) | **GET** /v1/orders/{id}/cancel-eligibility | Whether this order can be cancelled, and which reason codes the marketplace accepts.
+*OrdersApi* | [**getOrderCancelRequest**](docs/Api/OrdersApi.md#getordercancelrequest) | **GET** /v1/orders/{id}/cancel-request | The buyer&#39;s cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
 *OrdersApi* | [**getOrderCount**](docs/Api/OrdersApi.md#getordercount) | **GET** /v1/orders/counts | Tab badge counts by status.
 *OrdersApi* | [**getOrderDeliveryPhoto**](docs/Api/OrdersApi.md#getorderdeliveryphoto) | **GET** /v1/orders/{id}/delivery-photo | The courier&#39;s delivery photo for this order, pulled automatically, with where it came from.
 *OrdersApi* | [**getOrderEvidence**](docs/Api/OrdersApi.md#getorderevidence) | **GET** /v1/orders/{id}/evidence | Everything recorded about how this order was packed and how it arrived.
@@ -1115,7 +1411,9 @@ Class | Method | HTTP request | Description
 *OrdersApi* | [**getOrderRefundOption**](docs/Api/OrdersApi.md#getorderrefundoption) | **GET** /v1/orders/{id}/refund-options | What a refund on this order may be, from the platform&#39;s declared capability: whether Crossly can refund it at all, full and/or partial, what a partial is measured against (total &#x3D; what the buyer paid, item &#x3D; the item price only), whether it may precede shipment, the platform&#39;s own reason keys (when listed, a refund&#39;s reason must be one of them), whether a comment is sent, whether the refund IS cancelling the sale (cancelsSale: Mercari, full only), whether the window closes when the order completes (untilCompleted; windowClosed &#x3D; it has) and a one-line note on what the platform does not allow.
 *OrdersApi* | [**getOrderSalesTax**](docs/Api/OrdersApi.md#getordersalestax) | **GET** /v1/orders/{id}/sales-tax | Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
 *OrdersApi* | [**getOrderScanForm**](docs/Api/OrdersApi.md#getorderscanform) | **GET** /v1/orders/scan-forms/{id} | One SCAN form; a queued form is re-read from the carrier and its PDF appears once built.
+*OrdersApi* | [**getOrderShipGroup**](docs/Api/OrdersApi.md#getordershipgroup) | **GET** /v1/orders/ship-groups/{key} | One ship-together group. 404 once a member shipped or was cancelled.
 *OrdersApi* | [**getOrderShipment**](docs/Api/OrdersApi.md#getordershipment) | **GET** /v1/orders/{id}/shipments | List the parcels an order shipped in.
+*OrdersApi* | [**getOrderShippingProtection**](docs/Api/OrdersApi.md#getordershippingprotection) | **GET** /v1/orders/{id}/shipping-protection | Insurance, signature and customs starting values for a Crossly Shipping label.
 *OrdersApi* | [**getOrderSuggestedParcel**](docs/Api/OrdersApi.md#getordersuggestedparcel) | **GET** /v1/orders/{id}/suggested-parcel | The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
 *OrdersApi* | [**getOrderWhatnotPackingSlip**](docs/Api/OrdersApi.md#getorderwhatnotpackingslip) | **GET** /v1/orders/{id}/whatnot/packing-slip | A fresh link to Whatnot&#39;s packing slip PDF.
 *OrdersApi* | [**getOrderWhatnotShipment**](docs/Api/OrdersApi.md#getorderwhatnotshipment) | **GET** /v1/orders/{id}/whatnot/shipment | Whatnot shipment for an order (package, label, tracking). Records a label found on it.
@@ -1124,10 +1422,13 @@ Class | Method | HTTP request | Description
 *OrdersApi* | [**getRentalInventory**](docs/Api/OrdersApi.md#getrentalinventory) | **GET** /v1/rentals/inventory/{inventoryItemId} | An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
 *OrdersApi* | [**listLayaways**](docs/Api/OrdersApi.md#listlayaways) | **GET** /v1/layaways | Your items on layaway (active and paid off). Do not ship an active one: its order moves to needs_fulfillment when paid in full.
 *OrdersApi* | [**listLiveShipments**](docs/Api/OrdersApi.md#listliveshipments) | **GET** /v1/live-shipments | Your show boxes: every buyer’s orders from one live show, to ship together.
+*OrdersApi* | [**listLiveStreamVaultFulfilment**](docs/Api/OrdersApi.md#listlivestreamvaultfulfilment) | **GET** /v1/live-streams/{id}/vault-fulfilment | A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+*OrdersApi* | [**listOrderCancelRequests**](docs/Api/OrdersApi.md#listordercancelrequests) | **GET** /v1/orders/cancel-requests | Buyer cancel requests still waiting on you, newest first.
 *OrdersApi* | [**listOrderPickupReady**](docs/Api/OrdersApi.md#listorderpickupready) | **GET** /v1/orders/pickup-ready | Orders with a purchased Crossly Shipping label a courier can collect or a SCAN form can cover, grouped by carrier.
 *OrdersApi* | [**listOrderPickups**](docs/Api/OrdersApi.md#listorderpickups) | **GET** /v1/orders/pickups | Booked carrier pickups, newest first.
 *OrdersApi* | [**listOrderRefunds**](docs/Api/OrdersApi.md#listorderrefunds) | **GET** /v1/orders/{id}/refunds | Every refund requested on this order through the API or a cancel, newest first (amounts in dollars).
 *OrdersApi* | [**listOrderScanForms**](docs/Api/OrdersApi.md#listorderscanforms) | **GET** /v1/orders/scan-forms | SCAN forms, newest first.
+*OrdersApi* | [**listOrderShipGroups**](docs/Api/OrdersApi.md#listordershipgroups) | **GET** /v1/orders/ship-groups | Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
 *OrdersApi* | [**listOrderUnits**](docs/Api/OrdersApi.md#listorderunits) | **GET** /v1/orders/{id}/units | List the identified units that shipped on an order.
 *OrdersApi* | [**listOrders**](docs/Api/OrdersApi.md#listorders) | **GET** /v1/orders | List orders, each with its sale price, fees, SKU and line items.
 *OrdersApi* | [**listRentalHistory**](docs/Api/OrdersApi.md#listrentalhistory) | **GET** /v1/rentals/history | Active rentals and history, filtered by view, status, dates, item or a search.
@@ -1236,11 +1537,15 @@ Class | Method | HTTP request | Description
 *RestockPromptsApi* | [**getRestockPromptSetting**](docs/Api/RestockPromptsApi.md#getrestockpromptsetting) | **GET** /v1/restock-prompts/settings | Deprecated: whether every platform account of the store republishes restocked items automatically.
 *RestockPromptsApi* | [**listRestockPrompts**](docs/Api/RestockPromptsApi.md#listrestockprompts) | **GET** /v1/restock-prompts | List pending restock prompts.
 *RestockPromptsApi* | [**updateRestockPromptSetting**](docs/Api/RestockPromptsApi.md#updaterestockpromptsetting) | **PUT** /v1/restock-prompts/settings | Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
-*ReturnsApi* | [**createPolicyReturnReceived**](docs/Api/ReturnsApi.md#createpolicyreturnreceived) | **POST** /v1/policy-returns/{id}/received | Mark a return received: refunds the buyer, less the restocking or try fee you keep.
+*ReturnsApi* | [**createPolicyReturnReceived**](docs/Api/ReturnsApi.md#createpolicyreturnreceived) | **POST** /v1/policy-returns/{id}/received | Mark a return received: refunds the buyer, less the restocking or try fee you keep. &#x60;refundAs: \&quot;store_credit\&quot;&#x60; refunds it as store credit at your store (plus your return bonus) instead of to the card.
 *ReturnsApi* | [**createReturn**](docs/Api/ReturnsApi.md#createreturn) | **POST** /v1/returns | Open a return record on an order (rejects if another open return exists).
 *ReturnsApi* | [**createReturnAccept**](docs/Api/ReturnsApi.md#createreturnaccept) | **POST** /v1/returns/{id}/accept | Accept a Crossly-marketplace return request: a prepaid return label to your return address (the buyer has 14 days to ship), a return record linked to it, and optionally a refund now (refund: { amount? } in dollars; needs orders:refund). Without one, the rest is refunded when the return is delivered. Safe to repeat. Crossposted orders: not_supported_on_platform.
 *ReturnsApi* | [**createReturnDecline**](docs/Api/ReturnsApi.md#createreturndecline) | **POST** /v1/returns/{id}/decline | Decline a Crossly-marketplace return request with a reason (required, 8-2000 chars), posted to the buyer as your response. It does not close the request: the buyer can reply or ask Crossly to decide. Not after the label is issued.
+*ReturnsApi* | [**createReturnLabel**](docs/Api/ReturnsApi.md#createreturnlabel) | **POST** /v1/returns/{id}/label | Buy a prepaid return label for a return record on any order (the order addresses swapped, paid from the shipping wallet). Returns the buyer-shareable label link; sendToBuyer posts it to the buyer through the order messages. A return that has its label returns it (alreadyPurchased).
+*ReturnsApi* | [**createReturnLabelSend**](docs/Api/ReturnsApi.md#createreturnlabelsend) | **POST** /v1/returns/{id}/label/send | Send a return record&#39;s label link to the buyer through the order messages.
 *ReturnsApi* | [**getReturn**](docs/Api/ReturnsApi.md#getreturn) | **GET** /v1/returns/{id} | Get one return record.
+*ReturnsApi* | [**getReturnBackToSelling**](docs/Api/ReturnsApi.md#getreturnbacktoselling) | **GET** /v1/returns/{id}/back-to-selling | What an inspected or restocked return can do next (\&quot;Back to selling\&quot;): relist on the marketplaces it came off (restockPrompt: republish with POST /v1/restock-prompts/{id}/republish), the condition downgrades (apply with the listing bulk update), and whether grading (worth &gt;&#x3D; $100), rentals and wholesale apply. choices lists what applies now. Read-only.
+*ReturnsApi* | [**getReturnRefundQuote**](docs/Api/ReturnsApi.md#getreturnrefundquote) | **GET** /v1/returns/{id}/refund-quote | What a refund on this return sends back, in cents: what is left on the order (capCents less refundedCents) less the restocking fee, plus the fee the store return policy would set (policy.percent / policy.cents).
 *ReturnsApi* | [**listPolicyReturns**](docs/Api/ReturnsApi.md#listpolicyreturns) | **GET** /v1/policy-returns | Returns Crossly buyers opened under your return policy or try at home; filter by orderId.
 *ReturnsApi* | [**listReturns**](docs/Api/ReturnsApi.md#listreturns) | **GET** /v1/returns | List returns. Default: your return records (the physical-return workflow), status&#x3D;open|closed|&lt;exact&gt;. source&#x3D;request: the OPEN return requests buyers made on the Crossly marketplace, newest first; accept or decline each with POST /v1/returns/{id}/accept | decline.
 *ReturnsApi* | [**updateReturn**](docs/Api/ReturnsApi.md#updatereturn) | **PATCH** /v1/returns/{id} | Transition return status (received/inspected/restocked) and bump inventory on restock.
@@ -1258,10 +1563,10 @@ Class | Method | HTTP request | Description
 *SandboxApi* | [**createSandboxSimulateRefund**](docs/Api/SandboxApi.md#createsandboxsimulaterefund) | **POST** /v1/sandbox/simulate/refund | Refund an order in full or in part (refund.issued).
 *SandboxApi* | [**getSandbox**](docs/Api/SandboxApi.md#getsandbox) | **GET** /v1/sandbox | The sandbox seller this token acts on, its simulated channels and the failure modes.
 *SandboxApi* | [**listSandboxEvents**](docs/Api/SandboxApi.md#listsandboxevents) | **GET** /v1/sandbox/events | The simulated marketplaces&#39; call log: verb, channel, outcome, latency.
-*SavedViewsApi* | [**createSavedView**](docs/Api/SavedViewsApi.md#createsavedview) | **POST** /v1/saved-views | Create a saved view preset.
-*SavedViewsApi* | [**deleteSavedView**](docs/Api/SavedViewsApi.md#deletesavedview) | **DELETE** /v1/saved-views/{id} | Delete a saved view preset.
-*SavedViewsApi* | [**listSavedViews**](docs/Api/SavedViewsApi.md#listsavedviews) | **GET** /v1/saved-views | List the seller&#39;s saved view presets.
-*SavedViewsApi* | [**updateSavedView**](docs/Api/SavedViewsApi.md#updatesavedview) | **PATCH** /v1/saved-views/{id} | Update a saved view preset.
+*SavedViewsApi* | [**createSavedView**](docs/Api/SavedViewsApi.md#createsavedview) | **POST** /v1/saved-views | Create a saved view in the store (private or shared, optionally pinned).
+*SavedViewsApi* | [**deleteSavedView**](docs/Api/SavedViewsApi.md#deletesavedview) | **DELETE** /v1/saved-views/{id} | Delete a saved view.
+*SavedViewsApi* | [**listSavedViews**](docs/Api/SavedViewsApi.md#listsavedviews) | **GET** /v1/saved-views | List the seller&#39;s saved views in the store (private ones of the caller + the store&#39;s shared ones).
+*SavedViewsApi* | [**updateSavedView**](docs/Api/SavedViewsApi.md#updatesavedview) | **PATCH** /v1/saved-views/{id} | Update a saved view, or set it as your default.
 *ScanApi* | [**listScanCaptures**](docs/Api/ScanApi.md#listscancaptures) | **GET** /v1/scan/captures | Your capture sessions and what they produced.
 *ScanApi* | [**listScanModels**](docs/Api/ScanApi.md#listscanmodels) | **GET** /v1/scan/models | Which items already have a 3D model.
 *SearchApi* | [**getSearch**](docs/Api/SearchApi.md#getsearch) | **GET** /v1/search | Search everything in your business at once: inventory, listings, orders, sales, customers, conversations, offers, shipments and returns. Exact identifiers (SKU, barcode, order number, tracking number, buyer email, marketplace listing id or a pasted listing URL) rank first, then prefixes, then fuzzy title / brand / buyer matches. Operators: sku:, order:, buyer:, tracking:, in:&lt;type&gt;, status:, platform:. Groups your token has no read scope for are left out.
@@ -1270,6 +1575,7 @@ Class | Method | HTTP request | Description
 *ShareImagesApi* | [**getShareImageDrop**](docs/Api/ShareImagesApi.md#getshareimagedrop) | **GET** /v1/share-images/drops/{id} | The share card (og:image) of one of yours: { kind, imageUrl, pageUrl, bucket, title, description }. The image changes only when its state bucket does (progress in tenths, tier reached, time left, sold out).
 *ShareImagesApi* | [**getShareImageEvent**](docs/Api/ShareImagesApi.md#getshareimageevent) | **GET** /v1/share-images/events/{slug} | The share card (og:image) of one of yours: { kind, imageUrl, pageUrl, bucket, title, description }. The image changes only when its state bucket does (progress in tenths, tier reached, time left, sold out).
 *ShareImagesApi* | [**getShareImageGroupBuy**](docs/Api/ShareImagesApi.md#getshareimagegroupbuy) | **GET** /v1/share-images/group-buys/{id} | The share card (og:image) of one of yours: { kind, imageUrl, pageUrl, bucket, title, description }. The image changes only when its state bucket does (progress in tenths, tier reached, time left, sold out).
+*ShareImagesApi* | [**getShareImageLiveShow**](docs/Api/ShareImagesApi.md#getshareimageliveshow) | **GET** /v1/share-images/live-shows/{id} | The share card (og:image) of one of yours: { kind, imageUrl, pageUrl, bucket, title, description }. The image changes only when its state bucket does (progress in tenths, tier reached, time left, sold out).
 *SkuPresetsApi* | [**createSkuPreset**](docs/Api/SkuPresetsApi.md#createskupreset) | **POST** /v1/sku-presets | Create a named SKU preset in the store (optionally the default).
 *SkuPresetsApi* | [**createSkuPresetPreview**](docs/Api/SkuPresetsApi.md#createskupresetpreview) | **POST** /v1/sku-presets/preview | Generate a SKU from a saved preset (presetId) or an unsaved template, for the given listing fields (or a sample listing when fields is omitted). Nothing is written.
 *SkuPresetsApi* | [**deleteSkuPreset**](docs/Api/SkuPresetsApi.md#deleteskupreset) | **DELETE** /v1/sku-presets/{id} | Delete a SKU preset of the store.
@@ -1297,10 +1603,28 @@ Class | Method | HTTP request | Description
 *StallsApi* | [**listStreetEvents**](docs/Api/StallsApi.md#liststreetevents) | **GET** /v1/streets/{slug}/events | Current and upcoming street events (Night Market, Swap Meet) on a street, soonest first.
 *StallsApi* | [**listStreetStalls**](docs/Api/StallsApi.md#liststreetstalls) | **GET** /v1/streets/{slug}/stalls | Today&#39;s pop-up stalls on a street (each with its live listings, awning, sign and seller), plus the spots still free today. meta carries the street, the phase (day / night_market / swap_meet) and the free spots.
 *StallsApi* | [**updateStallBooking**](docs/Api/StallsApi.md#updatestallbooking) | **PATCH** /v1/stalls/bookings/{id} | Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
+*StoreSettingsApi* | [**createStoreSettingCopy**](docs/Api/StoreSettingsApi.md#createstoresettingcopy) | **POST** /v1/store-settings/copy | Copy settings (policies, shipping, listing defaults, product feeds, …) from one of your stores to others.
+*StoreSettingsApi* | [**createStoreSettingImport**](docs/Api/StoreSettingsApi.md#createstoresettingimport) | **POST** /v1/store-settings/import | Import a settings file (from the export) into one of your stores.
+*StoreSettingsApi* | [**createStoreSettingImportPreview**](docs/Api/StoreSettingsApi.md#createstoresettingimportpreview) | **POST** /v1/store-settings/import/preview | Preview importing a settings file into one of your stores: per group, rows to add, overwrite, skip and remove.
+*StoreSettingsApi* | [**getStoreSettingCopyPreview**](docs/Api/StoreSettingsApi.md#getstoresettingcopypreview) | **GET** /v1/store-settings/copy/preview | Preview copying settings from one of your stores to others: per store and group, rows to add, overwrite, skip and remove.
+*StoreSettingsApi* | [**getStoreSettingExport**](docs/Api/StoreSettingsApi.md#getstoresettingexport) | **GET** /v1/store-settings/export | Export one of your stores’ settings (policies, shipping, listing defaults, product feeds, …) as a JSON file.
+*StorefrontApi* | [**createStorefrontConsignmentConsignor**](docs/Api/StorefrontApi.md#createstorefrontconsignmentconsignor) | **POST** /v1/storefront/consignment/consignors | Add a consignor and their first agreement (the store’s default terms unless &#x60;agreement&#x60; is sent). A Stripe Connect payout method needs their &#x60;stripeAccountId&#x60;.
+*StorefrontApi* | [**createStorefrontConsignmentConsignorAgreement**](docs/Api/StorefrontApi.md#createstorefrontconsignmentconsignoragreement) | **POST** /v1/storefront/consignment/consignors/{id}/agreements | A new agreement for a consignor (new terms, or their signature: &#x60;signed&#x60; + &#x60;signatureName&#x60;). Items taken in from now on use it; items already in keep the split they came in on.
+*StorefrontApi* | [**createStorefrontConsignmentConsignorItem**](docs/Api/StorefrontApi.md#createstorefrontconsignmentconsignoritem) | **POST** /v1/storefront/consignment/consignors/{id}/items | Make one of your inventory items this consignor’s, on their current agreement (its sales then book their share as cost of goods).
+*StorefrontApi* | [**createStorefrontConsignmentConsignorPayout**](docs/Api/StorefrontApi.md#createstorefrontconsignmentconsignorpayout) | **POST** /v1/storefront/consignment/consignors/{id}/payouts | Mark money paid to a consignor (&#x60;amountCents&#x60;, at most what is owed). &#x60;method&#x60; manual (default) or stripe_connect_transfer with the &#x60;stripeTransferId&#x60; you made.
+*StorefrontApi* | [**createStorefrontConsignmentIntakeAccept**](docs/Api/StorefrontApi.md#createstorefrontconsignmentintakeaccept) | **POST** /v1/storefront/consignment/intakes/{id}/accept | Accept a lot into inventory: one item per &#x60;items&#x60; entry (else &#x60;itemCount&#x60; items from the description), for &#x60;consignorId&#x60; or a new consignor from the sender. Items with photos get a Magic List AI draft (&#x60;magicDraft&#x60;, default true); nothing is published.
+*StorefrontApi* | [**createStorefrontConsignmentIntakeDecline**](docs/Api/StorefrontApi.md#createstorefrontconsignmentintakedecline) | **POST** /v1/storefront/consignment/intakes/{id}/decline | Decline a lot, with an optional &#x60;reason&#x60;.
+*StorefrontApi* | [**createStorefrontConsignmentItemResolve**](docs/Api/StorefrontApi.md#createstorefrontconsignmentitemresolve) | **POST** /v1/storefront/consignment/items/{id}/resolve | Settle a consigned item (by inventory item id): returned or donated (archives it), bought_out (you buy it at the floor price: their share is owed), reduced or extended (due again in 30 days).
 *StorefrontApi* | [**createStorefrontHighlight**](docs/Api/StorefrontApi.md#createstorefronthighlight) | **POST** /v1/storefront/highlights | Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store.
 *StorefrontApi* | [**createStorefrontHighlightItem**](docs/Api/StorefrontApi.md#createstorefronthighlightitem) | **POST** /v1/storefront/highlights/{id}/items | Save stories into a highlight (appended in the order given). Each is copied, so it stays after the story expires. A story already in the highlight is skipped.
 *StorefrontApi* | [**createStorefrontProfileSuggestShelve**](docs/Api/StorefrontApi.md#createstorefrontprofilesuggestshelve) | **POST** /v1/storefront/profile/suggest-shelves | Profile shelves proposed from your top tags and categories (not saved).
+*StorefrontApi* | [**createStorefrontReviewImport**](docs/Api/StorefrontApi.md#createstorefrontreviewimport) | **POST** /v1/storefront/reviews/import | Copy new feedback from eBay and Etsy now (or just &#x60;platform&#x60;). Each result says how many were added and updated, or why it did not run (not connected, already running).
+*StorefrontApi* | [**createStorefrontReviewReply**](docs/Api/StorefrontApi.md#createstorefrontreviewreply) | **POST** /v1/storefront/reviews/{id}/reply | Reply to a review in public (2-1000 characters). A Crossly buyer is told about your first reply; posting again edits it. A reply to imported feedback shows on Crossly only.
+*StorefrontApi* | [**createStorefrontReviewSuggestReply**](docs/Api/StorefrontApi.md#createstorefrontreviewsuggestreply) | **POST** /v1/storefront/reviews/{id}/suggest-reply | Up to three AI drafts of a reply to a review, on your store’s AI routing (scope review-reply). Nothing is posted.
 *StorefrontApi* | [**createStorefrontSection**](docs/Api/StorefrontApi.md#createstorefrontsection) | **POST** /v1/storefront/sections | Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config.
+*StorefrontApi* | [**createStorefrontSitePost**](docs/Api/StorefrontApi.md#createstorefrontsitepost) | **POST** /v1/storefront/site/posts | Create a Journal post as a draft: {slug?, content?: {title, excerpt, coverImageUrl, tags, seo, sections}}. The slug comes from the title when omitted.
+*StorefrontApi* | [**createStorefrontSitePostPublish**](docs/Api/StorefrontApi.md#createstorefrontsitepostpublish) | **POST** /v1/storefront/site/posts/{id}/publish | Publish a Journal post: its draft goes live at /journal/:slug, in the RSS feed and the sitemap.
+*StorefrontApi* | [**createStorefrontSitePostUnpublish**](docs/Api/StorefrontApi.md#createstorefrontsitepostunpublish) | **POST** /v1/storefront/site/posts/{id}/unpublish | Take a Journal post down (its draft is kept).
 *StorefrontApi* | [**createStorefrontSitePreview**](docs/Api/StorefrontApi.md#createstorefrontsitepreview) | **POST** /v1/storefront/site/preview | Resolve an unsaved design page like the live site would: every section with its listings and extras (preview: true).
 *StorefrontApi* | [**createStorefrontSitePublish**](docs/Api/StorefrontApi.md#createstorefrontsitepublish) | **POST** /v1/storefront/site/publish | Publish the draft: it becomes the live site and a publish version is kept (the last 30 versions are kept).
 *StorefrontApi* | [**createStorefrontSiteResolve**](docs/Api/StorefrontApi.md#createstorefrontsiteresolve) | **POST** /v1/storefront/site/resolve | The live listings a ListingSource (manual, tags, category, smart rule or all) selects from your store, and how many match.
@@ -1314,29 +1638,45 @@ Class | Method | HTTP request | Description
 *StorefrontApi* | [**deleteStorefrontHighlight**](docs/Api/StorefrontApi.md#deletestorefronthighlight) | **DELETE** /v1/storefront/highlights/{id} | Delete a highlight and its saved stories. The original stories are unaffected.
 *StorefrontApi* | [**deleteStorefrontHighlightItem**](docs/Api/StorefrontApi.md#deletestorefronthighlightitem) | **DELETE** /v1/storefront/highlights/{id}/items/{itemId} | Remove one saved story from a highlight.
 *StorefrontApi* | [**deleteStorefrontSection**](docs/Api/StorefrontApi.md#deletestorefrontsection) | **DELETE** /v1/storefront/sections/{id} | Remove a section. Listings on a removed shelf stay live.
+*StorefrontApi* | [**deleteStorefrontSitePost**](docs/Api/StorefrontApi.md#deletestorefrontsitepost) | **DELETE** /v1/storefront/site/posts/{id} | Delete a Journal post.
 *StorefrontApi* | [**getStorefront**](docs/Api/StorefrontApi.md#getstorefront) | **GET** /v1/storefront | Your storefront design: banner, logo, tagline, bio, theme, SEO title and description, social links, and whether it is published.
+*StorefrontApi* | [**getStorefrontConsignmentConsignor**](docs/Api/StorefrontApi.md#getstorefrontconsignmentconsignor) | **GET** /v1/storefront/consignment/consignors/{id} | One consignor: their agreements (newest &#x3D; current), items (active, sold, ended, with share and due date) and payouts.
+*StorefrontApi* | [**getStorefrontConsignmentConsignorStatement**](docs/Api/StorefrontApi.md#getstorefrontconsignmentconsignorstatement) | **GET** /v1/storefront/consignment/consignors/{id}/statement | A consignor’s statement for &#x60;month&#x60; (YYYY-MM): opening owed, the month’s sales (gross and their share), buyouts and payouts, closing owed.
+*StorefrontApi* | [**getStorefrontConsignmentNeedsYou**](docs/Api/StorefrontApi.md#getstorefrontconsignmentneedsyou) | **GET** /v1/storefront/consignment/needs-you | What waits on you: intakes to review and consigned items unsold past their agreement’s duration (each with the action the agreement names).
+*StorefrontApi* | [**getStorefrontConsignmentSetting**](docs/Api/StorefrontApi.md#getstorefrontconsignmentsetting) | **GET** /v1/storefront/consignment/settings | Your store’s consignment settings: whether the public Consign with us page takes lots, whether the shop profile shows its block, the intro, and the default terms (consignor split in basis points, floor price, days kept, what happens when unsold).
 *StorefrontApi* | [**getStorefrontMerch**](docs/Api/StorefrontApi.md#getstorefrontmerch) | **GET** /v1/storefront/merch | Your store&#39;s live listings by tag, category, condition and brand, with the price range: what product sources can select.
 *StorefrontApi* | [**getStorefrontProfile**](docs/Api/StorefrontApi.md#getstorefrontprofile) | **GET** /v1/storefront/profile | Your shop profile (the Crossly Shop page): banner, logo, tagline, bio, accent, announcement, shelves, blocks and All items options.
+*StorefrontApi* | [**getStorefrontReviewSummary**](docs/Api/StorefrontApi.md#getstorefrontreviewsummary) | **GET** /v1/storefront/reviews/summary | The store’s rating across every source (average, count, per source) and, for eBay and Etsy, whether the store can import their feedback, how many reviews were copied and when.
 *StorefrontApi* | [**getStorefrontShipping**](docs/Api/StorefrontApi.md#getstorefrontshipping) | **GET** /v1/storefront/shipping | Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
 *StorefrontApi* | [**getStorefrontSite**](docs/Api/StorefrontApi.md#getstorefrontsite) | **GET** /v1/storefront/site | Your store website: the draft design, what is live, when each changed, whether the site is switched on, and its custom domain.
+*StorefrontApi* | [**getStorefrontSitePost**](docs/Api/StorefrontApi.md#getstorefrontsitepost) | **GET** /v1/storefront/site/posts/{id} | One Journal post: its draft, what is live, status and dates.
 *StorefrontApi* | [**getStorefrontTradeSite**](docs/Api/StorefrontApi.md#getstorefronttradesite) | **GET** /v1/storefront/trade-site | Your store&#39;s trade (wholesale) site at /site/:slug/trade: the draft, what is live, whether it is on and its gating (public | prices_private | approved_only).
+*StorefrontApi* | [**listStorefrontConsignmentConsignors**](docs/Api/StorefrontApi.md#liststorefrontconsignmentconsignors) | **GET** /v1/storefront/consignment/consignors | Your consignors with items, sold and owed (cents). Filters: &#x60;q&#x60; (name, email, phone), &#x60;status&#x60; (active | archived | all), &#x60;owed&#x60; (owed | all), &#x60;page&#x60;, &#x60;pageSize&#x60; (≤ 100).
+*StorefrontApi* | [**listStorefrontConsignmentIntakes**](docs/Api/StorefrontApi.md#liststorefrontconsignmentintakes) | **GET** /v1/storefront/consignment/intakes | Lots sent through your public Consign with us page. &#x60;status&#x60; pending (default) | accepted | declined | all, &#x60;page&#x60;, &#x60;pageSize&#x60;.
 *StorefrontApi* | [**listStorefrontHighlights**](docs/Api/StorefrontApi.md#liststorefronthighlights) | **GET** /v1/storefront/highlights | Your store’s story highlights in display order, each with its saved stories (media, overlays, product tie-in, when posted). Empty highlights included.
+*StorefrontApi* | [**listStorefrontReviews**](docs/Api/StorefrontApi.md#liststorefrontreviews) | **GET** /v1/storefront/reviews | Your store’s reviews, Crossly and imported (eBay, Etsy), newest first. Filters: &#x60;q&#x60; (text or item), &#x60;source&#x60; (crossly | ebay | etsy | all), &#x60;rating&#x60; (1-5 | all), &#x60;reply&#x60; (needs | replied | all), &#x60;visibility&#x60; (shown | hidden | featured | all), &#x60;sort&#x60; (newest | oldest | lowest | highest), &#x60;page&#x60;, &#x60;pageSize&#x60; (≤ 100).
 *StorefrontApi* | [**listStorefrontSections**](docs/Api/StorefrontApi.md#liststorefrontsections) | **GET** /v1/storefront/sections | Your storefront sections in display order: kind, title, visible, config, and listing ids for listings shelves.
+*StorefrontApi* | [**listStorefrontSitePosts**](docs/Api/StorefrontApi.md#liststorefrontsiteposts) | **GET** /v1/storefront/site/posts | Your website&#39;s Journal posts (drafts and published), newest change first.
 *StorefrontApi* | [**listStorefrontSiteVersions**](docs/Api/StorefrontApi.md#liststorefrontsiteversions) | **GET** /v1/storefront/site/versions | Saved versions of the website, newest first (publish, restore and template points; up to 30).
 *StorefrontApi* | [**listStorefrontStoryArchive**](docs/Api/StorefrontApi.md#liststorefrontstoryarchive) | **GET** /v1/storefront/stories/archive | Your stories, live and expired, newest first: what can be saved to a highlight. Paginated: pass before &#x3D; meta.nextCursor of the previous page.
 *StorefrontApi* | [**updateStorefront**](docs/Api/StorefrontApi.md#updatestorefront) | **PUT** /v1/storefront | Update your storefront design. Omitted fields are unchanged, null clears. published&#x3D;false keeps the design as a draft and buyers see the standard storefront.
+*StorefrontApi* | [**updateStorefrontConsignmentConsignor**](docs/Api/StorefrontApi.md#updatestorefrontconsignmentconsignor) | **PATCH** /v1/storefront/consignment/consignors/{id} | Change a consignor’s contact, payout method, notes or default split, or archive them (&#x60;archived: true&#x60;).
+*StorefrontApi* | [**updateStorefrontConsignmentSetting**](docs/Api/StorefrontApi.md#updatestorefrontconsignmentsetting) | **PATCH** /v1/storefront/consignment/settings | Change the consignment settings: &#x60;accepting&#x60;, &#x60;showOnProfile&#x60;, &#x60;intro&#x60;, &#x60;terms&#x60; { splitBps, minPriceCents, durationDays, unsoldAction }.
 *StorefrontApi* | [**updateStorefrontHighlight**](docs/Api/StorefrontApi.md#updatestorefronthighlight) | **PATCH** /v1/storefront/highlights/{id} | Rename a highlight or change its cover (coverUrl null &#x3D; use the first story).
 *StorefrontApi* | [**updateStorefrontHighlightItemOrder**](docs/Api/StorefrontApi.md#updatestorefronthighlightitemorder) | **PUT** /v1/storefront/highlights/{id}/items/order | Set the order of a highlight’s saved stories: every item id, first to last.
 *StorefrontApi* | [**updateStorefrontHighlightOrder**](docs/Api/StorefrontApi.md#updatestorefronthighlightorder) | **PUT** /v1/storefront/highlights/order | Set the highlight order in one call: every highlight id, first to last.
 *StorefrontApi* | [**updateStorefrontProfile**](docs/Api/StorefrontApi.md#updatestorefrontprofile) | **PUT** /v1/storefront/profile | Replace your shop profile (a complete ShopProfile). Saved straight away.
+*StorefrontApi* | [**updateStorefrontReview**](docs/Api/StorefrontApi.md#updatestorefrontreview) | **PATCH** /v1/storefront/reviews/{id} | Take a review off your showcase (&#x60;hidden&#x60;) or pin it to its front (&#x60;featured&#x60;). Hiding never removes a review from your public list or your rating.
 *StorefrontApi* | [**updateStorefrontSection**](docs/Api/StorefrontApi.md#updatestorefrontsection) | **PATCH** /v1/storefront/sections/{id} | Rename, show/hide, refill (listings shelves) or reconfigure a section.
 *StorefrontApi* | [**updateStorefrontSectionReorder**](docs/Api/StorefrontApi.md#updatestorefrontsectionreorder) | **PUT** /v1/storefront/sections/reorder | Set the section order in one atomic call: every section id, top to bottom.
 *StorefrontApi* | [**updateStorefrontShipping**](docs/Api/StorefrontApi.md#updatestorefrontshipping) | **PUT** /v1/storefront/shipping | Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
 *StorefrontApi* | [**updateStorefrontSiteDraft**](docs/Api/StorefrontApi.md#updatestorefrontsitedraft) | **PUT** /v1/storefront/site/draft | Save the website draft (a complete SiteDesign). Validated strictly (a bad field is a 400 naming its path) and sanitized; buyers see nothing until you publish.
 *StorefrontApi* | [**updateStorefrontSiteEnabled**](docs/Api/StorefrontApi.md#updatestorefrontsiteenabled) | **PUT** /v1/storefront/site/enabled | Switch the website on or off. On requires a publish first; off makes /site/:slug 404 and the custom domain show the shop profile.
+*StorefrontApi* | [**updateStorefrontSitePost**](docs/Api/StorefrontApi.md#updatestorefrontsitepost) | **PUT** /v1/storefront/site/posts/{id} | Save a Journal post&#39;s draft (complete content) and/or change its slug. Validated strictly and sanitized; buyers see nothing until you publish.
 *StorefrontApi* | [**updateStorefrontTradeSiteDraft**](docs/Api/StorefrontApi.md#updatestorefronttradesitedraft) | **PUT** /v1/storefront/trade-site/draft | Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
 *StorefrontApi* | [**updateStorefrontTradeSiteEnabled**](docs/Api/StorefrontApi.md#updatestorefronttradesiteenabled) | **PUT** /v1/storefront/trade-site/enabled | Switch the trade site on (needs a publish first) or off.
 *StorefrontApi* | [**updateStorefrontTradeSiteGating**](docs/Api/StorefrontApi.md#updatestorefronttradesitegating) | **PUT** /v1/storefront/trade-site/gating | Who sees the trade site: public (everyone, with prices), prices_private (everyone, prices for approved buyers) or approved_only (approved buyers; others get the apply page).
+*StorefrontsApi* | [**createSetupStoreDismiss**](docs/Api/StorefrontsApi.md#createsetupstoredismiss) | **POST** /v1/setup/store/{stepId}/dismiss | Dismiss one step of the store&#39;s setup checklist (staying on Free, keeping the default detection rules). A dismissed step counts as handled. Idempotent. Answers the checklist again.
 *StorefrontsApi* | [**createStorefront**](docs/Api/StorefrontsApi.md#createstorefront) | **POST** /v1/storefronts | Create a store: name (1-60) and optional slug (3-40 lowercase letters, numbers, hyphens; derived from the name when omitted). Your first store becomes the default.
 *StorefrontsApi* | [**createStorefrontListingMove**](docs/Api/StorefrontsApi.md#createstorefrontlistingmove) | **POST** /v1/storefronts/{id}/listings/{platformListingId}/move | Move a Crossly listing (by its platform_listing id) into this store.
 *StorefrontsApi* | [**createStorefrontOnboardingSkip**](docs/Api/StorefrontsApi.md#createstorefrontonboardingskip) | **POST** /v1/storefronts/onboarding/skip | Skip (or dismiss) the setup wizard: ensures your default store exists, with a generated name you can rename any time. Idempotent.
@@ -1348,7 +1688,10 @@ Class | Method | HTTP request | Description
 *StorefrontsApi* | [**deleteStorefront**](docs/Api/StorefrontsApi.md#deletestorefront) | **DELETE** /v1/storefronts/{id} | Archive a store. If it was the default, your oldest remaining store becomes the default.
 *StorefrontsApi* | [**deleteStorefrontSectionBySectionId**](docs/Api/StorefrontsApi.md#deletestorefrontsectionbysectionid) | **DELETE** /v1/storefronts/{id}/sections/{sectionId} | Remove a section from a store. Listings on a removed shelf stay live.
 *StorefrontsApi* | [**deleteStorefrontTeamAccess**](docs/Api/StorefrontsApi.md#deletestorefrontteamaccess) | **DELETE** /v1/storefronts/team-access | Revoke a team member&#39;s access to one store (or their all-stores grant).
+*StorefrontsApi* | [**getHubCapability**](docs/Api/StorefrontsApi.md#gethubcapability) | **GET** /v1/hub/capabilities | What is usable in the Hub right now, from real state: funding (the pool can lend, you have a line, your notify-me entry), staking (pool deposits open, you hold a position), invoiceAdvance (an advance can be drawn against a wholesale invoice) and decor (showroom decor is provisioned). A surface that is off is hidden in the apps, never shown as unavailable.
 *StorefrontsApi* | [**getHubSetup**](docs/Api/StorefrontsApi.md#gethubsetup) | **GET** /v1/hub/setup/{section} | A Hub section&#39;s setup checklist: each step, whether it is done and the page that completes it. Derived from what exists, never stored.
+*StorefrontsApi* | [**getSetupStore**](docs/Api/StorefrontsApi.md#getsetupstore) | **GET** /v1/setup/store | The store&#39;s setup checklist: each step (marketplace connected, ship-from, default policies, plan, extension, detected-events rules, and the optional desktop app, email inbox and teammate) with whether it is done, dismissed, optional, and the page that completes it. Derived from live state; &#x60;complete&#x60; once every required step is done or dismissed.
+*StorefrontsApi* | [**getStorefrontBrandKit**](docs/Api/StorefrontsApi.md#getstorefrontbrandkit) | **GET** /v1/storefronts/{id}/brand-kit | A store&#39;s brand kit: kit (what you saved: logoUrl, markUrl, colors { primary, accent, ink, paper }, fonts { heading, body }, voice { tone, use, avoid, signOff }, packagingNote; null &#x3D; not set) and effective (the kit with unset logo/colours filled from the store&#39;s theme and Shop profile: what its site, profile, lookbooks, stories and Write with AI start from).
 *StorefrontsApi* | [**getStorefrontById**](docs/Api/StorefrontsApi.md#getstorefrontbyid) | **GET** /v1/storefronts/{id} | One store: name, slug, status (draft|live|paused|archived), isDefault, nameAuto, onboardedAt, currency (null &#x3D; never chosen).
 *StorefrontsApi* | [**getStorefrontOnboarding**](docs/Api/StorefrontsApi.md#getstorefrontonboarding) | **GET** /v1/storefronts/onboarding | Crossly Shop setup state: whether you have a store, the generated name/slug a skip would use, each optional step and whether it is done, the listing-gate requirements, payouts readiness and the public URL once live.
 *StorefrontsApi* | [**getStorefrontPolicy**](docs/Api/StorefrontsApi.md#getstorefrontpolicy) | **GET** /v1/storefronts/{id}/policies | A store&#39;s policies: per kind (shipping, return, payment) the preset the store picked (presetId, null &#x3D; your default) and what the store resolves to (resolvedPresetId, resolvedPresetName, level: store | seller_default | legacy | default, body).
@@ -1358,6 +1701,7 @@ Class | Method | HTTP request | Description
 *StorefrontsApi* | [**listStorefrontSectionsById**](docs/Api/StorefrontsApi.md#liststorefrontsectionsbyid) | **GET** /v1/storefronts/{id}/sections | A store&#39;s sections in display order.
 *StorefrontsApi* | [**listStorefrontTeamAccess**](docs/Api/StorefrontsApi.md#liststorefrontteamaccess) | **GET** /v1/storefronts/team-access | Every active per-store grant you have made to team members (storefrontId null &#x3D; all stores).
 *StorefrontsApi* | [**listStorefronts**](docs/Api/StorefrontsApi.md#liststorefronts) | **GET** /v1/storefronts | Your stores (default first). includeArchived&#x3D;true adds archived ones.
+*StorefrontsApi* | [**updateStorefrontBrandKit**](docs/Api/StorefrontsApi.md#updatestorefrontbrandkit) | **PUT** /v1/storefronts/{id}/brand-kit | Change a store&#39;s brand kit (any subset; null clears a field; colors, fonts and voice merge). Colours are hex (#1a2b3c); fonts one of the curated list (inter, dm-sans, manrope, poppins, montserrat, space-grotesk, syne, playfair, cormorant, fraunces, dm-serif, libre-baskerville, bebas-neue, archivo-black, caveat, jetbrains-mono); voice.tone friendly | professional | playful | minimal; voice.use / voice.avoid up to 20 phrases each.
 *StorefrontsApi* | [**updateStorefrontById**](docs/Api/StorefrontsApi.md#updatestorefrontbyid) | **PATCH** /v1/storefronts/{id} | Rename a store. Never changes the slug or your @handle.
 *StorefrontsApi* | [**updateStorefrontCurrency**](docs/Api/StorefrontsApi.md#updatestorefrontcurrency) | **PUT** /v1/storefronts/{id}/currency | Set a store&#39;s currency (ISO 4217, e.g. GBP): what its inventory values, totals and analytics show in, and what a price sent without a currency is stored in.
 *StorefrontsApi* | [**updateStorefrontDefault**](docs/Api/StorefrontsApi.md#updatestorefrontdefault) | **PUT** /v1/storefronts/{id}/default | Make this store your default (where a Crossly publish with no storefrontId lands).
@@ -1407,15 +1751,22 @@ Class | Method | HTTP request | Description
 *TCGCreatorsApi* | [**listTcgCreatorGamePacks**](docs/Api/TCGCreatorsApi.md#listtcgcreatorgamepacks) | **GET** /v1/tcg/creator/games/{id}/packs | Your unopened boosters of a creator game.
 *TCGCreatorsApi* | [**listTcgCreatorGames**](docs/Api/TCGCreatorsApi.md#listtcgcreatorgames) | **GET** /v1/tcg/creator/games | Live creator card games: name, set, description, typical match length, frame colours, thumbnail.
 *TCGCreatorsApi* | [**listTcgCreatorMine**](docs/Api/TCGCreatorsApi.md#listtcgcreatormine) | **GET** /v1/tcg/creator/mine | Your creator card games and every version with its review state and note.
-*TaxApi* | [**createMileage**](docs/Api/TaxApi.md#createmileage) | **POST** /v1/mileage | Create a mileage entry.
+*TaxApi* | [**createMileage**](docs/Api/TaxApi.md#createmileage) | **POST** /v1/mileage | Create a mileage entry. roundTrip doubles miles (miles is then one way); fromPlaceId/toPlaceId name saved places (miles may be left out when the pair was driven before); repeatWeeklyUntil writes one trip per week up to that date (not past today); sourcingLogRef ties the trip to a sourcing receipt (one trip per receipt, else 409).
+*TaxApi* | [**createMileageFromSourcing**](docs/Api/TaxApi.md#createmileagefromsourcing) | **POST** /v1/mileage/from-sourcing | Suggested round trips for sourcing-log receipts that name a vendor: each with a ready POST /v1/mileage draft (from the home place to the saved place the vendor names) and the trip already logged for it, if any. Writes nothing.
+*TaxApi* | [**createMileagePlace**](docs/Api/TaxApi.md#createmileageplace) | **POST** /v1/mileage/places | Save a mileage place (name, address, optional lat/lng; isHome makes it the one home).
 *TaxApi* | [**deleteMileage**](docs/Api/TaxApi.md#deletemileage) | **DELETE** /v1/mileage/{id} | Delete a mileage entry.
+*TaxApi* | [**deleteMileagePlace**](docs/Api/TaxApi.md#deletemileageplace) | **DELETE** /v1/mileage/places/{id} | Delete a saved mileage place.
+*TaxApi* | [**getMileagePlace**](docs/Api/TaxApi.md#getmileageplace) | **GET** /v1/mileage/places/{id} | One saved mileage place.
+*TaxApi* | [**getMileagePlaceRoute**](docs/Api/TaxApi.md#getmileageplaceroute) | **GET** /v1/mileage/places/route | The one-way miles of the newest trip logged between two saved places (either direction); legMiles null when never driven.
 *TaxApi* | [**getMileageSummary**](docs/Api/TaxApi.md#getmileagesummary) | **GET** /v1/mileage/summary | Annual mileage totals + IRS deduction. Each trip is priced at the IRS rate on its own date (2026 has two rates, listed in &#x60;rates&#x60;); &#x60;ratePerMile&#x60; is the January rate.
 *TaxApi* | [**getTaxSalesTax**](docs/Api/TaxApi.md#gettaxsalestax) | **GET** /v1/tax/sales-tax | Crossly marketplace sales Crossly did not collect sales tax on, by jurisdiction.
 *TaxApi* | [**getTaxScheduleC**](docs/Api/TaxApi.md#gettaxschedulec) | **GET** /v1/tax/schedule-c | Schedule C JSON for a tax year (default the current year), from the same P&amp;L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&amp;L by period.
 *TaxApi* | [**listMileage**](docs/Api/TaxApi.md#listmileage) | **GET** /v1/mileage | List mileage entries, newest trip first, paged (limit up to 500). Narrow by year and/or an inclusive from/to date range.
+*TaxApi* | [**listMileagePlaces**](docs/Api/TaxApi.md#listmileageplaces) | **GET** /v1/mileage/places | List saved mileage places (home first).
 *TaxApi* | [**listTaxCrosslyCollects**](docs/Api/TaxApi.md#listtaxcrosslycollects) | **GET** /v1/tax/crossly-collects | Where Crossly collects sales tax today (its active Stripe Tax registrations).
 *TaxApi* | [**listTaxSalesTaxNotCollected**](docs/Api/TaxApi.md#listtaxsalestaxnotcollected) | **GET** /v1/tax/sales-tax/not-collected | The individual Crossly sales Crossly did not collect sales tax on, newest first.
-*TaxApi* | [**updateMileage**](docs/Api/TaxApi.md#updatemileage) | **PATCH** /v1/mileage/{id} | Update a mileage entry.
+*TaxApi* | [**updateMileage**](docs/Api/TaxApi.md#updatemileage) | **PATCH** /v1/mileage/{id} | Update a mileage entry. Toggling roundTrip without miles keeps the one-way leg and recomputes the total.
+*TaxApi* | [**updateMileagePlace**](docs/Api/TaxApi.md#updatemileageplace) | **PATCH** /v1/mileage/places/{id} | Update a saved mileage place.
 *TaxonomyApi* | [**getCategoryById**](docs/Api/TaxonomyApi.md#getcategorybyid) | **GET** /v1/categories/{id} | One canonical category and the category it maps to on each marketplace.
 *TaxonomyApi* | [**getTaxonomyCategory**](docs/Api/TaxonomyApi.md#gettaxonomycategory) | **GET** /v1/taxonomy/{platform}/categories | Categories for a platform. Default is top-level; pass &#x60;?parent&#x3D;&lt;categoryId&gt;&#x60; to drill down one level (supported on cookie platforms whose recipe returns flat parent_id-linked rows).
 *TaxonomyApi* | [**getTaxonomyCategoryAspect**](docs/Api/TaxonomyApi.md#gettaxonomycategoryaspect) | **GET** /v1/taxonomy/{platform}/categories/{id}/aspects | Item-specific aspects (eBay) / properties (Etsy) / hard-coded enums (cookie platforms) for a category.
@@ -1431,24 +1782,36 @@ Class | Method | HTTP request | Description
 *TeamApi* | [**createTeamLeave**](docs/Api/TeamApi.md#createteamleave) | **POST** /v1/team/leave | Leave every team this user is currently a member of.
 *TeamApi* | [**createTeamMemberStore**](docs/Api/TeamApi.md#createteammemberstore) | **POST** /v1/team/members/{id}/stores | Add a team member to a store with its permissions.
 *TeamApi* | [**createTeamRevoke**](docs/Api/TeamApi.md#createteamrevoke) | **POST** /v1/team/revoke | Revoke a pending invite OR an active team member.
+*TeamApi* | [**createTeamRole**](docs/Api/TeamApi.md#createteamrole) | **POST** /v1/team/roles | Save a custom team role: a name and the store permissions it holds.
 *TeamApi* | [**deleteTeamMemberStore**](docs/Api/TeamApi.md#deleteteammemberstore) | **DELETE** /v1/team/members/{id}/stores/{store} | Remove a team member from one store (their other stores stay).
+*TeamApi* | [**deleteTeamRole**](docs/Api/TeamApi.md#deleteteamrole) | **DELETE** /v1/team/roles/{id} | Delete a saved team role; grants following it keep what they hold, as custom grants.
 *TeamApi* | [**getAssignee**](docs/Api/TeamApi.md#getassignee) | **GET** /v1/assignees | The teammates work can be assigned to (active seats; isMe marks yours).
 *TeamApi* | [**getTeam**](docs/Api/TeamApi.md#getteam) | **GET** /v1/team | List pending team invitations + active members.
+*TeamApi* | [**getTeamAlertRouting**](docs/Api/TeamApi.md#getteamalertrouting) | **GET** /v1/team/alert-routing | Who gets each alert group of a store: the owner, routed teammates, and the teammates&#39; channels.
 *TeamApi* | [**getTeamMember**](docs/Api/TeamApi.md#getteammember) | **GET** /v1/team/members/{id} | One team member: added, last active and the stores they staff.
+*TeamApi* | [**getTeamMemberGovernance**](docs/Api/TeamApi.md#getteammembergovernance) | **GET** /v1/team/members/{id}/governance | A teammate&#39;s access window (end date) and working hours.
 *TeamApi* | [**getTeamMemberStore**](docs/Api/TeamApi.md#getteammemberstore) | **GET** /v1/team/members/{id}/stores/{store} | A member&#39;s permissions and limits in one store (&#x60;all&#x60; &#x3D; all current and future stores).
+*TeamApi* | [**getTeamRole**](docs/Api/TeamApi.md#getteamrole) | **GET** /v1/team/roles/{id} | One saved team role with the store grants following it.
+*TeamApi* | [**getTeamSecurity**](docs/Api/TeamApi.md#getteamsecurity) | **GET** /v1/team/security | The team&#39;s two-step sign-in rule, with which teammates have a second factor.
 *TeamApi* | [**listTeamInvites**](docs/Api/TeamApi.md#listteaminvites) | **GET** /v1/team/invites | List team invitations with the stores each adds the person to.
 *TeamApi* | [**listTeamMembers**](docs/Api/TeamApi.md#listteammembers) | **GET** /v1/team/members | List team members with the stores each staffs (search, store, preset, permission, status, last active).
+*TeamApi* | [**listTeamRoles**](docs/Api/TeamApi.md#listteamroles) | **GET** /v1/team/roles | List the saved custom team roles, each with how many store grants follow it.
 *TeamApi* | [**listTeamStores**](docs/Api/TeamApi.md#listteamstores) | **GET** /v1/team/stores | The stores whose team you may see, invite to and manage.
 *TeamApi* | [**updateTeam**](docs/Api/TeamApi.md#updateteam) | **PATCH** /v1/team/{memberId} | Update a team member&#39;s scopes (owner only).
+*TeamApi* | [**updateTeamAlertRouting**](docs/Api/TeamApi.md#updateteamalertrouting) | **PATCH** /v1/team/alert-routing | Set who gets one alert group&#39;s alerts in a store (teammates, the owner, channels).
+*TeamApi* | [**updateTeamMemberGovernance**](docs/Api/TeamApi.md#updateteammembergovernance) | **PATCH** /v1/team/members/{id}/governance | Set or clear a teammate&#39;s access window (end date) and working hours.
 *TeamApi* | [**updateTeamMemberStore**](docs/Api/TeamApi.md#updateteammemberstore) | **PUT** /v1/team/members/{id}/stores/{store} | Set a member&#39;s permissions and limits in one store.
+*TeamApi* | [**updateTeamRole**](docs/Api/TeamApi.md#updateteamrole) | **PATCH** /v1/team/roles/{id} | Change a saved team role; a permission change reaches every store grant following it.
+*TeamApi* | [**updateTeamSecurity**](docs/Api/TeamApi.md#updateteamsecurity) | **PATCH** /v1/team/security | Require (or stop requiring) two-step sign-in of every teammate.
 *TemplatesApi* | [**createMeTemplate**](docs/Api/TemplatesApi.md#createmetemplate) | **POST** /v1/me/templates | Create a template.
+*TemplatesApi* | [**createMeTemplateApplyBulk**](docs/Api/TemplatesApi.md#createmetemplateapplybulk) | **POST** /v1/me/templates/{id}/apply-bulk | Apply a template to many listings.
 *TemplatesApi* | [**createMeTemplateImport**](docs/Api/TemplatesApi.md#createmetemplateimport) | **POST** /v1/me/templates/import | Bulk-create templates from an exported payload.
 *TemplatesApi* | [**createMeTemplateRender**](docs/Api/TemplatesApi.md#createmetemplaterender) | **POST** /v1/me/templates/{id}/render | Render a template&#39;s title + description against a context.
 *TemplatesApi* | [**createMeTemplateShare**](docs/Api/TemplatesApi.md#createmetemplateshare) | **POST** /v1/me/templates/{id}/share | Mint or return an existing share token for a template.
 *TemplatesApi* | [**deleteMeTemplate**](docs/Api/TemplatesApi.md#deletemetemplate) | **DELETE** /v1/me/templates/{id} | Delete a template.
 *TemplatesApi* | [**deleteMeTemplateShare**](docs/Api/TemplatesApi.md#deletemetemplateshare) | **DELETE** /v1/me/templates/{id}/share | Revoke a template share link.
 *TemplatesApi* | [**getMeTemplate**](docs/Api/TemplatesApi.md#getmetemplate) | **GET** /v1/me/templates/{id} | Fetch one template in full.
-*TemplatesApi* | [**getMeTemplateSuggest**](docs/Api/TemplatesApi.md#getmetemplatesuggest) | **GET** /v1/me/templates/suggest | The seller&#39;s default template for a category.
+*TemplatesApi* | [**getMeTemplateSuggest**](docs/Api/TemplatesApi.md#getmetemplatesuggest) | **GET** /v1/me/templates/suggest | The seller&#39;s default template for a category (no category: the default for all new listings).
 *TemplatesApi* | [**getPublicTemplate**](docs/Api/TemplatesApi.md#getpublictemplate) | **GET** /v1/public/templates/{token} | A shared template by its share token (public, no auth).
 *TemplatesApi* | [**listMeTemplates**](docs/Api/TemplatesApi.md#listmetemplates) | **GET** /v1/me/templates | List the seller&#39;s templates.
 *TemplatesApi* | [**updateMeTemplate**](docs/Api/TemplatesApi.md#updatemetemplate) | **PATCH** /v1/me/templates/{id} | Patch a template.
@@ -1998,6 +2361,7 @@ Class | Method | HTTP request | Description
 *VaultMarketsApi* | [**listVaultMarketGradeToVault**](docs/Api/VaultMarketsApi.md#listvaultmarketgradetovault) | **GET** /v1/vault-markets/grade-to-vault | Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. &#x60;live&#x3D;1&#x60; for those still going.
 *VaultMarketsApi* | [**listVaultMarketGrading**](docs/Api/VaultMarketsApi.md#listvaultmarketgrading) | **GET** /v1/vault-markets/grading | Your vault units sent to grading: where each card is in its run, and the grade once it is back.
 *VaultMarketsApi* | [**listVaultMarketHallLenders**](docs/Api/VaultMarketsApi.md#listvaultmarkethalllenders) | **GET** /v1/vault-markets/hall/lenders | The vault units lent to this week&#39;s Hall of Grails exhibition and on show now, in plinth order: the item (skuId, name, imageUrl, grade), the lender as the plate names them (a display name, or \&quot;a collector\&quot;), the plate lines and how many exhibitions the unit has stood in. meta.exhibition is the week (key, title, endsAt). Names no ids and no amounts.
+*VaultMarketsApi* | [**listVaultMarketHoldingSellSources**](docs/Api/VaultMarketsApi.md#listvaultmarketholdingsellsources) | **GET** /v1/vault-markets/holdings/sell-sources | Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (&#x60;valueCents&#x60;, &#x60;valueSource&#x60;), the Crossly listing of its inventory item (&#x60;platformListingId&#x60;, &#x60;listingId&#x60;, &#x60;priceCents&#x60;) and, when it cannot go on the block yet, why (&#x60;blocked&#x60;: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup &#x60;fromVault&#x60;, or POST /api/v1/live-streams/next/lineup.
 *VaultMarketsApi* | [**listVaultMarketHoldings**](docs/Api/VaultMarketsApi.md#listvaultmarketholdings) | **GET** /v1/vault-markets/holdings | Everything you own in the Crossly vault, newest activity first: each unit with its status (inbound, stored, listed, withdraw_requested…) and situation (lent, pledged, in_grading…), what it is worth (&#x60;valueCents&#x60; with &#x60;valueSource&#x60; mark | last_sale | declared | none), declared and insured value, storage owed, its open ask, the deposit toggles when you sent it in, and what you may do with it now (&#x60;actions&#x60;). Units sold or shipped home in the last 90 days have &#x60;past: true&#x60;. &#x60;meta&#x60; carries the totals (units, value, declared, insured, storage owed), your recent boxes and their labels, the ship-home prices and the lending gate.
 *VaultMarketsApi* | [**listVaultMarketIndexCommitteeMinutes**](docs/Api/VaultMarketsApi.md#listvaultmarketindexcommitteeminutes) | **GET** /v1/vault-markets/index-committee/minutes | Published Index Committee minutes, newest first: attendees (names and roles), quorum, agenda, minutes and decisions.
 *VaultMarketsApi* | [**listVaultMarketIndexComplaints**](docs/Api/VaultMarketsApi.md#listvaultmarketindexcomplaints) | **GET** /v1/vault-markets/index-complaints | Your complaints and their answers, newest first.
@@ -2280,15 +2644,16 @@ Class | Method | HTTP request | Description
 *Web3Api* | [**updateWeb3StoreWalletDefault**](docs/Api/Web3Api.md#updateweb3storewalletdefault) | **PUT** /v1/web3/store-wallets/{walletId}/default | Make a linked wallet the store&#39;s default selling wallet on its network (EVM or Solana).
 *Web3Api* | [**updateWeb3StoreWalletMarketplace**](docs/Api/Web3Api.md#updateweb3storewalletmarketplace) | **PUT** /v1/web3/store-wallets/{walletId}/marketplaces/{marketplace} | Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: &#x60;{ enabled }&#x60;.
 *Web3Api* | [**updateWeb3Wallet**](docs/Api/Web3Api.md#updateweb3wallet) | **PATCH** /v1/web3/wallets/{id} | Change a linked wallet: &#x60;autoImport&#x60; (a sync adds new NFTs to inventory; off, it only refreshes the ones there) and &#x60;label&#x60;.
-*WebhooksApi* | [**createWebhook**](docs/Api/WebhooksApi.md#createwebhook) | **POST** /v1/webhooks | Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|zapier; default json). eventDelivery false &#x3D; automation only (notify.* steps). Returns the signing secret once (json).
+*WebhooksApi* | [**createWebhook**](docs/Api/WebhooksApi.md#createwebhook) | **POST** /v1/webhooks | Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|basecamp|zapier; default json). eventDelivery false &#x3D; automation only (notify.* steps). Returns the signing secret once (json).
 *WebhooksApi* | [**createWebhookDeliveryRedeliver**](docs/Api/WebhooksApi.md#createwebhookdeliveryredeliver) | **POST** /v1/webhooks/{id}/deliveries/{deliveryId}/redeliver | Redeliver one past delivery: a new delivery (new Crossly-Delivery-Id) of the same event id and payload.
-*WebhooksApi* | [**createWebhookRotateSecret**](docs/Api/WebhooksApi.md#createwebhookrotatesecret) | **POST** /v1/webhooks/{id}/rotate-secret | Rotate the signing secret of a webhook, keeping its id, events and delivery history.
+*WebhooksApi* | [**createWebhookRotateSecret**](docs/Api/WebhooksApi.md#createwebhookrotatesecret) | **POST** /v1/webhooks/{id}/rotate-secret | Rotate a signed (json) webhook’s signing secret. Returns the new secret once; for 24 h every delivery is signed with the old and the new secret (two v1 values in Crossly-Signature), so you can swap it without missing a delivery.
 *WebhooksApi* | [**createWebhookTest**](docs/Api/WebhooksApi.md#createwebhooktest) | **POST** /v1/webhooks/{id}/test | Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
 *WebhooksApi* | [**deleteWebhook**](docs/Api/WebhooksApi.md#deletewebhook) | **DELETE** /v1/webhooks/{id} | Delete a webhook endpoint.
+*WebhooksApi* | [**getWebhookDelivery**](docs/Api/WebhooksApi.md#getwebhookdelivery) | **GET** /v1/webhooks/{id}/deliveries/{deliveryId} | Get one delivery to a webhook: event, status, attempts, the request sent (body and non-secret headers) and the response (HTTP status, body truncated to 2,000 characters, latency).
 *WebhooksApi* | [**getWebhookStream**](docs/Api/WebhooksApi.md#getwebhookstream) | **GET** /v1/webhooks/stream | Stream this account&#39;s webhook events as they happen (SSE).
 *WebhooksApi* | [**listWebhookDeliveries**](docs/Api/WebhooksApi.md#listwebhookdeliveries) | **GET** /v1/webhooks/{id}/deliveries | List deliveries to one webhook (30 days, newest first): event, status, attempts, last HTTP status and error, payload.
 *WebhooksApi* | [**listWebhookEvents**](docs/Api/WebhooksApi.md#listwebhookevents) | **GET** /v1/webhooks/events | List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
-*WebhooksApi* | [**listWebhookTypes**](docs/Api/WebhooksApi.md#listwebhooktypes) | **GET** /v1/webhooks/types | List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, zapier) with their fields and hosts.
+*WebhooksApi* | [**listWebhookTypes**](docs/Api/WebhooksApi.md#listwebhooktypes) | **GET** /v1/webhooks/types | List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, basecamp, zapier) with their fields and hosts.
 *WebhooksApi* | [**listWebhooks**](docs/Api/WebhooksApi.md#listwebhooks) | **GET** /v1/webhooks | List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing&#x3D;true, page, pageSize.
 *WebhooksApi* | [**updateWebhook**](docs/Api/WebhooksApi.md#updatewebhook) | **PATCH** /v1/webhooks/{id} | Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
 *WholesaleApi* | [**createWholesaleBuyerInvite**](docs/Api/WholesaleApi.md#createwholesalebuyerinvite) | **POST** /v1/wholesale/buyers/invite | Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
@@ -2349,6 +2714,7 @@ Class | Method | HTTP request | Description
 *WholesaleApi* | [**updateWholesaleListingTier**](docs/Api/WholesaleApi.md#updatewholesalelistingtier) | **PUT** /v1/wholesale/listings/{platformListingId}/tiers | Replace one listing&#39;s quantity breaks: [{ minQuantity ≥ 2, unitPriceCents }], each cheaper than the last and than the list price. An empty list removes them. Applies to every buyer at checkout.
 *WholesaleApi* | [**updateWholesaleProfile**](docs/Api/WholesaleApi.md#updatewholesaleprofile) | **PUT** /v1/wholesale/profile | Save a store&#39;s trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind.
 *WholesaleApi* | [**updateWholesaleReserve**](docs/Api/WholesaleApi.md#updatewholesalereserve) | **PUT** /v1/wholesale/reserve/{inventoryItemId} | Reserve N units of an inventory item for wholesale: retail channels advertise the rest and come down when only the reserve is left. 0 clears it.
+*WorkflowsApi* | [**createApprovalDecide**](docs/Api/WorkflowsApi.md#createapprovaldecide) | **POST** /v1/approvals/{kind}/{id}/decide | Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
 *WorkflowsApi* | [**createWorkflow**](docs/Api/WorkflowsApi.md#createworkflow) | **POST** /v1/workflows | Create a workflow: from blank ({ name, graph? }), from a template ({ from: \&quot;template\&quot;, templateId, setup?, activate? }) or from an export document ({ from: \&quot;import\&quot;, document }). New workflows start paused; activate one with POST /v1/workflows/{id}/activate. Returns the workflow and its validation issues.
 *WorkflowsApi* | [**createWorkflowActivate**](docs/Api/WorkflowsApi.md#createworkflowactivate) | **POST** /v1/workflows/{id}/activate | Activate a workflow: its triggers start firing. A graph with blocking issues is refused (422, details.issues).
 *WorkflowsApi* | [**createWorkflowApprovalDecide**](docs/Api/WorkflowsApi.md#createworkflowapprovaldecide) | **POST** /v1/workflow-approvals/{id}/decide | Approve or reject a pending flow.approval request: the waiting run resumes down the approved or rejected port. 409 when it was already decided (another device, Telegram, or the timeout).
@@ -2356,6 +2722,7 @@ Class | Method | HTTP request | Description
 *WorkflowsApi* | [**createWorkflowChainRunNow**](docs/Api/WorkflowsApi.md#createworkflowchainrunnow) | **POST** /v1/workflow-chains/{id}/run-now | Enqueue an ad-hoc run of a workflow chain.
 *WorkflowsApi* | [**createWorkflowChainToggle**](docs/Api/WorkflowsApi.md#createworkflowchaintoggle) | **POST** /v1/workflow-chains/{id}/toggle | Flip a workflow chain between active and inactive.
 *WorkflowsApi* | [**createWorkflowDeactivate**](docs/Api/WorkflowsApi.md#createworkflowdeactivate) | **POST** /v1/workflows/{id}/deactivate | Pause a workflow: its triggers stop firing. Runs already started finish.
+*WorkflowsApi* | [**createWorkflowDraftFromPrompt**](docs/Api/WorkflowsApi.md#createworkflowdraftfromprompt) | **POST** /v1/workflows/draft-from-prompt | Draft a workflow from a plain-language description (\&quot;every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\&quot;), on the store&#39;s AI provider (Settings › Integrations, \&quot;Describe an automation\&quot;). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
 *WorkflowsApi* | [**createWorkflowDuplicate**](docs/Api/WorkflowsApi.md#createworkflowduplicate) | **POST** /v1/workflows/{id}/duplicate | Copy a workflow (graph, description, tags) into a new paused workflow.
 *WorkflowsApi* | [**createWorkflowExpressionPreview**](docs/Api/WorkflowsApi.md#createworkflowexpressionpreview) | **POST** /v1/workflows/expressions/preview | Resolve one param value (\&quot;{{ $json.priceCents * 0.9 }}\&quot;) with the engine&#39;s evaluator against an item, the trigger item, earlier nodes&#39; items or a stored run. A bad expression is an answer (ok&#x3D;false with the message), not an HTTP error. Changes nothing.
 *WorkflowsApi* | [**createWorkflowImport**](docs/Api/WorkflowsApi.md#createworkflowimport) | **POST** /v1/workflows/import | Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
@@ -2374,9 +2741,10 @@ Class | Method | HTTP request | Description
 *WorkflowsApi* | [**getWorkflow**](docs/Api/WorkflowsApi.md#getworkflow) | **GET** /v1/workflows/{id} | Get one workflow with its full graph and current version.
 *WorkflowsApi* | [**getWorkflowCatalog**](docs/Api/WorkflowsApi.md#getworkflowcatalog) | **GET** /v1/workflows/catalog | Everything needed to build a workflow: every node type (params, ports, output fields, risk, platforms capability), which platforms each capability covers and which of those you have connected, the expression helpers and bindings ({{ $json.listingId }}…) and the condition operators. Read this before composing a graph rather than guessing node types or param keys.
 *WorkflowsApi* | [**getWorkflowChain**](docs/Api/WorkflowsApi.md#getworkflowchain) | **GET** /v1/workflow-chains/{id} | Get one workflow chain with its steps.
-*WorkflowsApi* | [**getWorkflowExport**](docs/Api/WorkflowsApi.md#getworkflowexport) | **GET** /v1/workflows/{id}/export | Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData&#x3D;true.
+*WorkflowsApi* | [**getWorkflowExport**](docs/Api/WorkflowsApi.md#getworkflowexport) | **GET** /v1/workflows/{id}/export | Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData&#x3D;true. The document carries \&quot;$schema\&quot;: \&quot;https://crossly.net/schemas/workflow-v1.json\&quot; and downloads as &lt;name&gt;.crossly-workflow.json, so editors validate the saved file.
 *WorkflowsApi* | [**getWorkflowRun**](docs/Api/WorkflowsApi.md#getworkflowrun) | **GET** /v1/workflow-runs/{runId} | One run: its summary, the graph version it ran, and every node execution (status, item counts per port, timing, errors). Item data per node: GET …/nodes/{nodeId}.
 *WorkflowsApi* | [**getWorkflowRunNode**](docs/Api/WorkflowsApi.md#getworkflowrunnode) | **GET** /v1/workflow-runs/{runId}/nodes/{nodeId} | Every execution of one node in a run with its input and output items (each port keeps the first 50 items, 16 KB per item; truncated&#x3D;true when cut). Data older than the retention window, or not kept by settings.saveSuccessData&#x3D;false, is pruned: that execution has input/output null and pruned&#x3D;true, and when every execution is pruned the response is { data: null, meta: { pruned: true } } (never an empty list).
+*WorkflowsApi* | [**listApprovals**](docs/Api/WorkflowsApi.md#listapprovals) | **GET** /v1/approvals | Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a &#x60;kind&#x60;. Decide one with POST /v1/approvals/{kind}/{id}/decide.
 *WorkflowsApi* | [**listWorkflowApprovals**](docs/Api/WorkflowsApi.md#listworkflowapprovals) | **GET** /v1/workflow-approvals | Approval requests from flow.approval nodes, newest first (pending only unless status says otherwise). Decide one with POST /v1/workflow-approvals/{id}/decide.
 *WorkflowsApi* | [**listWorkflowChains**](docs/Api/WorkflowsApi.md#listworkflowchains) | **GET** /v1/workflow-chains | List workflow chains with their step graph.
 *WorkflowsApi* | [**listWorkflowRuns**](docs/Api/WorkflowsApi.md#listworkflowruns) | **GET** /v1/workflows/{id}/runs | Run history of one workflow, newest first, with per-node status and item counts.
@@ -3025,6 +3393,11 @@ Class | Method | HTTP request | Description
 - AnalyticExperimentResponseDataPrimary
 - AnalyticExperimentResponseDataRecommendation
 - AuctionRoom
+- AutomationResponse
+- AutomationResponseData
+- AutomationResponseDataLimits
+- AutomationResponseDataQuietHours
+- AutomationSharingScheduleResponse
 - AverageCount
 - AverageCount2
 - BackfillStaleCatchUp
@@ -3084,6 +3457,20 @@ Class | Method | HTTP request | Description
 - CreateAiMagicListingResponsePriceRangeValue
 - CreateAiMagicListingResponseSuggestedPrice
 - CreateAiTestKeyResponse
+- CreateAnalyticExperimentDeclareRequest
+- CreateAnalyticExperimentRequest
+- CreateAnalyticExperimentRequestApplyPrice
+- CreateAnalyticExperimentRequestArms
+- CreateAnalyticGoalResponse
+- CreateAnalyticGoalResponseData
+- CreateApprovalDecideRequest
+- CreateApprovalDecideResponse
+- CreateApprovalDecideResponseData
+- CreateApprovalDecideResponseDataOneOf1Reprice
+- CreateApprovalDecideResponseDataOneOf2DetectedEvent
+- CreateApprovalDecideResponseDataOneOf2DetectedEventSteps
+- CreateApprovalDecideResponseDataOneOfProposed
+- CreateApprovalDecideResponseDataOneOfSubject
 - CreateAuthSessionSignOutRequest
 - CreateAuthSessionSignOutResponse
 - CreateAutomaticDiscountPreviewRequest
@@ -3094,13 +3481,13 @@ Class | Method | HTTP request | Description
 - CreateAutomaticDiscountPreviewResponseData
 - CreateAutomaticDiscountPreviewResponseDataLines
 - CreateAutomaticDiscountRequest
-- CreateAutomaticDiscountRequestAppliesTo
 - CreateAutomaticDiscountRequestChannelsItem
 - CreateAutomaticDiscountRequestExclusions
 - CreateAutomaticDiscountRequestSchedule
 - CreateAutomaticDiscountRequestScheduleWindows
 - CreateAutomaticDiscountRequestStacking
 - CreateAutomaticDiscountResponse
+- CreateAutomationPauseRequest
 - CreateAutomationRuleImportRequest
 - CreateAutomationRuleImportRequestOneOf1Recipes
 - CreateAutomationRuleImportRequestOneOfMetadata
@@ -3111,12 +3498,24 @@ Class | Method | HTTP request | Description
 - CreateAutomationRuleValidateRecipeRequest
 - CreateAutomationRuleValidateRecipeResponse
 - CreateAutomationRuleValidateRecipeResponseResults
+- CreateAutomationSharingScheduleRequest
+- CreateAutomationSharingScheduleRunResponse
+- CreateAutomationSharingScheduleRunResponseData
 - CreateBillingUpgradeRequest
 - CreateBillingUpgradeResponse
 - CreateBillingUpgradeResponseData
+- CreateBookExpenseImportResponse
+- CreateBookExpenseImportResponseData
+- CreateBookExpenseImportResponseDataRows
+- CreateBookExpenseImportResponseDataSummary
+- CreateBookExpenseRequest
 - CreateBookExpenseResponse
 - CreateBookExpenseResponseData
 - CreateBookExpenseResponseDataPossibleDuplicateOf
+- CreateBookReceiptInboxReceiptAcceptResponse
+- CreateBookReceiptInboxReceiptAcceptResponseData
+- CreateBookReceiptInboxReceiptAcceptResponseDataReceipt
+- CreateBookReceiptInboxReceiptDismissResponse
 - CreateBrandDropRequest
 - CreateBrandingDropControlRequest
 - CreateBrandingDropPublishResponse
@@ -3131,6 +3530,8 @@ Class | Method | HTTP request | Description
 - CreateBrandingDropPublishResponseDataConfigWhat
 - CreateBrandingDropPublishResponseDataConfigWhatKindsItem
 - CreateBrandingDropPublishResponseDataConfigWorld
+- CreateBrandingDropReleaseRetryResponse
+- CreateBrandingDropReleaseRetryResponseData
 - CreateBrandingDropRequest
 - CreateBrandingDropResponse
 - CreateBrandingDropResponseData
@@ -3290,6 +3691,8 @@ Class | Method | HTTP request | Description
 - CreateConnectionEmailImapTestResponse
 - CreateConnectionLightspeedXTokenRequest
 - CreateConnectionLightspeedXTokenResponse
+- CreateConnectionSettingActionResponse
+- CreateConnectionSettingActionResponseData
 - CreateConnectionStoreAttachRequest
 - CreateConnectionStoreAttachResponse
 - CreateConnectionStoreAttachResponseData
@@ -3387,6 +3790,10 @@ Class | Method | HTTP request | Description
 - CreateCustomerBulkDeleteResponse
 - CreateCustomerRefreshProfileResponse
 - CreateCustomerRefreshProfileResponsePlatforms
+- CreateCustomerSendCouponRequest
+- CreateCustomerSendCouponRequestQuick
+- CreateCustomerSendCouponResponse
+- CreateCustomerSendCouponResponseCoupon
 - CreateDaoProposalFinaliseResponse
 - CreateDaoProposalFinaliseResponseData
 - CreateDaoProposalOpenRequest
@@ -3450,6 +3857,7 @@ Class | Method | HTTP request | Description
 - CreateDeveloperAppClientVersionResponseData
 - CreateDeveloperAppConformanceRunAbortResponse
 - CreateDeveloperAppConformanceRunAbortResponseData
+- CreateDeveloperAppRequest
 - CreateDeveloperAppResponse
 - CreateDeveloperAppResponseData
 - CreateDiscountCodeGenerateRequest
@@ -3470,8 +3878,15 @@ Class | Method | HTTP request | Description
 - CreateDiscountCodeRequestRulesSchedule
 - CreateDiscountCodeRequestRulesSpendTiers
 - CreateDiscountCodeRequestRulesValue
-- CreateDiscountCodeStatusRequest
 - CreateDiscountHolderResponse
+- CreateDiscountOfferRuleSendNowResponse
+- CreateDiscountOfferRuleSendNowResponseData
+- CreateDiscountOfferRuleSendNowResponseDataOffers
+- CreateDiscountOfferRuleSendNowResponseDataSkipped
+- CreateDiscountSaleEndResponse
+- CreateDiscountSaleEndResponseData
+- CreateDiscountSaleResponse
+- CreateDiscountSaleResponseData
 - CreateDropResponse
 - CreateEmailEventConfirmRequest
 - CreateEmailEventConfirmResponse
@@ -3540,6 +3955,9 @@ Class | Method | HTTP request | Description
 - CreateFundingRepayRequest
 - CreateFundingRepayResponse
 - CreateFundingRepayResponseData
+- CreateFundingWaitlistRequest
+- CreateFundingWaitlistResponse
+- CreateFundingWaitlistResponseData
 - CreateGamePackBreakPickRequest
 - CreateGamePackBreakPickResponse
 - CreateGamePackBreakPickResponseData
@@ -3570,7 +3988,16 @@ Class | Method | HTTP request | Description
 - CreateGroupBuyMessageResponse
 - CreateGroupBuyMessageResponseData
 - CreateGroupBuyRequest
-- CreateGroupBuyRequestTiers
+- CreateGroupBuyRequestPlacement
+- CreateHubAgentChangeApplyResponse
+- CreateHubAgentChangeApplyResponseData
+- CreateHubAgentChangeRequest
+- CreateImportCompetitorRequest
+- CreateImportCompetitorResponse
+- CreateImportCompetitorResponseCapacity
+- CreateImportCompetitorResponseColumns
+- CreateImportCompetitorResponseCounts
+- CreateImportCompetitorResponseRows
 - CreateImportRequest
 - CreateImportResponse
 - CreateInboxAiSuggestRequest
@@ -3591,11 +4018,27 @@ Class | Method | HTTP request | Description
 - CreateInboxSendOfferRequest
 - CreateInboxSendOfferResponse
 - CreateInboxSendOfferResponseMessage
+- CreateIntegrationLinearIssueRequest
+- CreateIntegrationLinearIssueResponse
+- CreateIntegrationQuickbookDocRepostResponse
+- CreateIntegrationQuickbookStartResponse
+- CreateIntegrationQuickbookStartResponseData
+- CreateIntegrationQuickbookStartResponseDataCompany
+- CreateIntegrationQuickbookStartResponseDataLastSyncCounts
+- CreateIntegrationQuickbookStartResponseDataSettings
+- CreateIntegrationQuickbookStartResponseDataSettingsAccounts
+- CreateIntegrationSlackTestResponse
+- CreateInventoryAdjustRequest
+- CreateInventoryAdjustResponse
+- CreateInventoryAdjustResponseData
+- CreateInventoryAdjustResponseDataCascade
+- CreateInventoryAdjustResponseDataQuantity
 - CreateInventoryBulkArchiveResponse
 - CreateInventoryBulkDeleteRequest
 - CreateInventoryBulkDeleteResponse
 - CreateInventoryBulkDeleteResponseRefused
 - CreateInventoryBulkLabelRequest
+- CreateInventoryBulkLabelResponse
 - CreateInventoryBulkQuantityResponse
 - CreateInventoryBulkRestoreResponse
 - CreateInventoryCatalogMatchRefreshResponse
@@ -3603,16 +4046,27 @@ Class | Method | HTTP request | Description
 - CreateInventoryCsvExportRequest
 - CreateInventoryCsvImportRequest
 - CreateInventoryCsvImportResponse
-- CreateInventoryCsvImportResponseCapacity
 - CreateInventoryCsvImportResponseProblems
+- CreateInventoryCsvImportResponseRows
 - CreateInventoryHoldReleaseRequest
 - CreateInventoryHoldReleaseResponse
+- CreateInventoryLabelPrintRequest
+- CreateInventoryLabelPrintRequestFieldsItem
+- CreateInventoryLabelPrintResponse
+- CreateInventoryLabelPrintResponseData
 - CreateInventoryMergeRequest
 - CreateInventoryMergeResponse
+- CreateInventoryMoveRequest
+- CreateInventoryMoveResponse
+- CreateInventoryMoveResponseData
 - CreateInventoryRequest
 - CreateInventoryRequestCategory
 - CreateInventoryRequestSupplier
 - CreateInventoryResponse
+- CreateInventoryStockCountApplyRequest
+- CreateInventoryStockCountApplyResponse
+- CreateInventoryStockCountApplyResponseData
+- CreateInventoryStockCountApplyResponseDataSummary
 - CreateInventoryUnitIdentifierRequest
 - CreateInventoryUnitIdentifierResponse
 - CreateInventoryUnitLookupRequest
@@ -3630,34 +4084,98 @@ Class | Method | HTTP request | Description
 - CreateListingAiImagePromptResponse
 - CreateListingAiImageRequest
 - CreateListingAiImageResponse
+- CreateListingBulkAttachShowResponse
+- CreateListingBulkAttachShowResponseData
+- CreateListingBulkAttachShowResponseDataItems
+- CreateListingBulkAutomationResponse
+- CreateListingBulkAutomationResponseData
+- CreateListingBulkAutomationResponseDataRows
+- CreateListingBulkAutomationResponseDataRuns
+- CreateListingBulkAutomationResponseDataSkippedWhy
+- CreateListingBulkCrosspostPreflightRequest
+- CreateListingBulkCrosspostPreflightResponse
+- CreateListingBulkCrosspostPreflightResponseAccounts
+- CreateListingBulkCrosspostPreflightResponseAccountsAction
+- CreateListingBulkCrosspostPreflightResponseAccountsBlockedCounts
+- CreateListingBulkCrosspostPreflightResponseSample
+- CreateListingBulkCrosspostRequest
+- CreateListingBulkCrosspostRequestDrip
+- CreateListingBulkCrosspostResponse
+- CreateListingBulkCrosspostResponseRefused
+- CreateListingBulkCrosspostResponseRefusedError
+- CreateListingBulkCrosspostResponseSchedule
 - CreateListingBulkDeleteRequest
 - CreateListingBulkDeleteRequestFilters
 - CreateListingBulkDeleteResponse
 - CreateListingBulkDelistPreviewResponse
 - CreateListingBulkDelistPreviewResponseMarketplaces
+- CreateListingBulkDuplicateRequest
+- CreateListingBulkDuplicateResponse
+- CreateListingBulkDuplicateResponseResults
+- CreateListingBulkDuplicateResponseResultsError
 - CreateListingBulkHardDeleteResponse
 - CreateListingBulkRelistRequest
 - CreateListingBulkRequest
 - CreateListingBulkResponse
 - CreateListingBulkResponseData
-- CreateListingBulkResponseDataError
 - CreateListingBulkResponseMeta
+- CreateListingBulkUpdatePreviewRequest
+- CreateListingBulkUpdatePreviewRequestUpdates
+- CreateListingBulkUpdatePreviewRequestUpdatesAcceptOffers
+- CreateListingBulkUpdatePreviewRequestUpdatesBrand
+- CreateListingBulkUpdatePreviewRequestUpdatesCategoryId
+- CreateListingBulkUpdatePreviewRequestUpdatesCogs
+- CreateListingBulkUpdatePreviewRequestUpdatesColors
+- CreateListingBulkUpdatePreviewRequestUpdatesCondition
+- CreateListingBulkUpdatePreviewRequestUpdatesDescriptionFooter
+- CreateListingBulkUpdatePreviewRequestUpdatesOfferFloor
+- CreateListingBulkUpdatePreviewRequestUpdatesPackage
+- CreateListingBulkUpdatePreviewRequestUpdatesPlatformPrice
+- CreateListingBulkUpdatePreviewRequestUpdatesPolicyPresetId
+- CreateListingBulkUpdatePreviewRequestUpdatesPrice
+- CreateListingBulkUpdatePreviewRequestUpdatesQuantity
+- CreateListingBulkUpdatePreviewRequestUpdatesSku
+- CreateListingBulkUpdatePreviewRequestUpdatesTags
+- CreateListingBulkUpdatePreviewRequestUpdatesTitle
+- CreateListingBulkUpdatePreviewResponse
+- CreateListingBulkUpdatePreviewResponseRejects
+- CreateListingBulkUpdatePreviewResponseRejectsReasons
+- CreateListingBulkUpdatePreviewResponseRows
 - CreateListingBulkUpdateRequest
-- CreateListingBulkUpdateRequestUpdates
-- CreateListingBulkUpdateRequestUpdatesPrice
-- CreateListingBulkUpdateRequestUpdatesTitle
+- CreateListingBulkUpdateRequestRows
+- CreateListingBulkUpdateRequestRowsFields
 - CreateListingBulkUpdateResponse
+- CreateListingBulkUpdateResponseRows
+- CreateListingBulkUpdateResponseSkipped
 - CreateListingByIdRequest
 - CreateListingByIdResponse
 - CreateListingByIdResponseItems
+- CreateListingChangeSetRevertResponse
+- CreateListingChangeSetRevertResponseData
+- CreateListingChangeSetRevertResponseDataSkipped
 - CreateListingCheckDuplicateRequest
 - CreateListingCheckDuplicateResponse
 - CreateListingCheckDuplicateResponseMatches
 - CreateListingCombineResponse
 - CreateListingCommandCompleteRequest
 - CreateListingCommandFailRequest
+- CreateListingCsvImportCommitRequest
+- CreateListingCsvImportCommitResponse
+- CreateListingCsvImportCommitResponseData
+- CreateListingCsvImportCommitResponseDataColumns
+- CreateListingCsvImportCommitResponseDataRows
+- CreateListingCsvImportCommitResponseDataUpdateErrors
+- CreateListingCsvImportValidateResponse
+- CreateListingCsvImportValidateResponseData
+- CreateListingCsvImportValidateResponseDataIssues
+- CreateListingDelistOutcomeRetryRequest
+- CreateListingDelistOutcomeRetryResponse
+- CreateListingDelistOutcomeRetryResponseData
 - CreateListingDiscrepancyResolveRequest
 - CreateListingDiscrepancyResolveResponse
+- CreateListingDuplicateRequest
+- CreateListingDuplicateResponse
+- CreateListingDuplicateResponseCopies
 - CreateListingEvent2Request
 - CreateListingEvent2Response
 - CreateListingEventRequest
@@ -3669,6 +4187,11 @@ Class | Method | HTTP request | Description
 - CreateListingImportByUrlRequest
 - CreateListingImportByUrlResponse
 - CreateListingImportByUrlResponseListing
+- CreateListingIssueDismissRequest
+- CreateListingIssueDismissResponse
+- CreateListingIssueDismissResponseData
+- CreateListingIssueFixResponse
+- CreateListingIssueFixResponseData
 - CreateListingLinkBulkRequest
 - CreateListingLinkBulkResponse
 - CreateListingLinkBulkResponseMeta
@@ -3680,12 +4203,36 @@ Class | Method | HTTP request | Description
 - CreateListingLinkResponseManagementManagingApp
 - CreateListingMagicFillRequest
 - CreateListingMagicFillResponse
+- CreateListingMarketplaceFitRequest
+- CreateListingMarketplaceFitResponse
+- CreateListingMarketplaceFitResponseRows
+- CreateListingMarketplaceFitResponseSegment
 - CreateListingMergeRequest
 - CreateListingMergeResponse
+- CreateListingPhotoCleanupRequest
+- CreateListingPhotoCleanupResponse
+- CreateListingPhotoVariantRevertResponse
 - CreateListingPlatformRecloneRequest
 - CreateListingPlatformRecloneResponse
 - CreateListingPlatformTakeOverResponse
 - CreateListingPlatformTakeOverResponseInFlightCommands
+- CreateListingProposalApplyRequest
+- CreateListingProposalApplyResponse
+- CreateListingProposalApplyResponseData
+- CreateListingProposalApplyResponseDataProposal
+- CreateListingProposalApplyResponseDataProposalFieldsItem
+- CreateListingProposalRegenerateRequest
+- CreateListingProposalRequest
+- CreateListingProposalRequestGenerate
+- CreateListingProposalRequestGenerateFieldsItem
+- CreateListingProposalRequestItems
+- CreateListingProposalRequestRows
+- CreateListingPublishTaskDiscardResponse
+- CreateListingPublishTaskRetryRequest
+- CreateListingPublishTaskRetryResponse
+- CreateListingPublishTaskRetryResponseData
+- CreateListingPublishTaskRetryResponseDataRetried
+- CreateListingPublishTaskRetryResponseDataSkipped
 - CreateListingRequest
 - CreateListingRequestPolicies
 - CreateListingRequestSupplier
@@ -3693,17 +4240,42 @@ Class | Method | HTTP request | Description
 - CreateListingResponseJobs
 - CreateListingResponseSkipped
 - CreateListingResponseWarnings
+- CreateListingScheduleRequest
+- CreateListingScheduleResponse
+- CreateListingScheduleResponseData
+- CreateListingScheduleResponseDataSkipped
+- CreateListingSearchParseRequest
+- CreateListingSearchParseResponse
+- CreateListingSearchParseResponseFilters
+- CreateListingSearchParseResponseFiltersAdvanced
 - CreateListingTagBulkRequest
 - CreateListingTagBulkResponse
 - CreateListingTagRenameRequest
 - CreateListingTagRenameResponse
 - CreateListingUnlinkResponse
+- CreateListingUnscheduleRequest
+- CreateListingUnscheduleResponse
+- CreateListingUnscheduleResponseData
+- CreateListingWordCheckResponse
+- CreateListingWordCheckResponseData
+- CreateListingWordCheckResponseDataResults
+- CreateListingWordRuleResponse
+- CreateListingWordRuleResponseData
+- CreateListingWordRuleResponseDataFieldsItem
+- CreateLiveDestinationRequest
 - CreateLiveShipmentShipRequest
 - CreateLiveShipmentShipResponse
+- CreateLiveStreamClipRequest
+- CreateLiveStreamClipResponse
 - CreateLiveStreamConnectionResponse
 - CreateLiveStreamConnectionResponseData
 - CreateLiveStreamConnectionResponseDataCapabilities
+- CreateLiveStreamNextLineupRequest
+- CreateLiveStreamNextLineupResponse
+- CreateLiveStreamNextLineupResponseData
 - CreateLiveStreamRequest
+- CreateLiveStreamRequestFromVault
+- CreateLocationRequest
 - CreateLookbookCampaignPreviewResponse
 - CreateLookbookCampaignPreviewResponseData
 - CreateLookbookCampaignPreviewResponseDataAudience
@@ -3756,6 +4328,33 @@ Class | Method | HTTP request | Description
 - CreateMagicScanSynthesizeResponse
 - CreateMagicScanSynthesizeResponsePayload
 - CreateMagicScanSynthesizeResponsePayloadSectionApplicability
+- CreateMarketingCampaignPreviewRequest
+- CreateMarketingCampaignPreviewResponse
+- CreateMarketingCampaignPreviewResponseData
+- CreateMarketingCampaignPreviewResponseDataAudience
+- CreateMarketingCampaignPreviewResponseDataProblems
+- CreateMarketingCampaignTestResponse
+- CreateMarketingCampaignTestResponseData
+- CreateMarketingSegmentPreviewResponse
+- CreateMarketingSegmentPreviewResponseData
+- CreateMarketingSegmentPreviewResponseDataSample
+- CreateMarketingSubscriberImportResponse
+- CreateMarketingSubscriberImportResponseData
+- CreateMarketingSubscriberImportResponseDataSkipped
+- CreateMarketplaceAdCampaignEnrolRequest
+- CreateMarketplaceAdCampaignEnrolResponse
+- CreateMarketplaceAdCampaignEnrolResponseData
+- CreateMarketplaceAdCampaignEnrolResponseDataCounts
+- CreateMarketplaceAdCampaignEnrolResponseDataOutcomes
+- CreateMarketplaceAdCampaignEnrolResponseDataPlan
+- CreateMarketplaceAdRuleRequest
+- CreateMarketplaceAdRuleRequestFilters
+- CreateMarketplaceAdRuleRunRequest
+- CreateMarketplaceAdRuleRunResponse
+- CreateMarketplaceAdRuleRunResponseData
+- CreateMarketplaceAdRuleRunResponseDataSummary
+- CreateMeTemplateApplyBulkRequest
+- CreateMeTemplateApplyBulkResponse
 - CreateMeTemplateImportResponse
 - CreateMeTemplateRenderRequest
 - CreateMeTemplateRenderResponse
@@ -3764,6 +4363,11 @@ Class | Method | HTTP request | Description
 - CreateMeTemplateRequest
 - CreateMeTemplateRequestCategoryPath
 - CreateMeTemplateRequestDimensions
+- CreateMileageFromSourcingRequest
+- CreateMileageFromSourcingResponse
+- CreateMileageFromSourcingResponseSuggestions
+- CreateMileageFromSourcingResponseSuggestionsDraft
+- CreateMileagePlaceRequest
 - CreateMileageRequest
 - CreateMileageResponse
 - CreateMobilePushTokenRequest
@@ -3780,13 +4384,42 @@ Class | Method | HTTP request | Description
 - CreateNotifyActionResponse
 - CreateOfferRespondRequest
 - CreateOfferRespondResponse
+- CreateOfferRuleCopyRequest
+- CreateOfferRuleCopyResponse
+- CreateOfferRuleCopyResponseData
+- CreateOfferRuleRequest
+- CreateOfferRuleRequestConfig
+- CreateOfferRuleRequestConfigBands
+- CreateOfferRuleRequestConfigExclusions
+- CreateOfferRuleRequestConfigExclusionsConditionsItem
+- CreateOfferRuleRequestConfigFollowUps
+- CreateOfferRuleResponse
+- CreateOfferRuleResponseData
+- CreateOfferRuleResponseDataConfig
+- CreateOfferRuleResponseDataConfigExclusions
+- CreateOfferRuleResponseDataConfigExclusionsConditionsItem
+- CreateOrderBulkCancelRequest
+- CreateOrderBulkCancelResponse
+- CreateOrderBulkCancelResponseEligible
+- CreateOrderBulkCancelResponseIneligible
+- CreateOrderBulkCancelResponseResults
+- CreateOrderBulkCancelResponseSummary
 - CreateOrderBulkDeleteRequest
 - CreateOrderBulkDeleteResponse
 - CreateOrderBulkExportRequest
+- CreateOrderBulkMarkCompletedResponse
+- CreateOrderBulkMarkCompletedResponseResults
 - CreateOrderBulkMarkDisputedRequest
 - CreateOrderBulkMarkShippedRequest
 - CreateOrderBulkMarkShippedResponse
+- CreateOrderBulkMessageRequest
+- CreateOrderBulkMessageResponse
+- CreateOrderBulkMessageResponseResults
+- CreateOrderBulkMessageResponseSummary
+- CreateOrderBulkReprintLabelRequest
 - CreateOrderCancelRequest
+- CreateOrderCancelRequestRespondRequest
+- CreateOrderCancelRequestRespondResponse
 - CreateOrderCancelResponse
 - CreateOrderCancelResponseRefund
 - CreateOrderCorrectTrackingRequest
@@ -3816,6 +4449,7 @@ Class | Method | HTTP request | Description
 - CreateOrderPackScanRequest
 - CreateOrderPackScanResponse
 - CreateOrderPackScanResponseOneOf1Expected
+- CreateOrderPackScanResponseOneOfUnit
 - CreateOrderPickupLabelRequest
 - CreateOrderPickupLabelResponse
 - CreateOrderPickupLabelResponseData
@@ -3828,6 +4462,9 @@ Class | Method | HTTP request | Description
 - CreateOrderPlatformLabelQuoteResponse
 - CreateOrderPullPlatformLabelResponse
 - CreateOrderRateRequest
+- CreateOrderRateRequestCustoms
+- CreateOrderRateRequestCustomsItems
+- CreateOrderRateRequestInsurance
 - CreateOrderRateResponse
 - CreateOrderRefundByIdRequest
 - CreateOrderRefundByIdRequestLineItems
@@ -3838,6 +4475,10 @@ Class | Method | HTTP request | Description
 - CreateOrderScanFormRequest
 - CreateOrderScanFormResponse
 - CreateOrderScanFormResponseData
+- CreateOrderShipGroupLabelRequest
+- CreateOrderShipGroupLabelResponse
+- CreateOrderShipGroupLabelResponseMembers
+- CreateOrderShipGroupLabelResponseRefunds
 - CreateOrderTakeOverRequest
 - CreateOrderTakeOverResponse
 - CreateOrderTrackingRequest
@@ -3874,6 +4515,7 @@ Class | Method | HTTP request | Description
 - CreatePlatformAccountRefreshStatusResponseResults
 - CreatePolicyPresetRequest
 - CreatePolicyPresetResponse
+- CreatePolicyReturnReceivedRequest
 - CreatePolicyReturnReceivedResponse
 - CreatePolicyReturnReceivedResponseData
 - CreatePriceRulePreviewItem
@@ -3910,7 +4552,6 @@ Class | Method | HTTP request | Description
 - CreateProductFeedRotateRequest
 - CreateProductSetBulkRequest
 - CreateProductSetBulkResponse
-- CreateProductSetBulkResponseRefused
 - CreateProductSetMemberRequest
 - CreateProductSetRequest
 - CreateProductSetRequestFilters
@@ -3947,6 +4588,19 @@ Class | Method | HTTP request | Description
 - CreateProfileShareCardRequestRef
 - CreateProfileShareCardResponse
 - CreateProfileShareCardResponseData
+- CreatePromoRulePreviewRequest
+- CreatePromoRulePreviewRequestDraft
+- CreatePromoRulePreviewRequestDraftReward
+- CreatePromoRulePreviewResponse
+- CreatePromoRulePreviewResponseData
+- CreatePromoRulePreviewResponseDataApplied
+- CreatePromoRulePreviewResponseDataAppliedShort
+- CreatePromoRulePreviewResponseDataLines
+- CreatePromoRuleRequest
+- CreatePromoRuleRequestConditions
+- CreatePromoRuleRequestConditionsEligible
+- CreatePromoRuleRequestReward
+- CreatePromoRuleStatusRequest
 - CreateReceiptRelistResponse
 - CreateRentalBulkRentableItem
 - CreateRentalBulkRentableRequest
@@ -3961,11 +4615,28 @@ Class | Method | HTTP request | Description
 - CreateRepricingAssignmentRequest
 - CreateRepricingAssignmentRequestScope
 - CreateRepricingAssignmentResponse
+- CreateRestockOrderPayWithFundingRequest
+- CreateRestockOrderPayWithFundingResponse
+- CreateRestockOrderPayWithFundingResponseData
+- CreateRestockOrderReceiveRequest
+- CreateRestockOrderReceiveRequestLines
+- CreateRestockOrderReceiveResponse
+- CreateRestockOrderReceiveResponseData
+- CreateRestockOrderReceiveResponseDataItems
+- CreateRestockOrderReceiveResponseDataReceipt
+- CreateRestockOrderRequest
+- CreateRestockOrderRequestLines
+- CreateRestockOrderRequestLinesNewItem
+- CreateRestockOrderResponse
 - CreateRestockPromptRepublishRequest
 - CreateRestockPromptRepublishResponse
 - CreateReturnAcceptRequest
 - CreateReturnAcceptResponse
 - CreateReturnDeclineRequest
+- CreateReturnLabelRequest
+- CreateReturnLabelResponse
+- CreateReturnRequest
+- CreateSaleBulkDeleteRequest
 - CreateSaleBulkDeleteResponse
 - CreateSandboxResetResponse
 - CreateSandboxResetResponseSeed
@@ -3979,6 +4650,7 @@ Class | Method | HTTP request | Description
 - CreateSandboxSimulateOrderAddressRequestAddress
 - CreateSandboxSimulateOrderAddressResponse
 - CreateSandboxSimulateOrderAddressResponseAddress
+- CreateSandboxSimulateOrderCancelledRequest
 - CreateSandboxSimulateOrderCancelledResponse
 - CreateSandboxSimulateOrderDeliveredResponse
 - CreateSandboxSimulateOrderRequest
@@ -3988,6 +4660,8 @@ Class | Method | HTTP request | Description
 - CreateSandboxSimulateRefundRequest
 - CreateSandboxSimulateRefundResponse
 - CreateSavedViewRequest
+- CreateSavedViewRequestLayout
+- CreateSavedViewRequestLayoutMobileMetaItem
 - CreateShopLimitRequestRequest
 - CreateShopLimitRequestResponse
 - CreateShopLimitRequestResponseData
@@ -4054,8 +4728,15 @@ Class | Method | HTTP request | Description
 - CreateSponsoredAdBillingTopupLinkRequest
 - CreateSponsoredAdBillingTopupLinkResponse
 - CreateSponsoredAdBillingTopupLinkResponseData
+- CreateSponsoredAdBoostRemoveRequest
 - CreateSponsoredAdBoostRemoveResponse
 - CreateSponsoredAdBoostRemoveResponseData
+- CreateSponsoredAdCampaignRequest
+- CreateSponsoredAdCampaignRequestKeywords
+- CreateSponsoredAdCampaignRequestListings
+- CreateSponsoredAdCampaignRequestPlacementsItem
+- CreateSponsoredAdCampaignRequestTargetDevicesItem
+- CreateSponsoredAdCampaignRequestWorldTargets
 - CreateStallBookResponse
 - CreateStallBookResponseBooking
 - CreateStallBookResponseBookingBooth
@@ -4064,6 +4745,36 @@ Class | Method | HTTP request | Description
 - CreateStallBookResponseBookingStats
 - CreateStallBookResponseBookingUnits
 - CreateStallBookingCancelResponse
+- CreateStoreCreditResponse
+- CreateStoreCreditResponseData
+- CreateStoreCreditResponseDataEntry
+- CreateStoreSettingCopyRequest
+- CreateStoreSettingCopyResponse
+- CreateStoreSettingCopyResponseStores
+- CreateStoreSettingImportRequest
+- CreateStoreSettingImportRequestDocument
+- CreateStoreSettingImportRequestDocumentStore
+- CreateStoreSettingImportResponse
+- CreateStoreSettingImportResponseFamilies
+- CreateStorefrontConsignmentConsignorAgreementRequest
+- CreateStorefrontConsignmentConsignorAgreementRequestTerms
+- CreateStorefrontConsignmentConsignorAgreementResponse
+- CreateStorefrontConsignmentConsignorAgreementResponseData
+- CreateStorefrontConsignmentConsignorAgreementResponseDataTerms
+- CreateStorefrontConsignmentConsignorPayoutRequest
+- CreateStorefrontConsignmentConsignorPayoutResponse
+- CreateStorefrontConsignmentConsignorPayoutResponseData
+- CreateStorefrontConsignmentConsignorRequest
+- CreateStorefrontConsignmentConsignorResponse
+- CreateStorefrontConsignmentIntakeAcceptRequest
+- CreateStorefrontConsignmentIntakeAcceptRequestItems
+- CreateStorefrontConsignmentIntakeAcceptResponse
+- CreateStorefrontConsignmentIntakeAcceptResponseData
+- CreateStorefrontConsignmentIntakeDeclineRequest
+- CreateStorefrontConsignmentIntakeDeclineResponse
+- CreateStorefrontConsignmentItemResolveRequest
+- CreateStorefrontConsignmentItemResolveResponse
+- CreateStorefrontConsignmentItemResolveResponseData
 - CreateStorefrontHighlightItemRequest
 - CreateStorefrontHighlightRequest
 - CreateStorefrontHighlightResponse
@@ -4077,11 +4788,18 @@ Class | Method | HTTP request | Description
 - CreateStorefrontProfileSuggestShelveResponseData
 - CreateStorefrontProfileSuggestShelveResponseDataShelves
 - CreateStorefrontProfileSuggestShelveResponseDataShelvesSource
+- CreateStorefrontRequest
+- CreateStorefrontReviewImportRequest
+- CreateStorefrontReviewImportResponse
+- CreateStorefrontReviewImportResponseData
+- CreateStorefrontReviewSuggestReplyRequest
+- CreateStorefrontReviewSuggestReplyResponse
+- CreateStorefrontReviewSuggestReplyResponseData
 - CreateStorefrontSectionRequest
+- CreateStorefrontSitePostRequest
 - CreateStorefrontSitePreviewResponse
 - CreateStorefrontSitePreviewResponseData
 - CreateStorefrontSitePreviewResponseDataPage
-- CreateStorefrontSitePreviewResponseDataPageSeo
 - CreateStorefrontSitePreviewResponseDataStore
 - CreateStorefrontSitePreviewResponseDataStorePolicies
 - CreateStorefrontSitePreviewResponseDataTrade
@@ -4139,6 +4857,11 @@ Class | Method | HTTP request | Description
 - CreateTeamMemberStoreRequest
 - CreateTeamRevokeRequest
 - CreateTeamRevokeResponse
+- CreateTeamRoleRequest
+- CreateTeamRoleResponse
+- CreateTeamRoleResponseData
+- CreateTeamRoleResponseDataFailed
+- CreateTeamRoleResponseDataFollowing
 - CreateToolboxAssetRequest
 - CreateToolboxAssetRequestPayload
 - CreateToolboxAssetUseRequest
@@ -4603,6 +5326,13 @@ Class | Method | HTTP request | Description
 - CreateWorkflowChainRunNowResponse
 - CreateWorkflowChainToggleResponse
 - CreateWorkflowChainToggleResponseChain
+- CreateWorkflowDraftFromPromptRequest
+- CreateWorkflowDraftFromPromptResponse
+- CreateWorkflowDraftFromPromptResponseData
+- CreateWorkflowDraftFromPromptResponseDataAi
+- CreateWorkflowDraftFromPromptResponseDataGraph
+- CreateWorkflowDraftFromPromptResponseDataGraphSettings
+- CreateWorkflowDraftFromPromptResponseDataSteps
 - CreateWorkflowDuplicateRequest
 - CreateWorkflowDuplicateResponse
 - CreateWorkflowDuplicateResponseData
@@ -4628,8 +5358,6 @@ Class | Method | HTTP request | Description
 - CreateWorkflowRunResponseData
 - CreateWorkflowRunRetryResponse
 - CreateWorkflowRunRetryResponseData
-- CreateWorkflowSaleEndResponse
-- CreateWorkflowSaleEndResponseData
 - CreateWorkflowTemplateUseRequest
 - CreateWorkflowTestRequest
 - CreateWorkflowTestResponse
@@ -4967,8 +5695,6 @@ Class | Method | HTTP request | Description
 - CreateWorldParentalChildrenPinResponse
 - CreateWorldParentalChildrenPinResponseData
 - CreateWorldParentalChildrenUnlinkRequest
-- CreateWorldParentalChildrenUnlinkResponse
-- CreateWorldParentalChildrenUnlinkResponseData
 - CreateWorldParentalInviteResponse
 - CreateWorldParentalInviteResponseData
 - CreateWorldPartyChatRequest
@@ -5047,6 +5773,8 @@ Class | Method | HTTP request | Description
 - CreatorItemModelResponse
 - CreatorItemWearableResponse
 - CreatorReviewResponse
+- CustomChannelResponse
+- CustomFieldResponse
 - DeckIdRequest
 - DeleteAuthSessionResponse
 - DeleteBrandingDropResponse
@@ -5063,9 +5791,15 @@ Class | Method | HTTP request | Description
 - DeleteCosmPegResponse
 - DeleteCosmPegResponseData
 - DeleteCreatorExperienceKeyResponse
+- DeleteCustomChannelResponse
+- DeleteCustomChannelResponseData
+- DeleteCustomFieldResponse
+- DeleteCustomFieldResponseData
 - DeleteDaoProposalResponse
 - DeleteDeviceResponse
 - DeleteDeviceResponseData
+- DeleteDiscordResponse
+- DeleteDiscordResponseData
 - DeleteDropResponse
 - DeleteEventResponse
 - DeleteEventResponseData
@@ -5073,7 +5807,14 @@ Class | Method | HTTP request | Description
 - DeleteFundingMemberResponse
 - DeleteFundingMemberResponseData
 - DeleteFundingMemberResponseDataMembers
+- DeleteIntegrationLinearResponse
+- DeleteIntegrationSentryResponse
 - DeleteListingResponse
+- DeleteListingWordRuleResponse
+- DeleteListingWordRuleResponseData
+- DeleteListingWordRuleResponseDataRule
+- DeleteListingWordRuleResponseDataRuleFieldsItem
+- DeleteLiveClipResponse
 - DeleteMobilePushTokenResponse
 - DeletePolicyPresetResponse
 - DeleteShowroomResponse
@@ -5086,6 +5827,8 @@ Class | Method | HTTP request | Description
 - DeleteSpatialSceneNodeResponseData
 - DeleteSpatialSceneWarehouseStockRequest
 - DeleteStoryResponse
+- DeleteTeamRoleResponse
+- DeleteTeamRoleResponseData
 - DeleteVaultMarketAutoBuyResponse
 - DeleteVaultMarketFollowCopyWatchResponse
 - DeleteVaultMarketOpeningWaitlistResponse
@@ -5141,6 +5884,7 @@ Class | Method | HTTP request | Description
 - DeveloperAppVerificationResponseDataTxtRecord
 - DiscountCodeResponse
 - DiscountCodeResponseData
+- DiscountGiftCardResponse
 - EnabledRequest
 - Error
 - ErrorError
@@ -5164,6 +5908,11 @@ Class | Method | HTTP request | Description
 - GetAccountNotificationPreferenceResponse
 - GetAccountNotificationPreferenceResponseChannelsItem
 - GetAccountNotificationPreferenceResponseGroups
+- GetAccountNotificationPreferenceResponseSchedule
+- GetAccountNotificationPreferenceResponseScheduleDigest
+- GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem
+- GetAccountNotificationPreferenceResponseScheduleQuietHours
+- GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem
 - GetAccountSignInIdentityResponse
 - GetActionLogExportDownloadResponse
 - GetActionLogExportResponse
@@ -5179,6 +5928,10 @@ Class | Method | HTTP request | Description
 - GetAdOffsiteResponse
 - GetAdOffsiteResponseData
 - GetAdOffsiteResponseDataTerms
+- GetAiKeyResolutionResponse
+- GetAiKeyResolutionResponseFeatures
+- GetAiKeyResolutionResponseFeaturesFallback
+- GetAiKeyResolutionResponseGroups
 - GetAiKeyResponse
 - GetAiKeyResponseKeys
 - GetAiProviderResponse
@@ -5191,6 +5944,23 @@ Class | Method | HTTP request | Description
 - GetAiStatusResponseOneOf1Actions
 - GetAiStatusResponseOneOfActions
 - GetAiStatusResponseOneOfCapabilities
+- GetAnalyticAutomationByWorkflowIdResponse
+- GetAnalyticAutomationByWorkflowIdResponseSeries
+- GetAnalyticAutomationByWorkflowIdResponseWindow
+- GetAnalyticAutomationByWorkflowIdResponseWorkflow
+- GetAnalyticAutomationByWorkflowIdResponseWorkflowCost
+- GetAnalyticAutomationByWorkflowIdResponseWorkflowTouchesByAction
+- GetAnalyticAutomationResponse
+- GetAnalyticAutomationResponseTotals
+- GetAnalyticBenchmarkResponse
+- GetAnalyticBenchmarkResponseData
+- GetAnalyticBenchmarkResponseDataByPlatform
+- GetAnalyticBenchmarkResponseDataByPlatformMetrics
+- GetAnalyticBenchmarkResponseDataOverall
+- GetAnalyticBenchmarkResponseDataOverallMetrics
+- GetAnalyticBenchmarkResponseDataOverallMetricsMedianDaysToSell
+- GetAnalyticBenchmarkSharingResponse
+- GetAnalyticBenchmarkSharingResponseData
 - GetAnalyticBookkeepingResponse
 - GetAnalyticBookkeepingResponseAnnualTotals
 - GetAnalyticBookkeepingResponseMonthlyPL
@@ -5227,6 +5997,12 @@ Class | Method | HTTP request | Description
 - GetAnalyticExperimentResponseData
 - GetAnalyticExperimentResponseDataPage
 - GetAnalyticExperimentResponseDataRows
+- GetAnalyticGoalProgressResponse
+- GetAnalyticGoalProgressResponseData
+- GetAnalyticGoalProgressResponseDataRows
+- GetAnalyticGoalProgressResponseDataRowsWindow
+- GetAnalyticGoalResponse
+- GetAnalyticGoalResponseData
 - GetAnalyticInventoryResponse
 - GetAnalyticInventoryResponseData
 - GetAnalyticInventoryResponseDataAging
@@ -5263,15 +6039,25 @@ Class | Method | HTTP request | Description
 - GetAnalyticMarketplaceResponseDataHeadToHead
 - GetAnalyticMarketplaceResponseDataInsights
 - GetAnalyticMarketplaceResponseDataInsightsAction
+- GetAnalyticMarketplaceResponseDataInsightsSubject
+- GetAnalyticMarketplaceResponseDataReturnReasons
 - GetAnalyticMarketplaceResponseDataRows
 - GetAnalyticMarketplaceResponseDataRowsMetrics
+- GetAnalyticOfferResponse
+- GetAnalyticOfferResponseData
+- GetAnalyticOfferResponseDataByPlatform
+- GetAnalyticOfferResponseDataBySource
+- GetAnalyticOfferResponseDataDiscountBands
+- GetAnalyticOfferResponseDataKpis
+- GetAnalyticOfferResponseDataKpisOffers
+- GetAnalyticOfferResponseDataKpisOffersDelta
+- GetAnalyticOfferResponseDataSeries
+- GetAnalyticOfferResponseDataTotals
 - GetAnalyticOverviewResponse
 - GetAnalyticOverviewResponseData
 - GetAnalyticOverviewResponseDataByPlatform
 - GetAnalyticOverviewResponseDataByStore
 - GetAnalyticOverviewResponseDataKpis
-- GetAnalyticOverviewResponseDataKpisNetSales
-- GetAnalyticOverviewResponseDataKpisNetSalesDelta
 - GetAnalyticOverviewResponseDataSeries
 - GetAnalyticOverviewResponseDataSeriesCompare
 - GetAnalyticOverviewResponseDataSeriesPoints
@@ -5315,14 +6101,34 @@ Class | Method | HTTP request | Description
 - GetAppListingAllowanceResponseData
 - GetAssigneeResponse
 - GetAssigneeResponseMembers
+- GetAutomationActivityOutcomeResponse
+- GetAutomationActivityOutcomeResponseData
+- GetAutomationActivityOutcomeResponseDataByKind
+- GetAutomationActivityOutcomeResponseDataLift
+- GetAutomationActivityOutcomeResponseDataTreated
+- GetAutomationActivityOutcomeResponseDataTreatedTotals
+- GetAutomationActivityOutcomeResponseDataUntreated
+- GetAutomationActivityResponse
+- GetAutomationActivityResponseData
+- GetAutomationActivityResponseDataCaps
+- GetAutomationActivityResponseDataCapsItems
+- GetAutomationActivityResponseDataNext
+- GetAutomationActivityResponseDataNextItems
+- GetAutomationActivityResponseDataNextItemsActionsItem
+- GetAutomationActivityResponseDataSummary
+- GetAutomationActivityResponseDataSummaryCounts
+- GetAutomationActivityResponseDataSummaryPlatforms
 - GetAutomationCatalogResponse
 - GetAutomationCatalogResponseTriggerTypes
+- GetAutomationGuardrailUsageResponse
 - GetAutomationRuleExportByIdResponse
 - GetAutomationRuleExportByIdResponseCondition
 - GetAutomationRuleExportByIdResponseMetadata
 - GetAutomationRuleExportByIdResponseTrigger
 - GetAutomationRuleExportResponse
 - GetAutomationRuleResponse
+- GetBillingUsagePolicyResponse
+- GetBillingUsagePolicyResponseData
 - GetBillingUsageResponse
 - GetBillingUsageResponseData
 - GetBillingUsageResponseDataLimits
@@ -5334,10 +6140,22 @@ Class | Method | HTTP request | Description
 - GetBookExpenseResponseData
 - GetBookExpenseResponseDataRange
 - GetBookExpenseResponseDataRows
+- GetBookNexusResponse
+- GetBookNexusResponseData
+- GetBookNexusResponseDataStates
+- GetBookNexusResponseDataStatesByChannel
+- GetBookNexusResponseDataStatesThreshold
+- GetBookNexusResponseDataStatesTrailing12
+- GetBookNexusResponseDataWindows
+- GetBookReceiptInboxReceiptResponse
+- GetBookReceiptInboxReceiptResponseData
+- GetBookReceiptInboxResponse
+- GetBookReceiptInboxResponseData
 - GetBookResponse
 - GetBookResponseData
 - GetBookResponseDataByMarketplace
 - GetBookResponseDataByMarketplaceForm1099k
+- GetBookResponseDataByStore
 - GetBookResponseDataCogsDetail
 - GetBookResponseDataCogsDetailSnapshotCoverage
 - GetBookResponseDataEstimatedTax
@@ -5345,10 +6163,14 @@ Class | Method | HTTP request | Description
 - GetBookResponseDataExpensesTotals
 - GetBookResponseDataHealth
 - GetBookResponseDataKpis
+- GetBookResponseDataLiabilities
 - GetBookResponseDataMileage
 - GetBookResponseDataMonthly
 - GetBookResponseDataPnl
 - GetBookResponseDataPnlIncome
+- GetBookResponseDataPrograms
+- GetBookResponseDataProgramsRentals
+- GetBookResponseDataProgramsTips
 - GetBookResponseDataSalesTax
 - GetBookResponseDataSalesTaxCrosslyNotCollected
 - GetBookResponseDataSalesTaxMarketplaceCollected
@@ -5418,6 +6240,7 @@ Class | Method | HTTP request | Description
 - GetCbxSubjectWalletResponseData
 - GetCbxTreasuryResponse
 - GetCbxTreasuryResponseData
+- GetChannelAccountDefaultResponse
 - GetChannelAccountHistoryImportResponse
 - GetConnectionEmailResponse
 - GetConnectionEmailResponseData
@@ -5431,6 +6254,8 @@ Class | Method | HTTP request | Description
 - GetConnectionHealthResponseExtension
 - GetConnectionPolicyManagementOptionItem
 - GetConnectionPolicyManagementOptionResponse
+- GetConnectionSettingResponse
+- GetConnectionSettingResponseData
 - GetConnectionStoreResponse
 - GetConnectionStoreResponseData
 - GetConnectionStoreResponseDataAttachments
@@ -5466,7 +6291,6 @@ Class | Method | HTTP request | Description
 - GetCreatorCardSetProgressResponseDataSteps
 - GetCreatorCollectionPerkResponse
 - GetCreatorCollectionPerkResponseData
-- GetCreatorCollectionPerkResponseDataNotices
 - GetCreatorCollectionPerkResponseDataPerksItem
 - GetCreatorCollectionResponse
 - GetCreatorCollectionResponseData
@@ -5538,6 +6362,12 @@ Class | Method | HTTP request | Description
 - GetCreatorTemplateResponse
 - GetCreatorTemplateResponseData
 - GetCustomerNoteResponse
+- GetCustomerResolveResponse
+- GetCustomerResolveResponseBestRating
+- GetCustomerResolveResponseFlags
+- GetCustomerResolveResponseLastOrder
+- GetCustomerResolveResponseLoyalty
+- GetCustomerResolveResponseOpenOffers
 - GetCustomerResponse
 - GetCustomerResponseContact
 - GetCustomerResponseContactAddress
@@ -5590,15 +6420,48 @@ Class | Method | HTTP request | Description
 - GetDeveloperAppReviewResponseDataHistory
 - GetDeveloperAppReviewResponseDataVerification
 - GetDeveloperAppVerificationResponse
+- GetDeviceOverviewResponse
+- GetDeviceOverviewResponseData
+- GetDeviceOverviewResponseDataDesktop
+- GetDeviceOverviewResponseDataDesktopComputers
+- GetDeviceOverviewResponseDataExtension
+- GetDeviceOverviewResponseDataExtensionKeptAccounts
+- GetDeviceOverviewResponseDataExtensionProfiles
+- GetDeviceOverviewResponseDataPhones
+- GetDeviceOverviewResponseDataPhonesAppSessions
+- GetDeviceOverviewResponseDataPhonesPushTokens
+- GetDeviceOverviewResponseDataPrint
 - GetDeviceScaleResponse
 - GetDeviceScaleResponseOneOfRaw
+- GetDeviceSettingResponse
+- GetDeviceSettingResponseData
+- GetDeviceSettingResponseDataDefaults
+- GetDeviceSettingResponseDataKeepWarmCandidates
+- GetDeviceSettingResponseDataPrintMediaItem
+- GetDeviceSettingResponseDataSettings
+- GetDiscordResponse
+- GetDiscordResponseData
+- GetDiscordResponseDataAlerts
+- GetDiscordResponseDataAlertsMutedItem
+- GetDiscordResponseDataFeeds
+- GetDiscordResponseDataFeedsEventsItem
 - GetDiscountCodeResponse
 - GetDiscountCodeShareResponse
 - GetDiscountCodeShareResponseData
+- GetDiscountGiftCardSettingResponse
+- GetDiscountGiftCardSettingResponseData
 - GetDiscountHolderResponse
 - GetDiscountHolderResponseData
 - GetDiscountHolderResponseDataChannelsItem
 - GetDiscountHolderResponseDataUsage
+- GetDiscountOfferRuleResponse
+- GetDiscountOfferRuleResponseData
+- GetDiscountOfferRuleResponseDataRules
+- GetDiscountOfferRuleResponseDataRulesBands
+- GetDiscountOfferRuleResponseDataRulesExclusions
+- GetDiscountOfferRuleResponseDataRulesFollowUps
+- GetDiscountOfferRuleResponseDataRulesPlatforms
+- GetDiscountOfferRuleResponseDataWorkflows
 - GetDropResponse
 - GetDropResponseDrop
 - GetEmailEventPreviewResponse
@@ -5689,7 +6552,6 @@ Class | Method | HTTP request | Description
 - GetHomeResponseGiftShelf
 - GetHomeResponseGiftShelfItems
 - GetHomeResponseGuestbook
-- GetHomeResponseGuestbookAuthor
 - GetHomeResponseLayout
 - GetHomeResponseLayoutItem
 - GetHomeResponseLayoutRef
@@ -5703,26 +6565,70 @@ Class | Method | HTTP request | Description
 - GetHomeResponseSetWallPieces
 - GetHomeResponseVaultWall
 - GetHomeResponseVaultWallUnits
+- GetHubAgentGuardrailResponse
+- GetHubAgentGuardrailResponseData
+- GetHubCapabilityResponse
+- GetHubCapabilityResponseData
+- GetHubCapabilityResponseDataDecor
+- GetHubCapabilityResponseDataFunding
+- GetHubCapabilityResponseDataFundingWaitlist
+- GetHubCapabilityResponseDataInvoiceAdvance
+- GetHubCapabilityResponseDataStaking
 - GetHubSetupResponse
 - GetHubSetupResponseData
 - GetHubSetupResponseDataSteps
 - GetImportSiteResponse
 - GetImportSiteResponseData
 - GetImportSiteResponseDataSites
+- GetInboxAssigneeResponse
+- GetInboxAssigneeResponseAssignees
 - GetInboxCannedResponseResponse
 - GetInboxConversationMessageResponse
 - GetInboxConversationMessageResponseMessages
 - GetInboxCountResponse
 - GetInboxCountResponseNeedsReply
+- GetInboxCountResponseTriage
 - GetInboxCountResponseUnread
 - GetInboxResponse
+- GetInboxSettingResponse
+- GetInboxSettingResponseSettings
+- GetInboxSettingResponseSettingsAutoAssignRules
+- GetIntegrationLinearResponse
+- GetIntegrationLinearResponseConnection
+- GetIntegrationLinearResponseConnectionEvents
+- GetIntegrationLinearResponseConnectionProject
+- GetIntegrationLinearResponseConnectionTeam
+- GetIntegrationLinearResponseEventRules
+- GetIntegrationQuickbookResponse
+- GetIntegrationQuickbookResponseData
+- GetIntegrationQuickbookResponseDataSettings
+- GetIntegrationQuickbookResponseDataSettingsAccounts
 - GetIntegrationResponse
 - GetIntegrationResponseGroups
+- GetIntegrationSentryResponse
+- GetIntegrationSentryResponseInstallation
+- GetIntegrationSlackChannelResponse
+- GetIntegrationSlackChannelResponseChannels
+- GetIntegrationSlackResponse
+- GetIntegrationSlackResponseInstallations
+- GetIntegrationSlackResponseInstallationsNotify
+- GetIntegrationSupabaseResponse
+- GetIntegrationSupabaseResponseData
+- GetIntegrationSupabaseResponseDataCounts
+- GetIntegrationSupabaseResponseDataProject
 - GetInventoryAgingResponse
 - GetInventoryAgingResponseData
 - GetInventoryAgingResponseDataBuckets
 - GetInventoryCatalogMatchResponse
 - GetInventoryCatalogMatchResponseSuggestions
+- GetInventoryKitResponse
+- GetInventoryKitResponseData
+- GetInventoryKitResponseDataComponents
+- GetInventoryLabelPrintSettingResponse
+- GetInventoryLabelPrintSettingResponseData
+- GetInventoryLabelPrintSettingResponseDataDefaults
+- GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem
+- GetInventoryLabelPrintSettingResponseDataTemplates
 - GetInventoryLabelResponse
 - GetInventoryLabelStatResponse
 - GetInventoryLabelStatResponseLabels
@@ -5735,15 +6641,40 @@ Class | Method | HTTP request | Description
 - GetInventorySellThroughResponseData
 - GetInventorySellThroughResponseDataComparison
 - GetInventorySellThroughResponseDataCurrent
+- GetInventoryStaleResponse
+- GetInventoryStaleResponseData
+- GetInventoryStaleResponseDataItems
+- GetInventoryStockCountResponse
+- GetInventoryStockCountResponseData
+- GetInventoryStockCountResponseDataLines
+- GetInventoryStockCountVarianceResponse
+- GetInventoryStockCountVarianceResponseData
+- GetInventoryStockCountVarianceResponseDataRows
+- GetInventoryStockCountVarianceResponseDataTotals
 - GetInventoryValueHistoryResponse
 - GetInventoryValueHistoryResponseData
 - GetInventoryValueHistoryResponseDataPoints
 - GetListingAdListingItem
 - GetListingAdListingResponse
+- GetListingChangeSetResponse
+- GetListingChangeSetResponseData
+- GetListingCsvColumnResponse
+- GetListingCsvColumnResponseData
+- GetListingCsvColumnResponseDataColumns
+- GetListingCsvColumnResponseDataPresets
+- GetListingCustomDataResponse
+- GetListingCustomDataResponseData
+- GetListingCustomDataResponseDataChannels
+- GetListingDefaultResponse
+- GetListingDefaultResponseData
+- GetListingDefaultResponseDataAi
+- GetListingDefaultResponseDataAiInstructions
+- GetListingDefaultResponseDataAiTemplates
 - GetListingFacetResponse
 - GetListingManagementResponse
 - GetListingManagementResponseData
 - GetListingOfferFloorResponse
+- GetListingPhotoCleanupResponse
 - GetListingPlatformRecloneResponse
 - GetListingPlatformRecloneResponseData
 - GetListingReadinessResponse
@@ -5754,8 +6685,39 @@ Class | Method | HTTP request | Description
 - GetListingSkuExistResponse
 - GetListingVariationGroupResponse
 - GetListingVariationGroupResponseGroup
+- GetListingWordRuleResponse
+- GetListingWordRuleResponseData
+- GetLiveDestinationResponse
+- GetLiveDestinationResponseData
+- GetLiveSettingResponse
+- GetLiveSettingResponseData
+- GetLiveSettingResponseDataSettings
+- GetLiveSettingResponseDataSettingsGiveaway
+- GetLiveShowUpcomingResponse
+- GetLiveShowUpcomingResponseData
+- GetLiveShowUpcomingResponseWhatnot
+- GetLiveStreamAnalyticResponse
+- GetLiveStreamAnalyticResponseData
+- GetLiveStreamAnalyticResponseDataItems
+- GetLiveStreamAnalyticResponseDataPoints
+- GetLiveStreamAnalyticResponseDataTimeline
+- GetLiveStreamDestinationResponse
+- GetLiveStreamDestinationResponseData
+- GetLiveStreamDestinationResponseDataDestinations
+- GetLiveStreamPromoteResponse
+- GetLiveStreamPromoteResponseData
+- GetLiveStreamPromoteResponseDataAutopilot
+- GetLiveStreamPromoteResponseDataDefaults
+- GetLiveStreamPromoteResponseDataSent
+- GetLiveStreamPromoteSettingResponse
+- GetLiveStreamPromoteSettingResponseData
 - GetLiveStreamRecapResponse
 - GetLiveStreamRecapResponseData
+- GetLocationContentResponse
+- GetLocationContentResponseData
+- GetLocationContentResponseDataFill
+- GetLocationContentResponseDataItems
+- GetLocationContentResponseDataUnits
 - GetLookbookDesignResponse
 - GetLookbookDesignResponseData
 - GetLookbookDesignResponseDataDesign
@@ -5811,10 +6773,14 @@ Class | Method | HTTP request | Description
 - GetMarketVariantBookResponse
 - GetMarketVariantBookResponseData
 - GetMarketVariantBookResponseDataBids
+- GetMarketplaceAdCampaignResponse
+- GetMarketplaceAdCampaignResponseData
+- GetMarketplaceAdCampaignResponseDataVerbs
 - GetMeResponse
 - GetMeTemplateSuggestResponse
 - GetMembershipResponse
 - GetMembershipResponseBenefits
+- GetMileagePlaceRouteResponse
 - GetMileageSummaryResponse
 - GetMileageSummaryResponseRates
 - GetNeighbourhoodResponse
@@ -5826,7 +6792,10 @@ Class | Method | HTTP request | Description
 - GetOauthInitResponse
 - GetOfferResponse
 - GetOfferResponseOffers
+- GetOfferRuleResponse
 - GetOrderCancelEligibilityResponse
+- GetOrderCancelRequestResponse
+- GetOrderCancelRequestResponseData
 - GetOrderDeliveryPhotoResponse
 - GetOrderDeliveryPhotoResponseData
 - GetOrderEvidenceResponse
@@ -5854,14 +6823,20 @@ Class | Method | HTTP request | Description
 - GetOrderRefundOptionResponse
 - GetOrderResponse
 - GetOrderResponseAppShare
+- GetOrderResponseBuyerAddress
 - GetOrderResponseBuyerCompany
 - GetOrderResponseLineItems
 - GetOrderResponseTrackingHistory
 - GetOrderResponseTrade
 - GetOrderSalesTaxResponse
 - GetOrderScanFormResponse
+- GetOrderShipGroupResponse
 - GetOrderShipmentResponse
 - GetOrderShipmentResponseData
+- GetOrderShippingProtectionResponse
+- GetOrderShippingProtectionResponseCustoms
+- GetOrderShippingProtectionResponseCustomsItems
+- GetOrderShippingProtectionResponseDefaults
 - GetOrderSuggestedParcelResponse
 - GetOrderWhatnotShipmentResponse
 - GetOrderWhatnotShipmentResponseShipment
@@ -6036,7 +7011,16 @@ Class | Method | HTTP request | Description
 - GetReputationMineResponseUnlocksHostNext
 - GetReputationResponse
 - GetReputationResponseLevels
+- GetRestockOrderResponse
+- GetRestockOrderResponseData
+- GetRestockOrderResponseDataLines
 - GetRestockPromptSettingResponse
+- GetReturnBackToSellingResponse
+- GetReturnBackToSellingResponseChoicesItem
+- GetReturnBackToSellingResponseDowngradesItem
+- GetReturnBackToSellingResponseRestockPrompt
+- GetReturnRefundQuoteResponse
+- GetReturnRefundQuoteResponsePolicy
 - GetReturnResponse
 - GetSandboxResponse
 - GetSandboxResponseSeller
@@ -6069,6 +7053,9 @@ Class | Method | HTTP request | Description
 - GetSellerShareTargetResponseData
 - GetSellerShareTargetResponseDataMilestones
 - GetSellerShareTargetResponseDataStats
+- GetSetupStoreResponse
+- GetSetupStoreResponseData
+- GetSetupStoreResponseDataSteps
 - GetShopLimitResponse
 - GetShopLimitResponseData
 - GetShopLimitResponseDataAppSpace
@@ -6243,6 +7230,35 @@ Class | Method | HTTP request | Description
 - GetStockxCatalogResponseData
 - GetStockxCatalogVariantMarketDataResponse
 - GetStockxCatalogVariantMarketDataResponseData
+- GetStoreCreditAccountResponse
+- GetStoreCreditAccountResponseData
+- GetStoreCreditCustomerByHandleResponse
+- GetStoreCreditCustomerByHandleResponseData
+- GetStoreCreditCustomerByHandleResponseDataAccount
+- GetStoreCreditCustomerResponse
+- GetStoreCreditPolicyResponse
+- GetStoreCreditPolicyResponseData
+- GetStoreSettingExportResponse
+- GetStoreSettingExportResponseFamilies
+- GetStoreSettingExportResponseFamiliesCurrency
+- GetStorefrontBrandKitResponse
+- GetStorefrontBrandKitResponseData
+- GetStorefrontBrandKitResponseDataKit
+- GetStorefrontBrandKitResponseDataKitColors
+- GetStorefrontBrandKitResponseDataKitFonts
+- GetStorefrontBrandKitResponseDataKitVoice
+- GetStorefrontConsignmentConsignorResponse
+- GetStorefrontConsignmentConsignorResponseData
+- GetStorefrontConsignmentConsignorResponseDataItems
+- GetStorefrontConsignmentConsignorStatementResponse
+- GetStorefrontConsignmentConsignorStatementResponseData
+- GetStorefrontConsignmentConsignorStatementResponseDataConsignor
+- GetStorefrontConsignmentConsignorStatementResponseDataLines
+- GetStorefrontConsignmentNeedsYouResponse
+- GetStorefrontConsignmentNeedsYouResponseData
+- GetStorefrontConsignmentNeedsYouResponseDataDue
+- GetStorefrontConsignmentSettingResponse
+- GetStorefrontConsignmentSettingResponseData
 - GetStorefrontMerchResponse
 - GetStorefrontMerchResponseData
 - GetStorefrontMerchResponseDataBrands
@@ -6264,15 +7280,27 @@ Class | Method | HTTP request | Description
 - GetStorefrontProfileResponseDataProfileBlocks
 - GetStorefrontProfileResponseDataProfileShelves
 - GetStorefrontRequirementResponse
+- GetStorefrontRequirementResponseData
+- GetStorefrontRequirementResponseDataMissingItem
+- GetStorefrontRequirementResponseDataRequirements
 - GetStorefrontResponse
 - GetStorefrontResponseData
 - GetStorefrontResponseDataSocialLinks
 - GetStorefrontResponseDataTheme
+- GetStorefrontReviewSummaryResponse
+- GetStorefrontReviewSummaryResponseData
+- GetStorefrontReviewSummaryResponseDataSources
+- GetStorefrontReviewSummaryResponseDataSummary
+- GetStorefrontReviewSummaryResponseDataSummarySources
 - GetStorefrontSettingResponse
 - GetStorefrontShippingResponse
 - GetStorefrontShippingResponseData
 - GetStorefrontShippingResponseDataShipFrom
 - GetStorefrontSlugAvailableResponse
+- GetStoryAnalyticResponse
+- GetStoryAnalyticResponseData
+- GetStoryAnalyticResponseDataAttributedSales
+- GetStoryAnalyticResponseDataSlides
 - GetStyleResponse
 - GetTaxSalesTaxResponse
 - GetTaxSalesTaxResponseCrosslyCollectsIn
@@ -6322,6 +7350,14 @@ Class | Method | HTTP request | Description
 - GetTcgPrintResponse
 - GetTcgPrintResponseData
 - GetTcgPrintResponseDataFiles
+- GetTeamAlertRoutingResponse
+- GetTeamAlertRoutingResponseData
+- GetTeamAlertRoutingResponseDataGroups
+- GetTeamAlertRoutingResponseDataGroupsRule
+- GetTeamAlertRoutingResponseDataMembers
+- GetTeamMemberGovernanceResponse
+- GetTeamMemberGovernanceResponseData
+- GetTeamMemberGovernanceResponseDataWorkingHours
 - GetTeamMemberResponse
 - GetTeamMemberResponseData
 - GetTeamMemberResponseDataAddableStores
@@ -6329,6 +7365,11 @@ Class | Method | HTTP request | Description
 - GetTeamResponse
 - GetTeamResponseInvitations
 - GetTeamResponseMembers
+- GetTeamRoleResponse
+- GetTeamRoleResponseData
+- GetTeamSecurityResponse
+- GetTeamSecurityResponseData
+- GetTeamSecurityResponseDataMembers
 - GetToolboxAssetRatingResponse
 - GetToolboxAssetRatingResponseData
 - GetToolboxAssetRatingResponseDataBreakdown
@@ -7160,6 +8201,9 @@ Class | Method | HTTP request | Description
 - GetWeb3WalletHoldingResponseData
 - GetWeb3WalletHoldingResponseDataChains
 - GetWeb3WalletHoldingResponseDataHoldings
+- GetWebhookDeliveryResponse
+- GetWebhookDeliveryResponseRequest
+- GetWebhookDeliveryResponseResponse
 - GetWholesaleCatalogLineSheetResponse
 - GetWholesaleCatalogLineSheetResponseData
 - GetWholesaleCatalogLineSheetResponseDataCatalog
@@ -7447,7 +8491,6 @@ Class | Method | HTTP request | Description
 - GetWorldExperienceNotificationOptInResponseData
 - GetWorldExperienceNotificationReportResponse
 - GetWorldExperienceNotificationReportResponseData
-- GetWorldExperienceNotificationReportResponseDataByReason
 - GetWorldExperienceNotificationReportResponseDataByTemplate
 - GetWorldExperienceOrderedItem
 - GetWorldExperienceOrderedResponse
@@ -7821,13 +8864,25 @@ Class | Method | HTTP request | Description
 - GetWorldWorkMineResponseDataShiftsPlace
 - GetWorldWorkMineResponseDataShiftsShift
 - HrefPlace
+- HubAgentChangeResponse
 - IdName
-- IdName2
 - IdResponse
 - IdStatusResponse
 - InCentsOutCents
+- IntegrationNotionResponse
+- IntegrationNotionResponseData
+- IntegrationNotionResponseDataCounts
+- IntegrationNotionResponseDataDatabases
+- IntegrationNotionResponseDataParentPage
+- IntegrationNotionResponseDataWorkspace
+- IntegrationResponse
+- IntegrationResponse2
+- IntegrationResponse2Data
+- IntegrationResponse3
+- IntegrationResponse3Data
 - InventoryItemIdReason
 - ItemOk
+- KindId
 - KindUrl
 - LabelUrl
 - LabelUrlTrackingCode
@@ -7854,23 +8909,33 @@ Class | Method | HTTP request | Description
 - ListActionLogItemViewSubjectLink
 - ListActionLogItemViewTechnical
 - ListActionLogResponse
+- ListApprovalsItem
+- ListApprovalsResponse
 - ListAppsItem
 - ListAppsItemCapabilities
 - ListAppsResponse
 - ListAuthSessionsItem
 - ListAuthSessionsResponse
 - ListAutomaticDiscountsItem
-- ListAutomaticDiscountsItemAppliesTo
 - ListAutomaticDiscountsItemChannelsItem
 - ListAutomaticDiscountsItemExclusions
 - ListAutomaticDiscountsItemSchedule
 - ListAutomaticDiscountsItemScheduleWindows
 - ListAutomaticDiscountsItemStacking
 - ListAutomaticDiscountsResponse
+- ListAutomationActivityEventsItem
+- ListAutomationActivityEventsResponse
 - ListAutomationRulesItem
 - ListAutomationRulesResponse
 - ListAutomationRunsItem
 - ListAutomationRunsResponse
+- ListAutomationSharingScheduleOptionsItem
+- ListAutomationSharingScheduleOptionsItemActionsItem
+- ListAutomationSharingScheduleOptionsResponse
+- ListAutomationSharingSchedulesItem
+- ListAutomationSharingSchedulesItemConfig
+- ListAutomationSharingSchedulesItemConfigFilters
+- ListAutomationSharingSchedulesResponse
 - ListBillingAppAllowancesItem
 - ListBillingAppAllowancesResponse
 - ListBillingInvoicesItem
@@ -7905,6 +8970,7 @@ Class | Method | HTTP request | Description
 - ListBrandingDropsItemConfigPricing
 - ListBrandingDropsItemConfigPromotion
 - ListBrandingDropsItemConfigPromotionNotify
+- ListBrandingDropsItemConfigRelease
 - ListBrandingDropsItemConfigSchedule
 - ListBrandingDropsItemConfigWhat
 - ListBrandingDropsItemConfigWhatBundle
@@ -7917,6 +8983,7 @@ Class | Method | HTTP request | Description
 - ListBrandingDropsItemConfigWorldAvatarGate
 - ListBrandingDropsItemCounts
 - ListBrandingDropsItemLinkedGroupBuy
+- ListBrandingDropsItemReleases
 - ListBrandingDropsItemRestockListings
 - ListBrandingDropsItemWaves
 - ListBrandingDropsResponse
@@ -7924,6 +8991,8 @@ Class | Method | HTTP request | Description
 - ListBreaksResponse
 - ListBulkBatchesItem
 - ListBulkBatchesResponse
+- ListCalendarItem
+- ListCalendarResponse
 - ListCatalogMatchesItem
 - ListCatalogMatchesItemItem
 - ListCatalogMatchesItemProduct
@@ -7962,6 +9031,7 @@ Class | Method | HTTP request | Description
 - ListChannelAccountsItemExclusions
 - ListChannelAccountsItemPolicy
 - ListChannelAccountsItemRestock
+- ListChannelAccountsItemStockPush
 - ListChannelAccountsResponse
 - ListCompWatchlistRecentItem
 - ListCompWatchlistRecentResponse
@@ -7973,6 +9043,10 @@ Class | Method | HTTP request | Description
 - ListConnectionEmailEmailsResponse
 - ListConnectionEmailItem
 - ListConnectionEmailResponse
+- ListConnectionHealthItem
+- ListConnectionHealthItemForecast
+- ListConnectionHealthItemWorkflows
+- ListConnectionHealthResponse
 - ListConnectionOwnAppsItem
 - ListConnectionOwnAppsItemParams
 - ListConnectionOwnAppsItemSecretParams
@@ -8057,8 +9131,11 @@ Class | Method | HTTP request | Description
 - ListCrmIntegrationsItemSync
 - ListCrmIntegrationsItemSyncSourcesItem
 - ListCrmIntegrationsResponse
+- ListCustomChannelsItem
+- ListCustomChannelsResponse
+- ListCustomFieldsItem
+- ListCustomFieldsResponse
 - ListCustomersItem
-- ListCustomersItemBestRating
 - ListCustomersResponse
 - ListDaoProposalsItem
 - ListDaoProposalsResponse
@@ -8086,6 +9163,8 @@ Class | Method | HTTP request | Description
 - ListDeveloperAppConformanceRunsResponse
 - ListDeveloperAppsItem
 - ListDeveloperAppsResponse
+- ListDeviceActivityItem
+- ListDeviceActivityResponse
 - ListDevicesItem
 - ListDevicesResponse
 - ListDiscountCodeRedemptionsItem
@@ -8102,11 +9181,16 @@ Class | Method | HTTP request | Description
 - ListDiscountCodesItemRulesValue
 - ListDiscountCodesItemUsage
 - ListDiscountCodesResponse
+- ListDiscountGiftCardsItem
+- ListDiscountGiftCardsResponse
 - ListDiscountHoldersItem
 - ListDiscountHoldersItemChannelsItem
 - ListDiscountHoldersItemHolder
 - ListDiscountHoldersItemLimits
 - ListDiscountHoldersResponse
+- ListDiscountSalesItem
+- ListDiscountSalesItemWorkflow
+- ListDiscountSalesResponse
 - ListDropMineItem
 - ListDropMineItemListings
 - ListDropMineItemSeller
@@ -8163,11 +9247,16 @@ Class | Method | HTTP request | Description
 - ListGradingSubmissionsItem
 - ListGradingSubmissionsResponse
 - ListGroupBuysItem
+- ListGroupBuysItemTiers
 - ListGroupBuysResponse
 - ListHomeMineBuildersItem
 - ListHomeMineBuildersResponse
 - ListHomeOfTheWeekItem
 - ListHomeOfTheWeekResponse
+- ListHubAgentChangesItem
+- ListHubAgentChangesItemAgent
+- ListHubAgentChangesItemDiff
+- ListHubAgentChangesResponse
 - ListImportsItem
 - ListImportsItemFilters
 - ListImportsResponse
@@ -8175,15 +9264,42 @@ Class | Method | HTTP request | Description
 - ListInboxResponse
 - ListInsightByPlatformItem
 - ListInsightByPlatformResponse
+- ListIntegrationLinearIssuesItem
+- ListIntegrationLinearIssuesResponse
+- ListIntegrationLinearTeamLabelsItem
+- ListIntegrationLinearTeamLabelsResponse
+- ListIntegrationLinearTeamsItem
+- ListIntegrationLinearTeamsResponse
+- ListIntegrationNotionPagesItem
+- ListIntegrationNotionPagesResponse
+- ListIntegrationQuickbookAccountsItem
+- ListIntegrationQuickbookAccountsResponse
+- ListIntegrationQuickbookDocsItem
+- ListIntegrationQuickbookDocsResponse
+- ListIntegrationQuickbookTaxCodesItem
+- ListIntegrationQuickbookTaxCodesResponse
+- ListIntegrationSentryActionsItem
+- ListIntegrationSentryActionsResponse
+- ListIntegrationSentryLinksItem
+- ListIntegrationSentryLinksResponse
+- ListIntegrationSupabaseProjectsItem
+- ListIntegrationSupabaseProjectsResponse
 - ListInventoryActivityItem
 - ListInventoryActivityResponse
+- ListInventoryAdjustmentsItem
+- ListInventoryAdjustmentsResponse
 - ListInventoryHoldIssuesItem
 - ListInventoryHoldIssuesResponse
 - ListInventoryHoldsItem
 - ListInventoryHoldsResponse
 - ListInventoryItem
 - ListInventoryItemSupplier
+- ListInventoryReorderItem
+- ListInventoryReorderResponse
 - ListInventoryResponse
+- ListInventoryStockCountsItem
+- ListInventoryStockCountsItemApplySummary
+- ListInventoryStockCountsResponse
 - ListInventoryUnitsItem
 - ListInventoryUnitsItemIdentifiers
 - ListInventoryUnitsResponse
@@ -8199,15 +9315,36 @@ Class | Method | HTTP request | Description
 - ListListingAdCampaignsResponse
 - ListListingAdPlatformsItem
 - ListListingAdPlatformsItemPrograms
-- ListListingAdPlatformsItemVerbs
 - ListListingAdPlatformsResponse
 - ListListingAiDetectionsItem
 - ListListingAiDetectionsResponse
+- ListListingChangeSetsItem
+- ListListingChangeSetsItemFieldsItem
+- ListListingChangeSetsItemSample
+- ListListingChangeSetsResponse
 - ListListingCommandsItem
 - ListListingCommandsResponse
+- ListListingDelistOutcomesItem
+- ListListingDelistOutcomesItemOutcomes
+- ListListingDelistOutcomesResponse
 - ListListingDiscrepanciesItem
 - ListListingDiscrepanciesResponse
 - ListListingIdsResponse
+- ListListingIssuesItem
+- ListListingIssuesItemFix
+- ListListingIssuesResponse
+- ListListingProposalsItem
+- ListListingProposalsItemFieldsItem
+- ListListingProposalsResponse
+- ListListingPublishTasksItem
+- ListListingPublishTasksItemFailure
+- ListListingPublishTasksItemSent
+- ListListingPublishTasksResponse
+- ListListingRevisionsItem
+- ListListingRevisionsItemDiff
+- ListListingRevisionsResponse
+- ListListingScheduledItem
+- ListListingScheduledResponse
 - ListListingTagSuggestItem
 - ListListingTagSuggestResponse
 - ListListingTagsItem
@@ -8215,12 +9352,20 @@ Class | Method | HTTP request | Description
 - ListListingsItem
 - ListListingsItemPricing
 - ListListingsItemPricingAvgAsking
+- ListListingsItemPricingByPlatform
 - ListListingsResponse
 - ListLiveShipmentsItem
 - ListLiveShipmentsItemOrders
 - ListLiveShipmentsResponse
+- ListLiveStreamClipsItem
+- ListLiveStreamClipsItemItems
+- ListLiveStreamClipsResponse
+- ListLiveStreamVaultFulfilmentItem
+- ListLiveStreamVaultFulfilmentResponse
 - ListLiveStreamsItem
 - ListLiveStreamsResponse
+- ListLocationsItem
+- ListLocationsResponse
 - ListLookbookCampaignRecipientsItem
 - ListLookbookCampaignRecipientsResponse
 - ListLookbookCampaignsItem
@@ -8257,9 +9402,37 @@ Class | Method | HTTP request | Description
 - ListMarketProductsResponse
 - ListMarketVariantTiersItem
 - ListMarketVariantTiersResponse
+- ListMarketingCampaignSendsItem
+- ListMarketingCampaignSendsResponse
+- ListMarketingCampaignsItem
+- ListMarketingCampaignsItemAudience
+- ListMarketingCampaignsItemBlocksItem
+- ListMarketingCampaignsItemCounts
+- ListMarketingCampaignsResponse
+- ListMarketingFlowsItem
+- ListMarketingFlowsItemAutoCode
+- ListMarketingFlowsResponse
+- ListMarketingSegmentsItem
+- ListMarketingSegmentsItemRules
+- ListMarketingSegmentsItemRulesConditions
+- ListMarketingSegmentsResponse
+- ListMarketingSubscribersItem
+- ListMarketingSubscribersResponse
+- ListMarketplaceAdCampaignCandidatesItem
+- ListMarketplaceAdCampaignCandidatesResponse
+- ListMarketplaceAdCampaignListingsItem
+- ListMarketplaceAdCampaignListingsResponse
+- ListMarketplaceAdRulesItem
+- ListMarketplaceAdRulesItemFilters
+- ListMarketplaceAdRulesItemLastRunSummary
+- ListMarketplaceAdRulesResponse
+- ListMarketplaceAdsItem
+- ListMarketplaceAdsResponse
 - ListMeTemplatesItem
 - ListMeTemplatesResponse
 - ListMileageItem
+- ListMileagePlacesItem
+- ListMileagePlacesResponse
 - ListMileageResponse
 - ListMobilePushTokensItem
 - ListMobilePushTokensResponse
@@ -8271,6 +9444,16 @@ Class | Method | HTTP request | Description
 - ListNetworkPoolLogResponse
 - ListNotificationIntegrationsItem
 - ListNotificationIntegrationsResponse
+- ListOfferRuleActivityItem
+- ListOfferRuleActivityResponse
+- ListOfferRulesItem
+- ListOfferRulesItemConfig
+- ListOfferRulesItemConfigBands
+- ListOfferRulesResponse
+- ListOrderCancelRequestsItem
+- ListOrderCancelRequestsItemRefund
+- ListOrderCancelRequestsItemResponse
+- ListOrderCancelRequestsResponse
 - ListOrderPickupReadyItem
 - ListOrderPickupReadyItemOrders
 - ListOrderPickupReadyResponse
@@ -8281,6 +9464,9 @@ Class | Method | HTTP request | Description
 - ListOrderRefundsResponse
 - ListOrderScanFormsItem
 - ListOrderScanFormsResponse
+- ListOrderShipGroupsItem
+- ListOrderShipGroupsItemOrders
+- ListOrderShipGroupsResponse
 - ListOrderUnitsItem
 - ListOrderUnitsResponse
 - ListOrdersItem
@@ -8348,6 +9534,12 @@ Class | Method | HTTP request | Description
 - ListProfileStatsItemPerPlatform
 - ListProfileStatsItemSeries
 - ListProfileStatsResponse
+- ListPromoRulesItem
+- ListPromoRulesItemConditions
+- ListPromoRulesItemConditionsEligible
+- ListPromoRulesItemReward
+- ListPromoRulesItemRewardTiers
+- ListPromoRulesResponse
 - ListReferenceCountriesItem
 - ListReferenceCountriesResponse
 - ListReferenceMetrosItem
@@ -8365,6 +9557,8 @@ Class | Method | HTTP request | Description
 - ListRepricingAssignmentsItemScope
 - ListRepricingAssignmentsItemScopeOneOf2Filters
 - ListRepricingAssignmentsResponse
+- ListRestockOrdersItem
+- ListRestockOrdersResponse
 - ListRestockPromptsItem
 - ListRestockPromptsResponse
 - ListReturnsItem
@@ -8456,12 +9650,23 @@ Class | Method | HTTP request | Description
 - ListStallMineResponse
 - ListStockxCatalogVariantsItem
 - ListStockxCatalogVariantsResponse
+- ListStoreCreditItem
+- ListStoreCreditResponse
+- ListStorefrontConsignmentConsignorsItem
+- ListStorefrontConsignmentConsignorsResponse
+- ListStorefrontConsignmentIntakesItem
+- ListStorefrontConsignmentIntakesResponse
 - ListStorefrontHighlightsItem
 - ListStorefrontHighlightsItemItems
 - ListStorefrontHighlightsItemItemsListing
 - ListStorefrontHighlightsItemItemsMediaTransform
 - ListStorefrontHighlightsResponse
+- ListStorefrontReviewsItem
+- ListStorefrontReviewsItemReply
+- ListStorefrontReviewsResponse
 - ListStorefrontSectionsItem
+- ListStorefrontSitePostsItem
+- ListStorefrontSitePostsResponse
 - ListStorefrontSiteVersionsItem
 - ListStorefrontSiteVersionsResponse
 - ListStorefrontStoryArchiveItem
@@ -8473,6 +9678,8 @@ Class | Method | HTTP request | Description
 - ListStoriesItem
 - ListStoriesItemOverlaysItem
 - ListStoriesResponse
+- ListStoryAutoItem
+- ListStoryAutoResponse
 - ListStreetDropsItem
 - ListStreetDropsResponse
 - ListStreetEventsItem
@@ -8511,6 +9718,8 @@ Class | Method | HTTP request | Description
 - ListTeamInvitesResponse
 - ListTeamMembersItem
 - ListTeamMembersResponse
+- ListTeamRolesItem
+- ListTeamRolesResponse
 - ListTeamStoresItem
 - ListTeamStoresResponse
 - ListToolboxAssetsItem
@@ -8622,6 +9831,8 @@ Class | Method | HTTP request | Description
 - ListVaultMarketGradingResponse
 - ListVaultMarketHallLendersItem
 - ListVaultMarketHallLendersResponse
+- ListVaultMarketHoldingSellSourcesItem
+- ListVaultMarketHoldingSellSourcesResponse
 - ListVaultMarketHoldingsItem
 - ListVaultMarketHoldingsItemActions
 - ListVaultMarketHoldingsItemDeposit
@@ -9006,7 +10217,6 @@ Class | Method | HTTP request | Description
 - ListWorkflowRunsItem
 - ListWorkflowRunsResponse
 - ListWorkflowSaleActiveItem
-- ListWorkflowSaleActiveItemWorkflow
 - ListWorkflowSaleActiveResponse
 - ListWorkflowTemplatesItem
 - ListWorkflowTemplatesItemSetup
@@ -9285,18 +10495,31 @@ Class | Method | HTTP request | Description
 - ListWorldVenuesItemTaken
 - ListWorldVenuesResponse
 - ListingIdPriceCents
+- ListingProposalResponse
+- ListingProposalResponseData
+- ListingProposalResponseDataCounts
+- ListingProposalResponseDataFieldsItem
+- ListingProposalResponseDataItems
 - ListingsValueCents
+- LiveDestinationResponse
+- LiveDestinationResponseData
 - LiveStreamResponse
+- LocationResponse
 - LookbookCampaignResponse
 - LowCentsHighCents
 - LoyaltyAirdropResponse
 - MainSub
 - MakerTaker
+- MarketingCampaignResponse
+- MarketingSegmentResponse
+- MarketingSubscriberResponse
+- MarketplaceAdRuleResponse
 - MinMax
 - MinQtyPercentBps
 - MinQtyPriceCents
 - NameObject
 - NameObject2
+- NameObject3
 - NameSlug
 - NameSlug2
 - NoteRequest
@@ -9305,7 +10528,6 @@ Class | Method | HTTP request | Description
 - OpenClose2
 - OrderHashResponse
 - OrderIdError
-- OrderIdReasonRequest
 - PageUrlImageUrl
 - Pagination
 - PassportDraftResponse
@@ -9318,10 +10540,15 @@ Class | Method | HTTP request | Description
 - PathMessage
 - PathText
 - PenaltyRepStrikesToBlock
+- PromoRuleResponse
 - ReasonRequest
 - ReasonRequest2
 - RentalResponse
 - RentalResponseData
+- SalesCentsTransactions
+- SearchInventoryUnitsItem
+- SearchInventoryUnitsItemIdentifiers
+- SearchInventoryUnitsResponse
 - SeriesIdWeightBps
 - ShareImageResponse
 - ShareImageResponseData
@@ -9353,6 +10580,7 @@ Class | Method | HTTP request | Description
 - StorefrontResponse2DataDraft
 - StorefrontResponse2DataDraftTemplates
 - StorefrontResponse2DataDraftTheme
+- StorefrontResponse2DataDraftTracking
 - StorefrontResponse2DataPublished
 - StorefrontResponse3
 - StorefrontResponse3Data
@@ -9371,9 +10599,15 @@ Class | Method | HTTP request | Description
 - StorefrontResponse3DataDraftThemeFonts
 - StorefrontResponse3DataDraftThemeProductCard
 - StorefrontResponse3DataDraftThemeRadius
+- StorefrontResponse3DataDraftTracking
+- StorefrontResponse3DataDraftTrackingConsentCopy
 - StorefrontResponse3DataPublished
 - StorefrontResponse4
 - StorefrontSectionResponse
+- StorefrontSitePostResponse
+- StorefrontSitePostResponseData
+- StorefrontSitePostResponseDataDraft
+- StorefrontSitePostResponseDataPublished
 - SubjectIdRequest
 - SuccessResponse
 - SummaryIncomplete
@@ -9395,11 +10629,16 @@ Class | Method | HTTP request | Description
 - TermsVersionResponse
 - TextChatFilter
 - TitleDescription
+- TitleDescription2
 - TokenObject
 - ToolboxAssetResponse
 - TxV0Object
 - TypeId2
 - UnitsCents
+- UpdateAccountNotificationPreference2Request
+- UpdateAccountNotificationPreference2RequestDigest
+- UpdateAccountNotificationPreference2RequestInheritItem
+- UpdateAccountNotificationPreference2RequestQuietHours
 - UpdateAccountNotificationPreferenceRequest
 - UpdateAccountNotificationPreferenceRequestChanges
 - UpdateAdOffsiteRequest
@@ -9414,6 +10653,14 @@ Class | Method | HTTP request | Description
 - UpdateAiRoutingRequestChain
 - UpdateAiRoutingResponse
 - UpdateAiRoutingResponseRouting
+- UpdateAnalyticBenchmarkSharingRequest
+- UpdateAnalyticExperimentRequest
+- UpdateAutomationGuardrailRequest
+- UpdateAutomationSharingScheduleRequest
+- UpdateBillingUsagePolicyRequest
+- UpdateBook1099kRequest
+- UpdateBookExpenseRequest
+- UpdateBookTaxProfileRequest
 - UpdateBrandDropListingRequest
 - UpdateBrandDropRequest
 - UpdateBrandingBrandSellerRequest
@@ -9429,6 +10676,7 @@ Class | Method | HTTP request | Description
 - UpdateBulkBatchRequestOptions
 - UpdateBulkBatchRequestOptionsPriceRule
 - UpdateBulkBatchRequestOptionsPricingRule
+- UpdateChannelAccountDefaultRequest
 - UpdateChannelAccountHistoryImportRequest
 - UpdateChannelAccountHistoryImportResponse
 - UpdateChannelAccountHistoryImportResponseBackfill
@@ -9448,6 +10696,7 @@ Class | Method | HTTP request | Description
 - UpdateCosmPegResponseData
 - UpdateCreatorItemWearableRequest
 - UpdateCrmIntegrationRequest
+- UpdateCustomerFlagRequest
 - UpdateCustomerNoteRequest
 - UpdateDesignToolResponse
 - UpdateDesignToolResponseData
@@ -9461,6 +10710,7 @@ Class | Method | HTTP request | Description
 - UpdateDeveloperAppProfileResponseData
 - UpdateDeveloperAppProfileResponseDataDecision
 - UpdateDeveloperAppProfileResponseDataDecisionChangedItem
+- UpdateDeveloperAppRequest
 - UpdateDeveloperAppResponse
 - UpdateDeveloperAppResponseData
 - UpdateDeveloperAppResponseDataReReviewItem
@@ -9469,6 +10719,12 @@ Class | Method | HTTP request | Description
 - UpdateDeveloperAppStoreResponseData
 - UpdateDeviceRequest
 - UpdateDeviceResponse
+- UpdateDeviceSettingRequest
+- UpdateDeviceSettingResponse
+- UpdateDiscordAlertRequest
+- UpdateDiscordAlertRequestMutedItem
+- UpdateDiscordAlertResponse
+- UpdateDiscordAlertResponseData
 - UpdateDiscountCodeRequest
 - UpdateEmailProviderRequest
 - UpdateEmailProviderResponse
@@ -9492,7 +10748,6 @@ Class | Method | HTTP request | Description
 - UpdateFundingMemberResponse
 - UpdateGradingSettingRequest
 - UpdateGroupBuyRequest
-- UpdateGroupBuyResponse
 - UpdateHotspotItem
 - UpdateHotspotRequest
 - UpdateHotspotRequestSpots
@@ -9502,22 +10757,59 @@ Class | Method | HTTP request | Description
 - UpdateInboxConversationRequest
 - UpdateInboxConversationResponse
 - UpdateInboxConversationResponseConversation
+- UpdateInboxSettingRequest
+- UpdateInboxSettingRequestAutoAssignRules
+- UpdateIntegrationLinearRequest
+- UpdateIntegrationLinearRequestEvents
+- UpdateIntegrationLinearResponse
+- UpdateIntegrationLinearResponseConnection
+- UpdateIntegrationNotionPageRequest
+- UpdateIntegrationNotionSettingRequest
+- UpdateIntegrationQuickbookSettingRequest
+- UpdateIntegrationQuickbookSettingRequestAccounts
+- UpdateIntegrationSlackRequest
+- UpdateIntegrationSlackResponse
+- UpdateIntegrationSupabaseProjectRequest
+- UpdateInventoryKitRequest
+- UpdateInventoryKitRequestComponents
+- UpdateInventoryKitResponse
+- UpdateInventoryKitResponseData
+- UpdateInventoryKitResponseDataKit
 - UpdateInventoryRequest
 - UpdateListingAdCampaignRequest
 - UpdateListingAdListingRateRequest
 - UpdateListingAdListingRateResponse
+- UpdateListingCsvPresetResponse
+- UpdateListingCsvPresetResponseData
+- UpdateListingCustomChannelResponse
+- UpdateListingCustomChannelResponseData
+- UpdateListingCustomChannelResponseDataSale
 - UpdateListingCustomRequest
 - UpdateListingCustomResponse
 - UpdateListingCustomResponseData
+- UpdateListingDefaultResponse
+- UpdateListingDefaultResponseData
+- UpdateListingDefaultResponseDataAi
 - UpdateListingPlatformListingRequest
 - UpdateListingPlatformListingResponse
 - UpdateListingPlatformListingResponseData
+- UpdateListingRequest
+- UpdateListingRequestOverridesValueValue
+- UpdateListingRequestOverridesValueValueAnyOf3
+- UpdateListingRequestPolicies
 - UpdateListingResponse
 - UpdateListingResponseJobs
+- UpdateLiveDestinationRequest
+- UpdateLiveSettingRequest
+- UpdateLiveSettingRequestGiveaway
+- UpdateLiveStreamDestinationRequest
 - UpdateLiveStreamLineupItem
 - UpdateLiveStreamLineupRequest
 - UpdateLiveStreamLineupResponse
+- UpdateLiveStreamPromoteRequest
+- UpdateLiveStreamPromoteSettingRequest
 - UpdateLiveStreamRequest
+- UpdateLocationRequest
 - UpdateLookbookDesignRequest
 - UpdateLookbookDesignResponse
 - UpdateLoyaltyClubRequest
@@ -9526,11 +10818,15 @@ Class | Method | HTTP request | Description
 - UpdateLoyaltyProgramResponseData
 - UpdateLoyaltyRewardByRewardIdResponse
 - UpdateLoyaltyRewardRequest
-- UpdateMagicAutoSettingRequest
+- UpdateMarketingFlowResponse
+- UpdateMarketplaceAdRuleRequest
 - UpdateMeRequest
+- UpdateMileagePlaceRequest
 - UpdateMileageRequest
+- UpdateMileageResponse
 - UpdateNetworkPoolRequest
 - UpdateNotificationIntegrationRequest
+- UpdateOfferRuleRequest
 - UpdateOrderAssigneeByIdResponse
 - UpdateOrderAssigneeResponse
 - UpdateOrderAssigneeResponseAssignments
@@ -9552,6 +10848,8 @@ Class | Method | HTTP request | Description
 - UpdatePolicyPresetApplicationRequestApplications
 - UpdatePolicyPresetApplicationResponse
 - UpdatePolicyPresetRequest
+- UpdatePriceRuleByIdRequest
+- UpdatePriceRuleRequest
 - UpdatePricingSettingRequest
 - UpdatePrintMailCredentialRequest
 - UpdateProductFeedItemRequest
@@ -9571,6 +10869,7 @@ Class | Method | HTTP request | Description
 - UpdateRentalSettingRequest
 - UpdateRepricingAssignmentRequest
 - UpdateRepricingAssignmentRequestScope
+- UpdateRestockOrderRequest
 - UpdateReturnRequest
 - UpdateSavedViewRequest
 - UpdateShowroom2Request
@@ -9630,15 +10929,23 @@ Class | Method | HTTP request | Description
 - UpdateSponsoredAdBoostRequest
 - UpdateSponsoredAdBoostResponse
 - UpdateSponsoredAdBoostResponseData
+- UpdateSponsoredAdCampaignRequest
+- UpdateSponsoredAdCampaignRequestPlacementsItem
+- UpdateSponsoredAdCampaignRequestTargetDevicesItem
 - UpdateStallBookingRequest
 - UpdateStallBookingRequestAwning
 - UpdateStallBookingRequestBooth
+- UpdateStorefrontByIdRequest
+- UpdateStorefrontConsignmentConsignorRequest
+- UpdateStorefrontConsignmentSettingRequest
 - UpdateStorefrontHighlightRequest
 - UpdateStorefrontProfileResponse
 - UpdateStorefrontProfileResponseData
 - UpdateStorefrontProfileResponseDataProfile
 - UpdateStorefrontRequest
 - UpdateStorefrontRequestTheme
+- UpdateStorefrontReviewRequest
+- UpdateStorefrontReviewResponse
 - UpdateStorefrontSectionRequest
 - UpdateStorefrontSettingResponse
 - UpdateStorefrontSettingResponseData
@@ -9661,8 +10968,18 @@ Class | Method | HTTP request | Description
 - UpdateStorefrontShippingRequestShippingPolicyPackageInfo
 - UpdateStorefrontTradeSiteDraftRequest
 - UpdateStorefrontTradeSiteGatingRequest
+- UpdateStoryAutoResponse
+- UpdateTeamAlertRoutingRequest
+- UpdateTeamAlertRoutingRequestChannels
+- UpdateTeamAlertRoutingResponse
+- UpdateTeamAlertRoutingResponseData
+- UpdateTeamAlertRoutingResponseDataGroups
+- UpdateTeamMemberGovernanceRequest
+- UpdateTeamMemberGovernanceRequestWorkingHours
 - UpdateTeamMemberStoreRequest
 - UpdateTeamRequest
+- UpdateTeamRoleRequest
+- UpdateTeamSecurityRequest
 - UpdateToolboxAssetRatingMineRequest
 - UpdateToolboxAssetRatingMineResponse
 - UpdateToolboxAssetRequest
@@ -9943,7 +11260,7 @@ vendor/bin/phpunit
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
 - API version: `1.0.0`
-    - Package version: `0.3.1`
+    - Package version: `0.4.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`
 
 ## Where things are

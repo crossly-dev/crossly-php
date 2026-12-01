@@ -1284,7 +1284,7 @@ Name | Type | Description  | Notes
 ## `deleteWholesaleBuyerTerm()`
 
 ```php
-deleteWholesaleBuyerTerm($buyer_user_id): \Crossly\Model\Group\UpdateGroupBuyResponse
+deleteWholesaleBuyerTerm($buyer_user_id): \Crossly\Model\Live\DeleteLiveClipResponse
 ```
 
 Switch a buyer's account terms off. Invoices already issued are unaffected.
@@ -1324,7 +1324,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Group\UpdateGroupBuyResponse**
+**\Crossly\Model\Live\DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1341,7 +1341,7 @@ Name | Type | Description  | Notes
 ## `deleteWholesaleCatalog()`
 
 ```php
-deleteWholesaleCatalog($id): \Crossly\Model\Group\UpdateGroupBuyResponse
+deleteWholesaleCatalog($id): \Crossly\Model\Live\DeleteLiveClipResponse
 ```
 
 Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
@@ -1381,7 +1381,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Group\UpdateGroupBuyResponse**
+**\Crossly\Model\Live\DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1457,7 +1457,7 @@ Name | Type | Description  | Notes
 ## `deleteWholesaleCatalogItem()`
 
 ```php
-deleteWholesaleCatalogItem($id, $platform_listing_id): \Crossly\Model\Group\UpdateGroupBuyResponse
+deleteWholesaleCatalogItem($id, $platform_listing_id): \Crossly\Model\Live\DeleteLiveClipResponse
 ```
 
 Take an item out of a catalog. The listing itself is untouched.
@@ -1499,7 +1499,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Group\UpdateGroupBuyResponse**
+**\Crossly\Model\Live\DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1516,7 +1516,7 @@ Name | Type | Description  | Notes
 ## `deleteWholesaleGroup()`
 
 ```php
-deleteWholesaleGroup($id): \Crossly\Model\Group\UpdateGroupBuyResponse
+deleteWholesaleGroup($id): \Crossly\Model\Live\DeleteLiveClipResponse
 ```
 
 Delete a customer group. Its members keep any other group or account rate.
@@ -1556,7 +1556,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Group\UpdateGroupBuyResponse**
+**\Crossly\Model\Live\DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1573,7 +1573,7 @@ Name | Type | Description  | Notes
 ## `deleteWholesaleGroupMember()`
 
 ```php
-deleteWholesaleGroupMember($id, $buyer_user_id): \Crossly\Model\Group\UpdateGroupBuyResponse
+deleteWholesaleGroupMember($id, $buyer_user_id): \Crossly\Model\Live\DeleteLiveClipResponse
 ```
 
 Take a buyer out of a group.
@@ -1615,7 +1615,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Group\UpdateGroupBuyResponse**
+**\Crossly\Model\Live\DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -2984,7 +2984,7 @@ Name | Type | Description  | Notes
 ## `updateWholesaleCatalogItemByPlatformListingId()`
 
 ```php
-updateWholesaleCatalogItemByPlatformListingId($id, $platform_listing_id, $update_wholesale_catalog_item_by_platform_listing_id_request): \Crossly\Model\Group\UpdateGroupBuyResponse
+updateWholesaleCatalogItemByPlatformListingId($id, $platform_listing_id, $update_wholesale_catalog_item_by_platform_listing_id_request): \Crossly\Model\Live\DeleteLiveClipResponse
 ```
 
 Change one item's trade price and its own trade terms in this catalog (MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids). null clears = inherit from the catalog.
@@ -3028,7 +3028,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Group\UpdateGroupBuyResponse**
+**\Crossly\Model\Live\DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -3045,7 +3045,7 @@ Name | Type | Description  | Notes
 ## `updateWholesaleCatalogItemOrder()`
 
 ```php
-updateWholesaleCatalogItemOrder($id, $update_live_stream_lineup_request): \Crossly\Model\Wholesale\ListWholesaleCatalogItemsResponse
+updateWholesaleCatalogItemOrder($id, $create_sponsored_ad_boost_remove_request): \Crossly\Model\Wholesale\ListWholesaleCatalogItemsResponse
 ```
 
 Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
@@ -3068,10 +3068,10 @@ $apiInstance = new Crossly\Api\WholesaleApi(
     $config
 );
 $id = 'id_example'; // string
-$update_live_stream_lineup_request = new \Crossly\Model\Live\UpdateLiveStreamLineupRequest(); // \Crossly\Model\Live\UpdateLiveStreamLineupRequest
+$create_sponsored_ad_boost_remove_request = new \Crossly\Model\Sponsored\CreateSponsoredAdBoostRemoveRequest(); // \Crossly\Model\Sponsored\CreateSponsoredAdBoostRemoveRequest
 
 try {
-    $result = $apiInstance->updateWholesaleCatalogItemOrder($id, $update_live_stream_lineup_request);
+    $result = $apiInstance->updateWholesaleCatalogItemOrder($id, $create_sponsored_ad_boost_remove_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WholesaleApi->updateWholesaleCatalogItemOrder: ', $e->getMessage(), PHP_EOL;
@@ -3083,7 +3083,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
- **update_live_stream_lineup_request** | **\Crossly\Model\Live\UpdateLiveStreamLineupRequest**|  | [optional]
+ **create_sponsored_ad_boost_remove_request** | **\Crossly\Model\Sponsored\CreateSponsoredAdBoostRemoveRequest**|  | [optional]
 
 ### Return type
 

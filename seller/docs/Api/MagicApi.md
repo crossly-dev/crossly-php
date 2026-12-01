@@ -592,7 +592,7 @@ This endpoint does not need any parameter.
 ## `updateMagicAutoSetting()`
 
 ```php
-updateMagicAutoSetting($update_magic_auto_setting_request): \Crossly\Model\Magic\GetMagicAutoSettingResponse
+updateMagicAutoSetting($get_magic_auto_setting_response): \Crossly\Model\Magic\GetMagicAutoSettingResponse
 ```
 
 Set the Magic List automated-matching mode (off | auto | review_all).
@@ -614,10 +614,10 @@ $apiInstance = new Crossly\Api\MagicApi(
     new GuzzleHttp\Client(),
     $config
 );
-$update_magic_auto_setting_request = new \Crossly\Model\Magic\UpdateMagicAutoSettingRequest(); // \Crossly\Model\Magic\UpdateMagicAutoSettingRequest
+$get_magic_auto_setting_response = new \Crossly\Model\Magic\GetMagicAutoSettingResponse(); // \Crossly\Model\Magic\GetMagicAutoSettingResponse
 
 try {
-    $result = $apiInstance->updateMagicAutoSetting($update_magic_auto_setting_request);
+    $result = $apiInstance->updateMagicAutoSetting($get_magic_auto_setting_response);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling MagicApi->updateMagicAutoSetting: ', $e->getMessage(), PHP_EOL;
@@ -628,7 +628,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **update_magic_auto_setting_request** | **\Crossly\Model\Magic\UpdateMagicAutoSettingRequest**|  |
+ **get_magic_auto_setting_response** | **\Crossly\Model\Magic\GetMagicAutoSettingResponse**|  |
 
 ### Return type
 

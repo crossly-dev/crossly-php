@@ -1,7 +1,7 @@
 {
-  "version": "0.3.1",
+  "version": "0.4.0",
   "specs": {
-    "seller": "2f82b76a9bf942184e99eef92777bc0c7024dd29f92ccbd351ab5f2de5338606",
-    "buyer": "db3c48c10810c3535dc1b5e25f13449834c5f3a3d343fba89cad2d7b9370fd7a"
+    "seller": "ca77de1c04fcdb3e393658fb91f77598dd6b6fe047257ca686c34c94df5bf516",
+    "buyer": "95de6ad46e45bbd2e79771c7811026f24237a9bafd6516e9f2eebfd3a9982a88"
   }
 }

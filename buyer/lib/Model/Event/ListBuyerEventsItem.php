@@ -209,8 +209,8 @@ class ListBuyerEventsItem implements ModelInterface, ArrayAccess, \JsonSerializa
     }
 
     const PHASE_LIVE = 'live';
-    const PHASE_ENDED = 'ended';
     const PHASE_UPCOMING = 'upcoming';
+    const PHASE_ENDED = 'ended';
 
     /**
      * Gets allowable values of the enum
@@ -221,8 +221,8 @@ class ListBuyerEventsItem implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         return [
             self::PHASE_LIVE,
-            self::PHASE_ENDED,
             self::PHASE_UPCOMING,
+            self::PHASE_ENDED,
         ];
     }
 

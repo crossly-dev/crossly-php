@@ -66,8 +66,8 @@ class CreateBuyerCatalogListingVideoRequestResponseData implements ModelInterfac
         'video_url' => 'string',
         'platform_listing_id' => 'string',
         'note' => 'string',
-        'buyer_user_id' => 'string',
         'seller_user_id' => 'string',
+        'buyer_user_id' => 'string',
         'answered_at' => '\DateTime',
         'seller_note' => 'string'
     ];
@@ -86,8 +86,8 @@ class CreateBuyerCatalogListingVideoRequestResponseData implements ModelInterfac
         'video_url' => null,
         'platform_listing_id' => null,
         'note' => null,
-        'buyer_user_id' => null,
         'seller_user_id' => null,
+        'buyer_user_id' => null,
         'answered_at' => 'date-time',
         'seller_note' => null
     ];
@@ -125,8 +125,8 @@ class CreateBuyerCatalogListingVideoRequestResponseData implements ModelInterfac
         'video_url' => 'videoUrl',
         'platform_listing_id' => 'platformListingId',
         'note' => 'note',
-        'buyer_user_id' => 'buyerUserId',
         'seller_user_id' => 'sellerUserId',
+        'buyer_user_id' => 'buyerUserId',
         'answered_at' => 'answeredAt',
         'seller_note' => 'sellerNote'
     ];
@@ -143,8 +143,8 @@ class CreateBuyerCatalogListingVideoRequestResponseData implements ModelInterfac
         'video_url' => 'setVideoUrl',
         'platform_listing_id' => 'setPlatformListingId',
         'note' => 'setNote',
-        'buyer_user_id' => 'setBuyerUserId',
         'seller_user_id' => 'setSellerUserId',
+        'buyer_user_id' => 'setBuyerUserId',
         'answered_at' => 'setAnsweredAt',
         'seller_note' => 'setSellerNote'
     ];
@@ -161,8 +161,8 @@ class CreateBuyerCatalogListingVideoRequestResponseData implements ModelInterfac
         'video_url' => 'getVideoUrl',
         'platform_listing_id' => 'getPlatformListingId',
         'note' => 'getNote',
-        'buyer_user_id' => 'getBuyerUserId',
         'seller_user_id' => 'getSellerUserId',
+        'buyer_user_id' => 'getBuyerUserId',
         'answered_at' => 'getAnsweredAt',
         'seller_note' => 'getSellerNote'
     ];
@@ -230,8 +230,8 @@ class CreateBuyerCatalogListingVideoRequestResponseData implements ModelInterfac
         $this->container['video_url'] = $data['video_url'] ?? null;
         $this->container['platform_listing_id'] = $data['platform_listing_id'] ?? null;
         $this->container['note'] = $data['note'] ?? null;
-        $this->container['buyer_user_id'] = $data['buyer_user_id'] ?? null;
         $this->container['seller_user_id'] = $data['seller_user_id'] ?? null;
+        $this->container['buyer_user_id'] = $data['buyer_user_id'] ?? null;
         $this->container['answered_at'] = $data['answered_at'] ?? null;
         $this->container['seller_note'] = $data['seller_note'] ?? null;
     }
@@ -257,11 +257,11 @@ class CreateBuyerCatalogListingVideoRequestResponseData implements ModelInterfac
         if ($this->container['platform_listing_id'] === null) {
             $invalidProperties[] = "'platform_listing_id' can't be null";
         }
-        if ($this->container['buyer_user_id'] === null) {
-            $invalidProperties[] = "'buyer_user_id' can't be null";
-        }
         if ($this->container['seller_user_id'] === null) {
             $invalidProperties[] = "'seller_user_id' can't be null";
+        }
+        if ($this->container['buyer_user_id'] === null) {
+            $invalidProperties[] = "'buyer_user_id' can't be null";
         }
         return $invalidProperties;
     }
@@ -423,30 +423,6 @@ class CreateBuyerCatalogListingVideoRequestResponseData implements ModelInterfac
     }
 
     /**
-     * Gets buyer_user_id
-     *
-     * @return string
-     */
-    public function getBuyerUserId()
-    {
-        return $this->container['buyer_user_id'];
-    }
-
-    /**
-     * Sets buyer_user_id
-     *
-     * @param string $buyer_user_id buyer_user_id
-     *
-     * @return self
-     */
-    public function setBuyerUserId($buyer_user_id)
-    {
-        $this->container['buyer_user_id'] = $buyer_user_id;
-
-        return $this;
-    }
-
-    /**
      * Gets seller_user_id
      *
      * @return string
@@ -466,6 +442,30 @@ class CreateBuyerCatalogListingVideoRequestResponseData implements ModelInterfac
     public function setSellerUserId($seller_user_id)
     {
         $this->container['seller_user_id'] = $seller_user_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets buyer_user_id
+     *
+     * @return string
+     */
+    public function getBuyerUserId()
+    {
+        return $this->container['buyer_user_id'];
+    }
+
+    /**
+     * Sets buyer_user_id
+     *
+     * @param string $buyer_user_id buyer_user_id
+     *
+     * @return self
+     */
+    public function setBuyerUserId($buyer_user_id)
+    {
+        $this->container['buyer_user_id'] = $buyer_user_id;
 
         return $this;
     }

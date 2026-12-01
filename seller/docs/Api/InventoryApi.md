@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**createCatalogMatchConfirm()**](InventoryApi.md#createCatalogMatchConfirm) | **POST** /v1/catalog-matches/{id}/confirm | Confirm a catalog-match suggestion: links the item to the catalog product (sets its market_sku_id), so sold comps and market pricing apply to it.
 [**createCatalogMatchDismiss()**](InventoryApi.md#createCatalogMatchDismiss) | **POST** /v1/catalog-matches/{id}/dismiss | Dismiss a catalog-match suggestion. That product is never suggested for this item again.
 [**createInventory()**](InventoryApi.md#createInventory) | **POST** /v1/inventory | Create a new inventory item.
+[**createInventoryAdjust()**](InventoryApi.md#createInventoryAdjust) | **POST** /v1/inventory/{id}/adjust | Adjust stock with a reason.
 [**createInventoryBulkArchive()**](InventoryApi.md#createInventoryBulkArchive) | **POST** /v1/inventory/bulk-archive | Bulk archive inventory items (soft).
 [**createInventoryBulkDelete()**](InventoryApi.md#createInventoryBulkDelete) | **POST** /v1/inventory/bulk-delete | Bulk delete inventory items (delinks listings).
 [**createInventoryBulkLabel()**](InventoryApi.md#createInventoryBulkLabel) | **POST** /v1/inventory/bulk-labels | Bulk add/remove labels on inventory items.
@@ -16,10 +17,17 @@ Method | HTTP request | Description
 [**createInventoryCsvExport()**](InventoryApi.md#createInventoryCsvExport) | **POST** /v1/inventory/csv/export | Export inventory as CSV. Round-trips back through csv/import.
 [**createInventoryCsvImport()**](InventoryApi.md#createInventoryCsvImport) | **POST** /v1/inventory/csv/import | Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
 [**createInventoryHoldRelease()**](InventoryApi.md#createInventoryHoldRelease) | **POST** /v1/inventory/holds/{holdId}/release | Release an inventory hold.
+[**createInventoryLabelPrint()**](InventoryApi.md#createInventoryLabelPrint) | **POST** /v1/inventory/labels/print | Print inventory labels: SKU / QR labels for items, or bin labels for locations.
 [**createInventoryLabelRename()**](InventoryApi.md#createInventoryLabelRename) | **POST** /v1/inventory/labels/rename | Rename a label across every inventory item.
 [**createInventoryMerge()**](InventoryApi.md#createInventoryMerge) | **POST** /v1/inventory/merge | Merge inventory items that are the same physical item into one (stock is not summed).
+[**createInventoryMove()**](InventoryApi.md#createInventoryMove) | **POST** /v1/inventory/move | Move inventory items to a location.
+[**createInventoryStockCountApply()**](InventoryApi.md#createInventoryStockCountApply) | **POST** /v1/inventory/stock-counts/{id}/apply | Apply a stock count as a recount.
 [**createInventoryUnitIdentifier()**](InventoryApi.md#createInventoryUnitIdentifier) | **POST** /v1/inventory/{id}/units/identifiers | Record a serial, IMEI, or licence key against an inventory item.
-[**createInventoryUnitLookup()**](InventoryApi.md#createInventoryUnitLookup) | **POST** /v1/inventory/units/lookup | Find a unit by identifier.
+[**createInventoryUnitLookup()**](InventoryApi.md#createInventoryUnitLookup) | **POST** /v1/inventory/units/lookup | Find a unit by identifier, or by any scanned code.
+[**createLocation()**](InventoryApi.md#createLocation) | **POST** /v1/locations | Create an inventory location.
+[**createRestockOrder()**](InventoryApi.md#createRestockOrder) | **POST** /v1/restock-orders | Create a restock purchase order.
+[**createRestockOrderPayWithFunding()**](InventoryApi.md#createRestockOrderPayWithFunding) | **POST** /v1/restock-orders/{id}/pay-with-funding | Pay a restock purchase order with Crossly Funding.
+[**createRestockOrderReceive()**](InventoryApi.md#createRestockOrderReceive) | **POST** /v1/restock-orders/{id}/receive | Receive units of a restock purchase order into stock.
 [**createSpatialPropertyDeedLease()**](InventoryApi.md#createSpatialPropertyDeedLease) | **POST** /v1/spatial/property/deeds/{id}/lease | Offer your plot for lease.
 [**createSpatialPropertyDeedList()**](InventoryApi.md#createSpatialPropertyDeedList) | **POST** /v1/spatial/property/deeds/{id}/list | List your plot for resale.
 [**createSpatialPropertyDeedMaintenance()**](InventoryApi.md#createSpatialPropertyDeedMaintenance) | **POST** /v1/spatial/property/deeds/{id}/maintenance | Pay a plot&#39;s maintenance forward.
@@ -35,6 +43,8 @@ Method | HTTP request | Description
 [**createSpatialStreetRequest()**](InventoryApi.md#createSpatialStreetRequest) | **POST** /v1/spatial/streets/requests | Ask to found a street.
 [**createSpatialStreetRequestFound()**](InventoryApi.md#createSpatialStreetRequestFound) | **POST** /v1/spatial/streets/requests/{id}/found | Found an approved street, in CBX.
 [**deleteInventory()**](InventoryApi.md#deleteInventory) | **DELETE** /v1/inventory/{id} | Soft-archive an inventory item.
+[**deleteLocation()**](InventoryApi.md#deleteLocation) | **DELETE** /v1/locations/{id} | Archive an inventory location.
+[**deleteRestockOrder()**](InventoryApi.md#deleteRestockOrder) | **DELETE** /v1/restock-orders/{id} | Delete a draft restock purchase order.
 [**deleteSpatialStreetPlot()**](InventoryApi.md#deleteSpatialStreetPlot) | **DELETE** /v1/spatial/streets/{slug}/plot | Take your shop off a street.
 [**getGameEventSummary()**](InventoryApi.md#getGameEventSummary) | **GET** /v1/games/events/{eventId}/summary | The results of one of your metaverse events (a Branding event of type scavenger_hunt or pack_break): for a hunt -- status, place, coins and clues, players, finishers, winners (place, masked name, when) and the rewards paid or failed per kind; for a pack break -- status, whether it is live on the stage, spots, spots sold and hits revealed. 404 for an event that is not a World event of yours.
 [**getGameHuntBuild()**](InventoryApi.md#getGameHuntBuild) | **GET** /v1/games/hunts/{id}/build | One of your scavenger hunts as the in-world builder sees it: place, rules (days, time limit, hints, winners, ordered), rewards, the build document (coins and clue signs with positions), what still blocks publishing, and buildLink -- the Worlds app link that opens the builder. Read-only: coins are placed in the World.
@@ -45,15 +55,22 @@ Method | HTTP request | Description
 [**getInventoryAging()**](InventoryApi.md#getInventoryAging) | **GET** /v1/inventory/aging | Unsold stock by days since first listed (unlisted, 0-7, 7-30, 30-90, 90+), each bucket with items, units, known cost (items without a cost counted separately) and listed value.
 [**getInventoryCatalogMatch()**](InventoryApi.md#getInventoryCatalogMatch) | **GET** /v1/inventory/{id}/catalog-matches | One inventory item&#39;s catalog binding (if confirmed) and its pending match suggestions.
 [**getInventoryFacet()**](InventoryApi.md#getInventoryFacet) | **GET** /v1/inventory/facets | Distinct brands + categories across this user&#39;s inventory.
+[**getInventoryKit()**](InventoryApi.md#getInventoryKit) | **GET** /v1/inventory/{id}/kit | Get an inventory kit&#39;s contents.
 [**getInventoryLabel()**](InventoryApi.md#getInventoryLabel) | **GET** /v1/inventory/labels | List every distinct label across this user&#39;s inventory.
+[**getInventoryLabelPrintSetting()**](InventoryApi.md#getInventoryLabelPrintSetting) | **GET** /v1/inventory/labels/print-settings | The store&#39;s default label template and fields, and every template.
 [**getInventoryLabelStat()**](InventoryApi.md#getInventoryLabelStat) | **GET** /v1/inventory/labels/stats | List distinct labels with usage counts + colors.
 [**getInventorySellThrough()**](InventoryApi.md#getInventorySellThrough) | **GET** /v1/inventory/sell-through | Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
 [**getInventorySkuExist()**](InventoryApi.md#getInventorySkuExist) | **GET** /v1/inventory/sku-exists | Check whether a SKU is already in use on this user&#39;s inventory.
+[**getInventoryStale()**](InventoryApi.md#getInventoryStale) | **GET** /v1/inventory/stale | Stale listings: active listings live at least &#x60;days&#x60; (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+[**getInventoryStockCount()**](InventoryApi.md#getInventoryStockCount) | **GET** /v1/inventory/stock-counts/{id} | Get a stock count with its lines.
+[**getInventoryStockCountVariance()**](InventoryApi.md#getInventoryStockCountVariance) | **GET** /v1/inventory/stock-counts/{id}/variance | Get what a stock count found against the books.
 [**getInventoryValueHistory()**](InventoryApi.md#getInventoryValueHistory) | **GET** /v1/inventory/value-history | Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
+[**getLocationContent()**](InventoryApi.md#getLocationContent) | **GET** /v1/locations/{id}/contents | Get what is stored in one inventory location.
 [**getMainStage()**](InventoryApi.md#getMainStage) | **GET** /v1/main-stage | The Crossly World Main Stage right now: the live show (title, kind, host lineup), the stream on its big screen while a lineup host is on air, how many people are there (it holds 64 per copy and opens copies as it fills) and what is on next.
 [**getPetMine()**](InventoryApi.md#getPetMine) | **GET** /v1/pets/mine | Your Crossly World pets: every kind (cat, dog, slab bot) with whether you own it, when it was earned and the ways to earn it (a quest or a reputation level -- pets are never sold), plus the pet walking beside you and the one greeting visitors at your shop door.
 [**getReputation()**](InventoryApi.md#getReputation) | **GET** /v1/reputation/{profile} | Somebody&#39;s public reputation levels by their storefront handle: the level on each track and their nameplate badge. 404 for an unknown handle.
 [**getReputationMine()**](InventoryApi.md#getReputationMine) | **GET** /v1/reputation/mine | Your Crossly World reputation: four tracks (trader, collector, seller, host) with points, level, what each level has unlocked and the next unlock, and how the points were earned (recency-weighted; a lost dispute or a failed authentication costs points). Earned from real activity only; nothing buys a level.
+[**getRestockOrder()**](InventoryApi.md#getRestockOrder) | **GET** /v1/restock-orders/{id} | Get a restock purchase order with its lines and receipts.
 [**getSpatialAddress()**](InventoryApi.md#getSpatialAddress) | **GET** /v1/spatial/address/{street}/{number} | The shop at an address.
 [**getSpatialAuctionPublic()**](InventoryApi.md#getSpatialAuctionPublic) | **GET** /v1/spatial/auction/public/{slug} | A shared saleroom, opened by its public share handle.
 [**getSpatialAuctionRoom()**](InventoryApi.md#getSpatialAuctionRoom) | **GET** /v1/spatial/auction/rooms/{sceneId} | What the rostrum says in this room, right now.
@@ -82,13 +99,18 @@ Method | HTTP request | Description
 [**listHomeOfTheWeek()**](InventoryApi.md#listHomeOfTheWeek) | **GET** /v1/homes/of-the-week | Home of the week: open homes by how many different people signed their guestbook in the last 7 days, most first.
 [**listInventory()**](InventoryApi.md#listInventory) | **GET** /v1/inventory | List inventory items.
 [**listInventoryActivity()**](InventoryApi.md#listInventoryActivity) | **GET** /v1/inventory/{id}/activity | Activity log for an inventory item (created/sold/edited/etc.).
+[**listInventoryAdjustments()**](InventoryApi.md#listInventoryAdjustments) | **GET** /v1/inventory/adjustments | List stock adjustments (the adjustments ledger).
 [**listInventoryHoldIssues()**](InventoryApi.md#listInventoryHoldIssues) | **GET** /v1/inventory/holds/issues | List the stock problems the holds ledger finds.
 [**listInventoryHolds()**](InventoryApi.md#listInventoryHolds) | **GET** /v1/inventory/{id}/holds | List the holds on an inventory item.
 [**listInventoryIds()**](InventoryApi.md#listInventoryIds) | **GET** /v1/inventory/ids | Filter inventory → return matching id list.
+[**listInventoryReorder()**](InventoryApi.md#listInventoryReorder) | **GET** /v1/inventory/reorder | List items due a restock (at or below their reorder point).
+[**listInventoryStockCounts()**](InventoryApi.md#listInventoryStockCounts) | **GET** /v1/inventory/stock-counts | List stock counts.
 [**listInventoryUnits()**](InventoryApi.md#listInventoryUnits) | **GET** /v1/inventory/{id}/units | List the individually identified units of an inventory item.
 [**listJobAppraisals()**](InventoryApi.md#listJobAppraisals) | **GET** /v1/jobs/appraisals | Open price checks appraisers can answer (Collector level 3+ holding 3+ pieces in the category), newest first, optionally one market category. Each has its bounty; meta.payOn says whether bounties are paid yet.
 [**listJobShifts()**](InventoryApi.md#listJobShifts) | **GET** /v1/jobs/shifts | Open shifts on the Crossly World Jobs board, soonest first: shop staff shifts in boutiques and grading-desk helper shifts, each with its window, place and pay. meta.payOn says whether Crossly is paying jobs yet.
+[**listLocations()**](InventoryApi.md#listLocations) | **GET** /v1/locations | List the store&#39;s inventory locations (warehouses, zones, shelves, bins).
 [**listMainStageEvents()**](InventoryApi.md#listMainStageEvents) | **GET** /v1/main-stage/events | Live and upcoming Main Stage events, soonest first: brand launches, creator meetups, talks, live sales and festival shows, each with its window and host lineup.
+[**listRestockOrders()**](InventoryApi.md#listRestockOrders) | **GET** /v1/restock-orders | List restock purchase orders.
 [**listSpatialAuctionRoomLots()**](InventoryApi.md#listSpatialAuctionRoomLots) | **GET** /v1/spatial/auction/rooms/{sceneId}/lots | The catalogue: every lot in the session this room is hosting.
 [**listSpatialAuctionRooms()**](InventoryApi.md#listSpatialAuctionRooms) | **GET** /v1/spatial/auction/rooms | Rooms of yours that are hosting an auction.
 [**listSpatialDeedListings()**](InventoryApi.md#listSpatialDeedListings) | **GET** /v1/spatial/deeds/listings | Plots for resale.
@@ -107,9 +129,14 @@ Method | HTTP request | Description
 [**listWorldBlocks()**](InventoryApi.md#listWorldBlocks) | **GET** /v1/world/blocks | The people you blocked in Crossly World, as you saw them (label, never the account behind a pseudonym), oldest first. Blocks are made in a room, on the person.
 [**listWorldItemSearch()**](InventoryApi.md#listWorldItemSearch) | **GET** /v1/world/items/search | Find an item on a shelf anywhere in Crossly World: what public rooms have for sale now, by title or catalogue name (q, 2+ characters). Each hit names the room (roomSlug) and the item (itemId); /c/&lt;roomSlug&gt;?item&#x3D;&lt;itemId&gt; opens it there.
 [**listWorldRoomWants()**](InventoryApi.md#listWorldRoomWants) | **GET** /v1/world/rooms/{sceneId}/wants | Items your room shows but does not sell that visitors said they would buy (\&quot;I&#39;d buy this\&quot;), most wanted first: itemId and how many people.
+[**searchInventoryUnits()**](InventoryApi.md#searchInventoryUnits) | **GET** /v1/inventory/units | Search the identified units of your store (serials, IMEIs) across every item.
 [**updateInventory()**](InventoryApi.md#updateInventory) | **PATCH** /v1/inventory/{id} | Update an inventory item (partial).
 [**updateInventoryAssignee()**](InventoryApi.md#updateInventoryAssignee) | **PATCH** /v1/inventory/assignee | Assign many inventory items to a teammate, round robin across several, or unassign them (null).
 [**updateInventoryAssigneeById()**](InventoryApi.md#updateInventoryAssigneeById) | **PATCH** /v1/inventory/{id}/assignee | Assign one inventory item to a teammate, or unassign it (null).
+[**updateInventoryKit()**](InventoryApi.md#updateInventoryKit) | **PUT** /v1/inventory/{id}/kit | Set an inventory kit&#39;s contents.
+[**updateInventoryLabelPrintSetting()**](InventoryApi.md#updateInventoryLabelPrintSetting) | **PUT** /v1/inventory/labels/print-settings | Set the store&#39;s default label template and fields.
+[**updateLocation()**](InventoryApi.md#updateLocation) | **PATCH** /v1/locations/{id} | Change an inventory location.
+[**updateRestockOrder()**](InventoryApi.md#updateRestockOrder) | **PATCH** /v1/restock-orders/{id} | Update a restock purchase order, send it or close it.
 [**updateSpatialEmployeeConfig()**](InventoryApi.md#updateSpatialEmployeeConfig) | **PUT** /v1/spatial/employee/config | Create or replace the shop employee in one of your rooms.
 [**updateSpatialShopStaffWage()**](InventoryApi.md#updateSpatialShopStaffWage) | **PUT** /v1/spatial/shop/staff/{grantId}/wage | Set a staff member&#39;s weekly wage.
 
@@ -285,10 +312,71 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `createInventoryAdjust()`
+
+```php
+createInventoryAdjust($id, $create_inventory_adjust_request): \Crossly\Model\Inventory\CreateInventoryAdjustResponse
+```
+
+Adjust stock with a reason.
+
+Send `delta` (signed) or `setTo`, and a `reason`: received, recount, damaged, lost, found, written_off, returned, transfer or correction. `note` is kept on the ledger row. `unitIds` (damaged / lost / written_off only) marks those identified units written off; with no delta it removes one per unit. Returns the ledger row (`adjustment`), the new counters and, when the marketplaces were updated, `cascade`. 400 `stock_adjustment_direction` when the reason runs the other way, `stock_adjustment_insufficient` when removing more than is available, `stock_adjustment_noop` for no change, `stock_adjustment_units_invalid` for units that are not on the shelf for this item.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$create_inventory_adjust_request = new \Crossly\Model\Inventory\CreateInventoryAdjustRequest(); // \Crossly\Model\Inventory\CreateInventoryAdjustRequest
+
+try {
+    $result = $apiInstance->createInventoryAdjust($id, $create_inventory_adjust_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->createInventoryAdjust: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **create_inventory_adjust_request** | **\Crossly\Model\Inventory\CreateInventoryAdjustRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Inventory\CreateInventoryAdjustResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `createInventoryBulkArchive()`
 
 ```php
-createInventoryBulkArchive($create_listing_by_id_request): \Crossly\Model\Inventory\CreateInventoryBulkArchiveResponse
+createInventoryBulkArchive($create_sale_bulk_delete_request): \Crossly\Model\Inventory\CreateInventoryBulkArchiveResponse
 ```
 
 Bulk archive inventory items (soft).
@@ -310,10 +398,10 @@ $apiInstance = new Crossly\Api\InventoryApi(
     new GuzzleHttp\Client(),
     $config
 );
-$create_listing_by_id_request = new \Crossly\Model\Listing\CreateListingByIdRequest(); // \Crossly\Model\Listing\CreateListingByIdRequest
+$create_sale_bulk_delete_request = new \Crossly\Model\Common\CreateSaleBulkDeleteRequest(); // \Crossly\Model\Common\CreateSaleBulkDeleteRequest
 
 try {
-    $result = $apiInstance->createInventoryBulkArchive($create_listing_by_id_request);
+    $result = $apiInstance->createInventoryBulkArchive($create_sale_bulk_delete_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->createInventoryBulkArchive: ', $e->getMessage(), PHP_EOL;
@@ -324,7 +412,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **create_listing_by_id_request** | **\Crossly\Model\Listing\CreateListingByIdRequest**|  |
+ **create_sale_bulk_delete_request** | **\Crossly\Model\Common\CreateSaleBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -402,7 +490,7 @@ Name | Type | Description  | Notes
 ## `createInventoryBulkLabel()`
 
 ```php
-createInventoryBulkLabel($create_inventory_bulk_label_request): \Crossly\Model\Listing\CreateListingBulkUpdateResponse
+createInventoryBulkLabel($create_inventory_bulk_label_request): \Crossly\Model\Inventory\CreateInventoryBulkLabelResponse
 ```
 
 Bulk add/remove labels on inventory items.
@@ -442,7 +530,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Listing\CreateListingBulkUpdateResponse**
+**\Crossly\Model\Inventory\CreateInventoryBulkLabelResponse**
 
 ### Authorization
 
@@ -515,7 +603,7 @@ This endpoint does not need any parameter.
 ## `createInventoryBulkRestore()`
 
 ```php
-createInventoryBulkRestore($create_listing_by_id_request): \Crossly\Model\Inventory\CreateInventoryBulkRestoreResponse
+createInventoryBulkRestore($create_sale_bulk_delete_request): \Crossly\Model\Inventory\CreateInventoryBulkRestoreResponse
 ```
 
 Restore archived inventory items (status returns to active, or sold_out when no stock).
@@ -537,10 +625,10 @@ $apiInstance = new Crossly\Api\InventoryApi(
     new GuzzleHttp\Client(),
     $config
 );
-$create_listing_by_id_request = new \Crossly\Model\Listing\CreateListingByIdRequest(); // \Crossly\Model\Listing\CreateListingByIdRequest
+$create_sale_bulk_delete_request = new \Crossly\Model\Common\CreateSaleBulkDeleteRequest(); // \Crossly\Model\Common\CreateSaleBulkDeleteRequest
 
 try {
-    $result = $apiInstance->createInventoryBulkRestore($create_listing_by_id_request);
+    $result = $apiInstance->createInventoryBulkRestore($create_sale_bulk_delete_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->createInventoryBulkRestore: ', $e->getMessage(), PHP_EOL;
@@ -551,7 +639,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **create_listing_by_id_request** | **\Crossly\Model\Listing\CreateListingByIdRequest**|  |
+ **create_sale_bulk_delete_request** | **\Crossly\Model\Common\CreateSaleBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -678,7 +766,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
-- **Accept**: `application/json`
+- **Accept**: `text/csv`, `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
@@ -788,6 +876,65 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Inventory\CreateInventoryHoldReleaseResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createInventoryLabelPrint()`
+
+```php
+createInventoryLabelPrint($create_inventory_label_print_request): \Crossly\Model\Inventory\CreateInventoryLabelPrintResponse
+```
+
+Print inventory labels: SKU / QR labels for items, or bin labels for locations.
+
+Send `itemIds` OR `locationIds` (up to 500), optionally `template`, `fields` and `copies` (1-10); a missing template or field list is the store's default. Every label carries a QR of the item's (or location's) Crossly page, and a Code 128 barcode of its SKU (location code) where the template has one. Sent to your print station (the Crossly desktop app includes one) when it is online and prints the size: `{ mode: \"agent\", jobId, pdfUrl }`; otherwise, or with `pdfOnly`, `{ mode: \"pdf\", url, reason }`, a signed PDF link valid 10 minutes. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`. 404 when an id is not yours.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_inventory_label_print_request = new \Crossly\Model\Inventory\CreateInventoryLabelPrintRequest(); // \Crossly\Model\Inventory\CreateInventoryLabelPrintRequest
+
+try {
+    $result = $apiInstance->createInventoryLabelPrint($create_inventory_label_print_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->createInventoryLabelPrint: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inventory_label_print_request** | **\Crossly\Model\Inventory\CreateInventoryLabelPrintRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Inventory\CreateInventoryLabelPrintResponse**
 
 ### Authorization
 
@@ -915,6 +1062,126 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `createInventoryMove()`
+
+```php
+createInventoryMove($create_inventory_move_request): \Crossly\Model\Inventory\CreateInventoryMoveResponse
+```
+
+Move inventory items to a location.
+
+Sets each item's location and its storage bin to the location's code; identified units that sat with the item move too. `unitIds` places single units (copies kept in another bin). `locationId: null` clears the location. Ids that are not yours come back in `skipped`. At most 500 of each.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_inventory_move_request = new \Crossly\Model\Inventory\CreateInventoryMoveRequest(); // \Crossly\Model\Inventory\CreateInventoryMoveRequest
+
+try {
+    $result = $apiInstance->createInventoryMove($create_inventory_move_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->createInventoryMove: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_inventory_move_request** | **\Crossly\Model\Inventory\CreateInventoryMoveRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Inventory\CreateInventoryMoveResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createInventoryStockCountApply()`
+
+```php
+createInventoryStockCountApply($id, $create_inventory_stock_count_apply_request): \Crossly\Model\Inventory\CreateInventoryStockCountApplyResponse
+```
+
+Apply a stock count as a recount.
+
+Moves each counted item by counted minus expected and closes the count (`applied`). `summary` says how many items moved, units added and removed, and units marked lost. 404 for a count that is not yours; 409 `stock_count_closed` for one already applied or cancelled.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$create_inventory_stock_count_apply_request = new \Crossly\Model\Inventory\CreateInventoryStockCountApplyRequest(); // \Crossly\Model\Inventory\CreateInventoryStockCountApplyRequest
+
+try {
+    $result = $apiInstance->createInventoryStockCountApply($id, $create_inventory_stock_count_apply_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->createInventoryStockCountApply: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **create_inventory_stock_count_apply_request** | **\Crossly\Model\Inventory\CreateInventoryStockCountApplyRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Inventory\CreateInventoryStockCountApplyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `createInventoryUnitIdentifier()`
 
 ```php
@@ -982,9 +1249,9 @@ Name | Type | Description  | Notes
 createInventoryUnitLookup($create_inventory_unit_lookup_request): \Crossly\Model\Inventory\CreateInventoryUnitLookupResponse
 ```
 
-Find a unit by identifier.
+Find a unit by identifier, or by any scanned code.
 
-\"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock.
+\"Have I ever seen this serial?\" — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller's stock. Send { namespace, value } for one namespace, or { code } with whatever a scanner read: a product passport code or passport URL, else an identifier in any namespace; the code form answers with the unit's status, order, serial and passport code.
 
 ### Example
 
@@ -1022,6 +1289,246 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Inventory\CreateInventoryUnitLookupResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createLocation()`
+
+```php
+createLocation($create_location_request): \Crossly\Model\Common\LocationResponse
+```
+
+Create an inventory location.
+
+`code` is what is printed on the shelf (A-3), unique among its live siblings (409 `location_code_taken`). `parentId` nests it (null = a root); `kind` defaults to one level below its parent (warehouse › zone › shelf › bin). `capacity` = units it holds at most. Trees nest at most 6 deep.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_location_request = new \Crossly\Model\Location\CreateLocationRequest(); // \Crossly\Model\Location\CreateLocationRequest
+
+try {
+    $result = $apiInstance->createLocation($create_location_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->createLocation: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_location_request** | **\Crossly\Model\Location\CreateLocationRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Common\LocationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createRestockOrder()`
+
+```php
+createRestockOrder($create_restock_order_request): \Crossly\Model\Restock\CreateRestockOrderResponse
+```
+
+Create a restock purchase order.
+
+A supplier, `lines` (each an existing `inventoryItemId` or a `newItem` { title, sku }, with `qty` and `unitCostCents`), optional `shippingCents` (split over the lines by value into the landed cost), `reference`, `expectedAt` and `note`. `status: ordered` creates it already sent; default `draft`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_restock_order_request = new \Crossly\Model\Restock\CreateRestockOrderRequest(); // \Crossly\Model\Restock\CreateRestockOrderRequest
+
+try {
+    $result = $apiInstance->createRestockOrder($create_restock_order_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->createRestockOrder: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_restock_order_request** | **\Crossly\Model\Restock\CreateRestockOrderRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Restock\CreateRestockOrderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createRestockOrderPayWithFunding()`
+
+```php
+createRestockOrderPayWithFunding($id, $create_restock_order_pay_with_funding_request): \Crossly\Model\Restock\CreateRestockOrderPayWithFundingResponse
+```
+
+Pay a restock purchase order with Crossly Funding.
+
+Draws the order total on the Crossly Funding line at `acceptedAprBps` (the APR from POST /v1/funding/draws/quote; a rate that moved is a 409). A supplier with a Crossly account is paid through the spend controls as an approved supplier (the draw may wait for approval: see `draw.stage`); any other supplier needs `invoiceRef` or `invoiceUrl`. One draw per order (409 `restock_order_already_paid`).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$create_restock_order_pay_with_funding_request = new \Crossly\Model\Restock\CreateRestockOrderPayWithFundingRequest(); // \Crossly\Model\Restock\CreateRestockOrderPayWithFundingRequest
+
+try {
+    $result = $apiInstance->createRestockOrderPayWithFunding($id, $create_restock_order_pay_with_funding_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->createRestockOrderPayWithFunding: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **create_restock_order_pay_with_funding_request** | **\Crossly\Model\Restock\CreateRestockOrderPayWithFundingRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Restock\CreateRestockOrderPayWithFundingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createRestockOrderReceive()`
+
+```php
+createRestockOrderReceive($id, $create_restock_order_receive_request): \Crossly\Model\Restock\CreateRestockOrderReceiveResponse
+```
+
+Receive units of a restock purchase order into stock.
+
+`lines: [{ lineId, qty }]`, never more than a line still has due (400 `restock_order_receive_invalid`). Units come into Available, a new-item line creates its item, each item's cost moves to the weighted average with the landed unit cost, and the receipt posts to Books as an Inventory purchases expense (`booksPosted`). The order is `received` once nothing is due.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$create_restock_order_receive_request = new \Crossly\Model\Restock\CreateRestockOrderReceiveRequest(); // \Crossly\Model\Restock\CreateRestockOrderReceiveRequest
+
+try {
+    $result = $apiInstance->createRestockOrderReceive($id, $create_restock_order_receive_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->createRestockOrderReceive: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **create_restock_order_receive_request** | **\Crossly\Model\Restock\CreateRestockOrderReceiveRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Restock\CreateRestockOrderReceiveResponse**
 
 ### Authorization
 
@@ -1917,6 +2424,124 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `deleteLocation()`
+
+```php
+deleteLocation($id): \Crossly\Model\Common\LocationResponse
+```
+
+Archive an inventory location.
+
+Hides it from pickers; its history stays. 409 `location_not_empty` while items, units or live child locations are in it: move them first.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->deleteLocation($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->deleteLocation: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Common\LocationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `deleteRestockOrder()`
+
+```php
+deleteRestockOrder($id): \Crossly\Model\World\DeleteWorldOutfitResponse
+```
+
+Delete a draft restock purchase order.
+
+A sent order is closed instead (409 `restock_order_locked`).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->deleteRestockOrder($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->deleteRestockOrder: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\World\DeleteWorldOutfitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `deleteSpatialStreetPlot()`
 
 ```php
@@ -2477,6 +3102,65 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `getInventoryKit()`
+
+```php
+getInventoryKit($id): \Crossly\Model\Inventory\GetInventoryKitResponse
+```
+
+Get an inventory kit's contents.
+
+A kit is an inventory item made of other items (a card lot, a gift set, a multi-pack). `isKit` says whether this item is one; `components` lists each item with its `qty` per kit, its `available` stock, the `kitsPossible` it alone allows and whether it is the `limiting` one. `available` is the number of complete kits the components make: what every marketplace the kit is listed on advertises. A plain item returns `isKit: false` and no components. 404 when the item is not yours.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->getInventoryKit($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->getInventoryKit: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Inventory\GetInventoryKitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `getInventoryLabel()`
 
 ```php
@@ -2518,6 +3202,62 @@ This endpoint does not need any parameter.
 ### Return type
 
 **\Crossly\Model\Inventory\GetInventoryLabelResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getInventoryLabelPrintSetting()`
+
+```php
+getInventoryLabelPrintSetting(): \Crossly\Model\Inventory\GetInventoryLabelPrintSettingResponse
+```
+
+The store's default label template and fields, and every template.
+
+What Print labels starts with when a print names no template or fields. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->getInventoryLabelPrintSetting();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->getInventoryLabelPrintSetting: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Inventory\GetInventoryLabelPrintSettingResponse**
 
 ### Authorization
 
@@ -2701,6 +3441,185 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `getInventoryStale()`
+
+```php
+getInventoryStale($days, $page, $page_size): \Crossly\Model\Inventory\GetInventoryStaleResponse
+```
+
+Stale listings: active listings live at least `days` (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$days = 3.4; // float
+$page = 3.4; // float
+$page_size = 3.4; // float
+
+try {
+    $result = $apiInstance->getInventoryStale($days, $page, $page_size);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->getInventoryStale: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **days** | **float**|  | [optional]
+ **page** | **float**|  | [optional]
+ **page_size** | **float**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Inventory\GetInventoryStaleResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getInventoryStockCount()`
+
+```php
+getInventoryStockCount($id): \Crossly\Model\Inventory\GetInventoryStockCountResponse
+```
+
+Get a stock count with its lines.
+
+One line per item (`unitId` null) with `expectedQty` (units the books expected in the scope when the count opened) and `countedQty`, plus one line per identified unit (`unitId` set, expected 1). `unexpected` lines were scanned here but are outside the scope: reported, never applied.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->getInventoryStockCount($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->getInventoryStockCount: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Inventory\GetInventoryStockCountResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getInventoryStockCountVariance()`
+
+```php
+getInventoryStockCountVariance($id): \Crossly\Model\Inventory\GetInventoryStockCountVarianceResponse
+```
+
+Get what a stock count found against the books.
+
+Item lines worst first with `variance` (counted minus expected) and `kind`: missing, short, over, unexpected, uncounted or match; `missingUnits` lists identified units expected and not scanned; `totals` sums them. Applying the count moves each item by its variance.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->getInventoryStockCountVariance($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->getInventoryStockCountVariance: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Inventory\GetInventoryStockCountVarianceResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `getInventoryValueHistory()`
 
 ```php
@@ -2745,6 +3664,65 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Inventory\GetInventoryValueHistoryResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getLocationContent()`
+
+```php
+getLocationContent($id): \Crossly\Model\Location\GetLocationContentResponse
+```
+
+Get what is stored in one inventory location.
+
+The location, its `path` of codes from the root, its live `children`, the `items` whose location it is (with `quantity` and how many of their identified units sit elsewhere), the identified `units` placed there whose item lives elsewhere, and `fill` (used of capacity, null without a capacity). 404 for a location that is not yours.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->getLocationContent($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->getLocationContent: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Location\GetLocationContentResponse**
 
 ### Authorization
 
@@ -2964,6 +3942,65 @@ This endpoint does not need any parameter.
 ### Return type
 
 **\Crossly\Model\Reputation\GetReputationMineResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getRestockOrder()`
+
+```php
+getRestockOrder($id): \Crossly\Model\Restock\GetRestockOrderResponse
+```
+
+Get a restock purchase order with its lines and receipts.
+
+Each line is an existing item (`inventoryItemId`) or a new one (`newItem`, created on its first receipt), with `qty`, `unitCostCents`, `receivedQty`, its share of the shipping and `landedUnitCostCents`, the cost each unit is received at. `receipts` lists what came in, newest first.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->getRestockOrder($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->getRestockOrder: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Restock\GetRestockOrderResponse**
 
 ### Authorization
 
@@ -4458,7 +5495,7 @@ This endpoint does not need any parameter.
 ## `listInventory()`
 
 ```php
-listInventory($page, $limit, $search, $status, $kind, $platforms, $platform_mode, $assignee, $sku, $updated_since): \Crossly\Model\Inventory\ListInventoryResponse
+listInventory($page, $limit, $search, $status, $kind, $platforms, $platform_mode, $kits, $assignee, $sku, $updated_since): \Crossly\Model\Inventory\ListInventoryResponse
 ```
 
 List inventory items.
@@ -4487,12 +5524,13 @@ $status = 'status_example'; // string
 $kind = 'kind_example'; // string | Physical goods or Web3 assets (NFTs). Omit for both.
 $platforms = 'platforms_example'; // string | Comma-separated marketplaces, e.g. \"ebay,vinted\". Items live (an active listing) on any of them.
 $platform_mode = 'platform_mode_example'; // string | \"not_listed\" inverts `platforms`: items live on none of them. Default \"listed\".
+$kits = 'kits_example'; // string | \"true\" = only kits (items made of other items), \"false\" = only plain items. Omit for both.
 $assignee = 'assignee_example'; // string | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
 $sku = 'sku_example'; // string | Exact SKU match: look up the row a supplier product maps to.
 $updated_since = new \DateTime("2013-10-20T19:20:30+01:00"); // \DateTime | Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.
 
 try {
-    $result = $apiInstance->listInventory($page, $limit, $search, $status, $kind, $platforms, $platform_mode, $assignee, $sku, $updated_since);
+    $result = $apiInstance->listInventory($page, $limit, $search, $status, $kind, $platforms, $platform_mode, $kits, $assignee, $sku, $updated_since);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->listInventory: ', $e->getMessage(), PHP_EOL;
@@ -4510,6 +5548,7 @@ Name | Type | Description  | Notes
  **kind** | **string**| Physical goods or Web3 assets (NFTs). Omit for both. | [optional]
  **platforms** | **string**| Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them. | [optional]
  **platform_mode** | **string**| \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;. | [optional]
+ **kits** | **string**| \&quot;true\&quot; &#x3D; only kits (items made of other items), \&quot;false\&quot; &#x3D; only plain items. Omit for both. | [optional]
  **assignee** | **string**| Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional]
  **sku** | **string**| Exact SKU match: look up the row a supplier product maps to. | [optional]
  **updated_since** | **\DateTime**| Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. | [optional]
@@ -4576,6 +5615,75 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Inventory\ListInventoryActivityResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `listInventoryAdjustments()`
+
+```php
+listInventoryAdjustments($reason, $from, $to, $item_id, $limit, $before): \Crossly\Model\Inventory\ListInventoryAdjustmentsResponse
+```
+
+List stock adjustments (the adjustments ledger).
+
+Every stock move newest first: `delta` with `quantityBefore` / `quantityAfter`, `reason` (received, recount, damaged, lost, found, written_off, returned, sold, reserved, released, transfer, correction; null when the move predates reasons and none can be derived), `note`, `actorUserId` and `writeOffCents` (lost / written off at cost, the amount Books posts). Filter with `reason`, `from` / `to` (UTC days, YYYY-MM-DD, inclusive) and `itemId`. Pages by keyset: pass `meta.nextBefore` as `before`; absent on the last page.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$reason = 'reason_example'; // string
+$from = 'from_example'; // string
+$to = 'to_example'; // string
+$item_id = 'item_id_example'; // string
+$limit = 3.4; // float
+$before = 'before_example'; // string
+
+try {
+    $result = $apiInstance->listInventoryAdjustments($reason, $from, $to, $item_id, $limit, $before);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->listInventoryAdjustments: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **reason** | **string**|  | [optional]
+ **from** | **string**|  | [optional]
+ **to** | **string**|  | [optional]
+ **item_id** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **before** | **string**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Inventory\ListInventoryAdjustmentsResponse**
 
 ### Authorization
 
@@ -4673,7 +5781,7 @@ $apiInstance = new Crossly\Api\InventoryApi(
     $config
 );
 $id = 'id_example'; // string
-$history = 'history_example'; // string
+$history = True; // bool
 
 try {
     $result = $apiInstance->listInventoryHolds($id, $history);
@@ -4688,7 +5796,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **string**|  |
- **history** | **string**|  | [optional]
+ **history** | **bool**|  | [optional]
 
 ### Return type
 
@@ -4709,7 +5817,7 @@ Name | Type | Description  | Notes
 ## `listInventoryIds()`
 
 ```php
-listInventoryIds(): \Crossly\Model\Listing\ListListingIdsResponse
+listInventoryIds($status, $search, $category, $platform, $labels, $kind, $assignee): \Crossly\Model\Listing\ListListingIdsResponse
 ```
 
 Filter inventory → return matching id list.
@@ -4731,9 +5839,16 @@ $apiInstance = new Crossly\Api\InventoryApi(
     new GuzzleHttp\Client(),
     $config
 );
+$status = 'status_example'; // string | Exact inventory status (e.g. active, archived).
+$search = 'search_example'; // string | Matches the title or brand (case-insensitive substring).
+$category = 'category_example'; // string | Top-level category of a listing the item is on (category.main).
+$platform = 'platform_example'; // string | Only items with a platform listing on this platform.
+$labels = 'labels_example'; // string | Comma-separated labels; an item needs at least one of them.
+$kind = 'kind_example'; // string | 'physical' or 'web3' (NFTs). Omit, or any other value, for both.
+$assignee = 'assignee_example'; // string | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
 
 try {
-    $result = $apiInstance->listInventoryIds();
+    $result = $apiInstance->listInventoryIds($status, $search, $category, $platform, $labels, $kind, $assignee);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling InventoryApi->listInventoryIds: ', $e->getMessage(), PHP_EOL;
@@ -4742,11 +5857,139 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string**| Exact inventory status (e.g. active, archived). | [optional]
+ **search** | **string**| Matches the title or brand (case-insensitive substring). | [optional]
+ **category** | **string**| Top-level category of a listing the item is on (category.main). | [optional]
+ **platform** | **string**| Only items with a platform listing on this platform. | [optional]
+ **labels** | **string**| Comma-separated labels; an item needs at least one of them. | [optional]
+ **kind** | **string**| &#39;physical&#39; or &#39;web3&#39; (NFTs). Omit, or any other value, for both. | [optional]
+ **assignee** | **string**| Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional]
 
 ### Return type
 
 **\Crossly\Model\Listing\ListListingIdsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `listInventoryReorder()`
+
+```php
+listInventoryReorder($limit): \Crossly\Model\Inventory\ListInventoryReorderResponse
+```
+
+List items due a restock (at or below their reorder point).
+
+Items whose `available` stock is at or below their `reorderPoint`, most urgent first (fewest `daysOfCover`, then furthest below the point). `suggestedQty` is `parLevel` minus available (null without a par level), `sold30d` / `dailyVelocity` count live sales of the last 30 days, `lastCostCents` is the unit cost of goods and `preferredSupplier` who the seller reorders from. `meta.total` is every due item; `limit` (1-500, default 100) caps the page.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$limit = 3.4; // float
+
+try {
+    $result = $apiInstance->listInventoryReorder($limit);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->listInventoryReorder: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **float**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Inventory\ListInventoryReorderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `listInventoryStockCounts()`
+
+```php
+listInventoryStockCounts($status, $limit): \Crossly\Model\Inventory\ListInventoryStockCountsResponse
+```
+
+List stock counts.
+
+Cycle counts of one location, one label or the whole store, newest first. `status` is `open` (scanning), `reviewing`, `applied` or `cancelled`. `itemLines` is how many items the count covers and `countedLines` how many of them were scanned or typed so far.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$status = 'status_example'; // string
+$limit = 3.4; // float
+
+try {
+    $result = $apiInstance->listInventoryStockCounts($status, $limit);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->listInventoryStockCounts: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Inventory\ListInventoryStockCountsResponse**
 
 ### Authorization
 
@@ -4935,6 +6178,65 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `listLocations()`
+
+```php
+listLocations($archived): \Crossly\Model\Location\ListLocationsResponse
+```
+
+List the store's inventory locations (warehouses, zones, shelves, bins).
+
+Flat, each with `parentId` (null = a root), `kind` (warehouse, zone, shelf, bin), `code` (what is printed on the shelf), `capacity` (units it holds at most, or null) and what is there now: `itemCount`, `unitCount` (identified units placed there) and `used` (units). Siblings come in pick-path order (`sortOrder`, then code). `archived=true` adds archived locations.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$archived = True; // bool | true = archived locations too.
+
+try {
+    $result = $apiInstance->listLocations($archived);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->listLocations: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **archived** | **bool**| true &#x3D; archived locations too. | [optional]
+
+### Return type
+
+**\Crossly\Model\Location\ListLocationsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `listMainStageEvents()`
 
 ```php
@@ -4976,6 +6278,67 @@ This endpoint does not need any parameter.
 ### Return type
 
 **\Crossly\Model\Main\ListMainStageEventsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `listRestockOrders()`
+
+```php
+listRestockOrders($status, $limit): \Crossly\Model\Restock\ListRestockOrdersResponse
+```
+
+List restock purchase orders.
+
+Purchase orders to restock from a supplier, newest first. `status` is `draft`, `ordered`, `received` or `closed`. `totalCents` is the lines plus `shippingCents`; `unitsReceived` of `unitsOrdered` have come in; `fundingDrawId` is set once it was paid with Crossly Funding.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$status = 'status_example'; // string
+$limit = 3.4; // float
+
+try {
+    $result = $apiInstance->listRestockOrders($status, $limit);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->listRestockOrders: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Restock\ListRestockOrdersResponse**
 
 ### Authorization
 
@@ -6027,6 +7390,75 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `searchInventoryUnits()`
+
+```php
+searchInventoryUnits($q, $status, $location_id, $item_id, $limit, $offset): \Crossly\Model\Common\SearchInventoryUnitsResponse
+```
+
+Search the identified units of your store (serials, IMEIs) across every item.
+
+`q` matches a serial / IMEI anywhere in an identifier after normalisation (uppercase, spaces and dashes ignored), or the item title / SKU. Filter with `status` (available, reserved, sold, returned, written_off), `locationId` (units placed there) and `itemId`. Newest change first; `limit` 1-100 (default 50) and `offset`. `meta.total` is the match count, `meta.nextOffset` the next page (absent on the last). Each identifier carries its `strength` (strong / good / weak), graded from when it was recorded relative to the sale. The store is the one the `X-Storefront-Id` header names (the default store without one).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$q = 'q_example'; // string
+$status = 'status_example'; // string
+$location_id = 'location_id_example'; // string
+$item_id = 'item_id_example'; // string
+$limit = 3.4; // float
+$offset = 3.4; // float
+
+try {
+    $result = $apiInstance->searchInventoryUnits($q, $status, $location_id, $item_id, $limit, $offset);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->searchInventoryUnits: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string**|  | [optional]
+ **status** | **string**|  | [optional]
+ **location_id** | **string**|  | [optional]
+ **item_id** | **string**|  | [optional]
+ **limit** | **float**|  | [optional]
+ **offset** | **float**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Common\SearchInventoryUnitsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `updateInventory()`
 
 ```php
@@ -6192,6 +7624,245 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateInventoryKit()`
+
+```php
+updateInventoryKit($id, $update_inventory_kit_request): \Crossly\Model\Inventory\UpdateInventoryKitResponse
+```
+
+Set an inventory kit's contents.
+
+Send `components`: `[{ componentItemId, qty }]`, the full contents (qty = units of that item one kit uses). The item becomes a kit; an empty list makes it a plain item again. Returns the kit (`kit`, as GET /v1/inventory/:id/kit) and, when its count changed and was pushed to its marketplaces, `cascade`. 400 `inventory_kit_self` (a kit cannot contain itself), `inventory_kit_duplicate`, `inventory_kit_qty`, `inventory_kit_too_many`, `inventory_kit_nested` (a kit inside a kit, or this item is already in a kit), `inventory_kit_component_not_found`. A kit's stock cannot be adjusted directly: `inventory_kit_stock_derived`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$update_inventory_kit_request = new \Crossly\Model\Inventory\UpdateInventoryKitRequest(); // \Crossly\Model\Inventory\UpdateInventoryKitRequest
+
+try {
+    $result = $apiInstance->updateInventoryKit($id, $update_inventory_kit_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->updateInventoryKit: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **update_inventory_kit_request** | **\Crossly\Model\Inventory\UpdateInventoryKitRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Inventory\UpdateInventoryKitResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateInventoryLabelPrintSetting()`
+
+```php
+updateInventoryLabelPrintSetting(): \Crossly\Model\Inventory\GetInventoryLabelPrintSettingResponse
+```
+
+Set the store's default label template and fields.
+
+Send `template` and/or `fields` (the full list); unknown keys are a 400. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->updateInventoryLabelPrintSetting();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->updateInventoryLabelPrintSetting: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Inventory\GetInventoryLabelPrintSettingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateLocation()`
+
+```php
+updateLocation($id, $update_location_request): \Crossly\Model\Common\LocationResponse
+```
+
+Change an inventory location.
+
+Any of `code`, `name`, `kind`, `capacity` (null = no limit), `parentId` (null = top level; never inside itself or another store) and `sortOrder`. A new code is written onto every item there (their storage bin) at once.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$update_location_request = new \Crossly\Model\Location\UpdateLocationRequest(); // \Crossly\Model\Location\UpdateLocationRequest
+
+try {
+    $result = $apiInstance->updateLocation($id, $update_location_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->updateLocation: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **update_location_request** | **\Crossly\Model\Location\UpdateLocationRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Common\LocationResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateRestockOrder()`
+
+```php
+updateRestockOrder($id, $update_restock_order_request): \Crossly\Model\Restock\CreateRestockOrderResponse
+```
+
+Update a restock purchase order, send it or close it.
+
+Lines and the supplier change only on a `draft` (409 `restock_order_locked` after); shipping until the first receipt. `status: ordered` sends a draft; `status: closed` finishes any open order, received in part or not at all. 409 `restock_order_closed` once closed.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\InventoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$update_restock_order_request = new \Crossly\Model\Restock\UpdateRestockOrderRequest(); // \Crossly\Model\Restock\UpdateRestockOrderRequest
+
+try {
+    $result = $apiInstance->updateRestockOrder($id, $update_restock_order_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling InventoryApi->updateRestockOrder: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **update_restock_order_request** | **\Crossly\Model\Restock\UpdateRestockOrderRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Restock\CreateRestockOrderResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

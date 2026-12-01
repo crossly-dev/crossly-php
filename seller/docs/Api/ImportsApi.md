@@ -5,6 +5,7 @@ All URIs are relative to https://crossly.net/api.
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createImport()**](ImportsApi.md#createImport) | **POST** /v1/imports | Start a bulk-import job for an existing platform connection.
+[**createImportCompetitor()**](ImportsApi.md#createImportCompetitor) | **POST** /v1/imports/competitor | Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
 [**getImport()**](ImportsApi.md#getImport) | **GET** /v1/imports/{id} | Get one import job.
 [**getImportSite()**](ImportsApi.md#getImportSite) | **GET** /v1/imports/sites | Which sites (eBay marketplaces) an account&#39;s listings are on, with counts — to choose what an import brings in.
 [**listImports()**](ImportsApi.md#listImports) | **GET** /v1/imports | List bulk-import jobs.
@@ -54,6 +55,63 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Imports\CreateImportResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createImportCompetitor()`
+
+```php
+createImportCompetitor($create_import_competitor_request): \Crossly\Model\Imports\CreateImportCompetitorResponse
+```
+
+Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\ImportsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_import_competitor_request = new \Crossly\Model\Imports\CreateImportCompetitorRequest(); // \Crossly\Model\Imports\CreateImportCompetitorRequest
+
+try {
+    $result = $apiInstance->createImportCompetitor($create_import_competitor_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ImportsApi->createImportCompetitor: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_import_competitor_request** | **\Crossly\Model\Imports\CreateImportCompetitorRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Imports\CreateImportCompetitorResponse**
 
 ### Authorization
 

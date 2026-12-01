@@ -574,7 +574,7 @@ $apiInstance = new Crossly\Api\WorldsPackagesApi(
     new GuzzleHttp\Client(),
     $config
 );
-$archived = 'archived_example'; // string
+$archived = True; // bool
 
 try {
     $result = $apiInstance->listWorldPackages($archived);
@@ -588,7 +588,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **archived** | **string**|  | [optional]
+ **archived** | **bool**|  | [optional]
 
 ### Return type
 

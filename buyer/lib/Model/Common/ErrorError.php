@@ -62,6 +62,8 @@ class ErrorError implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'code' => 'string',
         'message' => 'string',
+        'retryable' => 'bool',
+        'docs_url' => 'string',
         'details' => 'mixed'
     ];
 
@@ -75,6 +77,8 @@ class ErrorError implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'code' => null,
         'message' => null,
+        'retryable' => null,
+        'docs_url' => 'uri',
         'details' => null
     ];
 
@@ -107,6 +111,8 @@ class ErrorError implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'code' => 'code',
         'message' => 'message',
+        'retryable' => 'retryable',
+        'docs_url' => 'docsUrl',
         'details' => 'details'
     ];
 
@@ -118,6 +124,8 @@ class ErrorError implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'code' => 'setCode',
         'message' => 'setMessage',
+        'retryable' => 'setRetryable',
+        'docs_url' => 'setDocsUrl',
         'details' => 'setDetails'
     ];
 
@@ -129,6 +137,8 @@ class ErrorError implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'code' => 'getCode',
         'message' => 'getMessage',
+        'retryable' => 'getRetryable',
+        'docs_url' => 'getDocsUrl',
         'details' => 'getDetails'
     ];
 
@@ -191,6 +201,8 @@ class ErrorError implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->container['code'] = $data['code'] ?? null;
         $this->container['message'] = $data['message'] ?? null;
+        $this->container['retryable'] = $data['retryable'] ?? null;
+        $this->container['docs_url'] = $data['docs_url'] ?? null;
         $this->container['details'] = $data['details'] ?? null;
     }
 
@@ -273,6 +285,54 @@ class ErrorError implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets retryable
+     *
+     * @return bool|null
+     */
+    public function getRetryable()
+    {
+        return $this->container['retryable'];
+    }
+
+    /**
+     * Sets retryable
+     *
+     * @param bool|null $retryable Whether the same request can succeed if sent again. false: it gets the same answer until the body, the seller's setup or their plan changes. true: retry after Retry-After, or with backoff.
+     *
+     * @return self
+     */
+    public function setRetryable($retryable)
+    {
+        $this->container['retryable'] = $retryable;
+
+        return $this;
+    }
+
+    /**
+     * Gets docs_url
+     *
+     * @return string|null
+     */
+    public function getDocsUrl()
+    {
+        return $this->container['docs_url'];
+    }
+
+    /**
+     * Sets docs_url
+     *
+     * @param string|null $docs_url Where this error code is documented.
+     *
+     * @return self
+     */
+    public function setDocsUrl($docs_url)
+    {
+        $this->container['docs_url'] = $docs_url;
+
+        return $this;
+    }
+
+    /**
      * Gets details
      *
      * @return mixed|null
@@ -285,7 +345,7 @@ class ErrorError implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets details
      *
-     * @param mixed|null $details Optional structured context.
+     * @param mixed|null $details Optional structured context. Where the seller must act, `requirements` lists each step as { id, label, url } (url: the absolute link to the page that fixes it).
      *
      * @return self
      */

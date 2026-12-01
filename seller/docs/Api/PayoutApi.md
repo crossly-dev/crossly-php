@@ -252,7 +252,7 @@ This endpoint does not need any parameter.
 ## `getPayoutEstimate()`
 
 ```php
-getPayoutEstimate(): \Crossly\Model\Payout\GetPayoutEstimateResponse
+getPayoutEstimate($platform, $price_cents, $shipping_cents, $shipping_paid_by, $weight_oz): \Crossly\Model\Payout\GetPayoutEstimateResponse
 ```
 
 What one platform nets at a given price, after fees and shipping.
@@ -274,9 +274,14 @@ $apiInstance = new Crossly\Api\PayoutApi(
     new GuzzleHttp\Client(),
     $config
 );
+$platform = 'platform_example'; // string | The platform id (e.g. ebay, poshmark).
+$price_cents = 3.4; // float | The sale price, in cents.
+$shipping_cents = 3.4; // float | Shipping charged or paid, in cents.
+$shipping_paid_by = 'shipping_paid_by_example'; // string
+$weight_oz = 3.4; // float | Package weight in ounces, for platforms whose label cost depends on it.
 
 try {
-    $result = $apiInstance->getPayoutEstimate();
+    $result = $apiInstance->getPayoutEstimate($platform, $price_cents, $shipping_cents, $shipping_paid_by, $weight_oz);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PayoutApi->getPayoutEstimate: ', $e->getMessage(), PHP_EOL;
@@ -285,7 +290,13 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **string**| The platform id (e.g. ebay, poshmark). |
+ **price_cents** | **float**| The sale price, in cents. |
+ **shipping_cents** | **float**| Shipping charged or paid, in cents. | [optional]
+ **shipping_paid_by** | **string**|  | [optional]
+ **weight_oz** | **float**| Package weight in ounces, for platforms whose label cost depends on it. | [optional]
 
 ### Return type
 

@@ -67,7 +67,8 @@ class ListBuyerLiveStreamLineupItem implements ModelInterface, ArrayAccess, \Jso
         'price_cents' => 'float',
         'image_url' => 'string',
         'available' => 'bool',
-        'pinned' => 'bool'
+        'pinned' => 'bool',
+        'from_vault' => 'bool'
     ];
 
     /**
@@ -85,7 +86,8 @@ class ListBuyerLiveStreamLineupItem implements ModelInterface, ArrayAccess, \Jso
         'price_cents' => null,
         'image_url' => null,
         'available' => null,
-        'pinned' => null
+        'pinned' => null,
+        'from_vault' => null
     ];
 
     /**
@@ -122,7 +124,8 @@ class ListBuyerLiveStreamLineupItem implements ModelInterface, ArrayAccess, \Jso
         'price_cents' => 'priceCents',
         'image_url' => 'imageUrl',
         'available' => 'available',
-        'pinned' => 'pinned'
+        'pinned' => 'pinned',
+        'from_vault' => 'fromVault'
     ];
 
     /**
@@ -138,7 +141,8 @@ class ListBuyerLiveStreamLineupItem implements ModelInterface, ArrayAccess, \Jso
         'price_cents' => 'setPriceCents',
         'image_url' => 'setImageUrl',
         'available' => 'setAvailable',
-        'pinned' => 'setPinned'
+        'pinned' => 'setPinned',
+        'from_vault' => 'setFromVault'
     ];
 
     /**
@@ -154,7 +158,8 @@ class ListBuyerLiveStreamLineupItem implements ModelInterface, ArrayAccess, \Jso
         'price_cents' => 'getPriceCents',
         'image_url' => 'getImageUrl',
         'available' => 'getAvailable',
-        'pinned' => 'getPinned'
+        'pinned' => 'getPinned',
+        'from_vault' => 'getFromVault'
     ];
 
     /**
@@ -222,6 +227,7 @@ class ListBuyerLiveStreamLineupItem implements ModelInterface, ArrayAccess, \Jso
         $this->container['image_url'] = $data['image_url'] ?? null;
         $this->container['available'] = $data['available'] ?? null;
         $this->container['pinned'] = $data['pinned'] ?? null;
+        $this->container['from_vault'] = $data['from_vault'] ?? null;
     }
 
     /**
@@ -247,6 +253,9 @@ class ListBuyerLiveStreamLineupItem implements ModelInterface, ArrayAccess, \Jso
         }
         if ($this->container['pinned'] === null) {
             $invalidProperties[] = "'pinned' can't be null";
+        }
+        if ($this->container['from_vault'] === null) {
+            $invalidProperties[] = "'from_vault' can't be null";
         }
         return $invalidProperties;
     }
@@ -451,6 +460,30 @@ class ListBuyerLiveStreamLineupItem implements ModelInterface, ArrayAccess, \Jso
     public function setPinned($pinned)
     {
         $this->container['pinned'] = $pinned;
+
+        return $this;
+    }
+
+    /**
+     * Gets from_vault
+     *
+     * @return bool
+     */
+    public function getFromVault()
+    {
+        return $this->container['from_vault'];
+    }
+
+    /**
+     * Sets from_vault
+     *
+     * @param bool $from_vault from_vault
+     *
+     * @return self
+     */
+    public function setFromVault($from_vault)
+    {
+        $this->container['from_vault'] = $from_vault;
 
         return $this;
     }

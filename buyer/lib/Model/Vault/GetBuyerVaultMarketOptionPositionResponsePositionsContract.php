@@ -240,8 +240,8 @@ class GetBuyerVaultMarketOptionPositionResponsePositionsContract implements Mode
 
     const TYPE_PUT = 'put';
     const TYPE_CALL = 'call';
-    const CYCLE_MONTHLY = 'monthly';
     const CYCLE_WEEKLY = 'weekly';
+    const CYCLE_MONTHLY = 'monthly';
     const STATUS_EXPIRED = 'expired';
     const STATUS_OPEN = 'open';
     const STATUS_DELISTED = 'delisted';
@@ -272,8 +272,8 @@ class GetBuyerVaultMarketOptionPositionResponsePositionsContract implements Mode
     public function getCycleAllowableValues()
     {
         return [
-            self::CYCLE_MONTHLY,
             self::CYCLE_WEEKLY,
+            self::CYCLE_MONTHLY,
         ];
     }
 

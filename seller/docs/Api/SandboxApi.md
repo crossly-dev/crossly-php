@@ -301,7 +301,7 @@ Name | Type | Description  | Notes
 ## `createSandboxSimulateOrderCancelled()`
 
 ```php
-createSandboxSimulateOrderCancelled($order_id_reason_request): \Crossly\Model\Sandbox\CreateSandboxSimulateOrderCancelledResponse
+createSandboxSimulateOrderCancelled($create_sandbox_simulate_order_cancelled_request): \Crossly\Model\Sandbox\CreateSandboxSimulateOrderCancelledResponse
 ```
 
 The buyer or the marketplace cancels an order (order.cancelled).
@@ -323,10 +323,10 @@ $apiInstance = new Crossly\Api\SandboxApi(
     new GuzzleHttp\Client(),
     $config
 );
-$order_id_reason_request = new \Crossly\Model\Common\OrderIdReasonRequest(); // \Crossly\Model\Common\OrderIdReasonRequest
+$create_sandbox_simulate_order_cancelled_request = new \Crossly\Model\Sandbox\CreateSandboxSimulateOrderCancelledRequest(); // \Crossly\Model\Sandbox\CreateSandboxSimulateOrderCancelledRequest
 
 try {
-    $result = $apiInstance->createSandboxSimulateOrderCancelled($order_id_reason_request);
+    $result = $apiInstance->createSandboxSimulateOrderCancelled($create_sandbox_simulate_order_cancelled_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SandboxApi->createSandboxSimulateOrderCancelled: ', $e->getMessage(), PHP_EOL;
@@ -337,7 +337,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **order_id_reason_request** | **\Crossly\Model\Common\OrderIdReasonRequest**|  |
+ **create_sandbox_simulate_order_cancelled_request** | **\Crossly\Model\Sandbox\CreateSandboxSimulateOrderCancelledRequest**|  |
 
 ### Return type
 
@@ -358,7 +358,7 @@ Name | Type | Description  | Notes
 ## `createSandboxSimulateOrderDelivered()`
 
 ```php
-createSandboxSimulateOrderDelivered($order_id_reason_request): \Crossly\Model\Sandbox\CreateSandboxSimulateOrderDeliveredResponse
+createSandboxSimulateOrderDelivered($create_sandbox_simulate_order_cancelled_request): \Crossly\Model\Sandbox\CreateSandboxSimulateOrderDeliveredResponse
 ```
 
 The carrier delivers a shipped order (order.delivered).
@@ -380,10 +380,10 @@ $apiInstance = new Crossly\Api\SandboxApi(
     new GuzzleHttp\Client(),
     $config
 );
-$order_id_reason_request = new \Crossly\Model\Common\OrderIdReasonRequest(); // \Crossly\Model\Common\OrderIdReasonRequest
+$create_sandbox_simulate_order_cancelled_request = new \Crossly\Model\Sandbox\CreateSandboxSimulateOrderCancelledRequest(); // \Crossly\Model\Sandbox\CreateSandboxSimulateOrderCancelledRequest
 
 try {
-    $result = $apiInstance->createSandboxSimulateOrderDelivered($order_id_reason_request);
+    $result = $apiInstance->createSandboxSimulateOrderDelivered($create_sandbox_simulate_order_cancelled_request);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling SandboxApi->createSandboxSimulateOrderDelivered: ', $e->getMessage(), PHP_EOL;
@@ -394,7 +394,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **order_id_reason_request** | **\Crossly\Model\Common\OrderIdReasonRequest**|  |
+ **create_sandbox_simulate_order_cancelled_request** | **\Crossly\Model\Sandbox\CreateSandboxSimulateOrderCancelledRequest**|  |
 
 ### Return type
 

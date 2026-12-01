@@ -2383,7 +2383,7 @@ Name | Type | Description  | Notes
 ## `createWorldParentalChildrenUnlink()`
 
 ```php
-createWorldParentalChildrenUnlink($child_id, $create_world_parental_children_unlink_request): \Crossly\Model\World\CreateWorldParentalChildrenUnlinkResponse
+createWorldParentalChildrenUnlink($child_id, $create_world_parental_children_unlink_request): \Crossly\Model\Discord\DeleteDiscordResponse
 ```
 
 Remove the parent link (and its limits) with your PIN: { pin }.
@@ -2425,7 +2425,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\World\CreateWorldParentalChildrenUnlinkResponse**
+**\Crossly\Model\Discord\DeleteDiscordResponse**
 
 ### Authorization
 
@@ -3820,7 +3820,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `application/json`
+- **Accept**: `text/csv`, `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
@@ -5575,7 +5575,7 @@ $apiInstance = new Crossly\Api\WorldsApi(
     $config
 );
 $experience_id = 'experience_id_example'; // string
-$include_ended = 'include_ended_example'; // string
+$include_ended = True; // bool
 
 try {
     $result = $apiInstance->listWorldExperienceEvents($experience_id, $include_ended);
@@ -5590,7 +5590,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experience_id** | **string**|  |
- **include_ended** | **string**|  | [optional]
+ **include_ended** | **bool**|  | [optional]
 
 ### Return type
 

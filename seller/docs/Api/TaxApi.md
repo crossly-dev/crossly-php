@@ -4,15 +4,22 @@ All URIs are relative to https://crossly.net/api.
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createMileage()**](TaxApi.md#createMileage) | **POST** /v1/mileage | Create a mileage entry.
+[**createMileage()**](TaxApi.md#createMileage) | **POST** /v1/mileage | Create a mileage entry. roundTrip doubles miles (miles is then one way); fromPlaceId/toPlaceId name saved places (miles may be left out when the pair was driven before); repeatWeeklyUntil writes one trip per week up to that date (not past today); sourcingLogRef ties the trip to a sourcing receipt (one trip per receipt, else 409).
+[**createMileageFromSourcing()**](TaxApi.md#createMileageFromSourcing) | **POST** /v1/mileage/from-sourcing | Suggested round trips for sourcing-log receipts that name a vendor: each with a ready POST /v1/mileage draft (from the home place to the saved place the vendor names) and the trip already logged for it, if any. Writes nothing.
+[**createMileagePlace()**](TaxApi.md#createMileagePlace) | **POST** /v1/mileage/places | Save a mileage place (name, address, optional lat/lng; isHome makes it the one home).
 [**deleteMileage()**](TaxApi.md#deleteMileage) | **DELETE** /v1/mileage/{id} | Delete a mileage entry.
+[**deleteMileagePlace()**](TaxApi.md#deleteMileagePlace) | **DELETE** /v1/mileage/places/{id} | Delete a saved mileage place.
+[**getMileagePlace()**](TaxApi.md#getMileagePlace) | **GET** /v1/mileage/places/{id} | One saved mileage place.
+[**getMileagePlaceRoute()**](TaxApi.md#getMileagePlaceRoute) | **GET** /v1/mileage/places/route | The one-way miles of the newest trip logged between two saved places (either direction); legMiles null when never driven.
 [**getMileageSummary()**](TaxApi.md#getMileageSummary) | **GET** /v1/mileage/summary | Annual mileage totals + IRS deduction. Each trip is priced at the IRS rate on its own date (2026 has two rates, listed in &#x60;rates&#x60;); &#x60;ratePerMile&#x60; is the January rate.
 [**getTaxSalesTax()**](TaxApi.md#getTaxSalesTax) | **GET** /v1/tax/sales-tax | Crossly marketplace sales Crossly did not collect sales tax on, by jurisdiction.
 [**getTaxScheduleC()**](TaxApi.md#getTaxScheduleC) | **GET** /v1/tax/schedule-c | Schedule C JSON for a tax year (default the current year), from the same P&amp;L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&amp;L by period.
 [**listMileage()**](TaxApi.md#listMileage) | **GET** /v1/mileage | List mileage entries, newest trip first, paged (limit up to 500). Narrow by year and/or an inclusive from/to date range.
+[**listMileagePlaces()**](TaxApi.md#listMileagePlaces) | **GET** /v1/mileage/places | List saved mileage places (home first).
 [**listTaxCrosslyCollects()**](TaxApi.md#listTaxCrosslyCollects) | **GET** /v1/tax/crossly-collects | Where Crossly collects sales tax today (its active Stripe Tax registrations).
 [**listTaxSalesTaxNotCollected()**](TaxApi.md#listTaxSalesTaxNotCollected) | **GET** /v1/tax/sales-tax/not-collected | The individual Crossly sales Crossly did not collect sales tax on, newest first.
-[**updateMileage()**](TaxApi.md#updateMileage) | **PATCH** /v1/mileage/{id} | Update a mileage entry.
+[**updateMileage()**](TaxApi.md#updateMileage) | **PATCH** /v1/mileage/{id} | Update a mileage entry. Toggling roundTrip without miles keeps the one-way leg and recomputes the total.
+[**updateMileagePlace()**](TaxApi.md#updateMileagePlace) | **PATCH** /v1/mileage/places/{id} | Update a saved mileage place.
 
 
 ## `createMileage()`
@@ -21,7 +28,7 @@ Method | HTTP request | Description
 createMileage($create_mileage_request): \Crossly\Model\Mileage\CreateMileageResponse
 ```
 
-Create a mileage entry.
+Create a mileage entry. roundTrip doubles miles (miles is then one way); fromPlaceId/toPlaceId name saved places (miles may be left out when the pair was driven before); repeatWeeklyUntil writes one trip per week up to that date (not past today); sourcingLogRef ties the trip to a sourcing receipt (one trip per receipt, else 409).
 
 ### Example
 
@@ -59,6 +66,120 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Mileage\CreateMileageResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createMileageFromSourcing()`
+
+```php
+createMileageFromSourcing($create_mileage_from_sourcing_request): \Crossly\Model\Mileage\CreateMileageFromSourcingResponse
+```
+
+Suggested round trips for sourcing-log receipts that name a vendor: each with a ready POST /v1/mileage draft (from the home place to the saved place the vendor names) and the trip already logged for it, if any. Writes nothing.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\TaxApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_mileage_from_sourcing_request = new \Crossly\Model\Mileage\CreateMileageFromSourcingRequest(); // \Crossly\Model\Mileage\CreateMileageFromSourcingRequest
+
+try {
+    $result = $apiInstance->createMileageFromSourcing($create_mileage_from_sourcing_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling TaxApi->createMileageFromSourcing: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_mileage_from_sourcing_request** | **\Crossly\Model\Mileage\CreateMileageFromSourcingRequest**|  | [optional]
+
+### Return type
+
+**\Crossly\Model\Mileage\CreateMileageFromSourcingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `createMileagePlace()`
+
+```php
+createMileagePlace($create_mileage_place_request): \Crossly\Model\Mileage\ListMileagePlacesItem
+```
+
+Save a mileage place (name, address, optional lat/lng; isHome makes it the one home).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\TaxApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$create_mileage_place_request = new \Crossly\Model\Mileage\CreateMileagePlaceRequest(); // \Crossly\Model\Mileage\CreateMileagePlaceRequest
+
+try {
+    $result = $apiInstance->createMileagePlace($create_mileage_place_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling TaxApi->createMileagePlace: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_mileage_place_request** | **\Crossly\Model\Mileage\CreateMileagePlaceRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Mileage\ListMileagePlacesItem**
 
 ### Authorization
 
@@ -116,6 +237,179 @@ Name | Type | Description  | Notes
 ### Return type
 
 **\Crossly\Model\Common\OkResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `deleteMileagePlace()`
+
+```php
+deleteMileagePlace($id): \Crossly\Model\Common\OkResponse
+```
+
+Delete a saved mileage place.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\TaxApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->deleteMileagePlace($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling TaxApi->deleteMileagePlace: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Common\OkResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getMileagePlace()`
+
+```php
+getMileagePlace($id): \Crossly\Model\Mileage\ListMileagePlacesItem
+```
+
+One saved mileage place.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\TaxApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+
+try {
+    $result = $apiInstance->getMileagePlace($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling TaxApi->getMileagePlace: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Mileage\ListMileagePlacesItem**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `getMileagePlaceRoute()`
+
+```php
+getMileagePlaceRoute($from_place_id, $to_place_id): \Crossly\Model\Mileage\GetMileagePlaceRouteResponse
+```
+
+The one-way miles of the newest trip logged between two saved places (either direction); legMiles null when never driven.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\TaxApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$from_place_id = 'from_place_id_example'; // string
+$to_place_id = 'to_place_id_example'; // string
+
+try {
+    $result = $apiInstance->getMileagePlaceRoute($from_place_id, $to_place_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling TaxApi->getMileagePlaceRoute: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from_place_id** | **string**|  |
+ **to_place_id** | **string**|  |
+
+### Return type
+
+**\Crossly\Model\Mileage\GetMileagePlaceRouteResponse**
 
 ### Authorization
 
@@ -367,6 +661,60 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to README]](../../README.md)
 
+## `listMileagePlaces()`
+
+```php
+listMileagePlaces(): \Crossly\Model\Mileage\ListMileagePlacesResponse
+```
+
+List saved mileage places (home first).
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\TaxApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->listMileagePlaces();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling TaxApi->listMileagePlaces: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+**\Crossly\Model\Mileage\ListMileagePlacesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
 ## `listTaxCrosslyCollects()`
 
 ```php
@@ -487,10 +835,10 @@ Name | Type | Description  | Notes
 ## `updateMileage()`
 
 ```php
-updateMileage($id, $update_mileage_request): \Crossly\Model\Mileage\CreateMileageResponse
+updateMileage($id, $update_mileage_request): \Crossly\Model\Mileage\UpdateMileageResponse
 ```
 
-Update a mileage entry.
+Update a mileage entry. Toggling roundTrip without miles keeps the one-way leg and recomputes the total.
 
 ### Example
 
@@ -529,7 +877,66 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**\Crossly\Model\Mileage\CreateMileageResponse**
+**\Crossly\Model\Mileage\UpdateMileageResponse**
+
+### Authorization
+
+[PersonalAccessToken](../../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to README]](../../README.md)
+
+## `updateMileagePlace()`
+
+```php
+updateMileagePlace($id, $update_mileage_place_request): \Crossly\Model\Mileage\ListMileagePlacesItem
+```
+
+Update a saved mileage place.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: PersonalAccessToken
+$config = Crossly\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Crossly\Api\TaxApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string
+$update_mileage_place_request = new \Crossly\Model\Mileage\UpdateMileagePlaceRequest(); // \Crossly\Model\Mileage\UpdateMileagePlaceRequest
+
+try {
+    $result = $apiInstance->updateMileagePlace($id, $update_mileage_place_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling TaxApi->updateMileagePlace: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string**|  |
+ **update_mileage_place_request** | **\Crossly\Model\Mileage\UpdateMileagePlaceRequest**|  |
+
+### Return type
+
+**\Crossly\Model\Mileage\ListMileagePlacesItem**
 
 ### Authorization
 
